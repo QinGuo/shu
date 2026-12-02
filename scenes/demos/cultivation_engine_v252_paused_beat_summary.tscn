@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v251_courtyard_terrain.tscn" id="1"]
+
+[node name="CultivationEngineV252PausedBeatSummary" instance=ExtResource("1")]
+edition_label = "v0.4.238 · 拍末战况"
+formation_paused_beat_summary = true

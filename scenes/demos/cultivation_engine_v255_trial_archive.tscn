@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v254_bamboo_rock_preview.tscn" id="1"]
+
+[node name="CultivationEngineV255TrialArchive" instance=ExtResource("1")]
+edition_label = "v0.4.241 · 竹径留报"
+trial_archive_review = true

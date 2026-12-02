@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v98_bridge_rehearsal_handoff.tscn" id="1"]
+
+[node name="CultivationEngineV99JiangSwordContact" instance=ExtResource("1")]
+edition_label = "v0.4.85"
+jiang_combat_motion = true

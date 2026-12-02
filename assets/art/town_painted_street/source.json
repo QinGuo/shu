@@ -1,0 +1,17 @@
+{
+  "title": "蜀 · 河畔茶街",
+  "output": "res://assets/art/town_painted_street/painted-street.png",
+  "sha256": "6656fe35aa44d9e6a7a0f05e3cc3705a1ccb214cf8d38537d164d8d31748500b",
+  "author": "Codex built-in imagegen, original scene reference authored for Shu",
+  "provider": "codex-imagegen",
+  "model": null,
+  "source_date": "2026-10-29",
+  "rights": "Original project key-art calibration; no commercial game imagery or downloaded art. Existing Shu camera capture and original A concept only.",
+  "source_repo": "jggagi/shu",
+  "source_commit": "36760937d1c643a53652ccc5cffd8001ff785a1c",
+  "source_metadata": "assets/art/town_painted_street/source.json",
+  "source_prompt": "art/prompts/town-painted-street-20261029/camera-locked-street.txt",
+  "source_prompt_sha256": "907613e58825820f1aa5c431069acb9d679a0d1e03ce438aadc379e375202b29",
+  "source_acceptance": "docs/UNIFIED_JOURNEY_SLICE.md",
+  "usage": "Imported original environment image with the source camera calibration for the v27 local playable build."
+}

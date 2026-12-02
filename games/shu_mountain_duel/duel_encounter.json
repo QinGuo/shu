@@ -1,0 +1,114 @@
+{
+  "width": 7,
+  "height": 5,
+  "round_limit": 4,
+  "obstacles": [
+    [
+      3,
+      3
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      2,
+      4
+    ]
+  ],
+  "units": [
+    {
+      "id": "jiang",
+      "name": "江砚秋",
+      "role": "swordsman",
+      "team": "player",
+      "pos": [
+        2,
+        2
+      ],
+      "hp": 16,
+      "move_range": 3,
+      "skills": [
+        "strike",
+        "guard"
+      ]
+    },
+    {
+      "id": "tinglan",
+      "name": "沈听岚",
+      "role": "disciple",
+      "team": "enemy",
+      "pos": [
+        4,
+        2
+      ],
+      "hp": 10,
+      "move_range": 2,
+      "skills": [],
+      "attack": {
+        "label": "循锋直刺",
+        "effect": "line",
+        "damage": 6,
+        "range": 2,
+        "move_range": 1,
+        "target": "nearest_player"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "strike",
+      "label": "基础剑式",
+      "description": "对近身一格的对手出招，造成六点伤害。",
+      "effect": "strike",
+      "range": 1,
+      "damage": 6
+    },
+    {
+      "id": "pierce",
+      "label": "穿云剑",
+      "description": "沿一条直线刺出两格，山石会挡住剑路。",
+      "effect": "pierce",
+      "range": 2,
+      "damage": 4
+    },
+    {
+      "id": "push",
+      "label": "回澜剑",
+      "description": "近身击退两格，改变对手出招的位置。",
+      "effect": "push",
+      "range": 1,
+      "damage": 2,
+      "push_distance": 2
+    },
+    {
+      "id": "guard",
+      "label": "守势",
+      "description": "原地防守，本回合所受伤害减三。",
+      "effect": "guard",
+      "range": 0,
+      "damage": 0
+    }
+  ],
+  "training": {
+    "actor": "jiang",
+    "unlocks": {
+      "pierce": "listening_rain",
+      "push": "returning_tide"
+    }
+  },
+  "presentation": {
+    "title": "剑坪切磋",
+    "goal": "四回合内让沈听岚收剑",
+    "win": "切磋得胜",
+    "loss": "双方收剑",
+    "exit": "暂且收剑",
+    "return": "收下回报",
+    "obstacle": "剑坪石",
+    "open_log": "听岚的剑势指向直线。可从侧面近身，也可出招后移步。",
+    "win_log": "听岚已收剑，这一回江砚秋得胜。",
+    "defeat_log": "江砚秋已无力再接一招，只得收剑。",
+    "timeout_log": "约定的四回合已到，两人各自收剑。",
+    "exit_log": "江砚秋示意停手，两人退回剑坪两端。"
+  }
+}

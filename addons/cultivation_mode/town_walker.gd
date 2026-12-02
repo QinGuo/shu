@@ -86,7 +86,6 @@ func _current() -> bool:
 func click_at(point: Vector2) -> bool:
 	if not _current():
 		return false
-	cancel_walk()
 	var clicked := ""
 	var nearest := 44.0
 	var interactions: Dictionary = definition.get("interactions", {})
@@ -99,18 +98,29 @@ func click_at(point: Vector2) -> bool:
 		if distance < nearest:
 			nearest = distance
 			clicked = id
-	var destination := point.round()
-	var radius := 0.0
 	if not clicked.is_empty():
-		var target: Dictionary = interactions[clicked]
-		destination = Vector2(float(target.position[0]), float(target.position[1]))
-		radius = float(target.radius)
+		return walk_to_interaction(clicked)
+	return _start_walk(point.round(), 0.0)
+
+
+func walk_to_interaction(id: String) -> bool:
+	if not _current():
+		return false
+	var target: Dictionary = definition.get("interactions", {}).get(id, {})
+	if target.is_empty():
+		return false
+	var destination := Vector2(float(target.position[0]), float(target.position[1]))
+	return _start_walk(destination, float(target.radius), id)
+
+
+func _start_walk(destination: Vector2, radius: float, target_id: String = "") -> bool:
+	cancel_walk()
 	route.assign(navigation.call("route", player_position, destination, radius))
 	if route.is_empty():
 		feedback.emit("那里走不到。请点石路，或人物、木牌与返山出口。")
 		return false
-	pending_target = clicked
-	feedback.emit("走近后互动。" if not clicked.is_empty() else "沿石路走过去。")
+	pending_target = target_id
+	feedback.emit("走近后互动。" if not target_id.is_empty() else "沿石路走过去。")
 	queue_redraw()
 	return true
 

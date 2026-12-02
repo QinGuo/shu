@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v132_bridge_review.tscn" id="1"]
+
+[node name="CultivationEngineV133ManualFormation" instance=ExtResource("1")]
+edition_label = "v0.4.119"
+manual_hex_rehearsal = true

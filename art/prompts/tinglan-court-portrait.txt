@@ -1,0 +1,7 @@
+Use case: illustration-story
+Asset type: transparent in-game dialogue bust for the original wuxia game Shu
+Input image: an existing Shu character asset, for Shen Tinglan's identity, costume, brushwork and palette only
+Primary request: paint one new waist-up dialogue portrait of this same swordswoman. Keep the big-head, gently stylized Q-version proportions, recognizably the same face, violet-gray eyes, dark-brown high ponytail tied by a muted celadon ribbon and jade clasp, charcoal-teal crossed robe and warm brass trim. Adapt the stance to a calm, alert conversation beside a bridge before a fight. Body angled to the right, gaze slightly to the right, with a restrained, confident expression. One hand can rest on the sheathed sword at the waist. Keep both shoulders and the entire ponytail and ribbon inside the frame.
+Style: original Song-inspired color on ink linework, matte gouache and watercolor texture on cloth, gentle brush edges, warm soft light on the face. Clean readable facial silhouette at 140px display height. Preserve the reference character design.
+Composition: centered near-square portrait from complete crown of hair to just below the belt, shoulders and one arm visible. Leave a little transparent clearance on all sides. Deliberate straight lower crop across clothing beneath the belt, to sit on a horizontal dialogue frame.
+Output: one cutout character on genuinely transparent background with a clean alpha channel. No scenery, extra figures, panels, calligraphy, lettering, logos, ground, vignette, or watermark.

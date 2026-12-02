@@ -174,7 +174,9 @@ func target_screen_position(id: String) -> Vector2:
 		return Vector2(-1, -1)
 	var coordinates: Array = interactions[id].position
 	var point: Vector2 = Vector2(float(coordinates[0]), float(coordinates[1]))
-	var height: float = _actor_height("tea_seller") * 0.52 if id == "tea_seller" else 1.0 if id == "street_sign" else 0.04
+	var height: float = _actor_height(id) * 0.52 if actor_nodes.has(id) else 1.0 if id == "street_sign" else 0.04
+	if id == "bridge_post":
+		return logical_to_screen(point + Vector2(0, 55), 0.86)
 	return logical_to_screen(point, height)
 
 
@@ -196,6 +198,14 @@ func set_actor_frames(player: Dictionary, npc: Dictionary) -> void:
 	_update_actor("player", _player, _facing, _walking and _active, _stride)
 	var npc_point: Array = _definition.get("interactions", {}).get("tea_seller", {}).get("position", [1010, 350])
 	_update_actor("tea_seller", Vector2(float(npc_point[0]), float(npc_point[1])), "down", false, 0.0)
+
+
+func add_resident(id: String, point: Vector2, texture: Texture2D, height: float) -> void:
+	_create_actor(id)
+	# The imported sprite already contains its baked key and fill lighting.
+	(actor_nodes[id] as Sprite3D).shaded = false
+	_actor_frames[id] = {"world_height": height, "down": [texture]}
+	_update_actor(id, point, "down", false, 0.0)
 
 
 func sync(player_position: Vector2, facing: String, walking: bool, stride_distance: float, active: bool) -> void:
@@ -564,6 +574,11 @@ func _build_landmarks() -> void:
 			_beam(world_root, anchor, at + Vector3.UP * 1.35, 0.045, _material("#7c674b", "wood"))
 			_beam(world_root, at + Vector3.UP * 1.35, at + Vector3.UP * 1.15, 0.012, _material("#7c674b", "wood"))
 			_sign(world_root, at + Vector3.UP * 1.0, "集", Vector2(0.44, 0.38), 52)
+		elif id == "bridge_post":
+			# The sign stands beyond the walkable road. The ground marker is the approach.
+			var post: Vector3 = logical_to_world(Vector2(float(position[0]), float(position[1]) + 55.0))
+			_box(world_root, post + Vector3.UP * 0.45, Vector3(0.08, 0.90, 0.08), _material("#7c674b", "wood"))
+			_sign(world_root, post + Vector3.UP * 0.86, "交运", Vector2(0.52, 0.32), 41)
 		elif id == "tea_seller":
 			# A light hanging sign suggests the trade without inventing a counter
 			# or a new solid obstacle under the NPC's existing free-ground target.
@@ -583,7 +598,7 @@ func _actor_height(id: String) -> float:
 
 func _create_actor(id: String) -> void:
 	var actor: Sprite3D = Sprite3D.new()
-	actor.name = "PlayerBillboard" if id == "player" else "TeaSellerBillboard"
+	actor.name = "PlayerBillboard" if id == "player" else "TeaSellerBillboard" if id == "tea_seller" else id
 	actor.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	actor.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	actor.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD

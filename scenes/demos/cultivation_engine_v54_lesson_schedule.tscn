@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v53_combat_status.tscn" id="1"]
+[ext_resource type="Script" path="res://addons/cultivation_mode/lesson_schedule_mode_view.gd" id="2"]
+
+[node name="CultivationEngineV54LessonSchedule" instance=ExtResource("1")]
+script = ExtResource("2")
+edition_label = "v0.4.40"

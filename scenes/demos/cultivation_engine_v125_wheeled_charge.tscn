@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v124_rehearsal_review.tscn" id="1"]
+
+[node name="CultivationEngineV125WheeledCharge" instance=ExtResource("1")]
+edition_label = "v0.4.111"
+animate_wheeled_charge = true

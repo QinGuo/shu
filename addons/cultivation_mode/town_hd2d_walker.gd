@@ -6,7 +6,9 @@ const StageScript = preload("res://addons/cultivation_mode/town_hd2d_stage.gd")
 const PlayerSheet = preload("res://assets/art/shanxia_hd2d/player-walk.svg")
 const SellerSheet = preload("res://assets/art/shanxia_hd2d/tea-seller-walk.svg")
 const ART_SOURCE_PATH := "res://assets/art/shanxia_hd2d/source.json"
+const RESIDENT_LABEL_OFFSET := -6.0
 var _stage: Node
+var _resident_sizes: Dictionary[String, Vector2] = {}
 
 
 func setup(host: RefCounted, map_id: String, map: Dictionary, font: Font, enabled: bool) -> void:
@@ -19,6 +21,24 @@ func setup(host: RefCounted, map_id: String, map: Dictionary, font: Font, enable
 	_stage.call("sync", player_position, facing, false, walk_distance, active)
 	resized.connect(_resize_stage)
 	_resize_stage()
+	queue_redraw()
+
+
+func add_residents(pack: Dictionary, heights: Dictionary) -> void:
+	for id: String in definition.interactions:
+		var item: Dictionary = definition.interactions[id]
+		var character_id := str(pack.actions[item.action].get("character", ""))
+		if not heights.has(character_id):
+			continue
+		var character: Dictionary = pack.characters[character_id]
+		var texture := load(str(character.portrait)) as Texture2D
+		if texture == null:
+			continue
+		var height := float(heights[character_id])
+		var at := Vector2(float(item.position[0]), float(item.position[1]))
+		_resident_sizes[id] = Vector2(height * float(texture.get_width()) / texture.get_height(), height)
+		item.label = str(character.name)
+		_stage.call("add_resident", id, at, texture, height)
 	queue_redraw()
 
 
@@ -76,6 +96,15 @@ func _target_at(render_point: Vector2) -> String:
 			var head: Vector2 = _stage.call("logical_to_screen", at, 1.35)
 			if Rect2(Vector2(foot.x - 28, head.y - 6), Vector2(56, foot.y - head.y + 20)).has_point(render_point):
 				distance = minf(distance, 12.0)
+		elif _resident_sizes.has(id):
+			var dimensions: Vector2 = _resident_sizes[id]
+			var head: Vector2 = _stage.call("logical_to_screen", at, dimensions.y)
+			var height := foot.y - head.y
+			var half_width := maxf(18.0, height * dimensions.x / dimensions.y * 0.65)
+			var body_bounds := Rect2(head.x - half_width, head.y, half_width * 2, height + 5)
+			var label_bounds := _label_rect(head + Vector2(0, RESIDENT_LABEL_OFFSET), str(item.label))
+			if body_bounds.has_point(render_point) or label_bounds.has_point(render_point):
+				distance = minf(distance, render_point.distance_to(head.lerp(foot, 0.5)) * 0.35)
 		if distance < nearest:
 			nearest = distance
 			found = id
@@ -99,9 +128,7 @@ func _gui_input(event: InputEvent) -> void:
 			if target_id.is_empty():
 				click_at(local_to_logical(mouse.position))
 			else:
-				var coordinates: Array = definition.interactions[target_id].position
-				# Reuse the original selection/arrival rules with the real ground anchor.
-				click_at(Vector2(float(coordinates[0]), float(coordinates[1])))
+				walk_to_interaction(target_id)
 			accept_event()
 
 
@@ -136,12 +163,20 @@ func _draw() -> void:
 		var highlighted := _hover == id or pending_target == id
 		draw_arc(ground, 15 if highlighted else 11, 0, TAU, 32, Color("#e1d5ac") if highlighted else Color(0.91, 0.87, 0.73, 0.7), 2)
 		var height := 1.55 if id == "tea_seller" else 0.9 if id == "street_sign" else 0.1
+		var offset := -10.0 if id == "tea_seller" else 26.0
+		if _resident_sizes.has(id):
+			height = _resident_sizes[id].y
+			offset = RESIDENT_LABEL_OFFSET
 		var label_at: Vector2 = _stage.call("logical_to_screen", at, height)
-		label_at += Vector2(0, -10 if id == "tea_seller" else 26)
+		label_at.y += offset
 		var label_text := str(item.label)
-		var label_width := _font.get_string_size(label_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
-		draw_style_box(_label_style(), Rect2(label_at - Vector2(label_width * 0.5 + 8, 21), Vector2(label_width + 16, 28)))
+		draw_style_box(_label_style(), _label_rect(label_at, label_text))
 		_label(label_at, label_text, Color("#3e4a40"), 20)
+
+
+func _label_rect(at: Vector2, label_text: String) -> Rect2:
+	var label_width := _font.get_string_size(label_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+	return Rect2(at - Vector2(label_width * 0.5 + 8, 21), Vector2(label_width + 16, 28))
 
 
 func _label_style() -> StyleBoxFlat:

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v12_bridge_relay.tscn" id="1"]
+[ext_resource type="Script" path="res://addons/cultivation_mode/companion_mode_view.gd" id="2"]
+
+[node name="CultivationEngineV13CompanionDrill" instance=ExtResource("1")]
+script = ExtResource("2")
+edition_label = "v0.3.9"
+catalog_path = "res://games/companion_drill_catalog.json"

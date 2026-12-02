@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v162_trial_exchanges.tscn" id="1"]
+
+[node name="CultivationEngineV163TrialOrders" instance=ExtResource("1")]
+edition_label = "v0.4.149 · 竹径守篓"
+trial_basket_orders = true

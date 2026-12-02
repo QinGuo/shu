@@ -1,0 +1,160 @@
+{
+  "width": 7,
+  "height": 5,
+  "survive_rounds": 2,
+  "obstacles": [
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      1
+    ]
+  ],
+  "barricades": [],
+  "objective": {
+    "name": "药篓",
+    "pos": [
+      2,
+      2
+    ],
+    "hp": 12,
+    "max_hp": 12
+  },
+  "units": [
+    {
+      "id": "jiang",
+      "name": "江砚秋",
+      "role": "swordsman",
+      "team": "player",
+      "pos": [
+        2,
+        3
+      ],
+      "hp": 16,
+      "max_hp": 16,
+      "move_range": 3,
+      "skills": [
+        "strike",
+        "guard"
+      ]
+    },
+    {
+      "id": "tinglan",
+      "name": "沈听岚",
+      "role": "disciple",
+      "team": "player",
+      "pos": [
+        3,
+        4
+      ],
+      "hp": 14,
+      "max_hp": 14,
+      "move_range": 3,
+      "skills": [
+        "strike",
+        "interrupt",
+        "guard"
+      ]
+    },
+    {
+      "id": "ram",
+      "name": "撞阵木人",
+      "role": "brute",
+      "team": "enemy",
+      "pos": [
+        4,
+        2
+      ],
+      "hp": 9,
+      "max_hp": 9,
+      "move_range": 2,
+      "skills": [],
+      "attack": {
+        "label": "冲撞药篓",
+        "effect": "melee",
+        "damage": 6,
+        "range": 1,
+        "move_range": 2,
+        "target": "objective"
+      }
+    },
+    {
+      "id": "sweep",
+      "name": "扫阵木人",
+      "role": "blade",
+      "team": "enemy",
+      "pos": [
+        5,
+        3
+      ],
+      "hp": 8,
+      "max_hp": 8,
+      "move_range": 2,
+      "skills": [],
+      "attack": {
+        "label": "直线扫击",
+        "effect": "line",
+        "damage": 4,
+        "range": 2,
+        "move_range": 2,
+        "target": "nearest_player"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "strike",
+      "label": "基础剑式",
+      "description": "近身一格，削去木人六点耐久。",
+      "effect": "strike",
+      "range": 1,
+      "damage": 6
+    },
+    {
+      "id": "pierce",
+      "label": "穿云剑",
+      "description": "沿一条直线刺出两格，山石会挡住剑路。",
+      "effect": "pierce",
+      "range": 2,
+      "damage": 4
+    },
+    {
+      "id": "push",
+      "label": "回澜剑",
+      "description": "近身击退木人两格，木人的攻击格会随之改变。",
+      "effect": "push",
+      "range": 1,
+      "damage": 2,
+      "push_distance": 2
+    },
+    {
+      "id": "interrupt",
+      "label": "截势",
+      "description": "打断木人这一回合的进攻。",
+      "effect": "interrupt",
+      "range": 1,
+      "damage": 2
+    },
+    {
+      "id": "guard",
+      "label": "守势",
+      "description": "原地防守，本回合所受伤害减三。",
+      "effect": "guard",
+      "range": 0,
+      "damage": 0
+    }
+  ],
+  "training": {
+    "actor": "jiang",
+    "unlocks": {
+      "pierce": "listening_rain",
+      "push": "returning_tide"
+    }
+  }
+}

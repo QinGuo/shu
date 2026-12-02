@@ -1,0 +1,33 @@
+{
+  "asset_id": "shu-live-battlefield-cover-captures-20261201",
+  "provider": "local-godot",
+  "author": "《蜀》项目 / Codex",
+  "version": "v0.4.231",
+  "created_at": "2026-12-01",
+  "rights": "使用《蜀》已有美术和实时战斗。各场景原素材的许可由其独立来源记录维护。",
+  "entry": "scenes/demos/cultivation_engine_v245_sword_court_ground.tscn",
+  "capture": "tools/capture_battlefield_cover.gd",
+  "command": "godot --path <v245-staged-project> --audio-driver Dummy --script <absolute-path-to-capture-script> -- <existing-absolute-output-directory>",
+  "renderer": "Godot 4.7.2 Compatibility, native, 1152×720",
+  "shots": {
+    "sword-court.webp": "上侧剑坪，回澜剑命中，山石挡住退路",
+    "pine-courtyard.webp": "松院冲阵，实际锁格",
+    "stone-bridge.webp": "石桥免费护送，首次棍击药篓",
+    "bamboo-path.webp": "竹径守篓，第一拍木人沿山石落脚"
+  },
+  "assets_sha256": {
+    "assets/art/battlefield_cover/sword-court.webp": "58185f161dcf63d3d4ea21ebfb59dd59058b38c4ee05519d01436acc51720506",
+    "assets/art/battlefield_cover/pine-courtyard.webp": "394f097ff2697bb309b5ecbeef5ad7dc4c22a017fd6e10033b1822b7de66d340",
+    "assets/art/battlefield_cover/stone-bridge.webp": "1682ab06dcbd5a0c2958fe1bf1c886f24d3185b0d1ec4cf01831299bdb51c416",
+    "assets/art/battlefield_cover/bamboo-path.webp": "3627ba5a750680eed511431252352b3ef48117ea7e98c944f677fb8d7a83f74e"
+  },
+  "source_sha256": {
+    "scenes/demos/cultivation_engine_v245_sword_court_ground.tscn": "e5b858d064050e3d1e8b0fb10f5b2d95b77f8fd510a13d303c5c18e1684cae10",
+    "tools/capture_battlefield_cover.gd": "f83cf8c84c6ebdefd01b76a26e6c4ed02bbda889437e93e32c4068b0897883f3",
+    "scripts/formation_skirmish/formation_skirmish_stage.gd": "9e82d04fa15deae7514fb070ed75b393be198fcaa313deb2675a5bfcf5922fb6",
+    "scripts/formation_skirmish/sword_court_ground_stage.gd": "12b36adad3619fe10c3eb4f6f6bb62793f878f749702a032a2d1a9c166f29726",
+    "scripts/formation_skirmish/courtyard_ground_stage.gd": "c82b5273970affac912f6e17ad7d16e18f15c2ed9c839366c878efd4e57e2e78",
+    "scripts/formation_skirmish/bridge_ground_stage.gd": "011b8495729865ff4f6107068d77246f072c7e8ee9f4b03ef90f40449dd03b03",
+    "scripts/formation_skirmish/bamboo_footpath_stage.gd": "df22aabfba6f7ed279545b4df45454c14de4047d15358f4d7b8e79fd8d62f161"
+  }
+}

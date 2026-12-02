@@ -1,0 +1,1278 @@
+{
+  "talk_mentor": {
+    "label": "听师父说两句",
+    "description": "免费开始请教；是否坐下调息及其精力、时间花费由对话选择决定。",
+    "scenes": [
+      "tingyu_corridor"
+    ],
+    "menu": true,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "mentor_lesson_heard": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "mentor_tip",
+    "target_scene": "",
+    "result": "你走近叶知闲，听他讲起方才那一剑。",
+    "character": "mentor_zhixian"
+  },
+  "claim_mentor_lesson": {
+    "label": "随师父调息",
+    "description": "选择坐下听雨调息，消耗8精力、推进1时辰、理解+1；下一套剑法可验证一次+6修为。",
+    "scenes": [
+      "tingyu_corridor"
+    ],
+    "menu": false,
+    "duration": 1,
+    "costs": {
+      "energy": 8
+    },
+    "gains": {
+      "understanding": 1
+    },
+    "conditions": {
+      "stats_gte": {
+        "energy": 8
+      },
+      "flags": {
+        "mentor_lesson_accepted": false
+      }
+    },
+    "set_flags": {
+      "breathing_hint": true,
+      "mentor_lesson_accepted": true
+    },
+    "once_key": "mentor_lesson_accepted",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "你随师父听雨调息了一时辰，理解有所加深；下一套剑法将额外提升6点修为。",
+    "character": ""
+  },
+  "go_to_mountain": {
+    "label": "前往后山",
+    "description": "听完师父的点拨后，沿廊阶前往后山练剑。",
+    "scenes": [
+      "tingyu_corridor"
+    ],
+    "menu": true,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "mentor_lesson_heard": true
+      }
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "back_mountain",
+    "result": "你沿石阶来到后山。",
+    "character": ""
+  },
+  "go_to_town": {
+    "label": "下山进城",
+    "description": "沿山路前往集镇；花1时辰，不扣精力。返山另花1时辰。",
+    "scenes": [
+      "tingyu_corridor"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {
+      "town_visited": true
+    },
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "shanxia_town",
+    "result": "你沿石阶下山，走过石桥，来到集镇街口。路上花了一时辰。",
+    "character": ""
+  },
+  "return_to_corridor": {
+    "label": "回到听雨廊",
+    "description": "沿山路返回廊下向师父复命。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "tingyu_corridor",
+    "result": "你回到听雨廊。",
+    "character": ""
+  },
+  "rest_practice": {
+    "label": "歇息片刻",
+    "description": "停下调息，恢复34点精力并推进一时辰；反复歇息会按六时辰时钟自然跨日。",
+    "scenes": [
+      "tingyu_corridor",
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {
+      "energy": 34
+    },
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "你安静歇息了一会儿，精力有所恢复；时辰照常前行。"
+  },
+  "begin_sparring": {
+    "label": "后山试剑",
+    "description": "与沈听岚守住药篓两回合。演练与收场共一时辰。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "与沈听岚并肩登上剑坪。",
+    "character": ""
+  },
+  "begin_mountain_duel": {
+    "label": "与听岚切磋",
+    "description": "四回合内让听岚收剑。切磋与收场共一时辰，取胜得六点剑术。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "mountain_duel_won",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "江砚秋与沈听岚各站到剑坪一端。",
+    "character": ""
+  },
+  "mountain_duel_pass": {
+    "label": "剑坪切磋 · 得胜",
+    "description": "记下首次取胜。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {
+      "sword": 6
+    },
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "mountain_duel_won",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "沈听岚收剑让出半步。两人在剑坪上回走一遍方才出招的步子。",
+    "character": ""
+  },
+  "mountain_duel_close": {
+    "label": "剑坪切磋 · 收剑",
+    "description": "记下本轮切磋。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "江砚秋收剑退回剑坪边。这趟切磋记入札记，改日还可再试。",
+    "character": ""
+  },
+  "drill_with_tinglan": {
+    "label": "与听岚合练",
+    "description": "花一时辰与八点精力，听岚习得换位。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {
+      "energy": 8
+    },
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "companion_swap_learned",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "听岚把一只旧木匣放在剑坪上。两人从匣前交错一步，换过几次位置，直到听岚能稳稳接下对面递来的木剑。她在匣旁划出两道脚印，记下了换位的步子。",
+    "character": "disciple_tinglan",
+    "show_count": true
+  },
+  "pine_wind": {
+    "label": "松风剑",
+    "description": "提剑下劈，回带平刺，再收回守势。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {
+      "energy": 22
+    },
+    "gains": {
+      "sword": 10
+    },
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {
+      "mentor_practice_finished": true
+    },
+    "once_key": "",
+    "bonuses": [
+      {
+        "flag": "breathing_hint",
+        "gains": {
+          "cultivation": 6
+        },
+        "consume": true
+      }
+    ],
+    "event": "",
+    "target_scene": "",
+    "result": "你练过一遍松风剑。提剑下劈，回带平刺，再收回守势。",
+    "presentation": {
+      "motion": "jiang_sword",
+      "clip": "songfeng"
+    },
+    "show_count": true
+  },
+  "listening_rain": {
+    "label": "穿云剑",
+    "description": "前送重心，连续直刺，抽剑回到身前。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {
+      "energy": 22
+    },
+    "gains": {
+      "sword": 10
+    },
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {
+      "mentor_practice_finished": true
+    },
+    "once_key": "",
+    "bonuses": [
+      {
+        "flag": "breathing_hint",
+        "gains": {
+          "cultivation": 6
+        },
+        "consume": true
+      }
+    ],
+    "event": "",
+    "target_scene": "",
+    "result": "你练过一遍穿云剑。前送重心，连续直刺，抽剑回到身前。",
+    "presentation": {
+      "motion": "jiang_sword",
+      "clip": "chuanyun"
+    },
+    "show_count": true
+  },
+  "returning_tide": {
+    "label": "回澜剑",
+    "description": "横抹开路，换锋反斩，稳稳收势。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {
+      "energy": 22
+    },
+    "gains": {
+      "sword": 10
+    },
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {
+      "mentor_practice_finished": true
+    },
+    "once_key": "",
+    "bonuses": [
+      {
+        "flag": "breathing_hint",
+        "gains": {
+          "cultivation": 6
+        },
+        "consume": true
+      }
+    ],
+    "event": "",
+    "target_scene": "",
+    "result": "你练过一遍回澜剑。横抹开路，换锋反斩，稳稳收势。",
+    "presentation": {
+      "motion": "jiang_sword",
+      "clip": "huilan"
+    },
+    "show_count": true
+  },
+  "rising_peak": {
+    "label": "挑月剑",
+    "description": "低扫卸势，顺势上挑，收剑回位。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {
+      "energy": 22
+    },
+    "gains": {
+      "sword": 10
+    },
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {
+      "mentor_practice_finished": true
+    },
+    "once_key": "",
+    "bonuses": [
+      {
+        "flag": "breathing_hint",
+        "gains": {
+          "cultivation": 6
+        },
+        "consume": true
+      }
+    ],
+    "event": "",
+    "target_scene": "",
+    "result": "你练过一遍挑月剑。低扫卸势，顺势上挑，收剑回位。",
+    "presentation": {
+      "motion": "jiang_sword",
+      "clip": "tiaoyue"
+    },
+    "show_count": true
+  },
+  "swift_swallow": {
+    "label": "斜影剑",
+    "description": "斜劈换锋，反撩再斩，最后回到守势。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {
+      "energy": 22
+    },
+    "gains": {
+      "sword": 10
+    },
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {
+      "mentor_practice_finished": true
+    },
+    "once_key": "",
+    "bonuses": [
+      {
+        "flag": "breathing_hint",
+        "gains": {
+          "cultivation": 6
+        },
+        "consume": true
+      }
+    ],
+    "event": "",
+    "target_scene": "",
+    "result": "你练过一遍斜影剑。斜劈换锋，反撩再斩，最后回到守势。",
+    "presentation": {
+      "motion": "jiang_sword",
+      "clip": "xieying"
+    },
+    "show_count": true
+  },
+  "report_practice": {
+    "label": "回廊复命",
+    "description": "练过一套剑法后，回听雨廊向师父报告体会。",
+    "scenes": [
+      "tingyu_corridor"
+    ],
+    "menu": true,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "mentor_practice_finished": true,
+        "mentor_reported": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "mentor_practice_report",
+    "target_scene": "",
+    "result": "你回到听雨廊，向师父回报练剑经过。",
+    "character": "mentor_zhixian"
+  },
+  "return_from_town": {
+    "label": "返山回廊",
+    "description": "循原路返回听雨廊；花1时辰，不扣精力。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {
+      "town_returned": true
+    },
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "tingyu_corridor",
+    "result": "你沿山路回到听雨廊。往返经历已记在札记中，原来的修行与师父的点拨仍在。",
+    "character": ""
+  },
+  "greet_tea_seller": {
+    "label": "问候茶摊掌柜",
+    "description": "走近后免费查看；不推进时辰，不扣精力。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {
+      "town_tea_greeted": true,
+      "town_observed": true
+    },
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "茶摊掌柜向你点头。你在柜前问过了返山方向；下回路过，他便认得这身蓝衣。",
+    "character": ""
+  },
+  "greet_tea_seller_again": {
+    "label": "再到茶摊",
+    "description": "走近后免费查看；不推进时辰，不扣精力。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "掌柜认出你，朝山路指了指。先前的一声问候，他还记得。",
+    "character": ""
+  },
+  "read_street_sign": {
+    "label": "查看街口木牌",
+    "description": "走近后免费查看；不推进时辰，不扣精力。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {
+      "town_sign_read": true,
+      "town_observed": true
+    },
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "木牌上画着返山的石阶与街边茶摊。绕过中间的摊棚，左前方的山路便通往听雨廊。\n货牌还有一行小字：首日午时收簿。双绳一匾入柜，单绳一匾留待行商领回。",
+    "character": ""
+  },
+  "meet_he_shouchuan": {
+    "label": "拜会行栈掌柜 · 何守川",
+    "description": "走近后查看街坊见闻。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "行栈掌柜 · 何守川把一双干草鞋搁在石阶边，留给刚从山路下来的客人。",
+    "character": "he_shouchuan"
+  },
+  "meet_luo_songnian": {
+    "label": "拜会药材行商 · 罗松年",
+    "description": "走近后查看街坊见闻。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {
+      "herb_basket_seen": true
+    },
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "罗松年翻起竹匾给你看。两匾从上面看很像，贴着匾脚的绳结却一个扎了两道，一个只扎了一道。",
+    "character": "luo_songnian"
+  },
+  "meet_liu_zhiheng": {
+    "label": "拜会书铺抄书人 · 柳知衡",
+    "description": "走近后查看街坊见闻。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "柳知衡已将两张存根夹回号簿。案边留着你们整理的那一页，随时可在江湖志的书铺页翻看。",
+    "character": "liu_zhiheng"
+  },
+  "meet_zhou_xiaoman": {
+    "label": "拜会递信少年 · 周小满",
+    "description": "走近后查看街坊见闻。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "递信少年 · 周小满把两封信掖进衣襟，沿着门牌挨家数过去，嘴里默念着姓氏。",
+    "character": "zhou_xiaoman"
+  },
+  "meet_su_ahe": {
+    "label": "拜会药铺学徒 · 苏阿禾",
+    "description": "走近后查看街坊见闻。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "苏阿禾把验货簿放回柜上。这一趟的验货已经收簿，街坊仍在街口忙自己的事。",
+    "character": "su_ahe"
+  },
+  "open_herb_delivery": {
+    "label": "午时验货",
+    "description": "午时验货",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "herb_delivery",
+    "target_scene": "",
+    "result": "药铺柜前并着两面竹匾，苏阿禾把验货簿推到桌沿。",
+    "character": ""
+  },
+  "herb_delivery_review": {
+    "label": "逐匾复核",
+    "description": "逐匾复核",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "herb_delivery_done",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "你陪苏阿禾逐匾复核，验过的货入柜，另一匾留在门边，等罗松年来取。",
+    "character": ""
+  },
+  "herb_delivery_sort": {
+    "label": "按记号分装",
+    "description": "按记号分装",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {
+        "understanding": 1
+      },
+      "flags": {
+        "town_sign_read": true,
+        "herb_basket_seen": true
+      }
+    },
+    "set_flags": {
+      "herb_delivery_sorted": true
+    },
+    "once_key": "herb_delivery_done",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "你按货牌核对匾脚的两道绳与一道绳。苏阿禾将一匾收入柜里，另一匾当面交还罗松年。",
+    "character": ""
+  },
+  "sparring_pass": {
+    "label": "演练告成",
+    "description": "记录一次守篓结果。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {},
+    "set_flags": {
+      "sparring_passed": true
+    },
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "两人收剑。药篓安稳留在剑坪上。",
+    "character": ""
+  },
+  "sparring_close": {
+    "label": "收剑离场",
+    "description": "结束本次演练。",
+    "scenes": [
+      "back_mountain"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "两人收剑退到剑坪边，可以再试一次。",
+    "character": ""
+  },
+  "read_bridge_post": {
+    "label": "查看交运木牌",
+    "description": "查看药篓交运条件。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "桥头的交运木牌钉着当天的号序。验过的药篓从这里交运，护送要花一时辰。",
+    "character": ""
+  },
+  "begin_escort": {
+    "label": "护药上桥",
+    "description": "守住药篓直至交割，花一时辰。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "herb_delivery_done": true,
+        "escort_resolved": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "两人提上药篓，走到桥边。",
+    "character": ""
+  },
+  "escort_pass": {
+    "label": "护药交割",
+    "description": "记录这趟护送。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "herb_delivery_done": true,
+        "escort_resolved": false
+      }
+    },
+    "set_flags": {
+      "escort_delivered": true
+    },
+    "once_key": "escort_resolved",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "桥对岸的人接过药篓，交回一枚木签。两人带着交割凭据回到街口。",
+    "character": ""
+  },
+  "escort_close": {
+    "label": "交割暂缓",
+    "description": "记录撤回街口。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "herb_delivery_done": true,
+        "escort_resolved": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "escort_resolved",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "这趟交割暂缓。两人撤回街口，苏阿禾在交运簿上留了一道待补的横线。",
+    "character": ""
+  },
+  "escort_report_pass": {
+    "label": "向师父复命",
+    "description": "呈上交运木签，免费。",
+    "scenes": [
+      "tingyu_corridor"
+    ],
+    "menu": true,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "escort_resolved": true,
+        "escort_delivered": true
+      }
+    },
+    "set_flags": {},
+    "once_key": "escort_reported",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "江砚秋交上桥头木签，把药篓的位置与两人如何守桥记进廊下的簿册。叶知闲将木签收进书匣。",
+    "character": ""
+  },
+  "escort_report_close": {
+    "label": "向师父复命",
+    "description": "记下这趟撤回，免费。",
+    "scenes": [
+      "tingyu_corridor"
+    ],
+    "menu": true,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "escort_resolved": true,
+        "escort_delivered": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "escort_reported",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "江砚秋如实记下撤回的缘由。叶知闲把簿册翻到山路图旁，留出一页给下一趟的护送安排。",
+    "character": ""
+  },
+  "begin_escort_relay": {
+    "label": "补运上桥",
+    "description": "守住轻篓直到交割，花一时辰。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "herb_delivery_done": true,
+        "escort_resolved": true,
+        "escort_delivered": false,
+        "escort_reported": true,
+        "escort_relay_resolved": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "药铺换了轻篓。听岚先走到桥心前，一人截势，一人照应药篓。",
+    "character": ""
+  },
+  "escort_relay_pass": {
+    "label": "补运交清",
+    "description": "补记这次交割。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "herb_delivery_done": true,
+        "escort_resolved": true,
+        "escort_delivered": false,
+        "escort_reported": true,
+        "escort_relay_resolved": false
+      }
+    },
+    "set_flags": {
+      "escort_relay_delivered": true
+    },
+    "once_key": "escort_relay_resolved",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "轻篓在对岸交清。苏阿禾补上交运簿缺的一行，把两趟日期并在一处。",
+    "character": ""
+  },
+  "escort_relay_close": {
+    "label": "转交行栈",
+    "description": "记录改走官道。",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": true,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "herb_delivery_done": true,
+        "escort_resolved": true,
+        "escort_delivered": false,
+        "escort_reported": true,
+        "escort_relay_resolved": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "escort_relay_resolved",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "两人带着剩药撤回。苏阿禾把这批药交给行栈沿官道送，交运簿上留着两次出发的日期。",
+    "character": ""
+  },
+  "escort_relay_report_pass": {
+    "label": "补记护药结果",
+    "description": "记下这趟补运，免费。",
+    "scenes": [
+      "tingyu_corridor"
+    ],
+    "menu": true,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "escort_relay_resolved": true,
+        "escort_relay_delivered": true
+      }
+    },
+    "set_flags": {},
+    "once_key": "escort_relay_reported",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "江砚秋把补运的木签夹在原先的撤回记录旁，叶知闲把两张记录一同收进书匣。",
+    "character": ""
+  },
+  "escort_relay_report_close": {
+    "label": "补记护药结果",
+    "description": "记下这趟补运，免费。",
+    "scenes": [
+      "tingyu_corridor"
+    ],
+    "menu": true,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "escort_relay_resolved": true,
+        "escort_relay_delivered": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "escort_relay_reported",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "江砚秋记下两次桥上的情形，又将行栈走的官道添到山路图上。",
+    "character": ""
+  },
+  "open_bookstall_notes": {
+    "label": "书铺校记",
+    "description": "书铺校记",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "bookstall_notes",
+    "target_scene": "",
+    "result": "柳知衡用鹅卵石压住卷起的纸角。抄页只剩一句待校：货船由西往东。\n荷字三号 · 辰时，船户在东岸取货。\n荷字三号 · 巳时，货主在西岸签收。",
+    "character": "liu_zhiheng"
+  },
+  "bookstall_correct": {
+    "label": "校订渡簿",
+    "description": "校订渡簿",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 1,
+    "costs": {},
+    "gains": {
+      "understanding": 2
+    },
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "bookstall_studied",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "你将两张同号存根按辰、巳叠齐，改成由东往西。柳知衡在抄页旁留下原件的字号，日后仍可复核。",
+    "character": "liu_zhiheng"
+  },
+  "bookstall_copy": {
+    "label": "逐条抄录",
+    "description": "逐条抄录",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 2,
+    "costs": {},
+    "gains": {
+      "understanding": 1
+    },
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "bookstall_studied",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "你将取货、签收和同一个字号逐条誊在页边。柳知衡把末页按时辰重新排好，留下两张小签供查。",
+    "character": "liu_zhiheng"
+  },
+  "bookstall_mistake": {
+    "label": "校订待复核",
+    "description": "校订待复核",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 1,
+    "costs": {},
+    "gains": {},
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "柳知衡把两张原件摆回案边。取货早于签收，方才写的方向仍要改。你用去了一时辰，抄页还可以重校。",
+    "character": "liu_zhiheng"
+  },
+  "read_escort_hold": {
+    "label": "待补一联",
+    "description": "待补一联",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "flags": {
+        "escort_resolved": true,
+        "escort_delivered": false,
+        "escort_relay_resolved": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "柜上只压着出库的一联，签收处空着。苏阿禾在交运簿另留了待补的一行。",
+    "character": "su_ahe"
+  },
+  "open_bridge_handoff": {
+    "label": "石桥签收回条",
+    "description": "石桥签收回条",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "flags": {
+        "escort_delivered": true
+      }
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "bridge_handoff_receipt",
+    "target_scene": "",
+    "result": "出库联 · 山下药铺发出药篓，附号签。\n签收联 · 对岸验签收篓，木签随返程交回。",
+    "character": "su_ahe"
+  },
+  "open_relay_handoff": {
+    "label": "石桥签收回条",
+    "description": "石桥签收回条",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "flags": {
+        "escort_relay_resolved": true,
+        "escort_relay_delivered": true
+      }
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "bridge_handoff_receipt",
+    "target_scene": "",
+    "result": "出库联 · 山下药铺发出药篓，附号签。\n签收联 · 对岸验签收篓，木签随返程交回。",
+    "character": "su_ahe"
+  },
+  "open_road_handoff": {
+    "label": "官道转递回条",
+    "description": "官道转递回条",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "flags": {
+        "escort_relay_resolved": true,
+        "escort_relay_delivered": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "road_handoff_receipt",
+    "target_scene": "",
+    "result": "转递联 · 行栈已接篓，登记接手人，改走官道。\n签收联 · 暂空，待收货处签收后补回。",
+    "character": "su_ahe"
+  },
+  "copy_handoff_receipt": {
+    "label": "校录药铺回条",
+    "description": "校录药铺回条",
+    "scenes": [
+      "shanxia_town"
+    ],
+    "menu": false,
+    "duration": 1,
+    "costs": {},
+    "gains": {
+      "understanding": 2
+    },
+    "conditions": {},
+    "set_flags": {},
+    "once_key": "handoff_copied",
+    "bonuses": [],
+    "event": "",
+    "target_scene": "",
+    "result": "江砚秋按出库、转递和签收分栏重抄，把已经落印的和仍待填写的分开记下。",
+    "character": "su_ahe"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "purpose": "Original Back Mountain wooden tactical figures and barricade",
+  "author": "Shu project with ChatGPT built-in ImageGen",
+  "provider": "codex-imagegen",
+  "model": null,
+  "license": "Original Shu candidate. No external or commercial artwork supplied as input.",
+  "status": "local playtest candidate",
+  "prompt": "art/prompts/back-mountain-combat-tokens.txt",
+  "sheet_size": [
+    1254,
+    1254
+  ],
+  "anchor": "Normalized horizontal offset from the left edge of the alpha-padded region. Ground contact at the padded lower edge.",
+  "sprites": {
+    "ram": {
+      "asset": "res://assets/art/back_mountain_battle/wooden-tokens.png",
+      "region": [
+        134,
+        82,
+        425,
+        499
+      ],
+      "anchor_x": 0.5,
+      "sha256": "8e13cd9cd095676cf981288b2d4b493489a3b60359f544e549fdf679fb971c94"
+    },
+    "sweep": {
+      "asset": "res://assets/art/back_mountain_battle/wooden-tokens.png",
+      "region": [
+        706,
+        61,
+        496,
+        521
+      ],
+      "anchor_x": 0.34,
+      "sha256": "8e13cd9cd095676cf981288b2d4b493489a3b60359f544e549fdf679fb971c94"
+    },
+    "north_dummy": {
+      "asset": "res://assets/art/back_mountain_battle/wooden-tokens.png",
+      "region": [
+        198,
+        652,
+        242,
+        544
+      ],
+      "anchor_x": 0.5,
+      "sha256": "8e13cd9cd095676cf981288b2d4b493489a3b60359f544e549fdf679fb971c94"
+    },
+    "pine_gate": {
+      "asset": "res://assets/art/back_mountain_battle/wooden-tokens.png",
+      "region": [
+        699,
+        791,
+        470,
+        364
+      ],
+      "anchor_x": 0.5,
+      "sha256": "8e13cd9cd095676cf981288b2d4b493489a3b60359f544e549fdf679fb971c94"
+    },
+    "center_dummy": {
+      "asset": "res://assets/art/back_mountain_battle/wooden-tokens.png",
+      "region": [
+        134,
+        82,
+        425,
+        499
+      ],
+      "anchor_x": 0.5,
+      "sha256": "8e13cd9cd095676cf981288b2d4b493489a3b60359f544e549fdf679fb971c94"
+    },
+    "south_dummy": {
+      "asset": "res://assets/art/back_mountain_battle/wooden-tokens.png",
+      "region": [
+        706,
+        61,
+        496,
+        521
+      ],
+      "anchor_x": 0.34,
+      "sha256": "8e13cd9cd095676cf981288b2d4b493489a3b60359f544e549fdf679fb971c94"
+    }
+  },
+  "reused_profiles": [
+    "assets/art/back_mountain_training/source.json",
+    "assets/art/shanxia_stone_bridge/token-source.json"
+  ]
+}

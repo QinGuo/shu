@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v184_duel_opening_orders.tscn" id="1"]
+
+[node name="CultivationEngineV185WoodenSweepRetry" instance=ExtResource("1")]
+edition_label = "v0.4.171 · 斜影复阵"
+wooden_sweep_retry = true

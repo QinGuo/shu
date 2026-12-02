@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v171_bridge_receipt.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/formation_skirmish/bridge_river_stage.gd" id="2"]
+
+[node name="CultivationEngineV172BridgeRiver" instance=ExtResource("1")]
+edition_label = "v0.4.158 · 石桥两岸"
+bridge_stage = ExtResource("2")

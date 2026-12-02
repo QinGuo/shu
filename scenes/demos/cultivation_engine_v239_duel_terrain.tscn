@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v238_duel_arrival.tscn" id="1"]
+
+[node name="CultivationEngineV239DuelTerrain" instance=ExtResource("1")]
+edition_label = "v0.4.225 · 剑坪辨石"
+duel_terrain_readout = true

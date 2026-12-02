@@ -1,0 +1,43 @@
+{
+  "asset_version": "1",
+  "character_author": "Original Shu character and costume meshes by Codex",
+  "motion_author": "CMU Graphics Lab, subject 02, 02_09",
+  "motion_license": "assets/art/sword_jiang/CMU-DATA-LICENSE.txt",
+  "source_model": {
+    "path": "assets/art/sword_jiang_legacy/study.glb",
+    "sha256": "129dec9f7dafef413c1d03c8971bb45e853ab86258746c2c07dbd5b570e8c682"
+  },
+  "source_model_receipt": "assets/data/sword_jiang_legacy/study.json",
+  "original_art": {
+    "path": "assets/art/v2/jiang-yanqiu-v2.png",
+    "sha256": "e783171f4dd888be02683412ec401909623afa4a19e8e06e402e0afe654bfaa5"
+  },
+  "rebuild": "python3 tools/sword_jiang/derive_battle_costume.py",
+  "garment_vertex_colors": {
+    "Jiang_Garment_ivory": 910,
+    "Jiang_Garment_ivory_light": 644,
+    "Jiang_Garment_ivory_shadow": 1536
+  },
+  "linear_multipliers": {
+    "robe": [
+      0.2,
+      0.37,
+      0.72
+    ],
+    "seams": [
+      0.41,
+      0.64,
+      0.89
+    ],
+    "hair": [
+      0.5,
+      0.55,
+      0.62,
+      1.0
+    ]
+  },
+  "output": {
+    "path": "assets/art/jiang_battle_costume/study.glb",
+    "sha256": "66fad7b0b3bcdec5e3c17851512bbcfbdff156587d9153f51c43c26220e62d62"
+  }
+}

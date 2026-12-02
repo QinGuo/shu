@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v195_bridge_packing.tscn" id="1"]
+
+[node name="CultivationEngineV196BridgeReportStudy" instance=ExtResource("1")]
+edition_label = "v0.4.182 · 石桥原阵复演"
+bridge_report_rehearsal = true

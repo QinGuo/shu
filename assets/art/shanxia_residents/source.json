@@ -1,0 +1,87 @@
+{
+  "source": "https://home.lab/game-asset-manager/",
+  "source_project": "海疆",
+  "author": "资产库《海疆》制作记录，目录未列出个人署名。",
+  "usage": "依用户 2026-11-26 的请求，将选定角色造型适配到《蜀》的本机试玩。角色条目未登记独立许可。",
+  "production": "Godot 4.7.2 Compatibility；固定待机取姿、正交透明渲染、按 alpha 包围盒裁切。",
+  "tool": "tools/render_town_residents.gd",
+  "models": [
+    {
+      "character": "he_shouchuan",
+      "asset_id": "zheng-zhilong",
+      "version": "1.0.0",
+      "original_name": "郑芝龙",
+      "model_path": "runtime/zheng-zhilong.glb",
+      "model_sha256": "322ffc6a15b7821834ecbb7fb835ab4157da24e77245dd4fc5ccc445d4a38adb",
+      "provider": "腾讯混元3D创作台",
+      "generation_model": "V3.1",
+      "texture": "res://assets/art/shanxia_residents/he_shouchuan.png",
+      "texture_sha256": "8c505dce2ff420bc38c100b0b86a8c7777e960e2f8cf012062ff816526831e13"
+    },
+    {
+      "character": "luo_songnian",
+      "asset_id": "zheng-chenggong",
+      "version": "1.0.0",
+      "original_name": "郑成功",
+      "model_path": "runtime/zheng-chenggong.glb",
+      "model_sha256": "44dfd8e012c07c837109f068d41462bebe4975ec1384bcf66945c1cce71a978b",
+      "provider": "腾讯混元3D创作台",
+      "generation_model": "V3.1",
+      "texture": "res://assets/art/shanxia_residents/luo_songnian.png",
+      "texture_sha256": "defa343cb67b3823cb0a2f5b310a72a2b3e77e06e360fd00c5f8365220edb6b6"
+    },
+    {
+      "character": "liu_zhiheng",
+      "asset_id": "zheng-jing",
+      "version": "1.0.0",
+      "original_name": "郑经",
+      "model_path": "runtime/zheng-jing.glb",
+      "model_sha256": "8bf0303a3571a375f896d425ee003d9ae80ee3664232358d7343758ae996cec7",
+      "provider": "腾讯混元3D创作台",
+      "generation_model": "V3.1",
+      "texture": "res://assets/art/shanxia_residents/liu_zhiheng.png",
+      "texture_sha256": "4a4c4435ce24b6f43d773306f17743022fff1b455eece7634130a7347c86bacb"
+    },
+    {
+      "character": "zhou_xiaoman",
+      "asset_id": "zheng-sen",
+      "version": "1.0.0",
+      "original_name": "少年郑森",
+      "model_path": "runtime/zheng-sen.glb",
+      "model_sha256": "714e50fe4d52daad7eeb51133af2dad3c7ef1b04155f41060d7e86535f3f9692",
+      "provider": "腾讯混元3D创作台",
+      "generation_model": "V3.1",
+      "texture": "res://assets/art/shanxia_residents/zhou_xiaoman.png",
+      "texture_sha256": "c30759a62c31c628486f5f7561d16642c8971e72610c45ab44f5a0550f424fcb"
+    },
+    {
+      "character": "su_ahe",
+      "asset_id": "zheng-keshuang",
+      "version": "1.0.0",
+      "original_name": "郑克塽",
+      "model_path": "runtime/zheng-keshuang.glb",
+      "model_sha256": "f14d45678f1aadb8f8ece32da8e7063e112725e96a4903fd47357f5fc77aa5b4",
+      "provider": "腾讯混元3D创作台",
+      "generation_model": "V3.1",
+      "texture": "res://assets/art/shanxia_residents/su_ahe.png",
+      "texture_sha256": "49e82713cd2bf0f148e2463ffbf01bc339930ca22353e7c4eb2ba5b36f37f1c9"
+    }
+  ],
+  "pose_source": {
+    "asset_id": "zheng-family-motion",
+    "version": "1.0.1",
+    "idle_reference": "Quaternius Idle；资产包附 Quaternius-License.txt，CC0 1.0。",
+    "files": {
+      "runtime/godot/animations/deck_basics.tres": "cd52af010369d36f395e554bd134d95120659533ed5cf91ee41e18818d3cf8cc",
+      "runtime/godot/animations/hero_relaxed_jog.tres": "0b6e0d0074cceb16e2c2d0aa806eb1d1998e7f4879450cc90f813decf887792e",
+      "runtime/godot/cast.json": "1b76650ba2d35e90e30cbfc9df1f6c4a1360e0caac15fddc6cf0dce415320a8a",
+      "runtime/godot/motion_actor.gd": "5f48bd019fc7b6e7c7cb392fbbc4c429196a9a8c483e92c35948a61a2bb976da",
+      "runtime/godot/palm_bind.json": "e168c63d88e5af57cb008d41000c957e201a2c6280456eac36d4a673d8caf367",
+      "runtime/godot/robe_surface.gdshader": "e30b3faeab8c540794252b81a925925e0a3198d3f7358a1431840192b544d3f3",
+      "runtime/godot/sole_offsets.json": "3100886f007ca0515031d06d9fdd19bf57b2a996b595d63025353cc8dca0097d",
+      "runtime/godot/source/family_gait.gd": "9aba8b3d4786fb61fb9a4d1db11e7ac0d40ef31d11602664d12bdbf1fdf869bf",
+      "runtime/godot/source/robe_motion.gd": "6072b81ce6f958764d69dfc9c2fde6fb35a59a839174fe005eb87d0974830c49",
+      "runtime/godot/source/studio_pose.gd": "e4dc901ee0fd792876afa477a524aeffa47a014aeb451e1d1cc7e9187a435b29"
+    }
+  }
+}

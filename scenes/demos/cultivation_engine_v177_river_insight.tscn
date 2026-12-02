@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v176_morning_footwork.tscn" id="1"]
+
+[node name="CultivationEngineV177RiverInsight" instance=ExtResource("1")]
+edition_label = "v0.4.163 · 北巷识势"
+river_tag_tradeoff = true
+river_tag_receipt_routes = true
+trial_intent_cue = true

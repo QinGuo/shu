@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v197_courtyard_overview.tscn" id="1"]
+
+[node name="CultivationEngineV198CourtyardChargeTrace" instance=ExtResource("1")]
+edition_label = "v0.4.184 · 木轮来势"
+wooden_charge_trace = true

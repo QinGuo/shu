@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v185_wooden_sweep_retry.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/formation_skirmish/practice_cover_mode_view.gd" id="2"]
+
+[node name="CultivationEngineV186PracticeCover" instance=ExtResource("1")]
+script = ExtResource("2")
+edition_label = "v0.4.172 · 封面演练"

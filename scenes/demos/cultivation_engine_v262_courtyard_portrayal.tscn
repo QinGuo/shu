@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v261_trial_return_debrief.tscn" id="1"]
+
+[node name="CultivationEngineV262CourtyardPortrayal" instance=ExtResource("1")]
+edition_label = "v0.4.248 · 松院临阵"
+wooden_courtyard_portrayal = true

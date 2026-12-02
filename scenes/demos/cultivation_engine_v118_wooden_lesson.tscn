@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v117_wooden_charge.tscn" id="1"]
+
+[node name="CultivationEngineV118WoodenLesson" instance=ExtResource("1")]
+edition_label = "v0.4.104"
+wooden_learning_review = true

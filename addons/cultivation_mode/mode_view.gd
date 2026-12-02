@@ -75,7 +75,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	focus_mode = Control.FOCUS_NONE
 	_loader = PackLoaderScript.new()
-	_store = SaveStoreScript.new()
+	_store = _create_save_store()
 	_store.set("base_dir", save_base_dir)
 	_voice_player = VoicePlayerScript.new() as Node
 	_voice_player.name = "CultivationVoicePlayer"
@@ -154,8 +154,8 @@ func _close_popover_if_unchanged(popover_instance_id: int) -> void:
 func audit_snapshot() -> Dictionary:
 	var rects: Dictionary = {}
 	for control_name in _control_registry.keys():
-		var control: Control = _control_registry[control_name] as Control
-		if is_instance_valid(control) and control.is_visible_in_tree():
+		var control: Variant = _control_registry[control_name]
+		if is_instance_valid(control) and control is Control and control.is_visible_in_tree():
 			rects[str(control_name)] = control.get_global_rect()
 	if rects.has("SwitchPackButton"):
 		rects["LibraryButton"] = rects["SwitchPackButton"]
@@ -519,9 +519,11 @@ func _build_header() -> PanelContainer:
 	header.custom_minimum_size.y = 90
 	header.add_theme_stylebox_override("panel", _panel_style(PAPER_LIGHT, BORDER, 8, 1))
 	var content := VBoxContainer.new()
+	content.name = "HeaderPanelContent"
 	content.add_theme_constant_override("separation", 4)
 	header.add_child(content)
 	var top_row := HBoxContainer.new()
+	top_row.name = "HeaderTopRow"
 	top_row.add_theme_constant_override("separation", 10)
 	content.add_child(top_row)
 	var title_column := VBoxContainer.new()
@@ -529,9 +531,9 @@ func _build_header() -> PanelContainer:
 	title_column.add_theme_constant_override("separation", 0)
 	top_row.add_child(title_column)
 	var eyebrow := "养成引擎 %s · 内容库" % edition_label if _view_mode == "library" else ("养成引擎 %s · 物件支线" % edition_label if _is_quest_active() else "养成引擎 %s · 固定场景" % edition_label)
-	title_column.add_child(_make_label(eyebrow, 14, MUTED_INK, false))
+	title_column.add_child(_make_label(eyebrow, 14, MUTED_INK, false, "HeaderContext"))
 	var title_text := "选择一段新旅程" if _view_mode == "library" else _current_title()
-	title_column.add_child(_make_label(title_text, 26, INK, false))
+	title_column.add_child(_make_label(title_text, 26, INK, false, "HeaderTitle"))
 	if _view_mode == "game" and _session != null:
 		var performing := _is_performing()
 		var clock_label := _clock_and_location_text()
@@ -1690,7 +1692,7 @@ func _build_event_content(parent: VBoxContainer, state: Dictionary) -> void:
 		cancel_button.custom_minimum_size.x = 108
 		controls.add_child(cancel_button)
 	elif node_type == "choice":
-		parent.add_child(_make_label(line, 16, INK, true))
+		_build_choice_prompt(parent, event_view)
 		var choice_row := HBoxContainer.new()
 		choice_row.add_theme_constant_override("separation", 8)
 		parent.add_child(choice_row)
@@ -1705,7 +1707,7 @@ func _build_event_content(parent: VBoxContainer, state: Dictionary) -> void:
 				continue
 			var option: Dictionary = raw_option as Dictionary
 			var option_id := str(option.get("id", ""))
-			var option_label := str(option.get("label", "作出选择"))
+			var option_label := _choice_option_label(option)
 			var enabled := bool(option.get("enabled", false))
 			var reason := str(option.get("reason", ""))
 			var operation_id := _choice_operation_id(run_id, event_id, node_id, sequence, option_id)
@@ -1720,15 +1722,28 @@ func _build_event_content(parent: VBoxContainer, state: Dictionary) -> void:
 			button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			button.tooltip_text = reason
 			choice_row.add_child(button)
-		var cancel_button := _make_button("暂且告退", "DialogCancelButton", Callable(self, "_cancel_event"))
-		cancel_button.custom_minimum_size.x = 112
-		choice_row.add_child(cancel_button)
+		if _show_choice_cancel(event_view):
+			var cancel_button := _make_button("暂且告退", "DialogCancelButton", Callable(self, "_cancel_event"))
+			cancel_button.custom_minimum_size.x = 112
+			choice_row.add_child(cancel_button)
 	else:
 		parent.add_child(_make_label(line if not line.is_empty() else "交谈仍在继续。", 15, INK, true))
 		parent.add_child(_make_button("收起", "DialogCancelButton", Callable(self, "_cancel_event")))
 	var last_result: Dictionary = state.get("last_result", {})
 	if bool(last_result.get("ok", false)):
 		parent.add_child(_make_label("本次行动：%s" % _receipt_summary(last_result), 13, MUTED_INK, true))
+
+
+func _build_choice_prompt(parent: VBoxContainer, event_view: Dictionary) -> void:
+	parent.add_child(_make_label(str(event_view.get("text", "")), 16, INK, true))
+
+
+func _choice_option_label(option: Dictionary) -> String:
+	return str(option.get("label", "作出选择"))
+
+
+func _show_choice_cancel(_event_view: Dictionary) -> bool:
+	return true
 
 
 func _build_result_content(parent: VBoxContainer, state: Dictionary) -> void:
@@ -1760,7 +1775,10 @@ func _build_action_column() -> Control:
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 8)
 	scroll.add_child(list)
-	var available: Array = _session.call("available_actions")
+	var available: Array = _session.call("available_actions", true)
+	var state := _snapshot()
+	var current_day := int(state.day)
+	var ready := str(state.phase) == "ready"
 	if available.is_empty():
 		list.add_child(_make_label("此处暂时没有可执行的行动。", 14, MUTED_INK, true))
 	for raw_action in available:
@@ -1777,12 +1795,15 @@ func _build_action_column() -> Control:
 		action_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		action_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		action_button.custom_minimum_size.y = 72
-		var details := _action_preview_text(action)
-		var count_line := _action_count_text(action_id)
-		if not count_line.is_empty():
-			details += "\n" + count_line
-		action_button.text = "%s\n%s" % [str(action.get("label", "行动")), details]
-		action_button.tooltip_text = str(action.get("reason", action.get("description", "")))
+		var title := str(action.get("label", "行动"))
+		if bool(action.get("show_count", false)):
+			title += " · 累计 %d 次" % int(action.get("count", 0))
+		action_button.text = title
+		if ready:
+			var details := _action_forecast_text(action, current_day) if action.has("forecast") else _action_preview_text(action)
+			action_button.text += "\n" + details
+		var reason := str(action.get("reason", ""))
+		action_button.tooltip_text = reason if not reason.is_empty() else str(action.get("description", ""))
 		list.add_child(action_button)
 	column.add_child(actions_panel)
 	var local_note := _titled_panel("本机进度", "LocalSavePanel")
@@ -2097,15 +2118,16 @@ func _current_scene() -> Dictionary:
 
 
 func _clock_and_location_text() -> String:
-	var pack := _current_pack()
-	var state := _snapshot()
-	var rules: Dictionary = pack.get("rules", {})
+	return "%s · %s" % [_clock_position_text(_snapshot(), true), str(_current_scene().get("label", ""))]
+
+
+func _clock_position_text(position: Dictionary, show_day: bool) -> String:
+	var rules: Dictionary = _current_pack().get("rules", {})
 	var clock: Dictionary = rules.get("clock", {})
 	var slots: Array = clock.get("slots", [])
-	var slot_index := int(state.get("slot", 0))
+	var slot_index := int(position.get("slot", 0))
 	var slot_name := str(slots[slot_index]) if slot_index >= 0 and slot_index < slots.size() else ""
-	var scene: Dictionary = _current_scene()
-	return "第 %s 日 · %s · %s" % [str(state.get("day", 1)), slot_name, str(scene.get("label", ""))]
+	return "第 %s 日 · %s" % [str(position.get("day", 1)), slot_name] if show_day else slot_name
 
 
 func _scene_accent(scene: Dictionary) -> Color:
@@ -2150,13 +2172,22 @@ func _action_preview_text(action: Dictionary) -> String:
 	return " · ".join(parts)
 
 
-func _action_count_text(action_id: String) -> String:
-	var actions: Dictionary = _current_pack().get("actions", {})
-	var action_value: Variant = actions.get(action_id, {})
-	if not action_value is Dictionary or not bool((action_value as Dictionary).get("show_count", false)):
-		return ""
-	var counts: Dictionary = _snapshot().get("counts", {})
-	return "累计 %d 次" % int(counts.get(action_id, 0))
+func _action_forecast_text(action: Dictionary, current_day: int) -> String:
+	var forecast: Dictionary = action.forecast
+	var changes: Dictionary = forecast.stats
+	var lines: Array[String] = []
+	if not changes.is_empty():
+		var parts: Array[String] = []
+		for stat_id: String in changes:
+			var amount := int(changes[stat_id])
+			parts.append("%s%s%d" % [_stat_label(stat_id), "−" if amount < 0 else "+", absi(amount)])
+		lines.append(" · ".join(parts))
+	var duration := int(action.duration)
+	if duration > 0:
+		var end: Dictionary = forecast.time
+		var crosses_day := int(end.day) != current_day
+		lines.append("%d%s · 至%s" % [duration, _clock_unit(), _clock_position_text(end, crosses_day)])
+	return "\n".join(lines) if not lines.is_empty() else str(action.get("description", "可在此场景进行"))
 
 
 func _receipt_summary(receipt: Dictionary) -> String:
@@ -2165,17 +2196,16 @@ func _receipt_summary(receipt: Dictionary) -> String:
 	var parts: Array[String] = []
 	for stat_id in stats.keys():
 		var amount := _number(stats[stat_id])
-		if amount == 0.0:
-			continue
-		parts.append("%s %s%s" % [_stat_label(str(stat_id)), "+" if amount > 0.0 else "−", _format_number(absf(amount))])
+		parts.append("%s %s%s" % [_stat_label(str(stat_id)), "−" if amount < 0.0 else "+", _format_number(absf(amount))])
 	var slots := int(delta.get("slots", 0))
 	if slots > 0:
 		parts.append("%s +%d" % [_clock_unit(), slots])
 	var before: Dictionary = receipt.get("before", {})
 	var after: Dictionary = receipt.get("after", {})
 	if not before.is_empty() and not after.is_empty():
-		if int(before.get("day", 1)) != int(after.get("day", 1)):
-			parts.append("第 %s 日" % str(after.get("day", 1)))
+		if slots > 0:
+			var crosses_day := int(before.get("day", 1)) != int(after.get("day", 1))
+			parts.append("%s至%s" % [_clock_position_text(before, false), _clock_position_text(after, crosses_day)])
 		var before_scene := str(before.get("scene", ""))
 		var after_scene := str(after.get("scene", ""))
 		if not after_scene.is_empty() and before_scene != after_scene:
@@ -2371,9 +2401,10 @@ func _perform_launch(index: int, mode: String) -> void:
 		_render()
 		return
 	_input_busy = true
-	var candidate: RefCounted = SessionScript.new()
+	var pack: Dictionary = entry.get("pack", {})
+	var candidate: RefCounted = _create_session(pack)
 	var launch_message := "新一局已经开始。"
-	var setup: Dictionary = candidate.call("configure", entry.get("pack", {}))
+	var setup: Dictionary = candidate.call("configure", pack)
 	if not bool(setup.get("ok", false)):
 		_input_busy = false
 		_set_status(str(setup.get("reason", "篇章无法开始。")), true)
@@ -2400,6 +2431,14 @@ func _perform_launch(index: int, mode: String) -> void:
 	_input_busy = false
 	_set_status(launch_message)
 	_render()
+
+
+func _create_session(_pack: Dictionary) -> RefCounted:
+	return SessionScript.new()
+
+
+func _create_save_store() -> RefCounted:
+	return SaveStoreScript.new()
 
 
 func _show_library() -> void:

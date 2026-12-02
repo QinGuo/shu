@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "shu_formation_trial",
+  "version": "0.4.8",
+  "title": "蜀·后山破阵",
+  "subtitle": "中路开栅，南面绕行",
+  "description": "赢下剑坪切磋后，与听岚并肩闯过木人阵。",
+  "initial_scene": "tingyu_corridor",
+  "initial_flags": {
+    "mentor_lesson_heard": false,
+    "mentor_lesson_accepted": false,
+    "breathing_hint": false,
+    "mentor_practice_finished": false,
+    "mentor_reported": false,
+    "town_visited": false,
+    "town_returned": false,
+    "town_observed": false,
+    "town_tea_greeted": false,
+    "town_sign_read": false,
+    "herb_basket_seen": false,
+    "herb_delivery_done": false,
+    "herb_delivery_sorted": false,
+    "sparring_passed": false,
+    "escort_resolved": false,
+    "escort_delivered": false,
+    "escort_reported": false,
+    "escort_relay_resolved": false,
+    "escort_relay_delivered": false,
+    "escort_relay_reported": false,
+    "companion_swap_learned": false,
+    "bookstall_studied": false,
+    "mountain_duel_won": false,
+    "handoff_copied": false,
+    "formation_cleared": false
+  },
+  "theme": {
+    "accent": "#397C78",
+    "paper": "#F3EBDD"
+  },
+  "files": {
+    "rules": "rules.json",
+    "characters": "characters.json",
+    "scenes": "scenes.json",
+    "actions": "activities.json",
+    "events": "events.json",
+    "motions": "motions.json",
+    "voices": "voices.json",
+    "walks": "walks.json"
+  },
+  "source_note": "新试阵叙述见 formation_source.json；前序原稿沿用对应来源。",
+  "sparring": {
+    "encounter_sha256": "087f7e30e2a7f6ffec16f40bf3f29231855a9034e71e3fb98ce385fbc182e973"
+  },
+  "bridge_escort": {
+    "encounter_sha256": "0b60c9ef2318d92e3e5f064dd950387c36d233dcc962f957c98adb410fb2b359"
+  },
+  "bridge_relay": {
+    "encounter_sha256": "f90dbb3f8b589039f3b68b3b6d18ab1d9170daea830d1757656ddfd5f3d4964b"
+  },
+  "companion_training": {
+    "actor": "tinglan",
+    "action": "drill_with_tinglan",
+    "skill": {
+      "id": "swap",
+      "label": "换位",
+      "effect": "swap",
+      "description": "与相邻同伴交换位置。听岚本轮每次受击少受三点伤害。",
+      "range": 1,
+      "damage": 0
+    }
+  },
+  "bookstall_notes": {
+    "event": "bookstall_notes"
+  },
+  "mountain_duel": {
+    "encounter_sha256": "3bd20ee40e32e401625fa1f7721571024686dac6910b741dd69b73ff28689e1c"
+  },
+  "delivery_followup": true,
+  "formation_trial": {
+    "encounter_sha256": "7a9af3e110c4dcd7999fd2b655e93001417c84ddf014e26643f779fbfaeaded4"
+  }
+}

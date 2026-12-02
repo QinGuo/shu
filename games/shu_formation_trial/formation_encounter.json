@@ -1,0 +1,198 @@
+{
+  "width": 7,
+  "height": 5,
+  "round_limit": 4,
+  "obstacles": [
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "barricades": [
+    {
+      "id": "pine_gate",
+      "name": "松木栅",
+      "pos": [
+        3,
+        2
+      ],
+      "hp": 6,
+      "max_hp": 6
+    }
+  ],
+  "units": [
+    {
+      "id": "jiang",
+      "name": "江砚秋",
+      "role": "swordsman",
+      "team": "player",
+      "pos": [
+        1,
+        2
+      ],
+      "hp": 16,
+      "max_hp": 16,
+      "move_range": 3,
+      "skills": [
+        "strike",
+        "guard"
+      ]
+    },
+    {
+      "id": "tinglan",
+      "name": "沈听岚",
+      "role": "disciple",
+      "team": "player",
+      "pos": [
+        2,
+        4
+      ],
+      "hp": 14,
+      "max_hp": 14,
+      "move_range": 3,
+      "skills": [
+        "strike",
+        "interrupt",
+        "guard"
+      ]
+    },
+    {
+      "id": "center_dummy",
+      "name": "中阵木人",
+      "role": "dummy",
+      "team": "enemy",
+      "pos": [
+        5,
+        2
+      ],
+      "hp": 10,
+      "max_hp": 10,
+      "move_range": 1,
+      "skills": [],
+      "attack": {
+        "label": "直线扫击",
+        "effect": "line",
+        "damage": 5,
+        "range": 2,
+        "move_range": 0,
+        "target": "nearest_player"
+      }
+    },
+    {
+      "id": "north_dummy",
+      "name": "北阵木人",
+      "role": "dummy",
+      "team": "enemy",
+      "pos": [
+        5,
+        1
+      ],
+      "hp": 6,
+      "max_hp": 6,
+      "move_range": 1,
+      "skills": [],
+      "attack": {
+        "label": "远射",
+        "effect": "shot",
+        "damage": 4,
+        "range": 2,
+        "move_range": 0,
+        "target": "nearest_player"
+      }
+    },
+    {
+      "id": "south_dummy",
+      "name": "南阵木人",
+      "role": "dummy",
+      "team": "enemy",
+      "pos": [
+        5,
+        3
+      ],
+      "hp": 6,
+      "max_hp": 6,
+      "move_range": 1,
+      "skills": [],
+      "attack": {
+        "label": "直线扫击",
+        "effect": "line",
+        "damage": 4,
+        "range": 2,
+        "move_range": 0,
+        "target": "nearest_player"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "strike",
+      "label": "基础剑式",
+      "description": "近身一格，削去木人六点耐久。",
+      "effect": "strike",
+      "range": 1,
+      "damage": 6
+    },
+    {
+      "id": "pierce",
+      "label": "穿云剑",
+      "description": "沿一条直线刺出两格，山石会挡住剑路。",
+      "effect": "pierce",
+      "range": 2,
+      "damage": 4
+    },
+    {
+      "id": "push",
+      "label": "回澜剑",
+      "description": "近身击退木人两格，木人的攻击格会随之改变。",
+      "effect": "push",
+      "range": 1,
+      "damage": 2,
+      "push_distance": 2
+    },
+    {
+      "id": "interrupt",
+      "label": "截势",
+      "description": "打断木人这一回合的进攻。",
+      "effect": "interrupt",
+      "range": 1,
+      "damage": 2
+    },
+    {
+      "id": "guard",
+      "label": "守势",
+      "description": "原地防守，本回合所受伤害减三。",
+      "effect": "guard",
+      "range": 0,
+      "damage": 0
+    }
+  ],
+  "training": {
+    "actor": "jiang",
+    "unlocks": {
+      "pierce": "listening_rain",
+      "push": "returning_tide"
+    }
+  },
+  "presentation": {
+    "title": "后山破阵",
+    "goal": "四回合内让三具木人停下",
+    "win": "木人阵已破",
+    "loss": "木人阵收场",
+    "exit": "暂且收剑",
+    "return": "记入札记",
+    "obstacle": "山石",
+    "open_log": "松木栅挡住中路，基础剑式可破栅，南面也有一条路。四回合内让三具木人停下。",
+    "win_log": "三具木人都停住了。",
+    "defeat_log": "两人都已无力接招，退回木人阵外。",
+    "timeout_log": "四回合已到，余下的木人仍在运转。",
+    "exit_log": "两人收剑退出木人阵。"
+  }
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v222_wooden_winning_pine.tscn" id="1"]
+
+[node name="CultivationEngineV223BambooPine" instance=ExtResource("1")]
+edition_label = "v0.4.209 · 竹径验松风"
+trial_pine_comparison = true

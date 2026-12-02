@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v239_duel_terrain.tscn" id="1"]
+
+[node name="CultivationEngineV240DuelPineFollowup" instance=ExtResource("1")]
+edition_label = "v0.4.226 · 胜后习松风"
+wooden_duel_pine_followup = true

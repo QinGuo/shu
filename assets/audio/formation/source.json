@@ -1,0 +1,49 @@
+{
+  "author": "Shu project with Codex",
+  "license": "Original Shu project effects, generated from the included source",
+  "generator": "tools/render_formation_sfx.py",
+  "version": "0.4.65",
+  "format": "32 kHz, mono, signed 16-bit PCM",
+  "assets": {
+    "step.wav": {
+      "description": "Boot landing on the stone court",
+      "seconds": 0.091,
+      "sha256": "1c4816fde86036185b4bbb5de9be991db5232ef50b9a8fda0e144b13bf71e7a5"
+    },
+    "swing.wav": {
+      "description": "A short sweep of air",
+      "seconds": 0.119,
+      "sha256": "da6727386df3ae291efa15adf3ca6452cfea36f7b86d13eba84ac1f880bf409b"
+    },
+    "thrust.wav": {
+      "description": "A narrow thrust",
+      "seconds": 0.112,
+      "sha256": "e5810e013f370a8dae7005f1ad749c50e3a43018e2274315a9c1bfb0184e401f"
+    },
+    "arrow.wav": {
+      "description": "The release and flight of the training bolt",
+      "seconds": 0.121,
+      "sha256": "684f593d9236fc4a8303d0227e820290cbc2a8133d744fe607409c2364617957"
+    },
+    "contact.wav": {
+      "description": "A dull blade contact during practice",
+      "seconds": 0.104,
+      "sha256": "7dea08f46883a96b63bb0a77bc7e0b643687ebd22660ba1ad4fc7d1f10536b64"
+    },
+    "guard.wav": {
+      "description": "Blade caught on a guard",
+      "seconds": 0.138,
+      "sha256": "70556051cbb8255f63505e8a114d2400a069bdb7cc42574cc50116549c74457a"
+    },
+    "wood.wav": {
+      "description": "Blade striking a wooden figure or gate",
+      "seconds": 0.122,
+      "sha256": "9849e32ff8f73d5975c16792dd6b4ea7f10a5afec42767b93b458e1372760c59"
+    },
+    "break.wav": {
+      "description": "The gate snapping and dropping onto stone",
+      "seconds": 0.226,
+      "sha256": "f2cf2d675a9e67cde0ebefa876983f22d105812f6ddb367a14fe9ee8cacf97c3"
+    }
+  }
+}

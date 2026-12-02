@@ -72,6 +72,9 @@ func _run_mentor_flow() -> bool:
 	var state: Dictionary = _state()
 	check(_pack_id() == "shu_mentor_loop", "the first catalog start opens the mentor-loop pack")
 	check(state.get("scene", "") == "tingyu_corridor" and state.get("phase", "") == "ready", "the new pack starts ready in the listening corridor")
+	var opening_rest: Button = await _fresh_button("ActionButton_rest_practice")
+	check(opening_rest != null and "精力+0" in opening_rest.text and "至辰时" in opening_rest.text,
+		"the opening rest button previews the capped recovery and resulting time")
 	await _capture("01_corridor_start.png", "mentor-loop opening corridor")
 	await _check_layout("opening corridor", ["HeaderPanel", "ScenePanel", "SceneDescription", "StatsPanel", "PhasePanel", "ActionScroll"])
 
@@ -140,6 +143,10 @@ func _run_mentor_flow() -> bool:
 	if not await _click("ResultContinueButton"):
 		return false
 	var energy_before_sword: int = int(_state().get("stats", {}).get("energy", -1))
+	var sword_action: Button = await _fresh_button("ActionButton_pine_wind")
+	check(sword_action != null and "精力−22 · 剑术+10 · 修为+6" in sword_action.text and "至巳时" in sword_action.text,
+		"the real sword button previews the one-use lesson bonus")
+	await _capture("05_before_practice.png", "action cards before the first sword practice")
 	if not await _click("ActionButton_pine_wind"):
 		return false
 	state = _state()
@@ -163,6 +170,9 @@ func _run_mentor_flow() -> bool:
 	check(sword_checkpoint.get("phase", "") == "result" and not _button_disabled("LoadButton"), "the completed action result is a real UI save boundary")
 	if not await _click("ResultContinueButton"):
 		return false
+	sword_action = await _fresh_button("ActionButton_pine_wind")
+	check(sword_action != null and "累计 1 次" in sword_action.text and not ("修为+6" in sword_action.text),
+		"the next sword forecast drops the consumed bonus and shows the completed practice count")
 	if not await _click("ActionButton_return_to_corridor"):
 		return false
 	if not await _click("ResultContinueButton"):
@@ -198,6 +208,9 @@ func _run_mentor_flow() -> bool:
 	if not await _click("ResultContinueButton"):
 		return false
 	for rest_index: int in range(4):
+		if rest_index == 3:
+			var last_rest: Button = await _fresh_button("ActionButton_rest_practice")
+			check(last_rest != null and "至第 2 日 · 卯时" in last_rest.text, "the final rest previews the next day's first slot")
 		if not await _click("ActionButton_rest_practice"):
 			return false
 		state = _state()
@@ -206,6 +219,8 @@ func _run_mentor_flow() -> bool:
 			return false
 	state = _state()
 	check(int(state.get("day", -1)) == 2 and int(state.get("slot", -1)) == 0, "four real rests carry the clock across the day boundary")
+	check(_visible_label_contains("酉时至第 2 日 · 卯时"), "the rest result confirms the forecasted day change")
+	check(_visible_label_contains("精力 +0"), "the rest receipt reports zero recovery at full energy")
 	await _capture("09_rest_day_two.png", "day-two rest result before restoring the saved report")
 	if not await _click("LoadButton"):
 		return false

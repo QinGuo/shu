@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v206_bridge_actual_comparison.tscn" id="1"]
+
+[node name="CultivationEngineV207BridgeReportRedeployment" instance=ExtResource("1")]
+edition_label = "v0.4.193 · 廊下换位"
+bridge_report_redeployment = true

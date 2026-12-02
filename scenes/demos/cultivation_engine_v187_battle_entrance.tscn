@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v186_practice_cover.tscn" id="1"]
+
+[node name="CultivationEngineV187BattleEntrance" instance=ExtResource("1")]
+edition_label = "v0.4.173 · 开阵镜头"
+formation_entrance_camera = true

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v231_bamboo_rehearsal.tscn" id="1"]
+
+[node name="CultivationEngineV232FormationKeyboard" instance=ExtResource("1")]
+edition_label = "v0.4.218 · 键盘布阵"
+formation_keyboard_deployment = true

@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v68_sword_impact.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/formation_skirmish/mountain_court_stage.gd" id="2"]
+
+[node name="CultivationEngineV69MountainCourt" instance=ExtResource("1")]
+edition_label = "v0.4.55"
+trial_stage = ExtResource("2")

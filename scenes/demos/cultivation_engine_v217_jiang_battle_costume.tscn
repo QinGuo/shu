@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v216_courtyard_exchange_readout.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://assets/art/jiang_battle_costume/study.glb" id="2"]
+
+[node name="CultivationEngineV217JiangBattleCostume" instance=ExtResource("1")]
+edition_label = "v0.4.203 · 砚秋战衣"
+jiang_battle_model = ExtResource("2")

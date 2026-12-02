@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v263_bridge_arrival_preview.tscn" id="1"]
+
+[node name="CultivationEngineV264PineDuelRehearsal" instance=ExtResource("1")]
+edition_label = "v0.4.250 · 松风试锋"
+first_duel_receipt_rehearsal = true

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v241_courtyard_ground.tscn" id="1"]
+
+[node name="CultivationEngineV242CourtArrivals" instance=ExtResource("1")]
+edition_label = "v0.4.228 · 首胜择程"
+first_duel_court_arrivals = true

@@ -1,0 +1,42 @@
+{
+  "player_yanqiu": {
+    "name": "江砚秋",
+    "role": "入门弟子",
+    "portrait": "res://assets/art/v2/jiang-yanqiu-v2.png"
+  },
+  "mentor_zhixian": {
+    "name": "叶知闲",
+    "role": "掌门与生活导师",
+    "portrait": "res://assets/art/v2/ye-zhixian-v2.png"
+  },
+  "he_shouchuan": {
+    "name": "何守川",
+    "role": "行栈掌柜",
+    "portrait": "res://assets/art/shanxia_residents/he_shouchuan.png"
+  },
+  "luo_songnian": {
+    "name": "罗松年",
+    "role": "药材行商",
+    "portrait": "res://assets/art/shanxia_residents/luo_songnian.png"
+  },
+  "liu_zhiheng": {
+    "name": "柳知衡",
+    "role": "书铺抄书人",
+    "portrait": "res://assets/art/shanxia_residents/liu_zhiheng.png"
+  },
+  "zhou_xiaoman": {
+    "name": "周小满",
+    "role": "递信少年",
+    "portrait": "res://assets/art/shanxia_residents/zhou_xiaoman.png"
+  },
+  "su_ahe": {
+    "name": "苏阿禾",
+    "role": "药铺学徒",
+    "portrait": "res://assets/art/shanxia_residents/su_ahe.png"
+  },
+  "disciple_tinglan": {
+    "name": "沈听岚",
+    "role": "剑术同门",
+    "portrait": "res://assets/art/tinglan/back-mountain.webp"
+  }
+}

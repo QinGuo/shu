@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v158_jiang_guard.tscn" id="1"]
+
+[node name="CultivationEngineV159BladeTrails" instance=ExtResource("1")]
+edition_label = "v0.4.145 · 剑坪剑光"
+formation_blade_trails = true
+duel_practice_pierce = true

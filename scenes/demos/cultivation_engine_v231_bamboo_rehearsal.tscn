@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v230_bamboo_arrival.tscn" id="1"]
+
+[node name="CultivationEngineV231BambooRehearsal" instance=ExtResource("1")]
+edition_label = "v0.4.217 · 竹径换令"
+trial_result_comparison = true

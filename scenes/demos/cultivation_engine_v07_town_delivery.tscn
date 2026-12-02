@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/cultivation_mode/town_hd2d_mode_view.gd" id="1"]
+
+[node name="CultivationEngineV07TownDelivery" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+script = ExtResource("1")
+edition_label = "v0.3.4 · 午时验货"
+save_base_dir = "user://cultivation_engine_town_delivery"
+catalog_path = "res://games/town_delivery_catalog.json"
+resident_heights = Dictionary[String, float]({
+"he_shouchuan": 1.48,
+"liu_zhiheng": 1.43,
+"luo_songnian": 1.46,
+"su_ahe": 1.24,
+"zhou_xiaoman": 1.11
+})

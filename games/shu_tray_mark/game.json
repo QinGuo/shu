@@ -1,0 +1,292 @@
+{
+  "id": "shu_tray_mark",
+  "version": "0.4.34",
+  "title": "蜀·匾脚旧印",
+  "subtitle": "送还竹匾之后，街坊还记着你",
+  "description": "街口的借匾记和药铺口述都找得到。回到罗松年摊前，给一道旧刻印找个说法。",
+  "base_manifest": "res://games/shu_companion_handoff/game.json",
+  "source": {
+    "repo": "jggagi/sub",
+    "path": "shanxia-tray-mark/episode.json",
+    "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
+    "sha256": "a2312e9e19ca6578fa3af8a840ac9fff180b7facce6b43c9cd9ff87ea6f221c2",
+    "status": "本机工作树原创候选"
+  },
+  "initial_flags": {
+    "tray_mark_open": false,
+    "tray_mark_board": false,
+    "tray_mark_ahe": false,
+    "tray_mark_resolved": false,
+    "tray_mark_explained": false,
+    "tray_mark_revisited": false
+  },
+  "actions": {
+    "ask_tray_mark": {
+      "label": "问罗松年旧匾",
+      "description": "问罗松年旧匾",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "empty_tray_returned": true,
+          "journey_home_recorded": true,
+          "tray_mark_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "tray_mark_open",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "罗松年翻过一只旧匾。匾脚上一道长纹，旁边有一短横。他说，街口借匾簿抄成了「两道」，照簿应送去茶棚，可这道短横不像是借印。旧匾仍留在他的摊上。",
+      "character": "luo_songnian"
+    },
+    "read_tray_mark_board": {
+      "label": "读木牌借匾记",
+      "description": "读木牌借匾记",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "tray_mark_open": true,
+          "tray_mark_resolved": false,
+          "tray_mark_board": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "tray_mark_board",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "街口木牌下挂着借匾记。茶棚借的是两道等长的平行刻印，归还时按印认匾。记末添了一行字：「短划留给补竹处，不入借印。」",
+      "character": ""
+    },
+    "hear_tray_mark_ahe": {
+      "label": "问苏阿禾匾脚印",
+      "description": "问苏阿禾匾脚印",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "tray_mark_open": true,
+          "tray_mark_resolved": false,
+          "tray_mark_ahe": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "tray_mark_ahe",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "苏阿禾指了指柜边空着的位置。「药铺那只匾只有一道长印。上回裂了一根竹篾，罗师傅就在裂缝旁划了短横，免得接手的人漏看。」",
+      "character": "su_ahe"
+    },
+    "open_tray_mark_verdict": {
+      "label": "同罗松年商量旧匾",
+      "description": "同罗松年商量旧匾",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "tray_mark_open": true,
+          "tray_mark_resolved": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "tray_mark_verdict",
+      "target_scene": "",
+      "result": "罗松年把竹匾扣在柜上，等砚秋开口。",
+      "character": "luo_songnian"
+    },
+    "explain_tray_mark": {
+      "label": "厘清修补印",
+      "description": "厘清修补印",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 1,
+      "costs": {
+        "energy": 8
+      },
+      "gains": {
+        "understanding": 2
+      },
+      "conditions": {
+        "flags": {
+          "tray_mark_open": true,
+          "tray_mark_resolved": false
+        }
+      },
+      "set_flags": {
+        "tray_mark_explained": true
+      },
+      "once_key": "tray_mark_resolved",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "砚秋把借匾记和苏阿禾的话对在一起，认出短横是修补记号。他和罗松年另写一条说明，将旧匾送回药铺。",
+      "character": "luo_songnian"
+    },
+    "hold_tray_mark": {
+      "label": "留匾待认",
+      "description": "留匾待认",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "tray_mark_open": true,
+          "tray_mark_resolved": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "tray_mark_resolved",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "砚秋和罗松年只记下匾的存放处。旧匾平放在街西，等知情的人来核认。",
+      "character": "luo_songnian"
+    },
+    "read_tray_mark_explained": {
+      "label": "看药铺的新记法",
+      "description": "看药铺的新记法",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "tray_mark_resolved": true,
+          "tray_mark_explained": true,
+          "tray_mark_revisited": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "tray_mark_revisited",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "苏阿禾把旧匾立回柜脚。「借印照旧抄，修补写在旁边。这回谁翻簿子都能看清了。」",
+      "character": "su_ahe"
+    },
+    "read_tray_mark_held": {
+      "label": "看街西的留匾纸条",
+      "description": "看街西的留匾纸条",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "tray_mark_resolved": true,
+          "tray_mark_explained": false,
+          "tray_mark_revisited": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "tray_mark_revisited",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "罗松年把旧匾翻过来，指着旁边的纸条。「我只写了它在这儿。真有人来认，还要请他自己说出匾脚的印子。」",
+      "character": "luo_songnian"
+    }
+  },
+  "events": {
+    "tray_mark_verdict": {
+      "title": "匾脚旧印",
+      "start": "decide",
+      "nodes": {
+        "decide": {
+          "type": "choice",
+          "speaker": "luo_songnian",
+          "text": "你再看看。长印旁这道短横，正挨着补过的竹篾。能说明白，就把归处写清楚。拿不准，匾可以先搁我这里。",
+          "options": [
+            {
+              "id": "explain_tray_mark",
+              "label": "对照记载，把旧匾送回药铺",
+              "action": "explain_tray_mark",
+              "next": "explained",
+              "conditions": {}
+            },
+            {
+              "id": "hold_tray_mark",
+              "label": "留在街西等人来认",
+              "action": "hold_tray_mark",
+              "next": "held",
+              "conditions": {}
+            },
+            {
+              "id": "think_tray_mark",
+              "label": "再去看看",
+              "action": "",
+              "next": "later",
+              "conditions": {}
+            }
+          ]
+        },
+        "explained": {
+          "type": "end",
+          "text": "罗松年在「两道」旁添了一行小字。砚秋抱匾走去药铺时，特意让补过的那边朝上。"
+        },
+        "held": {
+          "type": "end",
+          "text": "罗松年翻了个面，把匾放到看得见的地方。「若有人来找，我就先请他说说匾脚。」"
+        },
+        "later": {
+          "type": "end",
+          "text": "旧匾仍扣在柜上。罗松年拍掉指尖的竹屑，等砚秋回来说话。"
+        }
+      }
+    }
+  },
+  "tray_mark": {
+    "walk_followups": {
+      "luo_songnian": [
+        "ask_tray_mark",
+        "open_tray_mark_verdict",
+        "read_tray_mark_held"
+      ],
+      "street_sign": [
+        "read_tray_mark_board"
+      ],
+      "su_ahe": [
+        "hear_tray_mark_ahe",
+        "read_tray_mark_explained"
+      ]
+    }
+  }
+}

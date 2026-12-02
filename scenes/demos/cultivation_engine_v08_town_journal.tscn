@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v07_town_delivery.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/town_delivery_journal_view.gd" id="2"]
+
+[node name="CultivationEngineV08TownJournal" instance=ExtResource("1")]
+script = ExtResource("2")
+edition_label = "v0.3.5"
+catalog_path = "res://games/town_delivery_catalog.json"

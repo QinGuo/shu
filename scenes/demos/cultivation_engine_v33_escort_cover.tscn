@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v32_bridge_tokens.tscn" id="1"]
+[ext_resource type="Script" path="res://addons/cultivation_mode/escort_cover_mode_view.gd" id="2"]
+
+[node name="CultivationEngineV33EscortCover" instance=ExtResource("1")]
+script = ExtResource("2")
+catalog_path = "res://games/escort_cover_catalog.json"
+edition_label = "v0.4.19"

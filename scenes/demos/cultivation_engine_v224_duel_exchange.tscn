@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v223_bamboo_pine.tscn" id="1"]
+
+[node name="CultivationEngineV224DuelExchange" instance=ExtResource("1")]
+edition_label = "v0.4.210 · 剑坪过招"
+duel_live_exchange_card = true

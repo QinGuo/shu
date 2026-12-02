@@ -1,0 +1,84 @@
+{
+  "tingyu_corridor": {
+    "label": "听雨廊",
+    "description": "叶知闲在廊下等你。下山花一时辰。药铺首日辰时至午时收货，想搭把手可去找苏阿禾。",
+    "background": "res://assets/art/weather3/tingyu-clean-v3.png",
+    "actors": [
+      {
+        "character": "player_yanqiu",
+        "x": 0.31,
+        "y": 0.88,
+        "height": 0.52,
+        "flip": false
+      },
+      {
+        "character": "mentor_zhixian",
+        "x": 0.73,
+        "y": 0.88,
+        "height": 0.58,
+        "flip": false
+      }
+    ],
+    "present": [
+      "player_yanqiu",
+      "mentor_zhixian"
+    ],
+    "accent": "#397C78",
+    "foreground": {
+      "texture": "res://assets/art/v2/desk-v2.png",
+      "x": 0.5,
+      "y": 0.99,
+      "width": 0.95,
+      "height": 0.23
+    }
+  },
+  "back_mountain": {
+    "label": "后山",
+    "description": "沈听岚在剑坪等候。可以花一时辰合练换位，也可以继续修习自己的剑法。",
+    "background": "res://assets/art/back_mountain_training/far.png",
+    "actors": [
+      {
+        "character": "player_yanqiu",
+        "x": 0.68,
+        "y": 0.9,
+        "height": 0.65,
+        "flip": false,
+        "motion": "jiang_sword"
+      },
+      {
+        "character": "disciple_tinglan",
+        "x": 0.39,
+        "y": 0.89,
+        "height": 0.53,
+        "flip": false
+      }
+    ],
+    "present": [
+      "player_yanqiu",
+      "disciple_tinglan"
+    ],
+    "accent": "#5B806F",
+    "layers": [
+      {
+        "texture": "res://assets/art/back_mountain_training/mid.png"
+      },
+      {
+        "texture": "res://assets/art/back_mountain_training/near.png"
+      }
+    ]
+  },
+  "shanxia_town": {
+    "label": "山下集镇",
+    "description": "苏阿禾在药铺收货，街右交运木牌记着后续。柳知衡的书铺可随时来读存根。",
+    "background": "res://assets/art/shanxia_town/route-sketch.png",
+    "actors": [],
+    "present": [
+      "he_shouchuan",
+      "luo_songnian",
+      "liu_zhiheng",
+      "zhou_xiaoman",
+      "su_ahe"
+    ],
+    "accent": "#7A8067"
+  }
+}

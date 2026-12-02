@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v156_escort_contact.tscn" id="1"]
+
+[node name="CultivationEngineV157WovenBasket" instance=ExtResource("1")]
+edition_label = "v0.4.143 · 石桥药篓"
+solid_escort_basket = true

@@ -2,12 +2,30 @@ extends RefCounted
 ## Optional spatial content and save boundary. Persistent values belong to Session.
 
 const NavigationScript = preload("res://addons/cultivation_mode/town_navigation.gd")
+enum WindowPosition { BEFORE, OPEN, AFTER }
 
 func maps(pack: Dictionary) -> Dictionary:
 	return _dict(_dict(pack.get("walks")).get("scenes"))
 
 func enabled(pack: Dictionary) -> bool:
 	return not maps(pack).is_empty()
+
+func event_action_ids(pack: Dictionary) -> Dictionary:
+	var ids: Dictionary = {}
+	var actions := _dict(pack.get("actions"))
+	for definition: Variant in maps(pack).values():
+		for item: Variant in _dict(_dict(definition).get("interactions")).values():
+			var interaction := _dict(item)
+			var action_id: Variant = _event_entry(interaction).get("action")
+			if action_id is String and not action_id.is_empty():
+				ids[action_id] = true
+			var after: Variant = interaction.get("after_window_action")
+			if after is String and not after.is_empty():
+				ids[after] = true
+			for followup: Variant in _array(interaction.get("followup_actions")):
+				if followup is String and not str(_dict(actions.get(followup)).get("event", "")).is_empty():
+					ids[followup] = true
+	return ids
 
 func validate(pack: Dictionary) -> Array[String]:
 	var errors: Array[String] = []
@@ -24,6 +42,8 @@ func validate(pack: Dictionary) -> Array[String]:
 		errors.append("walks.scenes: 需要1至8张地图")
 	var registered_scenes: Dictionary = _dict(pack.get("scenes"))
 	var actions: Dictionary = _dict(pack.get("actions"))
+	var initial_flags: Dictionary = _dict(pack.get("initial_flags"))
+	var slot_count: int = _array(_dict(_dict(pack.get("rules")).get("clock")).get("slots")).size()
 	var interaction_ids: Dictionary = {}
 	var action_ids: Dictionary = {}
 	for sid: Variant in definitions:
@@ -86,6 +106,36 @@ func validate(pack: Dictionary) -> Array[String]:
 				action_ids[aid] = true
 			if item.has("repeat_action") and _dict(_dict(actions.get(item.get("action", ""))).get("set_flags")).get(item.get("seen_flag"), false) != true:
 				errors.append(here + ".seen_flag: 初次互动必须登记重访旗标")
+			if item.has("event_window") or item.has("event_offer"):
+				var timed := item.has("event_window")
+				var field := ".event_window" if timed else ".event_offer"
+				var entry := _event_entry(item)
+				var aid: Variant = entry.get("action")
+				var resolved_flag: Variant = entry.get("resolved_flag")
+				if timed:
+					var first: Variant = entry.get("first_slot")
+					var last: Variant = entry.get("last_slot")
+					var day: Variant = entry.get("day")
+					if (item.has("event_offer") or not _keys(entry, ["action", "day", "first_slot", "last_slot", "resolved_flag"])
+							or not _integer(day) or int(day) < 1 or not _integer(first) or not _integer(last)
+							or first < 0 or last < first or last >= slot_count):
+						errors.append(here + field + ": 日期、时辰或事件入口冲突")
+				elif not _keys(entry, ["action", "resolved_flag"]):
+					errors.append(here + field + ": 需要 action 与 resolved_flag")
+				if not _id(resolved_flag) or initial_flags.get(resolved_flag) != false:
+					errors.append(here + field + ".resolved_flag: 需要初值为假的旗标")
+				if not _id(aid) or not _valid_event_action(_dict(actions.get(aid)), str(sid)):
+					errors.append(here + field + ".action: 需要同场景、免费且不切地的非菜单事件入口")
+				if action_ids.has(aid): errors.append(here + field + ".action: 互动行动不能重复绑定")
+				action_ids[aid] = true
+			if item.has("followup_actions"):
+				_validate_followups(item.followup_actions, str(sid), here, actions, initial_flags, action_ids, errors)
+			if item.has("after_window_action"):
+				var field := here + ".after_window_action"
+				var aid: Variant = item.after_window_action
+				if not item.has("event_window") or not _valid_event_action(_dict(actions.get(aid)), str(sid)):
+					errors.append(field + ": 需要收簿窗口与同场景的免费事件入口")
+				_validate_followup(aid, str(sid), field, actions, initial_flags, action_ids, errors)
 	# Contextual spatial actions cannot be called through an event choice.
 	for event: Variant in _dict(pack.get("events")).values():
 		for node: Variant in _dict(_dict(event).get("nodes")).values():
@@ -131,14 +181,95 @@ func interaction(pack: Dictionary, interaction_id: String) -> Dictionary:
 	return {}
 
 func action_for(pack: Dictionary, snapshot: Dictionary, item: Dictionary) -> String:
+	var entry := _event_entry(item)
+	var flags := _dict(snapshot.get("flags"))
+	if not entry.is_empty() and not bool(flags.get(entry.resolved_flag, false)):
+		if _entry_is_open(snapshot, item, entry):
+			return str(entry.action)
+		var after := str(item.get("after_window_action", ""))
+		if not after.is_empty() and window_position(snapshot, entry) == WindowPosition.AFTER and _followup_available(pack, after, flags):
+			return after
+	for followup: String in _array(item.get("followup_actions")):
+		if _followup_available(pack, followup, flags):
+			return followup
 	var seen: String = str(item.get("seen_flag", ""))
-	if not seen.is_empty() and bool(_dict(snapshot.get("flags")).get(seen, false)):
+	if not seen.is_empty() and bool(flags.get(seen, false)):
 		return str(item.get("repeat_action", ""))
 	return str(item.get("action", ""))
 
-func valid_receipt(pack: Dictionary, action_id: String, interaction_id: String) -> bool:
+func valid_receipt(pack: Dictionary, action_id: String, interaction_id: String, before: Dictionary) -> bool:
 	var item: Dictionary = interaction(pack, interaction_id)
-	return not item.is_empty() and action_id in [item.get("action", ""), item.get("repeat_action", "")] and not action_id.is_empty()
+	if action_id.is_empty() or item.is_empty():
+		return false
+	var entry := _event_entry(item)
+	if not entry.is_empty() and action_id == entry.action:
+		return _entry_is_open(before, item, entry)
+	if item.has("after_window_action") and action_id == item.after_window_action:
+		return window_position(before, entry) == WindowPosition.AFTER
+	return action_id in [item.get("action", ""), item.get("repeat_action", "")] or action_id in _array(item.get("followup_actions"))
+
+func _followup_available(pack: Dictionary, id: String, flags: Dictionary) -> bool:
+	var action := _dict(_dict(pack.get("actions")).get(id))
+	var required := _dict(_dict(action.get("conditions")).get("flags"))
+	return not required.is_empty() and required.keys().all(func(flag: String) -> bool: return flags.get(flag) == required[flag])
+
+func window_position(position: Dictionary, window: Dictionary) -> WindowPosition:
+	var day: int = int(position.get("day", -1))
+	var window_day: int = int(window.day)
+	var slot: int = int(position.get("slot", -1))
+	if day < window_day or (day == window_day and slot < int(window.first_slot)):
+		return WindowPosition.BEFORE
+	if day > window_day or slot > int(window.last_slot):
+		return WindowPosition.AFTER
+	return WindowPosition.OPEN
+
+func _event_entry(item: Dictionary) -> Dictionary:
+	return _dict(item.get("event_window", item.get("event_offer")))
+
+func _entry_is_open(position: Dictionary, item: Dictionary, entry: Dictionary) -> bool:
+	return not item.has("event_window") or window_position(position, entry) == WindowPosition.OPEN
+
+func _valid_event_action(action: Dictionary, scene_id: String) -> bool:
+	return action.get("event", "") != "" and _valid_free_walk_action(action, scene_id)
+
+func _valid_free_walk_action(action: Dictionary, scene_id: String) -> bool:
+	return (
+		action.get("menu", true) == false and _array(action.get("scenes")) == [scene_id]
+		and not action.has("presentation") and action.get("target_scene", "") == ""
+		and action.get("duration", -1) == 0 and _dict(action.get("costs")).is_empty()
+		and _dict(action.get("gains")).is_empty() and _dict(action.get("set_flags")).is_empty()
+		and _array(action.get("bonuses")).is_empty() and action.get("once_key", "") == ""
+	)
+
+func _validate_followups(value: Variant, scene_id: String, here: String, actions: Dictionary,
+		initial_flags: Dictionary, owned: Dictionary, errors: Array[String]) -> void:
+	var field := here + ".followup_actions"
+	if not value is Array or value.is_empty() or value.size() > 8:
+		errors.append(field + ": 需要1至8个重访行动")
+		return
+	for aid: Variant in value:
+		_validate_followup(aid, scene_id, field, actions, initial_flags, owned, errors)
+
+func _validate_followup(aid: Variant, scene_id: String, field: String, actions: Dictionary,
+		initial_flags: Dictionary, owned: Dictionary, errors: Array[String]) -> void:
+	if not _id(aid):
+		errors.append(field + ": 行动标识无效")
+		return
+	var action := _dict(actions.get(aid))
+	var conditions := _dict(action.get("conditions"))
+	var flags := _dict(conditions.get("flags"))
+	var free_action := action
+	var once: String = str(action.get("once_key", ""))
+	if action.get("event", "") == "" and _id(once) and flags.get(once) == false:
+		free_action = action.duplicate()
+		free_action.once_key = ""
+	if (not _valid_free_walk_action(free_action, scene_id) or not _dict(conditions.get("stats_gte")).is_empty()
+			or flags.is_empty() or not flags.keys().all(func(flag: Variant) -> bool:
+				return initial_flags.has(flag) and flags[flag] is bool)):
+		errors.append(field + ": 重访行动须免费、留在原场景，并由已登记的旗标限定")
+	if owned.has(aid):
+		errors.append(field + ": 互动行动不能重复绑定")
+	owned[aid] = true
 
 func _dict(value: Variant) -> Dictionary:
 	return value if value is Dictionary else {}

@@ -1,0 +1,42 @@
+{
+  "pack_ids": [
+    "shu_town_delivery",
+    "shu_sparring",
+    "shu_bridge_escort", "shu_bridge_relay", "shu_companion_drill", "shu_bookstall_notes", "shu_mountain_duel", "shu_delivery_followup",
+    "shu_formation_trial", "shu_formation_debrief", "shu_evening_tray", "shu_journey_home", "shu_escort_cover", "shu_bridge_reflection",
+    "shu_morning_lesson", "shu_river_tag", "shu_companion_handoff", "shu_tray_mark", "shu_partner_opening"
+  ],
+  "encounter": "su_ahe",
+  "travel_action": "go_to_town",
+  "clues": [
+    {
+      "marker": "street_sign",
+      "line": 1
+    },
+    {
+      "marker": "luo_songnian",
+      "line": 0
+    }
+  ],
+  "outcomes": [
+    "herb_delivery_review",
+    "herb_delivery_sort"
+  ],
+  "labels": {
+    "case_tab": "江湖志",
+    "history_tab": "行旅札记",
+    "before": "尚未开簿",
+    "open": "正在收货",
+    "after": "已过收货时辰",
+    "resolved": "已经处理",
+    "arrival_before": "抵达时尚未开簿",
+    "arrival_open": "抵达时仍可验货",
+    "arrival_after": "抵达时已收簿",
+    "evidence": "所见",
+    "unread": "待查看",
+    "inference": "判断",
+    "inference_text": "双绳匾入柜，单绳匾交还罗松年。",
+    "outcome": "结果",
+    "time_range": "%s至%s"
+  }
+}

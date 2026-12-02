@@ -1,0 +1,8 @@
+[
+  {
+    "manifest": "res://games/shu_bookstall_notes/game.json"
+  },
+  {
+    "manifest": "res://games/stream_study/game.json"
+  }
+]

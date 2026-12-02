@@ -1,0 +1,19 @@
+{
+  "asset": "res://assets/art/tinglan/court-portrait.webp",
+  "provider": "codex-imagegen",
+  "model": null,
+  "author": "Shu project with ChatGPT built-in ImageGen",
+  "license": "Original Shu candidate derived from the existing Shu Shen Tinglan character design.",
+  "reference": "assets/art/tinglan/back-mountain.webp",
+  "reference_sha256": "e66efcb55bc6b41f87514d90cb7bbc300c3198ea138a94dd6179523b65e660c5",
+  "prompt": "art/prompts/tinglan-court-portrait.txt",
+  "source_sha256": "fa549fa1e8a147e92c83824490dcf60cfef754d1366f5035dbce17a278dc72a4",
+  "sha256": "e280af15428cac7c4a63b389d9d3c143221e3bb672a018f9c1c3ef7515f2052a",
+  "size": [
+    830,
+    900
+  ],
+  "conversion": "Trim transparent margin, resize to 900px height, WebP quality 91, preserve alpha.",
+  "anchor": "Bottom-left dialogue art slot, image aligned to the panel lower edge.",
+  "status": "local playtest candidate"
+}

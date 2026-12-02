@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v225_first_duel_route.tscn" id="1"]
+
+[node name="CultivationEngineV226DuelTownRoute" instance=ExtResource("1")]
+edition_label = "v0.4.212 · 剑坪与药铺"
+first_duel_town_route = true

@@ -1,0 +1,17 @@
+{
+  "asset": "res://assets/art/shanxia_stone_bridge/stone-bridge.webp",
+  "purpose": "Original Song-style scenery for the stone-bridge encounter review",
+  "author": "Shu project with ChatGPT built-in ImageGen",
+  "provider": "codex-imagegen",
+  "model": null,
+  "prompt": "art/prompts/shanxia-stone-bridge.txt",
+  "license": "Generated for the Shu project. No third-party imagery supplied as input.",
+  "status": "local playtest candidate",
+  "source_pixel_size": [
+    1672,
+    941
+  ],
+  "source_sha256": "7a60c052f29f1a4259d1739a143dcaf90569d49effea6677419179ed1af4b6a1",
+  "sha256": "2328ce6d9f7d2f11e9ece5de2d4b1c220e703e033bc6250b333a2f3e50a22ff6",
+  "conversion": "ImageMagick WebP quality 91, display size and composition preserved"
+}

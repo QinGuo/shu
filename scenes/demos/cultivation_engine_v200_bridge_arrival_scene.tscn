@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v199_courtyard_charge_review.tscn" id="1"]
+
+[node name="CultivationEngineV200BridgeArrivalScene" instance=ExtResource("1")]
+edition_label = "v0.4.186 · 石桥照面"
+bridge_arrival_scene = true

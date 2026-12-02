@@ -1,0 +1,8 @@
+[
+  {
+    "manifest": "res://games/shu_journey_home/game.json"
+  },
+  {
+    "manifest": "res://games/stream_study/game.json"
+  }
+]

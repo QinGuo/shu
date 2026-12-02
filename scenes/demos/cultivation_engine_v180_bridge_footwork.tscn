@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v179_courtyard_steps.tscn" id="1"]
+
+[node name="CultivationEngineV180BridgeFootwork" instance=ExtResource("1")]
+edition_label = "v0.4.166 · 石桥截步"
+bridge_grounded_steps = true

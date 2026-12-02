@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v243_bridge_ground.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/formation_skirmish/bamboo_footpath_stage.gd" id="2"]
+
+[node name="CultivationEngineV244BambooFootpath" instance=ExtResource("1")]
+edition_label = "v0.4.230 · 竹径绕石"
+trial_stage = ExtResource("2")

@@ -1,0 +1,150 @@
+{
+  "id": "shu_companion_handoff",
+  "version": "0.4.33",
+  "title": "蜀·剑坪换手",
+  "subtitle": "过桥归来，跟沈听岚练一次换手",
+  "description": "听岚记得石桥上真实发生的事。下回从谁这边接应，你们可以重新商量。",
+  "base_manifest": "res://games/shu_river_tag/game.json",
+  "source": {
+    "repo": "jggagi/sub",
+    "path": "shanxia-companion-handoff/episode.json",
+    "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
+    "sha256": "8adee47ccea37fe82e50605aab26d2080c7b80d3f33bb082b8fb80022b876799",
+    "status": "本机工作树原创候选"
+  },
+  "initial_flags": {
+    "companion_handoff_done": false
+  },
+  "actions": {
+    "open_companion_handoff": {
+      "scenes": [
+        "back_mountain"
+      ],
+      "gains": {},
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "companion_handoff",
+      "target_scene": "",
+      "character": "disciple_tinglan",
+      "label": "和听岚说石桥的事",
+      "description": "回想已复命的石桥交运，商量下一场由谁接应。",
+      "menu": true,
+      "duration": 0,
+      "costs": {},
+      "conditions": {
+        "flags": {
+          "companion_handoff_done": false
+        }
+      },
+      "result": "沈听岚把桥上的走位说给砚秋听。"
+    },
+    "learn_handoff_swap": {
+      "scenes": [
+        "back_mountain"
+      ],
+      "gains": {},
+      "set_flags": {},
+      "once_key": "companion_handoff_done",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "character": "disciple_tinglan",
+      "label": "砚秋领换位",
+      "description": "让砚秋领换位，交换位置后由砚秋进入守势。",
+      "menu": false,
+      "duration": 1,
+      "costs": {
+        "energy": 8
+      },
+      "conditions": {
+        "flags": {
+          "companion_swap_learned": true
+        }
+      },
+      "result": "砚秋先喊一声，听岚依声让开。两人把原先由听岚领的换位改由砚秋带步。"
+    },
+    "learn_handoff_cover": {
+      "scenes": [
+        "back_mountain"
+      ],
+      "gains": {},
+      "set_flags": {},
+      "once_key": "companion_handoff_done",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "character": "disciple_tinglan",
+      "label": "砚秋接护篓",
+      "description": "让砚秋在药篓旁护持，第一击少受三点。",
+      "menu": false,
+      "duration": 1,
+      "costs": {
+        "energy": 8
+      },
+      "conditions": {
+        "flags": {
+          "companion_cover_learned": true
+        }
+      },
+      "result": "听岚松开匣绳，砚秋伸手接过。两人换了几遍，砚秋也能站在篓边接下第一击。"
+    }
+  },
+  "events": {
+    "companion_handoff": {
+      "title": "剑坪换手",
+      "start": "offer",
+      "nodes": {
+        "offer": {
+          "type": "choice",
+          "text": "听岚在匣边让出半步。「先挑一样练熟。到场上，一回合只接应一回。」",
+          "options": [
+            {
+              "id": "handoff_swap",
+              "label": "砚秋来领换位",
+              "action": "learn_handoff_swap",
+              "next": "swap_end",
+              "conditions": {}
+            },
+            {
+              "id": "handoff_cover",
+              "label": "砚秋来接护篓",
+              "action": "learn_handoff_cover",
+              "next": "cover_end",
+              "conditions": {}
+            },
+            {
+              "id": "handoff_later",
+              "label": "改日再练",
+              "action": "",
+              "next": "later",
+              "conditions": {}
+            }
+          ]
+        },
+        "swap_end": {
+          "type": "end",
+          "text": "听岚把自己那道脚印留给砚秋。「到时你来喊。我们走一步给彼此留一步。」"
+        },
+        "cover_end": {
+          "type": "end",
+          "text": "收剑以后，听岚没像往常一样去提木匣。她把匣绳递给砚秋。「这回你来。」"
+        },
+        "later": {
+          "type": "end",
+          "text": "「好。」听岚把木匣留在脚印旁，「想练时来叫我。」"
+        }
+      }
+    }
+  },
+  "companion_handoff": {
+    "introductions": {
+      "covered": "「桥上那一下我接住了。」听岚伸手试了试匣盖。「下回我腾不开手，这里就得有人接上。」",
+      "swapped": "听岚把脚落在原先画的印子上。「桥上换位的时候，你等了我半步。下回你喊，我跟你的脚。」",
+      "delivered": "「药送到了。」听岚把旧木匣搬回剑坪，「到桥心的时候风硬得很。我只顾着看篓，竟没看见你从哪边过来的。」",
+      "withdrawn": "「回程我走在你后头，想说话又没开口。」听岚把木剑搁到匣上。「撤得及时。下回过桥，谁接手得先说好。」",
+      "failed": "听岚蹲下来扶正木匣。「下桥时，我手心里还像攥着篓绳。咱们从这里再走一遍，先说好谁来接手。」",
+      "unrecorded_close": "听岚用鞋跟抹平一处脚印。「桥上的事，回了山总得说清楚。下回谁领步，谁守篓，先拿这只匣子试试。」"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v217_jiang_battle_costume.tscn" id="1"]
+
+[node name="CultivationEngineV218WoodenReplayArchive" instance=ExtResource("1")]
+edition_label = "v0.4.204 · 松院留报"
+wooden_winning_review = true

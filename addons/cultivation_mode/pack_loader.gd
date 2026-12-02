@@ -181,6 +181,7 @@ func validate(pack: Dictionary) -> Array[String]:
 				_error(where + ".actors.flip", "需要布尔值")
 	var actions: Dictionary = _object(pack.get("actions"), "actions")
 	var events: Dictionary = _object(pack.get("events"), "events")
+	var walk_event_actions: Dictionary = WalksContractScript.new().event_action_ids(pack)
 	for action_id: Variant in actions:
 		var where: String = "actions." + str(action_id)
 		_id(action_id, where)
@@ -215,7 +216,7 @@ func validate(pack: Dictionary) -> Array[String]:
 		_ref(action.get("event", ""), events, where + ".event", true)
 		_ref(action.get("target_scene", ""), scenes, where + ".target_scene", true)
 		_ref(action.get("character", ""), characters, where + ".character", true)
-		if action.get("menu") is bool and action.menu == false and action.get("event", "") != "":
+		if action.get("menu") is bool and action.menu == false and action.get("event", "") != "" and not walk_event_actions.has(action_id):
 			_error(where + ".event", "选择效果不能再打开另一个事件")
 		if action.has("presentation"):
 			var presentation: Dictionary = _object(action.presentation, where + ".presentation")
@@ -283,7 +284,7 @@ func _validate_event(eid: String, value: Variant, characters: Dictionary, action
 				if node.get("next") is String:
 					edges[nid].append(node.next)
 			"choice":
-				_ref(node.get("speaker"), characters, here + ".speaker")
+				_ref(node.get("speaker", ""), characters, here + ".speaker", true)
 				var ids: Dictionary = {}
 				var escape: bool = false
 				var options: Array = _array(node.get("options"), here + ".options")

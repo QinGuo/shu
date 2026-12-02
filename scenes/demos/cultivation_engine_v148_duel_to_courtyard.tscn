@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v147_courtyard_strikes.tscn" id="1"]
+
+[node name="CultivationEngineV148DuelToCourtyard" instance=ExtResource("1")]
+edition_label = "v0.4.134"
+wooden_entry_from_duel = true

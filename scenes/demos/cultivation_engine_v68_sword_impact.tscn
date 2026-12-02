@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v67_trial_formation.tscn" id="1"]
+
+[node name="CultivationEngineV68SwordImpact" instance=ExtResource("1")]
+edition_label = "v0.4.54"

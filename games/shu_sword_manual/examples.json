@@ -1,0 +1,57 @@
+{
+  "width": 5,
+  "height": 5,
+  "round_limit": 1,
+  "actor": {
+    "id": "jiang",
+    "name": "江砚秋",
+    "role": "swordsman",
+    "team": "player",
+    "pos": [1, 2],
+    "hp": 16,
+    "max_hp": 16,
+    "move_range": 3,
+    "skills": []
+  },
+  "dummy": {
+    "role": "dummy",
+    "team": "enemy",
+    "hp": 12,
+    "max_hp": 12,
+    "move_range": 1,
+    "skills": [],
+    "attack": {
+      "label": "木人来势",
+      "effect": "melee",
+      "damage": 6,
+      "range": 1,
+      "move_range": 0,
+      "target": "nearest_player"
+    }
+  },
+  "examples": {
+    "pine_wind": {
+      "aim": [2, 2],
+      "dummies": [[2, 2]]
+    },
+    "listening_rain": {
+      "aim": [2, 2],
+      "dummies": [[2, 2], [3, 2]],
+      "rock": [3, 2]
+    },
+    "returning_tide": {
+      "aim": [2, 2],
+      "dummies": [[2, 2]],
+      "rock": [4, 2]
+    },
+    "rising_peak": {
+      "aim": [2, 2],
+      "dummies": [[2, 2]]
+    },
+    "swift_swallow": {
+      "aim": [2, 2],
+      "dummies": [[2, 1], [2, 2], [2, 3]],
+      "rock": [2, 1]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v201_bridge_arrival_orders.tscn" id="1"]
+
+[node name="CultivationEngineV202BridgeAftermath" instance=ExtResource("1")]
+edition_label = "v0.4.188 · 桥后回话"
+bridge_aftermath = true

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v258_courtyard_route_choice.tscn" id="1"]
+
+[node name="CultivationEngineV259JourneyMorningHandoff" instance=ExtResource("1")]
+edition_label = "v0.4.245 · 归廊晨课"
+journey_morning_handoff = true

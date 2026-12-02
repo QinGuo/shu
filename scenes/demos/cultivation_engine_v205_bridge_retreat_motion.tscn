@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v204_linked_courtyard.tscn" id="1"]
+
+[node name="CultivationEngineV205BridgeRetreatMotion" instance=ExtResource("1")]
+edition_label = "v0.4.191 · 桥上退阵"
+bridge_retreat_motion = true

@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/jggagi/sub",
+  "path": "shanxia-bridge-relay/story.json",
+  "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
+  "source_status": "local uncommitted draft",
+  "sha256": "86c73c8fb2001b19901b8624aabc323d4604ea0d919c417acd7317e79d1a12d0",
+  "preceding_story": "shanxia-bridge-escort/story.json"
+}

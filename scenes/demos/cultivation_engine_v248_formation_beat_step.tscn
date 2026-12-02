@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v247_duel_loss_journey.tscn" id="1"]
+
+[node name="CultivationEngineV248FormationBeatStep" instance=ExtResource("1")]
+edition_label = "v0.4.234 · 单拍观阵"
+formation_beat_step = true

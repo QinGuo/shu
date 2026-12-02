@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/jggagi/sub",
+  "path": "shanxia-bridge-escort/story.json",
+  "source_checkout_head": "bd46007",
+  "source_status": "local uncommitted draft",
+  "sha256": "21401b9ce814b396e9f01e985fe57bb65b12d0faa45a594a4f9aead2ba287e29",
+  "related_source": "shanxia-noon-delivery/story.json",
+  "related_runtime": "games/shu_sparring/sparring_source.json"
+}

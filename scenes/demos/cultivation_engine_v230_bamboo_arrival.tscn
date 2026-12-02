@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v229_bamboo_terrain.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/formation_skirmish/bamboo_trial_arrival_stage.gd" id="2"]
+
+[node name="CultivationEngineV230BambooArrival" instance=ExtResource("1")]
+edition_label = "v0.4.216 · 竹径照面"
+trial_stage = ExtResource("2")
+trial_arrival = true

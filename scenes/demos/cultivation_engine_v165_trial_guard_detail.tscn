@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v164_trial_practice.tscn" id="1"]
+
+[node name="CultivationEngineV165TrialGuardDetail" instance=ExtResource("1")]
+edition_label = "v0.4.151 · 竹径看招"
+trial_guard_detail = true

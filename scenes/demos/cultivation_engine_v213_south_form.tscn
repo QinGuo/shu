@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v212_courtyard_south_step.tscn" id="1"]
+
+[node name="CultivationEngineV213SouthForm" instance=ExtResource("1")]
+edition_label = "v0.4.199 · 松风留阵"
+wooden_pine_trial = true

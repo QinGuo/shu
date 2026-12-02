@@ -1,0 +1,72 @@
+{
+  "purpose": "Shu bridge encounter token style sample. Jiang uses the approved full-body idle atlas; Tinglan reuses her back-mountain standing art.",
+  "author": "Shu project with ChatGPT built-in ImageGen",
+  "provider": "codex-imagegen",
+  "model": null,
+  "license": "Original new Shu reference. No external or commercial game art supplied as input.",
+  "status": "local playtest candidate",
+  "prompt": "art/prompts/bridge-token-sample.txt",
+  "sheet_size": [
+    1774,
+    887
+  ],
+  "anchor": "Bottom-center of each padded alpha bounding rectangle, in source pixels.",
+  "sprites": {
+    "ram": {
+      "asset": "res://assets/art/shanxia_stone_bridge/token-sample.png",
+      "region": [
+        61,
+        100,
+        522,
+        742
+      ],
+      "sha256": "aa08b88f1622c124c2f1fa16f39df0f0a2a978984882c036296f3ef8f8fb4a15"
+    },
+    "sweep": {
+      "asset": "res://assets/art/shanxia_stone_bridge/token-sample.png",
+      "region": [
+        688,
+        83,
+        420,
+        767
+      ],
+      "sha256": "aa08b88f1622c124c2f1fa16f39df0f0a2a978984882c036296f3ef8f8fb4a15"
+    },
+    "objective": {
+      "asset": "res://assets/art/shanxia_stone_bridge/token-sample.png",
+      "region": [
+        1271,
+        360,
+        398,
+        442
+      ],
+      "sha256": "aa08b88f1622c124c2f1fa16f39df0f0a2a978984882c036296f3ef8f8fb4a15"
+    },
+    "jiang": {
+      "asset": "res://assets/art/jiang_sword_cycle/idle/atlas-00.png",
+      "region": [
+        172,
+        51,
+        173,
+        423
+      ],
+      "sha256": "dca93be454f562f0aa8b8c833196612b8f51a3f8471d7b48990d5a2fa6e9edf7",
+      "source_frame": "frame-0001.png",
+      "source_frame_sha256": "52e134edac135b5e2b9814d29ea281f92bcd3832dfd0218445d680ebed78303b"
+    },
+    "tinglan": {
+      "asset": "res://assets/art/tinglan/back-mountain.webp",
+      "region": [
+        112,
+        0,
+        543,
+        1000
+      ],
+      "sha256": "e66efcb55bc6b41f87514d90cb7bbc300c3198ea138a94dd6179523b65e660c5"
+    }
+  },
+  "ally_sources": [
+    "assets/art/jiang_sword_cycle/source-formal.json",
+    "assets/art/tinglan/source.json"
+  ]
+}

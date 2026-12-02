@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v193_duel_courtesy.tscn" id="1"]
+
+[node name="CultivationEngineV194FirstTrialChoice" instance=ExtResource("1")]
+edition_label = "v0.4.180 · 竹径试剑与下山"
+first_trial_preparation = true

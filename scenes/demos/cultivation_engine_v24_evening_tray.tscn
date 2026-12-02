@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v23_formation_debrief.tscn" id="1"]
+[ext_resource type="Script" path="res://addons/cultivation_mode/evening_tray_mode_view.gd" id="2"]
+
+[node name="CultivationEngineV24EveningTray" instance=ExtResource("1")]
+script = ExtResource("2")
+edition_label = "v0.4.10"
+catalog_path = "res://games/evening_tray_catalog.json"

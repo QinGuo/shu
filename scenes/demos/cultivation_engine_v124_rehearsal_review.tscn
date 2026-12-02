@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v123_deployment_readout.tscn" id="1"]
+
+[node name="CultivationEngineV124RehearsalReview" instance=ExtResource("1")]
+edition_label = "v0.4.110"
+wooden_review_comparison = true

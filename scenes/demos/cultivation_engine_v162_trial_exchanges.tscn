@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v161_bamboo_trial.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/formation_skirmish/bamboo_trial_exchange_stage.gd" id="2"]
+
+[node name="CultivationEngineV162TrialExchanges" instance=ExtResource("1")]
+edition_label = "v0.4.148 · 竹径木阵"
+trial_stage = ExtResource("2")

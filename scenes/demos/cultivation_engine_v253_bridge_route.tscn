@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v252_paused_beat_summary.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/formation_skirmish/bridge_route_stage.gd" id="2"]
+
+[node name="CultivationEngineV253BridgeRoute" instance=ExtResource("1")]
+edition_label = "v0.4.239 · 石桥探路"
+bridge_stage = ExtResource("2")

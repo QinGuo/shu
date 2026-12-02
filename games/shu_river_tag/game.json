@@ -1,0 +1,355 @@
+{
+  "id": "shu_river_tag",
+  "version": "0.4.29",
+  "title": "蜀·河畔遗签",
+  "subtitle": "返山记行之后，再走一次河岸茶街",
+  "description": "茶棚拾到一枚木签。在收簿前在北巷还给周小满，或托行栈替他留着。",
+  "base_manifest": "res://games/shu_morning_lesson/game.json",
+  "source": {
+    "repo": "jggagi/sub",
+    "path": "shanxia-river-lost-tag/episode.json",
+    "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
+    "sha256": "76459478cfebde0b1cdd72aec7516f65a329da07399f5d21be900c14091cc2bd",
+    "status": "本机工作树原创候选"
+  },
+  "initial_flags": {
+    "river_tag_found": false,
+    "river_tag_returned": false,
+    "river_tag_left_at_inn": false
+  },
+  "actions": {
+    "open_river_tag_offer": {
+      "label": "问茶棚木签",
+      "description": "问茶棚木签",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "journey_home_recorded": true,
+          "river_tag_returned": false,
+          "river_tag_left_at_inn": false,
+          "river_tag_found": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "river_tag_offer",
+      "target_scene": "",
+      "character": "",
+      "result": "茶摊掌柜捡到了一枚写着「满」的木签。"
+    },
+    "open_river_tag_zhou": {
+      "label": "问小满认签",
+      "description": "问小满认签",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "journey_home_recorded": true,
+          "river_tag_returned": false,
+          "river_tag_left_at_inn": false,
+          "river_tag_found": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "river_tag_zhou",
+      "target_scene": "",
+      "character": "",
+      "result": "砚秋走到北巷，让小满认认木签。"
+    },
+    "open_river_tag_inn": {
+      "label": "问行栈代收",
+      "description": "问行栈代收",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "journey_home_recorded": true,
+          "river_tag_returned": false,
+          "river_tag_left_at_inn": false,
+          "river_tag_found": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "river_tag_inn",
+      "target_scene": "",
+      "character": "",
+      "result": "何守川从柜上取下行栈的簿子。"
+    },
+    "take_river_tag": {
+      "label": "带上取货木签",
+      "description": "带上取货木签",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "journey_home_recorded": true,
+          "river_tag_returned": false,
+          "river_tag_left_at_inn": false,
+          "river_tag_found": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "river_tag_found",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "character": "",
+      "result": "砚秋收好小满掉在茶棚的取货木签。"
+    },
+    "return_tag_to_zhou": {
+      "label": "北巷亲手还签",
+      "description": "北巷亲手还签",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 1,
+      "costs": {
+        "energy": 8
+      },
+      "gains": {
+        "understanding": 3
+      },
+      "conditions": {
+        "flags": {
+          "journey_home_recorded": true,
+          "river_tag_returned": false,
+          "river_tag_left_at_inn": false,
+          "river_tag_found": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "river_tag_returned",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "character": "",
+      "result": "砚秋把木签交还小满，陪他认清了两堆相像的货。"
+    },
+    "leave_tag_at_inn": {
+      "label": "托行栈代收",
+      "description": "托行栈代收",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "journey_home_recorded": true,
+          "river_tag_returned": false,
+          "river_tag_left_at_inn": false,
+          "river_tag_found": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "river_tag_left_at_inn",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "character": "",
+      "result": "砚秋把木签托付给何守川，小满来行栈对簿时便可取。"
+    },
+    "recall_river_tag_zhou": {
+      "label": "茶棚回话",
+      "description": "茶棚回话",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "journey_home_recorded": true,
+          "river_tag_returned": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "character": "",
+      "result": "掌柜把茶盏摆齐。小满刚从河边路过，说货都点清了，还请我替他向你道一声谢。"
+    },
+    "recall_river_tag_inn": {
+      "label": "茶棚回话",
+      "description": "茶棚回话",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "flags": {
+          "journey_home_recorded": true,
+          "river_tag_left_at_inn": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "character": "",
+      "result": "掌柜听说木签交了行栈，收起压签的茶盘。何守川肯接这事，我便不用留着空盏等小满了。"
+    }
+  },
+  "events": {
+    "river_tag_offer": {
+      "title": "茶棚捡到的木签",
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "type": "choice",
+          "text": "掌柜从茶盘底下抽出一枚木签。签背有个「满」字。小满四处替人递信，自己取货的凭据倒落在这儿。北巷辰时至午时还点货。晚了，交给行栈的何掌柜也成。",
+          "options": [
+            {
+              "id": "take_river_tag",
+              "label": "带上木签",
+              "action": "take_river_tag",
+              "next": "taken",
+              "conditions": {}
+            },
+            {
+              "id": "defer_river_tag",
+              "label": "稍后再来",
+              "action": "",
+              "next": "later",
+              "conditions": {}
+            }
+          ]
+        },
+        "taken": {
+          "type": "end",
+          "text": "掌柜擦干签上的水，把它递给砚秋。"
+        },
+        "later": {
+          "type": "end",
+          "text": "掌柜把木签放回茶盘底下。"
+        }
+      }
+    },
+    "river_tag_zhou": {
+      "title": "北巷还签",
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "type": "choice",
+          "speaker": "zhou_xiaoman",
+          "text": "是我的签！挑担的人把要领的货分在两堆，我怕认错，一直没敢去搬。你若肯陪我把记号对一遍，我今天还能把这批交齐。",
+          "options": [
+            {
+              "id": "return_tag_to_zhou",
+              "label": "陪小满点清货件",
+              "action": "return_tag_to_zhou",
+              "next": "done",
+              "conditions": {}
+            },
+            {
+              "id": "keep_river_tag",
+              "label": "先把木签收好",
+              "action": "",
+              "next": "later",
+              "conditions": {}
+            }
+          ]
+        },
+        "done": {
+          "type": "end",
+          "text": "小满照着砚秋的指点，把相像的两捆分开。他拎起自己那捆，把木签系紧了才走。"
+        },
+        "later": {
+          "type": "end",
+          "text": "小满还在试着分辨包上的记号。砚秋把木签暂放回袖里。"
+        }
+      }
+    },
+    "river_tag_inn": {
+      "title": "行栈代收",
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "type": "choice",
+          "speaker": "he_shouchuan",
+          "text": "小满每天都要来行栈对一次簿。你把签放我这儿，我夹在他那一页，等他来亲手取。",
+          "options": [
+            {
+              "id": "leave_tag_at_inn",
+              "label": "托何守川保管",
+              "action": "leave_tag_at_inn",
+              "next": "done",
+              "conditions": {}
+            },
+            {
+              "id": "keep_river_tag",
+              "label": "先把木签收好",
+              "action": "",
+              "next": "later",
+              "conditions": {}
+            }
+          ]
+        },
+        "done": {
+          "type": "end",
+          "text": "何守川在簿边记下砚秋的名字，把木签压在小满那一页。"
+        },
+        "later": {
+          "type": "end",
+          "text": "何守川把簿子合上。若要代收，随时拿来便是。"
+        }
+      }
+    }
+  },
+  "walk_followups": {
+    "tea_seller": [
+      "open_river_tag_offer",
+      "recall_river_tag_zhou",
+      "recall_river_tag_inn"
+    ],
+    "zhou_xiaoman": [
+      "open_river_tag_zhou"
+    ],
+    "he_shouchuan": [
+      "open_river_tag_inn"
+    ]
+  },
+  "river_tag": {
+    "first_slot": 1,
+    "last_slot": 3,
+    "late_zhou": "北巷今儿已经停单。何掌柜还在行栈，你可以把签托给他，也可以等明日辰时再来。",
+    "early_zhou": "我这会儿还没开簿，要到辰时才点货。你若赶路，行栈可以替我收着。"
+  }
+}

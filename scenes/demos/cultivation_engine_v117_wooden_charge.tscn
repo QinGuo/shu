@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v116_wooden_approach.tscn" id="1"]
+
+[node name="CultivationEngineV117WoodenCharge" instance=ExtResource("1")]
+edition_label = "v0.4.103"
+windup_mobile_charge = true

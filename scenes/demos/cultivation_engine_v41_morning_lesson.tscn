@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v40_first_trial.tscn" id="1"]
+[ext_resource type="Script" path="res://addons/cultivation_mode/morning_lesson_mode_view.gd" id="2"]
+
+[node name="CultivationEngineV41MorningLesson" instance=ExtResource("1")]
+script = ExtResource("2")
+catalog_path = "res://games/morning_lesson_catalog.json"
+edition_label = "v0.4.27"

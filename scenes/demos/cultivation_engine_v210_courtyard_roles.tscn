@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v209_courtyard_arrival.tscn" id="1"]
+
+[node name="CultivationEngineV210CourtyardRoles" instance=ExtResource("1")]
+edition_label = "v0.4.196 · 松院分路"
+wooden_arrival_roles = true

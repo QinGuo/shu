@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v240_duel_pine_followup.tscn" id="1"]
+
+[node name="CultivationEngineV241CourtyardGround" instance=ExtResource("1")]
+edition_label = "v0.4.227 · 松院足迹"
+wooden_focus_ground = true

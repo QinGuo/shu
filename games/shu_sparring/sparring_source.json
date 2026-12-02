@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/jggagi/shu",
+  "commit": "36760937d1c643a53652ccc5cffd8001ff785a1c",
+  "path": "addons/cultivation_mode/ambush_rules.gd",
+  "original_sha256": "0253ca749018ed2bb38f1730616c9dc26aee86c644a6a02e55cb2589dee73d6e",
+  "adapted_path": "addons/cultivation_mode/sparring_rules.gd",
+  "changes": "演练语境的回合与收场提示。格网、移动、命中预览、击退、截势和回合结算沿用已归档实现。",
+  "upstream": "jggagi/chengping a4a6c1c，沿用既有两项目适配授权及原素材条款。"
+}

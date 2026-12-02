@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/jggagi/sub",
+  "path": "shanxia-basket-cover/story.json",
+  "source_status": "local uncommitted draft",
+  "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
+  "sha256": "83418c02226381e6e13d1c9e0a9645e3d4fb8fbcb7af7e89530d81a98db8404e",
+  "baseline_pack": "res://games/shu_journey_home/game.json",
+  "reuse": "换位的练习原文沿用 shanxia-companion-drill/story.json；不改原有首程经历与结局。"
+}

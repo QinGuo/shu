@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v151_courtyard_focus.tscn" id="1"]
+
+[node name="CultivationEngineV153DuelContact" instance=ExtResource("1")]
+edition_label = "v0.4.139 · 剑坪接招"
+duel_contact_staging = true

@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/jggagi/sub",
+  "path": "shanxia-bridge-reflection/story.json",
+  "source_status": "local uncommitted draft",
+  "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
+  "sha256": "259171249c7abbe45c98b16a1085d6ca305549117c68cf22e8eed1a6d38e7545",
+  "baseline_pack": "res://games/shu_escort_cover/game.json"
+}

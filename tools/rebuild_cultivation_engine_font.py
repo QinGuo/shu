@@ -1,4 +1,4 @@
-"""Subset the existing pinned OFL source for engine UI and both content packs."""
+"""Subset the pinned OFL font for the engine UI, combat UI, and game content."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -17,7 +17,7 @@ def main():
     args = parser.parse_args()
     if hashlib.sha256(args.source.read_bytes()).hexdigest() != SOURCE_SHA:
         raise SystemExit("Unexpected font source; preserve the pinned source/version")
-    paths = sorted(p for folder in ["addons/cultivation_mode", "games"]
+    paths = sorted(p for folder in ["addons/cultivation_mode", "games", "scripts/formation_skirmish", "trunk"]
                    for p in (ROOT / folder).rglob("*") if p.suffix in {".gd", ".json"})
     inputs = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     chars = set(range(32, 127)) | {ord(c) for p in paths for c in p.read_text() if ord(c) >= 32}

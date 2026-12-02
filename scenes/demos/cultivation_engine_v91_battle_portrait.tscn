@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v90_bridge_site_light.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/tinglan/court-portrait.webp" id="2"]
+
+[node name="CultivationEngineV91BattlePortrait" instance=ExtResource("1")]
+edition_label = "v0.4.77"
+court_illustration = ExtResource("2")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v192_duel_retry.tscn" id="1"]
+
+[node name="CultivationEngineV193DuelCourtesy" instance=ExtResource("1")]
+edition_label = "v0.4.179 · 剑坪收剑礼"
+duel_closing_courtesy = true

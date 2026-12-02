@@ -1,7 +1,9 @@
 extends "res://addons/cultivation_mode/town_mode_view.gd"
-## Presentation-only replacement. Keeps the exact P1b content and checkpoint IDs.
+## Projects walkable town packs onto the 3D street.
 
 const HD2DWalkerScript = preload("res://addons/cultivation_mode/town_hd2d_walker.gd")
+
+@export var resident_heights: Dictionary[String, float] = {}
 
 
 func audit_snapshot() -> Dictionary:
@@ -14,7 +16,7 @@ func _build_scene_surface(scene_info: Dictionary) -> void:
 	if not _town_scene():
 		super._build_scene_surface(scene_info)
 		return
-	_town_walker = HD2DWalkerScript.new() as Control
+	_town_walker = _create_town_walker()
 	_town_walker.name = "TownWalker"
 	_town_walker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_scene_surface.add_child(_town_walker)
@@ -24,8 +26,13 @@ func _build_scene_surface(scene_info: Dictionary) -> void:
 	var map: Dictionary = _current_pack().walks.scenes[map_id]
 	var enabled := str(state.phase) == "ready" and _confirmation.is_empty() and not _input_busy
 	_town_walker.call("setup", _session, map_id, map, _theme_resource.default_font, enabled)
+	_town_walker.call("add_residents", _current_pack(), resident_heights)
 	_town_walker.connect("interaction_requested", _on_town_interaction)
 	_town_walker.connect("feedback", _on_town_feedback)
+
+
+func _create_town_walker() -> Control:
+	return HD2DWalkerScript.new()
 
 
 func _build_header() -> PanelContainer:

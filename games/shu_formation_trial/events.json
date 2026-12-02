@@ -1,0 +1,363 @@
+{
+  "mentor_tip": {
+    "title": "慢半步",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "师父，刚才那一剑，我明明已经快了，怎么还是收不住？",
+        "voice": "opening",
+        "next": "sit"
+      },
+      "sit": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "过来坐。你这口气，还留在剑坪上呢。",
+        "voice": "sit",
+        "next": "hurry"
+      },
+      "hurry": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "我就是想早些练好，免得总让您等。",
+        "voice": "hurry",
+        "next": "advice"
+      },
+      "advice": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "剑快一点不难。难的是出剑时，心里不抢那一步。",
+        "voice": "advice",
+        "next": "choice"
+      },
+      "choice": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "先陪我听一会儿雨。等肩膀松了，再想刚才那一剑。",
+        "voice": "choice",
+        "options": [
+          {
+            "id": "take_lesson",
+            "label": "坐下来，随师父调息（精力8 · 1时辰）",
+            "next": "lesson_taken",
+            "action": "claim_mentor_lesson",
+            "conditions": {
+              "stats_gte": {
+                "energy": 8
+              },
+              "flags": {
+                "mentor_lesson_accepted": false
+              }
+            }
+          },
+          {
+            "id": "return_to_practice",
+            "label": "先回去自己试试",
+            "next": "lesson_skipped",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "lesson_taken": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "好，我不抢。先把这一口气放稳。",
+        "voice": "lesson_taken",
+        "next": "lesson_reply"
+      },
+      "lesson_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "这就对了。待会儿再出剑，记住此刻肩上的轻松。",
+        "voice": "lesson_reply",
+        "next": "end"
+      },
+      "lesson_skipped": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "那我先去试试。要是还不对，我再来找您。",
+        "voice": "lesson_skipped",
+        "next": "skip_reply"
+      },
+      "skip_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "去吧。慢半步，也无妨。",
+        "voice": "skip_reply",
+        "next": "end"
+      },
+      "end": {
+        "type": "end",
+        "text": "这番话先记在心里。下一次修习，看看剑势是否更稳。",
+        "set_flags": {
+          "mentor_lesson_heard": true
+        }
+      }
+    }
+  },
+  "mentor_practice_report": {
+    "title": "练剑回报",
+    "start": "report_question",
+    "nodes": {
+      "report_question": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "方才那套剑，练得如何？",
+        "voice": "report_question",
+        "options": [
+          {
+            "id": "with_lesson",
+            "label": "说说调息后的体会",
+            "next": "report_calm",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "mentor_lesson_accepted": true
+              }
+            }
+          },
+          {
+            "id": "self_practice",
+            "label": "说说自己试剑的体会",
+            "next": "report_try",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "mentor_lesson_accepted": false
+              }
+            }
+          },
+          {
+            "id": "later",
+            "label": "稍后再向师父回报",
+            "next": "laterend",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "report_calm": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "这回我没急着抢那一步，剑也收稳了。",
+        "voice": "report_calm",
+        "next": "report_calm_reply"
+      },
+      "report_calm_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "嗯，先记住这份从容。明日再练，不必把今天的力气都用尽。",
+        "voice": "report_calm_reply",
+        "next": "end"
+      },
+      "report_try": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "刚才还是有些急，不过我知道该从哪儿改了。",
+        "voice": "report_try",
+        "next": "report_try_reply"
+      },
+      "report_try_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "知道哪里急，就有了进步。先歇歇，明日再来。",
+        "voice": "report_try_reply",
+        "next": "end"
+      },
+      "end": {
+        "type": "end",
+        "text": "今日听教与练剑已记下，歇息后仍可继续修行。",
+        "set_flags": {
+          "mentor_reported": true
+        }
+      },
+      "laterend": {
+        "type": "end",
+        "text": "今日练剑已记录，稍后仍可回廊复命。"
+      }
+    }
+  },
+  "herb_delivery": {
+    "title": "午时验货",
+    "start": "delivery_choice",
+    "nodes": {
+      "delivery_choice": {
+        "type": "choice",
+        "text": "药铺柜前并着两面竹匾，苏阿禾把验货簿推到桌沿。\n两面匾看起来差不多。可以留下来逐匾复核，也可以核对货牌和匾脚的记号再动手。\n有一点理解，并看过货牌和竹匾，就能按记号分装。理解可在听雨廊领会，也可去书铺习得。",
+        "options": [
+          {
+            "id": "review_baskets",
+            "label": "逐匾复核 · 1时辰",
+            "action": "herb_delivery_review",
+            "next": "reviewed",
+            "conditions": {}
+          },
+          {
+            "id": "sort_baskets",
+            "label": "按记号分装 · 即刻",
+            "action": "herb_delivery_sort",
+            "next": "sorted",
+            "conditions": {}
+          },
+          {
+            "id": "visit_street",
+            "label": "先到街上看看",
+            "action": "",
+            "next": "left",
+            "conditions": {}
+          }
+        ]
+      },
+      "reviewed": {
+        "type": "end",
+        "text": "天光又移了一格。门边还压着罗松年的空收条。"
+      },
+      "sorted": {
+        "type": "end",
+        "text": "罗松年提走单绳竹匾。苏阿禾当场划掉了这笔退货。"
+      },
+      "left": {
+        "type": "end",
+        "text": "验货簿仍翻在原页。"
+      }
+    }
+  },
+  "bookstall_notes": {
+    "title": "书铺校记",
+    "start": "check_papers",
+    "nodes": {
+      "correct": {
+        "type": "end",
+        "text": "抄页已校定，渡簿的取货和签收在两岸各有一条。"
+      },
+      "mistake": {
+        "type": "end",
+        "text": "案上的原件仍可翻看。"
+      },
+      "copy": {
+        "type": "end",
+        "text": "两张带时辰与字号的小签已经抄齐。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "鹅卵石仍压着两张原件。"
+      },
+      "check_papers": {
+        "type": "choice",
+        "text": "柳知衡用鹅卵石压住卷起的纸角。抄页只剩一句待校：货船由西往东。\n核对两张同号存根，这一行该怎么记？\n校对正确可得两点理解，也可安心逐条抄录。",
+        "options": [
+          {
+            "id": "east_to_west",
+            "label": "东岸取，西岸交\n1时辰",
+            "action": "bookstall_correct",
+            "next": "correct",
+            "conditions": {}
+          },
+          {
+            "id": "west_to_east",
+            "label": "西岸取，东岸交\n1时辰",
+            "action": "bookstall_mistake",
+            "next": "mistake",
+            "conditions": {}
+          },
+          {
+            "id": "copy_bookstall",
+            "label": "逐条抄录\n2时辰 · 理解+1",
+            "action": "bookstall_copy",
+            "next": "copy",
+            "conditions": {}
+          },
+          {
+            "id": "leave_bookstall",
+            "label": "先去街上",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ],
+        "records": [
+          "荷字三号 · 辰时，船户在东岸取货。",
+          "荷字三号 · 巳时，货主在西岸签收。"
+        ]
+      }
+    }
+  },
+  "bridge_handoff_receipt": {
+    "title": "石桥签收回条",
+    "start": "read_papers",
+    "nodes": {
+      "read_papers": {
+        "type": "choice",
+        "text": "苏阿禾把两联回条一上一下压在柜角。\n校录两联可得两点理解。纸留在柜上，日后也能来读。",
+        "records": [
+          "出库联 · 山下药铺发出药篓，附号签。",
+          "签收联 · 对岸验签收篓，木签随返程交回。"
+        ],
+        "options": [
+          {
+            "id": "copy_handoff",
+            "label": "校录两联\n1时辰 · 理解+2",
+            "action": "copy_handoff_receipt",
+            "next": "copied",
+            "conditions": {}
+          },
+          {
+            "id": "leave_handoff",
+            "label": "先收起 · 免费",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "copied": {
+        "type": "end",
+        "text": "两张原件仍压在柜角，新抄页已夹进江砚秋的札记。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "两联照原样留在柜角，往后走近药铺还可翻看。"
+      }
+    }
+  },
+  "road_handoff_receipt": {
+    "title": "官道转递回条",
+    "start": "read_papers",
+    "nodes": {
+      "read_papers": {
+        "type": "choice",
+        "text": "苏阿禾把行栈刚送来的转递联和空白签收联并排铺开。\n校录两联可得两点理解。纸留在柜上，日后也能来读。",
+        "records": [
+          "转递联 · 行栈已接篓，登记接手人，改走官道。",
+          "签收联 · 暂空，待收货处签收后补回。"
+        ],
+        "options": [
+          {
+            "id": "copy_handoff",
+            "label": "校录两联\n1时辰 · 理解+2",
+            "action": "copy_handoff_receipt",
+            "next": "copied",
+            "conditions": {}
+          },
+          {
+            "id": "leave_handoff",
+            "label": "先收起 · 免费",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "copied": {
+        "type": "end",
+        "text": "两张原件仍压在柜角，新抄页已夹进江砚秋的札记。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "两联照原样留在柜角，往后走近药铺还可翻看。"
+      }
+    }
+  }
+}

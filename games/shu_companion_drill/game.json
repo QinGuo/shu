@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "shu_companion_drill",
+  "version": "0.3.9",
+  "title": "蜀·同门合练",
+  "subtitle": "学会换位，再行护药",
+  "description": "在后山与沈听岚合练，花一时辰习得换位。可在试剑与石桥护药中用上。",
+  "initial_scene": "tingyu_corridor",
+  "initial_flags": {
+    "mentor_lesson_heard": false,
+    "mentor_lesson_accepted": false,
+    "breathing_hint": false,
+    "mentor_practice_finished": false,
+    "mentor_reported": false,
+    "town_visited": false,
+    "town_returned": false,
+    "town_observed": false,
+    "town_tea_greeted": false,
+    "town_sign_read": false,
+    "herb_basket_seen": false,
+    "herb_delivery_done": false,
+    "herb_delivery_sorted": false,
+    "sparring_passed": false,
+    "escort_resolved": false,
+    "escort_delivered": false,
+    "escort_reported": false,
+    "escort_relay_resolved": false,
+    "escort_relay_delivered": false,
+    "escort_relay_reported": false,
+    "companion_swap_learned": false
+  },
+  "theme": {
+    "accent": "#397C78",
+    "paper": "#F3EBDD"
+  },
+  "files": {
+    "rules": "rules.json",
+    "characters": "characters.json",
+    "scenes": "scenes.json",
+    "actions": "activities.json",
+    "events": "events.json",
+    "motions": "motions.json",
+    "voices": "voices.json",
+    "walks": "walks.json"
+  },
+  "source_note": "同门合练的来源见 companion_source.json。此前护药及补运沿用原稿。",
+  "sparring": {
+    "encounter_sha256": "087f7e30e2a7f6ffec16f40bf3f29231855a9034e71e3fb98ce385fbc182e973"
+  },
+  "bridge_escort": {
+    "encounter_sha256": "0b60c9ef2318d92e3e5f064dd950387c36d233dcc962f957c98adb410fb2b359"
+  },
+  "bridge_relay": {
+    "encounter_sha256": "f90dbb3f8b589039f3b68b3b6d18ab1d9170daea830d1757656ddfd5f3d4964b"
+  },
+  "companion_training": {
+    "actor": "tinglan",
+    "action": "drill_with_tinglan",
+    "skill": {
+      "id": "swap",
+      "label": "换位",
+      "effect": "swap",
+      "description": "与相邻同伴交换位置。听岚本轮每次受击少受三点伤害。",
+      "range": 1,
+      "damage": 0
+    }
+  }
+}

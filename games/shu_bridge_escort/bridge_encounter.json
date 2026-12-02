@@ -1,0 +1,204 @@
+{
+  "width": 7,
+  "height": 5,
+  "survive_rounds": 2,
+  "obstacles": [
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      1
+    ]
+  ],
+  "barricades": [],
+  "objective": {
+    "name": "药篓",
+    "pos": [
+      2,
+      2
+    ],
+    "hp": 12,
+    "max_hp": 12
+  },
+  "units": [
+    {
+      "id": "jiang",
+      "name": "江砚秋",
+      "role": "swordsman",
+      "team": "player",
+      "pos": [
+        2,
+        3
+      ],
+      "hp": 16,
+      "max_hp": 16,
+      "move_range": 3,
+      "skills": [
+        "strike",
+        "guard"
+      ]
+    },
+    {
+      "id": "tinglan",
+      "name": "沈听岚",
+      "role": "disciple",
+      "team": "player",
+      "pos": [
+        3,
+        4
+      ],
+      "hp": 14,
+      "max_hp": 14,
+      "move_range": 3,
+      "skills": [
+        "strike",
+        "interrupt",
+        "guard"
+      ]
+    },
+    {
+      "id": "ram",
+      "name": "拦桥客",
+      "role": "brute",
+      "team": "enemy",
+      "pos": [
+        4,
+        2
+      ],
+      "hp": 9,
+      "max_hp": 9,
+      "move_range": 2,
+      "skills": [],
+      "attack": {
+        "label": "冲向药篓",
+        "effect": "melee",
+        "damage": 6,
+        "range": 1,
+        "move_range": 2,
+        "target": "objective"
+      }
+    },
+    {
+      "id": "sweep",
+      "name": "侧路客",
+      "role": "blade",
+      "team": "enemy",
+      "pos": [
+        5,
+        3
+      ],
+      "hp": 8,
+      "max_hp": 8,
+      "move_range": 2,
+      "skills": [],
+      "attack": {
+        "label": "直线逼近",
+        "effect": "line",
+        "damage": 4,
+        "range": 2,
+        "move_range": 2,
+        "target": "nearest_player"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "strike",
+      "label": "基础剑式",
+      "description": "近身一格，削去对手六点耐久。",
+      "effect": "strike",
+      "range": 1,
+      "damage": 6
+    },
+    {
+      "id": "pierce",
+      "label": "穿云剑",
+      "description": "沿一条直线刺出两格，石栏会挡住剑路。",
+      "effect": "pierce",
+      "range": 2,
+      "damage": 4
+    },
+    {
+      "id": "push",
+      "label": "回澜剑",
+      "description": "近身击退对手两格，对手的攻击格会随之改变。",
+      "effect": "push",
+      "range": 1,
+      "damage": 2,
+      "push_distance": 2
+    },
+    {
+      "id": "interrupt",
+      "label": "截势",
+      "description": "打断对手这一回合的进攻。",
+      "effect": "interrupt",
+      "range": 1,
+      "damage": 2
+    },
+    {
+      "id": "guard",
+      "label": "守势",
+      "description": "原地防守，本回合所受伤害减三。",
+      "effect": "guard",
+      "range": 0,
+      "damage": 0
+    }
+  ],
+  "training": {
+    "actor": "jiang",
+    "unlocks": {
+      "pierce": "listening_rain",
+      "push": "returning_tide"
+    }
+  },
+  "presentation": {
+    "title": "石桥护药",
+    "goal": "守住药篓两回合，或击退拦路人。",
+    "win": "交割完成",
+    "loss": "护送中止",
+    "exit": "撤回街口",
+    "open_log": "逐匾复核后，交运的药篓先放在桥心宽处，桥栏外侧还留着待领的匾。",
+    "hold_log": "接药人到桥头，药篓保住了。",
+    "win_log": "拦路客已退开，桥上可以交割。",
+    "exit_log": "两人退回桥头，把交割缓下来。",
+    "obstacle": "石栏",
+    "return": "回到街口"
+  },
+  "shelter": {
+    "flag": "herb_delivery_sorted",
+    "objective": {
+      "name": "药篓",
+      "pos": [
+        1,
+        2
+      ],
+      "hp": 12,
+      "max_hp": 12
+    },
+    "obstacles": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "open_log": "按记号分装并交还一匾后，交运的药篓能提到近岸石栏后，绕过栏边才够得着。"
+  }
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v256_bridge_delivery_handoff.tscn" id="1"]
+
+[node name="CultivationEngineV257CourtyardCharge" instance=ExtResource("1")]
+edition_label = "v0.4.243 · 松院观阵"
+wooden_charge_readability = true

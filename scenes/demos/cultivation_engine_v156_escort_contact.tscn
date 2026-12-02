@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v155_mountain_duel_court.tscn" id="1"]
+
+[node name="CultivationEngineV156EscortContact" instance=ExtResource("1")]
+edition_label = "v0.4.142 · 守篓见招"
+escort_focus_nameplates = true

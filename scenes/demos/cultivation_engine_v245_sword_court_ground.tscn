@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v244_bamboo_footpath.tscn" id="1"]
+
+[node name="CultivationEngineV245SwordCourtGround" instance=ExtResource("1")]
+edition_label = "v0.4.231 · 剑坪剑路"
+duel_ground_readout = true

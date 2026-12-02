@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v215_courtyard_pine_shadows.tscn" id="1"]
+
+[node name="CultivationEngineV216CourtyardExchangeReadout" instance=ExtResource("1")]
+edition_label = "v0.4.202 · 松院来招"
+wooden_courtyard_exchange_readout = true

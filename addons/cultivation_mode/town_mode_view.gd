@@ -71,15 +71,20 @@ func _build_game_view() -> Control:
 	if not _confirmation.is_empty():
 		sidebar.add_child(_build_confirmation_panel("InlineConfirmation"))
 	sidebar.add_child(_build_stats_panel())
-	var note := _titled_panel("街口行走", "TownHelpPanel")
-	var content := _panel_body(note)
-	content.add_child(_make_label("点空地绕过摊棚；点掌柜、木牌或返山石阶，走近后互动。",16,INK,true))
-	content.add_child(_make_label("行走、阅读免费。返山花一时辰，不扣精力。",15,TEAL,true))
-	_town_feedback = _make_label("可随时存档，继续时回到原地。",14,MUTED_INK,true,"TownFeedback")
-	content.add_child(_town_feedback)
-	sidebar.add_child(note)
+	sidebar.add_child(_build_town_help_panel())
 	sidebar.add_child(_build_journal_panel())
 	return body
+
+
+func _build_town_help_panel() -> PanelContainer:
+	var note := _titled_panel("街口行走", "TownHelpPanel")
+	var content := _panel_body(note)
+	content.add_child(_make_label("点空地绕过摊棚；点人物、木牌或返山石阶，走近后互动。",16,INK,true))
+	content.add_child(_make_label("行走、阅读免费。返山花一时辰，不扣精力。",15,TEAL,true))
+	var save_hint := "可随时存档，继续时回到原地。" if bool(_session.call("can_save")) else "处理结束后可存档。"
+	_town_feedback = _make_label(save_hint,14,MUTED_INK,true,"TownFeedback")
+	content.add_child(_town_feedback)
+	return note
 
 
 func _build_scene_surface(scene_info: Dictionary) -> void:
@@ -144,5 +149,8 @@ func _on_town_interaction(id: String, captured_run_id: String, captured_revision
 	_input_busy = false
 	if bool(result.get("ok",false)):
 		_town_interactions += 1
-	_set_status("走近后，留下一段街口见闻。" if bool(result.get("ok",false)) else str(result.get("reason","暂时不能互动。")),not bool(result.get("ok",false)))
+		var in_event := str(_snapshot().phase) == "event"
+		_set_status("请选择如何处理。" if in_event else "走近后，留下一段街口见闻。")
+	else:
+		_set_status(str(result.get("reason", "暂时不能互动。")), true)
 	_render()

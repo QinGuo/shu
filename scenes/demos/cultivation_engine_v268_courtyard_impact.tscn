@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v267_bamboo_canopy.tscn" id="1"]
+
+[node name="CultivationEngineV268CourtyardImpact" instance=ExtResource("1")]
+edition_label = "v0.4.254 · 松院识冲"
+wooden_courtyard_charge_contact = true

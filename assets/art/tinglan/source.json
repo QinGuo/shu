@@ -1,0 +1,20 @@
+{
+  "asset": "res://assets/art/tinglan/back-mountain.webp",
+  "provider": "codex-imagegen",
+  "model": null,
+  "author": "Shu project with ChatGPT built-in ImageGen",
+  "license": "Original Shu candidate derived from the user-supplied Shu roster reference.",
+  "reference": "docs/concepts/03-character-roster.png",
+  "reference_sha256": "267fa67dc43133794c4df914501515056e323b41a3379c56e8b4b14590e17da0",
+  "prompt": "art/prompts/tinglan-back-mountain.txt",
+  "source_sha256": "1803630cea5abe0de7973854e5bb1bc9c4ffbc652842f9d3f1a567e68d85a7ea",
+  "sha256": "e66efcb55bc6b41f87514d90cb7bbc300c3198ea138a94dd6179523b65e660c5",
+  "size": [
+    839,
+    1000
+  ],
+  "conversion": "Alpha trim, resize height to 1000px, WebP quality 91. Transparency preserved.",
+  "pose": "relaxed standing, sheathed sword",
+  "anchor": "scene placement uses bottom-center and the visible boot line",
+  "status": "local playtest candidate"
+}

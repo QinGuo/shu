@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v237_courtyard_contacts.tscn" id="1"]
+
+[node name="CultivationEngineV238DuelArrival" instance=ExtResource("1")]
+edition_label = "v0.4.224 · 剑坪照面"
+duel_arrival_choice = true

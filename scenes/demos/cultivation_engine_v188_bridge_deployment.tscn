@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v187_battle_entrance.tscn" id="1"]
+
+[node name="CultivationEngineV188BridgeDeployment" instance=ExtResource("1")]
+edition_label = "v0.4.174 · 石桥布阵详情"
+compact_bridge_deployment = true

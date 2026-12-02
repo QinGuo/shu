@@ -121,7 +121,8 @@ func execute_walk_interaction(interaction_id: String, operation_id: String, expe
 	var receipts: Dictionary = _dict_or_empty(state.get("receipts", {}))
 	if receipts.has(operation):
 		var prior: Dictionary = _dict_or_empty(receipts[operation])
-		if prior.get("kind", "") == "walk" and prior.get("interaction_id", "") == interaction_id and contract.valid_receipt(pack, str(prior.get("action_id", "")), interaction_id):
+		var before: Dictionary = _dict_or_empty(_dict_or_empty(prior.get("result")).get("before"))
+		if prior.get("kind", "") == "walk" and prior.get("interaction_id", "") == interaction_id and contract.valid_receipt(pack, str(prior.get("action_id", "")), interaction_id, before):
 			return _duplicate_result(prior)
 		return _failure("操作编号已用于其他请求", "operation_mismatch")
 	if int(state.get("revision", -1)) != expected_revision:
@@ -147,7 +148,7 @@ func execute_walk_interaction(interaction_id: String, operation_id: String, expe
 	return _dict_or_empty(prepared.get("result")).duplicate(true)
 
 
-func available_actions() -> Array[Dictionary]:
+func available_actions(include_forecast: bool = false) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var actions: Dictionary = _dict_or_empty(pack.get("actions", {}))
 	for action_key in actions.keys():
@@ -162,7 +163,7 @@ func available_actions() -> Array[Dictionary]:
 		if not (scenes is Array) or not scenes.has(state.get("scene", "")):
 			continue
 		var availability: Dictionary = _check_action(action_id, action, true, PHASE_READY)
-		result.append({
+		var view: Dictionary = {
 			"id": action_id,
 			"label": str(action.get("label", action_id)),
 			"description": str(action.get("description", "")),
@@ -173,7 +174,11 @@ func available_actions() -> Array[Dictionary]:
 			"duration": int(action.get("duration", 0)),
 			"show_count": bool(action.get("show_count", false)),
 			"count": int(_dict_or_empty(state.get("counts", {})).get(action_id, 0))
-		})
+		}
+		if include_forecast and view.enabled:
+			var effects: Dictionary = _project_action_effects(action)
+			view["forecast"] = {"stats": effects.delta, "time": effects.time}
+		result.append(view)
 	return result
 
 
@@ -640,57 +645,15 @@ func restore(candidate: Dictionary) -> Dictionary:
 func _prepare_action(action_id: String, action: Dictionary, operation_id: String, kind: String, source: Dictionary) -> Dictionary:
 	var required_phase: String = PHASE_EVENT if kind == "choice" else PHASE_READY
 	var expected_menu: bool = kind == "action"
-	var availability: Dictionary = _check_action(action_id, action, expected_menu, required_phase)
+	var availability: Dictionary = _check_action(action_id, action, expected_menu, required_phase, kind == "walk")
 	if not bool(availability.get("ok", false)):
 		return availability
 	var next_state: Dictionary = state.duplicate(true)
 	var before: Dictionary = _position_snapshot(state)
-	var initial_stats: Dictionary = _dict_or_empty(state.get("stats", {})).duplicate(true)
-	var old_stats: Dictionary = _dict_or_empty(state.get("stats", {}))
-	var changed_stats: Dictionary = {}
-	var stat_ranges: Dictionary = _stat_ranges()
-	var costs_value: Variant = action.get("costs", {})
-	if not _valid_cost_map(costs_value, stat_ranges):
-		return {"ok": false, "reason": "行动消耗规则无效", "code": "invalid_action"}
-	var costs: Dictionary = costs_value
-	for stat_key in costs.keys():
-		var cost_stat_id: String = str(stat_key)
-		var amount: int = int(costs.get(stat_key, 0))
-		var current: int = int(initial_stats.get(cost_stat_id, 0))
-		initial_stats[cost_stat_id] = current - amount
-		changed_stats[cost_stat_id] = true
-	var gains: Dictionary = _dict_or_empty(action.get("gains", {}))
-	for stat_key in gains.keys():
-		var gain_stat_id: String = str(stat_key)
-		_apply_gain(initial_stats, stat_ranges, gain_stat_id, int(gains.get(stat_key, 0)))
-		changed_stats[gain_stat_id] = true
-	var flags: Dictionary = _dict_or_empty(next_state.get("flags", {})).duplicate(true)
-	var set_flags: Dictionary = _dict_or_empty(action.get("set_flags", {}))
-	for flag_key in set_flags.keys():
-		flags[str(flag_key)] = bool(set_flags.get(flag_key, false))
-	var bonuses_value: Variant = action.get("bonuses", [])
-	if bonuses_value is Array:
-		for bonus_value in bonuses_value:
-			if not (bonus_value is Dictionary):
-				continue
-			var bonus: Dictionary = bonus_value
-			var bonus_flag: String = str(bonus.get("flag", ""))
-			if bonus_flag.is_empty() or not bool(flags.get(bonus_flag, false)):
-				continue
-			var bonus_gains: Dictionary = _dict_or_empty(bonus.get("gains", {}))
-			for stat_key in bonus_gains.keys():
-				var bonus_stat_id: String = str(stat_key)
-				_apply_gain(initial_stats, stat_ranges, bonus_stat_id, int(bonus_gains.get(stat_key, 0)))
-				changed_stats[bonus_stat_id] = true
-			if bool(bonus.get("consume", false)):
-				flags[bonus_flag] = false
-	var once_key: String = str(action.get("once_key", ""))
-	if not once_key.is_empty():
-		flags[once_key] = true
+	var effects: Dictionary = _project_action_effects(action)
 	var duration: int = int(action.get("duration", 0))
-	var time: Dictionary = _advance_time(int(next_state.get("day", 1)), int(next_state.get("slot", 0)), duration)
-	next_state["day"] = int(time.get("day", next_state.get("day", 1)))
-	next_state["slot"] = int(time.get("slot", next_state.get("slot", 0)))
+	next_state["day"] = effects.time.day
+	next_state["slot"] = effects.time.slot
 	var target_scene: String = str(action.get("target_scene", ""))
 	if not target_scene.is_empty():
 		next_state["scene"] = target_scene
@@ -698,8 +661,8 @@ func _prepare_action(action_id: String, action: Dictionary, operation_id: String
 		if walk_maps.has(target_scene):
 			var spawn: Array = walk_maps[target_scene].spawn
 			next_state["exploration"]["positions"][target_scene] = [int(spawn[0]), int(spawn[1])]
-	next_state["stats"] = initial_stats
-	next_state["flags"] = flags
+	next_state["stats"] = effects.stats
+	next_state["flags"] = effects.flags
 	var was_quest_active: bool = not QuestRuntimeScript.new().active(pack, state).is_empty()
 	QuestRuntimeScript.new().apply(pack, next_state, action)
 	var counts: Dictionary = _dict_or_empty(next_state.get("counts", {})).duplicate(true)
@@ -707,10 +670,7 @@ func _prepare_action(action_id: String, action: Dictionary, operation_id: String
 	next_state["counts"] = counts
 	var sequence: int = int(next_state.get("sequence", 0)) + 1
 	var after: Dictionary = _position_snapshot(next_state)
-	var actual_deltas: Dictionary = {}
-	for stat_key in changed_stats.keys():
-		var delta_stat_id: String = str(stat_key)
-		actual_deltas[delta_stat_id] = int(initial_stats.get(delta_stat_id, 0)) - int(old_stats.get(delta_stat_id, 0))
+	var actual_deltas: Dictionary = effects.delta
 	var action_label: String = str(action.get("label", action_id))
 	var message: String = str(action.get("result", ""))
 	if message.is_empty():
@@ -802,7 +762,7 @@ func _prepare_action(action_id: String, action: Dictionary, operation_id: String
 	return {"ok": true, "state": next_state, "result": result}
 
 
-func _check_action(action_id: String, action: Dictionary, expected_menu: bool, required_phase: String) -> Dictionary:
+func _check_action(action_id: String, action: Dictionary, expected_menu: bool, required_phase: String, walk_event_allowed: bool = false) -> Dictionary:
 	if state.get("phase", "") != required_phase:
 		return {"ok": false, "reason": "当前阶段不能执行行动", "code": "wrong_phase"}
 	if bool(action.get("menu", false)) != expected_menu:
@@ -815,7 +775,7 @@ func _check_action(action_id: String, action: Dictionary, expected_menu: bool, r
 	var event_value: Variant = action.get("event", "")
 	if not (event_value is String):
 		return {"ok": false, "reason": "行动剧情规则无效", "code": "invalid_action"}
-	if not expected_menu and not str(event_value).is_empty():
+	if not expected_menu and not walk_event_allowed and not str(event_value).is_empty():
 		return {"ok": false, "reason": "对话选项行动不能再开启剧情", "code": "not_available"}
 	var scenes_value: Variant = action.get("scenes", [])
 	if not (scenes_value is Array) or not scenes_value.has(state.get("scene", "")):
@@ -858,7 +818,7 @@ func _check_action(action_id: String, action: Dictionary, expected_menu: bool, r
 	if not _valid_flag_map(action.get("set_flags", {})):
 		return {"ok": false, "reason": "行动旗标规则无效", "code": "invalid_action"}
 	var event_id: String = str(event_value)
-	if expected_menu and not event_id.is_empty():
+	if not event_id.is_empty():
 		var event_data: Dictionary = _dict_or_empty(_dict_or_empty(pack.get("events", {})).get(event_id, {}))
 		if event_data.is_empty() or _event_node(event_id, str(event_data.get("start", ""))).is_empty():
 			return {"ok": false, "reason": "行动剧情入口无效", "code": "invalid_action"}
@@ -952,14 +912,49 @@ func _position_snapshot(source: Dictionary) -> Dictionary:
 	}
 
 
-func _advance_time(day: int, slot: int, duration: int) -> Dictionary:
+func forecast_time(day: int, slot: int, duration: int) -> Dictionary:
 	var rules: Dictionary = _dict_or_empty(pack.get("rules", {}))
 	var clock: Dictionary = _dict_or_empty(rules.get("clock", {}))
 	var slots: Array = _array_or_empty(clock.get("slots", []))
 	if slots.is_empty():
 		return {"day": day, "slot": slot}
-	var total: int = slot + duration
+	var total: int = slot + maxi(0, duration)
 	return {"day": day + int(total / slots.size()), "slot": total % slots.size()}
+
+
+func _project_action_effects(action: Dictionary) -> Dictionary:
+	# The caller has checked eligibility. Work on copies so a forecast cannot consume a bonus.
+	var old_stats: Dictionary = state.get("stats", {})
+	var stats: Dictionary = old_stats.duplicate()
+	var flags: Dictionary = state.get("flags", {}).duplicate()
+	var ranges: Dictionary = _stat_ranges()
+	var delta: Dictionary = {}
+	var costs: Dictionary = action.get("costs", {})
+	for stat_id: String in costs:
+		stats[stat_id] = int(stats.get(stat_id, 0)) - int(costs[stat_id])
+		delta[stat_id] = 0
+	var gains: Dictionary = action.get("gains", {})
+	for stat_id: String in gains:
+		_apply_gain(stats, ranges, stat_id, int(gains[stat_id]))
+		delta[stat_id] = 0
+	var set_flags: Dictionary = action.get("set_flags", {})
+	flags.merge(set_flags, true)
+	for bonus: Dictionary in action.get("bonuses", []):
+		var flag: String = bonus.flag
+		if not bool(flags.get(flag, false)):
+			continue
+		for stat_id: String in bonus.gains:
+			_apply_gain(stats, ranges, stat_id, int(bonus.gains[stat_id]))
+			delta[stat_id] = 0
+		if bonus.consume:
+			flags[flag] = false
+	var once_key: String = action.get("once_key", "")
+	if not once_key.is_empty():
+		flags[once_key] = true
+	for stat_id: String in delta:
+		delta[stat_id] = int(stats.get(stat_id, 0)) - int(old_stats.get(stat_id, 0))
+	var time: Dictionary = forecast_time(int(state.get("day", 1)), int(state.get("slot", 0)), int(action.get("duration", 0)))
+	return {"stats": stats, "flags": flags, "delta": delta, "time": time}
 
 
 func _apply_gain(stats: Dictionary, ranges: Dictionary, stat_id: String, amount: int) -> void:
@@ -1370,13 +1365,12 @@ func _validate_receipts(value: Dictionary, sequence: int, candidate_counts: Dict
 		if kind == "action":
 			if action_id.is_empty() or not str(wrapper.get("event_id", "")).is_empty() or not str(wrapper.get("node_id", "")).is_empty() or not str(wrapper.get("option_id", "")).is_empty():
 				return "存档行动回执无效"
-			var action_data: Dictionary = _dict_or_empty(_dict_or_empty(pack.get("actions", {})).get(action_id, {}))
-			if not bool(action_data.get("menu", false)):
+			if not _allows_action_receipt(action_id):
 				return "存档行动回执引用非菜单行动"
 		elif kind == "choice" and not _valid_choice_source(wrapper):
 			return "存档选项回执无效"
 		elif kind == "walk":
-			if not wrapper.get("interaction_id") is String or not WalksContractScript.new().valid_receipt(pack, action_id, str(wrapper.get("interaction_id", ""))) or not str(wrapper.get("event_id", "")).is_empty() or not str(wrapper.get("node_id", "")).is_empty() or not str(wrapper.get("option_id", "")).is_empty():
+			if not wrapper.get("interaction_id") is String or not str(wrapper.get("event_id", "")).is_empty() or not str(wrapper.get("node_id", "")).is_empty() or not str(wrapper.get("option_id", "")).is_empty():
 				return "存档城镇互动回执无效"
 		elif kind == "object":
 			var object_id_value: Variant = wrapper.get("object_id", null)
@@ -1388,6 +1382,10 @@ func _validate_receipts(value: Dictionary, sequence: int, candidate_counts: Dict
 	if seen_sequences.size() != sequence or candidate_counts != actual_counts:
 		return "存档回执与计数不一致"
 	return ""
+
+
+func _allows_action_receipt(action_id: String) -> bool:
+	return bool(pack.actions[action_id].get("menu", false))
 
 
 func _valid_choice_source(wrapper: Dictionary) -> bool:
@@ -1467,7 +1465,7 @@ func _validate_result(value: Dictionary, operation_id: String, kind: String, act
 			return false
 		if kind == "walk":
 			var interaction_id: String = str(wrapper.get("interaction_id", ""))
-			if value.get("interaction_id", "") != interaction_id or not WalksContractScript.new().valid_receipt(pack, action_id, interaction_id):
+			if value.get("interaction_id", "") != interaction_id or not WalksContractScript.new().valid_receipt(pack, action_id, interaction_id, before):
 				return false
 			var interaction: Dictionary = WalksContractScript.new().interaction(pack, interaction_id)
 			if before.scene != interaction.scene_id:

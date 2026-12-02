@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/jggagi/sub",
+  "path": "shanxia-companion-drill/story.json",
+  "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
+  "source_status": "local uncommitted draft",
+  "sha256": "8fedcd09730f6e75d293b196ae729099bdf9e6ea76fbec9353a8a1f149376872",
+  "cast": "assets/data/characters.json#disciple_tinglan"
+}

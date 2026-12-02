@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v166_trial_corridor_study.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/formation_skirmish/first_town_handoff_mode_view.gd" id="2"]
+
+[node name="CultivationEngineV167FirstTownHandoff" instance=ExtResource("1")]
+script = ExtResource("2")
+edition_label = "v0.4.153 · 下山问药"

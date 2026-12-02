@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v128_returning_tide.tscn" id="1"]
+
+[node name="CultivationEngineV129BridgeTide" instance=ExtResource("1")]
+edition_label = "v0.4.115"
+bridge_push_landings = true

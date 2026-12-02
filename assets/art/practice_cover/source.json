@@ -1,0 +1,22 @@
+{
+  "asset_id": "shu-practice-cover-captures-20261201",
+  "provider": "local-godot",
+  "author": "《蜀》项目 / Codex",
+  "version": "v0.4.172",
+  "created_at": "2026-12-01",
+  "rights": "现有《蜀》实机战场取景，随项目源码管理；原素材许可见各来源记录。",
+  "entry": "scenes/demos/cultivation_engine_v185_wooden_sweep_retry.tscn",
+  "capture": "tools/capture_practice_cover.gd",
+  "command": "godot --path <v185-staged-project> --audio-driver Dummy --script <absolute-path-to-capture-script> -- <existing-absolute-output-directory>",
+  "renderer": "Godot 4.7.2 Compatibility, native, 1152×720",
+  "assets_sha256": {
+    "assets/art/practice_cover/sword-court.webp": "02a414e90a24d631a2d7e50d803498f9f579344359db4298d407280b5a69bbae",
+    "assets/art/practice_cover/pine-courtyard.webp": "2832d07bc641df064b68bf6ec63316bfc01dee5cbedf2232112fd2ef067b16f2",
+    "assets/art/practice_cover/stone-bridge.webp": "c15714dccb8924b0d6068a3935ff271aebf470cfd3028283f3adaa29ff4d5f07",
+    "assets/art/practice_cover/bamboo-path.webp": "5c7b392255dd25aeeb107452c8609b2bfa47a37d311220909ac2781e60aaa208"
+  },
+  "source_sha256": {
+    "tools/capture_practice_cover.gd": "ed51cf7628667d1495a582bb0d103e95f6e7b37966ca9917b6cfb4b45308d630",
+    "scenes/demos/cultivation_engine_v185_wooden_sweep_retry.tscn": "da10fd6d66e4c43cb9384846b80ed5580b8e5b3ef7649d823e6bd8edbf4100f7"
+  }
+}

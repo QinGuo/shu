@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v214_pine_lesson.tscn" id="1"]
+
+[node name="CultivationEngineV215CourtyardPineShadows" instance=ExtResource("1")]
+edition_label = "v0.4.201 · 松影入院"
+wooden_courtyard_pine_shadows = true

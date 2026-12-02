@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v181_bridge_guard_rehearsal.tscn" id="1"]
+
+[node name="CultivationEngineV182BambooFirstStrike" instance=ExtResource("1")]
+edition_label = "v0.4.168 · 竹径试锋"
+trial_opening_guide = true

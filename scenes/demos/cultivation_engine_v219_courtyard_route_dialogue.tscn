@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v218_wooden_replay_archive.tscn" id="1"]
+
+[node name="CultivationEngineV219CourtyardRouteDialogue" instance=ExtResource("1")]
+edition_label = "v0.4.205 · 松院指路"
+wooden_arrival_route_preview = true

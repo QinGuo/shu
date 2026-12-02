@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v268_courtyard_impact.tscn" id="1"]
+
+[node name="CultivationEngineV269CourtyardDeparture" instance=ExtResource("1")]
+edition_label = "v0.4.255 · 松院引冲"
+wooden_charge_departure_preview = true

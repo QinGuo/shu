@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v236_courtyard_simple.tscn" id="1"]
+
+[node name="CultivationEngineV237CourtyardContacts" instance=ExtResource("1")]
+edition_label = "v0.4.223 · 松院见招"
+wooden_contact_readout = true

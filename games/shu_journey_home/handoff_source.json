@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/jggagi/sub",
+  "path": "shanxia-handoff-receipts/story.json",
+  "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
+  "source_status": "local uncommitted draft",
+  "sha256": "c82de292e197380f650ae2223d6d10fe85795143291f4fead84058bf325b7954",
+  "adaptation": "Narration and in-world receipts adapted as read-only town visits, with optional copying."
+}

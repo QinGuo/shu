@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v177_river_insight.tscn" id="1"]
+
+[node name="CultivationEngineV178CourtyardContact" instance=ExtResource("1")]
+edition_label = "v0.4.164 · 松院破栅"
+wooden_quiet_courtyard = true

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v170_bridge_bandit_motion.tscn" id="1"]
+
+[node name="CultivationEngineV171BridgeReceipt" instance=ExtResource("1")]
+edition_label = "v0.4.157 · 桥头回报"
+bridge_cargo_history = true
+bridge_receipt_routes = true

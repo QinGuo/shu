@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v100_wooden_rehearsal.tscn" id="1"]
+
+[node name="CultivationEngineV101WoodenDeployment" instance=ExtResource("1")]
+edition_label = "v0.4.87"
+wooden_deployment_drag = true

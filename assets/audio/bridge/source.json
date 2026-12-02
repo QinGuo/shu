@@ -1,0 +1,40 @@
+{
+  "author": "Shu project with Codex",
+  "license": "Original Shu project effects, synthesized without external audio samples",
+  "generator": "tools/render_bridge_sound.py",
+  "oscillator_source": "tools/render_formation_sfx.py",
+  "version": "0.4.159",
+  "format": "32 kHz, mono, signed 16-bit PCM",
+  "assets": {
+    "stone-step.wav": {
+      "description": "Boot heel and a short slip of stone grit",
+      "seconds": 0.102,
+      "sha256": "3fab0326560df77c5f42dec46b6e0bdc71f15044ccd0836c96da3cc441306e2e"
+    },
+    "saber.wav": {
+      "description": "Light curved blade cutting across the air",
+      "seconds": 0.131,
+      "sha256": "80314879509fa68ae200a3728648564ac9a779e16c7a0ddc3eb318948b9793b7"
+    },
+    "club.wav": {
+      "description": "Low rush from the raised wooden club",
+      "seconds": 0.146,
+      "sha256": "4884ef7f9b988d7e07bed2a15b8edc313bee6898d617b484c2787171e14b1a52"
+    },
+    "wicker.wav": {
+      "description": "Club contact followed by shaking wicker and strap",
+      "seconds": 0.184,
+      "sha256": "b577a465d2f4970729ddd4572626cef66f0ae06f50e2f5fd45d47c09bcb4d47b"
+    },
+    "spill.wav": {
+      "description": "Wicker and the small cargo that falls on the bridge",
+      "seconds": 0.283,
+      "sha256": "cc8c5bc9a6e23d3a5f89e6f603eaac65dfa9f4490993d315e2fd1c228ce33b8c"
+    },
+    "river.wav": {
+      "description": "Seamless low current below the bridge",
+      "seconds": 7.6,
+      "sha256": "1d638bede01323d4f5e953a6aa2fd2a7833c78db5cadee899fe1ec09a21f6337"
+    }
+  }
+}

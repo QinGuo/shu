@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v255_trial_archive.tscn" id="1"]
+
+[node name="CultivationEngineV256BridgeDeliveryHandoff" instance=ExtResource("1")]
+edition_label = "v0.4.242 · 石桥交账"
+bridge_delivery_handoff = true

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v207_bridge_report_redeployment.tscn" id="1"]
+
+[node name="CultivationEngineV208BridgeRelayLineup" instance=ExtResource("1")]
+edition_label = "v0.4.194 · 带阵补运"
+bridge_persistent_relay_lineup = true

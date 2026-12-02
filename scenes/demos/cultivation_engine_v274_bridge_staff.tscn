@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v273_bridge_guard_footwork.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/formation_skirmish/bridge_staff_stage.gd" id="2"]
+
+[node name="CultivationEngineV274BridgeStaff" instance=ExtResource("1")]
+edition_label = "v0.4.260 · 桥上看棍"
+bridge_stage = ExtResource("2")

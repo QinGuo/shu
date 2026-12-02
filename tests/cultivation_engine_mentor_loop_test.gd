@@ -170,7 +170,18 @@ func _check_cancel_and_accepted_lesson_report_restore() -> void:
 	check(bool(session.acknowledge_result().get("ok", false)) and session.snapshot().get("scene", "") == "back_mountain", "travel reaches the mountain at the unchanged slot")
 	var sword_operation: String = "mentor-loop-first-sword"
 	var before_sword: Dictionary = session.snapshot()
+	var forecast: Dictionary = {}
+	for action: Dictionary in session.available_actions(true):
+		if action.id == "pine_wind":
+			forecast = action.get("forecast", {})
+			break
+	check(forecast.get("stats", {}) == {"energy": -22, "sword": 10, "cultivation": 6} and session.snapshot() == before_sword,
+		"requesting the forecast shows the live sword bonus without consuming it or changing the session")
 	var sword_result: Dictionary = session.select_action("pine_wind", sword_operation)
+	var after_sword: Dictionary = sword_result.get("after", {})
+	check(forecast.get("stats", {}) == sword_result.get("delta", {}).get("stats", {})
+		and forecast.get("time", {}) == {"day": after_sword.get("day"), "slot": after_sword.get("slot")},
+		"the sword receipt confirms the forecasted effect and time")
 	check(bool(sword_result.get("ok", false)) and session.snapshot().get("phase", "") == "performing", "the selected real sword action enters its preflighted performing phase")
 	check(not bool(session.can_save()) and not bool(_new_store("busy_guard").save_session(session).get("ok", false)), "the performing sword transaction cannot be saved")
 	var pending: Dictionary = session.pending_presentation()

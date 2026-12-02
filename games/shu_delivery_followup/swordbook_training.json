@@ -1,0 +1,33 @@
+{
+  "actor": "jiang",
+  "techniques": {
+    "pine_wind": {
+      "id": "pine_wind_strike",
+      "label": "松风剑",
+      "effect": "strike",
+      "description": "近身造成四点伤害，收剑守势，本轮每次受伤减三。",
+      "practice_hint": "近身出招后守势",
+      "range": 1,
+      "damage": 4,
+      "guard_after": true
+    },
+    "rising_peak": {
+      "id": "rising_peak_interrupt",
+      "label": "挑月剑",
+      "effect": "interrupt",
+      "description": "近身造成两点伤害，打断对手本轮的来势。",
+      "practice_hint": "近身挑断来势",
+      "range": 1,
+      "damage": 2
+    },
+    "swift_swallow": {
+      "id": "swift_swallow_sweep",
+      "label": "斜影剑",
+      "effect": "sweep",
+      "description": "选前方一格定向，横扫前排三格，对范围内每个对手造成四点伤害。",
+      "practice_hint": "横扫前排三格",
+      "range": 1,
+      "damage": 4
+    }
+  }
+}

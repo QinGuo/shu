@@ -1,0 +1,16 @@
+{
+  "south_dummy": {
+    "name": "冲阵木人",
+    "hp": 10,
+    "max_hp": 10,
+    "advances": true,
+    "attack": {
+      "label": "近身冲击",
+      "effect": "melee",
+      "damage": 4,
+      "range": 1,
+      "move_range": 1,
+      "target": "nearest_player"
+    }
+  }
+}

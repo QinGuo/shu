@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "shu_bridge_relay",
+  "version": "0.3.8",
+  "title": "蜀·石桥补运",
+  "subtitle": "隔日再过石桥",
+  "description": "沿用石桥护药的验货与交运。初次撤回可以返山复命，次日起回到交运木牌，再试一趟。",
+  "initial_scene": "tingyu_corridor",
+  "initial_flags": {
+    "mentor_lesson_heard": false,
+    "mentor_lesson_accepted": false,
+    "breathing_hint": false,
+    "mentor_practice_finished": false,
+    "mentor_reported": false,
+    "town_visited": false,
+    "town_returned": false,
+    "town_observed": false,
+    "town_tea_greeted": false,
+    "town_sign_read": false,
+    "herb_basket_seen": false,
+    "herb_delivery_done": false,
+    "herb_delivery_sorted": false,
+    "sparring_passed": false,
+    "escort_resolved": false,
+    "escort_delivered": false,
+    "escort_reported": false,
+    "escort_relay_resolved": false,
+    "escort_relay_delivered": false,
+    "escort_relay_reported": false
+  },
+  "theme": {
+    "accent": "#397C78",
+    "paper": "#F3EBDD"
+  },
+  "files": {
+    "rules": "rules.json",
+    "characters": "characters.json",
+    "scenes": "scenes.json",
+    "actions": "activities.json",
+    "events": "events.json",
+    "motions": "motions.json",
+    "voices": "voices.json",
+    "walks": "walks.json"
+  },
+  "source_note": "续段原稿见 relay_source.json。首趟护药沿用原稿。",
+  "sparring": {
+    "encounter_sha256": "087f7e30e2a7f6ffec16f40bf3f29231855a9034e71e3fb98ce385fbc182e973"
+  },
+  "bridge_escort": {
+    "encounter_sha256": "0b60c9ef2318d92e3e5f064dd950387c36d233dcc962f957c98adb410fb2b359"
+  },
+  "bridge_relay": {
+    "encounter_sha256": "f90dbb3f8b589039f3b68b3b6d18ab1d9170daea830d1757656ddfd5f3d4964b"
+  }
+}

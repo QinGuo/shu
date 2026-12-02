@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/demos/cultivation_engine_v191_duel_defeat.tscn" id="1"]
+
+[node name="CultivationEngineV192DuelRetry" instance=ExtResource("1")]
+edition_label = "v0.4.178 · 剑坪败局再试"
+duel_receipt_retry = true

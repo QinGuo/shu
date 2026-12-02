@@ -1,0 +1,35 @@
+{
+  "title": "次日晨课",
+  "status": "原创主线衔接候选，接在归廊记行后的次日",
+  "cast": ["mentor_zhixian", "player_yanqiu"],
+  "introductions": {
+    "journey_home_bridge": "石桥交了差。你回来画的是篓的位置，我想看看画外那一步。",
+    "journey_home_relay": "你记了两次上桥。头一次没走通，倒让第二次那几步有了分量。",
+    "journey_home_road": "药篓已经交托行栈。手里的事交得出去，脚下才不必每一步都往前抢。",
+    "journey_home_tray": "药铺收了簿，你仍走到街西送还竹匾。那条绕出去的路，也能拿来想想步法。"
+  },
+  "event": {
+    "title": "次日晨课",
+    "start": "lesson_choice",
+    "nodes": {
+      "lesson_choice": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "今日只练一个起手。你想先把脚跟站稳，还是多走一步去找空处？",
+        "options": [
+          {"id": "choose_root", "label": "练定桩", "action": "learn_morning_root", "next": "root_end", "conditions": {}},
+          {"id": "choose_stride", "label": "练活步", "action": "learn_morning_stride", "next": "stride_end", "conditions": {}},
+          {"id": "morning_later", "label": "改日再练", "action": "", "next": "later_end", "conditions": {}}
+        ]
+      },
+      "root_end": {"type": "end", "text": "砚秋把重心落回脚跟。叶知闲伸手轻推，衣袖动了，脚未离地。"},
+      "stride_end": {"type": "end", "text": "砚秋跨过旧线。回身时，他在原先够不到的地方多看见了一条去路。"},
+      "later_end": {"type": "end", "text": "叶知闲拂平台上的灰。两道脚印的位置都还留着。"}
+    }
+  },
+  "result_lines": {
+    "open_morning_lesson": "叶知闲在青砖上划出一条短线。",
+    "learn_morning_root": "砚秋练稳了落脚。后山试剑与破阵，首轮一开场便有守势。",
+    "learn_morning_stride": "砚秋练熟了换脚。后山试剑与破阵，首轮可以多移一步。"
+  }
+}
