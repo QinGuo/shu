@@ -1,0 +1,111 @@
+{
+  "scene": {
+    "hangzhou_twin_peaks": {
+      "label": "西山 · 双峰插云",
+      "description": "洪春桥旁的山路可在两处换位，比较南北高峰怎样从云层里露出。",
+      "background": "res://assets/art/hangzhou_west_hills/twin_peaks.webp",
+      "accent": "#5d6a54",
+      "present": [
+        "player_yanqiu"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "twin_peaks_to_lotus_yard": {
+      "label": "循溪回曲院",
+      "description": "沿路到了曲院风荷。",
+      "result": "沿路到了曲院风荷。",
+      "scenes": [
+        "hangzhou_twin_peaks"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lotus_yard",
+      "target_entry": "from_peaks"
+    },
+    "twin_peaks_to_lingyin": {
+      "label": "沿山路去灵隐",
+      "description": "沿路到了山门古径。",
+      "result": "沿路到了山门古径。",
+      "scenes": [
+        "hangzhou_twin_peaks"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lingyin",
+      "target_entry": "from_peaks"
+    },
+    "twin_peaks_near": {
+      "label": "在桥石旁辨先出的峰",
+      "description": "近处枝条向坡下垂，云却从山脚往上卷。先露在云缝中的偏北，高得像一笔短竖。砚秋先记下它的位置。",
+      "result": "近处枝条向坡下垂，云却从山脚往上卷。先露在云缝中的偏北，高得像一笔短竖。砚秋先记下它的位置。",
+      "scenes": [
+        "hangzhou_twin_peaks"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "twin_peaks_near_seen": false
+        }
+      },
+      "set_flags": {
+        "twin_peaks_near_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "twin_peaks_far": {
+      "label": "绕到另一头辨第二峰",
+      "description": "沿路换到疏枝外头，第二座峰在前一座的左侧露出来，峰脚仍白着。把两次看见的山尖记到一页，才知道它们各有一段留在云下。",
+      "result": "沿路换到疏枝外头，第二座峰在前一座的左侧露出来，峰脚仍白着。把两次看见的山尖记到一页，才知道它们各有一段留在云下。",
+      "scenes": [
+        "hangzhou_twin_peaks"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "twin_peaks_far_seen": false,
+          "twin_peaks_near_seen": true
+        }
+      },
+      "set_flags": {
+        "twin_peaks_far_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "twin_peaks_near_seen": false,
+    "twin_peaks_far_seen": false
+  },
+  "characters": {},
+  "resident_profiles": {}
+}

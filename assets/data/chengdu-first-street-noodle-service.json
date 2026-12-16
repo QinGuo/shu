@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "customer": "guard",
+  "vendor": "cook",
+  "coordinate_space": "Whole connected city logical pixels; same actual navigation as player",
+  "route": [
+    [
+      800,
+      1420
+    ],
+    [
+      806,
+      1258
+    ],
+    [
+      1022,
+      1198
+    ],
+    [
+      1100,
+      1120
+    ]
+  ],
+  "observer": [
+    1170,
+    1100
+  ],
+  "speed": 22.0,
+  "seconds": {
+    "prepare": 4.0,
+    "greet": 1.5,
+    "serve": 2.5,
+    "eat": 7.0,
+    "return_bowl": 2.0,
+    "clean": 4.0,
+    "cooldown": 18.0
+  },
+  "labels": {
+    "prepare": "备好一碗面",
+    "approach": "温着面等客",
+    "greet": "招呼程守安",
+    "serve": "递上一碗热面",
+    "eat": "等客人用完",
+    "return_bowl": "接回面碗",
+    "leave": "收拾碗筷",
+    "clean": "擦净碗沿",
+    "cooldown": "歇手等下一位"
+  },
+  "customer_labels": {
+    "approach": "去面摊歇脚",
+    "greet": "在面摊等面",
+    "serve": "接过热面",
+    "eat": "慢慢吃面",
+    "return_bowl": "递回面碗",
+    "leave": "吃好面回去巡视"
+  },
+  "policy": "One authored guard visit with exclusive bowl ownership, finite courtesy, shared Busy/Static gates. Presentation only; no currency, food reward, dialogue, or Session mutation. Missing pose/route capability falls back to the previous street activities.",
+  "short_labels": {
+    "prepare": "备面",
+    "approach": "等客",
+    "greet": "招呼",
+    "serve": "递面",
+    "eat": "吃面",
+    "return_bowl": "还碗",
+    "leave": "收拾",
+    "clean": "擦碗",
+    "cooldown": "歇手"
+  }
+}

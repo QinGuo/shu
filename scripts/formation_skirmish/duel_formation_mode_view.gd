@@ -41,7 +41,7 @@ const REHEARSAL_BUTTON := "FirstDuelRehearsal"
 
 func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var panel := super._build_chapter_actions(pack)
-	if title_duel_practice and pack.get("id") == CHAPTER_PACK:
+	if title_duel_practice and _is_chapter_pack(pack):
 		var wooden := panel.find_child("OpenFormationSkirmish", true, false) as Button
 		var entry := _make_button("剑坪试招 · 免费", "OpenDuelPractice",
 			_open_duel_practice, not _confirmation.is_empty())
@@ -111,7 +111,7 @@ func _close_formation() -> void:
 
 
 func _create_session(pack: Dictionary) -> RefCounted:
-	if pack.get("id") != CHAPTER_PACK:
+	if not _is_chapter_pack(pack):
 		return super._create_session(pack)
 	var session := DuelSession.new()
 	_configure_duel_session(session)

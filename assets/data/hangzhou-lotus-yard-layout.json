@@ -1,0 +1,199 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      845
+    ],
+    [
+      188,
+      829
+    ],
+    [
+      330,
+      816
+    ],
+    [
+      455,
+      788
+    ],
+    [
+      508,
+      783
+    ],
+    [
+      553,
+      822
+    ],
+    [
+      690,
+      836
+    ],
+    [
+      907,
+      838
+    ],
+    [
+      1131,
+      825
+    ],
+    [
+      1354,
+      834
+    ],
+    [
+      1510,
+      843
+    ],
+    [
+      1510,
+      980
+    ],
+    [
+      24,
+      980
+    ]
+  ],
+  "spawn": [
+    604,
+    909
+  ],
+  "entries": {
+    "from_yue": [
+      160,
+      916
+    ],
+    "from_peaks": [
+      506,
+      821
+    ],
+    "from_garden": [
+      1370,
+      923
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "yue",
+      "label": "回栖霞岭的竹路",
+      "point": [
+        82,
+        912
+      ],
+      "activity": "lotus_yard_to_yue_tomb"
+    },
+    {
+      "id": "peaks",
+      "label": "通洪春桥的曲径",
+      "point": [
+        500,
+        806
+      ],
+      "activity": "lotus_yard_to_twin_peaks"
+    },
+    {
+      "id": "vat",
+      "label": "洗瓮的木架",
+      "point": [
+        317,
+        855
+      ],
+      "activity": "lotus_yard_vat"
+    },
+    {
+      "id": "leaf",
+      "label": "能看迎风荷的埂",
+      "point": [
+        928,
+        863
+      ],
+      "activity": "lotus_yard_leaf"
+    },
+    {
+      "id": "garden",
+      "label": "沿荷岸去郭庄",
+      "point": [
+        1445,
+        911
+      ],
+      "activity": "lotus_yard_to_guozhuang"
+    }
+  ],
+  "residents": {
+    "seed": 10832,
+    "depth": [
+      739,
+      86,
+      974,
+      137
+    ],
+    "destinations": {
+      "sui_pingye": [
+        [
+          769,
+          902
+        ],
+        [
+          1117,
+          885
+        ],
+        [
+          1282,
+          920
+        ]
+      ],
+      "du_qingbei": [
+        [
+          128,
+          885
+        ],
+        [
+          395,
+          893
+        ],
+        [
+          481,
+          901
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "sui_pingye",
+        "atlas": "res://assets/art/hangzhou_west_hills/sui-pingye.png",
+        "home": [
+          972,
+          917
+        ],
+        "facing": "down",
+        "areas": [
+          "sui_pingye"
+        ],
+        "speed": 0.84,
+        "height": 1.0,
+        "tint": "#fff7e9",
+        "delay": 2.0
+      },
+      {
+        "id": "du_qingbei",
+        "atlas": "res://assets/art/hangzhou_west_hills/du-qingbei.png",
+        "home": [
+          233,
+          880
+        ],
+        "facing": "down",
+        "areas": [
+          "du_qingbei"
+        ],
+        "speed": 0.84,
+        "height": 1.0,
+        "tint": "#fff7e9",
+        "delay": 2.65
+      }
+    ]
+  }
+}

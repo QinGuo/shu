@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "chengdu_wanli_bridge",
+  "width": 6,
+  "height": 5,
+  "round_limit": 10,
+  "obstacles": [
+    [2, 0],
+    [3, 0],
+    [3, 4]
+  ],
+  "barricades": [
+    {
+      "id": "cargo_crate",
+      "name": "渡口货箱",
+      "pos": [3, 2],
+      "hp": 8,
+      "max_hp": 8
+    }
+  ],
+  "presentation": {
+    "title": "万里桥头 · 夜雨护船",
+    "win": "锦江桥头烟尘渐散，货船安然靠岸，成都货栈赠以「锦江断流剑」相谢！",
+    "loss": "桥头暂且鸣金收兵，整顿经脉剑招后再战锦江。",
+    "open_log": "万里桥畔红灯映水，雨夜货船紧靠石阶，蜀中机关师·唐震携锦江弓手拦桥劫货。"
+  },
+  "skills": [
+    {
+      "id": "strike",
+      "label": "基础剑式",
+      "effect": "strike",
+      "range": 1,
+      "damage": 4,
+      "cooldown": 0,
+      "description": "平稳近身出剑。"
+    },
+    {
+      "id": "pine_wind_strike",
+      "label": "松风剑",
+      "effect": "guard_strike",
+      "range": 1,
+      "damage": 4,
+      "guard_after": true,
+      "cooldown": 1,
+      "description": "近战护体剑盾。"
+    },
+    {
+      "id": "listening_rain_pierce",
+      "label": "穿云剑",
+      "effect": "pierce",
+      "range": 2,
+      "damage": 5,
+      "cooldown": 1,
+      "description": "两格直刺。"
+    },
+    {
+      "id": "returning_tide_push",
+      "label": "回澜剑",
+      "effect": "push",
+      "range": 1,
+      "damage": 4,
+      "push_distance": 1,
+      "cooldown": 1,
+      "description": "震退敌手一格并断招。"
+    },
+    {
+      "id": "rising_peak_uppercut",
+      "label": "挑月剑",
+      "effect": "uppercut",
+      "range": 1,
+      "damage": 5,
+      "break_guard": true,
+      "cooldown": 1,
+      "description": "破防打断蓄势。"
+    },
+    {
+      "id": "swift_swallow_sweep",
+      "label": "斜影剑",
+      "effect": "sweep",
+      "range": 1,
+      "damage": 4,
+      "cooldown": 1,
+      "description": "前方扇面横扫。"
+    },
+    {
+      "id": "startled_swan_lunge",
+      "label": "惊鸿步剑",
+      "effect": "lunge",
+      "range": 2,
+      "damage": 5,
+      "cooldown": 1,
+      "description": "闪步贴身背袭。"
+    },
+    {
+      "id": "azure_lotus_flurry",
+      "label": "青莲剑歌",
+      "effect": "flurry",
+      "range": 1,
+      "damage": 3,
+      "followup_damage": 3,
+      "cooldown": 1,
+      "description": "疾风双剑连环斩。"
+    },
+    {
+      "id": "nine_heavens_thunder",
+      "label": "九霄惊雷剑",
+      "effect": "thunder_fall",
+      "range": 3,
+      "damage": 6,
+      "break_guard": true,
+      "cooldown": 3,
+      "description": "三格神雷破招。"
+    },
+    {
+      "id": "myriad_swords_return",
+      "label": "万剑归宗",
+      "effect": "myriad_swords",
+      "range": 4,
+      "damage": 4,
+      "aoe_all": true,
+      "cooldown": 3,
+      "description": "全场剑雨压制。"
+    },
+    {
+      "id": "dual_taiji_array",
+      "label": "太虚两仪阵",
+      "effect": "dual_taiji",
+      "range": 4,
+      "damage": 5,
+      "aoe_all": true,
+      "break_guard": true,
+      "cooldown": 3,
+      "description": "双侠太极破阵。"
+    }
+  ],
+  "companion_skills": [
+    {"id": "tinglan_strike", "label": "青锋直刺", "effect": "strike", "range": 1, "damage": 4, "cooldown": 0},
+    {"id": "tinglan_interrupt", "label": "截风点穴", "effect": "uppercut", "range": 1, "damage": 5, "break_guard": true, "cooldown": 1},
+    {"id": "tinglan_mend", "label": "回春拂袖", "effect": "heal", "range": 1, "damage": 3, "heal_amount": 3, "heal_ally": true, "cooldown": 2},
+    {"id": "tinglan_frost_blossom", "label": "寒江映雪剑", "effect": "frost_blossom", "range": 3, "damage": 5, "aoe_all": true, "cooldown": 3}
+  ],
+  "units": [
+    {
+      "id": "jiang",
+      "name": "江砚秋",
+      "team": "player",
+      "pos": [1, 2],
+      "hp": 26,
+      "max_hp": 26,
+      "skills": ["strike", "pine_wind_strike", "listening_rain_pierce", "returning_tide_push", "rising_peak_uppercut", "swift_swallow_sweep", "startled_swan_lunge", "azure_lotus_flurry", "nine_heavens_thunder", "myriad_swords_return", "dual_taiji_array"]
+    },
+    {
+      "id": "tinglan",
+      "name": "沈听岚",
+      "team": "player",
+      "pos": [1, 3],
+      "hp": 24,
+      "max_hp": 24,
+      "skills": ["tinglan_strike", "tinglan_interrupt", "tinglan_mend", "tinglan_frost_blossom"]
+    },
+    {
+      "id": "jinjiang_archer",
+      "name": "锦江雨夜弓手",
+      "short_name": "锦江弓手",
+      "team": "enemy",
+      "role": "ranged",
+      "weapon": "staff",
+      "advances": true,
+      "reach": 3,
+      "pos": [5, 1],
+      "hp": 22,
+      "max_hp": 22,
+      "attack": {"label": "穿雨冷箭", "effect": "pierce", "range": 3, "damage": 4},
+      "arsenal": [
+        {"id": "archer_volley", "label": "穿雨连珠箭", "effect": "pierce", "range": 3, "damage": 4, "cooldown": 1},
+        {"id": "staff_mountain_push", "label": "退步拉弓", "effect": "push", "range": 1, "damage": 3, "push_distance": 1, "cooldown": 2}
+      ]
+    },
+    {
+      "id": "fire_artificer",
+      "name": "蜀中机关师·唐震",
+      "short_name": "唐震",
+      "team": "enemy",
+      "role": "bombardier",
+      "weapon": "blade",
+      "advances": true,
+      "reach": 2,
+      "pos": [4, 3],
+      "hp": 28,
+      "max_hp": 28,
+      "attack": {"label": "机关短刃", "effect": "strike", "range": 1, "damage": 4},
+      "arsenal": [
+        {"id": "artificer_bomb", "label": "万里桥轰天雷", "effect": "thunder_fall", "range": 3, "damage": 6, "windup": true, "cooldown": 2},
+        {"id": "blade_sever_pulse", "label": "雨夜断水刃", "effect": "uppercut", "range": 1, "damage": 4, "cooldown": 1}
+      ]
+    }
+  ]
+}

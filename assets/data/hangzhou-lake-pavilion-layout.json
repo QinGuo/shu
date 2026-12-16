@@ -1,0 +1,157 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    604,
+    871
+  ],
+  "ground": [
+    [
+      30,
+      772
+    ],
+    [
+      196,
+      749
+    ],
+    [
+      382,
+      740
+    ],
+    [
+      590,
+      751
+    ],
+    [
+      810,
+      748
+    ],
+    [
+      1027,
+      742
+    ],
+    [
+      1250,
+      748
+    ],
+    [
+      1505,
+      760
+    ],
+    [
+      1505,
+      978
+    ],
+    [
+      30,
+      978
+    ]
+  ],
+  "stops": [
+    {
+      "id": "lake_pavilion_rope",
+      "label": "到近岸测桩看红结在哪一段",
+      "point": [
+        1171,
+        810
+      ],
+      "activity": "lake_pavilion_rope"
+    },
+    {
+      "id": "lake_pavilion_shore",
+      "label": "绕开歇棚往石沿认北岸",
+      "point": [
+        594,
+        779
+      ],
+      "activity": "lake_pavilion_shore"
+    },
+    {
+      "id": "lake_pavilion_to_lake_street",
+      "label": "搭舟回涌金门湖埠",
+      "point": [
+        130,
+        889
+      ],
+      "activity": "lake_pavilion_to_lake_street"
+    },
+    {
+      "id": "lake_pavilion_to_ruan_islet",
+      "label": "搭小舟去菱洲浅泊",
+      "point": [
+        1388,
+        890
+      ],
+      "activity": "lake_pavilion_to_ruan_islet"
+    },
+    {
+      "id": "lake_pavilion_to_three_pools",
+      "label": "下南阶搭夜舟去三潭",
+      "point": [
+        903,
+        930
+      ],
+      "activity": "lake_pavilion_to_three_pools"
+    }
+  ],
+  "entries": {
+    "from_lake_street": [
+      202,
+      889
+    ],
+    "from_ruan_islet": [
+      1310,
+      899
+    ],
+    "from_three_pools": [
+      924,
+      892
+    ]
+  },
+  "cell_size": 12,
+  "residents": {
+    "people": [
+      {
+        "id": "lv_tingzhou",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/lv-tingzhou.png",
+        "home": [
+          960,
+          836
+        ],
+        "areas": [
+          "lv_tingzhou"
+        ],
+        "height": 1.0,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.4
+      }
+    ],
+    "destinations": {
+      "lv_tingzhou": [
+        [
+          831,
+          825
+        ],
+        [
+          1018,
+          847
+        ],
+        [
+          1156,
+          850
+        ]
+      ]
+    },
+    "depth": [
+      750,
+      96,
+      970,
+      140
+    ],
+    "seed": 3580
+  }
+}

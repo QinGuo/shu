@@ -1,0 +1,516 @@
+{
+  "seed": 48219,
+  "ground": [
+    [
+      28,
+      830
+    ],
+    [
+      158,
+      801
+    ],
+    [
+      199,
+      767
+    ],
+    [
+      224,
+      723
+    ],
+    [
+      257,
+      688
+    ],
+    [
+      304,
+      678
+    ],
+    [
+      320,
+      703
+    ],
+    [
+      305,
+      744
+    ],
+    [
+      321,
+      779
+    ],
+    [
+      355,
+      771
+    ],
+    [
+      375,
+      718
+    ],
+    [
+      375,
+      663
+    ],
+    [
+      393,
+      633
+    ],
+    [
+      492,
+      633
+    ],
+    [
+      503,
+      668
+    ],
+    [
+      550,
+      685
+    ],
+    [
+      579,
+      711
+    ],
+    [
+      622,
+      727
+    ],
+    [
+      666,
+      739
+    ],
+    [
+      716,
+      729
+    ],
+    [
+      755,
+      766
+    ],
+    [
+      803,
+      783
+    ],
+    [
+      916,
+      784
+    ],
+    [
+      959,
+      762
+    ],
+    [
+      1037,
+      769
+    ],
+    [
+      1109,
+      807
+    ],
+    [
+      1271,
+      827
+    ],
+    [
+      1506,
+      830
+    ],
+    [
+      1506,
+      934
+    ],
+    [
+      28,
+      934
+    ]
+  ],
+  "props": [
+    [
+      748,
+      724,
+      173,
+      49
+    ],
+    [
+      1008,
+      736,
+      29,
+      28
+    ]
+  ],
+  "destinations": {
+    "inner_street": [
+      [
+        410,
+        654
+      ],
+      [
+        436,
+        654
+      ],
+      [
+        470,
+        653
+      ],
+      [
+        485,
+        664
+      ],
+      [
+        419,
+        679
+      ],
+      [
+        452,
+        681
+      ],
+      [
+        481,
+        694
+      ]
+    ],
+    "wall": [
+      [
+        416,
+        717
+      ],
+      [
+        470,
+        727
+      ],
+      [
+        508,
+        714
+      ],
+      [
+        540,
+        735
+      ],
+      [
+        557,
+        752
+      ],
+      [
+        473,
+        759
+      ]
+    ],
+    "shops": [
+      [
+        262,
+        711
+      ],
+      [
+        280,
+        696
+      ],
+      [
+        285,
+        730
+      ],
+      [
+        245,
+        751
+      ],
+      [
+        285,
+        770
+      ],
+      [
+        302,
+        805
+      ],
+      [
+        341,
+        808
+      ]
+    ],
+    "market": [
+      [
+        646,
+        761
+      ],
+      [
+        686,
+        761
+      ],
+      [
+        715,
+        778
+      ],
+      [
+        756,
+        806
+      ],
+      [
+        822,
+        825
+      ],
+      [
+        867,
+        815
+      ],
+      [
+        916,
+        828
+      ]
+    ],
+    "baskets": [
+      [
+        925,
+        809
+      ],
+      [
+        961,
+        794
+      ],
+      [
+        985,
+        810
+      ],
+      [
+        1031,
+        822
+      ],
+      [
+        1062,
+        837
+      ]
+    ],
+    "shore": [
+      [
+        1058,
+        849
+      ],
+      [
+        1128,
+        858
+      ],
+      [
+        1191,
+        866
+      ],
+      [
+        1260,
+        870
+      ],
+      [
+        1340,
+        878
+      ],
+      [
+        1415,
+        889
+      ]
+    ]
+  },
+  "people": [
+    {
+      "id": "porter",
+      "art": "porter",
+      "home": [
+        539,
+        730
+      ],
+      "opening_goal": [
+        436,
+        654
+      ],
+      "facing": "up",
+      "areas": [
+        "inner_street",
+        "wall",
+        "market",
+        "shore"
+      ],
+      "speed": 1.02,
+      "height": 1.02,
+      "tint": "#c9b296",
+      "delay": 0.5
+    },
+    {
+      "id": "city_walker",
+      "art": "porter",
+      "home": [
+        241,
+        753
+      ],
+      "facing": "up",
+      "areas": [
+        "shops",
+        "wall",
+        "market"
+      ],
+      "speed": 0.92,
+      "height": 1.0,
+      "tint": "#b7a08c",
+      "delay": 1.1,
+      "atlas": "res://assets/art/hangzhou_lake_crossings/ying-erquan.png"
+    },
+    {
+      "id": "city_neighbor",
+      "art": "scholar",
+      "home": [
+        275,
+        704
+      ],
+      "facing": "down",
+      "areas": [
+        "shops",
+        "wall"
+      ],
+      "speed": 0.9,
+      "height": 0.93,
+      "tint": "#b3a18d",
+      "delay": 2.3,
+      "atlas": "res://assets/art/hangzhou_lake_crossings/bian-qin.png"
+    },
+    {
+      "id": "city_guest",
+      "art": "silk",
+      "home": [
+        296,
+        723
+      ],
+      "facing": "left",
+      "areas": [
+        "shops",
+        "market",
+        "baskets"
+      ],
+      "speed": 0.86,
+      "height": 0.93,
+      "tint": "#d3c5bc",
+      "delay": 3.2
+    },
+    {
+      "id": "gate_robed",
+      "art": "herbalist",
+      "home": [
+        420,
+        684
+      ],
+      "facing": "up",
+      "areas": [
+        "inner_street",
+        "wall",
+        "shops"
+      ],
+      "speed": 0.87,
+      "height": 1.0,
+      "tint": "#cfb99c",
+      "delay": 1.8,
+      "atlas": "res://assets/art/hangzhou_lake_crossings/shen-zhitang.png"
+    },
+    {
+      "id": "gate_far",
+      "art": "guard",
+      "home": [
+        442,
+        653
+      ],
+      "facing": "down",
+      "areas": [
+        "inner_street",
+        "wall"
+      ],
+      "speed": 0.95,
+      "height": 1.01,
+      "tint": "#a4a9a4",
+      "delay": 4.1
+    },
+    {
+      "id": "gate_blue",
+      "art": "scholar",
+      "home": [
+        469,
+        672
+      ],
+      "facing": "up",
+      "areas": [
+        "inner_street",
+        "wall",
+        "market"
+      ],
+      "speed": 0.96,
+      "height": 0.94,
+      "tint": "#91a6b6",
+      "delay": 3.4,
+      "atlas": "res://assets/art/hangzhou_lake_crossings/zhang-xiaowei.png"
+    },
+    {
+      "id": "gate_gray",
+      "art": "herbalist",
+      "home": [
+        488,
+        686
+      ],
+      "facing": "up",
+      "areas": [
+        "inner_street",
+        "wall",
+        "shops"
+      ],
+      "speed": 0.84,
+      "height": 1.0,
+      "tint": "#a8a6a1",
+      "delay": 2.7,
+      "atlas": "res://assets/art/hangzhou_lake_crossings/xue-pin.png"
+    },
+    {
+      "id": "straw_hat",
+      "art": "herbalist",
+      "home": [
+        556,
+        714
+      ],
+      "facing": "left",
+      "areas": [
+        "wall",
+        "inner_street",
+        "market",
+        "shore"
+      ],
+      "speed": 0.9,
+      "height": 0.97,
+      "tint": "#bac0ac",
+      "delay": 0.9,
+      "atlas": "res://assets/art/hangzhou_lake_crossings/cheng-wenhuo.png"
+    },
+    {
+      "id": "pottery_vendor",
+      "art": "cook",
+      "work": "cook",
+      "home": [
+        711,
+        759
+      ],
+      "facing": "down",
+      "areas": [
+        "market",
+        "wall"
+      ],
+      "speed": 0.82,
+      "height": 0.96,
+      "tint": "#c5aa91",
+      "delay": 4.0
+    },
+    {
+      "id": "seated_pilgrim",
+      "art": "flower",
+      "home": [
+        971,
+        788
+      ],
+      "facing": "down",
+      "areas": [
+        "baskets"
+      ],
+      "speed": 0.79,
+      "height": 0.93,
+      "tint": "#c4aab4",
+      "delay": 5.0,
+      "atlas": "res://assets/art/hangzhou_south_banks/gu-aji.png",
+      "work": "gu_aji",
+      "work_atlas": "res://assets/art/hangzhou_lake_crossings/gu-aji-work.png"
+    }
+  ]
+}

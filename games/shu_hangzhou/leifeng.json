@@ -1,0 +1,125 @@
+{
+  "scene": {
+    "hangzhou_leifeng": {
+      "label": "西湖 · 雷峰夕照",
+      "description": "夕照山脚可望临湖塔影。沈归鸦在岸边用一片薄木比云影和塔影。",
+      "background": "res://assets/art/hangzhou_south_banks/leifeng.webp",
+      "accent": "#626b56",
+      "present": [
+        "player_yanqiu",
+        "shen_guiya"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "leifeng_to_long_bridge": {
+      "label": "沿水回长桥",
+      "description": "沿路到了长桥。",
+      "result": "沿路到了长桥。",
+      "scenes": [
+        "hangzhou_leifeng"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_long_bridge",
+      "target_entry": "from_leifeng"
+    },
+    "leifeng_to_nanping_bell": {
+      "label": "循山脚去净慈钟院",
+      "description": "沿路到了净慈钟院。",
+      "result": "沿路到了净慈钟院。",
+      "scenes": [
+        "hangzhou_leifeng"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_nanping_bell",
+      "target_entry": "from_leifeng"
+    },
+    "leifeng_board": {
+      "label": "帮沈归鸦托平木板",
+      "description": "板上的亮处先被一片碎云盖住，过一会才重亮。塔尖在木沿外，斜光慢慢从上向下移。",
+      "result": "板上的亮处先被一片碎云盖住，过一会才重亮。塔尖在木沿外，斜光慢慢从上向下移。",
+      "scenes": [
+        "hangzhou_leifeng"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "leifeng_board_seen": false
+        }
+      },
+      "set_flags": {
+        "leifeng_board_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "leifeng_shadow": {
+      "label": "移到芦边看塔影",
+      "description": "两步外，塔影和芦影落到不同的水纹上。沈归鸦等云过去，指给砚秋看仍留在那里的长影。",
+      "result": "两步外，塔影和芦影落到不同的水纹上。沈归鸦等云过去，指给砚秋看仍留在那里的长影。",
+      "scenes": [
+        "hangzhou_leifeng"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "leifeng_board_seen": true,
+          "leifeng_shadow_seen": false
+        }
+      },
+      "set_flags": {
+        "leifeng_shadow_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "leifeng_board_seen": false,
+    "leifeng_shadow_seen": false
+  },
+  "characters": {
+    "shen_guiya": {
+      "name": "沈归鸦",
+      "role": "山脚望火人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "shen_guiya": {
+      "name": "沈归鸦",
+      "role": "山脚望火人",
+      "background": "父亲归船靠山顶的光辨夕照，他小时候却总把鸦群当成要变天。后来练会兼看光与风。",
+      "opening_line": "你数完三声鸦叫，那条光往哪边去了？"
+    }
+  }
+}

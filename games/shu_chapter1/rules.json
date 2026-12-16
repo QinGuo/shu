@@ -1,0 +1,98 @@
+{
+  "clock": {
+    "slots": [
+      "卯时",
+      "辰时",
+      "巳时",
+      "午时",
+      "申时",
+      "酉时"
+    ],
+    "start_day": 1,
+    "start_slot": 0,
+    "unit": "时辰"
+  },
+  "stats": [
+    {
+      "id": "energy",
+      "label": "精力",
+      "initial": 100,
+      "min": 0,
+      "max": 100,
+      "color": "#5B9B91"
+    },
+    {
+      "id": "cultivation",
+      "label": "修为",
+      "initial": 0,
+      "min": 0,
+      "max": 100,
+      "color": "#C98254"
+    },
+    {
+      "id": "understanding",
+      "label": "理解",
+      "initial": 0,
+      "min": 0,
+      "max": 100,
+      "color": "#8B79A2"
+    },
+    {
+      "id": "sword",
+      "label": "剑术",
+      "initial": 0,
+      "min": 0,
+      "max": 100,
+      "color": "#C98254"
+    },
+    {
+      "id": "mood",
+      "label": "心情",
+      "initial": 60,
+      "min": 0,
+      "max": 100,
+      "color": "#D08A5A"
+    },
+    {
+      "id": "silver",
+      "label": "钱文",
+      "initial": 120,
+      "min": 0,
+      "max": 9999,
+      "color": "#C89B42"
+    },
+    {
+      "id": "affinity_tinglan",
+      "label": "听岚情义",
+      "initial": 20,
+      "min": 0,
+      "max": 100,
+      "color": "#5B9B91"
+    },
+    {
+      "id": "affinity_xiaotang",
+      "label": "小棠情义",
+      "initial": 20,
+      "min": 0,
+      "max": 100,
+      "color": "#7AA874"
+    },
+    {
+      "id": "affinity_yunzhou",
+      "label": "云舟情义",
+      "initial": 20,
+      "min": 0,
+      "max": 100,
+      "color": "#6D89A8"
+    }
+  ],
+  "goals": [
+    {
+      "id": "mentor_practice_reported",
+      "label": "练过一套剑法并回廊复命",
+      "stat": "sword",
+      "target": 10,
+      "completion_flag": "mentor_reported"
+    }
+  ]
+}

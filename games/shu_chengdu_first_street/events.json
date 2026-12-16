@@ -1,0 +1,756 @@
+{
+  "mentor_tip": {
+    "title": "慢半步",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "师父，刚才那一剑，我明明已经快了，怎么还是收不住？",
+        "voice": "opening",
+        "next": "sit"
+      },
+      "sit": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "过来坐。你这口气，还留在剑坪上呢。",
+        "voice": "sit",
+        "next": "hurry"
+      },
+      "hurry": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "我就是想早些练好，免得总让您等。",
+        "voice": "hurry",
+        "next": "advice"
+      },
+      "advice": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "剑快一点不难。难的是出剑时，心里不抢那一步。",
+        "voice": "advice",
+        "next": "choice"
+      },
+      "choice": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "先陪我听一会儿雨。等肩膀松了，再想刚才那一剑。",
+        "voice": "choice",
+        "options": [
+          {
+            "id": "take_lesson",
+            "label": "坐下来，随师父调息（精力8 · 1时辰）",
+            "next": "lesson_taken",
+            "action": "claim_mentor_lesson",
+            "conditions": {
+              "stats_gte": {
+                "energy": 8
+              },
+              "flags": {
+                "mentor_lesson_accepted": false
+              }
+            }
+          },
+          {
+            "id": "return_to_practice",
+            "label": "先回去自己试试",
+            "next": "lesson_skipped",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "lesson_taken": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "好，我不抢。先把这一口气放稳。",
+        "voice": "lesson_taken",
+        "next": "lesson_reply"
+      },
+      "lesson_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "这就对了。待会儿再出剑，记住此刻肩上的轻松。",
+        "voice": "lesson_reply",
+        "next": "end"
+      },
+      "lesson_skipped": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "那我先去试试。要是还不对，我再来找您。",
+        "voice": "lesson_skipped",
+        "next": "skip_reply"
+      },
+      "skip_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "去吧。慢半步，也无妨。",
+        "voice": "skip_reply",
+        "next": "end"
+      },
+      "end": {
+        "type": "end",
+        "text": "这番话先记在心里。下一次修习，看看剑势是否更稳。",
+        "set_flags": {
+          "mentor_lesson_heard": true
+        }
+      }
+    }
+  },
+  "mentor_practice_report": {
+    "title": "练剑回报",
+    "start": "report_question",
+    "nodes": {
+      "report_question": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "方才那套剑，练得如何？",
+        "voice": "report_question",
+        "options": [
+          {
+            "id": "with_lesson",
+            "label": "说说调息后的体会",
+            "next": "report_calm",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "mentor_lesson_accepted": true
+              }
+            }
+          },
+          {
+            "id": "self_practice",
+            "label": "说说自己试剑的体会",
+            "next": "report_try",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "mentor_lesson_accepted": false
+              }
+            }
+          },
+          {
+            "id": "later",
+            "label": "稍后再向师父回报",
+            "next": "laterend",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "report_calm": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "这回我没急着抢那一步，剑也收稳了。",
+        "voice": "report_calm",
+        "next": "report_calm_reply"
+      },
+      "report_calm_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "嗯，先记住这份从容。明日再练，不必把今天的力气都用尽。",
+        "voice": "report_calm_reply",
+        "next": "end"
+      },
+      "report_try": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "刚才还是有些急，不过我知道该从哪儿改了。",
+        "voice": "report_try",
+        "next": "report_try_reply"
+      },
+      "report_try_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "知道哪里急，就有了进步。先歇歇，明日再来。",
+        "voice": "report_try_reply",
+        "next": "end"
+      },
+      "end": {
+        "type": "end",
+        "text": "今日听教与练剑已记下，歇息后仍可继续修行。",
+        "set_flags": {
+          "mentor_reported": true
+        }
+      },
+      "laterend": {
+        "type": "end",
+        "text": "今日练剑已记录，稍后仍可回廊复命。"
+      }
+    }
+  },
+  "dock_keeper_talk": {
+    "title": "茶商 · 壶边闲话",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "dock_tea_keeper",
+        "text": "歇脚，还是看船？石阶上慢些，别踩湿了。",
+        "options": [
+          {
+            "id": "ask_boat",
+            "label": "问问这条船",
+            "next": "boat",
+            "action": "",
+            "conditions": {}
+          },
+          {
+            "id": "ask_tea",
+            "label": "看看茶棚",
+            "next": "tea",
+            "action": "",
+            "conditions": {}
+          },
+          {
+            "id": "leave_keeper",
+            "label": "先四处走走",
+            "next": "end",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "boat": {
+        "type": "say",
+        "speaker": "dock_tea_keeper",
+        "text": "船还系着。看景去石阶上，投石时离船远些。",
+        "next": "end"
+      },
+      "tea": {
+        "type": "say",
+        "speaker": "dock_tea_keeper",
+        "text": "茶壶在篷下，别碰壶口。柳树那头背阴，想歇脚就去那边。",
+        "next": "end"
+      },
+      "end": {
+        "type": "end",
+        "text": "你向茶商点点头，继续在岸边走走。",
+        "set_flags": {
+          "dock_keeper_met": true
+        }
+      }
+    }
+  },
+  "dock_keeper_revisit": {
+    "title": "茶商 · 再搭两句",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "dock_tea_keeper",
+        "text": "又转回来了？有事就问，不急着赶路。",
+        "options": [
+          {
+            "id": "ask_boat",
+            "label": "问问这条船",
+            "next": "boat",
+            "action": "",
+            "conditions": {}
+          },
+          {
+            "id": "ask_tea",
+            "label": "看看茶棚",
+            "next": "tea",
+            "action": "",
+            "conditions": {}
+          },
+          {
+            "id": "leave_keeper",
+            "label": "先四处走走",
+            "next": "end",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "boat": {
+        "type": "say",
+        "speaker": "dock_tea_keeper",
+        "text": "船还系着。看景去石阶上，投石时离船远些。",
+        "next": "end"
+      },
+      "tea": {
+        "type": "say",
+        "speaker": "dock_tea_keeper",
+        "text": "茶壶在篷下，别碰壶口。柳树那头背阴，想歇脚就去那边。",
+        "next": "end"
+      },
+      "end": {
+        "type": "end",
+        "text": "你向茶商点点头，继续在岸边走走。",
+        "set_flags": {
+          "dock_keeper_met": true
+        }
+      }
+    }
+  },
+  "street_cloth_worker_talk": {
+    "title": "布庄 · 布角与经纬",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "street_cloth_worker",
+        "text": "这匹布刚从篓里取出来，布角总爱往里卷。客人看布，我得先把它铺平。",
+        "options": [
+          {
+            "id": "topic",
+            "label": "问问布料",
+            "next": "topic",
+            "action": "",
+            "conditions": {}
+          },
+          {
+            "id": "help",
+            "label": "帮忙拢布",
+            "next": "help",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_cloth_worker_helped": false
+              }
+            }
+          },
+          {
+            "id": "recall",
+            "label": "看看布角",
+            "next": "recall",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_cloth_worker_helped": true
+              }
+            }
+          },
+          {
+            "id": "leave",
+            "label": "先四处走走",
+            "next": "end",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "topic": {
+        "type": "say",
+        "speaker": "street_cloth_worker",
+        "text": "这匹青灰的耐看，那匹米白的衬人。你先到檐下看，再挪到亮处看，不必忙着挑。",
+        "next": "end"
+      },
+      "help": {
+        "type": "say",
+        "speaker": "street_cloth_worker",
+        "text": "你替我按住这一角就好。对，顺着边轻轻一拢——齐了！多谢，省得我绕到另一头。",
+        "next": "help_end"
+      },
+      "recall": {
+        "type": "say",
+        "speaker": "street_cloth_worker",
+        "text": "你上回拢的这道边还齐着。做小事也肯放慢手的人，布自然不跟你较劲。",
+        "next": "end"
+      },
+      "help_end": {
+        "type": "end",
+        "text": "你帮伙计拢齐了布角，铺前的布卷收拾妥当。",
+        "set_flags": {
+          "street_cloth_worker_helped": true
+        }
+      },
+      "end": {
+        "type": "end",
+        "text": "你向布庄伙计点点头，继续沿街走走。"
+      }
+    }
+  },
+  "street_cloth_worker_revisit": {
+    "title": "布庄 · 布角与经纬",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "street_cloth_worker",
+        "text": "又见面了。布料在日头底下和檐下，瞧着还不一样呢。",
+        "options": [
+          {
+            "id": "topic",
+            "label": "问问布料",
+            "next": "topic",
+            "action": "",
+            "conditions": {}
+          },
+          {
+            "id": "help",
+            "label": "帮忙拢布",
+            "next": "help",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_cloth_worker_helped": false
+              }
+            }
+          },
+          {
+            "id": "recall",
+            "label": "看看布角",
+            "next": "recall",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_cloth_worker_helped": true
+              }
+            }
+          },
+          {
+            "id": "leave",
+            "label": "先四处走走",
+            "next": "end",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "topic": {
+        "type": "say",
+        "speaker": "street_cloth_worker",
+        "text": "这匹青灰的耐看，那匹米白的衬人。你先到檐下看，再挪到亮处看，不必忙着挑。",
+        "next": "end"
+      },
+      "help": {
+        "type": "say",
+        "speaker": "street_cloth_worker",
+        "text": "你替我按住这一角就好。对，顺着边轻轻一拢——齐了！多谢，省得我绕到另一头。",
+        "next": "help_end"
+      },
+      "recall": {
+        "type": "say",
+        "speaker": "street_cloth_worker",
+        "text": "你上回拢的这道边还齐着。做小事也肯放慢手的人，布自然不跟你较劲。",
+        "next": "end"
+      },
+      "help_end": {
+        "type": "end",
+        "text": "你帮伙计拢齐了布角，铺前的布卷收拾妥当。",
+        "set_flags": {
+          "street_cloth_worker_helped": true
+        }
+      },
+      "end": {
+        "type": "end",
+        "text": "你向布庄伙计点点头，继续沿街走走。"
+      }
+    }
+  },
+  "street_herb_apprentice_talk": {
+    "title": "药铺 · 檐下的晾匾",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "street_herb_apprentice",
+        "text": "风把晾匾上的草叶吹到边上了。我正把空匾往檐下收，免得挡着过路人。",
+        "options": [
+          {
+            "id": "topic",
+            "label": "问问在忙什么",
+            "next": "topic",
+            "action": "",
+            "conditions": {}
+          },
+          {
+            "id": "help",
+            "label": "搭手收晾匾",
+            "next": "help",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_herb_apprentice_helped": false
+              }
+            }
+          },
+          {
+            "id": "recall",
+            "label": "看看收好的匾",
+            "next": "recall",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_herb_apprentice_helped": true
+              }
+            }
+          },
+          {
+            "id": "leave",
+            "label": "先四处走走",
+            "next": "end",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "topic": {
+        "type": "say",
+        "speaker": "street_herb_apprentice",
+        "text": "草叶归草叶，绳头归绳头。先生总说，先把案头和门前收拾清楚，做事才不会乱。",
+        "next": "end"
+      },
+      "help": {
+        "type": "say",
+        "speaker": "street_herb_apprentice",
+        "text": "劳你扶一下这一边。咱们一起靠到檐下……好了，路口宽敞了。多谢你搭这把手。",
+        "next": "help_end"
+      },
+      "recall": {
+        "type": "say",
+        "speaker": "street_herb_apprentice",
+        "text": "就在檐下，搁得稳稳的。刚才那阵风过来，也没再滚到路上。你帮得正是时候。",
+        "next": "end"
+      },
+      "help_end": {
+        "type": "end",
+        "text": "你和学徒把空晾匾收在檐下，给行人让出路来。",
+        "set_flags": {
+          "street_herb_apprentice_helped": true
+        }
+      },
+      "end": {
+        "type": "end",
+        "text": "你向药铺学徒点点头，继续沿街走走。"
+      }
+    }
+  },
+  "street_herb_apprentice_revisit": {
+    "title": "药铺 · 檐下的晾匾",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "street_herb_apprentice",
+        "text": "你又从这条街经过了？我把匾靠墙放，路中间得给大家留着。",
+        "options": [
+          {
+            "id": "topic",
+            "label": "问问在忙什么",
+            "next": "topic",
+            "action": "",
+            "conditions": {}
+          },
+          {
+            "id": "help",
+            "label": "搭手收晾匾",
+            "next": "help",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_herb_apprentice_helped": false
+              }
+            }
+          },
+          {
+            "id": "recall",
+            "label": "看看收好的匾",
+            "next": "recall",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_herb_apprentice_helped": true
+              }
+            }
+          },
+          {
+            "id": "leave",
+            "label": "先四处走走",
+            "next": "end",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "topic": {
+        "type": "say",
+        "speaker": "street_herb_apprentice",
+        "text": "草叶归草叶，绳头归绳头。先生总说，先把案头和门前收拾清楚，做事才不会乱。",
+        "next": "end"
+      },
+      "help": {
+        "type": "say",
+        "speaker": "street_herb_apprentice",
+        "text": "劳你扶一下这一边。咱们一起靠到檐下……好了，路口宽敞了。多谢你搭这把手。",
+        "next": "help_end"
+      },
+      "recall": {
+        "type": "say",
+        "speaker": "street_herb_apprentice",
+        "text": "就在檐下，搁得稳稳的。刚才那阵风过来，也没再滚到路上。你帮得正是时候。",
+        "next": "end"
+      },
+      "help_end": {
+        "type": "end",
+        "text": "你和学徒把空晾匾收在檐下，给行人让出路来。",
+        "set_flags": {
+          "street_herb_apprentice_helped": true
+        }
+      },
+      "end": {
+        "type": "end",
+        "text": "你向药铺学徒点点头，继续沿街走走。"
+      }
+    }
+  },
+  "street_book_seller_talk": {
+    "title": "书铺 · 一页闲字",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "street_book_seller",
+        "text": "小铺不催客。想翻书，还是看看这页刚裁齐的字帖？",
+        "options": [
+          {
+            "id": "topic",
+            "label": "问问店里的书",
+            "next": "topic",
+            "action": "",
+            "conditions": {}
+          },
+          {
+            "id": "help",
+            "label": "翻看字帖",
+            "next": "help",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_book_seller_helped": false
+              }
+            }
+          },
+          {
+            "id": "recall",
+            "label": "再看那页闲字",
+            "next": "recall",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_book_seller_helped": true
+              }
+            }
+          },
+          {
+            "id": "leave",
+            "label": "先四处走走",
+            "next": "end",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "topic": {
+        "type": "say",
+        "speaker": "street_book_seller",
+        "text": "游记、诗笺、旧抄本，都收一点。有的客人看山水，有的只想找一句贴心的话，慢慢翻就是。",
+        "next": "end"
+      },
+      "help": {
+        "type": "say",
+        "speaker": "street_book_seller",
+        "text": "这页是我闲时写的：风过书页轻，客来茶盏暖。你先看行间留的空，再看墨落在哪里。",
+        "next": "help_end"
+      },
+      "recall": {
+        "type": "say",
+        "speaker": "street_book_seller",
+        "text": "还记得那两句？字帖就在手边。今天再看，也许会先留意到昨天没瞧见的一笔。",
+        "next": "end"
+      },
+      "help_end": {
+        "type": "end",
+        "text": "你在书铺翻过一页字帖，记住了「风过书页轻，客来茶盏暖」。",
+        "set_flags": {
+          "street_book_seller_helped": true
+        }
+      },
+      "end": {
+        "type": "end",
+        "text": "你向书铺先生点点头，继续沿街走走。"
+      }
+    }
+  },
+  "street_book_seller_revisit": {
+    "title": "书铺 · 一页闲字",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "street_book_seller",
+        "text": "又来翻书了？书页给你留着，仍在窗边。",
+        "options": [
+          {
+            "id": "topic",
+            "label": "问问店里的书",
+            "next": "topic",
+            "action": "",
+            "conditions": {}
+          },
+          {
+            "id": "help",
+            "label": "翻看字帖",
+            "next": "help",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_book_seller_helped": false
+              }
+            }
+          },
+          {
+            "id": "recall",
+            "label": "再看那页闲字",
+            "next": "recall",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "street_book_seller_helped": true
+              }
+            }
+          },
+          {
+            "id": "leave",
+            "label": "先四处走走",
+            "next": "end",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "topic": {
+        "type": "say",
+        "speaker": "street_book_seller",
+        "text": "游记、诗笺、旧抄本，都收一点。有的客人看山水，有的只想找一句贴心的话，慢慢翻就是。",
+        "next": "end"
+      },
+      "help": {
+        "type": "say",
+        "speaker": "street_book_seller",
+        "text": "这页是我闲时写的：风过书页轻，客来茶盏暖。你先看行间留的空，再看墨落在哪里。",
+        "next": "help_end"
+      },
+      "recall": {
+        "type": "say",
+        "speaker": "street_book_seller",
+        "text": "还记得那两句？字帖就在手边。今天再看，也许会先留意到昨天没瞧见的一笔。",
+        "next": "end"
+      },
+      "help_end": {
+        "type": "end",
+        "text": "你在书铺翻过一页字帖，记住了「风过书页轻，客来茶盏暖」。",
+        "set_flags": {
+          "street_book_seller_helped": true
+        }
+      },
+      "end": {
+        "type": "end",
+        "text": "你向书铺先生点点头，继续沿街走走。"
+      }
+    }
+  }
+}

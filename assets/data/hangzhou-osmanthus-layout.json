@@ -1,0 +1,153 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      762
+    ],
+    [
+      236,
+      759
+    ],
+    [
+      530,
+      763
+    ],
+    [
+      740,
+      755
+    ],
+    [
+      967,
+      752
+    ],
+    [
+      1296,
+      750
+    ],
+    [
+      1508,
+      756
+    ],
+    [
+      1508,
+      978
+    ],
+    [
+      24,
+      978
+    ]
+  ],
+  "cell_size": 12,
+  "spawn": [
+    647,
+    862
+  ],
+  "entries": {
+    "from_longjing": [
+      162,
+      859
+    ],
+    "from_santai": [
+      1366,
+      870
+    ],
+    "from_hupao": [
+      649,
+      851
+    ]
+  },
+  "stops": [
+    {
+      "id": "osmanthus_stone",
+      "label": "到承露石辨桂屑和水点",
+      "point": [
+        383,
+        797
+      ],
+      "activity": "osmanthus_stone"
+    },
+    {
+      "id": "osmanthus_sieve",
+      "label": "到桂树背风处摇竹匾",
+      "point": [
+        1224,
+        812
+      ],
+      "activity": "osmanthus_sieve"
+    },
+    {
+      "id": "exit_longjing",
+      "label": "循谷道去龙井",
+      "point": [
+        91,
+        842
+      ],
+      "activity": "osmanthus_to_longjing"
+    },
+    {
+      "id": "exit_santai",
+      "label": "从桂坳去三台涧",
+      "point": [
+        1436,
+        851
+      ],
+      "activity": "osmanthus_to_santai"
+    },
+    {
+      "id": "exit_hupao",
+      "label": "从桂岭走虎跑山路",
+      "point": [
+        658,
+        890
+      ],
+      "activity": "osmanthus_to_hupao"
+    }
+  ],
+  "residents": {
+    "seed": 6796,
+    "depth": [
+      724,
+      91,
+      975,
+      136
+    ],
+    "destinations": {
+      "under_trees": [
+        [
+          394,
+          838
+        ],
+        [
+          608,
+          845
+        ],
+        [
+          885,
+          859
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "zhu_guizi",
+        "atlas": "res://assets/art/hangzhou_west_ridges/zhu-guizi.png",
+        "home": [
+          636,
+          850
+        ],
+        "facing": "down",
+        "areas": [
+          "under_trees"
+        ],
+        "speed": 0.73,
+        "height": 0.96,
+        "tint": "#fff5e5",
+        "delay": 1.2
+      }
+    ]
+  }
+}

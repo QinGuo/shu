@@ -1,0 +1,589 @@
+{
+  "talk_radius": 54,
+  "residents": {
+    "chengdu_zuo_gate": {
+      "seed": 1913,
+      "depth": [
+        488,
+        55,
+        974,
+        96
+      ],
+      "destinations": {
+        "work": [
+          [
+            474,
+            311
+          ],
+          [
+            521,
+            318
+          ],
+          [
+            568,
+            333
+          ],
+          [
+            601,
+            380
+          ],
+          [
+            494,
+            414
+          ]
+        ],
+        "street": [
+          [
+            216,
+            272
+          ],
+          [
+            258,
+            319
+          ],
+          [
+            299,
+            366
+          ],
+          [
+            333,
+            399
+          ],
+          [
+            210,
+            404
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "bao_qiyun",
+          "home": [
+            542,
+            353
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/bao-qiyun.png",
+          "delay": 0.65,
+          "speed": 0.96,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#fff3e7"
+        },
+        {
+          "id": "cao_xingci",
+          "home": [
+            259,
+            352
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/cao-xingci.png",
+          "delay": 1.42,
+          "speed": 1.06,
+          "height": 0.9400000000000001,
+          "facing": "left",
+          "tint": "#fff3e7"
+        }
+      ]
+    },
+    "chengdu_zuo_bridge": {
+      "seed": 1984,
+      "depth": [
+        488,
+        55,
+        974,
+        96
+      ],
+      "destinations": {
+        "work": [
+          [
+            229,
+            340
+          ],
+          [
+            255,
+            365
+          ],
+          [
+            304,
+            404
+          ],
+          [
+            376,
+            395
+          ],
+          [
+            414,
+            423
+          ],
+          [
+            688,
+            124
+          ]
+        ],
+        "street": [
+          [
+            454,
+            371
+          ],
+          [
+            483,
+            398
+          ],
+          [
+            561,
+            403
+          ],
+          [
+            621,
+            445
+          ],
+          [
+            553,
+            462
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "ke_zhuanshi",
+          "home": [
+            290,
+            373
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/ke-zhuanshi.png",
+          "delay": 0.65,
+          "speed": 0.96,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#fff3e7"
+        },
+        {
+          "id": "he_shuangli",
+          "home": [
+            518,
+            409
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/he-shuangli.png",
+          "delay": 1.42,
+          "speed": 1.06,
+          "height": 0.9400000000000001,
+          "facing": "left",
+          "tint": "#fff3e7"
+        }
+      ]
+    },
+    "chengdu_jiangdu_temple": {
+      "seed": 2055,
+      "depth": [
+        488,
+        55,
+        974,
+        96
+      ],
+      "destinations": {
+        "work": [
+          [
+            338,
+            282
+          ],
+          [
+            388,
+            306
+          ],
+          [
+            424,
+            329
+          ],
+          [
+            380,
+            362
+          ],
+          [
+            325,
+            348
+          ]
+        ],
+        "street": [
+          [
+            513,
+            345
+          ],
+          [
+            546,
+            361
+          ],
+          [
+            594,
+            384
+          ],
+          [
+            628,
+            413
+          ],
+          [
+            537,
+            441
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "lu_you",
+          "home": [
+            392,
+            328
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/lu-you.png",
+          "delay": 0.65,
+          "speed": 0.96,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#fff3e7"
+        },
+        {
+          "id": "huo_mingyu",
+          "home": [
+            559,
+            378
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/huo-mingyu.png",
+          "delay": 1.42,
+          "speed": 1.06,
+          "height": 0.9400000000000001,
+          "facing": "left",
+          "tint": "#fff3e7"
+        }
+      ]
+    },
+    "chengdu_jiangdu_pool": {
+      "seed": 2126,
+      "depth": [
+        488,
+        55,
+        974,
+        96
+      ],
+      "destinations": {
+        "work": [
+          [
+            249,
+            364
+          ],
+          [
+            291,
+            350
+          ],
+          [
+            351,
+            363
+          ],
+          [
+            412,
+            387
+          ],
+          [
+            385,
+            431
+          ]
+        ],
+        "street": [
+          [
+            483,
+            345
+          ],
+          [
+            545,
+            370
+          ],
+          [
+            579,
+            381
+          ],
+          [
+            616,
+            424
+          ],
+          [
+            527,
+            465
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "rong_qiaozhen",
+          "home": [
+            349,
+            390
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/rong-qiaozhen.png",
+          "delay": 0.65,
+          "speed": 0.96,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#fff3e7"
+        },
+        {
+          "id": "xiao_weisheng",
+          "home": [
+            569,
+            397
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/xiao-weisheng.png",
+          "delay": 1.42,
+          "speed": 1.06,
+          "height": 0.9400000000000001,
+          "facing": "left",
+          "tint": "#fff3e7"
+        }
+      ]
+    },
+    "chengdu_fanghua": {
+      "seed": 2197,
+      "depth": [
+        488,
+        55,
+        974,
+        96
+      ],
+      "destinations": {
+        "work": [
+          [
+            541,
+            336
+          ],
+          [
+            574,
+            350
+          ],
+          [
+            637,
+            375
+          ],
+          [
+            665,
+            395
+          ],
+          [
+            589,
+            422
+          ]
+        ],
+        "street": [
+          [
+            188,
+            359
+          ],
+          [
+            241,
+            350
+          ],
+          [
+            284,
+            365
+          ],
+          [
+            326,
+            407
+          ],
+          [
+            236,
+            434
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "meng_yunzhi",
+          "home": [
+            597,
+            369
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/meng-yunzhi.png",
+          "delay": 0.65,
+          "speed": 0.96,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#fff3e7"
+        },
+        {
+          "id": "jiang_tingmo",
+          "home": [
+            284,
+            386
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/jiang-tingmo.png",
+          "delay": 1.42,
+          "speed": 1.06,
+          "height": 0.9400000000000001,
+          "facing": "left",
+          "tint": "#fff3e7"
+        }
+      ]
+    },
+    "chengdu_banqiao": {
+      "seed": 2268,
+      "depth": [
+        488,
+        55,
+        974,
+        96
+      ],
+      "destinations": {
+        "work": [
+          [
+            203,
+            363
+          ],
+          [
+            251,
+            366
+          ],
+          [
+            294,
+            384
+          ],
+          [
+            334,
+            414
+          ],
+          [
+            220,
+            439
+          ]
+        ],
+        "street": [
+          [
+            481,
+            343
+          ],
+          [
+            522,
+            364
+          ],
+          [
+            593,
+            388
+          ],
+          [
+            632,
+            417
+          ],
+          [
+            549,
+            454
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "peng_shiyuan",
+          "home": [
+            275,
+            394
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/peng-shiyuan.png",
+          "delay": 0.65,
+          "speed": 0.96,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#fff3e7"
+        },
+        {
+          "id": "shi_manniang",
+          "home": [
+            523,
+            389
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_south_water/shi-manniang.png",
+          "delay": 1.42,
+          "speed": 1.06,
+          "height": 0.9400000000000001,
+          "facing": "left",
+          "tint": "#fff3e7"
+        }
+      ]
+    }
+  },
+  "stops": {
+    "south_water_pool_start": [
+      398,
+      328
+    ],
+    "south_water_pool_rubbing": [
+      149,
+      341
+    ],
+    "south_water_pool_trace": [
+      473,
+      333
+    ],
+    "south_water_pool_judge": [
+      346,
+      389
+    ],
+    "south_water_pool_end": [
+      583,
+      377
+    ],
+    "south_water_boat_start": [
+      510,
+      335
+    ],
+    "south_water_boat_rope": [
+      244,
+      331
+    ],
+    "south_water_boat_light": [
+      609,
+      355
+    ],
+    "south_water_boat_mud": [
+      384,
+      365
+    ],
+    "south_water_boat_judge": [
+      273,
+      396
+    ],
+    "south_water_boat_end": [
+      556,
+      377
+    ]
+  }
+}

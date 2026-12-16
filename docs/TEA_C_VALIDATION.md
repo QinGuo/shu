@@ -4,7 +4,7 @@
 
 ## 来源与边界
 
-- 只读核实 jggagi/sub HEAD `50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5`，新支线入口 `tea/full-chain.json`。仅 late_dates、tea.household、tea.ledger 导入选段快照；来源文件 SHA256 和相对日期说明保存在 assets/data/tea-c-source.json。
+- 只读核实 独立支线归档位置 HEAD `50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5`，新支线入口 `tea/full-chain.json`。仅 late_dates、tea.household、tea.ledger 导入选段快照；来源文件 SHA256 和相对日期说明保存在 assets/data/tea-c-source.json。
 - 历史原稿 story/sub/tea/README.md 字节保持；没有新写、迁移原稿或写入 sub 远端。runtime 文案拆分／连接语明确为 UI 适配。无 D–I 文本／终点，没有新增数值、奖励、存档或声音。
 - 原剑坪、杯与角色美术字节保持。旧院是一张原创生成场景参考；精确提示、provider、SHA256 与选用状态见 assets/art/tea-c/source.json。Qwen 本会话缺少环境配置，没有实际调用；game-art 离线35项测试与 dry-run 通过。
 

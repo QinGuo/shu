@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1000" viewBox="0 0 840 1000">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4d6b5"/>
+      <stop offset="100%" stop-color="#e5bc93"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#484b4d"/>
+      <stop offset="60%" stop-color="#2f3235"/>
+      <stop offset="100%" stop-color="#222528"/>
+    </linearGradient>
+    <linearGradient id="robeMain" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#436562"/>
+      <stop offset="55%" stop-color="#2e4a49"/>
+      <stop offset="100%" stop-color="#203535"/>
+    </linearGradient>
+    <linearGradient id="robeInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce2d8"/>
+      <stop offset="100%" stop-color="#b8c3b6"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8be82"/>
+      <stop offset="100%" stop-color="#9e824c"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87b2a4"/>
+      <stop offset="100%" stop-color="#4f7c71"/>
+    </linearGradient>
+    <linearGradient id="boot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4d3d33"/>
+      <stop offset="100%" stop-color="#2d231d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Diagonal sheathed sword across back -->
+  <g stroke="#2a241f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M535 375 L640 245 L664 265 L560 398 Z" fill="#3a4c4b"/>
+    <path d="M622 268 L646 288" stroke="url(#goldTrim)" stroke-width="10"/>
+    <path d="M636 250 L692 182 L712 199 L656 266 Z" fill="#3b312a"/>
+    <path d="M645 240 L664 256 M658 224 L677 240 M671 208 L690 224" stroke="#b99e67" stroke-width="4"/>
+    <circle cx="705" cy="187" r="14" fill="url(#goldTrim)"/>
+    <!-- Sword tassel -->
+    <path d="M652 280 Q682 325 668 380" fill="none" stroke="#b59457" stroke-width="5"/>
+    <path d="M668 380 L656 420 L680 422 Z" fill="#5e8c81"/>
+    <!-- Lower scabbard peeking left -->
+    <path d="M270 670 L180 785 L206 804 L298 688 Z" fill="#2d3c3b"/>
+    <path d="M180 785 L206 804 L220 786 L194 767 Z" fill="url(#goldTrim)"/>
+  </g>
+
+  <!-- Back hair flow -->
+  <path d="M275 310 Q235 420 265 545 Q315 515 350 475 L515 470 Q560 510 582 548 Q610 430 562 305 Z"
+        fill="url(#hair)" stroke="#232527" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M286 380 Q276 445 294 505 M546 375 Q564 445 546 508"
+        fill="none" stroke="#8c9296" stroke-width="4" opacity="0.55" stroke-linecap="round"/>
+
+  <!-- Boots planted evenly on ground line y=948 -->
+  <g stroke="#241e1a" stroke-width="6" stroke-linejoin="round">
+    <path d="M332 825 L322 925 Q316 948 345 948 L398 948 Q410 946 406 926 L396 825 Z" fill="url(#boot)"/>
+    <path d="M448 825 L440 926 Q436 946 450 948 L508 948 Q534 948 525 924 L512 825 Z" fill="url(#boot)"/>
+    <path d="M325 896 Q364 904 402 896 M442 896 Q482 904 519 896" fill="none" stroke="#8c7453" stroke-width="5"/>
+  </g>
+
+  <!-- Lower layered Taoist robe -->
+  <g stroke="#232928" stroke-width="6" stroke-linejoin="round">
+    <path d="M312 560 L272 848 Q420 886 570 848 L528 560 Z" fill="#253839"/>
+    <path d="M324 555 L292 830 Q356 854 415 846 L422 575 Z" fill="url(#robeMain)"/>
+    <path d="M518 555 L548 830 Q484 854 422 846 L418 575 Z" fill="url(#robeMain)"/>
+    <!-- Front apron tabard -->
+    <path d="M380 612 L366 842 Q420 858 474 842 L460 612 Z" fill="#355654"/>
+    <path d="M380 612 L366 842 Q420 858 474 842 L460 612 Z" fill="none" stroke="url(#goldTrim)" stroke-width="5"/>
+    <!-- Cloud scroll embroidery at hem -->
+    <path d="M384 812 Q402 798 420 812 Q438 824 456 810" fill="none" stroke="#c8ae74" stroke-width="4" opacity="0.8"/>
+    <path d="M310 806 Q338 794 360 808 M480 808 Q504 794 532 806" fill="none" stroke="#c8ae74" stroke-width="4" opacity="0.75"/>
+  </g>
+
+  <!-- Torso & wide sleeves -->
+  <g stroke="#232928" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Left sleeve hanging calmly -->
+    <path d="M515 478 Q592 528 602 652 L538 684 Q514 622 496 575 Z" fill="url(#robeMain)"/>
+    <path d="M538 684 Q572 670 602 652" fill="none" stroke="url(#goldTrim)" stroke-width="6"/>
+    <!-- Left hand -->
+    <path d="M542 674 Q548 708 564 705 Q578 702 574 672 Z" fill="url(#skin)" stroke="#5c4636" stroke-width="4"/>
+
+    <!-- Core robe torso -->
+    <path d="M322 478 Q420 448 522 478 L528 618 Q420 638 312 618 Z" fill="url(#robeMain)"/>
+    <!-- Crossed Song collar -->
+    <path d="M358 468 L422 556 L484 468 L508 478 L424 584 L336 478 Z" fill="url(#robeInner)"/>
+    <path d="M358 468 L422 556 L484 468" fill="none" stroke="#537873" stroke-width="9"/>
+    <path d="M342 478 L424 584 L504 478" fill="none" stroke="url(#goldTrim)" stroke-width="5"/>
+
+    <!-- Waist sash & jade belt buckle -->
+    <path d="M316 588 Q420 612 524 588 L528 622 Q420 644 312 622 Z" fill="#243334"/>
+    <path d="M316 592 Q420 616 524 592 M314 618 Q420 640 526 618" fill="none" stroke="url(#goldTrim)" stroke-width="4"/>
+    <rect x="400" y="592" width="42" height="34" rx="8" fill="url(#goldTrim)"/>
+    <circle cx="421" cy="609" r="9" fill="url(#jade)" stroke="#334a46" stroke-width="3"/>
+
+    <!-- Right arm raised toward chin/beard (watchful posture) -->
+    <path d="M328 480 Q245 538 258 632 L334 624 Q346 572 382 522 Z" fill="url(#robeMain)"/>
+    <path d="M258 632 Q296 632 334 624" fill="none" stroke="url(#goldTrim)" stroke-width="6"/>
+    <!-- Sleeve cuff & fingers near chin -->
+    <path d="M332 544 Q374 514 404 480 L422 496 Q388 538 348 566 Z" fill="#325250"/>
+    <path d="M398 466 Q414 452 426 468 Q434 484 416 496 Q400 492 398 466 Z" fill="url(#skin)" stroke="#5c4636" stroke-width="4"/>
+  </g>
+
+  <!-- Neck & Head -->
+  <path d="M392 438 L392 486 Q420 502 448 486 L448 438 Z" fill="#dfba94" stroke="#4a392d" stroke-width="4"/>
+
+  <!-- Ears -->
+  <ellipse cx="272" cy="316" rx="22" ry="30" fill="url(#skin)" stroke="#4a392d" stroke-width="5"/>
+  <ellipse cx="566" cy="316" rx="22" ry="30" fill="url(#skin)" stroke="#4a392d" stroke-width="5"/>
+
+  <!-- Face shape (chibi proportion, mature angular jaw hint) -->
+  <path d="M276 268 Q272 150 418 148 Q564 150 562 268 Q564 398 490 444 Q420 476 348 444 Q274 398 276 268 Z"
+        fill="url(#skin)" stroke="#45352a" stroke-width="6"/>
+
+  <!-- Subtle cheekbone shading -->
+  <ellipse cx="322" cy="356" rx="24" ry="11" fill="#c98d6e" opacity="0.24"/>
+  <ellipse cx="514" cy="356" rx="24" ry="11" fill="#c98d6e" opacity="0.24"/>
+
+  <!-- Eyes (sharp, watchful, angled slightly) -->
+  <g>
+    <!-- Left eye -->
+    <path d="M316 306 Q346 286 384 304 Q376 340 346 342 Q320 340 316 306 Z" fill="#fbf8ef" stroke="#2c241e" stroke-width="4"/>
+    <ellipse cx="352" cy="315" rx="16" ry="21" fill="#3a332b"/>
+    <circle cx="351" cy="317" r="9" fill="#1d1814"/>
+    <circle cx="345" cy="306" r="5" fill="#fffdf7"/>
+    <path d="M308 302 Q346 282 390 304" fill="none" stroke="#241e1a" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Right eye -->
+    <path d="M448 304 Q486 286 518 306 Q514 340 486 342 Q456 340 448 304 Z" fill="#fbf8ef" stroke="#2c241e" stroke-width="4"/>
+    <ellipse cx="480" cy="315" rx="16" ry="21" fill="#3a332b"/>
+    <circle cx="479" cy="317" r="9" fill="#1d1814"/>
+    <circle cx="473" cy="306" r="5" fill="#fffdf7"/>
+    <path d="M442 304 Q486 282 526 302" fill="none" stroke="#241e1a" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Sharp eyebrows -->
+    <path d="M304 274 Q346 258 392 280" fill="none" stroke="#2c2c2e" stroke-width="11" stroke-linecap="round"/>
+    <path d="M440 280 Q486 258 530 274" fill="none" stroke="#2c2c2e" stroke-width="11" stroke-linecap="round"/>
+  </g>
+
+  <!-- Nose, calm stern mouth, neat goatee/mustache -->
+  <path d="M416 342 L410 358 L422 362" fill="none" stroke="#9e7458" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M390 388 Q418 380 448 388" fill="none" stroke="#5c3e2e" stroke-width="5" stroke-linecap="round"/>
+  <!-- Mustache & short goatee -->
+  <path d="M376 382 Q402 368 418 378 Q434 368 460 382 Q442 384 418 382 Q394 384 376 382 Z" fill="#37393b"/>
+  <path d="M402 426 Q418 456 436 426 Q426 476 418 484 Q408 474 402 426 Z" fill="#37393b" stroke="#232527" stroke-width="3"/>
+
+  <!-- Top hair, silver temples & Daoist crown -->
+  <g stroke="#232527" stroke-width="6" stroke-linejoin="round">
+    <!-- Topknot -->
+    <path d="M366 132 Q378 72 418 68 Q460 72 472 132 Z" fill="url(#hair)"/>
+    <!-- Bronze-jade hair crown & hairpin -->
+    <path d="M358 138 Q418 110 478 138 L466 94 Q418 76 370 94 Z" fill="url(#goldTrim)"/>
+    <path d="M388 122 Q418 102 448 122 L440 98 Q418 88 396 98 Z" fill="url(#jade)"/>
+    <line x1="330" y1="108" x2="508" y2="108" stroke="url(#goldTrim)" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="328" cy="108" r="9" fill="url(#jade)"/>
+    <circle cx="510" cy="108" r="9" fill="url(#jade)"/>
+
+    <!-- Main hair volume & sweeping bangs -->
+    <path d="M262 308 Q242 184 328 134 Q418 98 510 134 Q594 184 576 308
+             Q554 270 538 226 Q506 258 476 218 Q444 268 408 214 Q366 266 322 216 Q292 264 262 308 Z"
+          fill="url(#hair)"/>
+    <!-- Grey/silver temple streaks -->
+    <path d="M286 244 Q276 310 296 368 Q272 340 264 298 Z" fill="#9ea3a6" stroke="#36393c" stroke-width="3"/>
+    <path d="M550 244 Q560 310 540 368 Q564 340 572 298 Z" fill="#9ea3a6" stroke="#36393c" stroke-width="3"/>
+    <path d="M322 162 Q382 136 446 146 M464 152 Q514 166 544 206" fill="none" stroke="#8c9296" stroke-width="5" opacity="0.65" stroke-linecap="round"/>
+  </g>
+</svg>

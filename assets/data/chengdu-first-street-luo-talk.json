@@ -1,0 +1,13 @@
+{
+  "id": "chengdu_luo_cat_greeting",
+  "author": "Original Shu everyday conversation authored by Codex under the user's 2026-11-16 implementation request",
+  "scope": "Short casual greeting at the noodle stall; no quest, rewards or persistent relationship state",
+  "speaker": "罗师傅",
+  "role": "面摊师傅",
+  "greeting": "这小家伙闻着热气就来了。等它坐稳了，再陪它玩一会儿。",
+  "choices": [
+    {"id":"cat","label":"它常来这儿？","reply":"常来。它认得摊子，也认得熟客。"},
+    {"id":"work","label":"不怕耽误生意？","reply":"有客人我就回去忙，它会在旁边等着。"}
+  ],
+  "leave": "你忙，我再看看。"
+}

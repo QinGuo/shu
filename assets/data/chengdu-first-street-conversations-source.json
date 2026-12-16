@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/jggagi/sub.git",
+  "checkout_head": "50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5",
+  "source_path": "chengdu-first-street-living/events.json",
+  "source_status": "committed and pushed to GitHub source branch on 2026-11-14",
+  "source_sha256": "48d37d142568b57baeab304c5fe4f33804f7bb32b750b2253b932f13ef2eaa6a",
+  "event_ids": [
+    "street_cloth_worker_talk",
+    "street_cloth_worker_revisit",
+    "street_herb_apprentice_talk",
+    "street_herb_apprentice_revisit",
+    "street_book_seller_talk",
+    "street_book_seller_revisit"
+  ],
+  "runtime_snapshot": "res://games/shu_chengdu_first_street/events.json",
+  "adaptation": "Exact selected event graphs; registered actions/characters/approaches live in Shu. No runtime network reads.",
+  "source_commit": "a090fd9b41e5eb911cfeab3c937354887614eed7",
+  "source_branch": "codex/chengdu-living-sources",
+  "source_url": "https://github.com/jggagi/sub/blob/a090fd9b41e5eb911cfeab3c937354887614eed7/chengdu-first-street-living/events.json"
+}

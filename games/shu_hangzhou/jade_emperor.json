@@ -1,0 +1,132 @@
+{
+  "scene": {
+    "hangzhou_jade_emperor": {
+      "label": "南山 · 玉皇山顶",
+      "description": "峰顶可看钱塘江与湖山两个方向。松枝上系一段无字短布，半块石台挡着顶风。",
+      "background": "res://assets/art/hangzhou_west_ridges/jade_emperor.webp",
+      "accent": "#566f61",
+      "actors": [],
+      "present": [
+        "player_yanqiu"
+      ]
+    }
+  },
+  "activities": {
+    "jade_emperor_streamer": {
+      "label": "站在松下等布尾转向",
+      "description": "布尾忽然横过松针尖。砚秋循来风望去，浓云先擦过江上游，并未遮住近岸。",
+      "result": "布尾忽然横过松针尖。砚秋循来风望去，浓云先擦过江上游，并未遮住近岸。",
+      "scenes": [
+        "hangzhou_jade_emperor"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "jade_emperor_streamer_seen": false
+        }
+      },
+      "set_flags": {
+        "jade_emperor_streamer_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "jade_emperor_gap": {
+      "label": "绕过背风岩望江口",
+      "description": "石后松声弱了。江面一线清白从云隙里露出，半城薄雾仍伏在城墙以下。",
+      "result": "石后松声弱了。江面一线清白从云隙里露出，半城薄雾仍伏在城墙以下。",
+      "scenes": [
+        "hangzhou_jade_emperor"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "jade_emperor_streamer_seen": true,
+          "jade_emperor_gap_seen": false
+        }
+      },
+      "set_flags": {
+        "jade_emperor_gap_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "jade_emperor_to_liuhe": {
+      "label": "沿江坡下六和塔",
+      "description": "沿路到了六和听涛。",
+      "result": "沿路到了六和听涛。",
+      "scenes": [
+        "hangzhou_jade_emperor"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_liuhe",
+      "target_entry": "from_jade_emperor"
+    },
+    "jade_emperor_to_nanping_bell": {
+      "label": "沿山北道回南屏",
+      "description": "沿路到了南屏晚钟。",
+      "result": "沿路到了南屏晚钟。",
+      "scenes": [
+        "hangzhou_jade_emperor"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_nanping_bell",
+      "target_entry": "from_jade_emperor"
+    },
+    "jade_emperor_to_fenghuang": {
+      "label": "循石脊去凤凰山",
+      "description": "沿路到了凤凰山。",
+      "result": "沿路到了凤凰山。",
+      "scenes": [
+        "hangzhou_jade_emperor"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_fenghuang",
+      "target_entry": "from_jade_emperor"
+    }
+  },
+  "initial_flags": {
+    "jade_emperor_streamer_seen": false,
+    "jade_emperor_gap_seen": false
+  },
+  "characters": {},
+  "resident_profiles": {}
+}

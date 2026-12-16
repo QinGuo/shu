@@ -16,10 +16,10 @@
 
 | 层 | 实际规则与来源 |
 | --- | --- |
-| 启动配置 | [config.js 第118行](https://github.com/godotengine/godot/blob/ed1daf0bf/platform/web/js/engine/config.js#L118) 默认 `persistentPaths: ['/userfs']`。旧 `index.html` 未覆盖该值。 |
+| 启动配置 | config.js 第118行 默认 `persistentPaths: ['/userfs']`。旧 `index.html` 未覆盖该值。 |
 | 虚拟文件系统 | 实际旧 `index.js` 的 `GodotFS.init` 对每个 persistent path 执行 `FS.mount(IDBFS,{},path)`，随后读取持久数据；没有把页面 pathname 加入 mountpoint。 |
-| IndexedDB 数据库名 | 实际旧 `index.js` 的 `IDBFS.getRemoteSet` 以 `mount.mountpoint` 调用 `getDB`；`getDB` 以该 name 打开 IndexedDB。因此本模板的数据库名是 `/userfs`。其结构也对应 [Emscripten 官方 IDBFS](https://github.com/emscripten-core/emscripten/blob/main/src/lib/libidbfs.js) 的 `getRemoteSet/getDB`，实际交付字节优先于该上游动态链接。 |
-| 用户目录 | [OS::get_user_data_dir 第318行起](https://github.com/godotengine/godot/blob/ed1daf0bf/core/os/os.cpp#L318) 在启用 custom dir 时使用 `custom_user_dir_name`；[OS_Web 第198行起](https://github.com/godotengine/godot/blob/ed1daf0bf/platform/web/os_web.cpp#L198) 将它接到 `/userfs` 下，没有按页面路径另造目录。 |
+| IndexedDB 数据库名 | 实际旧 `index.js` 的 `IDBFS.getRemoteSet` 以 `mount.mountpoint` 调用 `getDB`；`getDB` 以该 name 打开 IndexedDB。因此本模板的数据库名是 `/userfs`。其结构也对应 Emscripten 官方 IDBFS 的 `getRemoteSet/getDB`，实际交付字节优先于该上游动态链接。 |
+| 用户目录 | OS::get_user_data_dir 第318行起 在启用 custom dir 时使用 `custom_user_dir_name`；OS_Web 第198行起 将它接到 `/userfs` 下，没有按页面路径另造目录。 |
 
 实际检查的旧脚本：`.local/build/x1-p1b-20261024/stage-998cc78b3722/web/index.js`，279,815 字节，SHA256：
 

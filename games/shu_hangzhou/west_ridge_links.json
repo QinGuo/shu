@@ -1,0 +1,65 @@
+{
+  "jiuxi_to_yunqi": {
+    "label": "沿上游石径去云栖",
+    "description": "沿路到了云栖竹径。",
+    "result": "沿路到了云栖竹径。",
+    "scenes": [
+      "hangzhou_jiuxi"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "target_scene": "hangzhou_yunqi",
+    "target_entry": "from_jiuxi"
+  },
+  "hupao_to_osmanthus": {
+    "label": "从山门下去满觉陇",
+    "description": "沿路到了满陇桂雨。",
+    "result": "沿路到了满陇桂雨。",
+    "scenes": [
+      "hangzhou_hupao"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "target_scene": "hangzhou_osmanthus",
+    "target_entry": "from_hupao"
+  },
+  "hupao_to_liuhe": {
+    "label": "绕泉亭去月轮山",
+    "description": "沿路到了六和听涛。",
+    "result": "沿路到了六和听涛。",
+    "scenes": [
+      "hangzhou_hupao"
+    ],
+    "menu": false,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {}
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "target_scene": "hangzhou_liuhe",
+    "target_entry": "from_hupao"
+  }
+}

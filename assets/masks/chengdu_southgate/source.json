@@ -1,0 +1,10 @@
+{
+  "author": "Shu original source-space walk-surface receiver mask",
+  "license": "Original project code-derived mask; no external artwork",
+  "scope": "Painted dry bridge/lane, excluding furniture silhouettes",
+  "source_hashes": {
+    "assets/data/chengdu-southgate-layout.json": "0f6ee3c33d4e1cedee7cc421bb6a071882f8c572cf945cae9ae92da53b1dff81",
+    "tools/art/build_southgate_shadow_mask.py": "2905e220e61c1b981b8c4e0825c3f7e559339eec905bde1e5e338bac2943604e",
+    "assets/masks/chengdu_southgate/ground.png": "0619e4413e18e1e20ca3aa0c84d915809cf17fa8928a4606e68b28c756a501f9"
+  }
+}

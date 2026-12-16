@@ -19,7 +19,7 @@
 
 [ComfyUI Wan2.2 Animate官方流程](https://docs.comfy.org/tutorials/video/wan/wan2-2-animate)支持角色图与动作视频。现有Mac为16GB统一内存，常用安装位置未发现现成ComfyUI。Wan2.2官方原版 `wan/animate.py` 使用CUDA设备；本轮没有安装依赖或下载大型权重，不声称所有量化／MPS替代方案不可行。
 
-[官方ModelScope体验](https://www.modelscope.cn/studios/Wan-AI/Wan2.2-Animate)实际页面可加载，当前标题与模型链接已经变为 [Wan-Animate-2](https://github.com/Wan-Video/Wan-Animate-2)，有Move模式与wan-std／wan-pro质量。页面允许2–30秒、短边大于200／长边小于2048的视频，以及小于5MB的参考图；已选择Move、wan-std（页面描述15fps／720p）。这只证明入口和控件可用，没有证明提交、免费额度、生成效果或Q版持剑适配。原HuggingFace入口实际返回401。
+[官方ModelScope体验](https://www.modelscope.cn/studios/Wan-AI/Wan2.2-Animate)实际页面可加载，当前标题与模型链接已经变为 Wan-Animate-2，有Move模式与wan-std／wan-pro质量。页面允许2–30秒、短边大于200／长边小于2048的视频，以及小于5MB的参考图；已选择Move、wan-std（页面描述15fps／720p）。这只证明入口和控件可用，没有证明提交、免费额度、生成效果或Q版持剑适配。原HuggingFace入口实际返回401。
 
 ## 输入阶段门槛（历史）
 

@@ -1,0 +1,195 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      770
+    ],
+    [
+      183,
+      758
+    ],
+    [
+      368,
+      746
+    ],
+    [
+      548,
+      757
+    ],
+    [
+      764,
+      757
+    ],
+    [
+      866,
+      710
+    ],
+    [
+      1052,
+      708
+    ],
+    [
+      1167,
+      752
+    ],
+    [
+      1342,
+      747
+    ],
+    [
+      1506,
+      728
+    ],
+    [
+      1506,
+      976
+    ],
+    [
+      24,
+      976
+    ]
+  ],
+  "spawn": [
+    516,
+    868
+  ],
+  "entries": {
+    "from_peaks": [
+      162,
+      884
+    ],
+    "from_feilai": [
+      1375,
+      884
+    ],
+    "from_peak": [
+      953,
+      778
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "peaks",
+      "label": "出谷回洪春桥",
+      "point": [
+        83,
+        884
+      ],
+      "activity": "lingyin_to_twin_peaks"
+    },
+    {
+      "id": "ribs",
+      "label": "雨棚旁的竹伞骨",
+      "point": [
+        414,
+        789
+      ],
+      "activity": "lingyin_ribs"
+    },
+    {
+      "id": "peak",
+      "label": "登后山的石阶",
+      "point": [
+        956,
+        741
+      ],
+      "activity": "lingyin_to_north_peak"
+    },
+    {
+      "id": "path",
+      "label": "宗清舫的等候处",
+      "point": [
+        1190,
+        798
+      ],
+      "activity": "lingyin_path"
+    },
+    {
+      "id": "feilai",
+      "label": "冷泉溪往飞来峰",
+      "point": [
+        1442,
+        886
+      ],
+      "activity": "lingyin_to_feilai"
+    }
+  ],
+  "residents": {
+    "seed": 10835,
+    "depth": [
+      739,
+      86,
+      974,
+      137
+    ],
+    "destinations": {
+      "yi_wuwang": [
+        [
+          238,
+          844
+        ],
+        [
+          514,
+          866
+        ],
+        [
+          588,
+          821
+        ]
+      ],
+      "zong_qingfang": [
+        [
+          1059,
+          835
+        ],
+        [
+          1287,
+          842
+        ],
+        [
+          1362,
+          908
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "yi_wuwang",
+        "atlas": "res://assets/art/hangzhou_west_hills/yi-wuwang.png",
+        "home": [
+          380,
+          846
+        ],
+        "facing": "down",
+        "areas": [
+          "yi_wuwang"
+        ],
+        "speed": 0.84,
+        "height": 1.0,
+        "tint": "#fff7e9",
+        "delay": 2.0
+      },
+      {
+        "id": "zong_qingfang",
+        "atlas": "res://assets/art/hangzhou_west_hills/zong-qingfang.png",
+        "home": [
+          1177,
+          852
+        ],
+        "facing": "down",
+        "areas": [
+          "zong_qingfang"
+        ],
+        "speed": 0.84,
+        "height": 1.0,
+        "tint": "#fff7e9",
+        "delay": 2.65
+      }
+    ]
+  }
+}

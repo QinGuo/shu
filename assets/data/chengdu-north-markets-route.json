@@ -1,0 +1,403 @@
+{
+  "talk_radius": 54,
+  "residents": {
+    "chengdu_north_gate": {
+      "seed": 1207,
+      "depth": [
+        482,
+        55,
+        942,
+        99
+      ],
+      "destinations": {
+        "work": [
+          [
+            212,
+            283
+          ],
+          [
+            255,
+            307
+          ],
+          [
+            317,
+            327
+          ],
+          [
+            299,
+            390
+          ],
+          [
+            249,
+            377
+          ]
+        ],
+        "street": [
+          [
+            533,
+            350
+          ],
+          [
+            583,
+            370
+          ],
+          [
+            632,
+            376
+          ],
+          [
+            673,
+            408
+          ],
+          [
+            571,
+            427
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "yan_henggu",
+          "home": [
+            283,
+            328
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_north_markets/yan-henggu.png",
+          "delay": 0.6,
+          "speed": 0.94,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#fff3e7"
+        },
+        {
+          "id": "qiu_xiche",
+          "home": [
+            593,
+            377
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_north_markets/qiu-xiche.png",
+          "delay": 1.46,
+          "speed": 1.04,
+          "height": 0.9400000000000001,
+          "facing": "left",
+          "tint": "#fff3e7"
+        }
+      ]
+    },
+    "chengdu_silk_market": {
+      "seed": 1278,
+      "depth": [
+        482,
+        55,
+        942,
+        99
+      ],
+      "destinations": {
+        "work": [
+          [
+            158,
+            350
+          ],
+          [
+            214,
+            350
+          ],
+          [
+            268,
+            369
+          ],
+          [
+            249,
+            410
+          ],
+          [
+            182,
+            422
+          ]
+        ],
+        "street": [
+          [
+            400,
+            350
+          ],
+          [
+            462,
+            368
+          ],
+          [
+            509,
+            385
+          ],
+          [
+            539,
+            426
+          ],
+          [
+            469,
+            455
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "luo_sangzhi",
+          "home": [
+            216,
+            385
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_north_markets/luo-sangzhi.png",
+          "delay": 0.6,
+          "speed": 0.94,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#fff3e7"
+        },
+        {
+          "id": "fu_xiran",
+          "home": [
+            464,
+            405
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_north_markets/fu-xiran.png",
+          "delay": 1.46,
+          "speed": 1.04,
+          "height": 0.9400000000000001,
+          "facing": "left",
+          "tint": "#fff3e7"
+        }
+      ]
+    },
+    "chengdu_paper_court": {
+      "seed": 1349,
+      "depth": [
+        482,
+        55,
+        942,
+        99
+      ],
+      "destinations": {
+        "work": [
+          [
+            166,
+            332
+          ],
+          [
+            220,
+            321
+          ],
+          [
+            267,
+            317
+          ],
+          [
+            326,
+            341
+          ],
+          [
+            311,
+            385
+          ]
+        ],
+        "street": [
+          [
+            454,
+            338
+          ],
+          [
+            511,
+            347
+          ],
+          [
+            567,
+            363
+          ],
+          [
+            614,
+            392
+          ],
+          [
+            534,
+            426
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "du_jiqiu",
+          "home": [
+            273,
+            350
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_north_markets/du-jiqiu.png",
+          "delay": 0.6,
+          "speed": 0.94,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#fff3e7"
+        },
+        {
+          "id": "wu_sufen",
+          "home": [
+            520,
+            393
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_north_markets/wu-sufen.png",
+          "delay": 1.46,
+          "speed": 1.04,
+          "height": 0.9400000000000001,
+          "facing": "left",
+          "tint": "#fff3e7"
+        }
+      ]
+    },
+    "chengdu_jiaozi_stall": {
+      "seed": 1420,
+      "depth": [
+        482,
+        55,
+        942,
+        99
+      ],
+      "destinations": {
+        "work": [
+          [
+            511,
+            333
+          ],
+          [
+            560,
+            341
+          ],
+          [
+            611,
+            365
+          ],
+          [
+            623,
+            414
+          ],
+          [
+            565,
+            436
+          ]
+        ],
+        "street": [
+          [
+            364,
+            320
+          ],
+          [
+            414,
+            329
+          ],
+          [
+            458,
+            346
+          ],
+          [
+            485,
+            384
+          ],
+          [
+            409,
+            424
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "qiao_hongqian",
+          "home": [
+            553,
+            381
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_north_markets/qiao-hongqian.png",
+          "delay": 0.6,
+          "speed": 0.94,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#fff3e7"
+        },
+        {
+          "id": "lai_hesheng",
+          "home": [
+            437,
+            366
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_north_markets/lai-hesheng.png",
+          "delay": 1.46,
+          "speed": 1.04,
+          "height": 0.9400000000000001,
+          "facing": "left",
+          "tint": "#fff3e7"
+        }
+      ]
+    }
+  },
+  "stops": {
+    "north_trade_silk_start": [
+      270,
+      319
+    ],
+    "north_trade_silk_ticket": [
+      576,
+      329
+    ],
+    "north_trade_silk_basket": [
+      511,
+      330
+    ],
+    "north_trade_silk_judge": [
+      427,
+      415
+    ],
+    "north_trade_silk_end": [
+      236,
+      371
+    ],
+    "north_trade_cash_start": [
+      579,
+      406
+    ],
+    "north_trade_cash_ledger": [
+      584,
+      321
+    ],
+    "north_trade_cash_sample": [
+      281,
+      334
+    ],
+    "north_trade_cash_judge": [
+      481,
+      356
+    ],
+    "north_trade_cash_end": [
+      579,
+      406
+    ]
+  }
+}

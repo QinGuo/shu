@@ -1,0 +1,125 @@
+{
+  "activities": {
+    "ruan_islet_mud": {
+      "label": "在苇边试两格浅泥",
+      "description": "耙尖在苇根一侧陷住了。挪一掌宽，便触到淌水的硬底，砚秋把靠苇的一格留给新根。",
+      "result": "耙尖在苇根一侧陷住了。挪一掌宽，便触到淌水的硬底，砚秋把靠苇的一格留给新根。",
+      "scenes": [
+        "hangzhou_ruan_islet"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "ruan_islet_mud_seen": false
+        }
+      },
+      "set_flags": {
+        "ruan_islet_mud_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "ruan_islet_channel": {
+      "label": "到木排另一头找短水路",
+      "description": "邱莲雾把两只竹篓隔开挂在排边。光能过的那一缝就是船路，只够一支桨安稳伸过去。",
+      "result": "邱莲雾把两只竹篓隔开挂在排边。光能过的那一缝就是船路，只够一支桨安稳伸过去。",
+      "scenes": [
+        "hangzhou_ruan_islet"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "ruan_islet_mud_seen": true,
+          "ruan_islet_channel_seen": false
+        }
+      },
+      "set_flags": {
+        "ruan_islet_channel_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "ruan_islet_to_lake_pavilion": {
+      "label": "沿浅水搭舟回湖心",
+      "description": "船靠到湖心亭。",
+      "result": "船靠到湖心亭。",
+      "scenes": [
+        "hangzhou_ruan_islet"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lake_pavilion",
+      "target_entry": "from_ruan_islet"
+    },
+    "ruan_islet_to_gushan": {
+      "label": "搭渡船往孤山北岸",
+      "description": "船靠到孤山。",
+      "result": "船靠到孤山。",
+      "scenes": [
+        "hangzhou_ruan_islet"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_gushan",
+      "target_entry": "from_ruan_islet"
+    }
+  },
+  "scene": {
+    "hangzhou_ruan_islet": {
+      "label": "西湖 · 菱洲浅泊",
+      "description": "此处水浅多苇，小船系在作业木排边。邱莲雾用双柄竹耙找还能走船的细水。",
+      "background": "res://assets/art/hangzhou_lake_crossings/ruan_islet.webp",
+      "accent": "#546c72",
+      "present": [
+        "player_yanqiu",
+        "qiu_lianwu"
+      ],
+      "actors": []
+    }
+  },
+  "resident_profiles": {
+    "qiu_lianwu": {
+      "name": "邱莲雾",
+      "role": "湖中护洲人",
+      "background": "来这一带收水草前做过织网，知道出水过急会把刚扎根的岸草带走。",
+      "opening_line": "水从细处挤出去，那排草就保不住。"
+    }
+  },
+  "characters": {
+    "qiu_lianwu": {
+      "name": "邱莲雾",
+      "role": "湖中护洲人",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "ruan_islet_mud_seen": false,
+    "ruan_islet_channel_seen": false
+  }
+}

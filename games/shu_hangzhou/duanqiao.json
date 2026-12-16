@@ -1,0 +1,444 @@
+{
+  "scene": {
+    "hangzhou_duanqiao": {
+      "label": "临安 · 断桥",
+      "description": "石拱横过湖口，两岸疏柳相接。从桥脊望去，白堤穿过秋水，宝石山上露出一线塔影。",
+      "background": "res://assets/art/hangzhou_duanqiao/autumn-bridge.webp",
+      "accent": "#536b70",
+      "present": [
+        "player_yanqiu",
+        "ren_qiumu",
+        "yao_diqing"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "ren_qiumu": {
+      "name": "任秋木",
+      "role": "堤桥石作",
+      "portrait": ""
+    },
+    "yao_diqing": {
+      "name": "姚荻青",
+      "role": "北岸编柳人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "ren_qiumu": {
+      "name": "任秋木",
+      "role": "堤桥石作",
+      "background": "跟师父学过修滴水沟，拖石时伤过左肩。他平日照看苏堤桥面，今日来北岸看断桥栏脚的水痕，顺手描了一张桥样。",
+      "opening_line": "你从岸边看桥洞，从桥上看石缝。看的是一座桥，瞧得见的却不一样。"
+    },
+    "yao_diqing": {
+      "name": "姚荻青",
+      "role": "北岸编柳人",
+      "background": "姐姐在孤山下收晒过的柳条，她在北岸编浅篮。每年落叶后两人都沿白堤走一趟，把下水就散的旧篮带回去重编。",
+      "opening_line": "从桥上看，白堤的柳子挨在一处。走近就知道，每棵树中间还留着湖。"
+    }
+  },
+  "initial_flags": {
+    "duanqiao_arch_seen": false,
+    "duanqiao_ren_wedge_seen": false,
+    "duanqiao_ren_done": false,
+    "duanqiao_ren_first": false
+  },
+  "activities": {
+    "duanqiao_look_arch": {
+      "label": "岸边看桥拱",
+      "description": "从北岸看完整的石拱。",
+      "result": "石拱从水面升起，两端石脚与桥脊相接。任秋木指给砚秋看，桥面从北岸一直连到白堤。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "duanqiao_arch_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "duanqiao_open_snow": {
+      "label": "试残雪图",
+      "description": "比较雪初晴和日照后的桥样。",
+      "result": "比较雪初晴和日照后的桥样。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "duanqiao_arch_seen": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "duanqiao_snow"
+    },
+    "duanqiao_record_snow": {
+      "label": "记断桥残雪",
+      "description": "把从两处看桥的发现写入手札。",
+      "result": "记下「断桥残雪」。雪后放晴，桥面一带露出深色石路，背阴还留浅雪。远望深浅有断续，石拱和去白堤的路仍相连。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "duanqiao_arch_seen": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "duanqiao_view_tower": {
+      "label": "望保俶塔",
+      "description": "在白堤一侧望宝石山。",
+      "result": "远岸秋树沿山脚排开，保俶塔细细一线立在宝石山上。风过时，水里的塔影先散成几截。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "duanqiao_walk_gushan": {
+      "label": "沿白堤去孤山",
+      "description": "沿柳荫过白堤，走到孤山湖岸。",
+      "result": "沿柳荫过白堤，走到孤山湖岸。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_gushan",
+      "target_entry": "baidi"
+    },
+    "duanqiao_walk_baidi": {
+      "label": "从断桥走上白堤",
+      "description": "沿路到了白堤。",
+      "result": "沿路到了白堤。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_baidi",
+      "target_entry": "from_duanqiao"
+    },
+    "duanqiao_walk_beishan": {
+      "label": "沿北岸去北山湖岸",
+      "description": "沿路到了北山湖岸。",
+      "result": "沿路到了北山湖岸。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_beishan",
+      "target_entry": "from_duanqiao"
+    },
+    "duanqiao_ren_wedge": {
+      "label": "从侧岸比桥样和新补石条",
+      "description": "桥样的深线跟桥拱脚下的暗沟相通。新补的两道石条挡住出口，靠北的边上还残一层薄白。",
+      "result": "桥样的深线跟桥拱脚下的暗沟相通。新补的两道石条挡住出口，靠北的边上还残一层薄白。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "duanqiao_arch_seen": true,
+          "duanqiao_ren_wedge_seen": false
+        }
+      },
+      "set_flags": {
+        "duanqiao_ren_wedge_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "duanqiao_ren_talk": {
+      "label": "找任秋木商量",
+      "description": "桥拱背面",
+      "result": "桥拱背面",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "sudi_ren_drain_seen": true,
+          "duanqiao_ren_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "character": "ren_qiumu",
+      "event": "duanqiao_ren_event"
+    },
+    "duanqiao_ren_choose_open": {
+      "label": "揭开旧沟，留住下桥的排水",
+      "description": "任秋木接着旧楔掀开补条，让沟口重新通到低处。砚秋走过时看见水从边上出了桥。",
+      "result": "任秋木接着旧楔掀开补条，让沟口重新通到低处。砚秋走过时看见水从边上出了桥。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "sudi_ren_drain_seen": true,
+          "duanqiao_ren_done": false
+        }
+      },
+      "set_flags": {
+        "duanqiao_ren_done": true,
+        "duanqiao_ren_first": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "duanqiao_ren_read_open": {
+      "label": "看新通的浅沟和桥样",
+      "description": "流进凹纹的积水从石沿滴下。师徒两种记号隔着一指，留在同一张样上。",
+      "result": "流进凹纹的积水从石沿滴下。师徒两种记号隔着一指，留在同一张样上。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "duanqiao_ren_done": true,
+          "duanqiao_ren_first": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "duanqiao_ren_choose_detour": {
+      "label": "先移栏引人绕行，等天气稳",
+      "description": "任秋木把轻栏挪出一道弯，让走得慢的人先避开北面的薄冰。他在桥样上圈好次日先拆的半格。",
+      "result": "任秋木把轻栏挪出一道弯，让走得慢的人先避开北面的薄冰。他在桥样上圈好次日先拆的半格。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "sudi_ren_drain_seen": true,
+          "duanqiao_ren_done": false
+        }
+      },
+      "set_flags": {
+        "duanqiao_ren_done": true,
+        "duanqiao_ren_first": false
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "duanqiao_ren_read_detour": {
+      "label": "看临时绕行和试步记",
+      "description": "矮栏只留半扇，回桥的人绕开石唇。任秋木在试步记上添了一个宽脚印。",
+      "result": "矮栏只留半扇，回桥的人绕开石唇。任秋木在试步记上添了一个宽脚印。",
+      "scenes": [
+        "hangzhou_duanqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "duanqiao_ren_done": true,
+          "duanqiao_ren_first": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "events": {
+    "duanqiao_snow": {
+      "title": "断桥残雪",
+      "start": "compare",
+      "nodes": {
+        "compare": {
+          "type": "choice",
+          "speaker": "ren_qiumu",
+          "text": "这是我描的桥样。等太阳照过，远看是哪一样断了一截？",
+          "options": [
+            {
+              "id": "snow",
+              "label": "是桥上雪色",
+              "action": "duanqiao_record_snow",
+              "next": "recorded",
+              "conditions": {}
+            },
+            {
+              "id": "stone",
+              "label": "是桥身",
+              "action": "",
+              "next": "look_again",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "再走走",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "recorded": {
+          "type": "end",
+          "text": "任秋木把手指沿石拱划了一遍。雪痕从纸上断开，桥脊还是一笔连着白堤。"
+        },
+        "look_again": {
+          "type": "end",
+          "text": "任秋木指向桥拱。露出的是晒过的石面。你再沿刚才从岸边看到的那道石拱看一遍。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "砚秋把桥样还回去，沿着桥面继续走。"
+        }
+      }
+    },
+    "duanqiao_ren_event": {
+      "title": "任秋木 · 桥拱背面",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "ren_qiumu",
+          "text": "桥拱底下一道黑线，师父总要我到侧面再看一眼。我嫌人赶得紧，把桥面那条旧沟抹平了。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "ren_qiumu",
+          "text": "苏堤相同的楔留了道窄缝，湿痕出得去。返来看这个补条，水一停，就在最慢的脚步前结起一小层冰。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "ren_qiumu",
+          "text": "现在揭开那道旧沟，还是先摆好栏杆，等阴处不再结冰再动？",
+          "options": [
+            {
+              "id": "open",
+              "label": "揭开旧沟，留住下桥的排水",
+              "action": "duanqiao_ren_choose_open",
+              "next": "open",
+              "conditions": {}
+            },
+            {
+              "id": "detour",
+              "label": "先移栏引人绕行，等天气稳",
+              "action": "duanqiao_ren_choose_detour",
+              "next": "detour",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "leave": {
+          "type": "end",
+          "text": "石面我先扫过。桥样还压在石下，你想定了再来。"
+        },
+        "open": {
+          "type": "end",
+          "text": "他把旧师父的一道撇写回桥样，末尾另落自己的名字。"
+        },
+        "detour": {
+          "type": "end",
+          "text": "等背阴处化净，他才撤开半边栏，请常走得慢的人先试步一次。"
+        }
+      }
+    }
+  }
+}

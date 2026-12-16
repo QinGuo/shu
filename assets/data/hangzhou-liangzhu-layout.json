@@ -1,0 +1,267 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    327,
+    934
+  ],
+  "entries": {
+    "dream_shed": [
+      1385,
+      660
+    ]
+  },
+  "ground": [
+    [
+      24,
+      862
+    ],
+    [
+      152,
+      815
+    ],
+    [
+      268,
+      786
+    ],
+    [
+      433,
+      754
+    ],
+    [
+      601,
+      728
+    ],
+    [
+      776,
+      694
+    ],
+    [
+      954,
+      654
+    ],
+    [
+      1137,
+      610
+    ],
+    [
+      1281,
+      598
+    ],
+    [
+      1430,
+      596
+    ],
+    [
+      1510,
+      604
+    ],
+    [
+      1510,
+      665
+    ],
+    [
+      1452,
+      713
+    ],
+    [
+      1308,
+      777
+    ],
+    [
+      1136,
+      823
+    ],
+    [
+      934,
+      895
+    ],
+    [
+      787,
+      948
+    ],
+    [
+      651,
+      998
+    ],
+    [
+      24,
+      998
+    ]
+  ],
+  "stops": [
+    {
+      "id": "terrace",
+      "label": "土台",
+      "point": [
+        563,
+        804
+      ],
+      "activity": "liangzhu_look_terrace"
+    },
+    {
+      "id": "water",
+      "label": "水泽",
+      "point": [
+        875,
+        748
+      ],
+      "activity": "liangzhu_look_water"
+    },
+    {
+      "id": "replica",
+      "label": "仿琮",
+      "point": [
+        1300,
+        647
+      ],
+      "activity": "liangzhu_open_replica"
+    },
+    {
+      "id": "dream",
+      "label": "入梦",
+      "point": [
+        1385,
+        660
+      ],
+      "activity": "liangzhu_enter_dream"
+    },
+    {
+      "id": "liangzhu_lu_hole",
+      "label": "从仿琮孔里看光和指痕",
+      "point": [
+        1257,
+        659
+      ],
+      "activity": "liangzhu_lu_hole",
+      "hide_shortcut": true
+    },
+    {
+      "id": "liangzhu_lu_earth",
+      "label": "沿土台对两色泥样",
+      "point": [
+        627,
+        799
+      ],
+      "activity": "liangzhu_lu_earth",
+      "hide_shortcut": true
+    },
+    {
+      "id": "liangzhu_lu_talk",
+      "label": "找陆青禾商量",
+      "point": [
+        1133,
+        695
+      ],
+      "activity": "liangzhu_lu_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "liangzhu_lu_read_label",
+      "label": "在仿琮旁翻看双面的新牌",
+      "point": [
+        1301,
+        686
+      ],
+      "activity": "liangzhu_lu_read_label",
+      "hide_shortcut": true
+    },
+    {
+      "id": "liangzhu_lu_read_walk",
+      "label": "走到浅岸认取泥印板",
+      "point": [
+        915,
+        807
+      ],
+      "activity": "liangzhu_lu_read_walk",
+      "hide_shortcut": true
+    }
+  ],
+  "residents": {
+    "seed": 4121,
+    "depth": [
+      610,
+      69,
+      970,
+      114
+    ],
+    "destinations": {
+      "bank": [
+        [
+          370,
+          875
+        ],
+        [
+          571,
+          858
+        ],
+        [
+          742,
+          770
+        ],
+        [
+          905,
+          753
+        ],
+        [
+          1100,
+          699
+        ],
+        [
+          1295,
+          653
+        ]
+      ],
+      "tu_shuhui": [
+        [
+          734,
+          823
+        ],
+        [
+          919,
+          769
+        ],
+        [
+          1006,
+          742
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "lu_qinghe",
+        "atlas": "res://assets/art/hangzhou_liangzhu/lu-qinghe.png",
+        "home": [
+          1100,
+          699
+        ],
+        "facing": "left",
+        "areas": [
+          "bank"
+        ],
+        "speed": 0.88,
+        "height": 0.98,
+        "tint": "#fff6e8",
+        "delay": 0.9
+      },
+      {
+        "id": "tu_shuhui",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/tu-shuhui.png",
+        "home": [
+          857,
+          800
+        ],
+        "areas": [
+          "tu_shuhui"
+        ],
+        "height": 1.07,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.8699999999999999
+      }
+    ]
+  }
+}

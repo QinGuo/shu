@@ -10,7 +10,7 @@ enum UpdateCheckResult {UPDATE_AVAILABLE, UP_TO_DATE, NO_ACCESS}
 enum DownloadResult {SUCCESS, FAILURE}
 enum ReleaseState {ALPHA, BETA, STABLE}
 
-const REMOTE_RELEASES_URL := "https://api.github.com/repos/dialogic-godot/dialogic/releases"
+const REMOTE_RELEASES_URL := ""
 const TEMP_FILE_NAME := "user://temp.zip"
 
 var current_version := ""
@@ -33,6 +33,9 @@ func get_current_version() -> String:
 
 
 func request_update_check() -> void:
+	if REMOTE_RELEASES_URL.is_empty():
+		update_check_completed.emit(UpdateCheckResult.NO_ACCESS)
+		return
 	if $UpdateCheckRequest.get_http_client_status() == HTTPClient.STATUS_DISCONNECTED:
 		$UpdateCheckRequest.request(REMOTE_RELEASES_URL)
 
@@ -42,14 +45,14 @@ func _on_UpdateCheck_request_completed(result:int, response_code:int, headers:Pa
 		update_check_completed.emit(UpdateCheckResult.NO_ACCESS)
 		return
 
-	# Work out the next version from the releases information on GitHub
+	# Work out the next version from the releases information on 远端仓库
 	var response: Variant = JSON.parse_string(body.get_string_from_utf8())
 	if typeof(response) != TYPE_ARRAY: return
 
 
 	var current_release_info := get_release_tag_info(get_current_version())
 
-	# GitHub releases are in order of creation, not order of version
+	# 远端仓库 releases are in order of creation, not order of version
 	var versions: Array = (response as Array).filter(compare_versions.bind(current_release_info))
 	if versions.size() > 0:
 		update_info = versions[0]

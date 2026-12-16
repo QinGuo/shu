@@ -1,0 +1,160 @@
+{
+  "scene": {
+    "hangzhou_huagang": {
+      "label": "临安 · 花港观鱼",
+      "description": "从月门沿石径走到水边，隔着枫影看鱼。",
+      "background": "res://assets/art/hangzhou_huagang/autumn-pool.webp",
+      "accent": "#496760",
+      "present": [
+        "player_yanqiu",
+        "zhangzi",
+        "li_liuhong",
+        "bai_xiaodou"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "huagang_watch_fish": {
+      "label": "观鱼",
+      "description": "在池边停一停，看鱼从枫影底下游过。",
+      "result": "一尾红鲤钻出枫影，带着几尾小鱼慢慢转了个弯。水纹散尽，石桥的倒影又合在一处。",
+      "scenes": [
+        "hangzhou_huagang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "huagang_walk_to_yanggong": {
+      "label": "沿湖去湖西堤路",
+      "description": "从花港月门外转入湖西堤路。",
+      "result": "从花港月门外转入湖西堤路。",
+      "scenes": [
+        "hangzhou_huagang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_yanggong",
+      "target_entry": "huagang_end"
+    },
+    "huagang_to_nanping_bell": {
+      "label": "循湖东去南屏钟院",
+      "description": "沿路到了净慈钟院。",
+      "result": "沿路到了净慈钟院。",
+      "scenes": [
+        "hangzhou_huagang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_nanping_bell",
+      "target_entry": "from_huagang"
+    },
+    "huagang_to_santai": {
+      "label": "往湖西涧口去三台",
+      "description": "沿路到了三台云水。",
+      "result": "沿路到了三台云水。",
+      "scenes": [
+        "hangzhou_huagang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_santai",
+      "target_entry": "from_huagang"
+    },
+    "huagang_to_three_pools": {
+      "label": "从花港西滩登舟去三潭",
+      "description": "船靠到三潭印月。",
+      "result": "船靠到三潭印月。",
+      "scenes": [
+        "hangzhou_huagang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_three_pools",
+      "target_entry": "from_huagang"
+    }
+  },
+  "initial_flags": {},
+  "resident_profiles": {
+    "zhangzi": {
+      "name": "张镃",
+      "role": "约斋、南湖园主与诗人",
+      "background": "游戏写他把园中布置的习惯带到一次访友观鱼。",
+      "opening_line": "若怕人声惊鱼，把人请到哪一边坐？我想听听你怎么挑。"
+    },
+    "li_liuhong": {
+      "name": "栗留红",
+      "role": "池苑值守",
+      "background": "年轻时在湖边采菱，将原先透竹篓鱼的手艺用来疏挑水草。近来水里浮叶多，她在挑漏网的枝。",
+      "opening_line": "水推叶，你慢慢等它。篓一急，鱼倒先让你赶散了。"
+    },
+    "bai_xiaodou": {
+      "name": "白小豆",
+      "role": "来取碎叶的牧鹅少年",
+      "background": "邻家的章姐姐在城里担菜，他领两只鹅在院后。每晚先管会咬人的那只，才给胆小的另一只倒水。",
+      "opening_line": "别转身，那只灰的最会装作没看见你。"
+    }
+  },
+  "characters": {
+    "zhangzi": {
+      "name": "张镃",
+      "role": "约斋、南湖园主与诗人",
+      "portrait": ""
+    },
+    "li_liuhong": {
+      "name": "栗留红",
+      "role": "池苑值守",
+      "portrait": ""
+    },
+    "bai_xiaodou": {
+      "name": "白小豆",
+      "role": "来取碎叶的牧鹅少年",
+      "portrait": ""
+    }
+  }
+}

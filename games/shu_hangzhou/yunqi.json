@@ -1,0 +1,125 @@
+{
+  "scene": {
+    "hangzhou_yunqi": {
+      "label": "西山 · 云栖竹径",
+      "description": "施梦篁正在竹径分水。左边有低枝压着破水槽，向上可走到留出空隙的竹林。",
+      "background": "res://assets/art/hangzhou_west_ridges/yunqi.webp",
+      "accent": "#566f61",
+      "actors": [],
+      "present": [
+        "player_yanqiu",
+        "shi_menghuang"
+      ]
+    }
+  },
+  "activities": {
+    "yunqi_gutter": {
+      "label": "查看竹槽底的积叶",
+      "description": "施梦篁托起裂开的一侧，砚秋拈掉堵在槽底的叶梗。积水顺着竹节走回路外。",
+      "result": "施梦篁托起裂开的一侧，砚秋拈掉堵在槽底的叶梗。积水顺着竹节走回路外。",
+      "scenes": [
+        "hangzhou_yunqi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yunqi_gutter_seen": false
+        }
+      },
+      "set_flags": {
+        "yunqi_gutter_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "yunqi_gap": {
+      "label": "走进清过低枝的竹径",
+      "description": "两竿活竹留着撑开的窄门。肩头从细叶间穿过去，石径上再没有横着淌的水。",
+      "result": "两竿活竹留着撑开的窄门。肩头从细叶间穿过去，石径上再没有横着淌的水。",
+      "scenes": [
+        "hangzhou_yunqi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yunqi_gutter_seen": true,
+          "yunqi_gap_seen": false
+        }
+      },
+      "set_flags": {
+        "yunqi_gap_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "yunqi_to_meijiawu": {
+      "label": "沿竹阴去梅坞",
+      "description": "沿路到了梅坞春早。",
+      "result": "沿路到了梅坞春早。",
+      "scenes": [
+        "hangzhou_yunqi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_meijiawu",
+      "target_entry": "from_yunqi"
+    },
+    "yunqi_to_jiuxi": {
+      "label": "出竹径循溪去九溪",
+      "description": "沿路到了九溪烟树。",
+      "result": "沿路到了九溪烟树。",
+      "scenes": [
+        "hangzhou_yunqi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_jiuxi",
+      "target_entry": "from_yunqi"
+    }
+  },
+  "initial_flags": {
+    "yunqi_gutter_seen": false,
+    "yunqi_gap_seen": false
+  },
+  "characters": {
+    "shi_menghuang": {
+      "name": "施梦篁",
+      "role": "竹径疏枝匠",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "shi_menghuang": {
+      "name": "施梦篁",
+      "role": "竹径疏枝匠",
+      "background": "少年照料过行动不便的父亲，如今遇弯枝不先砍，先看有没有人扶着过坡。",
+      "opening_line": "这里有人借它上下坡。疏一点，就留一点。"
+    }
+  }
+}

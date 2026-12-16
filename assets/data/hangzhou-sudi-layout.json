@@ -1,0 +1,319 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    269,
+    928
+  ],
+  "entries": {
+    "chunxiao_path": [
+      1190,
+      676
+    ],
+    "from_three_pools": [
+      278,
+      941
+    ]
+  },
+  "ground": [
+    [
+      92,
+      946
+    ],
+    [
+      183,
+      853
+    ],
+    [
+      348,
+      813
+    ],
+    [
+      515,
+      766
+    ],
+    [
+      691,
+      718
+    ],
+    [
+      830,
+      680
+    ],
+    [
+      963,
+      649
+    ],
+    [
+      1085,
+      626
+    ],
+    [
+      1174,
+      600
+    ],
+    [
+      1240,
+      584
+    ],
+    [
+      1313,
+      588
+    ],
+    [
+      1318,
+      620
+    ],
+    [
+      1280,
+      692
+    ],
+    [
+      1245,
+      753
+    ],
+    [
+      1206,
+      807
+    ],
+    [
+      1114,
+      872
+    ],
+    [
+      1021,
+      920
+    ],
+    [
+      914,
+      977
+    ],
+    [
+      822,
+      1004
+    ],
+    [
+      197,
+      1007
+    ],
+    [
+      95,
+      1000
+    ]
+  ],
+  "stops": [
+    {
+      "id": "willow",
+      "label": "柳荫",
+      "point": [
+        464,
+        862
+      ],
+      "activity": "sudi_willow"
+    },
+    {
+      "id": "view",
+      "label": "临湖处",
+      "point": [
+        1074,
+        698
+      ],
+      "activity": "sudi_tower"
+    },
+    {
+      "id": "pavilion",
+      "label": "去碑亭",
+      "point": [
+        1228,
+        640
+      ],
+      "activity": "sudi_enter_chunxiao"
+    },
+    {
+      "id": "sudi_to_three_pools",
+      "label": "从南埠搭舟去三潭",
+      "point": [
+        218,
+        931
+      ],
+      "activity": "sudi_to_three_pools"
+    },
+    {
+      "id": "sudi_ren_drain",
+      "label": "到苏堤验旧楔边的流水",
+      "point": [
+        919,
+        805
+      ],
+      "activity": "sudi_ren_drain",
+      "hide_shortcut": true
+    }
+  ],
+  "sampan": {
+    "path": [
+      [
+        182,
+        661
+      ],
+      [
+        284,
+        655
+      ],
+      [
+        378,
+        644
+      ],
+      [
+        511,
+        629
+      ],
+      [
+        624,
+        615
+      ],
+      [
+        735,
+        594
+      ]
+    ],
+    "first_after": 1.5,
+    "duration": 25.0,
+    "interval": 8.0,
+    "width": 92
+  },
+  "residents": {
+    "people": [
+      {
+        "id": "wu_dengqiao",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/wu-dengqiao.png",
+        "home": [
+          436,
+          874
+        ],
+        "areas": [
+          "wu_dengqiao"
+        ],
+        "height": 1.08,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.4
+      },
+      {
+        "id": "mo_qingyan",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/mo-qingyan.png",
+        "home": [
+          637,
+          836
+        ],
+        "areas": [
+          "mo_qingyan"
+        ],
+        "height": 0.8,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.8699999999999999
+      },
+      {
+        "id": "mo_fenglin",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/mo-fenglin.png",
+        "home": [
+          715,
+          851
+        ],
+        "areas": [
+          "mo_fenglin"
+        ],
+        "height": 1.0,
+        "speed": 0.6,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.34
+      },
+      {
+        "id": "ren_qiumu",
+        "atlas": "res://assets/art/hangzhou_duanqiao/ren-qiumu.png",
+        "home": [
+          1033,
+          746
+        ],
+        "areas": [
+          "ren_qiumu"
+        ],
+        "height": 1.0,
+        "speed": 0.81,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.8099999999999996
+      }
+    ],
+    "destinations": {
+      "wu_dengqiao": [
+        [
+          351,
+          899
+        ],
+        [
+          503,
+          841
+        ],
+        [
+          627,
+          818
+        ]
+      ],
+      "mo_qingyan": [
+        [
+          568,
+          883
+        ],
+        [
+          725,
+          817
+        ],
+        [
+          806,
+          784
+        ]
+      ],
+      "mo_fenglin": [
+        [
+          635,
+          864
+        ],
+        [
+          768,
+          831
+        ],
+        [
+          851,
+          819
+        ]
+      ],
+      "ren_qiumu": [
+        [
+          930,
+          765
+        ],
+        [
+          1101,
+          724
+        ],
+        [
+          1193,
+          689
+        ]
+      ]
+    },
+    "depth": [
+      640,
+      71,
+      983,
+      152
+    ],
+    "seed": 8950
+  }
+}

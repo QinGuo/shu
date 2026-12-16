@@ -1,0 +1,332 @@
+{
+  "scene": {
+    "hangzhou_chaotian": {
+      "label": "临安 · 朝天门",
+      "description": "御街从城楼木构下穿过。楼脚有旧鼓，东边的河街可去德寿宫。",
+      "background": "res://assets/art/hangzhou_south_city/chaotian.webp",
+      "accent": "#906657",
+      "present": [
+        "player_yanqiu",
+        "shao_gengzhi",
+        "lv_yingchuan",
+        "zhao_cuijin",
+        "wen_zhaoyan"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "shao_gengzhi": {
+      "name": "邵更直",
+      "role": "鼓楼补鼓匠",
+      "portrait": ""
+    },
+    "lv_yingchuan": {
+      "name": "吕映川",
+      "role": "盐桥河摆渡人",
+      "portrait": ""
+    },
+    "zhao_cuijin": {
+      "name": "赵寸金",
+      "role": "铜秤验记人",
+      "portrait": ""
+    },
+    "wen_zhaoyan": {
+      "name": "闻照檐",
+      "role": "避雨摊棚匠",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "chaotian_observed": false,
+    "chaotian_story_done": false,
+    "chaotian_lv_board_seen": false
+  },
+  "activities": {
+    "chaotian_to_guan": {
+      "label": "回官巷口",
+      "description": "沿路到了御街官巷口。",
+      "result": "沿路到了御街官巷口。",
+      "scenes": [
+        "hangzhou_chaotian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lake_street",
+      "target_entry": "south_street"
+    },
+    "chaotian_to_temple": {
+      "label": "穿朝天门去太庙",
+      "description": "沿路到了太庙东巷。",
+      "result": "沿路到了太庙东巷。",
+      "scenes": [
+        "hangzhou_chaotian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_imperial_temple",
+      "target_entry": "from_north"
+    },
+    "chaotian_to_river": {
+      "label": "沿河街去德寿宫",
+      "description": "沿路到了德寿宫外。",
+      "result": "沿路到了德寿宫外。",
+      "scenes": [
+        "hangzhou_chaotian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_deshou",
+      "target_entry": "from_west"
+    },
+    "chaotian_observe": {
+      "label": "查鼓皮针眼",
+      "description": "旧鼓沿边空了一个针眼。鼓皮单边松，离近些听得清，隔着城楼木柱就拖成一声。",
+      "result": "旧鼓沿边空了一个针眼。鼓皮单边松，离近些听得清，隔着城楼木柱就拖成一声。",
+      "scenes": [
+        "hangzhou_chaotian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "chaotian_observed": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "chaotian_talk": {
+      "label": "请教邵更直",
+      "description": "邵更直停下来交谈。",
+      "result": "邵更直停下来交谈。",
+      "scenes": [
+        "hangzhou_chaotian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "chaotian_observed": true,
+          "chaotian_story_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "chaotian_story"
+    },
+    "chaotian_choose_replace": {
+      "label": "旧鼓留作白日示范",
+      "description": "旧鼓留在楼脚，学徒照着空针眼学补皮。夜更另用新鼓，发的是干脆的短声。",
+      "result": "旧鼓留在楼脚，学徒照着空针眼学补皮。夜更另用新鼓，发的是干脆的短声。",
+      "scenes": [
+        "hangzhou_chaotian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "chaotian_observed": true,
+          "chaotian_story_done": false
+        }
+      },
+      "set_flags": {
+        "chaotian_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "chaotian_choose_separate": {
+      "label": "分开试鼓与报更",
+      "description": "旧鼓照用，白日试鼓改到楼背。邵更直记下两种打点，交给钱塘门值更人。",
+      "result": "旧鼓照用，白日试鼓改到楼背。邵更直记下两种打点，交给钱塘门值更人。",
+      "scenes": [
+        "hangzhou_chaotian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "chaotian_observed": true,
+          "chaotian_story_done": false
+        }
+      },
+      "set_flags": {
+        "chaotian_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "chaotian_to_wushan": {
+      "label": "从城西石路上吴山",
+      "description": "沿路到了吴山天风。",
+      "result": "沿路到了吴山天风。",
+      "scenes": [
+        "hangzhou_chaotian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_wushan",
+      "target_entry": "from_chaotian"
+    },
+    "chaotian_lv_board": {
+      "label": "看吕映川的旧渡牌",
+      "description": "朝天门外的旧渡牌朝着下水石阶。吕映川指着晚班脚印，说韩照壁那日刚落脚，半卷图纸就被回水打湿。",
+      "result": "朝天门外的旧渡牌朝着下水石阶。吕映川指着晚班脚印，说韩照壁那日刚落脚，半卷图纸就被回水打湿。",
+      "scenes": [
+        "hangzhou_chaotian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "chaotian_lv_board_seen": false
+        }
+      },
+      "set_flags": {
+        "chaotian_lv_board_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "events": {
+    "chaotian_story": {
+      "title": "邵更直 · 鼓边的空针",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "shao_gengzhi",
+          "text": "邵更直把补鼓针压进布里。那是爹留下的针眼。我一直以为，真补上了就没有人知道他来过。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "shao_gengzhi",
+          "text": "我爹午后试旧鼓，值更的人摸黑还用同一面。空针眼留得住旧手艺，也让今夜的响声拖长。钱塘门听岔那一回，我该去说清。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "shao_gengzhi",
+          "text": "学徒白日还要学。入夜的更声要简洁。你说这两样该怎么留？",
+          "options": [
+            {
+              "id": "replace",
+              "label": "旧鼓留作白日示范",
+              "action": "chaotian_choose_replace",
+              "next": "replace",
+              "conditions": {}
+            },
+            {
+              "id": "separate",
+              "label": "分开试鼓与报更",
+              "action": "chaotian_choose_separate",
+              "next": "separate",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再议",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "replace": {
+          "type": "end",
+          "text": "邵更直说：「白日来，我教他补这一针。新鼓打的第一更，我去钱塘门听。」"
+        },
+        "separate": {
+          "type": "end",
+          "text": "邵更直说：「让柳时均早来一回，我当他面各打一遍。他也好教下一班。」"
+        },
+        "leave": {
+          "type": "end",
+          "text": "好。鼓皮我先绷住，等你回来。"
+        }
+      }
+    }
+  },
+  "resident_profiles": {
+    "shao_gengzhi": {
+      "name": "邵更直",
+      "role": "鼓楼补鼓匠",
+      "background": "父亲教他补破鼓，不许换掉还能用的木圈。他至今留着一面被自己补坏的小鼓。",
+      "opening_line": "鼓面绷得太紧，隔一条街就只剩响，听不出几更。"
+    },
+    "lv_yingchuan": {
+      "name": "吕映川",
+      "role": "盐桥河摆渡人",
+      "background": "守了十年短渡，能背过河的熟客，却很少进隔河的宫苑街。",
+      "opening_line": "船能到，人的脚未必够得到。"
+    },
+    "zhao_cuijin": {
+      "name": "赵寸金",
+      "role": "铜秤验记人",
+      "background": "在母亲的油铺练会估重，后来专给御街的小铺校秤。她把错过的秤星描在门板背面。",
+      "opening_line": "秤星再亮，手伸在盘底下也没用。"
+    },
+    "wen_zhaoyan": {
+      "name": "闻照檐",
+      "role": "避雨摊棚匠",
+      "background": "小时随父亲到处搭棚，记得暴雨中有人给过他们半幅油布。如今做下掀角让低处也能走。",
+      "opening_line": "卖伞的檐下也会漏，这是我要先修的。"
+    }
+  }
+}

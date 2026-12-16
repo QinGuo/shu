@@ -1,0 +1,140 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      776
+    ],
+    [
+      300,
+      776
+    ],
+    [
+      560,
+      767
+    ],
+    [
+      800,
+      759
+    ],
+    [
+      1150,
+      742
+    ],
+    [
+      1358,
+      760
+    ],
+    [
+      1508,
+      777
+    ],
+    [
+      1508,
+      978
+    ],
+    [
+      24,
+      978
+    ]
+  ],
+  "cell_size": 12,
+  "spawn": [
+    602,
+    863
+  ],
+  "entries": {
+    "from_meijiawu": [
+      161,
+      883
+    ],
+    "from_jiuxi": [
+      1366,
+      850
+    ]
+  },
+  "stops": [
+    {
+      "id": "yunqi_gutter",
+      "label": "查看竹槽底的积叶",
+      "point": [
+        328,
+        803
+      ],
+      "activity": "yunqi_gutter"
+    },
+    {
+      "id": "yunqi_gap",
+      "label": "走进清过低枝的竹径",
+      "point": [
+        1180,
+        808
+      ],
+      "activity": "yunqi_gap"
+    },
+    {
+      "id": "exit_meijiawu",
+      "label": "沿竹阴去梅坞",
+      "point": [
+        92,
+        855
+      ],
+      "activity": "yunqi_to_meijiawu"
+    },
+    {
+      "id": "exit_jiuxi",
+      "label": "出竹径循溪去九溪",
+      "point": [
+        1438,
+        839
+      ],
+      "activity": "yunqi_to_jiuxi"
+    }
+  ],
+  "residents": {
+    "seed": 6713,
+    "depth": [
+      724,
+      91,
+      975,
+      136
+    ],
+    "destinations": {
+      "trail": [
+        [
+          292,
+          835
+        ],
+        [
+          525,
+          854
+        ],
+        [
+          912,
+          853
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "shi_menghuang",
+        "atlas": "res://assets/art/hangzhou_west_ridges/shi-menghuang.png",
+        "home": [
+          497,
+          854
+        ],
+        "facing": "down",
+        "areas": [
+          "trail"
+        ],
+        "speed": 0.73,
+        "height": 1.03,
+        "tint": "#fff5e5",
+        "delay": 1.2
+      }
+    ]
+  }
+}

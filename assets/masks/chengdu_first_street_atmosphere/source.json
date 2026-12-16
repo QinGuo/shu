@@ -1,0 +1,24 @@
+{
+  "author": "Shu project / Codex",
+  "license": "Original scene masks, same terms as the Shu project",
+  "generator": "tools/art/build_first_street_atmosphere_masks.py",
+  "channels": {
+    "red": "foliage motion, restricted by pigment in shader",
+    "green": "window lattices and their glow",
+    "blue": "hanging lanterns and their glow"
+  },
+  "plates": {
+    "south": {
+      "plate": "assets/art/chengdu_southgate_walk_20261114/background.png",
+      "plate_sha256": "26bff2bbede856965324ba62dd9ca71f62979bbf8674aad5f05189dccf99d05c",
+      "mask": "assets/masks/chengdu_first_street_atmosphere/south.png",
+      "mask_sha256": "444cc34b7fbf4f32f115133daca0ae0331adb60b4255a7e2cae557ea80b4dd6d"
+    },
+    "north": {
+      "plate": "assets/art/chengdu_first_street_20261114/north.png",
+      "plate_sha256": "6bd0057c6d7bf76dc6e8de4e7b2ff6ec0538b211225c0b324951d6605fa6cb04",
+      "mask": "assets/masks/chengdu_first_street_atmosphere/north.png",
+      "mask_sha256": "0b9d4d6ef1827f3fb6edb5f746fd4949c156ac31b1a15ba4790afa0538e87c32"
+    }
+  }
+}

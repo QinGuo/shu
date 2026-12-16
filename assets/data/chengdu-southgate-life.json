@@ -1,0 +1,79 @@
+{
+  "seed": 141130,
+  "people": [
+    {
+      "id": "bridge_porter",
+      "scale": 0.69,
+      "tint": "#b3a17e",
+      "speed": 18,
+      "start_distance": 92,
+      "path": [
+        [
+          602,
+          826
+        ],
+        [
+          647,
+          750
+        ],
+        [
+          706,
+          665
+        ]
+      ],
+      "archetype": "porter",
+      "body_stretch": [
+        1.12,
+        0.96,
+        1.04
+      ],
+      "idle_actions": [
+        "adjust",
+        "wipe"
+      ]
+    }
+  ],
+  "person_model": "res://assets/art/town_volume_cast/tea-seller.glb",
+  "person_source": "res://assets/art/town_volume_cast/source.json",
+  "gait_source": "res://assets/art/town_volume_character/source.json",
+  "cat": {
+    "texture": "res://assets/art/ambient_life/tingyu-cat-desk-v1.png",
+    "atlas": "res://assets/art/ambient_life/tingyu-cat-desk-layout-v1.json",
+    "source": "res://assets/art/ambient_life/tingyu-cat-desk-source-v1.json",
+    "width": 25,
+    "speed": 6,
+    "sheltered": false,
+    "path": [
+      [
+        1176,
+        300
+      ],
+      [
+        1140,
+        306
+      ],
+      [
+        1108,
+        321
+      ]
+    ]
+  },
+  "schedule": {
+    "seed": 141130,
+    "cat": {
+      "enabled": true,
+      "interval_min": 5,
+      "interval_max": 9,
+      "duration_min": 36,
+      "duration_max": 40,
+      "count_min": 1,
+      "count_max": 1,
+      "weather_chance": {
+        "clear": 1.0,
+        "cloudy": 1.0,
+        "light_rain": 0.0
+      }
+    }
+  },
+  "policy": "One porter on the real bridge deck and one tea-lane cat. Preserve seeded opportunity, current-position quiet pose and UI-rebuild continuity. Scene presentation only."
+}

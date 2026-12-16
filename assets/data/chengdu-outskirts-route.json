@@ -1,0 +1,429 @@
+{
+  "stops": {
+    "outskirt_drain_start": [
+      420,
+      345
+    ],
+    "outskirt_drain_see": [
+      353,
+      292
+    ],
+    "outskirt_drain_end": [
+      474,
+      273
+    ],
+    "outskirt_letter_start": [
+      181,
+      367
+    ],
+    "outskirt_letter_end": [
+      423,
+      369
+    ],
+    "outskirt_poem_start": [
+      405,
+      318
+    ],
+    "outskirt_poem_end": [
+      269,
+      365
+    ]
+  },
+  "residents": {
+    "chengdu_jingyin": {
+      "seed": 392,
+      "depth": [
+        490,
+        55,
+        948,
+        106
+      ],
+      "destinations": {
+        "ditch": [
+          [
+            347,
+            319
+          ],
+          [
+            367,
+            276
+          ],
+          [
+            395,
+            245
+          ],
+          [
+            443,
+            222
+          ],
+          [
+            472,
+            270
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "wei_lucheng",
+          "atlas": "res://assets/art/chengdu_outskirts/wei-lucheng.png",
+          "home": [
+            388,
+            274
+          ],
+          "areas": [
+            "ditch"
+          ],
+          "delay": 0.6,
+          "speed": 0.9,
+          "height": 1.0,
+          "facing": "left",
+          "tint": "#f8ebde"
+        }
+      ]
+    },
+    "chengdu_northwall": {
+      "seed": 489,
+      "depth": [
+        490,
+        55,
+        948,
+        106
+      ],
+      "destinations": {
+        "wall": [
+          [
+            246,
+            320
+          ],
+          [
+            290,
+            332
+          ],
+          [
+            345,
+            327
+          ],
+          [
+            415,
+            306
+          ],
+          [
+            463,
+            317
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "tao_kanxi",
+          "atlas": "res://assets/art/chengdu_outskirts/tao-kanxi.png",
+          "home": [
+            311,
+            328
+          ],
+          "areas": [
+            "wall"
+          ],
+          "delay": 0.9,
+          "speed": 1.01,
+          "height": 1.04,
+          "facing": "right",
+          "tint": "#f8ebde"
+        }
+      ]
+    },
+    "chengdu_shengxian": {
+      "seed": 586,
+      "depth": [
+        490,
+        55,
+        948,
+        106
+      ],
+      "destinations": {
+        "post": [
+          [
+            137,
+            340
+          ],
+          [
+            180,
+            323
+          ],
+          [
+            230,
+            346
+          ],
+          [
+            275,
+            331
+          ],
+          [
+            301,
+            314
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "wen_nanbai",
+          "atlas": "res://assets/art/chengdu_outskirts/wen-nanbai.png",
+          "home": [
+            200,
+            330
+          ],
+          "areas": [
+            "post"
+          ],
+          "delay": 0.8,
+          "speed": 0.84,
+          "height": 0.98,
+          "facing": "right",
+          "tint": "#f8ebde"
+        }
+      ]
+    },
+    "chengdu_zhaojue": {
+      "seed": 683,
+      "depth": [
+        490,
+        55,
+        948,
+        106
+      ],
+      "destinations": {
+        "shanmen": [
+          [
+            324,
+            313
+          ],
+          [
+            373,
+            290
+          ],
+          [
+            432,
+            292
+          ],
+          [
+            492,
+            314
+          ],
+          [
+            527,
+            351
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "shi_tinghong",
+          "atlas": "res://assets/art/chengdu_outskirts/shi-tinghong.png",
+          "home": [
+            404,
+            319
+          ],
+          "areas": [
+            "shanmen"
+          ],
+          "delay": 0.65,
+          "speed": 0.84,
+          "height": 0.93,
+          "facing": "left",
+          "tint": "#f8ebde"
+        }
+      ]
+    },
+    "chengdu_qingyang_palace": {
+      "seed": 780,
+      "depth": [
+        490,
+        55,
+        948,
+        106
+      ],
+      "destinations": {
+        "paper": [
+          [
+            476,
+            315
+          ],
+          [
+            518,
+            328
+          ],
+          [
+            561,
+            307
+          ],
+          [
+            529,
+            352
+          ],
+          [
+            470,
+            362
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "qiao_qingfang",
+          "atlas": "res://assets/art/chengdu_outskirts/qiao-qingfang.png",
+          "home": [
+            503,
+            336
+          ],
+          "areas": [
+            "paper"
+          ],
+          "delay": 0.85,
+          "speed": 0.92,
+          "height": 1.0,
+          "facing": "left",
+          "tint": "#f8ebde"
+        }
+      ]
+    },
+    "chengdu_huanhua": {
+      "seed": 877,
+      "depth": [
+        490,
+        55,
+        948,
+        106
+      ],
+      "destinations": {
+        "laundry": [
+          [
+            262,
+            307
+          ],
+          [
+            305,
+            300
+          ],
+          [
+            346,
+            282
+          ],
+          [
+            399,
+            274
+          ],
+          [
+            437,
+            278
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "ren_suiying",
+          "atlas": "res://assets/art/chengdu_outskirts/ren-suiying.png",
+          "home": [
+            341,
+            306
+          ],
+          "areas": [
+            "laundry"
+          ],
+          "delay": 0.6,
+          "speed": 0.9,
+          "height": 0.96,
+          "facing": "right",
+          "tint": "#f8ebde"
+        }
+      ]
+    },
+    "chengdu_caotang": {
+      "seed": 974,
+      "depth": [
+        490,
+        55,
+        948,
+        106
+      ],
+      "destinations": {
+        "copy": [
+          [
+            260,
+            321
+          ],
+          [
+            290,
+            329
+          ],
+          [
+            331,
+            310
+          ],
+          [
+            386,
+            321
+          ],
+          [
+            420,
+            312
+          ]
+        ],
+        "courtyard": [
+          [
+            474,
+            330
+          ],
+          [
+            510,
+            350
+          ],
+          [
+            555,
+            365
+          ],
+          [
+            587,
+            331
+          ],
+          [
+            619,
+            304
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "jing_yitang",
+          "atlas": "res://assets/art/chengdu_outskirts/jing-yitang.png",
+          "home": [
+            323,
+            324
+          ],
+          "areas": [
+            "copy"
+          ],
+          "delay": 0.75,
+          "speed": 0.86,
+          "height": 0.92,
+          "facing": "left",
+          "tint": "#f8ebde"
+        },
+        {
+          "id": "mao_yin",
+          "atlas": "res://assets/art/chengdu_outskirts/mao-yin.png",
+          "home": [
+            547,
+            347
+          ],
+          "areas": [
+            "courtyard"
+          ],
+          "delay": 1.6,
+          "speed": 0.94,
+          "height": 1.02,
+          "facing": "right",
+          "tint": "#f8ebde"
+        }
+      ]
+    }
+  }
+}

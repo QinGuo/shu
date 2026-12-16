@@ -1,6 +1,8 @@
 extends Control
 
 ## Full-screen, presentation-only view for brief memories and old diary pages.
+const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
+
 signal action_requested(object_id: String, action_id: String, session: int)
 signal close_requested
 
@@ -162,6 +164,13 @@ func present(object_id: String, source: Dictionary, page_index: int, token: int,
 	_session = session
 	_presentation_key = new_key
 	visible = true
+	if not was_visible:
+		modulate.a = 0.0
+		var open_tw := create_tween()
+		open_tw.tween_property(self, "modulate:a", 1.0, 0.18).set_trans(Tween.TRANS_SINE)
+		WuxiaUiSfx.play(self, "scroll_unroll", -8.0)
+	elif is_new_presentation:
+		WuxiaUiSfx.play(self, "page_turn", -9.0)
 	var page: Dictionary = pages[page_index]
 	heading.text = "%s · %d / %d" % [str(page.get("speaker", "")), page_index + 1, pages.size()]
 	var page_text := str(page.get("text", ""))
@@ -404,4 +413,21 @@ func _request_action(object_id: String, action_id: String, token: int, session: 
 
 func _close_pressed() -> void:
 	if visible:
+		WuxiaUiSfx.play(self, "page_turn", -9.0)
 		close_requested.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible or not (event is InputEventKey):
+		return
+	var ke := event as InputEventKey
+	if not ke.pressed or ke.echo:
+		return
+	if ke.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_RIGHT]:
+		if is_instance_valid(_continue_button) and _continue_button.visible and not _continue_button.disabled and remaining_hold_seconds() <= 0.0:
+			WuxiaUiSfx.play(self, "page_turn", -9.0)
+			_continue_button.pressed.emit()
+			get_viewport().set_input_as_handled()
+	elif ke.keycode == KEY_ESCAPE:
+		_close_pressed()
+		get_viewport().set_input_as_handled()

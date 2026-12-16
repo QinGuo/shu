@@ -1,0 +1,754 @@
+{
+  "tingyu_corridor": {
+    "label": "听雨廊",
+    "description": "初次下山从这里开始：先听师父点拨，再去后山任选五剑练一次，随后下山接护药委托。额外练习有用：剑术达到20，此行江砚秋体力+4。",
+    "background": "res://assets/art/weather3/tingyu-clean-v3.png",
+    "actors": [
+      {
+        "character": "player_yanqiu",
+        "x": 0.31,
+        "y": 0.88,
+        "height": 0.52,
+        "flip": false
+      },
+      {
+        "character": "mentor_zhixian",
+        "x": 0.73,
+        "y": 0.88,
+        "height": 0.58,
+        "flip": false
+      }
+    ],
+    "present": [
+      "player_yanqiu",
+      "mentor_zhixian"
+    ],
+    "accent": "#397C78",
+    "foreground": {
+      "texture": "res://assets/art/v2/desk-v2.png",
+      "x": 0.5,
+      "y": 0.99,
+      "width": 0.95,
+      "height": 0.23
+    }
+  },
+  "back_mountain": {
+    "label": "后山",
+    "description": "任选五剑练习：每次花22精力与1时辰，剑术+10。练一次便可下山；练至剑术20，护药时江砚秋体力+4。精力不足可歇息恢复。",
+    "background": "res://assets/art/back_mountain_training/far.png",
+    "actors": [
+      {
+        "character": "player_yanqiu",
+        "x": 0.68,
+        "y": 0.9,
+        "height": 0.65,
+        "flip": false,
+        "motion": "jiang_sword"
+      }
+    ],
+    "present": [
+      "player_yanqiu"
+    ],
+    "accent": "#5B806F",
+    "layers": [
+      {
+        "texture": "res://assets/art/back_mountain_training/mid.png"
+      },
+      {
+        "texture": "res://assets/art/back_mountain_training/near.png"
+      }
+    ]
+  },
+  "shanxia_town": {
+    "label": "山下集镇",
+    "description": "点击街面走动，绕过摊棚，到右侧茶摊掌柜处领护药委托。准备后走上山道；胜败都可返回集镇，再从左上方出口返山复命。",
+    "background": "res://assets/art/shanxia_town/route-sketch.png",
+    "actors": [],
+    "present": [],
+    "accent": "#7A8067"
+  },
+  "chengdu_southgate": {
+    "label": "成都·南门首街",
+    "description": "万里桥连着南门。穿过门洞，石板路向茶铺的篷影里弯去。",
+    "background": "res://assets/art/chengdu_southgate_walk_20261114/background.png",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "dock_tea_keeper",
+      "street_cloth_worker",
+      "street_herb_apprentice",
+      "street_book_seller",
+      "he_shouchuan",
+      "luo_songnian",
+      "liu_zhiheng",
+      "zhou_xiaoman",
+      "su_ahe",
+      "opera_cook"
+    ],
+    "accent": "#53796e"
+  },
+  "shimen_ferry": {
+    "label": "石门渡",
+    "description": "上湾的大埠靠山，通车。下湾石亭外的浅阶只容一条小船。水纹一格一格漫过系船石。",
+    "background": "res://assets/art/stream_teahouse/stream-teahouse-v1.png",
+    "present": [],
+    "actors": [],
+    "accent": "#416F71"
+  },
+  "dye_court": {
+    "label": "成都 · 染巷小院",
+    "description": "过三岔口进染巷，院里晾布，两步之外仍听得见首街的碗声。",
+    "background": "res://assets/art/shu_dye_court/court.png",
+    "actors": [],
+    "present": [],
+    "accent": "#60796e"
+  },
+  "wanli_bridge_pass": {
+    "label": "万里桥 · 桥心",
+    "description": "持棍客封住桥心。听岚前脚略停，一口气还没接上。",
+    "background": "res://assets/art/chengdu_southgate_walk_20261114/background.png",
+    "actors": [],
+    "present": [],
+    "accent": "#587571"
+  },
+  "chengdu_letters": {
+    "label": "三岔口 · 两封信",
+    "description": "横棍客封住近路，截路客守在染巷门边。护送周小满前去交信。",
+    "background": "res://assets/art/chengdu_first_street_20261114/north.png",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "tinglan",
+      "zhou_xiaoman",
+      "liu_zhiheng"
+    ],
+    "accent": "#577269"
+  },
+  "chengdu_market": {
+    "label": "城中市街",
+    "description": "朱篷和木招挤在街口，往北走能到子城。",
+    "accent": "#9b644b",
+    "background": "res://assets/art/chengdu_districts/market.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "opera_flower",
+      "xia_song",
+      "tan_mingsong",
+      "hua_xun"
+    ]
+  },
+  "chengdu_temple": {
+    "label": "大慈寺·药市",
+    "description": "过药摊就是大慈寺高台，巷口也通回城南。",
+    "accent": "#805746",
+    "background": "res://assets/art/chengdu_districts/temple.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "su_ahe",
+      "zheng_hu",
+      "wen_bing"
+    ]
+  },
+  "chengdu_inner": {
+    "label": "子城·信相寺",
+    "description": "子城墙影压在青灰石面上，墙外的空场比市街安静。",
+    "accent": "#596978",
+    "background": "res://assets/art/chengdu_districts/inner.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "opera_guard",
+      "cheng_tingxi"
+    ]
+  },
+  "chengdu_garden": {
+    "label": "池苑·散花楼",
+    "description": "沿摩诃池岸走，荷叶间看得见散花楼。",
+    "accent": "#517a6e",
+    "background": "res://assets/art/chengdu_districts/garden.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "opera_child",
+      "xiang_wanfang"
+    ]
+  },
+  "chengdu_lanes": {
+    "label": "城南坊巷",
+    "description": "绕过枇杷树和白墙，巷子接到柳岸的沿河侧门。",
+    "accent": "#8b7961",
+    "background": "res://assets/art/chengdu_districts/lanes.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "guo_qilan",
+      "qiu_ningen"
+    ]
+  },
+  "chengdu_academy": {
+    "label": "文翁石室",
+    "description": "竹影落进书舍前院，向东还能走回坊巷。",
+    "accent": "#657159",
+    "background": "res://assets/art/chengdu_districts/academy.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "opera_scholar",
+      "xu_zhonghe",
+      "yang_zhihuan"
+    ]
+  },
+  "chengdu_willow": {
+    "label": "柳岸河街",
+    "description": "柳荫盖着河埠。沿岸可回万里桥，也能走到城外织锦坊。",
+    "accent": "#4b7779",
+    "background": "res://assets/art/chengdu_districts/willow.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "opera_porter",
+      "meng_chao",
+      "nie_hui"
+    ]
+  },
+  "chengdu_brocade": {
+    "label": "城外织锦坊",
+    "description": "染架把城外的空场分成几条长路。回城可走柳岸。",
+    "accent": "#9d6748",
+    "background": "res://assets/art/chengdu_districts/brocade.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "opera_silk",
+      "ding_suxian"
+    ]
+  },
+  "chengdu_yuju": {
+    "label": "玉局观",
+    "description": "阶前摆着菊盆，背风的药摊间留出一条过道。",
+    "accent": "#a28651",
+    "background": "res://assets/art/chengdu_east_route/yuju.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "yuan_shan",
+      "bai_wenyu"
+    ]
+  },
+  "chengdu_east_gate": {
+    "label": "小东门",
+    "description": "从大慈寺往东南，墙下门洞接着往合江亭的河路。",
+    "accent": "#966d53",
+    "background": "res://assets/art/chengdu_east_route/east.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "pei_shu",
+      "hua_ziwen"
+    ]
+  },
+  "chengdu_heji": {
+    "label": "合江亭",
+    "description": "亭外见两江会流，石埠一头接柳岸，一头沿石阶上小东门。",
+    "accent": "#5c7c77",
+    "background": "res://assets/art/chengdu_east_route/heji.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "fu_yan",
+      "chao_qing"
+    ]
+  },
+  "chengdu_west_gate": {
+    "label": "大西门",
+    "description": "夯土墙下的门洞通向城外。邵砾刚在散水石边换过砖。",
+    "accent": "#8d735a",
+    "background": "res://assets/art/chengdu_west_route/gate.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "qin_rui",
+      "shao_li"
+    ]
+  },
+  "chengdu_qingyang": {
+    "label": "青羊肆",
+    "description": "西郊道观外有旧纸摊和磨剪担，穿过竹墙能去百花潭。",
+    "accent": "#847753",
+    "background": "res://assets/art/chengdu_west_route/qing.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "rong_biao",
+      "yan_shuying"
+    ]
+  },
+  "chengdu_baihua": {
+    "label": "百花潭",
+    "description": "浣花溪边有背风纸架和一段干土堤，沿水可去西南祠前。",
+    "accent": "#617d70",
+    "background": "res://assets/art/chengdu_west_route/pool.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "lu_xiaohuan",
+      "zhi_ling"
+    ]
+  },
+  "chengdu_wuhou": {
+    "label": "武侯祠·惠陵",
+    "description": "柏树下可到祠前小案，从这一侧望见陵丘外缘。",
+    "accent": "#707951",
+    "background": "res://assets/art/chengdu_west_route/shrine.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "zheng_manchun",
+      "liu_zhiheng"
+    ]
+  },
+  "chengdu_wanli": {
+    "label": "万里桥",
+    "description": "石桥横过锦江，桥栏两侧能看见水面，南门桥脚与柳岸都可原路走回。",
+    "accent": "#688079",
+    "background": "res://assets/art/chengdu_city_links/bridge.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "luo_qian",
+      "feng_bo"
+    ]
+  },
+  "chengdu_fuchun": {
+    "label": "富春坊",
+    "description": "朱帘之间留一条坊路，从大慈寺与城中市街都能走进来。",
+    "accent": "#936953",
+    "background": "res://assets/art/chengdu_city_links/fuchun.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "jiang_wan",
+      "song_zhujin"
+    ]
+  },
+  "chengdu_tongjin": {
+    "label": "通锦桥城墙址",
+    "description": "西北罗城墙脚露出新旧砖缝，沿小坡可往池苑或大西门。",
+    "accent": "#72785f",
+    "background": "res://assets/art/chengdu_city_links/tongjin.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "chen_lubo",
+      "he_zhen"
+    ]
+  },
+  "chengdu_dongyu": {
+    "label": "东御街州学线索",
+    "description": "小巷里有抄案与两道旧石痕。从子城边走到玉局观可经过这里。",
+    "accent": "#746f63",
+    "background": "res://assets/art/chengdu_city_links/stone.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "sun_wu",
+      "qin_xiaoman"
+    ]
+  },
+  "chengdu_jingyin": {
+    "label": "净因寺园林",
+    "description": "参考通锦路唐净众寺园林遗址，以宋代净因寺为名。砖沟出园接北垣，沿松阴可回通锦桥。",
+    "accent": "#547465",
+    "background": "res://assets/art/chengdu_outskirts/jingyin.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "wei_lucheng"
+    ]
+  },
+  "chengdu_northwall": {
+    "label": "罗城北垣",
+    "description": "北较场一带的城墙线索为方位参照。墙外路通净因寺和升仙桥，进城可走回子城。",
+    "accent": "#7d7461",
+    "background": "res://assets/art/chengdu_outskirts/northwall.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "tao_kanxi"
+    ]
+  },
+  "chengdu_shengxian": {
+    "label": "升仙桥",
+    "description": "用旧志中的城北升仙桥方位取意。今驷马桥留有题柱传说，旧桥址和题字版本各有说法。",
+    "accent": "#6e7970",
+    "background": "res://assets/art/chengdu_outskirts/shengxian.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "wen_nanbai"
+    ]
+  },
+  "chengdu_zhaojue": {
+    "label": "昭觉寺山门",
+    "description": "城北禅寺，寺志记有圆悟克勤的道场。游戏画景从山门外的松阴铺地进入，可沿北郊道回升仙桥。",
+    "accent": "#6f805e",
+    "background": "res://assets/art/chengdu_outskirts/zhaojue.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "shi_tinghong"
+    ]
+  },
+  "chengdu_qingyang_palace": {
+    "label": "青羊宫·观前",
+    "description": "青羊宫遗址及旧名同属青羊一带。游戏中从青羊肆的市摊进入观前院，再沿溪路步行。",
+    "accent": "#788068",
+    "background": "res://assets/art/chengdu_outskirts/qingyang_palace.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "qiao_qingfang"
+    ]
+  },
+  "chengdu_huanhua": {
+    "label": "浣花溪东汀",
+    "description": "从青羊宫沿西郊溪路到草堂外，南侧可接百花潭。画景以浣花溪、湿地与溪岸取意。",
+    "accent": "#64827f",
+    "background": "res://assets/art/chengdu_outskirts/huanhua.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "ren_suiying"
+    ]
+  },
+  "chengdu_caotang": {
+    "label": "杜甫草堂",
+    "description": "杜甫寓居浣花溪畔，后世屡修。草堂采用宋人追访诗居的演绎，可回浣花溪或往百花潭。",
+    "accent": "#837450",
+    "background": "res://assets/art/chengdu_outskirts/caotang.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "mao_yin",
+      "jing_yitang"
+    ]
+  },
+  "chengdu_jiangnan": {
+    "label": "江南馆街坊",
+    "description": "大慈寺西侧一带发掘出唐宋街坊、砖路和水沟。画景取前店临街、两旁排水的形态。",
+    "accent": "#7c6b55",
+    "background": "res://assets/art/chengdu_city_banks/jiangnan.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "yan_wanxi",
+      "dong_shixin"
+    ]
+  },
+  "chengdu_kejia": {
+    "label": "正科甲巷",
+    "description": "今正科甲巷一带出土唐宋道路与街坊遗迹。游戏借今地名标方位，院落和商户为宋式演绎。",
+    "accent": "#806950",
+    "background": "res://assets/art/chengdu_city_banks/kejia.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "bai_shuyu",
+      "bai_zhihe"
+    ]
+  },
+  "chengdu_great_east_gate": {
+    "label": "罗城大东门",
+    "description": "旧志研究所述罗城东侧二门，大东门偏北、小东门偏南。画景为游戏约画，可从大慈寺沿墙抵达。",
+    "accent": "#85715a",
+    "background": "res://assets/art/chengdu_city_banks/great_east_gate.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "he_qiaogu",
+      "geng_louming"
+    ]
+  },
+  "chengdu_jinjiang_bridge": {
+    "label": "锦江桥埠",
+    "description": "参考宋代锦江桥与小东门一带的水陆商道。游戏约画桥埠，向南可沿堤去合江亭。",
+    "accent": "#627c77",
+    "background": "res://assets/art/chengdu_city_banks/jinjiang_bridge.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "nie_luqin",
+      "dai_hengbo"
+    ]
+  },
+  "chengdu_xue_river": {
+    "label": "薛涛故迹·江畔竹汀",
+    "description": "取今望江楼公园附近的薛涛纪念地作方位参照。游戏在下游布置竹汀与抄笺小棚，楼园沿革在宋代以后。",
+    "accent": "#717d59",
+    "background": "res://assets/art/chengdu_city_banks/xue_river.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "mu_qiong",
+      "shen_jianhong"
+    ]
+  },
+  "chengdu_shiye": {
+    "label": "实业街·渠岸",
+    "description": "参考实业街唐宋排水沟遗址，今地名称供舆图辨向。沿渠可去通锦桥、池苑或下同仁路。",
+    "accent": "#7c7d62",
+    "background": "res://assets/art/chengdu_city_banks/shiye.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "ning_baitang",
+      "tan_tonghe"
+    ]
+  },
+  "chengdu_tongren": {
+    "label": "下同仁路·石作院",
+    "description": "附近曾发掘佛教造像坑及城市生活遗迹。游戏设石作院，沿外路可向西北访永陵。",
+    "accent": "#826c55",
+    "background": "res://assets/art/chengdu_city_banks/tongren.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "cheng_shiqi",
+      "luo_qingsheng"
+    ]
+  },
+  "chengdu_yongling": {
+    "label": "前蜀永陵外径",
+    "description": "以今成都西北一带的前蜀王建永陵为方位参照。可在陵外听人试弦，从西门或同仁石作院往返。",
+    "accent": "#706e52",
+    "background": "res://assets/art/chengdu_city_banks/yongling.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "yan_tingyuan",
+      "yun_huayin"
+    ]
+  },
+  "chengdu_north_gate": {
+    "label": "罗城北门·太玄门",
+    "description": "北大街北段的罗城旧门，挑担人出城往清远江一带走。",
+    "accent": "#736952",
+    "background": "res://assets/art/chengdu_north_markets/north_gate.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "qiu_xiche",
+      "yan_henggu"
+    ]
+  },
+  "chengdu_silk_market": {
+    "label": "通真观·蚕市",
+    "description": "学射山一带的观外蚕市。桑枝、篓席和等人来验的小篮都摆在空地旁。",
+    "accent": "#747c4b",
+    "background": "res://assets/art/chengdu_north_markets/silk_market.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "fu_xiran",
+      "luo_sangzhi"
+    ]
+  },
+  "chengdu_paper_court": {
+    "label": "净众寺·抄纸院",
+    "description": "沿旧寺园林旁的支路进抄纸院，可看木槽、网帘和两排晒纸架。",
+    "accent": "#95805e",
+    "background": "res://assets/art/chengdu_north_markets/paper_court.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "wu_sufen",
+      "du_jiqiu"
+    ]
+  },
+  "chengdu_jiaozi_stall": {
+    "label": "市街·交子柜",
+    "description": "布铺之间有一处柜桌，抬眼看钱串，低头翻两联木册。",
+    "accent": "#8e684e",
+    "background": "res://assets/art/chengdu_north_markets/jiaozi_stall.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "lai_hesheng",
+      "qiao_hongqian"
+    ]
+  },
+  "chengdu_zuo_gate": {
+    "label": "罗城西南·笮桥门",
+    "description": "旧罗城的西南出入口。门背有拧竹缆的棚，循城脚下去便到笮桥。",
+    "accent": "#847961",
+    "background": "res://assets/art/chengdu_south_water/zuo_gate.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "bao_qiyun",
+      "cao_xingci"
+    ]
+  },
+  "chengdu_zuo_bridge": {
+    "label": "笮桥·竹索旧渡",
+    "description": "城西南锦江上的竹索桥。沿岸能去百花潭，过桥可转入万里桥岸道。",
+    "accent": "#777d65",
+    "background": "res://assets/art/chengdu_south_water/zuo_bridge.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "he_shuangli",
+      "ke_zhuanshi"
+    ]
+  },
+  "chengdu_jiangdu_temple": {
+    "label": "城南·江渎庙",
+    "description": "南宋陆游曾撰江渎庙碑。庙侧能出往城垣，庭前有通莲池的台路。",
+    "accent": "#886a56",
+    "background": "res://assets/art/chengdu_south_water/jiangdu_temple.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "huo_mingyu",
+      "lu_you"
+    ]
+  },
+  "chengdu_jiangdu_pool": {
+    "label": "江渎池·莲岸",
+    "description": "江渎庙前的池。石阶间能看昨日与今晨的水痕，沿干岸可去万里桥。",
+    "accent": "#698774",
+    "background": "res://assets/art/chengdu_south_water/jiangdu_pool.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "xiao_weisheng",
+      "rong_qiaozhen"
+    ]
+  },
+  "chengdu_fanghua": {
+    "label": "合江亭畔·芳华楼",
+    "description": "临合流处的旧楼，台边植梅，楼下可以递行简、看船灯。",
+    "accent": "#977062",
+    "background": "res://assets/art/chengdu_south_water/fanghua.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "jiang_tingmo",
+      "meng_yunzhi"
+    ]
+  },
+  "chengdu_banqiao": {
+    "label": "锦江下游·板桥滩",
+    "description": "合江亭下游的旧滩。退水后能见滩脚的白石，上方回水处可以停候。",
+    "accent": "#847b62",
+    "background": "res://assets/art/chengdu_south_water/banqiao.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "peng_shiyuan",
+      "shi_manniang"
+    ]
+  },
+  "chengdu_jiuli_dike": {
+    "label": "西北·九里堤",
+    "description": "成都西北的堤岸，旧称刘公堤。可以顺田水往北郊池岸走。",
+    "accent": "#858458",
+    "background": "res://assets/art/chengdu_city_loops/jiuli_dike.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "liu_shouzha"
+    ]
+  },
+  "chengdu_wansui_pool": {
+    "label": "北郊·万岁池",
+    "description": "旧志所记府城北水面。靠岸有网、浅湾和一段可向各处报水的石脊。",
+    "accent": "#6b8a79",
+    "background": "res://assets/art/chengdu_city_loops/wansui_pool.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "tan_yuchi"
+    ]
+  },
+  "chengdu_wudan": {
+    "label": "府城西北·武担山",
+    "description": "府城西北的旧地名。沿矮坡可往北垣，顺城里纸径可下去池苑。",
+    "accent": "#756b56",
+    "background": "res://assets/art/chengdu_city_loops/wudan.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "zhan_yingjing"
+    ]
+  },
+  "chengdu_market_bridge": {
+    "label": "少城旧路·市桥",
+    "description": "古书把市桥系于少城西侧和旧市。沿桥头岸道可往笮桥门、石作院和琴台。",
+    "accent": "#827359",
+    "background": "res://assets/art/chengdu_city_loops/market_bridge.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "guo_zhenxian"
+    ]
+  },
+  "chengdu_qin_terrace": {
+    "label": "城西·琴台旧巷",
+    "description": "从古籍所记司马相如琴台旧迹取意的小院，琴师在檐下试弦。",
+    "accent": "#756c6b",
+    "background": "res://assets/art/chengdu_city_loops/qin_terrace.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "bai_tingsuo"
+    ]
+  },
+  "chengdu_jade_creek": {
+    "label": "大慈寺南·解玉溪",
+    "description": "旧志记大慈寺南的解玉溪与磨玉细砂。可由侧巷去大慈寺或小东门。",
+    "accent": "#718378",
+    "background": "res://assets/art/chengdu_city_loops/jade_creek.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "liao_feisha"
+    ]
+  },
+  "chengdu_qianqiu_pool": {
+    "label": "东郊·千秋池",
+    "description": "史籍所记城东旧池。绕池埂可回罗城大东门，也可顺东南小路去海云山。",
+    "accent": "#6d897d",
+    "background": "res://assets/art/chengdu_city_loops/qianqiu_pool.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "wen_suhuan"
+    ]
+  },
+  "chengdu_yaolin": {
+    "label": "合江亭对岸·瑶林庄",
+    "description": "范成大诗中隔江所见的梅庄。可回合江亭，也能沿同岸去江畔竹汀和海云山。",
+    "accent": "#94746e",
+    "background": "res://assets/art/chengdu_city_loops/yaolin.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "fan_chengda"
+    ]
+  },
+  "chengdu_haiyun": {
+    "label": "东郊海云山·海云寺",
+    "description": "地方志所载城东海云山寺。山脚一处浅池旧有春游传说，沿旱地可接各条来路。",
+    "accent": "#748367",
+    "background": "res://assets/art/chengdu_city_loops/haiyun.webp",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "pu_jingru",
+      "wei_xiaocen"
+    ]
+  }
+}

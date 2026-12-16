@@ -1,0 +1,99 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      829
+    ],
+    [
+      191,
+      807
+    ],
+    [
+      394,
+      794
+    ],
+    [
+      601,
+      802
+    ],
+    [
+      827,
+      801
+    ],
+    [
+      1072,
+      807
+    ],
+    [
+      1293,
+      806
+    ],
+    [
+      1505,
+      824
+    ],
+    [
+      1505,
+      979
+    ],
+    [
+      24,
+      979
+    ]
+  ],
+  "spawn": [
+    432,
+    881
+  ],
+  "entries": {
+    "from_lingyin": [
+      158,
+      899
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "lingyin",
+      "label": "后山阶回灵隐",
+      "point": [
+        86,
+        888
+      ],
+      "activity": "north_peak_to_lingyin"
+    },
+    {
+      "id": "wind",
+      "label": "迎风的山梁",
+      "point": [
+        434,
+        843
+      ],
+      "activity": "north_peak_wind"
+    },
+    {
+      "id": "pine",
+      "label": "松后的望峰石",
+      "point": [
+        1143,
+        846
+      ],
+      "activity": "north_peak_pine"
+    }
+  ],
+  "residents": {
+    "seed": 10837,
+    "depth": [
+      739,
+      86,
+      974,
+      137
+    ],
+    "destinations": {},
+    "people": []
+  }
+}

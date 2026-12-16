@@ -1,0 +1,45 @@
+{
+  "stops": {
+    "ferry_light_intro": [562, 352],
+    "ferry_light_gate": [551, 347],
+    "ferry_light_finish": [389, 356]
+  },
+  "residents": {
+    "chengdu_yuju": {
+      "seed": 412,
+      "depth": [542, 51, 941, 104],
+      "destinations": {
+        "flowers": [[460, 326], [496, 341], [507, 373], [529, 419]],
+        "steps": [[150, 360], [181, 329], [215, 355], [257, 390]]
+      },
+      "people": [
+        {"id": "bai_wenyu", "atlas": "res://assets/art/chengdu_east_route/bai-wenyu.png", "home": [495, 362], "facing": "left", "areas": ["flowers"], "speed": 0.95, "height": 0.96, "tint": "#fcf0df", "delay": 0.5},
+        {"id": "yuan_shan", "atlas": "res://assets/art/chengdu_east_route/yuan-shan.png", "home": [190, 355], "facing": "right", "areas": ["steps"], "speed": 0.86, "height": 1.01, "tint": "#ecedda", "delay": 1.2}
+      ]
+    },
+    "chengdu_east_gate": {
+      "seed": 617,
+      "depth": [463, 44, 940, 112],
+      "destinations": {
+        "night_board": [[477, 332], [501, 354], [514, 394], [561, 401]],
+        "baskets": [[228, 321], [279, 315], [318, 362], [333, 390]]
+      },
+      "people": [
+        {"id": "hua_ziwen", "atlas": "res://assets/art/chengdu_east_route/hua-ziwen.png", "home": [508, 371], "facing": "left", "areas": ["night_board"], "speed": 0.88, "height": 1.04, "tint": "#f2e8d7", "delay": 1.1},
+        {"id": "pei_shu", "atlas": "res://assets/art/chengdu_east_route/pei-shu.png", "home": [273, 350], "facing": "right", "areas": ["baskets"], "speed": 1.10, "height": 0.89, "tint": "#fff0d8", "delay": 0.6}
+      ]
+    },
+    "chengdu_heji": {
+      "seed": 731,
+      "depth": [576, 62, 960, 112],
+      "destinations": {
+        "lamps": [[273, 332], [316, 344], [329, 372], [356, 391]],
+        "sketch": [[466, 370], [518, 380], [549, 409], [529, 437]]
+      },
+      "people": [
+        {"id": "chao_qing", "atlas": "res://assets/art/chengdu_east_route/chao-qing.png", "home": [317, 366], "facing": "right", "areas": ["lamps"], "speed": 0.89, "height": 0.98, "tint": "#fff1da", "delay": 0.7},
+        {"id": "fu_yan", "atlas": "res://assets/art/chengdu_east_route/fu-yan.png", "home": [494, 389], "facing": "left", "areas": ["sketch"], "speed": 0.83, "height": 1.01, "tint": "#eceddd", "delay": 1.3}
+      ]
+    }
+  }
+}

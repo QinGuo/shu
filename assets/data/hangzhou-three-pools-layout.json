@@ -1,0 +1,162 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    585,
+    869
+  ],
+  "ground": [
+    [
+      32,
+      778
+    ],
+    [
+      156,
+      746
+    ],
+    [
+      318,
+      740
+    ],
+    [
+      528,
+      747
+    ],
+    [
+      748,
+      753
+    ],
+    [
+      974,
+      746
+    ],
+    [
+      1174,
+      753
+    ],
+    [
+      1362,
+      770
+    ],
+    [
+      1504,
+      797
+    ],
+    [
+      1504,
+      979
+    ],
+    [
+      32,
+      979
+    ]
+  ],
+  "stops": [
+    {
+      "id": "three_pools_markers",
+      "label": "在桩绳旁认三道水标",
+      "point": [
+        373,
+        809
+      ],
+      "activity": "three_pools_markers"
+    },
+    {
+      "id": "three_pools_moon",
+      "label": "到船尾错开桩影望月",
+      "point": [
+        1088,
+        802
+      ],
+      "activity": "three_pools_moon"
+    },
+    {
+      "id": "three_pools_to_lake_pavilion",
+      "label": "搭舟回湖心歇泊",
+      "point": [
+        1379,
+        881
+      ],
+      "activity": "three_pools_to_lake_pavilion"
+    },
+    {
+      "id": "three_pools_to_huagang",
+      "label": "在外桩搭舟回花港",
+      "point": [
+        92,
+        890
+      ],
+      "activity": "three_pools_to_huagang"
+    },
+    {
+      "id": "three_pools_to_sudi",
+      "label": "渡去苏堤南埠",
+      "point": [
+        627,
+        922
+      ],
+      "activity": "three_pools_to_sudi"
+    }
+  ],
+  "entries": {
+    "from_lake_pavilion": [
+      1309,
+      871
+    ],
+    "from_huagang": [
+      166,
+      897
+    ],
+    "from_sudi": [
+      623,
+      889
+    ]
+  },
+  "cell_size": 12,
+  "residents": {
+    "people": [
+      {
+        "id": "pei_zhaosui",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/pei-zhaosui.png",
+        "home": [
+          989,
+          809
+        ],
+        "areas": [
+          "pei_zhaosui"
+        ],
+        "height": 1.0,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.4
+      }
+    ],
+    "destinations": {
+      "pei_zhaosui": [
+        [
+          841,
+          831
+        ],
+        [
+          1045,
+          823
+        ],
+        [
+          1253,
+          860
+        ]
+      ]
+    },
+    "depth": [
+      750,
+      96,
+      970,
+      140
+    ],
+    "seed": 3522
+  },
+  "look_up_at_y": 773
+}

@@ -1,0 +1,80 @@
+{
+  "purpose": "8x8 (64-frame) Feibai dry-brush ink-silk + luminous qi-aura martial VFX sprite sheet coupled to weapon swings, impacts, and footwork.",
+  "generator": "tools/render_hd2d_vfx_strips.py",
+  "license": "Original procedural Inkscape Feibai calligraphy + PIL luminous qi-aura artwork generated in-repo.",
+  "sheet_size": [
+    3200,
+    3200
+  ],
+  "cell_size": [
+    400,
+    400
+  ],
+  "sha256": "25fa9f8b267952dcde1a0d0fa7124daf844ccb5c80f3c79ead8e7aca9f669e45",
+  "strips": {
+    "slash_arc": {
+      "row": 0,
+      "frames": 8,
+      "cell_size": [
+        400,
+        400
+      ]
+    },
+    "pierce_lance": {
+      "row": 1,
+      "frames": 8,
+      "cell_size": [
+        400,
+        400
+      ]
+    },
+    "rising_dragon": {
+      "row": 2,
+      "frames": 8,
+      "cell_size": [
+        400,
+        400
+      ]
+    },
+    "whirl_tornado": {
+      "row": 3,
+      "frames": 8,
+      "cell_size": [
+        400,
+        400
+      ]
+    },
+    "heavy_crush": {
+      "row": 4,
+      "frames": 8,
+      "cell_size": [
+        400,
+        400
+      ]
+    },
+    "cross_rend": {
+      "row": 5,
+      "frames": 8,
+      "cell_size": [
+        400,
+        400
+      ]
+    },
+    "boot_dust": {
+      "row": 6,
+      "frames": 8,
+      "cell_size": [
+        400,
+        400
+      ]
+    },
+    "clash_sparks": {
+      "row": 7,
+      "frames": 8,
+      "cell_size": [
+        400,
+        400
+      ]
+    }
+  }
+}

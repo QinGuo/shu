@@ -1,0 +1,126 @@
+{
+  "id": "cook",
+  "path": "res://assets/art/town_noodle_service/cook.png",
+  "sha256": "1061505efbb8b841c6f76436da8e62c707323b7fe09c8c0906a80ef4952a8246",
+  "original": "assets/art/town_noodle_service/originals/cook.png",
+  "original_sha256": "2a651915858d7ad79b328e70ece1d1b74505fa08f5674c82561b5ae2cd8df9a2",
+  "cell_size": [
+    320,
+    384
+  ],
+  "foot_anchor": [
+    160,
+    368
+  ],
+  "facing": "down",
+  "actions": {
+    "clean": [
+      0,
+      1
+    ],
+    "empty_hands": [
+      2,
+      3
+    ]
+  },
+  "poses": [
+    {
+      "frame": 0,
+      "source_region": [
+        46,
+        92,
+        424,
+        845
+      ],
+      "source_foot": [
+        180.5,
+        937
+      ],
+      "packed_bounds": [
+        106,
+        27,
+        171,
+        341
+      ],
+      "packed_foot": [
+        160,
+        368
+      ]
+    },
+    {
+      "frame": 1,
+      "source_region": [
+        546,
+        97,
+        419,
+        841
+      ],
+      "source_foot": [
+        677.5,
+        938
+      ],
+      "packed_bounds": [
+        107,
+        29,
+        169,
+        339
+      ],
+      "packed_foot": [
+        160,
+        368
+      ]
+    },
+    {
+      "frame": 2,
+      "source_region": [
+        1089,
+        96,
+        467,
+        843
+      ],
+      "source_foot": [
+        1188.0,
+        939
+      ],
+      "packed_bounds": [
+        120,
+        28,
+        188,
+        340
+      ],
+      "packed_foot": [
+        160,
+        368
+      ]
+    },
+    {
+      "frame": 3,
+      "source_region": [
+        1588,
+        97,
+        401,
+        843
+      ],
+      "source_foot": [
+        1847.5,
+        940
+      ],
+      "packed_bounds": [
+        55,
+        28,
+        162,
+        340
+      ],
+      "packed_foot": [
+        160,
+        368
+      ]
+    }
+  ],
+  "uniform_scale": 0.4033214709371293,
+  "alpha_method": "2% exterior-connected neutral flood fill, 1px inward matte, Lanczos; no global color deletion",
+  "tool": "tools/package_town_npc_work.py",
+  "tool_sha256": "d02c7489bbcd7b4e327cb724521877e316cfd00c40697601b7c8489ab019610d",
+  "mirror_x": true,
+  "mirror_reason": "Face the other participant at the actual service point; crop bounds are mirrored at runtime"
+}

@@ -1,0 +1,208 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      758
+    ],
+    [
+      215,
+      754
+    ],
+    [
+      374,
+      746
+    ],
+    [
+      553,
+      751
+    ],
+    [
+      765,
+      749
+    ],
+    [
+      955,
+      745
+    ],
+    [
+      1166,
+      741
+    ],
+    [
+      1293,
+      711
+    ],
+    [
+      1422,
+      700
+    ],
+    [
+      1506,
+      739
+    ],
+    [
+      1506,
+      973
+    ],
+    [
+      24,
+      973
+    ]
+  ],
+  "spawn": [
+    541,
+    862
+  ],
+  "entries": {
+    "from_leifeng": [
+      1370,
+      899
+    ],
+    "from_huagang": [
+      155,
+      866
+    ],
+    "from_wansong": [
+      1326,
+      785
+    ],
+    "from_jade_emperor": [
+      826,
+      868
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "huagang",
+      "label": "沿湖去花港的路",
+      "point": [
+        86,
+        869
+      ],
+      "activity": "nanping_bell_to_huagang"
+    },
+    {
+      "id": "court",
+      "label": "钟棚下的听钟处",
+      "point": [
+        382,
+        790
+      ],
+      "activity": "nanping_bell_court"
+    },
+    {
+      "id": "wall",
+      "label": "院墙外的石凳",
+      "point": [
+        979,
+        790
+      ],
+      "activity": "nanping_bell_wall"
+    },
+    {
+      "id": "wansong",
+      "label": "上松岭的石阶",
+      "point": [
+        1384,
+        753
+      ],
+      "activity": "nanping_bell_to_wansong"
+    },
+    {
+      "id": "leifeng",
+      "label": "向雷峰的院外路",
+      "point": [
+        1440,
+        897
+      ],
+      "activity": "nanping_bell_to_leifeng"
+    },
+    {
+      "id": "exit_jade_emperor",
+      "label": "出钟院上南山",
+      "point": [
+        867,
+        872
+      ],
+      "activity": "nanping_bell_to_jade_emperor"
+    }
+  ],
+  "residents": {
+    "seed": 14134,
+    "depth": [
+      735,
+      86,
+      976,
+      135
+    ],
+    "destinations": {
+      "jing_zhou": [
+        [
+          195,
+          825
+        ],
+        [
+          394,
+          830
+        ],
+        [
+          463,
+          868
+        ]
+      ],
+      "shao_shengniang": [
+        [
+          958,
+          870
+        ],
+        [
+          1198,
+          846
+        ],
+        [
+          1252,
+          885
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "jing_zhou",
+        "atlas": "res://assets/art/hangzhou_south_banks/jing-zhou.png",
+        "home": [
+          285,
+          838
+        ],
+        "facing": "down",
+        "areas": [
+          "jing_zhou"
+        ],
+        "speed": 0.86,
+        "height": 1,
+        "tint": "#fbf0e8",
+        "delay": 1.9
+      },
+      {
+        "id": "shao_shengniang",
+        "atlas": "res://assets/art/hangzhou_south_banks/shao-shengniang.png",
+        "home": [
+          1080,
+          849
+        ],
+        "facing": "down",
+        "areas": [
+          "shao_shengniang"
+        ],
+        "speed": 0.86,
+        "height": 1,
+        "tint": "#fbf0e8",
+        "delay": 2.55
+      }
+    ]
+  }
+}

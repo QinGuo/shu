@@ -99,6 +99,7 @@ class PreviewHandler(ExportPreviewHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--host', default='127.0.0.1', help='Bind address (default 127.0.0.1; use 0.0.0.0 for LAN/Tailscale preview)')
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--open', action='store_true')
     parser.add_argument('--directory', type=Path, help='An exported Web directory containing index.html')
@@ -110,10 +111,11 @@ def main():
     if args.precompress_only:
         prepare_gzip(root)
         return
-    url = f'http://127.0.0.1:{args.port}/'
+    display_host = '127.0.0.1' if args.host == '0.0.0.0' else args.host
+    url = f'http://{display_host}:{args.port}/'
     handler = ExportPreviewHandler if args.directory is not None else PreviewHandler
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), partial(handler, directory=str(root)))
-    print(f'Shu preview: {url}', flush=True)
+    server = ThreadingHTTPServer((args.host, args.port), partial(handler, directory=str(root)))
+    print(f'Shu preview ({args.host}:{args.port}): {url}', flush=True)
     if args.open:
         webbrowser.open(url)
     try:

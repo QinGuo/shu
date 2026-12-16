@@ -78,4 +78,4 @@ python3 tools/validate_town_hd2d_compatibility.py --previous-stage /absolute/pre
 
 本轮交付后按试玩反馈调整混合场景的构图与人物表现，不自动开展调查、战斗或发布。
 
-2026-10-24后续：用户明确授权保存到GitHub，当前源码与文档在原功能分支归档；没有将“保存”扩展为自行合并main或公开部署。主开发副本和源码入口见[GitHub归档与本地入口](X1_TOWN_INTEGRATION_GITHUB.md)。以上stage仍按实际构建时的dirty输入和SHA256识别。
+2026-10-24后续：用户明确授权保存项目快照，当前源码与文档在原功能分支归档；没有将“保存”扩展为自行合并main或公开部署。主开发副本和源码入口见[源码归档与本地入口](X1_TOWN_INTEGRATION_HANDOFF.md)。以上stage仍按实际构建时的dirty输入和SHA256识别。

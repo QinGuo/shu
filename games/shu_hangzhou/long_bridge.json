@@ -1,0 +1,255 @@
+{
+  "scene": {
+    "hangzhou_long_bridge": {
+      "label": "临安 · 长桥水口",
+      "description": "低石桥跨过浅浅的湖汊。洞中有回水，近岸另有一股向外湖去。",
+      "background": "res://assets/art/hangzhou_east_shore/long_bridge.webp",
+      "accent": "#657666",
+      "present": [
+        "player_yanqiu",
+        "jiang_xiaozao"
+      ],
+      "actors": []
+    }
+  },
+  "initial_flags": {
+    "long_bridge_seen_bridge": false,
+    "long_bridge_seen_bank": false,
+    "long_bridge_story_done": false
+  },
+  "activities": {
+    "long_bridge_to_willow": {
+      "label": "原路回柳浪闻莺",
+      "description": "沿路到了柳浪闻莺。",
+      "result": "沿路到了柳浪闻莺。",
+      "scenes": [
+        "hangzhou_long_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_willow_orioles",
+      "target_entry": "from_long_bridge"
+    },
+    "long_bridge_observe_bridge": {
+      "label": "看桥洞里的一片叶",
+      "description": "叶片擦着桥墩边往外湖转，出桥洞后越走越慢。桥墩背风处的水又把碎叶拢回了芦脚。",
+      "result": "叶片擦着桥墩边往外湖转，出桥洞后越走越慢。桥墩背风处的水又把碎叶拢回了芦脚。",
+      "scenes": [
+        "hangzhou_long_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "long_bridge_seen_bridge": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "long_bridge_observe_bank": {
+      "label": "察入湖水口",
+      "description": "靠岸这股水有水草压着，枝条顺着石缝根往下。清动最外的一小束，里面的浅水就有路走。",
+      "result": "靠岸这股水有水草压着，枝条顺着石缝根往下。清动最外的一小束，里面的浅水就有路走。",
+      "scenes": [
+        "hangzhou_long_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "long_bridge_seen_bank": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "long_bridge_talk": {
+      "label": "请教蒋晓藻",
+      "description": "蒋晓藻停下来交谈。",
+      "result": "蒋晓藻停下来交谈。",
+      "scenes": [
+        "hangzhou_long_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "long_bridge_seen_bridge": true,
+          "long_bridge_seen_bank": true,
+          "long_bridge_story_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "long_bridge_story"
+    },
+    "long_bridge_choose_clear": {
+      "label": "捞出松开的水草",
+      "description": "蒋晓藻把断开的草连枯枝一起提到石沿。桥下仍有回水，浅岸的水已经顺着缝走出去。",
+      "result": "蒋晓藻把断开的草连枯枝一起提到石沿。桥下仍有回水，浅岸的水已经顺着缝走出去。",
+      "scenes": [
+        "hangzhou_long_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "long_bridge_seen_bridge": true,
+          "long_bridge_seen_bank": true,
+          "long_bridge_story_done": false
+        }
+      },
+      "set_flags": {
+        "long_bridge_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "long_bridge_choose_mark": {
+      "label": "留两道记号再复看",
+      "description": "蒋晓藻在两处水路外各放一段短枝。看水的人沿桥岸走过，一眼便见两段短枝偏向不同。",
+      "result": "蒋晓藻在两处水路外各放一段短枝。看水的人沿桥岸走过，一眼便见两段短枝偏向不同。",
+      "scenes": [
+        "hangzhou_long_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "long_bridge_seen_bridge": true,
+          "long_bridge_seen_bank": true,
+          "long_bridge_story_done": false
+        }
+      },
+      "set_flags": {
+        "long_bridge_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "long_bridge_to_leifeng": {
+      "label": "出长桥去雷峰",
+      "description": "沿路到了雷峰夕照。",
+      "result": "沿路到了雷峰夕照。",
+      "scenes": [
+        "hangzhou_long_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_leifeng",
+      "target_entry": "from_bridge"
+    }
+  },
+  "resident_profiles": {
+    "jiang_xiaozao": {
+      "name": "蒋晓藻",
+      "role": "长桥水口看护人",
+      "background": "学数鱼时发现草影会从桥洞两侧折回来，他用两道刻纹分别标死水和活水。",
+      "opening_line": "等叶走完。转一圈叫它自己选去处。"
+    }
+  },
+  "characters": {
+    "jiang_xiaozao": {
+      "name": "蒋晓藻",
+      "role": "长桥水口看护人",
+      "portrait": ""
+    }
+  },
+  "events": {
+    "long_bridge_story": {
+      "title": "蒋晓藻 · 两道水路",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "jiang_xiaozao",
+          "text": "都看过了？桥洞边的叶会折回来，岸边那片来得慢，却一直向前走。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "jiang_xiaozao",
+          "text": "鱼总藏在草根底下。我留近桥那层草，捞一束已经断开的，就能叫水先试一回。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "jiang_xiaozao",
+          "text": "趁水还浅，你看今日是先捞松枝，还是留着给明早的人再辨一次？",
+          "options": [
+            {
+              "id": "clear",
+              "label": "捞出松开的水草",
+              "action": "long_bridge_choose_clear",
+              "next": "clear",
+              "conditions": {}
+            },
+            {
+              "id": "mark",
+              "label": "留两道记号再复看",
+              "action": "long_bridge_choose_mark",
+              "next": "mark",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先去走走",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "clear": {
+          "type": "end",
+          "text": "蒋晓藻说：「留下一半，鱼好藏。下回水涨，我从这边再走一趟。」"
+        },
+        "mark": {
+          "type": "end",
+          "text": "蒋晓藻说：「好，明早先看短枝往哪边偏。要抬草，也等水把去处走一遍。」"
+        },
+        "leave": {
+          "type": "end",
+          "text": "不用急。水还缓，站稳了再说。"
+        }
+      }
+    }
+  }
+}

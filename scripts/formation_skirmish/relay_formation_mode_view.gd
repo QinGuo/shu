@@ -18,7 +18,7 @@ var _dispatch_board: EscortSession.BridgeFormation
 
 func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var panel := super._build_chapter_actions(pack)
-	if not title_bridge_rehearsal or pack.get("id") != CHAPTER_PACK:
+	if not title_bridge_rehearsal or not _is_chapter_pack(pack):
 		return panel
 	var controls := panel.get_child(0) as VBoxContainer
 	var wooden := controls.get_node("OpenFormationSkirmish") as Button
@@ -35,7 +35,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 
 
 func _create_session(pack: Dictionary) -> RefCounted:
-	if pack.get("id") != CHAPTER_PACK:
+	if not _is_chapter_pack(pack):
 		return super._create_session(pack)
 	var session := RelaySession.new()
 	session.swordbook_training = _swordbook

@@ -1,0 +1,786 @@
+{
+  "hangzhou_chaotian": {
+    "layout": "res://assets/data/hangzhou-chaotian-layout.json",
+    "content": "res://games/shu_hangzhou/chaotian.json",
+    "water": "res://assets/art/hangzhou_south_city/dry-mask.png",
+    "hint": "楼脚可查鼓皮。穿城楼去太庙，东边河街去德寿宫。",
+    "journal": [
+      "chaotian_observe",
+      "chaotian_choose_replace",
+      "chaotian_choose_separate",
+      "chaotian_lv_board"
+    ],
+    "gated_interactions": [
+      "chaotian_talk",
+      "chaotian_lv_board"
+    ]
+  },
+  "hangzhou_imperial_temple": {
+    "layout": "res://assets/data/hangzhou-imperial-temple-layout.json",
+    "content": "res://games/shu_hangzhou/imperial_temple.json",
+    "water": "res://assets/art/hangzhou_south_city/dry-mask.png",
+    "hint": "沿墙找借席木匣。向北回朝天门，向南到和宁门外。",
+    "journal": [
+      "imperial_temple_observe",
+      "imperial_temple_choose_signed",
+      "imperial_temple_choose_token"
+    ],
+    "gated_interactions": [
+      "imperial_temple_talk"
+    ]
+  },
+  "hangzhou_hening": {
+    "layout": "res://assets/data/hangzhou-hening-layout.json",
+    "content": "res://games/shu_hangzhou/hening.json",
+    "water": "res://assets/art/hangzhou_south_city/dry-mask.png",
+    "hint": "沿墙走到石阶灯边。皇城外的路往北回太庙。",
+    "journal": [
+      "hening_observe"
+    ],
+    "gated_interactions": []
+  },
+  "hangzhou_deshou": {
+    "layout": "res://assets/data/hangzhou-deshou-layout.json",
+    "content": "res://games/shu_hangzhou/deshou.json",
+    "water": "res://assets/art/hangzhou_south_city/canal-mask.png",
+    "hint": "沿近岸的石路看墙脚水线。顺河街折返朝天门。",
+    "journal": [
+      "deshou_observe",
+      "deshou_choose_split",
+      "deshou_choose_wait_rain",
+      "deshou_lv_steps",
+      "deshou_lv_upper",
+      "deshou_lv_read_high",
+      "deshou_lv_read_wait",
+      "deshou_lv_choose_high",
+      "deshou_lv_choose_wait"
+    ],
+    "gated_interactions": [
+      "deshou_talk",
+      "deshou_lv_steps",
+      "deshou_lv_upper",
+      "deshou_lv_read_high",
+      "deshou_lv_read_wait",
+      "deshou_lv_talk"
+    ]
+  },
+  "hangzhou_yanggong": {
+    "layout": "res://assets/data/hangzhou-yanggong-layout.json",
+    "content": "res://games/shu_hangzhou/yanggong.json",
+    "water": "res://assets/art/hangzhou_yanggong/water-mask.png",
+    "journal": [
+      "yanggong_gao_choose_shore",
+      "yanggong_gao_choose_garden",
+      "yanggong_rough_reeds",
+      "yanggong_reed_shelter"
+    ],
+    "gated_interactions": [
+      "yanggong_gao_talk",
+      "yanggong_rough_reeds",
+      "yanggong_reed_shelter"
+    ],
+    "hint": "在石亭可以辨风。高岸蒲在堤上试着疏插三根芦，沿白墙小门可进郭庄。"
+  },
+  "hangzhou_guozhuang": {
+    "layout": "res://assets/data/hangzhou-guozhuang-layout.json",
+    "content": "res://games/shu_hangzhou/guozhuang.json",
+    "water": "res://assets/art/hangzhou_guozhuang/water-mask.png",
+    "journal": [
+      "guozhuang_shen_choose_bench",
+      "guozhuang_shen_choose_hour",
+      "guozhuang_reed_handoff",
+      "guozhuang_shen_compare",
+      "guozhuang_shen_read_bench",
+      "guozhuang_shen_read_hour"
+    ],
+    "gated_interactions": [
+      "guozhuang_shen_talk",
+      "guozhuang_reed_handoff",
+      "guozhuang_shen_compare",
+      "guozhuang_shen_read_bench",
+      "guozhuang_shen_read_hour"
+    ],
+    "hint": "先看过月门与枫窗，可试着借景，也可到擦窗凳旁比两种站位。沿湖岸可去曲院。"
+  },
+  "hangzhou_duanqiao": {
+    "layout": "res://assets/data/hangzhou-duanqiao-layout.json",
+    "content": "res://games/shu_hangzhou/duanqiao.json",
+    "water": "res://assets/art/hangzhou_duanqiao/water-mask.png",
+    "journal": [
+      "duanqiao_ren_wedge",
+      "duanqiao_ren_choose_open",
+      "duanqiao_ren_read_open",
+      "duanqiao_ren_choose_detour",
+      "duanqiao_ren_read_detour"
+    ],
+    "gated_interactions": [
+      "duanqiao_ren_wedge",
+      "duanqiao_ren_talk",
+      "duanqiao_ren_read_open",
+      "duanqiao_ren_read_detour"
+    ]
+  },
+  "hangzhou_liangzhu": {
+    "layout": "res://assets/data/hangzhou-liangzhu-layout.json",
+    "content": "res://games/shu_hangzhou/liangzhu.json",
+    "water": "res://assets/art/hangzhou_liangzhu/water-mask.png",
+    "journal": [
+      "liangzhu_lu_hole",
+      "liangzhu_lu_earth",
+      "liangzhu_lu_choose_label",
+      "liangzhu_lu_read_label",
+      "liangzhu_lu_choose_walk",
+      "liangzhu_lu_read_walk"
+    ],
+    "gated_interactions": [
+      "liangzhu_lu_hole",
+      "liangzhu_lu_earth",
+      "liangzhu_lu_talk",
+      "liangzhu_lu_read_label",
+      "liangzhu_lu_read_walk"
+    ]
+  },
+  "hangzhou_liangzhu_dream": {
+    "layout": "res://assets/data/hangzhou-liangzhu-dream-layout.json",
+    "content": "res://games/shu_hangzhou/liangzhu_dream.json",
+    "water": "res://assets/art/hangzhou_liangzhu_dream/water-mask.png"
+  },
+  "hangzhou_fengshan_gate": {
+    "layout": "res://assets/data/hangzhou-fengshan-gate-layout.json",
+    "content": "res://games/shu_hangzhou/fengshan_gate.json",
+    "water": "res://assets/art/hangzhou_east_shore/fengshan_gate-water.png",
+    "hint": "龙山河口有木水关。岸桩留下早潮与迟潮的湿痕，旧尺压着一张交班纸。",
+    "journal": [
+      "fengshan_gate_observe",
+      "fengshan_gate_choose_witness",
+      "fengshan_gate_choose_teach"
+    ],
+    "gated_interactions": [
+      "fengshan_gate_talk"
+    ]
+  },
+  "hangzhou_qingbo_gate": {
+    "layout": "res://assets/data/hangzhou-qingbo-gate-layout.json",
+    "content": "res://games/shu_hangzhou/qingbo_gate.json",
+    "water": "res://assets/art/hangzhou_east_shore/qingbo_gate-water.png",
+    "hint": "临安西门外是柳岸，门内的窄巷和湖边的柴棚各有人等帖。",
+    "journal": [
+      "qingbo_gate_observe",
+      "qingbo_gate_deliver_inner",
+      "qingbo_gate_deliver_shore",
+      "qingbo_gu_stamp",
+      "qingbo_gu_handoff"
+    ],
+    "gated_interactions": [
+      "qingbo_gate_talk",
+      "qingbo_gate_deliver_inner",
+      "qingbo_gate_deliver_shore",
+      "qingbo_gu_stamp",
+      "qingbo_gu_handoff"
+    ]
+  },
+  "hangzhou_willow_orioles": {
+    "layout": "res://assets/data/hangzhou-willow-orioles-layout.json",
+    "content": "res://games/shu_hangzhou/willow_orioles.json",
+    "water": "res://assets/art/hangzhou_east_shore/willow_orioles-water.png",
+    "hint": "临湖柳树挡住半面风。绕到背风的石凳，可以听见隔叶的第二声。",
+    "journal": [
+      "willow_orioles_observe_shore",
+      "willow_orioles_observe_shelter"
+    ],
+    "sounds": {
+      "willow_orioles_observe_shore": "res://assets/audio/hangzhou_east_shore/lakeside.wav",
+      "willow_orioles_observe_shelter": "res://assets/audio/hangzhou_east_shore/sheltered.wav"
+    }
+  },
+  "hangzhou_long_bridge": {
+    "layout": "res://assets/data/hangzhou-long-bridge-layout.json",
+    "content": "res://games/shu_hangzhou/long_bridge.json",
+    "water": "res://assets/art/hangzhou_east_shore/long_bridge-water.png",
+    "hint": "低石桥跨过浅浅的湖汊。洞中有回水，近岸另有一股向外湖去。",
+    "journal": [
+      "long_bridge_observe_bridge",
+      "long_bridge_observe_bank",
+      "long_bridge_choose_clear",
+      "long_bridge_choose_mark"
+    ],
+    "gated_interactions": [
+      "long_bridge_talk"
+    ]
+  },
+  "hangzhou_baidi": {
+    "layout": "res://assets/data/hangzhou-baidi-layout.json",
+    "content": "res://games/shu_hangzhou/baidi.json",
+    "water": "res://assets/art/hangzhou_east_shore/baidi-water.png",
+    "hint": "白堤两端通断桥和孤山。姚荻青把浅篮搁在水边，等着试它的旧孔。",
+    "journal": [
+      "baidi_observe",
+      "baidi_choose_mend",
+      "baidi_choose_weave"
+    ],
+    "gated_interactions": [
+      "baidi_talk"
+    ]
+  },
+  "hangzhou_autumn_moon": {
+    "layout": "res://assets/data/hangzhou-autumn-moon-layout.json",
+    "content": "res://games/shu_hangzhou/autumn_moon.json",
+    "water": "res://assets/art/hangzhou_north_shore/autumn_moon-water.png",
+    "hint": "在白堤西端看平湖初月。书棚摊着严背文的旧校本，姚水题沿水栏替人寻留白。",
+    "journal": [
+      "autumn_moon_observe",
+      "autumn_moon_compare"
+    ],
+    "gated_interactions": [
+      "autumn_moon_observe",
+      "autumn_moon_compare"
+    ]
+  },
+  "hangzhou_xiling": {
+    "layout": "res://assets/data/hangzhou-xiling-layout.json",
+    "content": "res://games/shu_hangzhou/xiling.json",
+    "water": "res://assets/art/hangzhou_north_shore/xiling-water.png",
+    "hint": "西泠桥接孤山与北岸。两侧水口的浮叶走向不同，可上桥试着追看同一片叶。",
+    "journal": [
+      "xiling_upstream",
+      "xiling_downstream"
+    ],
+    "gated_interactions": [
+      "xiling_upstream",
+      "xiling_downstream"
+    ]
+  },
+  "hangzhou_beishan": {
+    "layout": "res://assets/data/hangzhou-beishan-layout.json",
+    "content": "res://games/shu_hangzhou/beishan.json",
+    "water": "res://assets/art/hangzhou_north_shore/beishan-water.png",
+    "hint": "北山湖岸一面有石栏，一面是上山阶。罗无隐沿木桩反复试夜栏的绳。",
+    "journal": [
+      "beishan_observe",
+      "beishan_finish"
+    ],
+    "gated_interactions": [
+      "beishan_observe",
+      "beishan_finish"
+    ]
+  },
+  "hangzhou_gem_hill": {
+    "layout": "res://assets/data/hangzhou-gem-hill-layout.json",
+    "content": "res://games/shu_hangzhou/gem_hill.json",
+    "water": "res://assets/art/hangzhou_north_shore/gem_hill-water.png",
+    "hint": "斜日照红山石。钟早霞把藤灯带上高处，先在两处山口试风，再往塔下送灯。",
+    "journal": [
+      "gem_hill_shelter",
+      "gem_hill_gap"
+    ],
+    "gated_interactions": [
+      "gem_hill_shelter",
+      "gem_hill_gap"
+    ]
+  },
+  "hangzhou_bao_chu": {
+    "layout": "res://assets/data/hangzhou-bao-chu-layout.json",
+    "content": "res://games/shu_hangzhou/bao_chu.json",
+    "water": "res://assets/art/hangzhou_north_shore/bao_chu-water.png",
+    "hint": "保俶塔旁的山台可以看旧砖与朝湖的塔影，原路沿石阶下山。",
+    "journal": [
+      "bao_chu_joint",
+      "bao_chu_view"
+    ],
+    "gated_interactions": [
+      "bao_chu_joint",
+      "bao_chu_view"
+    ]
+  },
+  "hangzhou_yue_tomb": {
+    "layout": "res://assets/data/hangzhou-yue-tomb-layout.json",
+    "content": "res://games/shu_hangzhou/yue_tomb.json",
+    "water": "res://assets/art/hangzhou_west_hills/dry-water.png",
+    "hint": "栖霞岭南麓的宋式墓道，沿石阶可停看落叶与护纸。",
+    "journal": [
+      "yue_tomb_paper",
+      "yue_tomb_case"
+    ],
+    "gated_interactions": [
+      "yue_tomb_paper",
+      "yue_tomb_case"
+    ]
+  },
+  "hangzhou_lotus_yard": {
+    "layout": "res://assets/data/hangzhou-lotus-yard-layout.json",
+    "content": "res://games/shu_hangzhou/lotus_yard.json",
+    "water": "res://assets/art/hangzhou_west_hills/lotus_yard-water.png",
+    "hint": "从宋时麯院旁的荷塘取景。可辨风中的荷叶，到洗瓮架旁搭把手。",
+    "journal": [
+      "lotus_yard_leaf",
+      "lotus_yard_vat"
+    ],
+    "gated_interactions": [
+      "lotus_yard_leaf",
+      "lotus_yard_vat"
+    ]
+  },
+  "hangzhou_twin_peaks": {
+    "layout": "res://assets/data/hangzhou-twin-peaks-layout.json",
+    "content": "res://games/shu_hangzhou/twin_peaks.json",
+    "water": "res://assets/art/hangzhou_west_hills/twin_peaks-water.png",
+    "hint": "洪春桥旁的山路可在两处换位，比较南北高峰怎样从云层里露出。",
+    "journal": [
+      "twin_peaks_near",
+      "twin_peaks_far"
+    ],
+    "gated_interactions": [
+      "twin_peaks_near",
+      "twin_peaks_far"
+    ],
+    "mist": true
+  },
+  "hangzhou_yellow_dragon": {
+    "layout": "res://assets/data/hangzhou-yellow-dragon-layout.json",
+    "content": "res://games/shu_hangzhou/yellow_dragon.json",
+    "water": "res://assets/art/hangzhou_west_hills/yellow_dragon-water.png",
+    "hint": "山北石洞的一线清泉落进苔洼。先看泉路，再到石台试净水。",
+    "journal": [
+      "yellow_dragon_drip",
+      "yellow_dragon_bowl"
+    ],
+    "gated_interactions": [
+      "yellow_dragon_drip",
+      "yellow_dragon_bowl"
+    ]
+  },
+  "hangzhou_lingyin": {
+    "layout": "res://assets/data/hangzhou-lingyin-layout.json",
+    "content": "res://games/shu_hangzhou/lingyin.json",
+    "water": "res://assets/art/hangzhou_west_hills/dry-water.png",
+    "hint": "过山门可沿谷去冷泉溪，也可向后山登北高峰。雨棚里有人换伞骨。",
+    "journal": [
+      "lingyin_ribs",
+      "lingyin_path"
+    ],
+    "gated_interactions": [
+      "lingyin_ribs",
+      "lingyin_path"
+    ]
+  },
+  "hangzhou_feilai": {
+    "layout": "res://assets/data/hangzhou-feilai-layout.json",
+    "content": "res://games/shu_hangzhou/feilai.json",
+    "water": "res://assets/art/hangzhou_west_hills/feilai-water.png",
+    "hint": "冷泉溪畔的石灰岩龛影。沿干石径找舒圆印，辨清石龛背光处。",
+    "journal": [
+      "feilai_leaves",
+      "feilai_relief"
+    ],
+    "gated_interactions": [
+      "feilai_leaves",
+      "feilai_relief"
+    ]
+  },
+  "hangzhou_north_peak": {
+    "layout": "res://assets/data/hangzhou-north-peak-layout.json",
+    "content": "res://games/shu_hangzhou/north_peak.json",
+    "water": "res://assets/art/hangzhou_west_hills/north_peak-water.png",
+    "hint": "沿灵隐后山上北峰，在风口和松下比辨远湖与南峰。登顶可循原阶下山。",
+    "journal": [
+      "north_peak_wind",
+      "north_peak_pine"
+    ],
+    "gated_interactions": [
+      "north_peak_wind",
+      "north_peak_pine"
+    ],
+    "mist": true
+  },
+  "hangzhou_hubin": {
+    "layout": "res://assets/data/hangzhou-hubin-layout.json",
+    "content": "res://games/shu_hangzhou/hubin.json",
+    "water": "res://assets/art/hangzhou_south_banks/hubin-water.png",
+    "hint": "沿湖岸西望。先在檐下等一阵雨，再去石栏那边看湖上开晴。",
+    "journal": [
+      "hubin_shelter",
+      "hubin_clear"
+    ],
+    "gated_interactions": [
+      "hubin_shelter",
+      "hubin_clear"
+    ],
+    "weather": true,
+    "sounds": {
+      "hubin_shelter": "res://assets/audio/tingyu/rain-loop.wav"
+    }
+  },
+  "hangzhou_qian_shrine": {
+    "layout": "res://assets/data/hangzhou-qian-shrine-layout.json",
+    "content": "res://games/shu_hangzhou/qian_shrine.json",
+    "water": "res://assets/art/hangzhou_south_banks/qian_shrine-water.png",
+    "hint": "表忠观外留着靠湖的老灰砖。唐海砺沿石台辨两道不同的水线。",
+    "journal": [
+      "qian_shrine_brick",
+      "qian_shrine_ledge"
+    ],
+    "gated_interactions": [
+      "qian_shrine_brick",
+      "qian_shrine_ledge"
+    ]
+  },
+  "hangzhou_leifeng": {
+    "layout": "res://assets/data/hangzhou-leifeng-layout.json",
+    "content": "res://games/shu_hangzhou/leifeng.json",
+    "water": "res://assets/art/hangzhou_south_banks/leifeng-water.png",
+    "hint": "夕照山脚可望临湖塔影。沈归鸦在岸边用一片薄木比云影和塔影。",
+    "journal": [
+      "leifeng_board",
+      "leifeng_shadow"
+    ],
+    "gated_interactions": [
+      "leifeng_board",
+      "leifeng_shadow"
+    ]
+  },
+  "hangzhou_nanping_bell": {
+    "layout": "res://assets/data/hangzhou-nanping-bell-layout.json",
+    "content": "res://games/shu_hangzhou/nanping_bell.json",
+    "water": "res://assets/art/hangzhou_south_banks/dry-water.png",
+    "hint": "钟院外的墙会收去钟音的头一响。先近钟，再到墙外停一息。",
+    "journal": [
+      "nanping_bell_court",
+      "nanping_bell_wall"
+    ],
+    "gated_interactions": [
+      "nanping_bell_court",
+      "nanping_bell_wall"
+    ],
+    "sounds": {
+      "nanping_bell_court": "res://assets/audio/hangzhou_south_banks/nanping-court.wav",
+      "nanping_bell_wall": "res://assets/audio/hangzhou_south_banks/nanping-wall.wav"
+    }
+  },
+  "hangzhou_wansong": {
+    "layout": "res://assets/data/hangzhou-wansong-layout.json",
+    "content": "res://games/shu_hangzhou/wansong.json",
+    "water": "res://assets/art/hangzhou_south_banks/dry-water.png",
+    "hint": "报恩寺一带的宋式山径和小书塾。颜松课摊开练字纸，周命溪沿松径送纸。",
+    "journal": [
+      "wansong_sheets",
+      "wansong_path"
+    ],
+    "gated_interactions": [
+      "wansong_sheets",
+      "wansong_path"
+    ]
+  },
+  "hangzhou_fenghuang": {
+    "layout": "res://assets/data/hangzhou-fenghuang-layout.json",
+    "content": "res://games/shu_hangzhou/fenghuang.json",
+    "water": "res://assets/art/hangzhou_south_banks/fenghuang-water.png",
+    "hint": "沿宫城外山径走，隔松看旧墙和江湾。由此可回和宁门外。",
+    "journal": [
+      "fenghuang_peg",
+      "fenghuang_river"
+    ],
+    "gated_interactions": [
+      "fenghuang_peg",
+      "fenghuang_river"
+    ]
+  },
+  "hangzhou_wushan": {
+    "layout": "res://assets/data/hangzhou-wushan-layout.json",
+    "content": "res://games/shu_hangzhou/wushan.json",
+    "water": "res://assets/art/hangzhou_south_banks/wushan-water.png",
+    "hint": "山梁的两面风旗起落不同。可帮游栖闻试鹞线，再看鄂七拐挑水过弯。",
+    "journal": [
+      "wushan_flags",
+      "wushan_bucket"
+    ],
+    "gated_interactions": [
+      "wushan_flags",
+      "wushan_bucket"
+    ]
+  },
+  "hangzhou_santai": {
+    "layout": "res://assets/data/hangzhou-santai-layout.json",
+    "content": "res://games/shu_hangzhou/santai.json",
+    "journal": [
+      "santai_ripples",
+      "santai_step"
+    ],
+    "gated_interactions": [
+      "santai_ripples",
+      "santai_step"
+    ],
+    "water": "res://assets/art/hangzhou_west_ridges/santai-water.png",
+    "hint": "从花港往湖西走，涧水经过石滩。先到槛边分清桥影和云影，再去芦边拣一条干路。"
+  },
+  "hangzhou_south_peak": {
+    "layout": "res://assets/data/hangzhou-south-peak-layout.json",
+    "content": "res://games/shu_hangzhou/south_peak.json",
+    "journal": [
+      "south_peak_cairn",
+      "south_peak_ridge"
+    ],
+    "gated_interactions": [
+      "south_peak_cairn",
+      "south_peak_ridge"
+    ],
+    "water": "res://assets/art/hangzhou_west_ridges/dry-water.png",
+    "hint": "山脊上有两处可以驻足。先在石堆边认峰，再去孤松旁等云开。",
+    "mist": true
+  },
+  "hangzhou_longjing": {
+    "layout": "res://assets/data/hangzhou-longjing-layout.json",
+    "content": "res://games/shu_hangzhou/longjing.json",
+    "journal": [
+      "longjing_well",
+      "longjing_cups"
+    ],
+    "gated_interactions": [
+      "longjing_well",
+      "longjing_cups"
+    ],
+    "water": "res://assets/art/hangzhou_west_ridges/longjing-water.png",
+    "hint": "井台和茶棚隔着一条石径。傅饮分留了两盏，唐青筵在棚外理茶籝。"
+  },
+  "hangzhou_meijiawu": {
+    "layout": "res://assets/data/hangzhou-meijiawu-layout.json",
+    "content": "res://games/shu_hangzhou/meijiawu.json",
+    "journal": [
+      "meijiawu_fire",
+      "meijiawu_tray"
+    ],
+    "gated_interactions": [
+      "meijiawu_fire",
+      "meijiawu_tray"
+    ],
+    "water": "res://assets/art/hangzhou_west_ridges/dry-water.png",
+    "hint": "谷口梅枝刚展。焙棚里郝青篦正等火退，棚外还有一只透风的竹匾。"
+  },
+  "hangzhou_yunqi": {
+    "layout": "res://assets/data/hangzhou-yunqi-layout.json",
+    "content": "res://games/shu_hangzhou/yunqi.json",
+    "journal": [
+      "yunqi_gutter",
+      "yunqi_gap"
+    ],
+    "gated_interactions": [
+      "yunqi_gutter",
+      "yunqi_gap"
+    ],
+    "water": "res://assets/art/hangzhou_west_ridges/yunqi-water.png",
+    "hint": "施梦篁正在竹径分水。左边有低枝压着破水槽，向上可走到留出空隙的竹林。"
+  },
+  "hangzhou_osmanthus": {
+    "layout": "res://assets/data/hangzhou-osmanthus-layout.json",
+    "content": "res://games/shu_hangzhou/osmanthus.json",
+    "journal": [
+      "osmanthus_stone",
+      "osmanthus_sieve"
+    ],
+    "gated_interactions": [
+      "osmanthus_stone",
+      "osmanthus_sieve"
+    ],
+    "water": "res://assets/art/hangzhou_west_ridges/dry-water.png",
+    "hint": "水滴和桂屑都往石坳里落。祝桂子在背风处摆了一只干匾。"
+  },
+  "hangzhou_jade_emperor": {
+    "layout": "res://assets/data/hangzhou-jade-emperor-layout.json",
+    "content": "res://games/shu_hangzhou/jade_emperor.json",
+    "journal": [
+      "jade_emperor_streamer",
+      "jade_emperor_gap"
+    ],
+    "gated_interactions": [
+      "jade_emperor_streamer",
+      "jade_emperor_gap"
+    ],
+    "water": "res://assets/art/hangzhou_west_ridges/dry-water.png",
+    "hint": "峰顶可看钱塘江与湖山两个方向。松枝上系一段无字短布，半块石台挡着顶风。",
+    "mist": true
+  },
+  "hangzhou_liuhe": {
+    "layout": "res://assets/data/hangzhou-liuhe-layout.json",
+    "content": "res://games/shu_hangzhou/liuhe.json",
+    "journal": [
+      "liuhe_post",
+      "liuhe_echo"
+    ],
+    "gated_interactions": [
+      "liuhe_post",
+      "liuhe_echo"
+    ],
+    "water": "res://assets/art/hangzhou_west_ridges/liuhe-water.png",
+    "hint": "月轮山下可以听远潮贴岸。戚逐声在坡下接汛，向西可上虎跑山路。",
+    "sounds": {
+      "liuhe_post": "res://assets/audio/hangzhou_west_ridges/liuhe-bank.wav",
+      "liuhe_echo": "res://assets/audio/hangzhou_west_ridges/liuhe-wall.wav"
+    }
+  },
+  "hangzhou_north_market": {
+    "layout": "res://assets/data/hangzhou-beiwa-layout.json",
+    "content": "res://games/shu_hangzhou/north_market.json",
+    "journal": [
+      "north_he_rope",
+      "north_he_tag",
+      "north_he_choose_public",
+      "north_he_read_public",
+      "north_he_choose_quiet",
+      "north_he_read_quiet",
+      "north_zhou_ledger",
+      "north_zhou_measure",
+      "north_zhou_choose_mark",
+      "north_zhou_read_mark",
+      "north_zhou_choose_witness",
+      "north_zhou_read_witness",
+      "north_jian_threads",
+      "north_jian_choose_cut",
+      "north_jian_choose_join",
+      "north_lu_book",
+      "north_lu_clap",
+      "north_lu_choose_invite",
+      "north_lu_read_invite",
+      "north_lu_choose_keep",
+      "north_lu_read_keep",
+      "north_mao_joint",
+      "north_mao_light",
+      "north_mao_choose_bridge",
+      "north_mao_read_bridge",
+      "north_mao_choose_hands",
+      "north_mao_read_hands"
+    ],
+    "gated_interactions": [
+      "north_he_rope",
+      "north_he_tag",
+      "north_he_talk",
+      "north_he_read_public",
+      "north_he_read_quiet",
+      "north_zhou_ledger",
+      "north_zhou_measure",
+      "north_zhou_talk",
+      "north_zhou_read_mark",
+      "north_zhou_read_witness",
+      "north_jian_threads",
+      "north_jian_talk",
+      "north_lu_book",
+      "north_lu_clap",
+      "north_lu_talk",
+      "north_lu_read_invite",
+      "north_lu_read_keep",
+      "north_mao_joint",
+      "north_mao_light",
+      "north_mao_talk",
+      "north_mao_read_bridge",
+      "north_mao_read_hands"
+    ],
+    "water": "res://assets/art/hangzhou_beiwa/canal-mask.png"
+  },
+  "hangzhou_lake_street": {
+    "layout": "res://assets/data/hangzhou-lake-street-layout.json",
+    "content": "res://games/shu_hangzhou/street.json",
+    "journal": [
+      "linan_jian_mast",
+      "north_jian_read_cut",
+      "north_jian_read_join",
+      "linan_qinglu_box",
+      "linan_qinglu_choose_sail",
+      "linan_qinglu_choose_hold",
+      "linan_qinglu_read_hold"
+    ],
+    "gated_interactions": [
+      "linan_jian_mast",
+      "north_jian_read_cut",
+      "north_jian_read_join",
+      "linan_qinglu_box",
+      "linan_qinglu_talk",
+      "linan_qinglu_read_hold"
+    ]
+  },
+  "hangzhou_gushan": {
+    "layout": "res://assets/data/hangzhou-gushan-layout.json",
+    "content": "res://games/shu_hangzhou/gushan.json",
+    "journal": [
+      "gushan_qinglu_steps",
+      "linan_qinglu_read_sail"
+    ],
+    "gated_interactions": [
+      "gushan_qinglu_steps",
+      "linan_qinglu_read_sail"
+    ]
+  },
+  "hangzhou_three_pools": {
+    "layout": "res://assets/data/hangzhou-three-pools-layout.json",
+    "content": "res://games/shu_hangzhou/three_pools.json",
+    "journal": [
+      "three_pools_markers",
+      "three_pools_moon"
+    ],
+    "gated_interactions": [
+      "three_pools_markers",
+      "three_pools_moon"
+    ],
+    "hint": "夜舟停在三道石标以外。裴照穗守着一盏小灯，邀人先认水界，再到船尾望月。",
+    "water": "res://assets/art/hangzhou_lake_crossings/three_pools-water.png"
+  },
+  "hangzhou_ruan_islet": {
+    "layout": "res://assets/data/hangzhou-ruan-islet-layout.json",
+    "content": "res://games/shu_hangzhou/ruan_islet.json",
+    "journal": [
+      "ruan_islet_mud",
+      "ruan_islet_channel"
+    ],
+    "gated_interactions": [
+      "ruan_islet_mud",
+      "ruan_islet_channel"
+    ],
+    "hint": "此处水浅多苇，小船系在作业木排边。邱莲雾用双柄竹耙找还能走船的细水。",
+    "water": "res://assets/art/hangzhou_lake_crossings/ruan_islet-water.png"
+  },
+  "hangzhou_lake_pavilion": {
+    "layout": "res://assets/data/hangzhou-lake-pavilion-layout.json",
+    "content": "res://games/shu_hangzhou/lake_pavilion.json",
+    "journal": [
+      "lake_pavilion_rope",
+      "lake_pavilion_shore"
+    ],
+    "gated_interactions": [
+      "lake_pavilion_rope",
+      "lake_pavilion_shore"
+    ],
+    "hint": "湖心有简木歇棚和一段靠船石阶。吕停舟在测桩边收绳，石沿可向北岸辨方向。",
+    "water": "res://assets/art/hangzhou_lake_crossings/lake_pavilion-water.png"
+  },
+  "hangzhou_huagang": {
+    "layout": "res://assets/data/hangzhou-huagang-layout.json",
+    "content": "res://games/shu_hangzhou/huagang.json",
+    "journal": [],
+    "gated_interactions": []
+  },
+  "hangzhou_sudi": {
+    "layout": "res://assets/data/hangzhou-sudi-layout.json",
+    "content": "res://games/shu_hangzhou/sudi.json",
+    "journal": [
+      "sudi_ren_drain"
+    ],
+    "gated_interactions": [
+      "sudi_ren_drain"
+    ]
+  },
+  "hangzhou_sudi_chunxiao": {
+    "layout": "res://assets/data/hangzhou-sudi-chunxiao-layout.json",
+    "content": "res://games/shu_hangzhou/sudi_chunxiao.json",
+    "journal": [],
+    "gated_interactions": []
+  },
+  "hangzhou_hupao": {
+    "layout": "res://assets/data/hangzhou-hupao-layout.json",
+    "content": "res://games/shu_hangzhou/hupao.json",
+    "journal": [],
+    "gated_interactions": []
+  },
+  "hangzhou_jiuxi": {
+    "layout": "res://assets/data/hangzhou-jiuxi-layout.json",
+    "content": "res://games/shu_hangzhou/jiuxi.json",
+    "journal": [],
+    "gated_interactions": []
+  }
+}

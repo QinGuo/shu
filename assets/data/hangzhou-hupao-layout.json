@@ -1,0 +1,319 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    307,
+    791
+  ],
+  "ground": [
+    [
+      16,
+      816
+    ],
+    [
+      103,
+      793
+    ],
+    [
+      223,
+      779
+    ],
+    [
+      270,
+      776
+    ],
+    [
+      290,
+      731
+    ],
+    [
+      292,
+      680
+    ],
+    [
+      337,
+      660
+    ],
+    [
+      358,
+      674
+    ],
+    [
+      340,
+      705
+    ],
+    [
+      363,
+      742
+    ],
+    [
+      408,
+      749
+    ],
+    [
+      558,
+      755
+    ],
+    [
+      688,
+      760
+    ],
+    [
+      771,
+      773
+    ],
+    [
+      858,
+      777
+    ],
+    [
+      995,
+      789
+    ],
+    [
+      1056,
+      769
+    ],
+    [
+      1147,
+      765
+    ],
+    [
+      1207,
+      755
+    ],
+    [
+      1280,
+      783
+    ],
+    [
+      1360,
+      804
+    ],
+    [
+      1450,
+      792
+    ],
+    [
+      1520,
+      791
+    ],
+    [
+      1520,
+      845
+    ],
+    [
+      1380,
+      862
+    ],
+    [
+      1198,
+      870
+    ],
+    [
+      1058,
+      861
+    ],
+    [
+      913,
+      853
+    ],
+    [
+      756,
+      829
+    ],
+    [
+      647,
+      813
+    ],
+    [
+      525,
+      809
+    ],
+    [
+      392,
+      828
+    ],
+    [
+      281,
+      851
+    ],
+    [
+      142,
+      860
+    ],
+    [
+      16,
+      860
+    ]
+  ],
+  "stops": [
+    {
+      "id": "gate",
+      "label": "山门",
+      "point": [
+        330,
+        746
+      ],
+      "activity": "hupao_gate_look"
+    },
+    {
+      "id": "woods",
+      "label": "林径",
+      "point": [
+        634,
+        788
+      ],
+      "activity": "hupao_pillar_look"
+    },
+    {
+      "id": "spring",
+      "label": "泉亭",
+      "point": [
+        1110,
+        791
+      ],
+      "activity": "hupao_spring_open"
+    }
+  ],
+  "pillar": {
+    "foot": [
+      624,
+      746
+    ],
+    "height": 142,
+    "crop": [
+      280,
+      31,
+      445,
+      1487
+    ]
+  },
+  "water": {
+    "spout": [
+      1090,
+      694
+    ],
+    "pool": [
+      1174,
+      698
+    ],
+    "stream_end": [
+      1104,
+      723
+    ],
+    "leaf_shelf": [
+      1137,
+      729
+    ],
+    "bowl_rest": [
+      1068,
+      742
+    ]
+  },
+  "hangzhou_stops": [
+    {
+      "id": "exit_osmanthus",
+      "label": "从山门下去满觉陇",
+      "point": [
+        122,
+        828
+      ],
+      "activity": "hupao_to_osmanthus"
+    },
+    {
+      "id": "exit_liuhe",
+      "label": "绕泉亭去月轮山",
+      "point": [
+        1440,
+        823
+      ],
+      "activity": "hupao_to_liuhe"
+    }
+  ],
+  "hangzhou_entries": {
+    "from_osmanthus": [
+      150,
+      827
+    ],
+    "from_liuhe": [
+      1379,
+      833
+    ]
+  },
+  "residents": {
+    "people": [
+      {
+        "id": "yuan_jian",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/yuan-jian.png",
+        "home": [
+          543,
+          792
+        ],
+        "areas": [
+          "yuan_jian"
+        ],
+        "height": 1.02,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.4
+      },
+      {
+        "id": "tian_yigu",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/tian-yigu.png",
+        "home": [
+          1170,
+          810
+        ],
+        "areas": [
+          "tian_yigu"
+        ],
+        "height": 0.91,
+        "speed": 0.72,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.8699999999999999
+      }
+    ],
+    "destinations": {
+      "yuan_jian": [
+        [
+          451,
+          789
+        ],
+        [
+          585,
+          782
+        ],
+        [
+          677,
+          794
+        ]
+      ],
+      "tian_yigu": [
+        [
+          1068,
+          831
+        ],
+        [
+          1192,
+          824
+        ],
+        [
+          1284,
+          830
+        ]
+      ]
+    },
+    "depth": [
+      680,
+      54,
+      847,
+      101
+    ],
+    "seed": 8988
+  }
+}

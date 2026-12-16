@@ -1,0 +1,116 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      26,
+      731
+    ],
+    [
+      221,
+      724
+    ],
+    [
+      430,
+      726
+    ],
+    [
+      612,
+      722
+    ],
+    [
+      816,
+      730
+    ],
+    [
+      1030,
+      719
+    ],
+    [
+      1232,
+      719
+    ],
+    [
+      1396,
+      709
+    ],
+    [
+      1506,
+      726
+    ],
+    [
+      1506,
+      975
+    ],
+    [
+      26,
+      975
+    ]
+  ],
+  "spawn": [
+    489,
+    833
+  ],
+  "entries": {
+    "from_gem": [
+      166,
+      841
+    ],
+    "from_yue": [
+      1365,
+      834
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "gem",
+      "label": "回宝石山的小径",
+      "point": [
+        84,
+        840
+      ],
+      "activity": "yellow_dragon_to_gem_hill"
+    },
+    {
+      "id": "drip",
+      "label": "苔沟与渗水石",
+      "point": [
+        789,
+        765
+      ],
+      "activity": "yellow_dragon_drip"
+    },
+    {
+      "id": "bowl",
+      "label": "石台上的小盏",
+      "point": [
+        1116,
+        767
+      ],
+      "activity": "yellow_dragon_bowl"
+    },
+    {
+      "id": "yue",
+      "label": "下岭去岳墓",
+      "point": [
+        1444,
+        831
+      ],
+      "activity": "yellow_dragon_to_yue_tomb"
+    }
+  ],
+  "residents": {
+    "seed": 10834,
+    "depth": [
+      739,
+      86,
+      974,
+      137
+    ],
+    "destinations": {},
+    "people": []
+  }
+}

@@ -42,7 +42,7 @@ def main():
     font.save(out)
     if chars - set(TTFont(out).getBestCmap()):
         raise SystemExit("Derived font missing required glyphs")
-    metadata = {"SourceURL": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+    metadata = {"SourceURL": "Google Fonts: Noto Serif SC (source SHA256 recorded)",
                 "SourceSHA256": SOURCE_SHA, "License": "SIL Open Font License 1.1", "LicenseFile": "OFL-Serif.txt",
                 "DerivedName": family, "WeightAxisValue": 550, "Tool": "fontTools " + fontTools.__version__,
                 "DerivedSHA256": hashlib.sha256(out.read_bytes()).hexdigest(), "RequiredCodepoints": sorted(chars),

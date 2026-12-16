@@ -6,7 +6,7 @@
   "description": "归廊晨课之后，再和沈听岚练一次，带不同的起手进后山试剑。",
   "base_manifest": "res://games/shu_tray_mark/game.json",
   "source": {
-    "repo": "jggagi/sub",
+    "repo": "独立支线归档位置",
     "path": "shanxia-partner-opening/episode.json",
     "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
     "sha256": "f09a0bc9a5e2ade51433bf8dabddeae81572092261a460061dbc7c42dc1d3c15",

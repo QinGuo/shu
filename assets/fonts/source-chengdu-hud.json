@@ -1,0 +1,17 @@
+{
+  "SourceURL": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+  "SourceSHA256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+  "License": "SIL Open Font License 1.1",
+  "LicenseFile": "OFL-Serif.txt",
+  "WeightAxisValue": 550,
+  "DerivedName": "Shu Chengdu HUD Serif",
+  "DerivedResource": "res://assets/fonts/ShuChengduHUDSerif.ttf",
+  "Tool": "fontTools 4.51.0",
+  "DerivedSHA256": "62269ea2af5a70f7c3aa7d3ee95662e87842d06d0c7b5d7bb8bd877a06708188",
+  "RequiredCodepoints": [
+    26417,
+    33286,
+    36305
+  ],
+  "MissingCodepoints": []
+}

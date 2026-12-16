@@ -23,7 +23,7 @@
 
 ## 许可归属
 
-承平的 viewport README 与 `assets/SOURCES.json` 指向 [Godot 官方 3D-in-2D demo](https://github.com/godotengine/godot-demo-projects/tree/cae8dc567a56d3e7936f171bcb85f0ccb9634ad0/viewport/3d_in_2d)，记录来源最后变更提交 **`cae8dc567a56d3e7936f171bcb85f0ccb9634ad0`**。该部分为MIT，原notice列明：Godot Engine contributors（2014–present）、Juan Linietsky 与 Ariel Manzur（2007–2014）。原文复制条件要求保留著作权与完整许可。本stage头部保留该notice，发行包另须保存文本，不能假定编译后的GDScript仍带注释。
+承平的 viewport README 与 `assets/SOURCES.json` 指向 Godot 官方 3D-in-2D demo，记录来源最后变更提交 **`cae8dc567a56d3e7936f171bcb85f0ccb9634ad0`**。该部分为MIT，原notice列明：Godot Engine contributors（2014–present）、Juan Linietsky 与 Ariel Manzur（2007–2014）。原文复制条件要求保留著作权与完整许可。本stage头部保留该notice，发行包另须保存文本，不能假定编译后的GDScript仍带注释。
 
 完整许可原始路径为 `/home/x1-lite/games/chengping/assets/art/godot_viewport/MIT-LICENSE.txt`，上述SHA256绑定原始LF字节。主实施者将其作为单个明确文件选入 `assets/art/shanxia_hd2d/GODOT-VIEWPORT-LICENSE.txt`，来源登记并合入发行 `THIRD_PARTY_NOTICES.txt`；不复制整个来源目录。
 

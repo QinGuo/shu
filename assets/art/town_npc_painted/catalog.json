@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "characters": {
+    "silk": {
+      "path": "res://assets/art/town_npc_painted/silk.png",
+      "metadata": "res://assets/art/town_npc_painted/silk.json",
+      "reference_width": 0.95,
+      "label": "林绣娘 · 绸铺娘子"
+    },
+    "porter": {
+      "path": "res://assets/art/town_npc_painted/porter.png",
+      "metadata": "res://assets/art/town_npc_painted/porter.json",
+      "reference_width": 1.27,
+      "label": "杜大川 · 脚夫"
+    },
+    "scholar": {
+      "path": "res://assets/art/town_npc_painted/scholar.png",
+      "metadata": "res://assets/art/town_npc_painted/scholar.json",
+      "reference_width": 0.85,
+      "label": "许文清 · 游学书生"
+    },
+    "herbalist": {
+      "path": "res://assets/art/town_npc_painted/herbalist.png",
+      "metadata": "res://assets/art/town_npc_painted/herbalist.json",
+      "reference_width": 0.9,
+      "label": "冯伯 · 采药老人"
+    },
+    "child": {
+      "path": "res://assets/art/town_npc_painted/child.png",
+      "metadata": "res://assets/art/town_npc_painted/child.json",
+      "reference_width": 0.88,
+      "label": "阿圆 · 街坊孩童"
+    },
+    "guard": {
+      "path": "res://assets/art/town_npc_painted/guard.png",
+      "metadata": "res://assets/art/town_npc_painted/guard.json",
+      "reference_width": 1.13,
+      "label": "程守安 · 巡街人"
+    },
+    "cook": {
+      "path": "res://assets/art/town_npc_painted/cook.png",
+      "metadata": "res://assets/art/town_npc_painted/cook.json",
+      "reference_width": 1.22,
+      "label": "罗师傅 · 面摊师傅"
+    },
+    "flower": {
+      "path": "res://assets/art/town_npc_painted/flower.png",
+      "metadata": "res://assets/art/town_npc_painted/flower.json",
+      "reference_width": 0.93,
+      "label": "小芙 · 卖花姑娘"
+    }
+  },
+  "source": "res://assets/art/town_npc_painted/source.json"
+}

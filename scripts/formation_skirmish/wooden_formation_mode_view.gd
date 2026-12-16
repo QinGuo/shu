@@ -84,7 +84,7 @@ var _manual_rehearsal_form := ""
 
 
 func _create_session(pack: Dictionary) -> RefCounted:
-	if pack.get("id") != CHAPTER_PACK:
+	if not _is_chapter_pack(pack):
 		return super._create_session(pack)
 	var session := WoodenSession.new()
 	_configure_wooden_session(session)
@@ -502,7 +502,7 @@ func _configure_wooden_view(view: WoodenView) -> void:
 
 
 func _has_wooden_rehearsal() -> bool:
-	return use_wooden_rehearsal and _wooden_rehearsal_pack().get("id") == CHAPTER_PACK
+	return use_wooden_rehearsal and _is_chapter_pack(_wooden_rehearsal_pack())
 
 
 func _wooden_rehearsal_pack() -> Dictionary:

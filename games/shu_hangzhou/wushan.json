@@ -1,0 +1,158 @@
+{
+  "scene": {
+    "hangzhou_wushan": {
+      "label": "临安 · 吴山天风",
+      "description": "山梁的两面风旗起落不同。可帮游栖闻试鹞线，再看鄂七拐挑水过弯。",
+      "background": "res://assets/art/hangzhou_south_banks/wushan.webp",
+      "accent": "#626b56",
+      "present": [
+        "player_yanqiu",
+        "you_qiwen",
+        "e_qiguai"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "wushan_to_qian_shrine": {
+      "label": "下山去表忠观",
+      "description": "沿路到了表忠观。",
+      "result": "沿路到了表忠观。",
+      "scenes": [
+        "hangzhou_wushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_qian_shrine",
+      "target_entry": "from_wushan"
+    },
+    "wushan_to_wansong": {
+      "label": "沿山脊去万松岭",
+      "description": "沿路到了松下书塾。",
+      "result": "沿路到了松下书塾。",
+      "scenes": [
+        "hangzhou_wushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_wansong",
+      "target_entry": "from_wushan"
+    },
+    "wushan_to_chaotian": {
+      "label": "下石阶回朝天门",
+      "description": "沿路到了朝天门。",
+      "result": "沿路到了朝天门。",
+      "scenes": [
+        "hangzhou_wushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_chaotian",
+      "target_entry": "from_wushan"
+    },
+    "wushan_flags": {
+      "label": "随游栖闻比两面风旗",
+      "description": "迎江那面长旗只向一边张开，靠城那面却一卷一松。游栖闻收紧几匝线，纸鹞便从回风里退出来。",
+      "result": "迎江那面长旗只向一边张开，靠城那面却一卷一松。游栖闻收紧几匝线，纸鹞便从回风里退出来。",
+      "scenes": [
+        "hangzhou_wushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "wushan_flags_seen": false
+        }
+      },
+      "set_flags": {
+        "wushan_flags_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "wushan_bucket": {
+      "label": "跟鄂七拐试内弯放桶",
+      "description": "他离坡沿半步，把内桶往下放到刻槽齐处。转完这一弯再看，水只湿了半指桶壁。两人让过下一位挑担人。",
+      "result": "他离坡沿半步，把内桶往下放到刻槽齐处。转完这一弯再看，水只湿了半指桶壁。两人让过下一位挑担人。",
+      "scenes": [
+        "hangzhou_wushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "wushan_flags_seen": true,
+          "wushan_bucket_seen": false
+        }
+      },
+      "set_flags": {
+        "wushan_bucket_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "wushan_flags_seen": false,
+    "wushan_bucket_seen": false
+  },
+  "characters": {
+    "you_qiwen": {
+      "name": "游栖闻",
+      "role": "山头辨风的风筝匠",
+      "portrait": ""
+    },
+    "e_qiguai": {
+      "name": "鄂七拐",
+      "role": "吴山挑水人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "you_qiwen": {
+      "name": "游栖闻",
+      "role": "山头辨风的风筝匠",
+      "background": "摆过桥东纸鹞摊，常有人捧断线回来。他在山头试短线，让手小的孩子也能放。",
+      "opening_line": "风走得比你快，线松慢一步就追不上了。"
+    },
+    "e_qiguai": {
+      "name": "鄂七拐",
+      "role": "吴山挑水人",
+      "background": "坡道石滑时曾摔碎全家唯一的罐，如今给新挑夫示范怎样转最后一个急弯。",
+      "opening_line": "走外圈省一点力，摔下去要多走二里。"
+    }
+  }
+}

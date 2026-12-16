@@ -29,6 +29,6 @@ def main():
     missing=sorted(chars-set(f.getBestCmap()))
     if missing:raise SystemExit('Missing glyphs '+str(missing))
     f.save(out)
-    meta.write_text(json.dumps({'Source':'https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf','SourceSHA256':actual,'License':'SIL Open Font License 1.1','LicenseFile':'OFL-Serif.txt','DerivedName':family,'Tool':'fontTools '+fontTools.__version__,'DerivedSHA256':hashlib.sha256(out.read_bytes()).hexdigest(),'Codepoints':len(chars),'MissingCodepoints':missing},indent=2)+'\n')
+    meta.write_text(json.dumps({'Source':'Google Fonts: Noto Serif SC (source SHA256 recorded)','SourceSHA256':actual,'License':'SIL Open Font License 1.1','LicenseFile':'OFL-Serif.txt','DerivedName':family,'Tool':'fontTools '+fontTools.__version__,'DerivedSHA256':hashlib.sha256(out.read_bytes()).hexdigest(),'Codepoints':len(chars),'MissingCodepoints':missing},indent=2)+'\n')
     print('Font',len(chars),'codepoints, no missing glyphs')
 if __name__=='__main__':main()

@@ -1,0 +1,42 @@
+{
+  "stops": {
+    "beat_note_start": [524, 359],
+    "beat_note_bridge": [413, 411],
+    "stone_note_yard": [509, 368],
+    "stone_note_wall": [537, 371]
+  },
+  "residents": {
+    "chengdu_wanli": {
+      "seed": 226, "depth": [456, 46, 941, 110],
+      "destinations": {"poles": [[334, 335], [371, 360], [388, 386], [414, 427]], "lamp": [[443, 351], [464, 374], [472, 407], [473, 438]]},
+      "people": [
+        {"id":"feng_bo","atlas":"res://assets/art/chengdu_city_links/feng-bo.png","home":[377,384],"facing":"right","areas":["poles"],"speed":0.88,"height":1.00,"tint":"#f4eddc","delay":0.5},
+        {"id":"luo_qian","atlas":"res://assets/art/chengdu_city_links/luo-qian.png","home":[447,396],"facing":"left","areas":["lamp"],"speed":0.98,"height":0.96,"tint":"#ffefcd","delay":1.2}
+      ]
+    },
+    "chengdu_fuchun": {
+      "seed": 378, "depth": [487, 50, 936, 108],
+      "destinations": {"clappers": [[419, 338], [457, 353], [465, 381], [504, 403]], "preserves": [[226, 350], [243, 374], [269, 396], [301, 429]]},
+      "people": [
+        {"id":"song_zhujin","atlas":"res://assets/art/chengdu_city_links/song-zhujin.png","home":[466,361],"facing":"left","areas":["clappers"],"speed":0.92,"height":0.95,"tint":"#f8eadb","delay":0.5},
+        {"id":"jiang_wan","atlas":"res://assets/art/chengdu_city_links/jiang-wan.png","home":[252,387],"facing":"right","areas":["preserves"],"speed":0.86,"height":1.01,"tint":"#f8f0da","delay":1.1}
+      ]
+    },
+    "chengdu_tongjin": {
+      "seed": 409, "depth": [518, 53, 947, 111],
+      "destinations": {"tiles": [[430, 353], [463, 372], [484, 396], [497, 429]], "ditch": [[223, 364], [267, 389], [283, 411], [318, 448]]},
+      "people": [
+        {"id":"he_zhen","atlas":"res://assets/art/chengdu_city_links/he-zhen.png","home":[475,385],"facing":"left","areas":["tiles"],"speed":0.89,"height":0.99,"tint":"#eeeddb","delay":0.8},
+        {"id":"chen_lubo","atlas":"res://assets/art/chengdu_city_links/chen-lubo.png","home":[258,401],"facing":"right","areas":["ditch"],"speed":0.87,"height":1.06,"tint":"#eee8d8","delay":1.4}
+      ]
+    },
+    "chengdu_dongyu": {
+      "seed": 604, "depth": [502, 48, 936, 111],
+      "destinations": {"letters": [[421, 347], [438, 375], [471, 395], [493, 421]], "woodwork": [[239, 347], [272, 363], [303, 391], [336, 421]]},
+      "people": [
+        {"id":"qin_xiaoman","atlas":"res://assets/art/chengdu_city_links/qin-xiaoman.png","home":[459,391],"facing":"left","areas":["letters"],"speed":1.02,"height":0.87,"tint":"#fff0df","delay":0.7},
+        {"id":"sun_wu","atlas":"res://assets/art/chengdu_city_links/sun-wu.png","home":[291,372],"facing":"right","areas":["woodwork"],"speed":0.89,"height":1.06,"tint":"#ebebda","delay":1.0}
+      ]
+    }
+  }
+}

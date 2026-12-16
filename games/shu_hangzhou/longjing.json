@@ -1,0 +1,158 @@
+{
+  "scene": {
+    "hangzhou_longjing": {
+      "label": "西山 · 龙井",
+      "description": "井台和茶棚隔着一条石径。傅饮分留了两盏，唐青筵在棚外理茶籝。",
+      "background": "res://assets/art/hangzhou_west_ridges/longjing.webp",
+      "accent": "#566f61",
+      "actors": [],
+      "present": [
+        "player_yanqiu",
+        "fu_yinfen",
+        "tang_qingyan"
+      ]
+    }
+  },
+  "activities": {
+    "longjing_well": {
+      "label": "请傅饮分看井边的两盏水",
+      "description": "傅饮分掬一盏新出的井水，又指凉下来的棚水。砚秋拿掌心贴杯，先辨冷暖，再看两盏的水色。",
+      "result": "傅饮分掬一盏新出的井水，又指凉下来的棚水。砚秋拿掌心贴杯，先辨冷暖，再看两盏的水色。",
+      "scenes": [
+        "hangzhou_longjing"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "longjing_well_seen": false
+        }
+      },
+      "set_flags": {
+        "longjing_well_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "longjing_cups": {
+      "label": "到茶棚看两盏回香",
+      "description": "等两盏温度相近，茶梗的香才好细比。唐青筵把井盏搁低一格，让下一个赶路人也知道哪盏取自井口。",
+      "result": "等两盏温度相近，茶梗的香才好细比。唐青筵把井盏搁低一格，让下一个赶路人也知道哪盏取自井口。",
+      "scenes": [
+        "hangzhou_longjing"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "longjing_well_seen": true,
+          "longjing_cups_seen": false
+        }
+      },
+      "set_flags": {
+        "longjing_cups_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "longjing_to_south_peak": {
+      "label": "从井后石径登南高峰",
+      "description": "沿路到了南高峰。",
+      "result": "沿路到了南高峰。",
+      "scenes": [
+        "hangzhou_longjing"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_south_peak",
+      "target_entry": "from_longjing"
+    },
+    "longjing_to_meijiawu": {
+      "label": "从谷路去梅坞",
+      "description": "沿路到了梅坞春早。",
+      "result": "沿路到了梅坞春早。",
+      "scenes": [
+        "hangzhou_longjing"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_meijiawu",
+      "target_entry": "from_longjing"
+    },
+    "longjing_to_osmanthus": {
+      "label": "顺茶坡下满觉陇",
+      "description": "沿路到了满陇桂雨。",
+      "result": "沿路到了满陇桂雨。",
+      "scenes": [
+        "hangzhou_longjing"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_osmanthus",
+      "target_entry": "from_longjing"
+    }
+  },
+  "initial_flags": {
+    "longjing_well_seen": false,
+    "longjing_cups_seen": false
+  },
+  "characters": {
+    "fu_yinfen": {
+      "name": "傅饮分",
+      "role": "龙井辨水人",
+      "portrait": ""
+    },
+    "tang_qingyan": {
+      "name": "唐青筵",
+      "role": "茶籝赶脚人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "fu_yinfen": {
+      "name": "傅饮分",
+      "role": "龙井辨水人",
+      "background": "母亲用同一铫水煎两味草药教她辨水温。她把法子移到茶上，每回只留一盏比较。",
+      "opening_line": "先别说香。入口哪一盏让你想停一息？"
+    },
+    "tang_qingyan": {
+      "name": "唐青筵",
+      "role": "茶籝赶脚人",
+      "background": "第一年被催着快走，茶芽闷坏了半篮。现在宁多走一趟，也给每篮留缝。",
+      "opening_line": "人急能歇，叶子闷坏只好丢了。"
+    }
+  }
+}

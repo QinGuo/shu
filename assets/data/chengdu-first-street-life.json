@@ -1,0 +1,241 @@
+{
+  "seed": 141131,
+  "people": [
+    {
+      "id": "bridge_porter",
+      "scale": 0.69,
+      "tint": "#b3a17e",
+      "speed": 18,
+      "start_distance": 92,
+      "path": [
+        [
+          602,
+          826
+        ],
+        [
+          647,
+          750
+        ],
+        [
+          706,
+          665
+        ]
+      ],
+      "archetype": "porter",
+      "body_stretch": [
+        1.12,
+        0.96,
+        1.04
+      ],
+      "idle_actions": [
+        "adjust",
+        "wipe"
+      ]
+    },
+    {
+      "id": "cloth_delivery",
+      "archetype": "porter",
+      "path": [
+        [
+          340,
+          -350
+        ],
+        [
+          380,
+          -351
+        ],
+        [
+          400,
+          -352
+        ]
+      ],
+      "scale": 0.65,
+      "tint": "#9a9780",
+      "speed": 15,
+      "start_distance": 5,
+      "body_stretch": [
+        1.08,
+        0.94,
+        1.02
+      ],
+      "idle_actions": [
+        "adjust",
+        "wipe"
+      ]
+    },
+    {
+      "id": "book_reader",
+      "archetype": "scholar",
+      "path": [
+        [
+          747,
+          -167
+        ],
+        [
+          785,
+          -131
+        ],
+        [
+          797,
+          -123
+        ]
+      ],
+      "scale": 0.7,
+      "tint": "#728b88",
+      "speed": 12,
+      "start_distance": 45,
+      "body_stretch": [
+        0.93,
+        1.06,
+        0.96
+      ],
+      "idle_actions": [
+        "read",
+        "look"
+      ]
+    },
+    {
+      "id": "lane_scholar",
+      "archetype": "scholar",
+      "path": [
+        [
+          668,
+          -554
+        ],
+        [
+          667,
+          -495
+        ],
+        [
+          678,
+          -438
+        ]
+      ],
+      "scale": 0.66,
+      "tint": "#929276",
+      "speed": 14,
+      "start_distance": 60,
+      "body_stretch": [
+        0.96,
+        1.01,
+        0.97
+      ],
+      "idle_actions": [
+        "look",
+        "read"
+      ]
+    }
+  ],
+  "person_model": "res://assets/art/town_volume_cast/tea-seller.glb",
+  "person_source": "res://assets/art/town_volume_cast/source.json",
+  "gait_source": "res://assets/art/town_volume_character/source.json",
+  "cat": {
+    "texture": "res://assets/art/ambient_life/tingyu-cat-desk-v1.png",
+    "atlas": "res://assets/art/ambient_life/tingyu-cat-desk-layout-v1.json",
+    "source": "res://assets/art/ambient_life/tingyu-cat-desk-source-v1.json",
+    "width": 25,
+    "speed": 6,
+    "sheltered": false,
+    "path": [
+      [
+        1176,
+        300
+      ],
+      [
+        1140,
+        306
+      ],
+      [
+        1108,
+        321
+      ]
+    ]
+  },
+  "schedule": {
+    "seed": 141131,
+    "cat": {
+      "enabled": true,
+      "interval_min": 5,
+      "interval_max": 9,
+      "duration_min": 36,
+      "duration_max": 40,
+      "count_min": 1,
+      "count_max": 1,
+      "weather_chance": {
+        "clear": 1.0,
+        "cloudy": 1.0,
+        "light_rain": 0.0
+      }
+    }
+  },
+  "policy": "Four authored residents on disjoint calibrated paving routes: bridge porter, cloth delivery, book reader and lane passer. Same host Busy/Static gates, seeded waits, current-position quiet poses and view-owned continuity. No gameplay clock, dialogue or crowd collision authority. Fixed shop workers use separate authored work points; the browsing reader stops before their working space.",
+  "coordinate_space": {
+    "origin_in_world": [
+      0,
+      800
+    ],
+    "units": "original south painting pixels; north routes have negative y"
+  },
+  "workers": [
+    {
+      "id": "street_cloth_worker",
+      "point": [
+        500,
+        -370
+      ],
+      "scale": 0.67,
+      "tint": "#9a8876",
+      "archetype": "porter",
+      "body_stretch": [
+        1.03,
+        0.97,
+        1.03
+      ],
+      "idle_actions": [
+        "adjust"
+      ],
+      "yaw": -0.8,
+      "phase": 0.0
+    },
+    {
+      "id": "street_herb_apprentice",
+      "point": [
+        700,
+        -194
+      ],
+      "scale": 0.64,
+      "tint": "#8a9478",
+      "archetype": "scholar",
+      "body_stretch": [
+        0.98,
+        0.98,
+        0.98
+      ],
+      "idle_actions": [
+        "read"
+      ],
+      "yaw": -1.1,
+      "phase": 2.3
+    },
+    {
+      "id": "street_book_seller",
+      "point": [
+        850,
+        -100
+      ],
+      "scale": 0.72,
+      "tint": "#738385",
+      "archetype": "scholar",
+      "body_stretch": [
+        0.96,
+        1.05,
+        0.97
+      ],
+      "idle_actions": [
+        "read"
+      ],
+      "yaw": -0.5,
+      "phase": 4.6
+    }
+  ]
+}

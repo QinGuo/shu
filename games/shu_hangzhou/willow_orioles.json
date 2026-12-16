@@ -1,0 +1,105 @@
+{
+  "scene": {
+    "hangzhou_willow_orioles": {
+      "label": "临安 · 柳浪闻莺",
+      "description": "临湖柳树挡住半面风。绕到背风的石凳，可以听见隔叶的第二声。",
+      "background": "res://assets/art/hangzhou_east_shore/willow_orioles.webp",
+      "accent": "#657666",
+      "present": [
+        "player_yanqiu"
+      ],
+      "actors": []
+    }
+  },
+  "initial_flags": {
+    "willow_orioles_heard_shore": false,
+    "willow_orioles_heard_shelter": false
+  },
+  "activities": {
+    "willow_orioles_to_qingbo": {
+      "label": "沿柳岸回清波门",
+      "description": "沿路到了清波门。",
+      "result": "沿路到了清波门。",
+      "scenes": [
+        "hangzhou_willow_orioles"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_qingbo_gate",
+      "target_entry": "from_willow"
+    },
+    "willow_orioles_to_long_bridge": {
+      "label": "沿湖去长桥",
+      "description": "沿路到了长桥水口。",
+      "result": "沿路到了长桥水口。",
+      "scenes": [
+        "hangzhou_willow_orioles"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_long_bridge",
+      "target_entry": "from_willow"
+    },
+    "willow_orioles_observe_shore": {
+      "label": "在临湖柳下停听",
+      "description": "临湖的柳梢随风倒向水面。两声清短，接着从水面折来一声更轻的回响。",
+      "result": "临湖的柳梢随风倒向水面。两声清短，接着从水面折来一声更轻的回响。",
+      "scenes": [
+        "hangzhou_willow_orioles"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "willow_orioles_heard_shore": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "willow_orioles_observe_shelter": {
+      "label": "在背风柳下停听",
+      "description": "绕过树干便少了湖风。近处一声起得急，第二声过了一小会才从柳叶深处传来。",
+      "result": "绕过树干便少了湖风。近处一声起得急，第二声过了一小会才从柳叶深处传来。",
+      "scenes": [
+        "hangzhou_willow_orioles"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "willow_orioles_heard_shelter": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "resident_profiles": {}
+}

@@ -334,8 +334,8 @@ def make_html(
                 '<h3>{caption}</h3>'
                 '<a href="{url}" target="_blank" rel="noopener">'
                 '<img src="{url}" alt="江砚秋{caption}，{row_label}，原始 PNG">'
-                '</a>'
-                '<a class="raw-link" href="{url}" target="_blank" rel="noopener">打开原始 PNG</a>'
+                ''
+                '<a class="raw-link" href="{url}" target="_blank" rel="noopener">打开原始 PNG'
                 '</article>'.format(
                     caption=html.escape(caption),
                     row_label=html.escape(row_label),
@@ -358,7 +358,7 @@ def make_html(
     sheet_label = "{}视图接触表".format(count_label)
 
     source_links = [
-        '<li><a href="source/{url}">{label}</a></li>'.format(
+        '<li><a href="source/{url}">{label}</li>'.format(
             url=html.escape(html_url(name), quote=True),
             label=html.escape("source/" + name),
         )
@@ -406,7 +406,7 @@ def make_html(
     <h2>{sheet_label}</h2>
     <a href="{sheet_name}" target="_blank" rel="noopener">
       <img src="{sheet_name}" width="{sheet_width}" height="{sheet_height}" alt="上色候选与灰模结构的{angles}">
-    </a>
+    
   </section>
   <section class="sources">
     <h2>模型与来源文件</h2>

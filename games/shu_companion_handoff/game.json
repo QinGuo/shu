@@ -6,7 +6,7 @@
   "description": "听岚记得石桥上真实发生的事。下回从谁这边接应，你们可以重新商量。",
   "base_manifest": "res://games/shu_river_tag/game.json",
   "source": {
-    "repo": "jggagi/sub",
+    "repo": "独立支线归档位置",
     "path": "shanxia-companion-handoff/episode.json",
     "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
     "sha256": "8adee47ccea37fe82e50605aab26d2080c7b80d3f33bb082b8fb80022b876799",

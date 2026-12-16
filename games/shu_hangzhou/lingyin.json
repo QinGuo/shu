@@ -1,0 +1,158 @@
+{
+  "scene": {
+    "hangzhou_lingyin": {
+      "label": "灵隐 · 山门古径",
+      "description": "过山门可沿谷去冷泉溪，也可向后山登北高峰。雨棚里有人换伞骨。",
+      "background": "res://assets/art/hangzhou_west_hills/lingyin.webp",
+      "accent": "#5d6a54",
+      "present": [
+        "player_yanqiu",
+        "yi_wuwang",
+        "zong_qingfang"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "lingyin_to_twin_peaks": {
+      "label": "出谷回洪春桥",
+      "description": "沿路到了双峰插云。",
+      "result": "沿路到了双峰插云。",
+      "scenes": [
+        "hangzhou_lingyin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_twin_peaks",
+      "target_entry": "from_lingyin"
+    },
+    "lingyin_to_feilai": {
+      "label": "循冷泉溪去飞来峰",
+      "description": "沿路到了飞来峰。",
+      "result": "沿路到了飞来峰。",
+      "scenes": [
+        "hangzhou_lingyin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_feilai",
+      "target_entry": "from_lingyin"
+    },
+    "lingyin_to_north_peak": {
+      "label": "上后山去北高峰",
+      "description": "沿路到了北高峰。",
+      "result": "沿路到了北高峰。",
+      "scenes": [
+        "hangzhou_lingyin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_north_peak",
+      "target_entry": "from_lingyin"
+    },
+    "lingyin_ribs": {
+      "label": "帮易无往分辨弯伞骨",
+      "description": "易无往用拇指撑开两根旧骨。背有细裂的只好留作量尺，没裂的从里侧扶起来还能顶住雨。他请砚秋把能用的一根搁在案边。",
+      "result": "易无往用拇指撑开两根旧骨。背有细裂的只好留作量尺，没裂的从里侧扶起来还能顶住雨。他请砚秋把能用的一根搁在案边。",
+      "scenes": [
+        "hangzhou_lingyin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lingyin_ribs_seen": false
+        }
+      },
+      "set_flags": {
+        "lingyin_ribs_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "lingyin_path": {
+      "label": "请宗清舫指一段干路",
+      "description": "宗清舫用竹杖拍掉石上的落花。伞骨换妥后可从石阶背阴处走，沿石坎绕开湿苔，见到带水的石凹就到了飞来峰溪边。",
+      "result": "宗清舫用竹杖拍掉石上的落花。伞骨换妥后可从石阶背阴处走，沿石坎绕开湿苔，见到带水的石凹就到了飞来峰溪边。",
+      "scenes": [
+        "hangzhou_lingyin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lingyin_path_seen": false,
+          "lingyin_ribs_seen": true
+        }
+      },
+      "set_flags": {
+        "lingyin_path_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "lingyin_ribs_seen": false,
+    "lingyin_path_seen": false
+  },
+  "characters": {
+    "yi_wuwang": {
+      "name": "易无往",
+      "role": "山门修伞人",
+      "portrait": ""
+    },
+    "zong_qingfang": {
+      "name": "宗清舫",
+      "role": "进山领路人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "yi_wuwang": {
+      "name": "易无往",
+      "role": "山门修伞人",
+      "background": "年轻时撑伞走山路，被落枝连伞带人掀倒，此后常给伞骨做可拆的接头。",
+      "opening_line": "撑开看骨，收拢看人肯不肯背它走。"
+    },
+    "zong_qingfang": {
+      "name": "宗清舫",
+      "role": "进山领路人",
+      "background": "出身西湖船户，他从水边改走山径，每逢雨大便带人绕开旧泥阶。",
+      "opening_line": "脚道没长青苔的那段，正是人都不敢踩的。"
+    }
+  }
+}

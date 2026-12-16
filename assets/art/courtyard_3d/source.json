@@ -1,0 +1,70 @@
+{
+  "purpose": "High-craft Blender 5.3 3D Song/Ming glazed barrel-tile roofs, varied 3D-chamfered ashlar bluestone courtyard paving & cloud medallions, carved stone balustrades, turned lacquer columns, dougong/queti brackets, TingSong temple plaque, hexagonal palace lanterns with tassels, martial palisade, painterly umbrella pines & autumn maples, vista peaks, critters, and 1024px PBR/painterly textures.",
+  "generators": [
+    "tools/generate_courtyard_pbr_textures.py",
+    "tools/build_courtyard_blender_assets.py (Blender 5.3.0 headless)"
+  ],
+  "license": "Original procedural & vector-crafted Shu repository 3D/PBR assets.",
+  "assets": {
+    "bluestone_albedo.webp": {
+      "bytes": 52038,
+      "sha256": "8dc6a3658070cf672b159fd3cfc9febaa4fb90fb59ce67ee412265defd1be3b3"
+    },
+    "bluestone_normal.png": {
+      "bytes": 790092,
+      "sha256": "a7730409f57ea6ca0b89d83ba82fb5a5342162a7f843b8748ec213604f37782f"
+    },
+    "celadon_tile_albedo.webp": {
+      "bytes": 24954,
+      "sha256": "dfaa544e462ff45828c39056fc9e74ba83974ef8b024e4ea023391b5e47ca5ed"
+    },
+    "celadon_tile_normal.png": {
+      "bytes": 157069,
+      "sha256": "531be4a74d9c77d7f9c7b818d45115059d34fe0a8506bc12c93cd20bece9d6f2"
+    },
+    "cloud_relief_albedo.webp": {
+      "bytes": 13608,
+      "sha256": "df48f1c58a1c7ae29fab00d44536da5b65da4d94cea516effb1f3ea52bc37f9b"
+    },
+    "cloud_relief_normal.png": {
+      "bytes": 195788,
+      "sha256": "6801342b3b7272f49fc9e30db420f35ea66335b28d1ab9861227964c4d999618"
+    },
+    "courtyard_architecture_props.glb": {
+      "bytes": 433640,
+      "sha256": "d77a6b60837456c0c2e4cc614a9888d1679e0916b94dc916d48817008348e5b9"
+    },
+    "courtyard_botanicals.glb": {
+      "bytes": 479732,
+      "sha256": "5511ee303922d151bf80389376660ecaf5c055aeb6c9843e73f5431d53d40388"
+    },
+    "courtyard_crevices.json": {
+      "bytes": 2036,
+      "sha256": "2824a84df3f4680d0113fdc35013a327c2f8145adf8a7c026f470ce9463f000f"
+    },
+    "courtyard_roofs.glb": {
+      "bytes": 3444272,
+      "sha256": "a6c88ffe0ad3bf4e87c8a3fd157793520376a2eb2aed4d8dfa2c0c680c0861ec"
+    },
+    "courtyard_stonework.glb": {
+      "bytes": 496744,
+      "sha256": "0ad85291e2b787e7674739af7eeff7edf4901dbcbac41c60e2d098b7b7ec0f28"
+    },
+    "plaque_tingsong.webp": {
+      "bytes": 20354,
+      "sha256": "6188526f3f53af678ea9f093987251190d63343e9df2caf369d84131f1beb96c"
+    },
+    "plaque_tingsong_normal.png": {
+      "bytes": 114360,
+      "sha256": "adfef0f4f90cc4e4635091f6afa9e0c9aa18dbbf6b4ba65a66e7bd14c320f6ef"
+    },
+    "wuxia_canopy_atlas.webp": {
+      "bytes": 213406,
+      "sha256": "9e54a7121872a44bcc12f3cf1da874e12e3ab7eccf14cce1535af7dcaa53c4ef"
+    },
+    "wuxia_flora_atlas.webp": {
+      "bytes": 229846,
+      "sha256": "d7a31d1d6126bb1e272757551242876621e4b3bc7d6886c4f6bc38b4201ae263"
+    }
+  }
+}

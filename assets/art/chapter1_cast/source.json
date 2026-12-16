@@ -1,0 +1,48 @@
+{
+  "author": "Original Shu vector artwork authored locally for Chapter 1 cast",
+  "license": "Original Shu project asset derived from user-supplied docs/concepts/03-character-roster.png",
+  "reference": "docs/concepts/03-character-roster.png",
+  "reference_sha256": "267fa67dc43133794c4df914501515056e323b41a3379c56e8b4b14590e17da0",
+  "tool": "tools/render_chapter1_cast.py (Inkscape + ImageMagick WebP q=91)",
+  "sprites": [
+    {
+      "character_id": "uncle_guantao",
+      "name": "余观涛",
+      "svg": "res://assets/art/chapter1_cast/uncle_guantao.svg",
+      "svg_sha256": "fb331688ce7179c31fc1952b7f091e664bc157d2f3abc723147394c23746abef",
+      "asset": "res://assets/art/chapter1_cast/uncle_guantao.webp",
+      "sha256": "5b9064fff4225049360d08c940b9cece15c3dd783938de70579c8cf7e3bb462d",
+      "size": [
+        614,
+        1000
+      ],
+      "pose": "calm watchful standing with sheathed back sword"
+    },
+    {
+      "character_id": "disciple_xiaotang",
+      "name": "唐小棠",
+      "svg": "res://assets/art/chapter1_cast/disciple_xiaotang.svg",
+      "svg_sha256": "a2c01ee4008481b2384a415e87a783626c431dffa2710fcf68bc8ebe19eb0830",
+      "asset": "res://assets/art/chapter1_cast/disciple_xiaotang.webp",
+      "sha256": "6cc4fcc0229e465128b6e02fd208b82088d2f3b74340032497eb7fa4d03f4dba",
+      "size": [
+        584,
+        1000
+      ],
+      "pose": "cheerful grounded standing holding fresh mountain herbs"
+    },
+    {
+      "character_id": "disciple_yunzhou",
+      "name": "顾云舟",
+      "svg": "res://assets/art/chapter1_cast/disciple_yunzhou.svg",
+      "svg_sha256": "6f24b3fb450b3d34c99b21a63fa61296eacbb96642ed0bbcbb49f78d9b5d50e9",
+      "asset": "res://assets/art/chapter1_cast/disciple_yunzhou.webp",
+      "sha256": "54acb489b1f21e0eb98d042cc4a712e489e8d775d5de468a1dc5f3147e3662ab",
+      "size": [
+        448,
+        1000
+      ],
+      "pose": "composed scholar standing with half-open folding fan"
+    }
+  ]
+}

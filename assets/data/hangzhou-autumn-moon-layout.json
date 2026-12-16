@@ -1,0 +1,179 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      26,
+      813
+    ],
+    [
+      203,
+      796
+    ],
+    [
+      367,
+      806
+    ],
+    [
+      582,
+      808
+    ],
+    [
+      865,
+      804
+    ],
+    [
+      1044,
+      806
+    ],
+    [
+      1251,
+      815
+    ],
+    [
+      1452,
+      807
+    ],
+    [
+      1510,
+      799
+    ],
+    [
+      1510,
+      984
+    ],
+    [
+      26,
+      984
+    ]
+  ],
+  "spawn": [
+    596,
+    877
+  ],
+  "entries": {
+    "from_baidi": [
+      1383,
+      872
+    ],
+    "from_gushan": [
+      158,
+      876
+    ]
+  },
+  "stops": [
+    {
+      "id": "gushan",
+      "label": "向孤山的湖路",
+      "point": [
+        85,
+        877
+      ],
+      "activity": "autumn_moon_to_gushan"
+    },
+    {
+      "id": "book",
+      "label": "书棚的旧校本",
+      "point": [
+        279,
+        841
+      ],
+      "activity": "autumn_moon_compare",
+      "hide_shortcut": true
+    },
+    {
+      "id": "observation",
+      "label": "水边望月处",
+      "point": [
+        862,
+        827
+      ],
+      "activity": "autumn_moon_observe"
+    },
+    {
+      "id": "baidi",
+      "label": "向白堤的水边石路",
+      "point": [
+        1455,
+        862
+      ],
+      "activity": "autumn_moon_to_baidi"
+    }
+  ],
+  "cell_size": 16,
+  "residents": {
+    "seed": 9921,
+    "depth": [
+      738,
+      88,
+      970,
+      135
+    ],
+    "destinations": {
+      "yan_beiwen": [
+        [
+          186,
+          866
+        ],
+        [
+          424,
+          879
+        ],
+        [
+          460,
+          917
+        ]
+      ],
+      "yao_shuiti": [
+        [
+          953,
+          864
+        ],
+        [
+          1267,
+          860
+        ],
+        [
+          1300,
+          907
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "yan_beiwen",
+        "atlas": "res://assets/art/hangzhou_north_shore/yan-beiwen.png",
+        "home": [
+          304,
+          880
+        ],
+        "facing": "down",
+        "areas": [
+          "yan_beiwen"
+        ],
+        "speed": 0.83,
+        "height": 1.0,
+        "tint": "#fffaee",
+        "delay": 1.8
+      },
+      {
+        "id": "yao_shuiti",
+        "atlas": "res://assets/art/hangzhou_north_shore/yao-shuiti.png",
+        "home": [
+          1147,
+          903
+        ],
+        "facing": "down",
+        "areas": [
+          "yao_shuiti"
+        ],
+        "speed": 0.83,
+        "height": 1.0,
+        "tint": "#fffaee",
+        "delay": 2.7
+      }
+    ]
+  }
+}

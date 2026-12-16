@@ -1,0 +1,125 @@
+{
+  "scene": {
+    "hangzhou_liuhe": {
+      "label": "钱塘 · 六和塔江岸",
+      "description": "月轮山下可以听远潮贴岸。戚逐声在坡下接汛，向西可上虎跑山路。",
+      "background": "res://assets/art/hangzhou_west_ridges/liuhe.webp",
+      "accent": "#566f61",
+      "actors": [],
+      "present": [
+        "player_yanqiu",
+        "qi_zhusheng"
+      ]
+    }
+  },
+  "activities": {
+    "liuhe_post": {
+      "label": "到汛柱旁看第一道白线",
+      "description": "戚逐声指给砚秋江心一线白。它还在远处，近岸碎石已先响起来。",
+      "result": "戚逐声指给砚秋江心一线白。它还在远处，近岸碎石已先响起来。",
+      "scenes": [
+        "hangzhou_liuhe"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liuhe_post_seen": false
+        }
+      },
+      "set_flags": {
+        "liuhe_post_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liuhe_echo": {
+      "label": "退到低墙后听第二阵潮",
+      "description": "石台后听不清水碎在脚边，只余整段低声顺江走。戚逐声把短哨举给上方看，留半晌才示下一个汛点。",
+      "result": "石台后听不清水碎在脚边，只余整段低声顺江走。戚逐声把短哨举给上方看，留半晌才示下一个汛点。",
+      "scenes": [
+        "hangzhou_liuhe"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liuhe_post_seen": true,
+          "liuhe_echo_seen": false
+        }
+      },
+      "set_flags": {
+        "liuhe_echo_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liuhe_to_hupao": {
+      "label": "循山道回虎跑",
+      "description": "沿路到了虎跑梦泉。",
+      "result": "沿路到了虎跑梦泉。",
+      "scenes": [
+        "hangzhou_liuhe"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_hupao",
+      "target_entry": "from_liuhe"
+    },
+    "liuhe_to_jade_emperor": {
+      "label": "沿江坡上玉皇山",
+      "description": "沿路到了玉皇飞云。",
+      "result": "沿路到了玉皇飞云。",
+      "scenes": [
+        "hangzhou_liuhe"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_jade_emperor",
+      "target_entry": "from_liuhe"
+    }
+  },
+  "initial_flags": {
+    "liuhe_post_seen": false,
+    "liuhe_echo_seen": false
+  },
+  "characters": {
+    "qi_zhusheng": {
+      "name": "戚逐声",
+      "role": "江岸传汛哨手",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "qi_zhusheng": {
+      "name": "戚逐声",
+      "role": "江岸传汛哨手",
+      "background": "年轻时把远舟的梆子听成催岸的汛哨，后来每回都先等山崖回声折过来。",
+      "opening_line": "再等一声。远舟会停，石壁不会。"
+    }
+  }
+}

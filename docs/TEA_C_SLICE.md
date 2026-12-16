@@ -2,7 +2,7 @@
 
 状态：用户验收通过（2026-10-05，本 chat「验收通过」）；正式 A/B 0.1.4 基线 35acdc0。本轮不提交、推送或发布。
 
-- 来源：历史 story/sub/tea/README.md 阶段 C，字节不改；核实 jggagi/sub HEAD 50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5，入口 tea/full-chain.json。仅 C 的两件源内容保存为带来源哈希的 assets/data/tea-c-source.json 运行快照，无新增或迁移剧情稿。
+- 来源：历史 story/sub/tea/README.md 阶段 C，字节不改；核实 独立支线归档位置 HEAD 50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5，入口 tea/full-chain.json。仅 C 的两件源内容保存为带来源哈希的 assets/data/tea-c-source.json 运行快照，无新增或迁移剧情稿。
 - 流程：接受委托 → 剑坪两杯 2/2 → 场景旧院入口 → 生活痕迹 → 账册迁居年份／其后第十一年 → 首次推翻早死传闻。账册以生活痕迹为前置；冬衣、药罐、修窗是原稿物件的短 UI 拆分，无后期诊录。
 - 规则：查看、读账与场景切换免费且不推进养成时间；原精力、修为、师傅、修补／询问、歇息数值不改。歇息与剑坪／旧院往返在支线内保持已读进度；场景切换更新宿主会话以拒绝旧回调。A/B 阶段、C 阶段与整条终点分离；C 不置终点旗标。
 - 交互：复用 InteractiveSceneObject → SceneObjectPopover → 被动札记；生活物件直接查看，账册锚定浮层展示源日期与正文，无底部确认、右侧菜单、奖励或新框架。

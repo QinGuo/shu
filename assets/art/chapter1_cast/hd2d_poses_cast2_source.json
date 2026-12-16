@@ -1,0 +1,804 @@
+{
+  "purpose": "Full 7-pose articulated HD-2D combat atlases for 9 fighters across 3 WebGL-safe atlases (3584x1632 each).",
+  "generator": "tools/render_hd2d_cast2_poses.py",
+  "license": "Original Shu repository character artwork + C1 split-limb skeletal mesh articulation, painterly dorsal quilting & Song-ink SVG weapon trails.",
+  "cell_size": [
+    512,
+    544
+  ],
+  "region_height": 526,
+  "foot_y_in_cell": 524,
+  "spine_x_in_cell": 256,
+  "body_px": 430.0,
+  "sheets": {
+    "hd2d_poses_allies.webp": {
+      "purpose": "7-pose articulated HD-2D combat atlases for Tang Xiaotang, Gu Yunzhou, and Master Yu Guantao.",
+      "sheet_size": [
+        3584,
+        1632
+      ],
+      "bytes": 759070,
+      "sha256": "9d9926047f8d0007c00640dd4a239e8bb97672768e7815e35d607aa0cb639470",
+      "poses": {
+        "xiaotang_windup": {
+          "row": 0,
+          "col": 0,
+          "region": [
+            0,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "xiaotang_strike_a": {
+          "row": 0,
+          "col": 1,
+          "region": [
+            512,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "xiaotang_strike_b": {
+          "row": 0,
+          "col": 2,
+          "region": [
+            1024,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "xiaotang_finisher": {
+          "row": 0,
+          "col": 3,
+          "region": [
+            1536,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "xiaotang_turn_back": {
+          "row": 0,
+          "col": 4,
+          "region": [
+            2048,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "xiaotang_guard_brace": {
+          "row": 0,
+          "col": 5,
+          "region": [
+            2560,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "xiaotang_hit_recoil": {
+          "row": 0,
+          "col": 6,
+          "region": [
+            3072,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "yunzhou_windup": {
+          "row": 1,
+          "col": 0,
+          "region": [
+            0,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "yunzhou_strike_a": {
+          "row": 1,
+          "col": 1,
+          "region": [
+            512,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "yunzhou_strike_b": {
+          "row": 1,
+          "col": 2,
+          "region": [
+            1024,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "yunzhou_finisher": {
+          "row": 1,
+          "col": 3,
+          "region": [
+            1536,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "yunzhou_turn_back": {
+          "row": 1,
+          "col": 4,
+          "region": [
+            2048,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "yunzhou_guard_brace": {
+          "row": 1,
+          "col": 5,
+          "region": [
+            2560,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "yunzhou_hit_recoil": {
+          "row": 1,
+          "col": 6,
+          "region": [
+            3072,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": 1.0
+        },
+        "guantao_windup": {
+          "row": 2,
+          "col": 0,
+          "region": [
+            0,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "guantao_strike_a": {
+          "row": 2,
+          "col": 1,
+          "region": [
+            512,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "guantao_strike_b": {
+          "row": 2,
+          "col": 2,
+          "region": [
+            1024,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "guantao_finisher": {
+          "row": 2,
+          "col": 3,
+          "region": [
+            1536,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "guantao_turn_back": {
+          "row": 2,
+          "col": 4,
+          "region": [
+            2048,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "guantao_guard_brace": {
+          "row": 2,
+          "col": 5,
+          "region": [
+            2560,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "guantao_hit_recoil": {
+          "row": 2,
+          "col": 6,
+          "region": [
+            3072,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        }
+      }
+    },
+    "hd2d_poses_rivals.webp": {
+      "purpose": "7-pose articulated HD-2D combat atlases for Lu Chenzhou, Xie Qingqiu, and Xihu Swordsman.",
+      "sheet_size": [
+        3584,
+        1632
+      ],
+      "bytes": 751402,
+      "sha256": "f47c704f75d6894fd1f1145bd68b3d725188236a4daa3c0a301de368aae16584",
+      "poses": {
+        "lu_chenzhou_windup": {
+          "row": 0,
+          "col": 0,
+          "region": [
+            0,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "lu_chenzhou_strike_a": {
+          "row": 0,
+          "col": 1,
+          "region": [
+            512,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "lu_chenzhou_strike_b": {
+          "row": 0,
+          "col": 2,
+          "region": [
+            1024,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "lu_chenzhou_finisher": {
+          "row": 0,
+          "col": 3,
+          "region": [
+            1536,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "lu_chenzhou_turn_back": {
+          "row": 0,
+          "col": 4,
+          "region": [
+            2048,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "lu_chenzhou_guard_brace": {
+          "row": 0,
+          "col": 5,
+          "region": [
+            2560,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "lu_chenzhou_hit_recoil": {
+          "row": 0,
+          "col": 6,
+          "region": [
+            3072,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xie_qingqiu_windup": {
+          "row": 1,
+          "col": 0,
+          "region": [
+            0,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xie_qingqiu_strike_a": {
+          "row": 1,
+          "col": 1,
+          "region": [
+            512,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xie_qingqiu_strike_b": {
+          "row": 1,
+          "col": 2,
+          "region": [
+            1024,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xie_qingqiu_finisher": {
+          "row": 1,
+          "col": 3,
+          "region": [
+            1536,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xie_qingqiu_turn_back": {
+          "row": 1,
+          "col": 4,
+          "region": [
+            2048,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xie_qingqiu_guard_brace": {
+          "row": 1,
+          "col": 5,
+          "region": [
+            2560,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xie_qingqiu_hit_recoil": {
+          "row": 1,
+          "col": 6,
+          "region": [
+            3072,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xihu_sword_windup": {
+          "row": 2,
+          "col": 0,
+          "region": [
+            0,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xihu_sword_strike_a": {
+          "row": 2,
+          "col": 1,
+          "region": [
+            512,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xihu_sword_strike_b": {
+          "row": 2,
+          "col": 2,
+          "region": [
+            1024,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xihu_sword_finisher": {
+          "row": 2,
+          "col": 3,
+          "region": [
+            1536,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xihu_sword_turn_back": {
+          "row": 2,
+          "col": 4,
+          "region": [
+            2048,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xihu_sword_guard_brace": {
+          "row": 2,
+          "col": 5,
+          "region": [
+            2560,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "xihu_sword_hit_recoil": {
+          "row": 2,
+          "col": 6,
+          "region": [
+            3072,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        }
+      }
+    },
+    "hd2d_poses_bosses.webp": {
+      "purpose": "7-pose articulated HD-2D combat atlases for Boss Xuanxiao, Boss Cangyuan, and Jinjiang Archer.",
+      "sheet_size": [
+        3584,
+        1632
+      ],
+      "bytes": 1016788,
+      "sha256": "dfcc24afd97c26b79c1b9a20179f1045fc1c4220052a1860e663ad673aef52bd",
+      "poses": {
+        "boss_xuanxiao_windup": {
+          "row": 0,
+          "col": 0,
+          "region": [
+            0,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_xuanxiao_strike_a": {
+          "row": 0,
+          "col": 1,
+          "region": [
+            512,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_xuanxiao_strike_b": {
+          "row": 0,
+          "col": 2,
+          "region": [
+            1024,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_xuanxiao_finisher": {
+          "row": 0,
+          "col": 3,
+          "region": [
+            1536,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_xuanxiao_turn_back": {
+          "row": 0,
+          "col": 4,
+          "region": [
+            2048,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_xuanxiao_guard_brace": {
+          "row": 0,
+          "col": 5,
+          "region": [
+            2560,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_xuanxiao_hit_recoil": {
+          "row": 0,
+          "col": 6,
+          "region": [
+            3072,
+            0,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_cangyuan_windup": {
+          "row": 1,
+          "col": 0,
+          "region": [
+            0,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_cangyuan_strike_a": {
+          "row": 1,
+          "col": 1,
+          "region": [
+            512,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_cangyuan_strike_b": {
+          "row": 1,
+          "col": 2,
+          "region": [
+            1024,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_cangyuan_finisher": {
+          "row": 1,
+          "col": 3,
+          "region": [
+            1536,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_cangyuan_turn_back": {
+          "row": 1,
+          "col": 4,
+          "region": [
+            2048,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_cangyuan_guard_brace": {
+          "row": 1,
+          "col": 5,
+          "region": [
+            2560,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "boss_cangyuan_hit_recoil": {
+          "row": 1,
+          "col": 6,
+          "region": [
+            3072,
+            544,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "jinjiang_archer_windup": {
+          "row": 2,
+          "col": 0,
+          "region": [
+            0,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "jinjiang_archer_strike_a": {
+          "row": 2,
+          "col": 1,
+          "region": [
+            512,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "jinjiang_archer_strike_b": {
+          "row": 2,
+          "col": 2,
+          "region": [
+            1024,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "jinjiang_archer_finisher": {
+          "row": 2,
+          "col": 3,
+          "region": [
+            1536,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "jinjiang_archer_turn_back": {
+          "row": 2,
+          "col": 4,
+          "region": [
+            2048,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "jinjiang_archer_guard_brace": {
+          "row": 2,
+          "col": 5,
+          "region": [
+            2560,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        },
+        "jinjiang_archer_hit_recoil": {
+          "row": 2,
+          "col": 6,
+          "region": [
+            3072,
+            1088,
+            512,
+            526
+          ],
+          "body_px": 430.0,
+          "natural_facing": -1.0
+        }
+      }
+    }
+  }
+}

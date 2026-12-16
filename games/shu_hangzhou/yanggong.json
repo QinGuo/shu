@@ -1,0 +1,366 @@
+{
+  "scene": {
+    "hangzhou_yanggong": {
+      "label": "临安 · 湖西堤路",
+      "description": "湖西石径沿芦岸伸开，前头石亭听得见风。堤尽头有一座临湖小园。",
+      "background": "res://assets/art/hangzhou_yanggong/west-bank.webp",
+      "accent": "#586b5e",
+      "present": [
+        "player_yanqiu",
+        "gao_anpu"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "gao_anpu": {
+      "name": "高岸蒲",
+      "role": "湖西编芦人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "gao_anpu": {
+      "name": "高岸蒲",
+      "role": "湖西编芦人",
+      "background": "幼时随舅父下湖割芦，风大时只许他捡散篙。如今给两岸篷船补遮风帘，沿路收下被浪送回岸的芦茎。",
+      "opening_line": "站远些看。水纹朝一头走，芦梢有时偏往另一头。"
+    }
+  },
+  "activities": {
+    "yanggong_read_wind": {
+      "label": "石亭辨风",
+      "description": "到石亭旁比较芦梢和水纹。",
+      "result": "到石亭旁比较芦梢和水纹。",
+      "scenes": [
+        "hangzhou_yanggong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "yanggong_wind"
+    },
+    "yanggong_wind_reeds": {
+      "label": "记芦梢",
+      "description": "先看近岸的芦梢。",
+      "result": "石亭背风，脚边芦叶几乎没动。挑一株探出岸的高芦看，细梢一直往园墙那头点。",
+      "scenes": [
+        "hangzhou_yanggong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "yanggong_wind_water": {
+      "label": "记湖纹",
+      "description": "先看湖上的水纹。",
+      "result": "远处成排的细纹先亮在敞水上，进亭脚下的回湾就散开。砚秋记下水纹在两处的样子。",
+      "scenes": [
+        "hangzhou_yanggong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "yanggong_enter_garden": {
+      "label": "进临湖园",
+      "description": "从白墙小门进园。",
+      "result": "从白墙小门进园。",
+      "scenes": [
+        "hangzhou_yanggong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_guozhuang",
+      "target_entry": "west_gate"
+    },
+    "yanggong_return_huagang": {
+      "label": "回花港",
+      "description": "沿湖西堤路返回花港。",
+      "result": "沿湖西堤路返回花港。",
+      "scenes": [
+        "hangzhou_yanggong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_huagang",
+      "target_entry": "west_bank"
+    },
+    "yanggong_rough_reeds": {
+      "label": "察三根试芦",
+      "description": "高岸蒲在石亭外疏插三根芦。最细的先贴着石坎倒下。粗的一根发硬，掰不圆，就在这一阵斜风里少弯了一截。",
+      "result": "高岸蒲在石亭外疏插三根芦。最细的先贴着石坎倒下。粗的一根发硬，掰不圆，就在这一阵斜风里少弯了一截。",
+      "scenes": [
+        "hangzhou_yanggong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yanggong_rough_reeds_seen": false
+        }
+      },
+      "set_flags": {
+        "yanggong_rough_reeds_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "yanggong_reed_shelter": {
+      "label": "看粗芦遮细梢",
+      "description": "砚秋把粗芦往外让半尺，后面两枝细芦才直了一点。高岸蒲想起园窗下留着父亲当年疏插的小眼。",
+      "result": "砚秋把粗芦往外让半尺，后面两枝细芦才直了一点。高岸蒲想起园窗下留着父亲当年疏插的小眼。",
+      "scenes": [
+        "hangzhou_yanggong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yanggong_rough_reeds_seen": true,
+          "yanggong_reed_shelter_seen": false
+        }
+      },
+      "set_flags": {
+        "yanggong_reed_shelter_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "yanggong_gao_talk": {
+      "label": "和高岸蒲商量",
+      "description": "雨前收芦",
+      "result": "雨前收芦",
+      "scenes": [
+        "hangzhou_yanggong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yanggong_reed_shelter_seen": true,
+          "yanggong_gao_carry": false,
+          "yanggong_gao_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "yanggong_gao_story",
+      "character": "gao_anpu"
+    },
+    "yanggong_gao_choose_shore": {
+      "label": "分给湖边人试遮风屏",
+      "description": "砚秋分开粗芦，亭后留了半捆给撑船人。湖边的人系起一面能放倒的屏，开始各收一点粗料。",
+      "result": "砚秋分开粗芦，亭后留了半捆给撑船人。湖边的人系起一面能放倒的屏，开始各收一点粗料。",
+      "scenes": [
+        "hangzhou_yanggong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yanggong_reed_shelter_seen": true,
+          "yanggong_gao_carry": false,
+          "yanggong_gao_done": false
+        }
+      },
+      "set_flags": {
+        "yanggong_gao_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "yanggong_gao_choose_garden": {
+      "label": "留一截给亭子，送余芦进园",
+      "description": "高岸蒲分出留在石亭的几根，把余芦扎在粗布里交给砚秋。沿白墙小门去郭庄，向窗栏交给沈晴画。",
+      "result": "高岸蒲分出留在石亭的几根，把余芦扎在粗布里交给砚秋。沿白墙小门去郭庄，向窗栏交给沈晴画。",
+      "scenes": [
+        "hangzhou_yanggong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yanggong_reed_shelter_seen": true,
+          "yanggong_gao_carry": false,
+          "yanggong_gao_done": false
+        }
+      },
+      "set_flags": {
+        "yanggong_gao_carry": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "events": {
+    "yanggong_wind": {
+      "title": "石亭辨风",
+      "start": "watch",
+      "nodes": {
+        "watch": {
+          "type": "choice",
+          "speaker": "gao_anpu",
+          "text": "亭后平静，石外吹得紧。想知道风从哪边来，你先看哪一处？",
+          "options": [
+            {
+              "id": "reeds",
+              "label": "看芦梢",
+              "action": "yanggong_wind_reeds",
+              "next": "reeds_end",
+              "conditions": {}
+            },
+            {
+              "id": "water",
+              "label": "看湖纹",
+              "action": "yanggong_wind_water",
+              "next": "water_end",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "沿堤走",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "reeds_end": {
+          "type": "end",
+          "text": "高岸蒲把一根高芦指给砚秋看。风再一过，细梢果然向园墙那头轻点。"
+        },
+        "water_end": {
+          "type": "end",
+          "text": "高岸蒲指向敞水。细浪一排排亮起，进了石亭下面的回湾，便各走各的。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "砚秋听过一阵风，继续沿石路走。"
+        }
+      }
+    },
+    "yanggong_gao_story": {
+      "title": "高岸蒲 · 雨前收芦",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "gao_anpu",
+          "text": "父亲说别挑长短，我都替他拣了细的。方才粗枝帮细芦挡了风。我想叫临湖的人都试试，又记着沈晴画的窗。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "gao_anpu",
+          "text": "这一捆只够支两段。全递给岸边，雨前就能绑好。要留给园里，我们得把粗的先安在旧窗脚下。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "gao_anpu",
+          "text": "风再转一回就要落雨。是就地分给岸上的人，还是留一截给石亭，余下的送到窗边？",
+          "options": [
+            {
+              "id": "shore",
+              "label": "分给湖边人试遮风屏",
+              "action": "yanggong_gao_choose_shore",
+              "next": "shore",
+              "conditions": {}
+            },
+            {
+              "id": "garden",
+              "label": "留一截给亭子，送余芦进园",
+              "action": "yanggong_gao_choose_garden",
+              "next": "garden",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "shore": {
+          "type": "end",
+          "text": "这次我把细的也还给父亲那张旧篓。两样都管用。"
+        },
+        "garden": {
+          "type": "end",
+          "text": "园窗下还有原来几个眼。你提着捆头，别让泥沾根。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "我先把这一捆系紧。你从亭脚回来就能找见。"
+        }
+      }
+    }
+  },
+  "initial_flags": {
+    "yanggong_gao_done": false,
+    "yanggong_rough_reeds_seen": false,
+    "yanggong_reed_shelter_seen": false,
+    "yanggong_gao_carry": false
+  }
+}

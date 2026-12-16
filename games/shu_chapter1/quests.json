@@ -1,0 +1,173 @@
+{
+  "tea": {
+    "title": "归剑问天",
+    "completed_title": "两盏茶",
+    "boundary_text": "支线进行中：可在问天峰稍歇或往返剑坪与旧院，两盏茶添满后返回听雨廊。",
+    "active_flag": "tea_active",
+    "complete_flag": "tea_quest_complete",
+    "scenes": [
+      "tea.sword_terrace",
+      "tea.old_courtyard"
+    ],
+    "return_scene": "tingyu_corridor",
+    "rest_action": "tea_rest",
+    "return_action": "tea_return",
+    "actions": [
+      "tea_accept",
+      "tea_rest",
+      "tea_return",
+      "tea_go_courtyard",
+      "tea_revisit_terrace",
+      "tea_open_medical",
+      "tea_open_letter",
+      "tea_open_memory",
+      "tea_open_records",
+      "tea_open_last_day",
+      "tea_open_notice",
+      "tea_open_ending",
+      "tea_first_repair",
+      "tea_first_ask",
+      "tea_second_ask",
+      "tea_fill_first",
+      "tea_fill_second",
+      "tea_inspect_cup_first",
+      "tea_inspect_cup_second",
+      "tea_inspect_ending_cup_first",
+      "tea_inspect_ending_cup_second",
+      "tea_inspect_household",
+      "tea_inspect_coats",
+      "tea_inspect_medicine_pot",
+      "tea_inspect_window",
+      "tea_inspect_ledger",
+      "tea_inspect_medical_early",
+      "tea_inspect_medical_habits",
+      "tea_inspect_cabinet",
+      "tea_inspect_letter",
+      "tea_inspect_memory",
+      "tea_inspect_record_early",
+      "tea_inspect_record_late",
+      "tea_inspect_record_last",
+      "tea_inspect_last_day",
+      "tea_inspect_notice_death",
+      "tea_inspect_notice_cups"
+    ],
+    "stages": [
+      {
+        "id": "cups_first",
+        "label": "旧剑坪 · 查验双杯",
+        "complete_flag": "tea_stage_cups_first_done",
+        "requires": {
+          "flags": {
+            "tea_cup_first_seen": true,
+            "tea_cup_second_seen": true
+          }
+        },
+        "terminal": false
+      },
+      {
+        "id": "late_dates",
+        "label": "问天峰旧院 · 查验日常与账册",
+        "complete_flag": "tea_stage_late_dates_done",
+        "requires": {
+          "flags": {
+            "tea_household_seen": true,
+            "tea_ledger_seen": true,
+            "tea_opened_medical": true
+          }
+        },
+        "terminal": false
+      },
+      {
+        "id": "medical",
+        "label": "药匣中的旧页",
+        "complete_flag": "tea_stage_medical_done",
+        "requires": {
+          "flags": {
+            "tea_medical_early_seen": true,
+            "tea_medical_habits_seen": true,
+            "tea_opened_letter": true
+          }
+        },
+        "terminal": false
+      },
+      {
+        "id": "letter",
+        "label": "柜中旧信",
+        "complete_flag": "tea_stage_letter_done",
+        "requires": {
+          "flags": {
+            "tea_cabinet_seen": true,
+            "tea_letter_seen": true,
+            "tea_opened_memory": true
+          }
+        },
+        "terminal": false
+      },
+      {
+        "id": "memory",
+        "label": "旧页中的片刻",
+        "complete_flag": "tea_stage_memory_done",
+        "requires": {
+          "flags": {
+            "tea_memory_seen": true,
+            "tea_opened_records": true
+          }
+        },
+        "terminal": false
+      },
+      {
+        "id": "records",
+        "label": "几册旧记",
+        "complete_flag": "tea_stage_records_done",
+        "requires": {
+          "flags": {
+            "tea_record_early_seen": true,
+            "tea_record_late_seen": true,
+            "tea_record_last_seen": true,
+            "tea_opened_last_day": true
+          }
+        },
+        "terminal": false
+      },
+      {
+        "id": "last_day",
+        "label": "末页",
+        "complete_flag": "tea_stage_last_day_done",
+        "requires": {
+          "flags": {
+            "tea_last_day_seen": true,
+            "tea_opened_notice": true
+          }
+        },
+        "terminal": false
+      },
+      {
+        "id": "official_notice",
+        "label": "山门旧档",
+        "complete_flag": "tea_stage_official_notice_done",
+        "requires": {
+          "flags": {
+            "tea_notice_death_seen": true,
+            "tea_notice_cups_seen": true,
+            "tea_opened_ending": true
+          }
+        },
+        "terminal": false
+      },
+      {
+        "id": "cups_return",
+        "label": "回到剑坪 · 静默添茶",
+        "complete_flag": "tea_stage_cups_return_done",
+        "requires": {
+          "flags": {
+            "tea_ending_cup_first_seen": true,
+            "tea_ending_cup_second_seen": true,
+            "tea_cup_first_filled": true,
+            "tea_cup_second_filled": true
+          }
+        },
+        "terminal": true
+      }
+    ]
+  }
+}

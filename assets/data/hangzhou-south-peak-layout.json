@@ -1,0 +1,109 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      736
+    ],
+    [
+      224,
+      709
+    ],
+    [
+      508,
+      712
+    ],
+    [
+      704,
+      727
+    ],
+    [
+      906,
+      717
+    ],
+    [
+      1192,
+      707
+    ],
+    [
+      1508,
+      717
+    ],
+    [
+      1508,
+      978
+    ],
+    [
+      24,
+      978
+    ]
+  ],
+  "cell_size": 12,
+  "spawn": [
+    598,
+    837
+  ],
+  "entries": {
+    "from_feilai": [
+      170,
+      857
+    ],
+    "from_longjing": [
+      1367,
+      841
+    ]
+  },
+  "stops": [
+    {
+      "id": "south_peak_cairn",
+      "label": "在垒石处寻北峰",
+      "point": [
+        382,
+        752
+      ],
+      "activity": "south_peak_cairn"
+    },
+    {
+      "id": "south_peak_ridge",
+      "label": "移到孤松外看湖",
+      "point": [
+        1121,
+        771
+      ],
+      "activity": "south_peak_ridge"
+    },
+    {
+      "id": "exit_feilai",
+      "label": "沿山脊回飞来峰",
+      "point": [
+        102,
+        838
+      ],
+      "activity": "south_peak_to_feilai"
+    },
+    {
+      "id": "exit_longjing",
+      "label": "下山去龙井",
+      "point": [
+        1430,
+        819
+      ],
+      "activity": "south_peak_to_longjing"
+    }
+  ],
+  "residents": {
+    "seed": 6464,
+    "depth": [
+      724,
+      91,
+      975,
+      136
+    ],
+    "destinations": {},
+    "people": []
+  },
+  "look_up_at_y": 748
+}

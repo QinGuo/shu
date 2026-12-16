@@ -1,0 +1,146 @@
+{
+  "activities": {
+    "lake_pavilion_rope": {
+      "label": "到近岸测桩看红结在哪一段",
+      "description": "吕停舟提起湿绳。绳上的两只红结一深一浅，方才露出湖面的地方仍是凉的。",
+      "result": "吕停舟提起湿绳。绳上的两只红结一深一浅，方才露出湖面的地方仍是凉的。",
+      "scenes": [
+        "hangzhou_lake_pavilion"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lake_pavilion_rope_seen": false
+        }
+      },
+      "set_flags": {
+        "lake_pavilion_rope_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "lake_pavilion_shore": {
+      "label": "绕开歇棚往石沿认北岸",
+      "description": "越过低檐，先看见长堤，后看见城岸的浅树。砚秋认出两处方向，再回船时不用等人指北。",
+      "result": "越过低檐，先看见长堤，后看见城岸的浅树。砚秋认出两处方向，再回船时不用等人指北。",
+      "scenes": [
+        "hangzhou_lake_pavilion"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lake_pavilion_rope_seen": true,
+          "lake_pavilion_shore_seen": false
+        }
+      },
+      "set_flags": {
+        "lake_pavilion_shore_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "lake_pavilion_to_lake_street": {
+      "label": "搭舟回涌金门湖埠",
+      "description": "船靠到涌金门湖埠。",
+      "result": "船靠到涌金门湖埠。",
+      "scenes": [
+        "hangzhou_lake_pavilion"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lake_street",
+      "target_entry": "from_lake_pavilion"
+    },
+    "lake_pavilion_to_ruan_islet": {
+      "label": "搭小舟去菱洲浅泊",
+      "description": "船靠到阮墩环碧。",
+      "result": "船靠到阮墩环碧。",
+      "scenes": [
+        "hangzhou_lake_pavilion"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_ruan_islet",
+      "target_entry": "from_lake_pavilion"
+    },
+    "lake_pavilion_to_three_pools": {
+      "label": "下南阶搭夜舟去三潭",
+      "description": "船靠到三潭印月。",
+      "result": "船靠到三潭印月。",
+      "scenes": [
+        "hangzhou_lake_pavilion"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_three_pools",
+      "target_entry": "from_lake_pavilion"
+    }
+  },
+  "scene": {
+    "hangzhou_lake_pavilion": {
+      "label": "西湖 · 湖心歇泊",
+      "description": "湖心有简木歇棚和一段靠船石阶。吕停舟在测桩边收绳，石沿可向北岸辨方向。",
+      "background": "res://assets/art/hangzhou_lake_crossings/lake_pavilion.webp",
+      "accent": "#546c72",
+      "present": [
+        "player_yanqiu",
+        "lv_tingzhou"
+      ],
+      "actors": []
+    }
+  },
+  "resident_profiles": {
+    "lv_tingzhou": {
+      "name": "吕停舟",
+      "role": "湖心歇桨人",
+      "background": "小船多排在他身后，他留两处桩给撑不到岸的新人。喜欢记游人下船时数了几步。",
+      "opening_line": "先把松绳交到脚稳的人手里。"
+    }
+  },
+  "characters": {
+    "lv_tingzhou": {
+      "name": "吕停舟",
+      "role": "湖心歇桨人",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "lake_pavilion_rope_seen": false,
+    "lake_pavilion_shore_seen": false
+  }
+}

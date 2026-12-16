@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1000" viewBox="0 0 840 1000">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe0c4"/>
+      <stop offset="100%" stop-color="#f0c8a4"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#6b4b38"/>
+      <stop offset="60%" stop-color="#4e3528"/>
+      <stop offset="100%" stop-color="#3a261c"/>
+    </linearGradient>
+    <linearGradient id="tunic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5efdf"/>
+      <stop offset="100%" stop-color="#dfd5be"/>
+    </linearGradient>
+    <linearGradient id="sage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87ab7a"/>
+      <stop offset="100%" stop-color="#5d8255"/>
+    </linearGradient>
+    <linearGradient id="redCord" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9604d"/>
+      <stop offset="100%" stop-color="#963f32"/>
+    </linearGradient>
+    <linearGradient id="pouch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b98a5a"/>
+      <stop offset="100%" stop-color="#875d39"/>
+    </linearGradient>
+    <linearGradient id="boot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6e4d39"/>
+      <stop offset="100%" stop-color="#463022"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back hair twin tails -->
+  <g stroke="#342219" stroke-width="6" stroke-linejoin="round">
+    <path d="M250 250 Q188 338 228 452 Q272 418 292 355 Z" fill="url(#hair)"/>
+    <path d="M584 250 Q646 338 606 452 Q562 418 542 355 Z" fill="url(#hair)"/>
+  </g>
+
+  <!-- Boots planted neatly on ground line y=948 -->
+  <g stroke="#332218" stroke-width="6" stroke-linejoin="round">
+    <path d="M342 820 L336 922 Q332 948 362 948 L402 948 Q414 946 410 924 L402 820 Z" fill="url(#boot)"/>
+    <path d="M446 820 L438 924 Q434 946 448 948 L492 948 Q518 948 510 922 L500 820 Z" fill="url(#boot)"/>
+    <path d="M338 890 Q372 898 406 890 M440 890 Q474 898 506 890" fill="none" stroke="#c89e6b" stroke-width="5"/>
+  </g>
+
+  <!-- Layered sage-green & cream skirt -->
+  <g stroke="#313d2e" stroke-width="6" stroke-linejoin="round">
+    <path d="M312 630 L264 826 Q420 868 576 826 L528 630 Z" fill="url(#tunic)"/>
+    <path d="M322 622 L288 804 Q420 842 552 804 L518 622 Z" fill="url(#sage)"/>
+    <path d="M378 635 L364 818 Q420 834 476 818 L462 635 Z" fill="#efe7d3"/>
+    <path d="M300 784 Q420 820 540 784" fill="none" stroke="#d9e4c5" stroke-width="4" opacity="0.8"/>
+  </g>
+
+  <!-- Upper tunic & lively arms -->
+  <g stroke="#3b3328" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Left arm gesturing happily -->
+    <path d="M510 510 Q592 528 618 594 L568 626 Q532 586 502 566 Z" fill="url(#tunic)"/>
+    <path d="M568 626 Q596 610 618 594" fill="none" stroke="#6f9466" stroke-width="7"/>
+    <ellipse cx="604" cy="614" rx="22" ry="19" fill="url(#skin)" stroke="#6c4d3b" stroke-width="4"/>
+
+    <!-- Core off-white tunic -->
+    <path d="M328 502 Q420 474 512 502 L526 648 Q420 668 314 648 Z" fill="url(#tunic)"/>
+    <!-- Crossed green collar -->
+    <path d="M358 492 L420 572 L482 492 L502 502 L420 598 L338 502 Z" fill="url(#sage)"/>
+
+    <!-- Waist sash + red bow -->
+    <path d="M320 612 Q420 634 520 612 L526 646 Q420 666 314 646 Z" fill="#63875a"/>
+    <path d="M396 634 Q376 672 384 714 M444 634 Q464 672 456 714" fill="none" stroke="url(#redCord)" stroke-width="9"/>
+    <circle cx="420" cy="634" r="14" fill="url(#redCord)"/>
+
+    <!-- Woven herb satchel at hip -->
+    <path d="M356 504 L496 668" fill="none" stroke="#7d5434" stroke-width="11"/>
+    <rect x="462" y="652" width="96" height="84" rx="18" fill="url(#pouch)" stroke="#4d3320" stroke-width="5"/>
+    <path d="M466 686 Q510 704 554 686" fill="none" stroke="#4d3320" stroke-width="5"/>
+    <path d="M482 652 Q494 614 512 634 Q526 608 538 652" fill="#679658" stroke="#36542e" stroke-width="4"/>
+
+    <!-- Right arm raised holding fresh mountain herb sprig -->
+    <path d="M332 508 Q242 504 220 442 L268 416 Q296 456 346 480 Z" fill="url(#tunic)"/>
+    <path d="M220 442 Q244 428 268 416" fill="none" stroke="#6f9466" stroke-width="7"/>
+    <!-- Hand -->
+    <ellipse cx="236" cy="422" rx="22" ry="20" fill="url(#skin)" stroke="#6c4d3b" stroke-width="4"/>
+    <!-- Fresh mountain herb sprig -->
+    <g stroke="#2f4f28" stroke-width="4">
+      <path d="M236 420 Q208 365 190 310" fill="none" stroke="#4e7a3f" stroke-width="7"/>
+      <ellipse cx="192" cy="342" rx="24" ry="12" transform="rotate(-32 192 342)" fill="#77ad5d"/>
+      <ellipse cx="222" cy="364" rx="22" ry="11" transform="rotate(26 222 364)" fill="#89bd6e"/>
+      <ellipse cx="176" cy="316" rx="20" ry="10" transform="rotate(-55 176 316)" fill="#6a9e52"/>
+      <circle cx="190" cy="300" r="10" fill="#f2d26b"/>
+      <circle cx="174" cy="314" r="7" fill="#f7e396"/>
+      <circle cx="206" cy="312" r="7" fill="#f7e396"/>
+    </g>
+  </g>
+
+  <!-- Neck & Head -->
+  <path d="M396 462 L396 502 Q420 514 444 502 L444 462 Z" fill="#ecc49d" stroke="#593f2e" stroke-width="4"/>
+
+  <!-- Ears -->
+  <ellipse cx="282" cy="344" rx="21" ry="27" fill="url(#skin)" stroke="#593f2e" stroke-width="5"/>
+  <ellipse cx="558" cy="344" rx="21" ry="27" fill="url(#skin)" stroke="#593f2e" stroke-width="5"/>
+
+  <!-- Cheerful chibi face -->
+  <path d="M284 300 Q282 178 420 176 Q558 178 556 300 Q558 430 486 468 Q420 492 354 468 Q282 430 284 300 Z"
+        fill="url(#skin)" stroke="#4f3729" stroke-width="6"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="326" cy="382" rx="28" ry="14" fill="#e28b78" opacity="0.42"/>
+  <ellipse cx="514" cy="382" rx="28" ry="14" fill="#e28b78" opacity="0.42"/>
+
+  <!-- Happy curved smiling eyes -->
+  <path d="M326 346 Q356 314 388 346" fill="none" stroke="#3a281e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M452 346 Q484 314 514 346" fill="none" stroke="#3a281e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M332 308 Q356 296 382 306 M458 306 Q484 296 508 308" fill="none" stroke="#4f3526" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Bright open smile -->
+  <path d="M392 396 Q420 426 448 396 Q420 404 392 396 Z" fill="#d47264" stroke="#5c3329" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Twin high buns with red cords & tiny golden flowers -->
+  <g stroke="#342219" stroke-width="6" stroke-linejoin="round">
+    <circle cx="282" cy="186" r="56" fill="url(#hair)"/>
+    <circle cx="558" cy="186" r="56" fill="url(#hair)"/>
+    <!-- Red hair ribbons -->
+    <path d="M242 222 Q284 202 322 222" fill="none" stroke="url(#redCord)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M518 222 Q556 202 598 222" fill="none" stroke="url(#redCord)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M248 228 Q218 274 204 314 M592 228 Q622 274 636 314" fill="none" stroke="url(#redCord)" stroke-width="9" stroke-linecap="round"/>
+    <!-- Floral hairpins -->
+    <circle cx="312" cy="202" r="14" fill="#f3d478" stroke="#6b4e24" stroke-width="4"/>
+    <circle cx="528" cy="202" r="14" fill="#f3d478" stroke="#6b4e24" stroke-width="4"/>
+
+    <!-- Main hair & soft bangs -->
+    <path d="M270 326 Q258 206 340 164 Q420 132 500 164 Q582 206 570 326
+             Q548 286 526 248 Q492 296 462 248 Q428 302 394 248 Q358 296 318 248 Q294 288 270 326 Z"
+          fill="url(#hair)"/>
+    <path d="M332 190 Q416 158 504 190" fill="none" stroke="#966e54" stroke-width="5" opacity="0.55" stroke-linecap="round"/>
+  </g>
+</svg>

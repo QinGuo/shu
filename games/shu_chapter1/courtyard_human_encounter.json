@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "id": "courtyard_human_skirmish",
+  "width": 6,
+  "height": 5,
+  "round_limit": 9,
+  "obstacles": [
+    [2, 0],
+    [3, 0],
+    [3, 3]
+  ],
+  "barricades": [
+    {
+      "id": "wooden_gate",
+      "name": "松木栅",
+      "pos": [2, 2],
+      "hp": 6,
+      "max_hp": 6
+    }
+  ],
+  "presentation": {
+    "title": "蜀山松院 · 山门试锋",
+    "win": "纪长风与陆寒山收招抱拳：「好俊的蜀山连环剑诀，招式变幻无缝！」",
+    "loss": "松院交锋暂且收招，记下青崖棍与松门刀合击的节拍。",
+    "open_log": "晨雾初散，松院青石坪上青崖棍客·纪长风与松门刀客·陆寒山列阵相候。"
+  },
+  "skills": [
+    {
+      "id": "strike",
+      "label": "基础剑式",
+      "effect": "strike",
+      "range": 1,
+      "damage": 4,
+      "cooldown": 0,
+      "description": "平稳近身出剑，造成 4 点伤害。"
+    },
+    {
+      "id": "pine_wind_strike",
+      "label": "松风剑",
+      "effect": "guard_strike",
+      "range": 1,
+      "damage": 4,
+      "guard_after": true,
+      "cooldown": 1,
+      "description": "【守势】30帧松风连招，4伤并结青莲剑盾抵挡 3 伤。"
+    },
+    {
+      "id": "listening_rain_pierce",
+      "label": "穿云剑",
+      "effect": "pierce",
+      "range": 2,
+      "damage": 5,
+      "cooldown": 1,
+      "description": "【远刺】两格贯日长虹穿刺 5 伤，先手隔空破阵。"
+    },
+    {
+      "id": "returning_tide_push",
+      "label": "回澜剑",
+      "effect": "push",
+      "range": 1,
+      "damage": 4,
+      "push_distance": 1,
+      "cooldown": 1,
+      "description": "【震退】碧海怒涛剑波 4 伤，震退 1 格并断招。"
+    },
+    {
+      "id": "rising_peak_uppercut",
+      "label": "挑月剑",
+      "effect": "uppercut",
+      "range": 1,
+      "damage": 5,
+      "break_guard": true,
+      "cooldown": 1,
+      "description": "【破防】跃空皓月金弧上挑 5 伤，无视守势并打断来势。"
+    },
+    {
+      "id": "swift_swallow_sweep",
+      "label": "斜影剑",
+      "effect": "sweep",
+      "range": 1,
+      "damage": 4,
+      "cooldown": 1,
+      "description": "【横扫】紫电惊鸿半月斩，横扫身前与两翼各 4 伤。"
+    },
+    {
+      "id": "startled_swan_lunge",
+      "label": "惊鸿步剑",
+      "effect": "lunge",
+      "range": 2,
+      "damage": 5,
+      "cooldown": 1,
+      "description": "【闪步】六重金影瞬步贴身，贯空直斩 5 伤。"
+    },
+    {
+      "id": "azure_lotus_flurry",
+      "label": "青莲剑歌",
+      "effect": "flurry",
+      "range": 1,
+      "damage": 3,
+      "followup_damage": 3,
+      "cooldown": 1,
+      "description": "【连斩】脚踏青莲法阵，疾速双剑连环斩（3+3 共 6 伤）。"
+    },
+    {
+      "id": "returning_origin_heal",
+      "label": "归元剑意",
+      "effect": "heal",
+      "range": 1,
+      "damage": 4,
+      "heal_amount": 3,
+      "heal_ally": false,
+      "cooldown": 2,
+      "description": "【养气】翠竹回风斩 4 伤，灵泉剑意自身回气 +3。"
+    },
+    {
+      "id": "nine_heavens_thunder",
+      "label": "九霄惊雷剑",
+      "effect": "thunder_fall",
+      "range": 3,
+      "damage": 6,
+      "break_guard": true,
+      "cooldown": 3,
+      "description": "【雷劫绝学】剑引九天紫金神雷劈落 3 格内敌阵，6 伤破防并麻痹断势！"
+    },
+    {
+      "id": "myriad_swords_return",
+      "label": "万剑归宗",
+      "effect": "myriad_swords",
+      "range": 4,
+      "damage": 4,
+      "aoe_all": true,
+      "cooldown": 3,
+      "description": "【镇派绝学】二十四柄金青灵剑悬空齐鸣，漫天剑雨轰击全场所有敌人！"
+    },
+    {
+      "id": "dual_taiji_array",
+      "label": "太虚两仪阵",
+      "effect": "dual_taiji",
+      "range": 4,
+      "damage": 5,
+      "aoe_all": true,
+      "heal_amount": 3,
+      "heal_ally": true,
+      "cooldown": 4,
+      "description": "【双剑合璧】砚秋×听岚共展太极八卦剑域，天降双色剑洪轰击全场并回气 +3！"
+    }
+  ],
+  "companion_skills": [
+    {
+      "id": "tinglan_strike",
+      "label": "青锋直刺",
+      "effect": "strike",
+      "range": 1,
+      "damage": 4,
+      "cooldown": 0,
+      "description": "平稳近身出剑，造成 4 点伤害。"
+    },
+    {
+      "id": "tinglan_guard_counter",
+      "label": "听岚护剑",
+      "effect": "guard_strike",
+      "range": 1,
+      "damage": 4,
+      "guard_after": true,
+      "cooldown": 1,
+      "description": "【护身】出剑 4 伤后收剑入守，本拍抵挡 3 点伤害。"
+    },
+    {
+      "id": "tinglan_interrupt",
+      "label": "截风点穴",
+      "effect": "uppercut",
+      "range": 1,
+      "damage": 4,
+      "break_guard": true,
+      "cooldown": 1,
+      "description": "【截势】点破来锋造 4 伤，打断对手本拍出手。"
+    },
+    {
+      "id": "tinglan_flurry",
+      "label": "流云连携",
+      "effect": "flurry",
+      "range": 1,
+      "damage": 3,
+      "followup_damage": 2,
+      "cooldown": 1,
+      "description": "【连击】疾风二连刺（3+2 共 5 伤），收割极稳。"
+    },
+    {
+      "id": "tinglan_mend",
+      "label": "回春拂袖",
+      "effect": "heal",
+      "range": 1,
+      "damage": 3,
+      "heal_amount": 3,
+      "heal_ally": true,
+      "cooldown": 2,
+      "description": "【疗伤】挥剑 3 伤，并为己方气血最低者回气 +3。"
+    },
+    {
+      "id": "tinglan_frost_blossom",
+      "label": "寒江映雪剑",
+      "effect": "frost_blossom",
+      "range": 3,
+      "damage": 4,
+      "aoe_all": true,
+      "guard_after": true,
+      "cooldown": 3,
+      "description": "【冰魄绝学】寒霜冰莲法阵绽放，冰晶飞剑齐射全场敌人并结寒玉护盾！"
+    }
+  ],
+  "units": [
+    {
+      "id": "jiang",
+      "name": "江砚秋",
+      "team": "player",
+      "pos": [1, 2],
+      "hp": 26,
+      "max_hp": 26,
+      "skills": [
+        "strike",
+        "pine_wind_strike",
+        "listening_rain_pierce",
+        "returning_tide_push",
+        "rising_peak_uppercut",
+        "swift_swallow_sweep",
+        "startled_swan_lunge",
+        "azure_lotus_flurry",
+        "returning_origin_heal",
+        "nine_heavens_thunder",
+        "myriad_swords_return",
+        "dual_taiji_array"
+      ]
+    },
+    {
+      "id": "tinglan",
+      "name": "沈听岚",
+      "team": "player",
+      "pos": [1, 3],
+      "hp": 24,
+      "max_hp": 24,
+      "skills": [
+        "tinglan_strike",
+        "tinglan_guard_counter",
+        "tinglan_interrupt",
+        "tinglan_flurry",
+        "tinglan_mend",
+        "tinglan_frost_blossom"
+      ]
+    },
+    {
+      "id": "staff_disciple",
+      "name": "青崖棍客·纪长风",
+      "short_name": "纪长风",
+      "team": "enemy",
+      "role": "raider",
+      "weapon": "staff",
+      "advances": true,
+      "pos": [4, 2],
+      "hp": 26,
+      "max_hp": 26,
+      "attack": {
+        "label": "青崖盘龙棍",
+        "effect": "strike",
+        "range": 1,
+        "damage": 4
+      },
+      "arsenal": [
+        {
+          "id": "staff_mountain_push",
+          "label": "震石退步棍",
+          "effect": "push",
+          "range": 1,
+          "damage": 4,
+          "push_distance": 1,
+          "cooldown": 1
+        },
+        {
+          "id": "staff_whirl_sweep",
+          "label": "松风扫叶棍",
+          "effect": "sweep",
+          "range": 1,
+          "damage": 4,
+          "cooldown": 1
+        },
+        {
+          "id": "staff_sky_crack",
+          "label": "千钧劈山棍",
+          "effect": "uppercut",
+          "range": 1,
+          "damage": 5,
+          "break_guard": true,
+          "cooldown": 2
+        }
+      ]
+    },
+    {
+      "id": "blade_disciple",
+      "name": "松门刀客·陆寒山",
+      "short_name": "陆寒山",
+      "team": "enemy",
+      "role": "flanker",
+      "weapon": "blade",
+      "advances": true,
+      "pos": [4, 3],
+      "hp": 24,
+      "max_hp": 24,
+      "attack": {
+        "label": "寒松斩雪刀",
+        "effect": "strike",
+        "range": 1,
+        "damage": 4
+      },
+      "arsenal": [
+        {
+          "id": "blade_shadow_lunge",
+          "label": "崖风掠影刀",
+          "effect": "lunge",
+          "range": 2,
+          "damage": 4,
+          "cooldown": 2
+        },
+        {
+          "id": "blade_whirl_flurry",
+          "label": "松影回旋刀",
+          "effect": "flurry",
+          "range": 1,
+          "damage": 3,
+          "followup_damage": 2,
+          "cooldown": 1
+        },
+        {
+          "id": "blade_sever_pulse",
+          "label": "断水截脉刀",
+          "effect": "uppercut",
+          "range": 1,
+          "damage": 4,
+          "break_guard": true,
+          "cooldown": 1
+        }
+      ]
+    }
+  ]
+}

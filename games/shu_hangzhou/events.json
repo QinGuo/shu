@@ -1,0 +1,1811 @@
+{
+  "hupao_spring": {
+    "title": "泉边搭手",
+    "start": "choose",
+    "nodes": {
+      "choose": {
+        "type": "choice",
+        "speaker": "player_yanqiu",
+        "text": "一片枫叶横在竹槽口，水只一滴一滴落下来。旁边有一只浅石盏。",
+        "options": [
+          {
+            "id": "channel",
+            "label": "拨叶通槽",
+            "action": "hupao_channel",
+            "next": "end_channel",
+            "conditions": {}
+          },
+          {
+            "id": "bowl",
+            "label": "移盏承滴",
+            "action": "hupao_bowl",
+            "next": "end_bowl",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "先走走",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "end_channel": {
+        "type": "end",
+        "text": "池面荡出一圈圈水纹。"
+      },
+      "end_bowl": {
+        "type": "end",
+        "text": "盏中渐渐盛住了半片天光。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "你沿池岸走开，让枫叶留在原处。"
+      }
+    }
+  },
+  "jiuxi_leaf": {
+    "title": "潭边试水",
+    "start": "choose",
+    "nodes": {
+      "choose": {
+        "type": "choice",
+        "speaker": "player_yanqiu",
+        "text": "岸石后面有个小旋，潭心有一线细纹。同一片叶，落下去会往哪儿走？",
+        "options": [
+          {
+            "id": "stone",
+            "label": "放在岸石旁",
+            "action": "jiuxi_stone",
+            "next": "end_stone",
+            "conditions": {}
+          },
+          {
+            "id": "current",
+            "label": "放进潭心浅流",
+            "action": "jiuxi_current",
+            "next": "end_current",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "先走走",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "end_stone": {
+        "type": "end",
+        "text": "枫叶贴着岸石兜了一圈，还在近岸这一汪水里。"
+      },
+      "end_current": {
+        "type": "end",
+        "text": "枫叶顺着细水纹漂出去，绕开倒影，没入远处的红影。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "你把红叶放回石上。"
+      }
+    }
+  },
+  "qiantang_recognize_basket": {
+    "title": "钱塘门外 · 认香篮",
+    "start": "clues",
+    "nodes": {
+      "clues": {
+        "type": "say",
+        "speaker": "qiantang_pilgrim",
+        "text": "劳烦帮我认认。我的香篮提梁缠了蓝线，盖子前沿还缺一角。三只放在一处，方才拿混了。",
+        "next": "inspect"
+      },
+      "inspect": {
+        "type": "choice",
+        "speaker": "qiantang_pilgrim",
+        "text": "我的篮子提梁缠蓝线，盖子前沿缺一角。",
+        "options": [
+          {
+            "id": "left",
+            "label": "左边的篮子",
+            "action": "",
+            "next": "wrong_left",
+            "conditions": {}
+          },
+          {
+            "id": "middle",
+            "label": "中间的篮子",
+            "action": "",
+            "next": "wrong_middle",
+            "conditions": {}
+          },
+          {
+            "id": "right",
+            "label": "右边的篮子",
+            "action": "qiantang_basket_return",
+            "next": "returned",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "先放回去",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "wrong_left": {
+        "type": "end",
+        "text": "这只也缠蓝线，可盖子是齐的。再看看别的。"
+      },
+      "wrong_middle": {
+        "type": "end",
+        "text": "缺角倒是有，可提梁缠的是红线。再看看旁边的。"
+      },
+      "returned": {
+        "type": "end",
+        "text": "香客接过篮子，捋平提梁上的线。「多谢。你沿湖岸向南，见到渡船便是涌金门。」"
+      },
+      "leave": {
+        "type": "end",
+        "text": "砚秋把香篮轻轻放回案上。"
+      }
+    }
+  },
+  "qiantang_watch_story": {
+    "title": "柳时均 · 半扇门",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "liu_shijun",
+        "text": "簿里只写听见三声。那三声从哪儿来，我那时没有问。提药的人在外头等了许久，今早才来找我，说要留下一笔。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "liu_shijun",
+        "text": "门柱那块试更牌上，前一格是一声试鼓，后一格是两声报更。两格之间隔了一刻。若把它们并作一回，就是我闩早了。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "liu_shijun",
+        "text": "旧记要留。你愿同我当场补一笔，还是先把两种鼓声分列，让下一班也来对？",
+        "options": [
+          {
+            "id": "annotate",
+            "label": "在原簿下联署补注",
+            "action": "qiantang_watch_annotate",
+            "next": "annotate",
+            "conditions": {}
+          },
+          {
+            "id": "check",
+            "label": "请下一班按新牌复核",
+            "action": "qiantang_watch_check",
+            "next": "check",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "先放下交班纸",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "annotate": {
+        "type": "end",
+        "text": "柳时均说：「旧字还在。下面这一笔我署名，你给我作见证。副联就交给那位提药的。」"
+      },
+      "check": {
+        "type": "end",
+        "text": "柳时均说：「好，试鼓与报更各记一格。我先把来人的话附在旧页，交班时请他们对过再署。」"
+      },
+      "leave": {
+        "type": "end",
+        "text": "更牌还在这里。等你想好了，再来同我说。"
+      }
+    }
+  },
+  "qiantang_gu_story": {
+    "title": "顾阿霁 · 篮里的一双鞋",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "qiantang_pilgrim",
+        "text": "我要想她还是从前那个样子，是我的事。鞋也做成从前那样，就为难她了。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "qiantang_pilgrim",
+        "text": "她走过的这些年，我只听过一封信。我带着两只鞋去，或者请应二泉帮我先打一双留得开脚的，再递信约她回来量。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "qiantang_pilgrim",
+        "text": "你肯陪我走一段么？去清波门送两只鞋底，还是先去钱塘门鞋摊？",
+        "options": [
+          {
+            "id": "carry",
+            "label": "陪她把两只鞋底送到清波门",
+            "action": "qiantang_gu_choose_carry",
+            "next": "carry",
+            "conditions": {}
+          },
+          {
+            "id": "measure",
+            "label": "请应二泉先留鞋，再递信约量脚",
+            "action": "qiantang_gu_choose_measure",
+            "next": "measure",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "carry": {
+        "type": "end",
+        "text": "小的那只放最上面。她看见就知道，我还记得那双脚。"
+      },
+      "measure": {
+        "type": "end",
+        "text": "鞋先在我手里。信里我写，请你回来时让我重新量一量。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "我先收起来。你愿意时，还来篮摊找我。"
+      }
+    }
+  },
+  "chaotian_story": {
+    "title": "邵更直 · 鼓边的空针",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "shao_gengzhi",
+        "text": "邵更直把补鼓针压进布里。那是爹留下的针眼。我一直以为，真补上了就没有人知道他来过。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "shao_gengzhi",
+        "text": "我爹午后试旧鼓，值更的人摸黑还用同一面。空针眼留得住旧手艺，也让今夜的响声拖长。钱塘门听岔那一回，我该去说清。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "shao_gengzhi",
+        "text": "学徒白日还要学。入夜的更声要简洁。你说这两样该怎么留？",
+        "options": [
+          {
+            "id": "replace",
+            "label": "旧鼓留作白日示范",
+            "action": "chaotian_choose_replace",
+            "next": "replace",
+            "conditions": {}
+          },
+          {
+            "id": "separate",
+            "label": "分开试鼓与报更",
+            "action": "chaotian_choose_separate",
+            "next": "separate",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再议",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "replace": {
+        "type": "end",
+        "text": "邵更直说：「白日来，我教他补这一针。新鼓打的第一更，我去钱塘门听。」"
+      },
+      "separate": {
+        "type": "end",
+        "text": "邵更直说：「让柳时均早来一回，我当他面各打一遍。他也好教下一班。」"
+      },
+      "leave": {
+        "type": "end",
+        "text": "好。鼓皮我先绷住，等你回来。"
+      }
+    }
+  },
+  "imperial_temple_story": {
+    "title": "魏回真 · 领册上的空格",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "wei_huizhen",
+        "text": "温素松说席子递回来了。你也见了匣底的刻痕，为什么这一行总对不上？",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "wei_huizhen",
+        "text": "来送席的女子借姑母的户名领过工。她来过三回，自己连一笔也没落下。我想留一格，先问她愿怎样写。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "wei_huizhen",
+        "text": "她肯作证，也怕把住处说给街边的人。你看今天先怎么对这卷席？",
+        "options": [
+          {
+            "id": "signed",
+            "label": "加一栏由帮工署名",
+            "action": "imperial_temple_choose_signed",
+            "next": "signed",
+            "conditions": {}
+          },
+          {
+            "id": "token",
+            "label": "先用轮值木牌核对",
+            "action": "imperial_temple_choose_token",
+            "next": "token",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再议",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "signed": {
+        "type": "end",
+        "text": "魏回真说：「够了。她写下名字，来过几回就有了准数。」"
+      },
+      "token": {
+        "type": "end",
+        "text": "魏回真说：「牌和数先对。她愿留下名字的那日，我还有一整页给她。」"
+      },
+      "leave": {
+        "type": "end",
+        "text": "空的一栏先留着。你再看看匣底也好。"
+      }
+    }
+  },
+  "deshou_story": {
+    "title": "韩照壁 · 墙下两条水",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "han_zhaobi",
+        "text": "井街那户的门槛昨夜又湿了。今日园里报的是沟已疏通，你从河边看见几道水？",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "han_zhaobi",
+        "text": "唐海砺昨天把潮印捎来了，低的一道对得上河涨。高的一道顺园里那根沟来。如果直开到河，两户人家的井阶先要湿。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "han_zhaobi",
+        "text": "两边的水该分开。你愿先请两户来认各自的沟口，还是先截住上头那股水，等下一场雨再看？",
+        "options": [
+          {
+            "id": "split",
+            "label": "两边同看，再分浅沟",
+            "action": "deshou_choose_split",
+            "next": "split",
+            "conditions": {}
+          },
+          {
+            "id": "wait_rain",
+            "label": "暂截高线，雨后复核",
+            "action": "deshou_choose_wait_rain",
+            "next": "wait_rain",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再议",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "split": {
+        "type": "end",
+        "text": "韩照壁说：「今天都亲眼见了水往哪去。下回湿了哪一户，就请那户来认口。」"
+      },
+      "wait_rain": {
+        "type": "end",
+        "text": "韩照壁说：「今夜先不用垫门槛。等下回雨落够，我把你看见的水线也描上。」"
+      },
+      "leave": {
+        "type": "end",
+        "text": "也好。趁河色浅，再看一眼两道印。"
+      }
+    }
+  },
+  "deshou_lv_story": {
+    "title": "吕映川 · 渡牌翻面",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "lv_yingchuan",
+        "text": "你看我在船上很稳，可他们踩不上来时，手在我手里也能滑出去。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "lv_yingchuan",
+        "text": "上游高阶今天干，绕过去要多几步。守旧岸也能走两趟，但得把踏不稳的人留到明早。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "lv_yingchuan",
+        "text": "我们翻渡牌去高阶，还是留在旧岸分两趟，把关步时间写明？",
+        "options": [
+          {
+            "id": "high",
+            "label": "换到高阶，请韩照壁铺干路",
+            "action": "deshou_lv_choose_high",
+            "next": "high",
+            "conditions": {}
+          },
+          {
+            "id": "wait",
+            "label": "留旧岸分两趟，请余人等天亮",
+            "action": "deshou_lv_choose_wait",
+            "next": "wait",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "high": {
+        "type": "end",
+        "text": "明早也照这个方向走。我请第一位来的人把旧路口再遮一遮。"
+      },
+      "wait": {
+        "type": "end",
+        "text": "我记住了是哪几个人。早船先靠到他们那一边。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "我先用麻绳把渡牌系上。等你回来，我们再商量牌朝哪里。"
+      }
+    }
+  },
+  "yanggong_wind": {
+    "title": "石亭辨风",
+    "start": "watch",
+    "nodes": {
+      "watch": {
+        "type": "choice",
+        "speaker": "gao_anpu",
+        "text": "亭后平静，石外吹得紧。想知道风从哪边来，你先看哪一处？",
+        "options": [
+          {
+            "id": "reeds",
+            "label": "看芦梢",
+            "action": "yanggong_wind_reeds",
+            "next": "reeds_end",
+            "conditions": {}
+          },
+          {
+            "id": "water",
+            "label": "看湖纹",
+            "action": "yanggong_wind_water",
+            "next": "water_end",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "沿堤走",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "reeds_end": {
+        "type": "end",
+        "text": "高岸蒲把一根高芦指给砚秋看。风再一过，细梢果然向园墙那头轻点。"
+      },
+      "water_end": {
+        "type": "end",
+        "text": "高岸蒲指向敞水。细浪一排排亮起，进了石亭下面的回湾，便各走各的。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "砚秋听过一阵风，继续沿石路走。"
+      }
+    }
+  },
+  "yanggong_gao_story": {
+    "title": "高岸蒲 · 雨前收芦",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "gao_anpu",
+        "text": "父亲说别挑长短，我都替他拣了细的。方才粗枝帮细芦挡了风。我想叫临湖的人都试试，又记着沈晴画的窗。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "gao_anpu",
+        "text": "这一捆只够支两段。全递给岸边，雨前就能绑好。要留给园里，我们得把粗的先安在旧窗脚下。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "gao_anpu",
+        "text": "风再转一回就要落雨。是就地分给岸上的人，还是留一截给石亭，余下的送到窗边？",
+        "options": [
+          {
+            "id": "shore",
+            "label": "分给湖边人试遮风屏",
+            "action": "yanggong_gao_choose_shore",
+            "next": "shore",
+            "conditions": {}
+          },
+          {
+            "id": "garden",
+            "label": "留一截给亭子，送余芦进园",
+            "action": "yanggong_gao_choose_garden",
+            "next": "garden",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "shore": {
+        "type": "end",
+        "text": "这次我把细的也还给父亲那张旧篓。两样都管用。"
+      },
+      "garden": {
+        "type": "end",
+        "text": "园窗下还有原来几个眼。你提着捆头，别让泥沾根。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "我先把这一捆系紧。你从亭脚回来就能找见。"
+      }
+    }
+  },
+  "guozhuang_frame": {
+    "title": "园中借景",
+    "start": "choose_view",
+    "nodes": {
+      "choose_view": {
+        "type": "choice",
+        "speaker": "shen_qinghua",
+        "text": "一扇借墙外的湖，一扇收园内的叶。今天你想留哪幅？",
+        "options": [
+          {
+            "id": "moon",
+            "label": "收月门湖色",
+            "action": "guozhuang_take_moon",
+            "next": "moon_end",
+            "conditions": {}
+          },
+          {
+            "id": "maple",
+            "label": "收方窗枫色",
+            "action": "guozhuang_take_maple",
+            "next": "maple_end",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "再走走",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "moon_end": {
+        "type": "end",
+        "text": "沈晴画扶住纸角。砚秋只勾了门圈和远岸，把湖面的光留在空白处。"
+      },
+      "maple_end": {
+        "type": "end",
+        "text": "砚秋落笔画枫梢。沈晴画沿着纸边比了比，替他留出见得着后廊的一角。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "砚秋收起纸，仍可去两扇窗前再看一眼。"
+      }
+    }
+  },
+  "guozhuang_shen_story": {
+    "title": "沈晴画 · 借谁的湖色",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "shen_qinghua",
+        "text": "窗是照园主坐着看开的。可我在这间园里，已经站了十几年。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "shen_qinghua",
+        "text": "芦匠试过一片矮屏，窗前坐着也能把风让开。凳子往外移，人便不挤。园主若肯站到墙外看，兴许愿意留一段时候给做活的。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "shen_qinghua",
+        "text": "这窗开着的时候，是先留一条大家都能停脚的路，还是请园主到墙外看，再和他定下清早开窗的时辰？",
+        "options": [
+          {
+            "id": "bench",
+            "label": "在月门外留一张共用凳",
+            "action": "guozhuang_shen_choose_bench",
+            "next": "bench",
+            "conditions": {}
+          },
+          {
+            "id": "hour",
+            "label": "邀园主试站墙外，约开窗时辰",
+            "action": "guozhuang_shen_choose_hour",
+            "next": "hour",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "bench": {
+        "type": "end",
+        "text": "园主留下的旧窗刻痕还在。你看那一格水，坐到谁这里都是一格。"
+      },
+      "hour": {
+        "type": "end",
+        "text": "今日是他们第一次比我先看到湖。园主也留下来站了一会。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "我把凳子先挪回去。想好了，再沿枫径来找我。"
+      }
+    }
+  },
+  "duanqiao_snow": {
+    "title": "断桥残雪",
+    "start": "compare",
+    "nodes": {
+      "compare": {
+        "type": "choice",
+        "speaker": "ren_qiumu",
+        "text": "这是我描的桥样。等太阳照过，远看是哪一样断了一截？",
+        "options": [
+          {
+            "id": "snow",
+            "label": "是桥上雪色",
+            "action": "duanqiao_record_snow",
+            "next": "recorded",
+            "conditions": {}
+          },
+          {
+            "id": "stone",
+            "label": "是桥身",
+            "action": "",
+            "next": "look_again",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "再走走",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "recorded": {
+        "type": "end",
+        "text": "任秋木把手指沿石拱划了一遍。雪痕从纸上断开，桥脊还是一笔连着白堤。"
+      },
+      "look_again": {
+        "type": "end",
+        "text": "任秋木指向桥拱。露出的是晒过的石面。你再沿刚才从岸边看到的那道石拱看一遍。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "砚秋把桥样还回去，沿着桥面继续走。"
+      }
+    }
+  },
+  "duanqiao_ren_event": {
+    "title": "任秋木 · 桥拱背面",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "type": "say",
+        "speaker": "ren_qiumu",
+        "text": "桥拱底下一道黑线，师父总要我到侧面再看一眼。我嫌人赶得紧，把桥面那条旧沟抹平了。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "ren_qiumu",
+        "text": "苏堤相同的楔留了道窄缝，湿痕出得去。返来看这个补条，水一停，就在最慢的脚步前结起一小层冰。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "ren_qiumu",
+        "text": "现在揭开那道旧沟，还是先摆好栏杆，等阴处不再结冰再动？",
+        "options": [
+          {
+            "id": "open",
+            "label": "揭开旧沟，留住下桥的排水",
+            "action": "duanqiao_ren_choose_open",
+            "next": "open",
+            "conditions": {}
+          },
+          {
+            "id": "detour",
+            "label": "先移栏引人绕行，等天气稳",
+            "action": "duanqiao_ren_choose_detour",
+            "next": "detour",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "leave": {
+        "type": "end",
+        "text": "石面我先扫过。桥样还压在石下，你想定了再来。"
+      },
+      "open": {
+        "type": "end",
+        "text": "他把旧师父的一道撇写回桥样，末尾另落自己的名字。"
+      },
+      "detour": {
+        "type": "end",
+        "text": "等背阴处化净，他才撤开半边栏，请常走得慢的人先试步一次。"
+      }
+    }
+  },
+  "liangzhu_replica": {
+    "title": "辨仿琮器形",
+    "start": "inspect",
+    "nodes": {
+      "inspect": {
+        "type": "choice",
+        "speaker": "lu_qinghe",
+        "text": "这是石制仿样。换个方向看看，哪句话把外壁和孔都说对了？",
+        "options": [
+          {
+            "id": "shape",
+            "label": "外方内圆",
+            "action": "liangzhu_record_replica",
+            "next": "recorded",
+            "conditions": {}
+          },
+          {
+            "id": "reversed",
+            "label": "外圆内方",
+            "action": "",
+            "next": "compare_again",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再看",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "recorded": {
+        "type": "end",
+        "text": "陆青禾把木凳推到案边，请砚秋坐一会儿。"
+      },
+      "compare_again": {
+        "type": "end",
+        "text": "从侧面数外壁的棱，再从上方看孔口的边。陆青禾把仿样留在案上，等砚秋再来看。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "砚秋把石制仿样放回木案。"
+      }
+    }
+  },
+  "liangzhu_lu_event": {
+    "title": "陆青禾 · 白泥与旧土",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "type": "say",
+        "speaker": "lu_qinghe",
+        "text": "我把仿琮借给棚里的人摸。涂疏灰说土颜色像，真物假物都可以混讲。我听着，就像把他的手往土台上引。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "lu_qinghe",
+        "text": "白泥从浅岸取，一揉便发亮。高处灰样只借来比色，旧土层底下有草根，挖开就接不回去了。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "lu_qinghe",
+        "text": "把今作和取泥处写在仿琮旁让人看，还是把土样挪开，带疏灰先走一次只看不动的土台路？",
+        "options": [
+          {
+            "id": "label",
+            "label": "在仿琮旁注明今作与泥源",
+            "action": "liangzhu_lu_choose_label",
+            "next": "label",
+            "conditions": {}
+          },
+          {
+            "id": "walk",
+            "label": "把土样分开，带他走观察路",
+            "action": "liangzhu_lu_choose_walk",
+            "next": "walk",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "leave": {
+        "type": "end",
+        "text": "仿的那一块我收回布案。土台照旧只从脚印边看，等你回来再议。"
+      },
+      "label": {
+        "type": "end",
+        "text": "来客从孔里透看案上的日光，涂疏灰把刚学会的泥纹说给下一个人。"
+      },
+      "walk": {
+        "type": "end",
+        "text": "棚下的手札标明仿样，土台仍只留观察脚点。涂疏灰日后在浅岸筛自己的泥。"
+      }
+    }
+  },
+  "liangzhu_dream_rising_water": {
+    "title": "堤脚涨水",
+    "start": "choose",
+    "nodes": {
+      "choose": {
+        "type": "choice",
+        "speaker": "dao_sheng",
+        "text": "水贴着堤脚爬，靠水的稻篮也快湿了。你先搭把手，我去做另一件。",
+        "options": [
+          {
+            "id": "bank",
+            "label": "先护堤",
+            "action": "liangzhu_dream_keep_bank",
+            "next": "bank",
+            "conditions": {}
+          },
+          {
+            "id": "rice",
+            "label": "先抬稻篮",
+            "action": "liangzhu_dream_move_rice",
+            "next": "rice",
+            "conditions": {}
+          },
+          {
+            "id": "later",
+            "label": "我再看看",
+            "action": "",
+            "next": "later",
+            "conditions": {}
+          }
+        ]
+      },
+      "bank": {
+        "type": "end",
+        "text": "苇席上的水缓了。稻生隔着土路扬起沾泥的两只手。"
+      },
+      "rice": {
+        "type": "end",
+        "text": "最后一只篓子落在干土上，里头的稻粒沙沙地响。"
+      },
+      "later": {
+        "type": "end",
+        "text": "稻生把苇席放在脚边，等砚秋看清水的来路。"
+      }
+    }
+  },
+  "fengshan_gate_story": {
+    "title": "崔砚丈 · 潮在链节上",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "cui_yanzhang",
+        "text": "交班的人要我签一张空纸。我做学徒那年也签过。后来门慢了一刻，那一行只记得我的名。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "cui_yanzhang",
+        "text": "看这半节湿链。哨子的回声晚到，水已经到了。如果一张纸只容写一个时辰，后来的人还会说是上回那人的错。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "cui_yanzhang",
+        "text": "船在等。叫听哨人与新手一道核签，或让船候一会，教新手自己落笔？",
+        "options": [
+          {
+            "id": "witness",
+            "label": "三人同验潮线和链节",
+            "action": "fengshan_gate_choose_witness",
+            "next": "witness",
+            "conditions": {}
+          },
+          {
+            "id": "teach",
+            "label": "请船稍候，让新手独记",
+            "action": "fengshan_gate_choose_teach",
+            "next": "teach",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "先去走走",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "witness": {
+        "type": "end",
+        "text": "崔砚丈说：「他报的那一刻写在第一行。我的名写第二行，留给下班的人看。」"
+      },
+      "teach": {
+        "type": "end",
+        "text": "崔砚丈说：「下一班这把尺你拿。我在岸上，见了哪一道线只记哪一道。」"
+      },
+      "leave": {
+        "type": "end",
+        "text": "那纸先用木尺压住，等水再退一点。"
+      }
+    }
+  },
+  "qingbo_gate_story": {
+    "title": "秦霁云 · 同姓两封帖",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "qin_jiyun",
+        "text": "门口都种柳，姓也相同。一封是叫人收柴，一封请人留闩。要是拿错，两家今晚都得再等。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "qin_jiyun",
+        "text": "你瞧圆印右侧起了毛。潮木门的匣子太窄，报信的人总把圆印那角折一下。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "qin_jiyun",
+        "text": "你若进城，可以先送潮木门。若沿湖走，我给你拿柴棚那张。",
+        "options": [
+          {
+            "id": "inner",
+            "label": "送圆印帖进内巷",
+            "action": "qingbo_gate_choose_inner",
+            "next": "inner",
+            "conditions": {}
+          },
+          {
+            "id": "shore",
+            "label": "送方印帖到湖边",
+            "action": "qingbo_gate_choose_shore",
+            "next": "shore",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "先去走走",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "inner": {
+        "type": "end",
+        "text": "秦霁云说：「你认住门旁那根柳。回来时灯在另一扇窗边。」"
+      },
+      "shore": {
+        "type": "end",
+        "text": "秦霁云说：「石台靠水那一面湿，帖递给坐在里头的人。」"
+      },
+      "leave": {
+        "type": "end",
+        "text": "我再把纸角分开，等你认好路。"
+      }
+    }
+  },
+  "long_bridge_story": {
+    "title": "蒋晓藻 · 两道水路",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "jiang_xiaozao",
+        "text": "都看过了？桥洞边的叶会折回来，岸边那片来得慢，却一直向前走。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "jiang_xiaozao",
+        "text": "鱼总藏在草根底下。我留近桥那层草，捞一束已经断开的，就能叫水先试一回。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "jiang_xiaozao",
+        "text": "趁水还浅，你看今日是先捞松枝，还是留着给明早的人再辨一次？",
+        "options": [
+          {
+            "id": "clear",
+            "label": "捞出松开的水草",
+            "action": "long_bridge_choose_clear",
+            "next": "clear",
+            "conditions": {}
+          },
+          {
+            "id": "mark",
+            "label": "留两道记号再复看",
+            "action": "long_bridge_choose_mark",
+            "next": "mark",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "先去走走",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "clear": {
+        "type": "end",
+        "text": "蒋晓藻说：「留下一半，鱼好藏。下回水涨，我从这边再走一趟。」"
+      },
+      "mark": {
+        "type": "end",
+        "text": "蒋晓藻说：「好，明早先看短枝往哪边偏。要抬草，也等水把去处走一遍。」"
+      },
+      "leave": {
+        "type": "end",
+        "text": "不用急。水还缓，站稳了再说。"
+      }
+    }
+  },
+  "baidi_story": {
+    "title": "姚荻青 · 柳篮留孔",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "yao_diqing",
+        "text": "我和姐姐年年过堤，这只篮跟了一路。今日扣到浅水里，才见它比新篮多喝了半口水。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "yao_diqing",
+        "text": "旧孔是她留的，抬篮时能从这里把水放掉。该接的是旁边干裂的柳梢。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "yao_diqing",
+        "text": "姐姐还在孤山。我补住这道裂口去见她，或另编一只，让旧篮回屋里歇着？",
+        "options": [
+          {
+            "id": "mend",
+            "label": "沿旧孔补一道边",
+            "action": "baidi_choose_mend",
+            "next": "mend",
+            "conditions": {}
+          },
+          {
+            "id": "weave",
+            "label": "用晒好的柳换新篮",
+            "action": "baidi_choose_weave",
+            "next": "weave",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "先去走走",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "mend": {
+        "type": "end",
+        "text": "姚荻青说：「这孔仍留着。姐姐见我多会了一扣，大概就先问明年几时来。」"
+      },
+      "weave": {
+        "type": "end",
+        "text": "姚荻青说：「今春先试新的。姐姐那口诀，我得连旧篮一道带回去问她。」"
+      },
+      "leave": {
+        "type": "end",
+        "text": "先把两只都搁在干石上。走一段再回来也来得及。"
+      }
+    }
+  },
+  "beiwa_two_shows": {
+    "title": "北瓦开场",
+    "start": "choose",
+    "nodes": {
+      "choose": {
+        "type": "choice",
+        "speaker": "player_yanqiu",
+        "text": "说书正要开讲，隔壁的影戏也在试灯。想看哪一场？",
+        "options": [
+          {
+            "id": "story",
+            "label": "听说书",
+            "action": "",
+            "next": "story_a",
+            "conditions": {}
+          },
+          {
+            "id": "shadow",
+            "label": "看影戏",
+            "action": "",
+            "next": "shadow_a",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "沿街走走",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "story_a": {
+        "type": "say",
+        "speaker": "beiwa_storyteller",
+        "text": "列位听真。那夜北关起雾，岸上的灯火一盏也瞧不见，船家只听见桥底三声响。",
+        "next": "story_guess",
+        "voice": "beiwa_telling_a"
+      },
+      "story_b": {
+        "type": "say",
+        "speaker": "beiwa_storyteller",
+        "text": "头一声，是橹碰桥脚。第二声，是竹篓里一只鸭。第三声呢？是岸上等他的孩子，敲碗催他回家。",
+        "next": "story_reply",
+        "voice": "beiwa_telling_b"
+      },
+      "story_reply": {
+        "type": "choice",
+        "speaker": "player_yanqiu",
+        "text": "说话人合上扇子，台下才笑起来。",
+        "options": [
+          {
+            "id": "keep_story",
+            "label": "记入手札",
+            "action": "beiwa_record_story",
+            "next": "story_end",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "散场",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "shadow_a": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "一声小锣，灯照上白幕。树影初定，鸟影从水边飞来。",
+        "next": "shadow_reply"
+      },
+      "shadow_reply": {
+        "type": "choice",
+        "speaker": "player_yanqiu",
+        "text": "鸟停在枝头，台下静了一拍才响起掌声。",
+        "options": [
+          {
+            "id": "keep_shadow",
+            "label": "记入手札",
+            "action": "beiwa_record_shadow",
+            "next": "shadow_end",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "散场",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "story_end": {
+        "type": "end",
+        "text": "棚外有人催着去过桥，砚秋收起手札。"
+      },
+      "shadow_end": {
+        "type": "end",
+        "text": "灯幕收起，石路上的暮色露了出来。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "你让出座位，沿街继续走。"
+      },
+      "story_guess": {
+        "type": "choice",
+        "speaker": "beiwa_storyteller",
+        "text": "说话人把折扇停在半空。「列位猜猜，第三声是从哪儿来的？」",
+        "options": [
+          {
+            "id": "guess_water",
+            "label": "还是桥下",
+            "action": "",
+            "next": "story_b",
+            "conditions": {}
+          },
+          {
+            "id": "guess_bank",
+            "label": "像是岸上",
+            "action": "",
+            "next": "story_b",
+            "conditions": {}
+          }
+        ]
+      }
+    }
+  },
+  "north_he_event": {
+    "title": "何晚潮 · 一船两岸",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "type": "say",
+        "speaker": "he_wanchao",
+        "text": "我管两条船二十年。今朝来的人只认货签，阿巧一个人立在旧缆边，我却不大敢让他出声。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "he_wanchao",
+        "text": "湿签上两条鱼朝一个方向，那根缆压进木头，才是真的吃上力。阿巧先前就认得，我怕他在众人前说错，又把话截了。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "he_wanchao",
+        "text": "就在大埠当着众人卸米，还是往后移一点，先由我俩试一次？",
+        "options": [
+          {
+            "id": "public",
+            "label": "让阿巧当众指缆",
+            "action": "north_he_choose_public",
+            "next": "public",
+            "conditions": {}
+          },
+          {
+            "id": "quiet",
+            "label": "到小埠先试，再当面交货",
+            "action": "north_he_choose_quiet",
+            "next": "quiet",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "leave": {
+        "type": "end",
+        "text": "我先让两边把篷收好。你若还来，先到缆桩边等我。"
+      },
+      "public": {
+        "type": "end",
+        "text": "阿巧喊了船名，没有喊错。晚潮接住绳尾，让他第一次在交单上写自己的名。"
+      },
+      "quiet": {
+        "type": "end",
+        "text": "老客把轻货留给阿巧下回带。晚潮把小埠留作新人第一天练缆的地方。"
+      }
+    }
+  },
+  "north_zhou_event": {
+    "title": "周盐生 · 鱼尾朝里",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "type": "say",
+        "speaker": "zhou_yansheng",
+        "text": "来拿工钱的是两个人，湿掉的是一张签。我自作聪明，把两家的鱼都照同一个样子画了。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "zhou_yansheng",
+        "text": "秦师傅两片试斗木有凹口，抵在纹里一摆，才知道谁试过浅斗、谁抬过深斗。旧签还得留下，日后要翻得出来。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "zhou_yansheng",
+        "text": "在账桌前一并说明，留两条新记，还是到后桌由本人各画一条？",
+        "options": [
+          {
+            "id": "mark",
+            "label": "当面保留旧签附上两记",
+            "action": "north_zhou_choose_mark",
+            "next": "mark",
+            "conditions": {}
+          },
+          {
+            "id": "witness",
+            "label": "去后桌各画新签互为见证",
+            "action": "north_zhou_choose_witness",
+            "next": "witness",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "leave": {
+        "type": "end",
+        "text": "两份工钱我先分开放在账底。今晚前总要给他们一句明白话。"
+      },
+      "mark": {
+        "type": "end",
+        "text": "等工钱的邻人靠过来对自己的单子。周盐生把空白笔盒推到木斗旁，往后由领钱人先落记号。"
+      },
+      "witness": {
+        "type": "end",
+        "text": "两人约好明早自己来核对。周盐生收起夹板，谢他们肯把旧错留在账上。"
+      }
+    }
+  },
+  "north_jian_event": {
+    "title": "简柳娘 · 半幅新帆",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "type": "say",
+        "speaker": "jian_liuniang",
+        "text": "我留半幅新布在旧帆背后。晴芦却抱着要拆售的旧杆，要我放她自己找绑绳的位置。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "jian_liuniang",
+        "text": "她要的是哥哥留下的杆。小时我替她收住两边帆角，如今她一只手就能拢自己的那一角。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "jian_liuniang",
+        "text": "依她手势裁一幅小帆，还是先用旧帆做成两段，在一条船上试？",
+        "options": [
+          {
+            "id": "cut",
+            "label": "按晴芦的收束手势裁小帆",
+            "action": "north_jian_choose_cut",
+            "next": "cut",
+            "conditions": {}
+          },
+          {
+            "id": "join",
+            "label": "保住新布，用旧帆缝两段",
+            "action": "north_jian_choose_join",
+            "next": "join",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "leave": {
+        "type": "end",
+        "text": "我把旧布先折回去。剪子平放在桌上，你到了湖埠再问问晴芦。"
+      },
+      "cut": {
+        "type": "end",
+        "text": "她把剪剩的小幅叠好。晴芦一路没让手，带着兄长的杆出了近岸。"
+      },
+      "join": {
+        "type": "end",
+        "text": "待回船，两人合手裁出一张能从这条船搭到那条船的雨布。"
+      }
+    }
+  },
+  "north_lu_event": {
+    "title": "娄声闻 · 第三声的名字",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "type": "say",
+        "speaker": "lu_shengwen",
+        "text": "女儿画了三格，第三格空着。我每到那里总要补一下醒木，怕客人当我是忘词。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "lu_shengwen",
+        "text": "小遥叫我到后排去听。前一声敲完，隔两息才听见末座上有人应门，快一点就会盖住那道气。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "lu_shengwen",
+        "text": "下一场让她敲醒木请后排应声，还是仍由我留空拍，让她把画说给散场的人？",
+        "options": [
+          {
+            "id": "invite",
+            "label": "请后排应声，由小遥先敲",
+            "action": "north_lu_choose_invite",
+            "next": "invite",
+            "conditions": {}
+          },
+          {
+            "id": "keep",
+            "label": "留住空拍，让她讲给散场熟客",
+            "action": "north_lu_choose_keep",
+            "next": "keep",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "leave": {
+        "type": "end",
+        "text": "醒木先别收。我们下场前还来得及走到后排听一遍。"
+      },
+      "invite": {
+        "type": "end",
+        "text": "她扶着矮凳第一次守完一折。父亲把下一场的空拍留给她起头。"
+      },
+      "keep": {
+        "type": "end",
+        "text": "散场后一圈小客等她翻开纸页。她的外婆先坐下来，旁边留了半席。"
+      }
+    }
+  },
+  "north_mao_event": {
+    "title": "茅顿影 · 影偶过桥",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "type": "say",
+        "speaker": "mao_dunying",
+        "text": "潘石穗昨晚换了渔翁的手，今天头一回上灯就折成黑块。远一寸能保桥，近一寸能看手。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "mao_dunying",
+        "text": "新关节抬得稳。孩子坐的那半边低，前排后脑一挡，远灯照得到桥洞，近灯只剩桨和绳。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "mao_dunying",
+        "text": "把灯拉远一寸，用旧过桥那一折，还是把灯近着，用船绳的手势唱出过桥？",
+        "options": [
+          {
+            "id": "bridge",
+            "label": "移远灯，保住桥洞和过桥",
+            "action": "north_mao_choose_bridge",
+            "next": "bridge",
+            "conditions": {}
+          },
+          {
+            "id": "hands",
+            "label": "留近灯，把过桥换成解船绳",
+            "action": "north_mao_choose_hands",
+            "next": "hands",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "leave": {
+        "type": "end",
+        "text": "灯还热。等我到后面重看一遍，再请你来。"
+      },
+      "bridge": {
+        "type": "end",
+        "text": "影桥在末排仍留下一道干净的空。木箱里只留新关节上一圈试灯的蜡光。"
+      },
+      "hands": {
+        "type": "end",
+        "text": "潘石穗和灯手一起在底稿上署名。今晚的桥没人画在幕上，孩子们却跟着解了两次绳。"
+      }
+    }
+  },
+  "linan_pass_tea": {
+    "title": "隔壁的热茶",
+    "start": "choose",
+    "nodes": {
+      "choose": {
+        "type": "choice",
+        "speaker": "linan_tea_seller",
+        "text": "等这一炉水开了，我还得给客人点茶。劳驾把壶热茶捎给隔壁纸铺。再替我说一声，留两张厚纸，晚些我要包窗边那幅画。",
+        "options": [
+          {
+            "id": "carry",
+            "label": "接过茶壶",
+            "action": "linan_take_flask",
+            "next": "done",
+            "conditions": {}
+          },
+          {
+            "id": "later",
+            "label": "等会儿再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "done": {
+        "type": "end",
+        "text": "茶博士请你告诉纸铺掌柜，留两张厚纸，晚些要包窗边那幅画。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "茶博士把壶搁回柜上，拣起两只瓷盏。"
+      }
+    }
+  },
+  "linan_song_story": {
+    "title": "宋知书 · 纸背的渡口",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "linan_paper_seller",
+        "text": "我靠卖纸营生。交纸的师傅没留名字，退来的几张薄纸都是他自己补钱。今日又有人买纸，我把这一张留到了现在。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "linan_paper_seller",
+        "text": "旧校本上的渡线比画页早。纸可以换一张，旧线少了一截，若另摹一张还得把缺口也摹进去。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "linan_paper_seller",
+        "text": "客人明早来取纸。要让旧线到校本里去，还是让原图留在这间铺里？",
+        "options": [
+          {
+            "id": "copy",
+            "label": "摹渡线，原纸交还纸工",
+            "action": "linan_song_choose_copy",
+            "next": "copy",
+            "conditions": {}
+          },
+          {
+            "id": "keep",
+            "label": "原图留铺，给客人换新纸",
+            "action": "linan_song_choose_keep",
+            "next": "keep",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "copy": {
+        "type": "end",
+        "text": "他两手接回纸，说下回渡湖会告诉徒弟，那截空白画的是冲掉的石埠。"
+      },
+      "keep": {
+        "type": "end",
+        "text": "宋知书把薄纸翻了个面。这下看纸背的人，即使买不起一刀纸，也能在这里坐一会儿。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "我把纸留在竹尺底下。客人还没来，有空你再回来。"
+      }
+    }
+  },
+  "linan_qinglu_event": {
+    "title": "简晴芦 · 末一渡",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "type": "say",
+        "speaker": "jian_qinglu",
+        "text": "客人怀里有一匣药，四角都怕沾水。码头边只是顶风，出了白堤那头，回风会把船扭过去。",
+        "next": "evidence"
+      },
+      "evidence": {
+        "type": "say",
+        "speaker": "jian_qinglu",
+        "text": "孤山低阶朝风，背石的高阶干着。靠那儿得多走一程，晚些请樊远泊转送，药匣仍可在棚里压干。",
+        "next": "decision"
+      },
+      "decision": {
+        "type": "choice",
+        "speaker": "jian_qinglu",
+        "text": "跟我收帆走背风短岸，还是把匣子用干布裹好留到明早？",
+        "options": [
+          {
+            "id": "sail",
+            "label": "收帆去背风岸，陪客人步行",
+            "action": "linan_qinglu_choose_sail",
+            "next": "sail",
+            "conditions": {}
+          },
+          {
+            "id": "hold",
+            "label": "借干布留药，请早船转送",
+            "action": "linan_qinglu_choose_hold",
+            "next": "hold",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "稍后再来",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "leave": {
+        "type": "end",
+        "text": "客人在檐下。等你看过背风的阶，我们再决定最后一船开不开。"
+      },
+      "sail": {
+        "type": "end",
+        "text": "船靠住后客人只需多走一段。晴芦拿出渡牌，预备在高阶添个小字。"
+      },
+      "hold": {
+        "type": "end",
+        "text": "客人先回了邻家。干匣留在棚里，翌日由樊远泊早船交运。"
+      }
+    }
+  },
+  "gushan_plum_album": {
+    "title": "孤山题梅",
+    "start": "frame",
+    "nodes": {
+      "frame": {
+        "type": "choice",
+        "speaker": "player_yanqiu",
+        "text": "疏影横斜水清浅，暗香浮动月黄昏。",
+        "options": [
+          {
+            "id": "plum",
+            "label": "梅枝近景",
+            "action": "gushan_album_plum",
+            "next": "collect",
+            "conditions": {}
+          },
+          {
+            "id": "bridge",
+            "label": "远桥入卷",
+            "action": "gushan_album_bridge",
+            "next": "collect",
+            "conditions": {}
+          },
+          {
+            "id": "leave",
+            "label": "先收起",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "collect": {
+        "type": "end",
+        "text": "你压住纸角，盖下小印。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "你把纸收回袖中。"
+      }
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "stops": {
+    "yard_door_ask": [
+      353,
+      277
+    ],
+    "yard_door_try": [
+      208,
+      447
+    ],
+    "lamp_shadow_ask": [
+      637,
+      350
+    ],
+    "lamp_shadow_low": [
+      515,
+      402
+    ],
+    "lamp_shadow_high": [
+      353,
+      304
+    ],
+    "lamp_shadow_tell": [
+      555,
+      428
+    ],
+    "garden_bench_ask": [
+      204,
+      406
+    ],
+    "garden_bench_place": [
+      556,
+      320
+    ]
+  },
+  "residents": {
+    "chengdu_lanes": {
+      "seed": 491,
+      "depth": [
+        243,
+        53,
+        917,
+        106
+      ],
+      "destinations": {
+        "yard": [
+          [
+            378,
+            244
+          ],
+          [
+            361,
+            282
+          ],
+          [
+            337,
+            315
+          ],
+          [
+            322,
+            339
+          ]
+        ],
+        "porridge": [
+          [
+            184,
+            445
+          ],
+          [
+            210,
+            424
+          ],
+          [
+            243,
+            397
+          ],
+          [
+            272,
+            377
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "guo_qilan",
+          "atlas": "res://assets/art/chengdu_neighbors/guo-qilan.png",
+          "home": [
+            360,
+            263
+          ],
+          "facing": "left",
+          "areas": [
+            "yard"
+          ],
+          "speed": 0.9,
+          "height": 1.0,
+          "tint": "#f8efdf",
+          "delay": 0.75
+        },
+        {
+          "id": "qiu_ningen",
+          "atlas": "res://assets/art/chengdu_neighbors/qiu-ningen.png",
+          "home": [
+            211,
+            431
+          ],
+          "facing": "up",
+          "areas": [
+            "porridge"
+          ],
+          "speed": 1.05,
+          "height": 0.78,
+          "tint": "#f8efdf",
+          "delay": 1.4
+        }
+      ]
+    },
+    "chengdu_market": {
+      "seed": 209,
+      "depth": [
+        520,
+        56,
+        935,
+        107
+      ],
+      "destinations": {
+        "lamp_stall": [
+          [
+            571,
+            360
+          ],
+          [
+            594,
+            372
+          ],
+          [
+            614,
+            366
+          ],
+          [
+            642,
+            363
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "hua_xun",
+          "atlas": "res://assets/art/chengdu_neighbors/hua-xun.png",
+          "home": [
+            624,
+            365
+          ],
+          "facing": "left",
+          "areas": [
+            "lamp_stall"
+          ],
+          "speed": 0.86,
+          "height": 1.04,
+          "tint": "#f8efdf",
+          "delay": 1.05
+        }
+      ]
+    },
+    "chengdu_willow": {
+      "seed": 712,
+      "depth": [
+        523,
+        58,
+        924,
+        112
+      ],
+      "destinations": {
+        "apprentice": [
+          [
+            546,
+            380
+          ],
+          [
+            571,
+            391
+          ],
+          [
+            601,
+            376
+          ],
+          [
+            647,
+            374
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "nie_hui",
+          "atlas": "res://assets/art/chengdu_neighbors/nie-hui.png",
+          "home": [
+            576,
+            381
+          ],
+          "facing": "down",
+          "areas": [
+            "apprentice"
+          ],
+          "speed": 1.02,
+          "height": 1.0,
+          "tint": "#f8efdf",
+          "delay": 0.9
+        }
+      ]
+    },
+    "chengdu_inner": {
+      "seed": 218,
+      "depth": [
+        695,
+        62,
+        922,
+        109
+      ],
+      "destinations": {
+        "water_rounds": [
+          [
+            138,
+            389
+          ],
+          [
+            174,
+            407
+          ],
+          [
+            221,
+            423
+          ],
+          [
+            249,
+            391
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "cheng_tingxi",
+          "atlas": "res://assets/art/chengdu_neighbors/cheng-tingxi.png",
+          "home": [
+            221,
+            399
+          ],
+          "facing": "left",
+          "areas": [
+            "water_rounds"
+          ],
+          "speed": 0.91,
+          "height": 1.0,
+          "tint": "#f8efdf",
+          "delay": 0.5
+        }
+      ]
+    },
+    "chengdu_garden": {
+      "seed": 100,
+      "depth": [
+        380,
+        49,
+        897,
+        105
+      ],
+      "destinations": {
+        "bench_rounds": [
+          [
+            508,
+            290
+          ],
+          [
+            543,
+            300
+          ],
+          [
+            574,
+            280
+          ],
+          [
+            550,
+            330
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "xiang_wanfang",
+          "atlas": "res://assets/art/chengdu_neighbors/xiang-wanfang.png",
+          "home": [
+            541,
+            322
+          ],
+          "facing": "left",
+          "areas": [
+            "bench_rounds"
+          ],
+          "speed": 0.83,
+          "height": 1.0,
+          "tint": "#f8efdf",
+          "delay": 0.69
+        }
+      ]
+    }
+  }
+}

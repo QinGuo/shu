@@ -20,6 +20,6 @@ def main():
  missing=sorted(chars-set(f.getBestCmap()))
  if missing:raise SystemExit('Missing glyphs '+str(missing))
  out=root/'assets/fonts/ShuSwordMocapSerif.ttf';f.save(out)
- meta={'Source':'https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf','SourceSHA256':actual,'License':'SIL Open Font License 1.1','LicenseFile':'OFL-Serif.txt','DerivedName':'Shu Sword Motion Serif','Tool':'fontTools '+fontTools.__version__,'DerivedSHA256':hashlib.sha256(out.read_bytes()).hexdigest(),'Codepoints':len(chars),'MissingCodepoints':missing}
+ meta={'Source':'Google Fonts: Noto Serif SC (source SHA256 recorded)','SourceSHA256':actual,'License':'SIL Open Font License 1.1','LicenseFile':'OFL-Serif.txt','DerivedName':'Shu Sword Motion Serif','Tool':'fontTools '+fontTools.__version__,'DerivedSHA256':hashlib.sha256(out.read_bytes()).hexdigest(),'Codepoints':len(chars),'MissingCodepoints':missing}
  (root/'assets/fonts/source-sword-mocap.json').write_text(json.dumps(meta,indent=2)+'\n');print('FONT',len(chars),'glyphs',out.stat().st_size,'bytes, no missing glyphs')
 if __name__=='__main__':main()

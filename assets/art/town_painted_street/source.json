@@ -7,7 +7,7 @@
   "model": null,
   "source_date": "2026-10-29",
   "rights": "Original project key-art calibration; no commercial game imagery or downloaded art. Existing Shu camera capture and original A concept only.",
-  "source_repo": "jggagi/shu",
+  "source_repo": "local project",
   "source_commit": "36760937d1c643a53652ccc5cffd8001ff785a1c",
   "source_metadata": "assets/art/town_painted_street/source.json",
   "source_prompt": "art/prompts/town-painted-street-20261029/camera-locked-street.txt",

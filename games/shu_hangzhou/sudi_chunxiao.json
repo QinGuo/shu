@@ -1,0 +1,91 @@
+{
+  "scene": {
+    "hangzhou_sudi_chunxiao": {
+      "label": "临安 · 苏堤春晓",
+      "description": "从堤路转进碑亭。石阶下听得见湖水，亭旁有一方石凳。",
+      "background": "res://assets/art/hangzhou_sudi_chunxiao/spring-dawn.webp",
+      "accent": "#496760",
+      "present": [
+        "player_yanqiu",
+        "mo_qingyan",
+        "mo_fenglin"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "chunxiao_read_stele": {
+      "label": "读碑",
+      "description": "走到石阶前，看看碑上的字。",
+      "result": "碑上题着「蘇堤春曉」。檐影还压着石阶，湖对岸已经亮了一线。",
+      "scenes": [
+        "hangzhou_sudi_chunxiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "chunxiao_sit": {
+      "label": "坐一会儿",
+      "description": "在亭边石凳坐一会儿。",
+      "result": "石凳还带着晨凉。柳丝垂到水边，水纹一圈圈散开。",
+      "scenes": [
+        "hangzhou_sudi_chunxiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "chunxiao_return_dike": {
+      "label": "返回苏堤",
+      "description": "沿来时的石路回到苏堤。",
+      "result": "已回到苏堤。",
+      "scenes": [
+        "hangzhou_sudi_chunxiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_sudi",
+      "target_entry": "chunxiao_path"
+    }
+  },
+  "resident_profiles": {
+    "mo_qingyan": {
+      "name": "莫轻砚",
+      "role": "陪父访碑的书塾学生",
+      "background": "父亲眼睛看近处费力，她把看到的残笔用竹枝在沙面描给他听。会读诗，也肯在认不出时留白。",
+      "opening_line": "这笔是石面剥了，还是我画轻了？你站偏一点帮我看。"
+    },
+    "mo_fenglin": {
+      "name": "莫奉林",
+      "role": "塾师",
+      "background": "患眼疾后让女儿代读时，发现她会把不懂的几处记到次日再问。打算书塾也试试这办法。",
+      "opening_line": "你们先都读一遍。我看不清石，耳朵还听得清你们。"
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      744
+    ],
+    [
+      210,
+      730
+    ],
+    [
+      429,
+      735
+    ],
+    [
+      653,
+      731
+    ],
+    [
+      847,
+      735
+    ],
+    [
+      1049,
+      718
+    ],
+    [
+      1207,
+      700
+    ],
+    [
+      1334,
+      691
+    ],
+    [
+      1472,
+      710
+    ],
+    [
+      1505,
+      734
+    ],
+    [
+      1505,
+      973
+    ],
+    [
+      24,
+      973
+    ]
+  ],
+  "spawn": [
+    618,
+    865
+  ],
+  "entries": {
+    "from_shrine": [
+      161,
+      889
+    ],
+    "from_chaotian": [
+      1400,
+      899
+    ],
+    "from_wansong": [
+      1249,
+      776
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "shrine",
+      "label": "下坡去表忠观",
+      "point": [
+        79,
+        876
+      ],
+      "activity": "wushan_to_qian_shrine"
+    },
+    {
+      "id": "flags",
+      "label": "靠江的风旗与线轴",
+      "point": [
+        259,
+        799
+      ],
+      "activity": "wushan_flags"
+    },
+    {
+      "id": "bucket",
+      "label": "石阶的内弯",
+      "point": [
+        1029,
+        790
+      ],
+      "activity": "wushan_bucket"
+    },
+    {
+      "id": "wansong",
+      "label": "去万松岭的山阶",
+      "point": [
+        1267,
+        757
+      ],
+      "activity": "wushan_to_wansong"
+    },
+    {
+      "id": "chaotian",
+      "label": "下吴山回朝天门",
+      "point": [
+        1446,
+        909
+      ],
+      "activity": "wushan_to_chaotian"
+    }
+  ],
+  "residents": {
+    "seed": 14137,
+    "depth": [
+      735,
+      86,
+      976,
+      135
+    ],
+    "destinations": {
+      "you_qiwen": [
+        [
+          268,
+          858
+        ],
+        [
+          533,
+          839
+        ],
+        [
+          659,
+          882
+        ]
+      ],
+      "e_qiguai": [
+        [
+          925,
+          855
+        ],
+        [
+          1225,
+          850
+        ],
+        [
+          1366,
+          881
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "you_qiwen",
+        "atlas": "res://assets/art/hangzhou_south_banks/you-qiwen.png",
+        "home": [
+          408,
+          862
+        ],
+        "facing": "down",
+        "areas": [
+          "you_qiwen"
+        ],
+        "speed": 0.86,
+        "height": 1,
+        "tint": "#fff6e8",
+        "delay": 1.9
+      },
+      {
+        "id": "e_qiguai",
+        "atlas": "res://assets/art/hangzhou_south_banks/e-qiguai.png",
+        "home": [
+          1090,
+          848
+        ],
+        "facing": "down",
+        "areas": [
+          "e_qiguai"
+        ],
+        "speed": 0.86,
+        "height": 1,
+        "tint": "#fff6e8",
+        "delay": 2.55
+      }
+    ]
+  }
+}

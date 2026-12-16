@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "characters": {
+    "guard": {
+      "path": "res://assets/art/town_noodle_service/guard.png",
+      "metadata": "res://assets/art/town_noodle_service/guard.json"
+    },
+    "cook": {
+      "path": "res://assets/art/town_noodle_service/cook.png",
+      "metadata": "res://assets/art/town_noodle_service/cook.json"
+    }
+  },
+  "source": "res://assets/art/town_noodle_service/source.json"
+}

@@ -117,7 +117,7 @@ var _battle_audio: FormationAudio
 var _visible_health := PackedInt32Array()
 var _attack_landed := false
 var _anticipating_strike := false
-var _playback_rate := 1.0
+var _playback_rate := 0.5
 var _playback_paused := false
 var _presentation_tweens: Array[Tween] = []
 var _paused_motion_tweens: Array[Tween] = []
@@ -128,6 +128,7 @@ var _pending_push_log: Dictionary
 var _push_settled := false
 var _pressed_cell := NO_CELL
 var _pressed_index := -1
+var _frame_caption_keys: Array[String] = []
 var _pointer_origin := Vector2.ZERO
 var _pointer_position := Vector2.ZERO
 var _drag_index := -1
@@ -1311,7 +1312,7 @@ func _draw_opening(canvas: Control) -> void:
 			_draw_forecast_arrow(canvas, act.from, act.to, HIT_INK, false)
 			var copy := "%s · %s受击 %d" % [actor.short_name, target.short_name, act.damage]
 			if act.get("effect") == "push" or (act.get("interrupted", false) and act.has("form")):
-				copy = "%s · %s · %s受击 %d" % [actor.short_name, act.form, target.short_name, act.damage]
+				copy = "%s · %s · %s受击 %d" % [actor.short_name, str(act.get("form", act.get("form_label", "招式"))), target.short_name, act.damage]
 				copy += _forecast_push_note(canvas, act)
 			var mitigation := _mitigation_text(act, target.short_name)
 			if not mitigation.is_empty():
@@ -1377,8 +1378,9 @@ func _draw_duel_opening(canvas: Control) -> void:
 			copy += " · " + _mitigation_text(act, target.short_name)
 		elif int(act.get("guarded", 0)) > 0:
 			copy += " · " + _mitigation_text(act, target.short_name)
-		if act.get("effect") == "sweep" and act.sweep_cells.size() > 1:
-			copy = "%s · %s · 命中 %d 处" % [actor.short_name, label, act.sweep_cells.size()]
+		var act_sweeps: Array = act.get("sweep_cells", []) as Array
+		if act.get("effect") == "sweep" and act_sweeps.size() > 1:
+			copy = "%s · %s · 命中 %d 处" % [actor.short_name, label, act_sweeps.size()]
 		copy += _forecast_push_note(canvas, act)
 		if act.has("follow_step"):
 			_draw_forecast_arrow(canvas, act.from, act.follow_step, ink, true)
@@ -1461,6 +1463,7 @@ func _draw_strikes(canvas: Control) -> void:
 	if readable_grid and not show_ground_actions and elapsed >= PUSH_CONTACT:
 		_draw_impact_cells(canvas, alpha)
 	var caption_y := 34.0 + _caption_top_inset()
+	_frame_caption_keys.clear()
 	for mark: Dictionary in _strike_marks:
 		var from := _project_cell(mark.from, 0.64)
 		var to := _project_cell(mark.to, 0.72)
@@ -1470,8 +1473,10 @@ func _draw_strikes(canvas: Control) -> void:
 		if _jiang_motion != null and mark.index == 0 and not mark.get("sweep_followup", false):
 			_draw_jiang_blade(canvas, elapsed, str(mark.get("effect", "strike")))
 		if mark.has("form"):
+			var cap_before := _frame_caption_keys.size()
 			_draw_form(canvas, mark, elapsed, alpha, caption_y)
-			caption_y += 29.0
+			if _frame_caption_keys.size() > cap_before:
+				caption_y += 29.0
 		elif staged_exchanges and not mark.get("sweep_followup", false):
 			var attacker: Dictionary = _battle.units[mark.index]
 			var basic: Dictionary = mark.get("basic_attack", {})
@@ -1480,8 +1485,10 @@ func _draw_strikes(canvas: Control) -> void:
 			var blade_to := _basic_attack_destination(mark)
 			_draw_basic_attack(canvas, blade_from, blade_to, elapsed, blade, str(basic.get("effect", "")))
 			if (not _live_battle or live_attack_captions) and (not show_contact_log or elapsed < PUSH_CONTACT):
+				var cap_before2 := _frame_caption_keys.size()
 				_draw_field_caption(canvas, Vector2(26, caption_y), "%s · %s" % [attacker.short_name, basic.get("label", "出手")], blade)
-			caption_y += 29.0
+				if _frame_caption_keys.size() > cap_before2:
+					caption_y += 29.0
 		if elapsed < PUSH_CONTACT and (staged_exchanges or mark.has("form") or mark.get("sweep_followup", false)):
 			continue
 		var target: Dictionary = _battle.units[mark.target]
@@ -1522,13 +1529,15 @@ func _draw_contact_log(canvas: Control) -> void:
 		width = maxf(width, font.get_string_size(row.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x)
 	var origin := Vector2(canvas.size.x - width - 39.0, 15.0 + _caption_top_inset())
 	var panel := Rect2(origin, Vector2(width + 22.0, _contact_log.size() * 26.0 + 10.0))
-	canvas.draw_rect(panel, Color("#14231ee8"))
+	canvas.draw_rect(panel, Color(0.97, 0.95, 0.91, 0.84))
+	canvas.draw_rect(panel, Color(0.58, 0.66, 0.62, 0.62), false, 1.0)
 	for index in _contact_log.size():
 		var row := _contact_log[index]
 		var left := origin + Vector2(0, 6 + index * 26)
-		var ink := Color(row.ink, 1.0 if index == 0 else 0.80)
-		canvas.draw_line(left, left + Vector2(0, 23), ink, 2.0)
-		canvas.draw_string(font, left + Vector2(10, 18), row.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, ink)
+		var bar_ink := Color((row.ink as Color).darkened(0.35), 1.0 if index == 0 else 0.78)
+		var txt_ink := Color(0.12, 0.15, 0.13, 1.0 if index == 0 else 0.78)
+		canvas.draw_line(left + Vector2(2, 0), left + Vector2(2, 23), bar_ink, 2.0)
+		canvas.draw_string(font, left + Vector2(10, 18), row.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, txt_ink)
 
 
 func _draw_support(canvas: Control) -> void:
@@ -1633,8 +1642,11 @@ func _draw_form(canvas: Control, hit: Dictionary, elapsed: float, alpha: float, 
 	var to := _project_cell(hit.to, 0.93)
 	var blade := Color(FORM_LIGHT, alpha)
 	var actor: Dictionary = _battle.units[hit.index]
-	var copy := "%s · %s" % [actor.short_name, hit.form]
-	match str(hit.effect):
+	var hit_form := str(hit.get("form", hit.get("form_label", "招式")))
+	var hit_effect := str(hit.get("effect", ""))
+	var sweep_arr: Array = hit.get("sweep_cells", []) as Array
+	var copy := "%s · %s" % [actor.short_name, hit_form]
+	match hit_effect:
 		"pierce":
 			blade = Color(THRUST_INK, alpha)
 			_draw_thrust(canvas, from, to, elapsed, blade)
@@ -1644,9 +1656,9 @@ func _draw_form(canvas: Control, hit: Dictionary, elapsed: float, alpha: float, 
 			blade = Color(SWEEP_INK, alpha)
 			_draw_sweep(canvas, hit, elapsed, blade)
 			if elapsed >= PUSH_CONTACT:
-				copy += " · 横扫命中 %d" % hit.sweep_cells.size()
+				copy += " · 横扫命中 %d" % sweep_arr.size()
 		_:
-			if hit.effect != "push" or _blade_trail == null or hit.index != 0:
+			if hit_effect != "push" or _blade_trail == null or hit.index != 0:
 				_draw_slash(canvas, from, to, elapsed, blade)
 			if elapsed >= PUSH_CONTACT and hit.get("interrupted", false):
 				var across := (to - from).normalized().orthogonal() * 19.0
@@ -1710,7 +1722,8 @@ func _draw_sweep(canvas: Control, hit: Dictionary, elapsed: float, ink: Color) -
 	var facing := atan2(ahead.z, ahead.x)
 	var left := 0.0
 	var right := 0.0
-	for cell: Vector2i in hit.sweep_cells:
+	var sweep_list: Array = hit.get("sweep_cells", []) as Array
+	for cell: Vector2i in sweep_list:
 		var ray := _world_position(cell) - origin
 		var angle := wrapf(atan2(ray.z, ray.x) - facing, -PI, PI)
 		left = minf(left, angle)
@@ -1765,13 +1778,20 @@ func _draw_push(canvas: Control, hit: Dictionary, blocked: bool, blade: Color, t
 
 
 func _draw_field_caption(canvas: Control, baseline: Vector2, copy: String, ink: Color) -> void:
+	if baseline.x <= 32.0:
+		if _frame_caption_keys.has(copy):
+			return
+		_frame_caption_keys.append(copy)
 	var font := get_theme_default_font()
 	var width := font.get_string_size(copy, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
 	var paper := Rect2(baseline - Vector2(11, 21), Vector2(width + 22, 28))
-	var caption := Color(ink, minf(1.0, ink.a * 1.9))
-	canvas.draw_rect(paper, Color(0.085, 0.13, 0.115, caption.a))
-	canvas.draw_line(paper.position, paper.position + Vector2(0, paper.size.y), caption, 2)
-	canvas.draw_string(font, baseline, copy, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, caption)
+	var alpha := clampf(ink.a * 1.9, 0.0, 1.0)
+	var bar_ink := Color(ink.darkened(0.32), alpha)
+	var txt_ink := Color(0.12, 0.15, 0.13, alpha)
+	canvas.draw_rect(paper, Color(0.97, 0.95, 0.91, 0.86 * alpha))
+	canvas.draw_rect(paper, Color(0.56, 0.65, 0.60, 0.65 * alpha), false, 1.0)
+	canvas.draw_line(paper.position + Vector2(1, 0), paper.position + Vector2(1, paper.size.y), bar_ink, 2.5)
+	canvas.draw_string(font, baseline, copy, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, txt_ink)
 
 
 func _draw_tile_caption(canvas: Control, cell: Vector2i, copy: String, ink: Color, beside := false) -> void:
@@ -2268,12 +2288,12 @@ func _add_fighter(index: int) -> void:
 	var tag := Label.new()
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.add_theme_font_size_override("font_size", 15)
-	tag.add_theme_color_override("font_color", Color("#f5eee0"))
+	tag.add_theme_color_override("font_color", Color("#1e2521"))
 	var paper := StyleBoxFlat.new()
-	paper.bg_color = Color("#222824ed")
+	paper.bg_color = Color(0.97, 0.95, 0.91, 0.84)
 	paper.border_color = side
 	paper.set_border_width_all(1)
-	paper.set_corner_radius_all(4)
+	paper.set_corner_radius_all(6)
 	paper.content_margin_left = 7
 	paper.content_margin_right = 7
 	paper.content_margin_top = 2
@@ -2286,7 +2306,7 @@ func _add_fighter(index: int) -> void:
 	health.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	health.size.y = 3
 	var well := StyleBoxFlat.new()
-	well.bg_color = Color("#2c2923")
+	well.bg_color = Color(0.84, 0.82, 0.77, 0.78)
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = BLOCK_LIGHT if focus_exchange_nameplates and _friendly_cargo(unit) else side
 	health.add_theme_stylebox_override("background", well)

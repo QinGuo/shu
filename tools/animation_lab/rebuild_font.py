@@ -20,6 +20,6 @@ def main():
   if record.nameID in names:record.string=names[record.nameID].encode(record.getEncoding())
  if chars-set(font.getBestCmap()):raise SystemExit('Font coverage incomplete')
  out=root/'assets/fonts/ShuAnimationLabSerif.ttf';font.save(out)
- meta={'Source':'https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf','SourceSHA256':SHA,'License':'SIL Open Font License 1.1','LicenseFile':'OFL-Serif.txt','DerivedName':names[1],'Codepoints':len(chars),'Tool':'fontTools '+fontTools.__version__,'DerivedSHA256':hashlib.sha256(out.read_bytes()).hexdigest(),'Rebuild':'python tools/animation_lab/rebuild_font.py <source-font>'}
+ meta={'Source':'Google Fonts: Noto Serif SC (source SHA256 recorded)','SourceSHA256':SHA,'License':'SIL Open Font License 1.1','LicenseFile':'OFL-Serif.txt','DerivedName':names[1],'Codepoints':len(chars),'Tool':'fontTools '+fontTools.__version__,'DerivedSHA256':hashlib.sha256(out.read_bytes()).hexdigest(),'Rebuild':'python tools/animation_lab/rebuild_font.py <source-font>'}
  (out.parent/'source-animation-lab.json').write_text(json.dumps(meta,indent=2)+'\n');print('LAB_FONT',len(chars),'codepoints; coverage PASS')
 if __name__=='__main__':main()

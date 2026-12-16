@@ -1,0 +1,244 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    198,
+    884
+  ],
+  "entries": {
+    "west_gate": [
+      198,
+      884
+    ],
+    "from_lotus": [
+      1364,
+      894
+    ]
+  },
+  "ground": [
+    [
+      31,
+      803
+    ],
+    [
+      286,
+      803
+    ],
+    [
+      561,
+      799
+    ],
+    [
+      768,
+      800
+    ],
+    [
+      945,
+      805
+    ],
+    [
+      1208,
+      804
+    ],
+    [
+      1414,
+      817
+    ],
+    [
+      1499,
+      837
+    ],
+    [
+      1499,
+      945
+    ],
+    [
+      1280,
+      951
+    ],
+    [
+      1140,
+      972
+    ],
+    [
+      388,
+      972
+    ],
+    [
+      278,
+      939
+    ],
+    [
+      31,
+      903
+    ]
+  ],
+  "stops": [
+    {
+      "id": "moon",
+      "label": "月门",
+      "point": [
+        527,
+        831
+      ],
+      "activity": "guozhuang_look_moon"
+    },
+    {
+      "id": "maple",
+      "label": "方窗",
+      "point": [
+        1183,
+        851
+      ],
+      "activity": "guozhuang_look_maple"
+    },
+    {
+      "id": "frame",
+      "label": "借景",
+      "point": [
+        845,
+        875
+      ],
+      "activity": "guozhuang_open_frame"
+    },
+    {
+      "id": "return",
+      "label": "回堤路",
+      "point": [
+        133,
+        866
+      ],
+      "activity": "guozhuang_return_dike"
+    },
+    {
+      "id": "lotus_yard",
+      "label": "沿荷岸去曲院",
+      "point": [
+        1416,
+        890
+      ],
+      "activity": "guozhuang_to_lotus_yard"
+    },
+    {
+      "id": "reed_handoff",
+      "label": "窗脚留出的芦屏",
+      "point": [
+        736,
+        850
+      ],
+      "activity": "guozhuang_reed_handoff",
+      "hide_shortcut": true
+    },
+    {
+      "id": "compare",
+      "label": "擦窗人用的矮凳",
+      "point": [
+        1054,
+        916
+      ],
+      "activity": "guozhuang_shen_compare",
+      "hide_shortcut": true
+    },
+    {
+      "id": "shen",
+      "label": "枫径边找沈晴画",
+      "point": [
+        949,
+        897
+      ],
+      "activity": "guozhuang_shen_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "changed_bench",
+      "label": "移到月门外的凳",
+      "point": [
+        562,
+        919
+      ],
+      "activity": "guozhuang_shen_read_bench",
+      "hide_shortcut": true
+    },
+    {
+      "id": "changed_hour",
+      "label": "开窗的值事木牌",
+      "point": [
+        1303,
+        852
+      ],
+      "activity": "guozhuang_shen_read_hour",
+      "hide_shortcut": true
+    }
+  ],
+  "frames": {
+    "moon": [
+      326,
+      360,
+      414,
+      427
+    ],
+    "maple": [
+      935,
+      431,
+      485,
+      278
+    ]
+  },
+  "residents": {
+    "seed": 3514,
+    "depth": [
+      805,
+      91,
+      951,
+      118
+    ],
+    "destinations": {
+      "garden": [
+        [
+          399,
+          865
+        ],
+        [
+          580,
+          853
+        ],
+        [
+          703,
+          884
+        ],
+        [
+          912,
+          858
+        ],
+        [
+          1065,
+          886
+        ],
+        [
+          1276,
+          859
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "shen_qinghua",
+        "atlas": "res://assets/art/hangzhou_guozhuang/shen-qinghua.png",
+        "home": [
+          1050,
+          858
+        ],
+        "facing": "left",
+        "areas": [
+          "garden"
+        ],
+        "speed": 0.9,
+        "height": 1.03,
+        "tint": "#fff5ef",
+        "delay": 1.7
+      }
+    ]
+  }
+}

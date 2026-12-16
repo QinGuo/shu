@@ -33,7 +33,7 @@ func setup(host: RefCounted, map_id: String, map: Dictionary, font: Font, enable
 	scene_id = map_id
 	definition = map.duplicate(true)
 	_font = font
-	navigation = NavigationScript.new()
+	navigation = _new_navigation()
 	navigation.call("configure", definition)
 	var state: Dictionary = session.call("snapshot")
 	_run_id = str(state.run_id)
@@ -44,6 +44,15 @@ func setup(host: RefCounted, map_id: String, map: Dictionary, font: Font, enable
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if enabled else Control.CURSOR_ARROW
 	queue_redraw()
+
+
+func _new_navigation() -> RefCounted:
+	return NavigationScript.new()
+
+
+func _interaction_point(id: String) -> Vector2:
+	var coordinates: Array = definition.interactions[id].position
+	return Vector2(float(coordinates[0]), float(coordinates[1]))
 
 
 func audit() -> Dictionary:
@@ -90,9 +99,7 @@ func click_at(point: Vector2) -> bool:
 	var nearest := 44.0
 	var interactions: Dictionary = definition.get("interactions", {})
 	for id: String in interactions:
-		var target: Dictionary = interactions[id]
-		var coordinates: Array = target.position
-		var at := Vector2(float(coordinates[0]), float(coordinates[1]))
+		var at := _interaction_point(id)
 		var center := at - Vector2(0, 24) if id == "tea_seller" else at
 		var distance := point.distance_to(center)
 		if distance < nearest:
@@ -109,7 +116,7 @@ func walk_to_interaction(id: String) -> bool:
 	var target: Dictionary = definition.get("interactions", {}).get(id, {})
 	if target.is_empty():
 		return false
-	var destination := Vector2(float(target.position[0]), float(target.position[1]))
+	var destination := _interaction_point(id)
 	return _start_walk(destination, float(target.radius), id)
 
 

@@ -16,6 +16,11 @@ const MUTE := Color("#a7ad94")
 const JADE := Color("#8dc5af")
 const LIVE_ATTACK := Color("#edcd87")
 const LIVE_HURT := Color("#f3aa88")
+const XUAN_INK := Color("#1f2622")
+const XUAN_MUTE := Color("#5a645d")
+const XUAN_JADE := Color("#134234")
+const XUAN_ATTACK := Color("#8a5b14")
+const XUAN_HURT := Color("#a83424")
 
 var _battle := Rules.new()
 var enable_opening_forecast := false
@@ -62,7 +67,7 @@ var _audio_toggle: Button
 var _pause_button: Button
 var _step_button: Button
 var _rate_button: Button
-var _playback_rate := 1.0
+var _playback_rate := 0.5
 var _playback_paused := false
 var _step_pending := false
 var _status_before_pause := ""
@@ -112,7 +117,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var backing := ColorRect.new()
 	backing.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	backing.color = Color("#202720")
+	backing.color = Color("#ebe7de")
 	add_child(backing)
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -134,10 +139,10 @@ func _ready() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 16)
 	layout.add_child(header)
-	_title_label = _label(_title(), 32, PAPER)
+	_title_label = _label(_title(), 32, XUAN_INK)
 	_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(_title_label)
-	_status = _label("", 23, JADE)
+	_status = _label("", 23, XUAN_JADE)
 	_status.name = "SkirmishStatus"
 	header.add_child(_status)
 	if enable_playback_controls:
@@ -151,7 +156,7 @@ func _ready() -> void:
 			_step_button.tooltip_text = "播到下一次拍末后暂停。"
 			_step_button.hide()
 			header.add_child(_step_button)
-		_rate_button = _button("1 倍速", "BattleRateToggle", _toggle_playback_rate)
+		_rate_button = _button("0.5 倍速", "BattleRateToggle", _toggle_playback_rate)
 		_rate_button.custom_minimum_size.x = 102
 		_rate_button.toggle_mode = true
 		_rate_button.tooltip_text = "切换交手演出速度"
@@ -171,7 +176,7 @@ func _ready() -> void:
 
 	var setting := PanelContainer.new()
 	setting.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var frame := _paper(Color("#394237"), Color("#62674c"), 2)
+	var frame := _paper(Color("#e2dfd6"), Color("#9da89f"), 2)
 	if thin_battle_frame:
 		frame.set_content_margin_all(1.0)
 		frame.set_border_width_all(1)
@@ -236,7 +241,7 @@ func _ready() -> void:
 		_phase_controls = HFlowContainer.new()
 		_phase_controls.add_theme_constant_override("h_separation", 20)
 		footer.add_child(_phase_controls)
-	_hint = _label("", 17, PAPER)
+	_hint = _label("", 17, Color("#2b332e"))
 	_hint.name = "SkirmishHint"
 	if compact_battle_ui:
 		_hint.clip_text = true
@@ -261,7 +266,8 @@ func _ready() -> void:
 		_cards.append(card)
 	_start = _button("开始演阵", "StartSkirmish", _advance_or_reset)
 	_start.custom_minimum_size.x = 182
-	_start.add_theme_stylebox_override("normal", _paper(Color("#345f50"), JADE, 1))
+	_start.add_theme_stylebox_override("normal", _paper(Color(0.86, 0.94, 0.90, 0.86), Color(0.40, 0.60, 0.52, 0.78), 1))
+	_start.add_theme_color_override("font_color", Color("#143d30"))
 	lineup.add_child(_start)
 	if enable_keyboard_deployment:
 		_field.deployment_start_requested.connect(_start.grab_focus)
@@ -295,8 +301,8 @@ func _build_edge_shade() -> TextureRect:
 	var fade := Gradient.new()
 	fade.offsets = PackedFloat32Array([0.0, 0.075, 0.145, 0.84, 0.945, 1.0])
 	fade.colors = PackedColorArray([
-		Color("#111913ec"), Color("#11191399"), Color("#11191300"),
-		Color("#11191300"), Color("#111913bc"), Color("#111913f0"),
+		Color(0.96, 0.94, 0.90, 0.88), Color(0.96, 0.94, 0.90, 0.50), Color(0.96, 0.94, 0.90, 0.0),
+		Color(0.96, 0.94, 0.90, 0.0), Color(0.96, 0.94, 0.90, 0.50), Color(0.96, 0.94, 0.90, 0.88),
 	])
 	var texture := GradientTexture2D.new()
 	texture.width = 1
@@ -389,12 +395,12 @@ func _toggle_playback_rate() -> void:
 	if not _running:
 		return
 	var previous := _playback_rate
-	_playback_rate = 2.0 if _playback_rate == 1.0 else 1.0
+	_playback_rate = 1.0 if _playback_rate < 0.75 else (2.0 if _playback_rate < 1.5 else 0.5)
 	if not _timer.is_stopped():
 		_timer.start(_timer.time_left * previous / _playback_rate)
 	_field.set_playback_rate(_playback_rate)
-	_rate_button.text = "2 倍速" if _playback_rate == 2.0 else "1 倍速"
-	_rate_button.set_pressed_no_signal(_playback_rate == 2.0)
+	_rate_button.text = "2 倍速" if _playback_rate >= 1.5 else ("1 倍速" if _playback_rate >= 0.75 else "0.5 倍速")
+	_rate_button.set_pressed_no_signal(_playback_rate >= 1.5)
 
 
 func _new_field() -> Stage:
@@ -510,8 +516,8 @@ func _build_live_roster() -> void:
 	for index: int in _live_vitals_indices():
 		var cargo: bool = _battle.units[index].get("cargo", false)
 		var panel := PanelContainer.new()
-		var border := Color("#a18350") if cargo else Color("#58684f")
-		var skin := _paper(Color("#26332b"), border, 1)
+		var border := Color("#b89552") if cargo else Color("#7c8f83")
+		var skin := _paper(Color(0.97, 0.95, 0.91, 0.78), border, 1)
 		skin.content_margin_top = 4
 		skin.content_margin_bottom = 4
 		panel.add_theme_stylebox_override("panel", skin)
@@ -524,7 +530,8 @@ func _build_live_roster() -> void:
 			var portrait := TextureRect.new()
 			portrait.texture = icon
 			portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			portrait.clip_contents = true
 			portrait.custom_minimum_size = Vector2(49, 49)
 			row.add_child(portrait)
 		var vitals := VBoxContainer.new()
@@ -532,7 +539,7 @@ func _build_live_roster() -> void:
 		vitals.alignment = BoxContainer.ALIGNMENT_CENTER
 		vitals.add_theme_constant_override("separation", 4)
 		row.add_child(vitals)
-		var nameplate := _label("", 19, PAPER)
+		var nameplate := _label("", 19, XUAN_INK)
 		nameplate.name = "BattleLiveHealthLabel_%d" % index
 		_live_labels[index] = nameplate
 		vitals.add_child(nameplate)
@@ -542,17 +549,17 @@ func _build_live_roster() -> void:
 		bar.custom_minimum_size.y = 6
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var well := StyleBoxFlat.new()
-		well.bg_color = Color("#141c18")
+		well.bg_color = Color(0.84, 0.82, 0.77, 0.75)
 		well.set_corner_radius_all(2)
 		var fill := StyleBoxFlat.new()
-		fill.bg_color = Color("#edcd87") if cargo else JADE
+		fill.bg_color = Color("#c49442") if cargo else Color("#3c8a72")
 		fill.set_corner_radius_all(2)
 		bar.add_theme_stylebox_override("background", well)
 		bar.add_theme_stylebox_override("fill", fill)
 		_live_health[index] = bar
 		vitals.add_child(bar)
 		if live_exchange_cues:
-			var cue := _label("", 16, PAPER)
+			var cue := _label("", 16, XUAN_INK)
 			cue.name = "BattleLiveCue_%d" % index
 			cue.clip_text = true
 			cue.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -566,17 +573,17 @@ func _build_paused_summary(layout: VBoxContainer) -> void:
 	_paused_summary.name = "BattlePausedSummary"
 	_paused_summary.custom_minimum_size.x = 790
 	_paused_summary.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_paused_summary.add_theme_stylebox_override("panel", _paper(Color("#233128f2"), Color("#728568"), 1))
+	_paused_summary.add_theme_stylebox_override("panel", _paper(Color(0.97, 0.95, 0.91, 0.88), Color(0.58, 0.66, 0.62, 0.68), 1))
 	_paused_summary.hide()
 	layout.add_child(_paused_summary)
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 4)
 	_paused_summary.add_child(list)
-	_paused_summary_title = _label("", 19, JADE)
+	_paused_summary_title = _label("", 19, XUAN_JADE)
 	_paused_summary_title.name = "BattlePausedBeat"
 	list.add_child(_paused_summary_title)
 	for index in 2:
-		var line := _label("", 20, PAPER)
+		var line := _label("", 20, XUAN_INK)
 		line.name = "BattlePausedAction_%d" % index
 		line.clip_text = true
 		line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -602,7 +609,7 @@ func _clear_exchange_cues() -> void:
 	for index: int in _live_cues:
 		_live_cues[index].text = ""
 		var cargo: bool = _battle.units[index].get("cargo", false)
-		_live_skins[index].border_color = Color("#a18350") if cargo else Color("#58684f")
+		_live_skins[index].border_color = Color("#b89552") if cargo else Color("#7c8f83")
 
 
 func _set_exchange_cue(index: int, caption: String, ink: Color) -> void:
@@ -617,25 +624,25 @@ func _show_exchange_cue(events: Array[Dictionary], landed: bool) -> void:
 	_clear_exchange_cues()
 	var lead := events[0]
 	if lead.type == "repair":
-		_set_exchange_cue(lead.index, "紧结", JADE)
-		_set_exchange_cue(lead.target, "耐久 +%d" % lead.amount, JADE)
+		_set_exchange_cue(lead.index, "紧结", XUAN_JADE)
+		_set_exchange_cue(lead.target, "耐久 +%d" % lead.amount, XUAN_JADE)
 		return
 	var move_name := str(lead.get("form", lead.get("basic_attack", {}).get("label", "出手")))
-	_set_exchange_cue(lead.index, move_name, LIVE_ATTACK)
+	_set_exchange_cue(lead.index, move_name, XUAN_ATTACK)
 	for event: Dictionary in events:
 		if not landed:
-			_set_exchange_cue(event.target, "%s来势" % _battle.units[lead.index].short_name, MUTE)
+			_set_exchange_cue(event.target, "%s来势" % _battle.units[lead.index].short_name, XUAN_MUTE)
 			continue
 		var cover: Dictionary = event.get("cover", {})
 		var guards := int(event.get("guarded", 0))
 		var impact := "受击 −%d" % event.damage if event.damage > 0 else "挡下"
 		if guards > 0:
 			impact = "挡 %d · 受击 −%d" % [guards, event.damage] if event.damage > 0 else "挡 %d" % guards
-		_set_exchange_cue(event.target, impact, LIVE_HURT if event.damage > 0 else JADE)
+		_set_exchange_cue(event.target, impact, XUAN_HURT if event.damage > 0 else XUAN_JADE)
 		if not cover.is_empty():
 			for index: int in _live_cues:
 				if _battle.units[index].short_name == cover.name:
-					_set_exchange_cue(index, "%s · 挡 %d" % [cover.get("label", "护篓"), cover.amount], JADE)
+					_set_exchange_cue(index, "%s · 挡 %d" % [cover.get("label", "护篓"), cover.amount], XUAN_JADE)
 
 
 func _live_vitals_indices() -> Array[int]:
@@ -643,6 +650,27 @@ func _live_vitals_indices() -> Array[int]:
 
 
 func _live_vitals_icon(index: int) -> Texture2D:
+	var bust_path := ""
+	if index >= 0 and index < _battle.units.size():
+		var u: Dictionary = _battle.units[index]
+		var uid := str(u.get("id", "")).to_lower()
+		var uname := str(u.get("name", "")) + str(u.get("short_name", ""))
+		if uid == "jiang" or "砚秋" in uname or index == 0:
+			bust_path = "res://assets/art/chapter1_cast/busts/jiang_smile.webp"
+		elif "xiaotang" in uid or "小棠" in uname:
+			bust_path = "res://assets/art/chapter1_cast/busts/xiaotang_smile.webp"
+		elif "yunzhou" in uid or "云舟" in uname:
+			bust_path = "res://assets/art/chapter1_cast/busts/yunzhou_smile.webp"
+		elif "tinglan" in uid or "听岚" in uname:
+			bust_path = "res://assets/art/chapter1_cast/busts/tinglan_smile.webp"
+		elif "guantao" in uid or "观涛" in uname:
+			bust_path = "res://assets/art/chapter1_cast/uncle_guantao.webp"
+	elif index == 0:
+		bust_path = "res://assets/art/chapter1_cast/busts/jiang_smile.webp"
+	if not bust_path.is_empty() and ResourceLoader.exists(bust_path):
+		var bust_tex := load(bust_path) as Texture2D
+		if bust_tex != null:
+			return bust_tex
 	var source: Texture2D = PORTRAIT if index == 0 else court_illustration
 	if source == null:
 		return null
@@ -673,6 +701,7 @@ func _advance_or_reset() -> void:
 	_start.text = "交战中"
 	_set_hint(_running_hint())
 	_field.present(_battle, false, -1)
+	_field.set_playback_rate(_playback_rate)
 	_field.set_live_battle(true, deployment_pose)
 	for button: Button in _beat_buttons:
 		button.hide()
@@ -720,7 +749,7 @@ func _add_preview_picker(choices: Array[Button], goal: String) -> void:
 		return
 	_preview_choices = choices
 	var header := _status.get_parent()
-	_deployment_goal = _label(goal, 19, PAPER)
+	_deployment_goal = _label(goal, 19, XUAN_INK)
 	_deployment_goal.name = "BattleDeploymentGoal"
 	header.add_child(_deployment_goal)
 	header.move_child(_deployment_goal, _status.get_index() + 1)
@@ -732,24 +761,24 @@ func _add_preview_picker(choices: Array[Button], goal: String) -> void:
 	_preview_picker.icon = _preview_picker.get_theme_icon("arrow", "OptionButton")
 	_preview_picker.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_preview_picker.add_theme_font_size_override("font_size", 18)
-	_preview_picker.add_theme_color_override("font_color", PAPER)
-	_preview_picker.add_theme_color_override("font_hover_color", PAPER)
-	_preview_picker.add_theme_color_override("font_pressed_color", PAPER)
-	_preview_picker.add_theme_color_override("font_focus_color", PAPER)
-	_preview_picker.add_theme_stylebox_override("normal", _paper(Color("#343f33"), Color("#6c7152"), 1))
-	_preview_picker.add_theme_stylebox_override("hover", _paper(Color("#495443"), JADE, 1))
-	_preview_picker.add_theme_stylebox_override("pressed", _paper(Color("#425e4b"), JADE, 2))
-	_preview_picker.add_theme_stylebox_override("focus", _paper(Color.TRANSPARENT, Color("#e2c38e"), 2))
+	_preview_picker.add_theme_color_override("font_color", XUAN_INK)
+	_preview_picker.add_theme_color_override("font_hover_color", XUAN_INK)
+	_preview_picker.add_theme_color_override("font_pressed_color", XUAN_INK)
+	_preview_picker.add_theme_color_override("font_focus_color", XUAN_INK)
+	_preview_picker.add_theme_stylebox_override("normal", _paper(Color(0.97, 0.95, 0.91, 0.78), Color(0.58, 0.66, 0.62, 0.62), 1))
+	_preview_picker.add_theme_stylebox_override("hover", _paper(Color(0.88, 0.95, 0.91, 0.88), Color(0.40, 0.60, 0.52, 0.72), 1))
+	_preview_picker.add_theme_stylebox_override("pressed", _paper(Color(0.84, 0.93, 0.89, 0.92), Color(0.40, 0.60, 0.52, 0.78), 2))
+	_preview_picker.add_theme_stylebox_override("focus", _paper(Color.TRANSPARENT, Color("#c49746"), 2))
 	header.add_child(_preview_picker)
 	header.move_child(_preview_picker, _deployment_goal.get_index() + 1)
 	var menu := _preview_picker.get_popup()
 	menu.name = "BattlePreviewOptions"
 	menu.about_to_popup.connect(func() -> void:
 		menu.set_deferred("size", Vector2i(ceili(_preview_picker.size.x), 0)))
-	menu.add_theme_stylebox_override("panel", _paper(Color("#26332b"), Color("#6c7152"), 1))
-	menu.add_theme_stylebox_override("hover", _paper(Color("#425e4b"), JADE, 1))
-	menu.add_theme_color_override("font_color", PAPER)
-	menu.add_theme_color_override("font_hover_color", PAPER)
+	menu.add_theme_stylebox_override("panel", _paper(Color(0.97, 0.95, 0.91, 0.92), Color(0.58, 0.66, 0.62, 0.68), 1))
+	menu.add_theme_stylebox_override("hover", _paper(Color(0.87, 0.94, 0.90, 0.90), Color(0.40, 0.60, 0.52, 0.72), 1))
+	menu.add_theme_color_override("font_color", XUAN_INK)
+	menu.add_theme_color_override("font_hover_color", XUAN_JADE)
 	menu.add_theme_font_size_override("font_size", 18)
 	menu.add_theme_constant_override("v_separation", 7)
 	menu.add_radio_check_item("关闭预演", 0)
@@ -923,7 +952,7 @@ func _build_review() -> void:
 		button.toggle_mode = true
 		controls.add_child(button)
 		_review_tabs.append(button)
-	_review_totals = _label("", 19, JADE)
+	_review_totals = _label("", 19, XUAN_JADE)
 	_review_totals.name = "FormationReviewTotals"
 	_review_totals.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_review_totals.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -948,11 +977,11 @@ func _build_review() -> void:
 	_review_actions.allow_reselect = true
 	_review_actions.add_theme_constant_override("v_separation", 7)
 	_review_actions.add_theme_font_size_override("font_size", 20)
-	_review_actions.add_theme_color_override("font_color", PAPER)
-	_review_actions.add_theme_color_override("font_selected_color", Color("#f5ecd8"))
-	_review_actions.add_theme_stylebox_override("panel", _paper(Color("#29342c"), Color("#58634c"), 1))
-	_review_actions.add_theme_stylebox_override("hovered", _paper(Color("#374638"), Color("#58634c"), 0))
-	var selection := _paper(Color("#3b5646"), JADE, 1)
+	_review_actions.add_theme_color_override("font_color", XUAN_INK)
+	_review_actions.add_theme_color_override("font_selected_color", Color("#143d30"))
+	_review_actions.add_theme_stylebox_override("panel", _paper(Color(0.97, 0.95, 0.91, 0.86), Color(0.58, 0.66, 0.62, 0.62), 1))
+	_review_actions.add_theme_stylebox_override("hovered", _paper(Color(0.90, 0.95, 0.92, 0.90), Color(0.58, 0.66, 0.62, 0.62), 0))
+	var selection := _paper(Color(0.85, 0.93, 0.89, 0.94), Color(0.40, 0.60, 0.52, 0.72), 1)
 	for state: String in ["selected", "selected_focus", "hovered_selected", "hovered_selected_focus"]:
 		_review_actions.add_theme_stylebox_override(state, selection)
 	_review_actions.item_selected.connect(_select_review_action)
@@ -1111,16 +1140,16 @@ func _button(copy: String, node_name: String, activate: Callable) -> Button:
 	button.name = node_name
 	button.text = copy
 	button.add_theme_font_size_override("font_size", 18)
-	button.add_theme_color_override("font_color", PAPER)
-	button.add_theme_color_override("font_hover_color", PAPER)
-	button.add_theme_color_override("font_pressed_color", PAPER)
-	button.add_theme_color_override("font_focus_color", PAPER)
-	button.add_theme_color_override("font_disabled_color", MUTE)
-	button.add_theme_stylebox_override("normal", _paper(Color("#343f33"), Color("#6c7152"), 1))
-	button.add_theme_stylebox_override("hover", _paper(Color("#495443"), JADE, 1))
-	button.add_theme_stylebox_override("pressed", _paper(Color("#425e4b"), JADE, 2))
-	button.add_theme_stylebox_override("focus", _paper(Color.TRANSPARENT, Color("#e2c38e"), 2))
-	button.add_theme_stylebox_override("disabled", _paper(Color("#292f27"), Color("#505440"), 1))
+	button.add_theme_color_override("font_color", XUAN_INK)
+	button.add_theme_color_override("font_hover_color", XUAN_JADE)
+	button.add_theme_color_override("font_pressed_color", XUAN_JADE)
+	button.add_theme_color_override("font_focus_color", XUAN_INK)
+	button.add_theme_color_override("font_disabled_color", XUAN_MUTE)
+	button.add_theme_stylebox_override("normal", _paper(Color(0.97, 0.95, 0.91, 0.78), Color(0.58, 0.66, 0.62, 0.62), 1))
+	button.add_theme_stylebox_override("hover", _paper(Color(0.88, 0.95, 0.91, 0.88), Color(0.40, 0.60, 0.52, 0.72), 1))
+	button.add_theme_stylebox_override("pressed", _paper(Color(0.82, 0.92, 0.87, 0.92), Color(0.40, 0.60, 0.52, 0.78), 2))
+	button.add_theme_stylebox_override("focus", _paper(Color.TRANSPARENT, Color("#c49746"), 2))
+	button.add_theme_stylebox_override("disabled", _paper(Color(0.92, 0.91, 0.89, 0.45), Color(0.68, 0.68, 0.65, 0.40), 1))
 	button.pressed.connect(activate)
 	return button
 
@@ -1130,7 +1159,7 @@ func _paper(bg: Color, edge: Color, border: int) -> StyleBoxFlat:
 	style.bg_color = bg
 	style.border_color = edge
 	style.set_border_width_all(border)
-	style.set_corner_radius_all(4)
+	style.set_corner_radius_all(8)
 	style.content_margin_left = 12
 	style.content_margin_right = 12
 	style.content_margin_top = 6

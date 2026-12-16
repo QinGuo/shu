@@ -1,0 +1,46 @@
+{
+  "stops": {
+    "scale_note_intro": [265, 351],
+    "scale_note_box_open": [553, 389],
+    "scale_note_paper_open": [456, 400],
+    "scale_note_finish": [307, 360]
+  },
+  "residents": {
+    "chengdu_market": {
+      "seed": 209,
+      "depth": [520, 56, 935, 107],
+      "destinations": {
+        "scale_stall": [[228, 371], [256, 381], [286, 392], [301, 419]],
+        "market_notices": [[447, 425], [457, 450], [486, 433], [495, 467]]
+      },
+      "people": [
+        {"id": "xia_song", "atlas": "res://assets/art/chengdu_scale/xia-song.png", "home": [240, 381], "facing": "right", "areas": ["scale_stall"], "speed": 0.88, "height": 0.98, "tint": "#fff1dc", "delay": 0.8},
+        {"id": "tan_mingsong", "atlas": "res://assets/art/chengdu_scale/tan-mingsong.png", "home": [475, 438], "facing": "left", "areas": ["market_notices"], "speed": 1.14, "height": 1.02, "tint": "#f7ebdc", "delay": 2.0}
+      ]
+    },
+    "chengdu_temple": {
+      "seed": 387,
+      "depth": [523, 57, 933, 108],
+      "destinations": {
+        "boxes": [[471, 358], [513, 367], [534, 403], [485, 392]],
+        "wrapping_paper": [[317, 363], [343, 384], [353, 408], [392, 390]]
+      },
+      "people": [
+        {"id": "zheng_hu", "atlas": "res://assets/art/chengdu_scale/zheng-hu.png", "home": [511, 388], "facing": "left", "areas": ["boxes"], "speed": 0.88, "height": 1.04, "tint": "#fff0da", "delay": 1.6},
+        {"id": "wen_bing", "atlas": "res://assets/art/chengdu_scale/wen-bing.png", "home": [343, 373], "facing": "right", "areas": ["wrapping_paper"], "speed": 1.03, "height": 0.93, "tint": "#f2efd9", "delay": 0.5}
+      ]
+    },
+    "chengdu_academy": {
+      "seed": 503,
+      "depth": [588, 60, 931, 109],
+      "destinations": {
+        "paper_desk": [[306, 382], [328, 420], [368, 421], [397, 416]],
+        "ink_yard": [[134, 379], [166, 394], [214, 402], [205, 368]]
+      },
+      "people": [
+        {"id": "xu_zhonghe", "atlas": "res://assets/art/chengdu_scale/xu-zhonghe.png", "home": [328, 397], "facing": "left", "areas": ["paper_desk"], "speed": 0.83, "height": 0.94, "tint": "#f4efdc", "delay": 0.6},
+        {"id": "yang_zhihuan", "atlas": "res://assets/art/chengdu_scale/yang-zhihuan.png", "home": [166, 377], "facing": "right", "areas": ["ink_yard"], "speed": 0.86, "height": 1.03, "tint": "#e9ebd5", "delay": 1.9}
+      ]
+    }
+  }
+}

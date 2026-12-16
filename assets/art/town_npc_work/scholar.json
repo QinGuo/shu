@@ -1,0 +1,124 @@
+{
+  "id": "scholar",
+  "path": "res://assets/art/town_npc_work/scholar.png",
+  "sha256": "c639d7419e005953f219553328061ca155ae3298889a228d072578f09b1daf20",
+  "original": "assets/art/town_npc_work/originals/scholar.png",
+  "original_sha256": "17adc5c1e056cb8b7d5c7b653f2b19acc44e59115400e61576cf51b0c32ef4f4",
+  "cell_size": [
+    256,
+    384
+  ],
+  "foot_anchor": [
+    128,
+    368
+  ],
+  "facing": "down",
+  "actions": {
+    "work": [
+      0,
+      1
+    ],
+    "offer": [
+      2,
+      3
+    ]
+  },
+  "poses": [
+    {
+      "frame": 0,
+      "source_region": [
+        108,
+        61,
+        305,
+        879
+      ],
+      "source_foot": [
+        263.0,
+        940
+      ],
+      "packed_bounds": [
+        68,
+        28,
+        118,
+        340
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 1,
+      "source_region": [
+        615,
+        61,
+        301,
+        879
+      ],
+      "source_foot": [
+        766.5,
+        940
+      ],
+      "packed_bounds": [
+        69,
+        28,
+        116,
+        340
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 2,
+      "source_region": [
+        1140,
+        61,
+        307,
+        879
+      ],
+      "source_foot": [
+        1293.0,
+        940
+      ],
+      "packed_bounds": [
+        69,
+        28,
+        119,
+        340
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 3,
+      "source_region": [
+        1648,
+        61,
+        301,
+        879
+      ],
+      "source_foot": [
+        1798.0,
+        940
+      ],
+      "packed_bounds": [
+        70,
+        28,
+        116,
+        340
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    }
+  ],
+  "uniform_scale": 0.38680318543799774,
+  "alpha_method": "4% exterior-connected neutral flood fill, 1px inward matte, Lanczos; no global color deletion",
+  "tool": "tools/package_town_npc_work.py",
+  "tool_sha256": "de2421ad4cc5e1ea667f92dd4d08f813d7518ede9cada9dfcbe6aabc0ba44602"
+}

@@ -1,0 +1,2139 @@
+extends "res://scripts/chapter1/courtyard_human_stage.gd"
+class_name WuxiaScenicBattleStage
+
+## Unified 3D HD-2D Craft Engine for the 10 Bespoke Wuxia Battlegrounds:
+## Loads each stage's headless Blender 5.3.0 multi-material .glb craft package,
+## binds 512/1024px seamless PBR + normal-mapped GLSL surface shaders, adds
+## benchmark botanicals, palace lanterns, flowing river/cloud-sea shaders,
+## dynamic weather, and stage-specific atmospheric particles.
+
+const TEX_BLUESTONE_A := preload("res://assets/art/courtyard_3d/bluestone_albedo.webp")
+const TEX_BLUESTONE_N := preload("res://assets/art/courtyard_3d/bluestone_normal.png")
+const TEX_CLOUD_A := preload("res://assets/art/courtyard_3d/cloud_relief_albedo.webp")
+const TEX_CLOUD_N := preload("res://assets/art/courtyard_3d/cloud_relief_normal.png")
+const TEX_CELADON_A := preload("res://assets/art/courtyard_3d/celadon_tile_albedo.webp")
+const TEX_CELADON_N := preload("res://assets/art/courtyard_3d/celadon_tile_normal.png")
+
+const TEX_WET_SLATE_A := preload("res://assets/art/battle_stages_3d/pbr_wet_slate_albedo.webp")
+const TEX_WET_SLATE_N := preload("res://assets/art/battle_stages_3d/pbr_wet_slate_normal.png")
+const TEX_MOSS_FLAG_A := preload("res://assets/art/battle_stages_3d/pbr_moss_flagstone_albedo.webp")
+const TEX_MOSS_FLAG_N := preload("res://assets/art/battle_stages_3d/pbr_moss_flagstone_normal.png")
+const TEX_MARKET_COBBLE_A := preload("res://assets/art/battle_stages_3d/pbr_market_cobble_albedo.webp")
+const TEX_MARKET_COBBLE_N := preload("res://assets/art/battle_stages_3d/pbr_market_cobble_normal.png")
+const TEX_WHITE_MARBLE_A := preload("res://assets/art/battle_stages_3d/pbr_white_marble_albedo.webp")
+const TEX_WHITE_MARBLE_N := preload("res://assets/art/battle_stages_3d/pbr_white_marble_normal.png")
+const TEX_ARENA_SAND_A := preload("res://assets/art/battle_stages_3d/pbr_arena_sand_albedo.webp")
+const TEX_ARENA_SAND_N := preload("res://assets/art/battle_stages_3d/pbr_arena_sand_normal.png")
+const TEX_ALTAR_STONE_A := preload("res://assets/art/battle_stages_3d/pbr_altar_stone_albedo.webp")
+const TEX_ALTAR_STONE_N := preload("res://assets/art/battle_stages_3d/pbr_altar_stone_normal.png")
+const TEX_SLATE_ROOF_A := preload("res://assets/art/battle_stages_3d/pbr_slate_roof_albedo.webp")
+const TEX_SLATE_ROOF_N := preload("res://assets/art/battle_stages_3d/pbr_slate_roof_normal.png")
+const TEX_AUTUMN_ATLAS := preload("res://assets/art/battle_stages_3d/atlas_autumn_canopy.webp")
+const TEX_BANNERS_ATLAS := preload("res://assets/art/battle_stages_3d/atlas_banners.webp")
+
+signal scenic_stage_changed(stage_id: String, meta: Dictionary)
+
+const STAGE_TERRAIN_MECHANICS := {
+	"stage_pine_cliff": {
+		"id": "pine_stele_qi",
+		"title": "古碑剑意",
+		"short_rule": "站剑意格攻击+25%并破绽",
+		"color": "#7ee8ff",
+		"cells": [Vector2i(2, 1), Vector2i(3, 1)],
+		"atk_bonus_pct": 0.25,
+		"inflict_flaw": true,
+	},
+	"stage_tingyu_rain": {
+		"id": "tingyu_wet_eaves",
+		"title": "湿石回廊",
+		"short_rule": "廊檐格回气+12 / 湿石震退+1格",
+		"color": "#6bb8ff",
+		"cells": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)],
+		"turn_qi": 12,
+		"wet_push_extra": 1,
+	},
+	"stage_bamboo_pavilion": {
+		"id": "bamboo_go_eyes",
+		"title": "黑白棋眼",
+		"short_rule": "棋眼格回合获护体并回血+2",
+		"color": "#86eba4",
+		"cells": [Vector2i(2, 2), Vector2i(3, 2)],
+		"turn_ward": true,
+		"turn_heal": 2,
+	},
+	"stage_herb_valley": {
+		"id": "herb_spring_cauldron",
+		"title": "灵泉药气",
+		"short_rule": "药鼎灵泉格回血+4并清异常",
+		"color": "#6ff2c4",
+		"cells": [Vector2i(1, 1), Vector2i(2, 1), Vector2i(4, 1)],
+		"turn_heal": 4,
+		"cleanse": true,
+	},
+	"stage_market_street": {
+		"id": "market_lantern_footwork",
+		"title": "市井巧步",
+		"short_rule": "灯笼巧步格移步+1且侧背袭+20%",
+		"color": "#ffbe68",
+		"cells": [Vector2i(2, 3), Vector2i(3, 1)],
+		"move_bonus": 1,
+		"flank_bonus_pct": 0.20,
+	},
+	"stage_chengdu_wanli": {
+		"id": "wanli_river_railing",
+		"title": "逼水临江",
+		"short_rule": "震退至桥边江栏触发逼水+5伤",
+		"color": "#64d2ff",
+		"cells": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(1, 4), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4)],
+		"edge_push_dmg": 5,
+	},
+	"stage_hangzhou_westlake": {
+		"id": "westlake_lotus_stride",
+		"title": "荷风踏波",
+		"short_rule": "荷风格回气+15且移步+1 / 逼水+4伤",
+		"color": "#f6a6c4",
+		"cells": [Vector2i(1, 2), Vector2i(4, 2)],
+		"turn_qi": 15,
+		"move_bonus": 1,
+		"edge_push_dmg": 4,
+	},
+	"stage_wentian_altar": {
+		"id": "wentian_sword_altar",
+		"title": "共鸣剑坛",
+		"short_rule": "击剑石落雷破罡 / 坛心攻击+15%",
+		"color": "#ffd66b",
+		"cells": [Vector2i(2, 1), Vector2i(3, 3), Vector2i(2, 2)],
+		"atk_bonus_pct": 0.15,
+	},
+	"stage_cangxuan_altar": {
+		"id": "cangxuan_moon_stele",
+		"title": "残垣古碑",
+		"short_rule": "站古碑格攻击+20%并获护体",
+		"color": "#9ed0ff",
+		"cells": [Vector2i(2, 1), Vector2i(3, 3), Vector2i(2, 2)],
+		"atk_bonus_pct": 0.20,
+		"turn_ward": true,
+	},
+	"stage_qingcheng_gate": {
+		"id": "qingcheng_incense_ward",
+		"title": "香炉护罡",
+		"short_rule": "铜炉格获护体+10气且首击+2伤",
+		"color": "#ff9b6e",
+		"cells": [Vector2i(1, 0), Vector2i(4, 0)],
+		"turn_ward": true,
+		"turn_qi": 10,
+		"flat_atk_bonus": 2,
+	},
+	"stage_autumn_arena": {
+		"id": "autumn_war_drum",
+		"title": "校场战鼓",
+		"short_rule": "踏战鼓格全队攻击+25%并回气+10",
+		"color": "#ffd25a",
+		"cells": [Vector2i(1, 1), Vector2i(4, 1)],
+		"team_drum_atk_pct": 0.25,
+		"turn_qi": 10,
+	},
+	"stage_century_music_square": {
+		"id": "music_fountain_qi",
+		"title": "喷泉灵韵",
+		"short_rule": "踏喷泉格每回合回气+20且攻击+15%",
+		"color": "#6de8c8",
+		"cells": [Vector2i(2, 1), Vector2i(2, 2), Vector2i(3, 2)],
+		"turn_qi": 20,
+		"atk_bonus_pct": 0.15,
+	},
+	"stage_tianheng_summit": {
+		"id": "tianheng_seal_array",
+		"title": "封剑铜阵",
+		"short_rule": "坛心阵眼格攻击+20%并回气+12",
+		"color": "#f4c266",
+		"cells": [Vector2i(2, 1), Vector2i(3, 2), Vector2i(2, 3)],
+		"atk_bonus_pct": 0.20,
+		"turn_qi": 12,
+	},
+	"stage_north_pass_snow": {
+		"id": "north_pass_brazier",
+		"title": "北关寒火",
+		"short_rule": "暖火格攻击+20%并获护体 / 逼退关墙+4伤",
+		"color": "#ff9e72",
+		"cells": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0)],
+		"atk_bonus_pct": 0.20,
+		"turn_ward": true,
+		"edge_push_dmg": 4,
+	},
+}
+
+const STAGE_STANDEE_LIGHTING := {
+	"stage_tingyu_rain": {
+		"env_tint": Color(0.84, 0.91, 0.96),
+		"rim_col": Color(1.0, 0.76, 0.42, 0.36),
+		"wet_boost": 0.55,
+		"rim_dir_x": -0.85,
+		"footstep_tint": Color("#b8dcf0"),
+		"footstep_kind": "water",
+	},
+	"stage_pine_cliff": {
+		"env_tint": Color(0.92, 0.96, 1.0),
+		"rim_col": Color(1.0, 0.94, 0.80, 0.28),
+		"wet_boost": 0.0,
+		"rim_dir_x": -0.75,
+		"footstep_tint": Color("#d4dfe6"),
+		"footstep_kind": "stone",
+	},
+	"stage_bamboo_pavilion": {
+		"env_tint": Color(0.88, 0.96, 0.90),
+		"rim_col": Color(0.76, 0.95, 0.72, 0.28),
+		"wet_boost": 0.08,
+		"rim_dir_x": 0.72,
+		"footstep_tint": Color("#9cc996"),
+		"footstep_kind": "leaves",
+	},
+	"stage_herb_valley": {
+		"env_tint": Color(0.95, 0.98, 0.90),
+		"rim_col": Color(1.0, 0.95, 0.76, 0.28),
+		"wet_boost": 0.14,
+		"rim_dir_x": -0.72,
+		"footstep_tint": Color("#c8dfb0"),
+		"footstep_kind": "leaves",
+	},
+	"stage_market_street": {
+		"env_tint": Color(0.99, 0.92, 0.84),
+		"rim_col": Color(1.0, 0.78, 0.46, 0.34),
+		"wet_boost": 0.0,
+		"rim_dir_x": -0.80,
+		"footstep_tint": Color("#e0c69a"),
+		"footstep_kind": "sand",
+	},
+	"stage_chengdu_wanli": {
+		"env_tint": Color(0.86, 0.92, 0.96),
+		"rim_col": Color(1.0, 0.82, 0.54, 0.32),
+		"wet_boost": 0.42,
+		"rim_dir_x": -0.78,
+		"footstep_tint": Color("#b2d8ea"),
+		"footstep_kind": "water",
+	},
+	"stage_hangzhou_westlake": {
+		"env_tint": Color(0.86, 0.95, 0.96),
+		"rim_col": Color(0.84, 0.97, 0.95, 0.34),
+		"wet_boost": 0.48,
+		"rim_dir_x": 0.76,
+		"footstep_tint": Color("#bceae8"),
+		"footstep_kind": "water",
+	},
+	"stage_wentian_altar": {
+		"env_tint": Color(0.88, 0.94, 1.0),
+		"rim_col": Color(0.58, 0.92, 1.0, 0.38),
+		"wet_boost": 0.18,
+		"rim_dir_x": -0.65,
+		"footstep_tint": Color("#9ee8ff"),
+		"footstep_kind": "rune",
+	},
+	"stage_cangxuan_altar": {
+		"env_tint": Color(0.83, 0.88, 0.98),
+		"rim_col": Color(0.68, 0.84, 1.0, 0.36),
+		"wet_boost": 0.15,
+		"rim_dir_x": -0.68,
+		"footstep_tint": Color("#a8c8ee"),
+		"footstep_kind": "rune",
+	},
+	"stage_qingcheng_gate": {
+		"env_tint": Color(0.97, 0.92, 0.86),
+		"rim_col": Color(1.0, 0.72, 0.48, 0.32),
+		"wet_boost": 0.0,
+		"rim_dir_x": -0.74,
+		"footstep_tint": Color("#d8c2a4"),
+		"footstep_kind": "stone",
+	},
+	"stage_autumn_arena": {
+		"env_tint": Color(0.99, 0.89, 0.80),
+		"rim_col": Color(1.0, 0.64, 0.32, 0.38),
+		"wet_boost": 0.0,
+		"rim_dir_x": -0.82,
+		"footstep_tint": Color("#e09b64"),
+		"footstep_kind": "sand",
+	},
+	"stage_century_music_square": {
+		"env_tint": Color(0.97, 0.98, 0.95),
+		"rim_col": Color(0.95, 0.98, 0.88, 0.28),
+		"wet_boost": 0.10,
+		"rim_dir_x": -0.65,
+		"footstep_tint": Color("#d6e4da"),
+		"footstep_kind": "stone",
+	},
+	"stage_tianheng_summit": {
+		"env_tint": Color(0.95, 0.90, 0.84),
+		"rim_col": Color(1.0, 0.78, 0.36, 0.42),
+		"wet_boost": 0.14,
+		"rim_dir_x": -0.74,
+		"footstep_tint": Color("#e8c882"),
+		"footstep_kind": "rune",
+	},
+	"stage_north_pass_snow": {
+		"env_tint": Color(0.84, 0.92, 1.0),
+		"rim_col": Color(1.0, 0.72, 0.44, 0.38),
+		"wet_boost": 0.28,
+		"rim_dir_x": 0.72,
+		"footstep_tint": Color("#dceeff"),
+		"footstep_kind": "stone",
+	},
+}
+
+const STAGE_CATALOG: Array[Dictionary] = [
+	{
+		"id": "stage_pine_cliff",
+		"name": "后山松崖 · 云海古碑台",
+		"subtitle": "悬崖青石碑坪 / 铁索护栏 / 翻涌云海",
+		"region": "蜀山后山",
+		"default_weather": "morning_clear",
+		"hour": "辰时",
+		"weather_tag": "晨光云海",
+		"accent": "#7edbb8",
+		"glb": "res://assets/art/battle_stages_3d/stage_pine_cliff.glb",
+		"music_suite": "sword_skirmish",
+	},
+	{
+		"id": "stage_tingyu_rain",
+		"name": "听雨回廊 · 烟雨青石庭",
+		"subtitle": "宋式琉璃回廊 / 湿润青石雨痕 / 暖灯花窗",
+		"region": "蜀山内院",
+		"default_weather": "night_rain",
+		"hour": "酉时",
+		"weather_tag": "烟雨夜灯",
+		"accent": "#74c2ff",
+		"glb": "res://assets/art/battle_stages_3d/stage_tingyu_rain.glb",
+		"music_suite": "rain_pavilion_clash",
+	},
+	{
+		"id": "stage_bamboo_pavilion",
+		"name": "墨竹棋亭 · 翠篁石坪",
+		"subtitle": "八角飞檐棋亭 / 拂风翠竹林 / 苔石棋坪",
+		"region": "蜀山竹坞",
+		"default_weather": "morning_clear",
+		"hour": "辰时",
+		"weather_tag": "翠竹晨光",
+		"accent": "#8de49d",
+		"glb": "res://assets/art/battle_stages_3d/stage_bamboo_pavilion.glb",
+		"music_suite": "qingcheng_bell_duel",
+	},
+	{
+		"id": "stage_herb_valley",
+		"name": "百草药圃 · 灵泉药鼎坪",
+		"subtitle": "三足青铜药鼎 / 叠水灵泉 / 阶梯药田",
+		"region": "蜀山药谷",
+		"default_weather": "morning_clear",
+		"hour": "午时",
+		"weather_tag": "灵泉草香",
+		"accent": "#7df2c9",
+		"glb": "res://assets/art/battle_stages_3d/stage_herb_valley.glb",
+		"music_suite": "rain_pavilion_clash",
+	},
+	{
+		"id": "stage_market_street",
+		"name": "山脚茶市 · 青石灯笼街",
+		"subtitle": "二层竹溪茶肆 / 药坊彩旗 / 暮色石街",
+		"region": "蜀山集镇",
+		"default_weather": "sunset_glow",
+		"hour": "申时",
+		"weather_tag": "暮市红灯",
+		"accent": "#ffbe73",
+		"glb": "res://assets/art/battle_stages_3d/stage_market_street.glb",
+		"music_suite": "autumn_drum_march",
+	},
+	{
+		"id": "stage_chengdu_wanli",
+		"name": "锦官万里桥 · 夜雨江岸",
+		"subtitle": "花岗拱桥石栏 / 碧绿锦江水 / 乌篷夜泊船",
+		"region": "成都锦官",
+		"default_weather": "night_rain",
+		"hour": "酉时",
+		"weather_tag": "江风夜雨",
+		"accent": "#86d4ff",
+		"glb": "res://assets/art/battle_stages_3d/stage_chengdu_wanli.glb",
+		"music_suite": "chengdu_jinjiang_breeze",
+	},
+	{
+		"id": "stage_hangzhou_westlake",
+		"name": "西湖断桥 · 烟柳荷塘",
+		"subtitle": "汉白玉断桥栏 / 粉荷绿盖 / 遥望雷峰塔",
+		"region": "临安西湖",
+		"default_weather": "morning_clear",
+		"hour": "辰时",
+		"weather_tag": "春雨烟柳",
+		"accent": "#f6b2c6",
+		"glb": "res://assets/art/battle_stages_3d/stage_hangzhou_westlake.glb",
+		"music_suite": "hangzhou_westlake_rain",
+	},
+	{
+		"id": "stage_wentian_altar",
+		"name": "问天剑坛 · 暮霞崖顶石坛",
+		"subtitle": "崖顶花岗岩圆台 / 刻剑石碑 / 青铜香炉青烟",
+		"region": "蜀山绝顶",
+		"default_weather": "sunset_glow",
+		"hour": "申时",
+		"weather_tag": "金红夕照",
+		"accent": "#ffd56b",
+		"glb": "res://assets/art/battle_stages_3d/stage_wentian_altar.glb",
+		"music_suite": "cangyuan_altar_duel",
+	},
+	{
+		"id": "stage_cangxuan_altar",
+		"name": "苍玄古剑坛 · 月夜道观残垣",
+		"subtitle": "八角青石积水庭 / 残破石牌坊 / 塌檐古道观",
+		"region": "江南深山",
+		"default_weather": "night_rain",
+		"hour": "子时",
+		"weather_tag": "寒月残垣",
+		"accent": "#9ecbff",
+		"glb": "res://assets/art/battle_stages_3d/stage_wentian_altar.glb",
+		"music_suite": "cangyuan_altar_duel",
+	},
+	{
+		"id": "stage_qingcheng_gate",
+		"name": "青城剑门 · 苍崖山门",
+		"subtitle": "三间青瓦牌坊 / 霜枫陡崖 / 铜炉香火",
+		"region": "青城山麓",
+		"default_weather": "sunset_glow",
+		"hour": "酉时",
+		"weather_tag": "残阳古门",
+		"accent": "#ff9e78",
+		"glb": "res://assets/art/battle_stages_3d/stage_qingcheng_gate.glb",
+		"music_suite": "qingcheng_bell_duel",
+	},
+	{
+		"id": "stage_autumn_arena",
+		"name": "金秋演武场 · 校场点将台",
+		"subtitle": "细沙比武坪 / 战鼓点将台 / 金叶红战旗",
+		"region": "蜀山校场",
+		"default_weather": "morning_clear",
+		"hour": "辰时",
+		"weather_tag": "金秋大比",
+		"accent": "#f2cf70",
+		"glb": "res://assets/art/battle_stages_3d/stage_autumn_arena.glb",
+		"music_suite": "autumn_drum_march",
+	},
+	{
+		"id": "stage_century_music_square",
+		"name": "世纪公园 · 音乐喷泉广场",
+		"subtitle": "晴空喷泉石坪 / 绿茵兔蛇试武 / 陆家嘴远景",
+		"region": "现代彩蛋",
+		"default_weather": "morning_clear",
+		"hour": "辰时",
+		"weather_tag": "晴光喷泉",
+		"accent": "#66d9b8",
+		"glb": "res://assets/art/battle_stages_3d/stage_autumn_arena.glb",
+		"music_suite": "hangzhou_westlake_rain",
+	},
+	{
+		"id": "stage_tianheng_summit",
+		"name": "天衡绝顶 · 归寂封剑台",
+		"subtitle": "八角青石封剑阵 / 古铜香炉云海 / 残阳秋崖",
+		"region": "天衡山顶",
+		"default_weather": "sunset_glow",
+		"hour": "酉时",
+		"weather_tag": "云海封剑",
+		"accent": "#f4c266",
+		"glb": "res://assets/art/battle_stages_3d/stage_wentian_altar.glb",
+		"music_suite": "tianheng_villains_duel",
+	},
+	{
+		"id": "stage_north_pass_snow",
+		"name": "雁门北关 · 风雪关城头",
+		"subtitle": "寒雪古关城墙 / 暖火铁盆 / 塞外玄铁战旗",
+		"region": "北方边关",
+		"default_weather": "night_rain",
+		"hour": "辰时",
+		"weather_tag": "风雪镇关",
+		"accent": "#9ee2ff",
+		"glb": "res://assets/art/battle_stages_3d/stage_autumn_arena.glb",
+		"music_suite": "north_pass_anthem",
+	},
+]
+
+const PAINTED_STAGE_PLATES: Dictionary = {
+	"stage_pine_cliff": {
+		"plate": "res://assets/art/battle_plates/plate_shushan_courtyard.webp",
+		"target": Vector3(-0.62, 0.20, -0.78),
+		"yaw": 0.50,
+		"pitch": 0.56,
+		"size": 10.25,
+	},
+	"stage_tingyu_rain": {
+		"plate": "res://assets/art/battle_plates/plate_tingyu_rain.webp",
+		"target": Vector3(-0.75, 0.20, -1.35),
+		"yaw": 0.52,
+		"pitch": 0.58,
+		"size": 10.20,
+	},
+	"stage_bamboo_pavilion": {
+		"plate": "res://assets/art/battle_plates/plate_bamboo_pavilion.webp",
+		"target": Vector3(-0.15, 0.20, -1.60),
+		"yaw": 0.52,
+		"pitch": 0.56,
+		"size": 10.30,
+	},
+	"stage_herb_valley": {
+		"plate": "res://assets/art/battle_plates/plate_herb_valley.webp",
+		"target": Vector3(0.00, 0.20, -1.45),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.20,
+	},
+	"stage_market_street": {
+		"plate": "res://assets/art/battle_plates/plate_market_street.webp",
+		"target": Vector3(-1.05, 0.20, -1.35),
+		"yaw": 0.50,
+		"pitch": 0.56,
+		"size": 10.10,
+	},
+	"stage_wentian_altar": {
+		"plate": "res://assets/art/battle_plates/plate_wentian_terrace.webp",
+		"target": Vector3(0.42, 0.20, 0.08),
+		"yaw": 0.04,
+		"pitch": 0.58,
+		"size": 10.45,
+	},
+	"stage_chengdu_wanli": {
+		"plate": "res://assets/art/battle_plates/plate_chengdu_wanli.webp",
+		"target": Vector3(3.18, 0.20, -1.25),
+		"yaw": -0.64,
+		"pitch": 0.54,
+		"size": 12.85,
+	},
+	"stage_hangzhou_westlake": {
+		"plate": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
+		"target": Vector3(-3.10, 0.20, -1.42),
+		"yaw": 0.50,
+		"pitch": 0.56,
+		"size": 11.75,
+	},
+	"stage_cangxuan_altar": {
+		"plate": "res://assets/art/battle_plates/plate_cangxuan_ruins.webp",
+		"target": Vector3(0.08, 0.20, -1.78),
+		"yaw": 0.02,
+		"pitch": 0.58,
+		"size": 10.25,
+	},
+	"stage_qingcheng_gate": {
+		"plate": "res://assets/art/battle_plates/plate_qingcheng_gate.webp",
+		"target": Vector3(0.20, 0.20, -1.55),
+		"yaw": 0.52,
+		"pitch": 0.56,
+		"size": 10.45,
+	},
+	"stage_autumn_arena": {
+		"plate": "res://assets/art/battle_plates/plate_autumn_arena.webp",
+		"target": Vector3(0.00, 0.20, -1.20),
+		"yaw": 0.00,
+		"pitch": 0.54,
+		"size": 8.95,
+	},
+	"stage_century_music_square": {
+		"plate": "res://assets/art/battle_plates/plate_century_music_square.webp",
+		"target": Vector3(0.00, 0.20, -1.25),
+		"yaw": 0.00,
+		"pitch": 0.54,
+		"size": 9.20,
+	},
+	"stage_tianheng_summit": {
+		"plate": "res://assets/art/battle_plates/plate_tianheng_summit.webp",
+		"target": Vector3(0.10, 0.20, -1.10),
+		"yaw": 0.02,
+		"pitch": 0.56,
+		"size": 9.80,
+	},
+	"stage_north_pass_snow": {
+		"plate": "res://assets/art/battle_plates/plate_north_pass_snow.webp",
+		"target": Vector3(0.10, 0.20, -1.10),
+		"yaw": 0.02,
+		"pitch": 0.56,
+		"size": 9.80,
+	},
+}
+
+const STAGE_NEXTGEN_PROFILES := {
+	"stage_pine_cliff": {
+		"core_col": Color("#88e8cc"),
+		"core_energy": 0.36,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ffdca0"),
+		"promenade_energy": 0.24,
+		"refl_op": 0.14,
+		"refl_tint": Color(0.74, 0.86, 0.84, 1.0),
+		"refl_bounds": Vector4(-4.6, 4.6, -2.5, 2.8),
+		"overlay_mood": "sunny",
+		"adaptive_near_col": Color(0.54, 0.92, 0.82, 1.0),
+		"adaptive_far_col": Color(0.96, 0.86, 0.64, 0.22),
+	},
+	"stage_tingyu_rain": {
+		"core_col": Color("#74dcf2"),
+		"core_energy": 0.44,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#f5bd6e"),
+		"promenade_energy": 0.38,
+		"refl_op": 0.30,
+		"refl_tint": Color(0.68, 0.84, 0.96, 1.0),
+		"overlay_mood": "rain",
+		"adaptive_near_col": Color(0.46, 0.86, 0.98, 1.0),
+		"adaptive_far_col": Color(0.96, 0.78, 0.48, 0.26),
+	},
+	"stage_bamboo_pavilion": {
+		"core_col": Color("#86f0aa"),
+		"core_energy": 0.36,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#f7dc92"),
+		"promenade_energy": 0.24,
+		"refl_op": 0.16,
+		"refl_tint": Color(0.72, 0.88, 0.78, 1.0),
+		"overlay_mood": "sunny",
+		"adaptive_near_col": Color(0.56, 0.94, 0.72, 1.0),
+		"adaptive_far_col": Color(0.96, 0.88, 0.60, 0.22),
+	},
+	"stage_herb_valley": {
+		"core_col": Color("#64ead4"),
+		"core_energy": 0.42,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ffbf78"),
+		"promenade_energy": 0.32,
+		"refl_op": 0.24,
+		"refl_tint": Color(0.68, 0.88, 0.84, 1.0),
+		"overlay_mood": "westlake_mist",
+		"adaptive_near_col": Color(0.44, 0.92, 0.84, 1.0),
+		"adaptive_far_col": Color(0.98, 0.80, 0.56, 0.24),
+	},
+	"stage_market_street": {
+		"core_col": Color("#ffb84d"),
+		"core_energy": 0.48,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ff8f52"),
+		"promenade_energy": 0.44,
+		"refl_op": 0.20,
+		"refl_tint": Color(0.92, 0.78, 0.62, 1.0),
+		"overlay_mood": "sunset",
+		"adaptive_near_col": Color(1.0, 0.76, 0.42, 1.0),
+		"adaptive_far_col": Color(1.0, 0.62, 0.38, 0.26),
+	},
+	"stage_chengdu_wanli": {
+		"core_col": Color("#ffd07a"),
+		"core_energy": 0.42,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#7ac4e8"),
+		"promenade_energy": 0.30,
+		"refl_op": 0.24,
+		"refl_tint": Color(0.84, 0.82, 0.74, 1.0),
+		"refl_bounds": Vector4(-4.9, 4.9, -2.3, 2.5),
+		"overlay_mood": "sunny",
+		"adaptive_near_col": Color(0.98, 0.84, 0.54, 1.0),
+		"adaptive_far_col": Color(0.66, 0.86, 0.96, 0.24),
+	},
+	"stage_hangzhou_westlake": {
+		"core_col": Color("#82e4ef"),
+		"core_energy": 0.40,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#f6d298"),
+		"promenade_energy": 0.28,
+		"refl_op": 0.29,
+		"refl_tint": Color(0.72, 0.88, 0.94, 1.0),
+		"refl_bounds": Vector4(-4.8, 4.8, -2.2, 2.4),
+		"overlay_mood": "westlake_mist",
+		"adaptive_near_col": Color(0.56, 0.90, 0.96, 1.0),
+		"adaptive_far_col": Color(0.94, 0.84, 0.66, 0.22),
+	},
+	"stage_wentian_altar": {
+		"core_col": Color("#b8dcff"),
+		"core_energy": 0.44,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ffd88e"),
+		"promenade_energy": 0.28,
+		"refl_op": 0.22,
+		"refl_tint": Color(0.76, 0.84, 0.94, 1.0),
+		"refl_bounds": Vector4(-4.5, 4.5, -2.4, 2.6),
+		"overlay_mood": "moon_wisps",
+		"adaptive_near_col": Color(0.74, 0.88, 1.0, 1.0),
+		"adaptive_far_col": Color(0.96, 0.86, 0.62, 0.24),
+	},
+	"stage_cangxuan_altar": {
+		"core_col": Color("#9ec4ff"),
+		"core_energy": 0.48,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#8ae2f2"),
+		"promenade_energy": 0.34,
+		"refl_op": 0.26,
+		"refl_tint": Color(0.66, 0.78, 0.96, 1.0),
+		"refl_bounds": Vector4(-4.5, 4.5, -2.4, 2.6),
+		"overlay_mood": "moon_wisps",
+		"adaptive_near_col": Color(0.66, 0.84, 1.0, 1.0),
+		"adaptive_far_col": Color(0.58, 0.88, 0.96, 0.24),
+	},
+	"stage_qingcheng_gate": {
+		"core_col": Color("#94e0c4"),
+		"core_energy": 0.38,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#f5c27a"),
+		"promenade_energy": 0.32,
+		"refl_op": 0.18,
+		"refl_tint": Color(0.74, 0.84, 0.80, 1.0),
+		"overlay_mood": "westlake_mist",
+		"adaptive_near_col": Color(0.62, 0.90, 0.82, 1.0),
+		"adaptive_far_col": Color(0.96, 0.82, 0.56, 0.24),
+	},
+	"stage_autumn_arena": {
+		"core_col": Color("#ffad5c"),
+		"core_energy": 0.44,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ff8652"),
+		"promenade_energy": 0.36,
+		"refl_op": 0.15,
+		"refl_tint": Color(0.90, 0.74, 0.58, 1.0),
+		"overlay_mood": "autumn_leaves",
+		"adaptive_near_col": Color(1.0, 0.74, 0.42, 1.0),
+		"adaptive_far_col": Color(0.98, 0.64, 0.42, 0.26),
+	},
+	"stage_century_music_square": {
+		"core_col": Color("#5ceaff"),
+		"core_energy": 0.38,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ffd28a"),
+		"promenade_energy": 0.22,
+		"refl_op": 0.16,
+		"refl_tint": Color(0.76, 0.88, 0.94, 1.0),
+		"overlay_mood": "sunny",
+		"adaptive_near_col": Color(0.28, 0.88, 1.0, 1.0),
+		"adaptive_far_col": Color(0.98, 0.84, 0.56, 0.24),
+	},
+	"stage_tianheng_summit": {
+		"core_col": Color("#ffca68"),
+		"core_energy": 0.44,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ffb45c"),
+		"promenade_energy": 0.34,
+		"refl_op": 0.16,
+		"refl_tint": Color(0.92, 0.80, 0.64, 1.0),
+		"overlay_mood": "tianheng_clouds",
+		"adaptive_near_col": Color(1.0, 0.82, 0.44, 1.0),
+		"adaptive_far_col": Color(0.98, 0.66, 0.42, 0.26),
+	},
+	"stage_north_pass_snow": {
+		"core_col": Color("#9ee2ff"),
+		"core_energy": 0.40,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ff944d"),
+		"promenade_energy": 0.42,
+		"refl_op": 0.22,
+		"refl_tint": Color(0.76, 0.86, 0.96, 1.0),
+		"overlay_mood": "north_snow",
+		"adaptive_near_col": Color(0.68, 0.90, 1.0, 1.0),
+		"adaptive_far_col": Color(1.0, 0.66, 0.36, 0.26),
+	},
+}
+
+var scenic_stage_id: String = ""
+var century_park_cd_enabled: bool = false
+var century_park_weather_mood: String = "sunny"
+var _has_explicit_park_weather_override: bool = false
+var _century_park_lights_root: Node3D
+var _fountain_core_omni: OmniLight3D
+var _promenade_omni_l: OmniLight3D
+var _promenade_omni_r: OmniLight3D
+var _spotlight_overlay: ColorRect
+var _spotlight_mat: ShaderMaterial
+var _spotlight_timer: float = 0.0
+var _spotlight_dur: float = 0.46
+var _spotlight_world_pos: Vector3 = Vector3.ZERO
+var _spotlight_peak: float = 0.0
+var _combat_dof_timer: float = 0.0
+var _combat_dof_dur: float = 0.46
+var _combat_dof_peak: float = 0.0
+var _century_park_plate_mat: ShaderMaterial
+var _century_park_decals_root: Node3D
+var _century_park_decals: Array[Dictionary] = []
+var _battle_weather_overlay: Control
+var _scenic_craft_root: Node3D
+var _scenic_time: float = 0.0
+var _scenic_motes: Array[Dictionary] = []
+var _ember_mats: Array[StandardMaterial3D] = []
+
+static var _banner_wind_shader: Shader
+static var _cp_decal_shader: Shader
+static var _cp_plate_shader: Shader
+
+
+static func catalog_entry(stage_id: String) -> Dictionary:
+	for entry: Dictionary in STAGE_CATALOG:
+		if str(entry.get("id", "")) == stage_id:
+			return entry
+	return STAGE_CATALOG[0]
+
+
+static func terrain_spec(stage_id: String) -> Dictionary:
+	if STAGE_TERRAIN_MECHANICS.has(stage_id):
+		return (STAGE_TERRAIN_MECHANICS[stage_id] as Dictionary).duplicate(true)
+	return (STAGE_TERRAIN_MECHANICS["stage_pine_cliff"] as Dictionary).duplicate(true)
+
+
+func get_terrain_spec() -> Dictionary:
+	return terrain_spec(_resolve_scenic_stage_id())
+
+
+static func stage_id_for_battle(context_key: String) -> String:
+	match context_key:
+		"spar_pine_cliff", "spar_fellow_tinglan":
+			return "stage_pine_cliff"
+		"spar_market_brawl", "spar_chengdu_teahouse":
+			return "stage_market_street"
+		"spar_bamboo_duel", "spar_fellow_yunzhou", "spar_hangzhou_gushan", "pz_bamboo_combo":
+			return "stage_bamboo_pavilion"
+		"tourney_round_1", "pz_rain_knockback":
+			return "stage_tingyu_rain"
+		"tourney_round_2", "pz_autumn_drum", "ch3_round1_blade_sect":
+			return "stage_autumn_arena"
+		"tourney_round_3", "spar_rival_duel", "qingcheng", "tower_f2", "pz_qingcheng_shatter":
+			return "stage_qingcheng_gate"
+		"chengdu", "ch2_chengdu_arena", "ch2_chengdu_hongying_duet", "tower_f1", "spar_chengdu_bounty":
+			return "stage_chengdu_wanli"
+		"hangzhou", "ch2_hangzhou_pavilion", "ch2_hangzhou_chuxi_duet", "tower_f3", "ch3_round2_jiangnan_alliance", "spar_hangzhou_bounty":
+			return "stage_hangzhou_westlake"
+		"wentian", "spar_duo_masters", "spar_fellow_guantao", "spar_ngplus_sword_saint":
+			return "stage_wentian_altar"
+		"ch2_ancient_altar", "tower_f5", "pz_altar_endgame", "ch3_round3_grandmaster":
+			return "stage_cangxuan_altar"
+		"herb_valley", "ch2_ngplus_guantao", "tower_f4", "spar_fellow_xiaotang":
+			return "stage_herb_valley"
+		"ch2_tianheng_summit", "tianheng", "tower_f6":
+			return "stage_tianheng_summit"
+		"ch3_north_pass_finale", "north_pass", "tower_f7":
+			return "stage_north_pass_snow"
+	return "stage_pine_cliff"
+
+
+func _default_scenic_stage_id() -> String:
+	return "stage_pine_cliff"
+
+
+func _resolve_scenic_stage_id() -> String:
+	if not scenic_stage_id.is_empty():
+		return scenic_stage_id
+	if has_meta("scenic_stage_id"):
+		return str(get_meta("scenic_stage_id"))
+	var p := get_parent()
+	while p != null:
+		if p.has_meta("scenic_stage_id"):
+			return str(p.get_meta("scenic_stage_id"))
+		p = p.get_parent()
+	return _default_scenic_stage_id()
+
+
+func _realism_arena_mode() -> String:
+	return "custom_sanctuary"
+
+
+func _should_use_default_courtyard_plate() -> bool:
+	return false
+
+
+func _set_painted_plate_orbited_fallback(orbited: bool) -> void:
+	if _painted_plate_orbited_fallback == orbited:
+		return
+	_painted_plate_orbited_fallback = orbited
+	if is_instance_valid(_painted_plate_rect):
+		_painted_plate_rect.visible = not orbited
+	_sync_painted_plate_fg_visibility(not orbited)
+	if is_instance_valid(_scenic_craft_root):
+		_scenic_craft_root.visible = orbited
+	if _world != null:
+		for ch in _world.get_children():
+			if ch is WorldEnvironment and (ch as WorldEnvironment).environment != null:
+				var env := (ch as WorldEnvironment).environment
+				if orbited:
+					env.background_mode = Environment.BG_SKY
+				else:
+					env.background_mode = Environment.BG_COLOR
+					env.background_color = Color(0.0, 0.0, 0.0, 0.0)
+
+
+func _apply_scenic_plate_or_clear(stage_id: String) -> void:
+	var cfg: Dictionary = PAINTED_STAGE_PLATES.get(stage_id, {}) as Dictionary
+	var plate_path := str(cfg.get("plate", ""))
+	var has_plate := not plate_path.is_empty() and ResourceLoader.exists(plate_path)
+	if has_plate:
+		if is_instance_valid(_scenic_craft_root):
+			_scenic_craft_root.visible = false
+		install_painted_stage_plate(plate_path, cfg)
+		if century_park_cd_enabled and is_instance_valid(_painted_plate_rect) and _century_park_plate_mat != null:
+			_painted_plate_rect.material = _century_park_plate_mat
+		_sync_fg_occluder_plate_uniforms()
+	else:
+		clear_painted_stage_plate()
+		_default_cam_target = Vector3(0.15, 0.44, 0.15)
+		_default_cam_yaw = 0.34
+		_default_cam_pitch = 0.67
+		_default_cam_size = 6.35
+		_cam_rig_initialized = true
+		reset_camera_view(true)
+		if is_instance_valid(_scenic_craft_root):
+			_scenic_craft_root.visible = true
+	if _tactical_grid != null and _tactical_grid.has_method("set_environment_theme"):
+		_tactical_grid.set_environment_theme(stage_id, has_plate)
+	if has_method("style_barricade_prop_for_stage"):
+		style_barricade_prop_for_stage(stage_id)
+
+
+func _ready() -> void:
+	super._ready()
+	var resolved_id := _resolve_scenic_stage_id()
+	scenic_stage_id = resolved_id
+	_hide_default_pine_courtyard_meshes()
+	_build_scenic_stage(resolved_id)
+	_apply_terrain_visuals(resolved_id)
+	var meta := catalog_entry(resolved_id)
+	set_courtyard_weather(str(meta.get("default_weather", "morning_clear")))
+	_default_cam_size = 6.35
+	_cam_size_goal = 6.35
+	_cam_cur_size = 6.35
+	_apply_camera_rig()
+	_apply_scenic_plate_or_clear(resolved_id)
+	set_century_park_cd_mode(true)
+
+
+func switch_scenic_stage(next_stage_id: String) -> Dictionary:
+	var meta := catalog_entry(next_stage_id)
+	var valid_id := str(meta.get("id", "stage_pine_cliff"))
+	if is_instance_valid(_scenic_craft_root):
+		_scenic_craft_root.get_parent().remove_child(_scenic_craft_root)
+		_scenic_craft_root.free()
+		_scenic_craft_root = null
+	_scenic_motes.clear()
+	_ember_mats.clear()
+	clear_century_park_battle_decals()
+	_has_explicit_park_weather_override = false
+	century_park_weather_mood = "sunny"
+	if _realism != null and _realism.has_method("reset_dynamic_scenic_lights_and_materials"):
+		_realism.reset_dynamic_scenic_lights_and_materials()
+	scenic_stage_id = valid_id
+	set_meta("scenic_stage_id", valid_id)
+	_build_scenic_stage(valid_id)
+	_apply_terrain_visuals(valid_id)
+	set_courtyard_weather(str(meta.get("default_weather", "morning_clear")))
+	_apply_scenic_plate_or_clear(valid_id)
+	set_century_park_cd_mode(true)
+	scenic_stage_changed.emit(valid_id, meta)
+	return meta
+
+
+func _detect_century_park_cd_context() -> bool:
+	return true
+
+
+func set_century_park_cd_mode(enabled: bool) -> void:
+	century_park_cd_enabled = enabled
+	if _post_mat != null:
+		_post_mat.set_shader_parameter("transparent_plate_clarity", 1.0 if enabled else 0.0)
+	if _tactical_grid != null and _tactical_grid.has_method("set_century_park_inlay_mode"):
+		_tactical_grid.call("set_century_park_inlay_mode", enabled)
+	_rebuild_century_park_dynamic_lights()
+	if enabled:
+		_ensure_boost_spotlight_overlay()
+		_ensure_century_park_plate_shader()
+		_ensure_century_park_battle_decals_root()
+		_ensure_century_park_battle_weather_overlay()
+	else:
+		if is_instance_valid(_painted_plate_rect):
+			_painted_plate_rect.material = null
+		if is_instance_valid(_battle_weather_overlay):
+			_battle_weather_overlay.visible = false
+	for idx: int in _standees:
+		var st := _standees[idx]
+		if is_instance_valid(st) and st.has_method("set_century_park_cd_enabled"):
+			st.call("set_century_park_cd_enabled", enabled)
+	if enabled:
+		_sync_century_park_adaptive_standees()
+		if _has_explicit_park_weather_override:
+			set_century_park_weather_mood(century_park_weather_mood)
+		else:
+			_apply_stage_nextgen_profile(scenic_stage_id)
+
+
+func is_nextgen_hd2d_pipeline_active() -> bool:
+	return century_park_cd_enabled
+
+
+static func get_stage_nextgen_profile(stage_id: String) -> Dictionary:
+	return (STAGE_NEXTGEN_PROFILES.get(stage_id, STAGE_NEXTGEN_PROFILES["stage_pine_cliff"]) as Dictionary).duplicate()
+
+
+func clear_century_park_battle_decals() -> void:
+	for d: Dictionary in _century_park_decals:
+		var dn := d.get("node", null) as Node3D
+		if is_instance_valid(dn):
+			dn.queue_free()
+	_century_park_decals.clear()
+
+
+func _apply_stage_nextgen_profile(stage_id: String) -> void:
+	if not century_park_cd_enabled:
+		return
+	var prof := get_stage_nextgen_profile(stage_id)
+	_ensure_century_park_plate_shader()
+	_ensure_century_park_battle_weather_overlay()
+	if _century_park_plate_mat != null:
+		_century_park_plate_mat.set_shader_parameter("mood_tint", Vector3(1.0, 1.0, 1.0))
+		_century_park_plate_mat.set_shader_parameter("sunset_warmth", 0.0)
+		_century_park_plate_mat.set_shader_parameter("night_glow", 0.0)
+	_sync_fg_occluder_plate_uniforms()
+	var refl_op := float(prof.get("refl_op", 0.16))
+	var refl_tint: Color = prof.get("refl_tint", Color(0.76, 0.88, 0.94, 1.0)) as Color
+	var refl_bounds: Vector4 = prof.get("refl_bounds", Vector4(-6.8, 6.8, -4.5, 4.5)) as Vector4
+	for idx: int in _standees:
+		var st := _standees[idx]
+		if not is_instance_valid(st):
+			continue
+		if st.has_method("set_planar_reflection_style"):
+			st.call("set_planar_reflection_style", refl_op, refl_tint)
+		elif st.has_method("set_planar_reflection_opacity"):
+			st.call("set_planar_reflection_opacity", refl_op)
+		if st.has_method("set_reflection_bounds"):
+			st.call("set_reflection_bounds", refl_bounds)
+		if st.has_method("set_depth_clip_guard"):
+			st.call("set_depth_clip_guard", 0.045)
+	var overlay_mood := str(prof.get("overlay_mood", "sunny"))
+	if is_instance_valid(_battle_weather_overlay):
+		(_battle_weather_overlay as _CenturyParkBattleWeatherDraw).weather_mood = overlay_mood
+		_battle_weather_overlay.visible = overlay_mood != "sunny"
+		_battle_weather_overlay.queue_redraw()
+
+
+func get_century_park_weather_mood() -> String:
+	return century_park_weather_mood
+
+
+func get_combat_dof_strength() -> float:
+	if _combat_dof_timer <= 0.0 or _combat_dof_dur <= 0.0:
+		return 0.0
+	return clampf(_combat_dof_timer / _combat_dof_dur, 0.0, 1.0) * _combat_dof_peak
+
+
+func get_century_park_decal_count() -> int:
+	var cnt := 0
+	for d: Dictionary in _century_park_decals:
+		if is_instance_valid(d.get("node", null)):
+			cnt += 1
+	return cnt
+
+
+func _ensure_century_park_plate_shader() -> void:
+	if _cp_plate_shader == null:
+		_cp_plate_shader = Shader.new()
+		_cp_plate_shader.code = """
+shader_type canvas_item;
+uniform vec3 mood_tint = vec3(1.0, 1.0, 1.0);
+uniform float sunset_warmth : hint_range(0.0, 1.0) = 0.0;
+uniform float night_glow : hint_range(0.0, 1.0) = 0.0;
+uniform float combat_dof_blur : hint_range(0.0, 1.2) = 0.0;
+uniform vec2 focus_uv = vec2(0.5, 0.55);
+
+void fragment() {
+	vec4 base = texture(TEXTURE, UV);
+	vec3 col = base.rgb;
+	if (combat_dof_blur > 0.01) {
+		float dist = distance(UV * vec2(1.45, 1.0), focus_uv * vec2(1.45, 1.0));
+		float blur_k = smoothstep(0.16, 0.54, dist) * clamp(combat_dof_blur, 0.0, 1.0);
+		if (blur_k > 0.01) {
+			vec2 r = TEXTURE_PIXEL_SIZE * (3.2 * blur_k);
+			vec3 acc = col * 2.0;
+			acc += texture(TEXTURE, UV + vec2(r.x, 0.0)).rgb;
+			acc += texture(TEXTURE, UV - vec2(r.x, 0.0)).rgb;
+			acc += texture(TEXTURE, UV + vec2(0.0, r.y)).rgb;
+			acc += texture(TEXTURE, UV - vec2(0.0, r.y)).rgb;
+			acc += texture(TEXTURE, UV + r * 0.72).rgb;
+			acc += texture(TEXTURE, UV - r * 0.72).rgb;
+			acc += texture(TEXTURE, UV + vec2(-r.x, r.y) * 0.72).rgb;
+			acc += texture(TEXTURE, UV + vec2(r.x, -r.y) * 0.72).rgb;
+			col = mix(col, acc / 10.0, clamp(blur_k * 0.85, 0.0, 0.90));
+		}
+	}
+	float lum = dot(col, vec3(0.299, 0.587, 0.114));
+	vec3 out_col = col * mood_tint;
+	if (sunset_warmth > 0.01) {
+		float sky_w = (1.0 - smoothstep(0.15, 0.65, UV.y)) * sunset_warmth;
+		out_col = mix(out_col, out_col * vec3(1.10, 0.92, 0.76) + vec3(0.06, 0.02, 0.0), sky_w * 0.65);
+	}
+	if (night_glow > 0.01) {
+		float city_band = smoothstep(0.06, 0.22, UV.y) * (1.0 - smoothstep(0.32, 0.50, UV.y));
+		float bright_pts = smoothstep(0.58, 0.90, lum);
+		float glow_mask = bright_pts * mix(0.24, 1.0, city_band) * night_glow;
+		out_col += vec3(1.0, 0.78, 0.34) * glow_mask * 0.62;
+	}
+	COLOR = vec4(clamp(out_col, vec3(0.0), vec3(1.15)), base.a);
+}
+"""
+	if _century_park_plate_mat == null:
+		_century_park_plate_mat = ShaderMaterial.new()
+		_century_park_plate_mat.shader = _cp_plate_shader
+	if century_park_cd_enabled and is_instance_valid(_painted_plate_rect):
+		_painted_plate_rect.material = _century_park_plate_mat
+
+
+func _ensure_century_park_battle_decals_root() -> void:
+	if _world == null or is_instance_valid(_century_park_decals_root):
+		return
+	_century_park_decals_root = Node3D.new()
+	_century_park_decals_root.name = "CenturyParkBattleDecals"
+	_world.add_child(_century_park_decals_root)
+
+
+func _ensure_century_park_battle_weather_overlay() -> void:
+	if is_instance_valid(_battle_weather_overlay):
+		return
+	_battle_weather_overlay = _CenturyParkBattleWeatherDraw.new()
+	_battle_weather_overlay.name = "CenturyParkBattleWeatherOverlay"
+	_battle_weather_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_battle_weather_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_battle_weather_overlay.z_index = 1
+	add_child(_battle_weather_overlay)
+
+
+func set_century_park_weather_mood(mood_id: String) -> void:
+	var valid := mood_id if mood_id in ["sunny", "sunset", "rain", "night"] else "sunny"
+	century_park_weather_mood = valid
+	_has_explicit_park_weather_override = true
+	if not century_park_cd_enabled:
+		return
+	_ensure_century_park_plate_shader()
+	_ensure_century_park_battle_weather_overlay()
+	var m_tint := Vector3(1.0, 1.0, 1.0)
+	var sun_w := 0.0
+	var night_g := 0.0
+	var refl_op := 0.16
+	var st_env := Color(0.97, 0.98, 0.95, 1.0)
+	var st_rim := Color(0.95, 0.98, 0.88, 0.28)
+	var st_wet := 0.10
+	var svec := Vector2(0.56, -0.48)
+	var salpha := 0.32
+	match valid:
+		"sunset":
+			m_tint = Vector3(1.06, 0.88, 0.72)
+			sun_w = 1.0
+			refl_op = 0.19
+			st_env = Color(1.05, 0.88, 0.76, 1.0)
+			st_rim = Color(1.0, 0.68, 0.24, 0.56)
+			svec = Vector2(0.92, -0.40)
+			salpha = 0.42
+		"rain":
+			m_tint = Vector3(0.84, 0.91, 0.98)
+			refl_op = 0.30
+			st_env = Color(0.86, 0.92, 1.0, 1.0)
+			st_rim = Color(0.76, 0.94, 1.0, 0.42)
+			st_wet = 0.58
+			salpha = 0.18
+		"night":
+			m_tint = Vector3(0.46, 0.55, 0.78)
+			night_g = 1.0
+			refl_op = 0.23
+			st_env = Color(0.68, 0.76, 0.96, 1.0)
+			st_rim = Color(0.86, 0.80, 0.52, 0.44)
+			st_wet = 0.24
+			salpha = 0.24
+	if _century_park_plate_mat != null:
+		_century_park_plate_mat.set_shader_parameter("mood_tint", m_tint)
+		_century_park_plate_mat.set_shader_parameter("sunset_warmth", sun_w)
+		_century_park_plate_mat.set_shader_parameter("night_glow", night_g)
+	_sync_fg_occluder_plate_uniforms()
+	if is_instance_valid(_promenade_omni_l):
+		_promenade_omni_l.light_energy = 0.86 if valid == "night" else (0.55 if valid == "sunset" else 0.22)
+	if is_instance_valid(_promenade_omni_r):
+		_promenade_omni_r.light_energy = 0.86 if valid == "night" else (0.55 if valid == "sunset" else 0.22)
+	for idx: int in _standees:
+		var st := _standees[idx]
+		if not is_instance_valid(st):
+			continue
+		st.set_weather_lighting(st_env, st_rim, st_wet, svec, salpha)
+		if st.has_method("set_planar_reflection_opacity"):
+			st.call("set_planar_reflection_opacity", refl_op)
+	if is_instance_valid(_battle_weather_overlay):
+		(_battle_weather_overlay as _CenturyParkBattleWeatherDraw).weather_mood = valid
+		_battle_weather_overlay.visible = valid != "sunny"
+		_battle_weather_overlay.queue_redraw()
+
+
+func _sync_fg_occluder_plate_uniforms() -> void:
+	if _painted_plate_fg_mat == null:
+		return
+	if _century_park_plate_mat != null and century_park_cd_enabled:
+		for p_name: String in ["mood_tint", "sunset_warmth", "night_glow", "combat_dof_blur", "focus_uv"]:
+			_painted_plate_fg_mat.set_shader_parameter(p_name, _century_park_plate_mat.get_shader_parameter(p_name))
+	else:
+		_painted_plate_fg_mat.set_shader_parameter("mood_tint", Vector3(1.0, 1.0, 1.0))
+		_painted_plate_fg_mat.set_shader_parameter("sunset_warmth", 0.0)
+		_painted_plate_fg_mat.set_shader_parameter("night_glow", 0.0)
+		_painted_plate_fg_mat.set_shader_parameter("combat_dof_blur", 0.0)
+
+
+func spawn_century_park_battle_decal(world_pos: Vector3, decal_kind: String, accent_col: Color, dir_xz := Vector2.RIGHT) -> void:
+	if not century_park_cd_enabled or _world == null:
+		return
+	_ensure_century_park_battle_decals_root()
+	if not is_instance_valid(_century_park_decals_root):
+		return
+	if _cp_decal_shader == null:
+		_cp_decal_shader = Shader.new()
+		_cp_decal_shader.code = """
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
+uniform vec4 accent_col : source_color = vec4(0.45, 0.94, 0.86, 1.0);
+uniform int kind_mode = 0;
+uniform float opacity : hint_range(0.0, 1.0) = 0.85;
+
+void fragment() {
+	vec2 p = (UV - vec2(0.5)) * 2.0;
+	float r = length(p);
+	if (r > 1.0) { discard; }
+	float a = 0.0;
+	vec3 col = vec3(0.12, 0.14, 0.16);
+	if (kind_mode == 0) {
+		// Sword calligraphy slash scar
+		float line_m = exp(-abs(p.y - sin(p.x * 2.2) * 0.14) * 18.0) * smoothstep(0.95, 0.15, abs(p.x));
+		float qi_m = exp(-abs(p.y - sin(p.x * 2.2) * 0.14) * 42.0) * smoothstep(0.85, 0.10, abs(p.x));
+		col = mix(vec3(0.09, 0.11, 0.13), accent_col.rgb, qi_m * 0.75);
+		a = line_m * 0.56 + qi_m * 0.24;
+	} else if (kind_mode == 1) {
+		// Scorch ink wash + warm ember flecks
+		float wash = exp(-r * 2.6) * 0.42;
+		float fleck = smoothstep(0.86, 0.96, sin(p.x * 24.0) * cos(p.y * 24.0)) * (1.0 - smoothstep(0.35, 0.95, r));
+		col = mix(vec3(0.14, 0.11, 0.09), accent_col.rgb * 1.15, fleck);
+		a = wash * 0.72 + fleck * 0.55;
+	} else if (kind_mode == 2) {
+		// Lotus/frost ripples & scattered petal silhouettes
+		float ang = atan(p.y, p.x);
+		float ring1 = smoothstep(0.055, 0.0, abs(r - 0.66)) * 0.45;
+		float ring2 = smoothstep(0.045, 0.0, abs(r - 0.40)) * 0.35;
+		float petals = smoothstep(0.70, 0.95, sin(ang * 5.0 + r * 4.0)) * exp(-abs(r - 0.54) * 9.0) * 0.52;
+		col = mix(accent_col.rgb, vec3(0.96, 0.76, 0.84), petals);
+		a = ring1 + ring2 + petals;
+	} else {
+		// Heavy impact crater hairline cracks
+		float ang = atan(p.y, p.x);
+		float ring = smoothstep(0.05, 0.0, abs(r - 0.55)) * 0.50;
+		float cracks = smoothstep(0.90, 0.98, abs(sin(ang * 3.0 + r * 2.2))) * smoothstep(0.12, 0.35, r) * (1.0 - smoothstep(0.65, 0.95, r));
+		col = mix(vec3(0.10, 0.11, 0.13), accent_col.rgb * 0.8, 0.22);
+		a = ring + cracks * 0.62;
+	}
+	if (a < 0.02) { discard; }
+	ALBEDO = col;
+	ALPHA = clamp(a * opacity, 0.0, 0.76);
+}
+"""
+	while _century_park_decals.size() >= 18:
+		var old_d := _century_park_decals.pop_front() as Dictionary
+		var old_n := old_d.get("node", null) as Node3D
+		if is_instance_valid(old_n):
+			old_n.queue_free()
+
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(1.12, 1.12)
+	var d_mat := ShaderMaterial.new()
+	d_mat.shader = _cp_decal_shader
+	var k_mode := 0
+	if decal_kind == "scorch_ember":
+		k_mode = 1
+	elif decal_kind == "lotus_frost":
+		k_mode = 2
+	elif decal_kind == "impact_crater":
+		k_mode = 3
+	d_mat.set_shader_parameter("kind_mode", k_mode)
+	d_mat.set_shader_parameter("accent_col", accent_col)
+	d_mat.set_shader_parameter("opacity", 0.85)
+	d_mat.render_priority = -3
+
+	var mi := MeshInstance3D.new()
+	mi.name = "ParkBattleDecal_%d" % _century_park_decals.size()
+	mi.mesh = pm
+	mi.material_override = d_mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.position = Vector3(world_pos.x, 0.019, world_pos.z)
+	if dir_xz.length_squared() > 0.001:
+		mi.rotation.y = -atan2(dir_xz.y, dir_xz.x)
+	_century_park_decals_root.add_child(mi)
+	_century_park_decals.append({"node": mi, "mat": d_mat, "ttl": 14.0})
+
+
+func _ensure_boost_spotlight_overlay() -> void:
+	if is_instance_valid(_spotlight_overlay):
+		return
+	var sp_sh := Shader.new()
+	sp_sh.code = """
+shader_type canvas_item;
+uniform vec2 focus_uv = vec2(0.5, 0.5);
+uniform float strength = 0.0;
+uniform vec4 accent_col : source_color = vec4(0.5, 0.95, 1.0, 1.0);
+void fragment() {
+	float d = distance(UV * vec2(1.45, 1.0), focus_uv * vec2(1.45, 1.0));
+	float edge_fade = smoothstep(0.0, 0.16, UV.x) * smoothstep(1.0, 0.84, UV.x) * smoothstep(0.0, 0.16, UV.y) * smoothstep(1.0, 0.84, UV.y);
+	float dim_a = smoothstep(0.20, 0.70, d) * 0.11 * strength * edge_fade;
+	float ring_a = smoothstep(0.08, 0.0, abs(d - 0.24)) * 0.07 * strength * edge_fade;
+	vec3 col = mix(vec3(0.05, 0.08, 0.14), accent_col.rgb, ring_a / max(0.001, dim_a + ring_a));
+	COLOR = vec4(col, clamp(dim_a + ring_a, 0.0, 0.18));
+}
+"""
+	_spotlight_mat = ShaderMaterial.new()
+	_spotlight_mat.shader = sp_sh
+	_spotlight_overlay = ColorRect.new()
+	_spotlight_overlay.name = "CenturyParkSpotlightOverlay"
+	_spotlight_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_spotlight_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_spotlight_overlay.z_index = 2
+	_spotlight_overlay.material = _spotlight_mat
+	_spotlight_overlay.visible = false
+	add_child(_spotlight_overlay)
+
+
+func trigger_boost_spotlight(world_pos: Vector3, accent_col: Color, duration := 0.46, intensity := 1.0) -> void:
+	if not century_park_cd_enabled:
+		return
+	_ensure_boost_spotlight_overlay()
+	_ensure_century_park_plate_shader()
+	_spotlight_world_pos = world_pos
+	_spotlight_dur = maxf(0.12, duration)
+	_spotlight_timer = _spotlight_dur
+	_spotlight_peak = clampf(intensity, 0.0, 1.2)
+	_combat_dof_dur = _spotlight_dur
+	_combat_dof_timer = _combat_dof_dur
+	_combat_dof_peak = clampf(intensity, 0.0, 1.0)
+	_pulse_cinematic_camera(world_pos, lerpf(0.93, 0.87, _combat_dof_peak), maxf(0.16, _spotlight_dur * 0.50))
+	if _spotlight_mat != null:
+		_spotlight_mat.set_shader_parameter("accent_col", accent_col)
+		_spotlight_mat.set_shader_parameter("strength", _spotlight_peak)
+	if _century_park_plate_mat != null:
+		_century_park_plate_mat.set_shader_parameter("combat_dof_blur", _combat_dof_peak)
+		if _camera != null and _viewport != null:
+			var vp_sz := Vector2(_viewport.size)
+			if vp_sz.x > 1.0 and vp_sz.y > 1.0:
+				var scr := _camera.unproject_position(world_pos + Vector3(0.0, 0.8, 0.0))
+				_century_park_plate_mat.set_shader_parameter("focus_uv", Vector2(clampf(scr.x / vp_sz.x, 0.1, 0.9), clampf(scr.y / vp_sz.y, 0.1, 0.9)))
+	_sync_fg_occluder_plate_uniforms()
+	if is_instance_valid(_spotlight_overlay):
+		_spotlight_overlay.visible = true
+	if _vfx != null and is_inside_tree():
+		_vfx.spawn_combat_point_light(world_pos + Vector3(0.0, 1.15, 0.35), accent_col, 1.25 * _spotlight_peak, 3.6, duration)
+
+
+func get_boost_spotlight_strength() -> float:
+	if _spotlight_timer <= 0.0 or _spotlight_dur <= 0.0:
+		return 0.0
+	return clampf(_spotlight_timer / _spotlight_dur, 0.0, 1.0) * _spotlight_peak
+
+
+func _rebuild_century_park_dynamic_lights() -> void:
+	if is_instance_valid(_century_park_lights_root):
+		if _century_park_lights_root.get_parent() != null:
+			_century_park_lights_root.get_parent().remove_child(_century_park_lights_root)
+		_century_park_lights_root.free()
+	_century_park_lights_root = null
+	_fountain_core_omni = null
+	_promenade_omni_l = null
+	_promenade_omni_r = null
+	if not century_park_cd_enabled or _world == null:
+		return
+
+	var prof := get_stage_nextgen_profile(scenic_stage_id)
+	_century_park_lights_root = Node3D.new()
+	_century_park_lights_root.name = "DynamicCenturyParkLights"
+	_world.add_child(_century_park_lights_root)
+
+	var core_cell: Vector2i = prof.get("core_cell", Vector2i(2, 2)) as Vector2i
+	var f_pos := _world_position(core_cell) + Vector3(0.0, 0.92, 0.15)
+	var core_col: Color = prof.get("core_col", Color("#5ceaff")) as Color
+	_fountain_core_omni = OmniLight3D.new()
+	_fountain_core_omni.name = "MusicFountainCoreOmni"
+	_fountain_core_omni.light_color = core_col
+	_fountain_core_omni.light_energy = float(prof.get("core_energy", 0.38))
+	_fountain_core_omni.omni_range = 3.6
+	_fountain_core_omni.omni_attenuation = 1.65
+	_fountain_core_omni.position = f_pos
+	_century_park_lights_root.add_child(_fountain_core_omni)
+
+	var prom_col: Color = prof.get("promenade_col", Color("#ffd28a")) as Color
+	var prom_e: float = float(prof.get("promenade_energy", 0.24))
+	for pair_spec: Array in [["PromenadeWarmOmniL", Vector3(-4.2, 1.6, -1.8)], ["PromenadeWarmOmniR", Vector3(4.2, 1.6, -1.8)]]:
+		var pl := OmniLight3D.new()
+		pl.name = str(pair_spec[0])
+		pl.light_color = prom_col
+		pl.light_energy = prom_e
+		pl.omni_range = 3.9
+		pl.omni_attenuation = 1.45
+		pl.position = pair_spec[1] as Vector3
+		_century_park_lights_root.add_child(pl)
+		if str(pair_spec[0]) == "PromenadeWarmOmniL":
+			_promenade_omni_l = pl
+		else:
+			_promenade_omni_r = pl
+
+
+func _sync_century_park_adaptive_standees() -> void:
+	if not century_park_cd_enabled:
+		return
+	var prof := get_stage_nextgen_profile(scenic_stage_id)
+	var f_center := _world_position(prof.get("core_cell", Vector2i(2, 2)) as Vector2i)
+	var near_col: Color = prof.get("adaptive_near_col", Color(0.28, 0.88, 1.0, 1.0)) as Color
+	var far_col: Color = prof.get("adaptive_far_col", Color(0.98, 0.84, 0.56, 0.24)) as Color
+	for idx: int in _standees:
+		var st := _standees[idx]
+		if not is_instance_valid(st):
+			continue
+		if st.has_method("is_century_park_cd_enabled") and not bool(st.call("is_century_park_cd_enabled")):
+			st.call("set_century_park_cd_enabled", true)
+		var gp := (st as Node3D).global_position
+		var d_fount := Vector2(gp.x - f_center.x, gp.z - f_center.z).length()
+		if d_fount < 2.2:
+			var caustic_a := lerpf(0.56, 0.14, clampf(d_fount / 2.2, 0.0, 1.0))
+			if st.has_method("set_adaptive_stage_lighting"):
+				st.call("set_adaptive_stage_lighting", Color(near_col.r, near_col.g, near_col.b, caustic_a), 1.0)
+			if st.has_method("set_rim_direction") and absf(gp.x - f_center.x) > 0.12:
+				st.call("set_rim_direction", signf(f_center.x - gp.x))
+		else:
+			var canopy := 0.86 + 0.05 * sin(_scenic_time * 1.4 + gp.x)
+			if st.has_method("set_adaptive_stage_lighting"):
+				st.call("set_adaptive_stage_lighting", far_col, canopy)
+
+
+static func standee_lighting_profile(stage_id: String) -> Dictionary:
+	return (STAGE_STANDEE_LIGHTING.get(stage_id, STAGE_STANDEE_LIGHTING["stage_pine_cliff"]) as Dictionary).duplicate()
+
+
+func _apply_weather_info(info: Dictionary) -> void:
+	super._apply_weather_info(info)
+	var prof := standee_lighting_profile(scenic_stage_id)
+	if prof.is_empty():
+		return
+	var base_env: Color = info.get("env_tint", Color.WHITE) as Color
+	var stage_env: Color = prof.get("env_tint", Color.WHITE) as Color
+	var eff_env := base_env.lerp(Color(base_env.r * stage_env.r, base_env.g * stage_env.g, base_env.b * stage_env.b, 1.0), 0.72)
+	var base_rim: Color = info.get("rim_col", Color(1.0, 0.9, 0.7, 0.16)) as Color
+	var stage_rim: Color = prof.get("rim_col", base_rim) as Color
+	var eff_rim := base_rim.lerp(stage_rim, 0.58)
+	eff_rim.a = maxf(base_rim.a, stage_rim.a)
+	var eff_wet := maxf(float(info.get("wet_sheen", 0.0)), float(prof.get("wet_boost", 0.0)))
+	var rim_dx := float(prof.get("rim_dir_x", -0.75))
+	var svec: Vector2 = info.get("sun_shadow_vec", Vector2(0.56, -0.48))
+	var salpha := float(info.get("sun_shadow_alpha", 0.34))
+	for idx: int in _standees:
+		var st := _standees[idx]
+		if is_instance_valid(st):
+			st.set_weather_lighting(eff_env, eff_rim, eff_wet, svec, salpha)
+			if st.has_method("set_rim_direction"):
+				st.call("set_rim_direction", rim_dx)
+	if _vfx != null and _vfx.has_method("set_stage_footstep_theme"):
+		_vfx.call("set_stage_footstep_theme", prof.get("footstep_tint", Color("#dcd3c0")), str(prof.get("footstep_kind", "stone")))
+	set_century_park_cd_mode(true)
+
+
+func _apply_terrain_visuals(stage_id: String) -> void:
+	var tspec := terrain_spec(stage_id)
+	var col := Color(str(tspec.get("color", "#7ef2d4")))
+	var valid_cells: Array[Vector2i] = []
+	for c_var: Variant in (tspec.get("cells", []) as Array):
+		if c_var is Vector2i:
+			var c := c_var as Vector2i
+			if _tactical_grid == null or _tactical_grid.is_walkable(c):
+				valid_cells.append(c)
+	if _tactical_grid != null and _tactical_grid.has_method("set_terrain_cells"):
+		_tactical_grid.call("set_terrain_cells", valid_cells, col)
+	if _tactical_grid != null and _tactical_grid.has_method("set_edge_hazard_mode"):
+		var edge_dmg := int(tspec.get("edge_push_dmg", 0))
+		_tactical_grid.call("set_edge_hazard_mode", edge_dmg > 0, col)
+
+	if _scenic_craft_root == null or valid_cells.size() > 4:
+		return
+	var mech_cells: Array[Vector2i] = []
+	if _battle != null and _battle.get("mechanisms") != null:
+		for mc: Dictionary in _battle.mechanisms:
+			if mc.has("cell"):
+				mech_cells.append(mc["cell"] as Vector2i)
+	var bmat := StandardMaterial3D.new()
+	bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	bmat.albedo_color = Color(col.r, col.g, col.b, 0.72)
+	bmat.emission_enabled = true
+	bmat.emission = col
+	bmat.emission_energy_multiplier = 1.45
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.24
+	torus.outer_radius = 0.29
+	for c2: Vector2i in valid_cells:
+		if c2 in mech_cells:
+			continue
+		var wp := _world_position(c2)
+		var ring := MeshInstance3D.new()
+		ring.name = "TerrainBeacon_%d_%d" % [c2.x, c2.y]
+		ring.mesh = torus
+		ring.material_override = bmat
+		ring.position = wp + Vector3(0.0, 0.045, 0.0)
+		ring.scale = Vector3(1.0, 0.16, 1.0)
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_scenic_craft_root.add_child(ring)
+
+
+func _hide_default_pine_courtyard_meshes() -> void:
+	if _world == null:
+		return
+	var keep_nodes: Array[Node] = [_camera, _realism, _tactical_grid, _vfx]
+	for ac in _actors:
+		if ac is Node:
+			keep_nodes.append(ac as Node)
+	for fg in _figures:
+		if fg is Node:
+			keep_nodes.append(fg as Node)
+			if (fg as Node).get_parent() != null:
+				keep_nodes.append((fg as Node).get_parent())
+	for child in _world.get_children():
+		if child in keep_nodes:
+			continue
+		if child is DirectionalLight3D or child is WorldEnvironment or child is OmniLight3D:
+			continue
+		if child.name in ["CourtyardRealismEnhancer", "WuxiaTacticalHexGrid", "Hd2dWuxiaVfx", "VolumetricSunbeams", "CourtyardRainCurtain", "BattleScarsRoot", "BlenderScenicCraft", "CenturyParkBattleDecals"]:
+			continue
+		if child.name.begins_with("Dynamic") or child.name.begins_with("Ambient"):
+			continue
+		if child is Node3D:
+			(child as Node3D).visible = false
+
+
+func _build_scenic_stage(stage_id: String) -> void:
+	if _world == null or _realism == null:
+		return
+	var meta := catalog_entry(stage_id)
+	var glb_path := str(meta.get("glb", ""))
+	if glb_path.is_empty() or not ResourceLoader.exists(glb_path):
+		return
+
+	_scenic_craft_root = Node3D.new()
+	_scenic_craft_root.name = "BlenderScenicCraft"
+	_world.add_child(_scenic_craft_root)
+
+	var mat_table := _build_stage_material_table(stage_id)
+	var packed := ResourceLoader.load(glb_path) as PackedScene
+	if packed != null:
+		var inst := packed.instantiate()
+		inst.name = "StageMeshRoot"
+		_scenic_craft_root.add_child(inst)
+		_apply_scenic_materials_recursive(inst, mat_table)
+
+	_install_center_medallion_if_needed(stage_id)
+	_install_scenic_obstacles(stage_id, mat_table)
+	_dress_scenic_stage_atmosphere(stage_id, mat_table)
+
+
+func _ensure_banner_wind_shader() -> void:
+	if _banner_wind_shader != null:
+		return
+	_banner_wind_shader = Shader.new()
+	_banner_wind_shader.code = """
+shader_type spatial;
+render_mode cull_disabled, diffuse_lambert_wrap;
+
+uniform sampler2D banner_tex : source_color, filter_linear_mipmap;
+uniform float wind_time = 0.0;
+
+void vertex() {
+	float drop = clamp(1.0 - UV.y * 2.0 + 0.5, 0.0, 1.0);
+	float sway = sin(wind_time * 2.4 + VERTEX.x * 2.2) * 0.045 * drop;
+	VERTEX.z += sway;
+}
+
+void fragment() {
+	vec3 tex = texture(banner_tex, UV).rgb;
+	ALBEDO = tex;
+	ROUGHNESS = 0.68;
+	EMISSION = tex * 0.08;
+}
+"""
+
+
+func _build_stage_material_table(stage_id: String) -> Dictionary:
+	var shared := _realism.get_shared_materials()
+	var floor_tex_a: Texture2D = TEX_BLUESTONE_A
+	var floor_tex_n: Texture2D = TEX_BLUESTONE_N
+	var trim_tex_a: Texture2D = TEX_BLUESTONE_A
+	var trim_tex_n: Texture2D = TEX_BLUESTONE_N
+	var norm_str := 0.85
+
+	match stage_id:
+		"stage_tingyu_rain", "stage_chengdu_wanli":
+			floor_tex_a = TEX_WET_SLATE_A
+			floor_tex_n = TEX_WET_SLATE_N
+			norm_str = 0.92
+		"stage_bamboo_pavilion", "stage_herb_valley":
+			floor_tex_a = TEX_MOSS_FLAG_A
+			floor_tex_n = TEX_MOSS_FLAG_N
+			norm_str = 0.88
+		"stage_market_street":
+			floor_tex_a = TEX_MARKET_COBBLE_A
+			floor_tex_n = TEX_MARKET_COBBLE_N
+			norm_str = 0.95
+		"stage_hangzhou_westlake":
+			floor_tex_a = TEX_WHITE_MARBLE_A
+			floor_tex_n = TEX_WHITE_MARBLE_N
+			trim_tex_a = TEX_WHITE_MARBLE_A
+			trim_tex_n = TEX_WHITE_MARBLE_N
+			norm_str = 0.65
+		"stage_wentian_altar":
+			floor_tex_a = TEX_WET_SLATE_A
+			floor_tex_n = TEX_WET_SLATE_N
+			norm_str = 0.94
+		"stage_tianheng_summit":
+			floor_tex_a = TEX_ALTAR_STONE_A
+			floor_tex_n = TEX_ALTAR_STONE_N
+			norm_str = 0.90
+		"stage_north_pass_snow":
+			floor_tex_a = TEX_WET_SLATE_A
+			floor_tex_n = TEX_WET_SLATE_N
+			norm_str = 0.92
+		"stage_autumn_arena":
+			floor_tex_a = TEX_ARENA_SAND_A
+			floor_tex_n = TEX_ARENA_SAND_N
+			norm_str = 0.78
+		"stage_century_music_square":
+			floor_tex_a = TEX_WHITE_MARBLE_A
+			floor_tex_n = TEX_WHITE_MARBLE_N
+			trim_tex_a = TEX_WHITE_MARBLE_A
+			trim_tex_n = TEX_WHITE_MARBLE_N
+			norm_str = 0.62
+
+	var floor_mat := _realism.create_pbr_stone_material(floor_tex_a, floor_tex_n, norm_str)
+	var trim_mat := _realism.create_pbr_stone_material(trim_tex_a, trim_tex_n, 0.78)
+	var celadon_mat := _realism.create_pbr_roof_material(TEX_CELADON_A, TEX_CELADON_N, Color(1.06, 1.12, 1.08, 1.0))
+	var slate_roof_mat := _realism.create_pbr_roof_material(TEX_SLATE_ROOF_A, TEX_SLATE_ROOF_N, Color(0.92, 0.98, 1.06, 1.0))
+	var pan_tile_mat := _realism.create_pbr_roof_material(TEX_SLATE_ROOF_A, TEX_SLATE_ROOF_N, Color(0.45, 0.56, 0.62, 1.0))
+	var water_mat := _realism.create_river_water_material()
+	var cloud_mat := _realism.create_cloud_sea_material(Color(0.92, 0.96, 0.98, 0.64))
+
+	var timber_mat := ShaderMaterial.new()
+	timber_mat.shader = shared["wood"].shader
+	timber_mat.set_shader_parameter("wood_tint", Color("#6e4628"))
+
+	var bronze_mat := StandardMaterial3D.new()
+	bronze_mat.albedo_color = Color("#424b40")
+	bronze_mat.metallic = 0.62
+	bronze_mat.roughness = 0.42
+
+	var iron_mat := StandardMaterial3D.new()
+	iron_mat.albedo_color = Color("#2c2f34")
+	iron_mat.metallic = 0.72
+	iron_mat.roughness = 0.46
+
+	var crimson_mat := StandardMaterial3D.new()
+	crimson_mat.albedo_color = Color("#9c221b")
+	crimson_mat.roughness = 0.62
+
+	_ember_mats.clear()
+	var ember_mat := StandardMaterial3D.new()
+	ember_mat.albedo_color = Color("#ff8a36")
+	ember_mat.emission_enabled = true
+	ember_mat.emission = Color("#ff621c")
+	ember_mat.emission_energy_multiplier = 2.2
+	_ember_mats.append(ember_mat)
+
+	var lotus_pad_mat := StandardMaterial3D.new()
+	lotus_pad_mat.albedo_color = Color("#2f6d4a")
+	lotus_pad_mat.roughness = 0.54
+
+	var lotus_petal_mat := StandardMaterial3D.new()
+	lotus_petal_mat.albedo_color = Color("#f4a6bc")
+	lotus_petal_mat.emission_enabled = true
+	lotus_petal_mat.emission = Color("#df7a98")
+	lotus_petal_mat.emission_energy_multiplier = 0.42
+	lotus_petal_mat.roughness = 0.46
+
+	var soil_mat := StandardMaterial3D.new()
+	soil_mat.albedo_color = Color("#433528")
+	soil_mat.roughness = 0.94
+
+	var peak_mat := StandardMaterial3D.new()
+	peak_mat.albedo_color = Color("#455d62")
+	peak_mat.roughness = 0.88
+	peak_mat.vertex_color_use_as_albedo = true
+
+	var abyss_mat := StandardMaterial3D.new()
+	abyss_mat.albedo_color = Color("#283b46")
+	abyss_mat.roughness = 0.94
+
+	_ensure_banner_wind_shader()
+	var banner_mat := StandardMaterial3D.new()
+	banner_mat.albedo_texture = TEX_BANNERS_ATLAS
+	banner_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	banner_mat.roughness = 0.68
+	banner_mat.emission_enabled = true
+	banner_mat.emission = Color("#ffffff")
+	banner_mat.emission_texture = TEX_BANNERS_ATLAS
+	banner_mat.emission_energy_multiplier = 0.22
+
+	return {
+		"Mat_StageFloor": floor_mat,
+		"Mat_StoneTrim": trim_mat,
+		"Mat_CarvedGranite": shared["granite"],
+		"Mat_CeladonRoof": celadon_mat,
+		"Mat_SlateRoof": slate_roof_mat,
+		"Mat_DarkPanTile": pan_tile_mat,
+		"Mat_LacquerWood": shared["wood"],
+		"Mat_WarmTimber": timber_mat,
+		"Mat_PlasterWall": shared["wall"],
+		"Mat_GiltBronze": shared["gilt"],
+		"Mat_DarkBronze": bronze_mat,
+		"Mat_WroughtIron": iron_mat,
+		"Mat_WindowPaper": _realism.get_window_paper_material(),
+		"Mat_LanternSilk": _realism.get_lantern_silk_material(),
+		"Mat_CrimsonBanner": crimson_mat,
+		"Mat_BannerAtlas": banner_mat,
+		"Mat_EmberGlow": ember_mat,
+		"Mat_BambooCulm": shared["bamboo_culm"],
+		"Mat_BambooLeaf": shared["bamboo_leaf"],
+		"Mat_Bark": shared["bark"],
+		"Mat_MossBoulder": shared["boulder"],
+		"Mat_DistantPeak": peak_mat,
+		"Mat_WaterSurface": water_mat,
+		"Mat_CloudSea": cloud_mat,
+		"Mat_LotusPad": lotus_pad_mat,
+		"Mat_LotusPetal": lotus_petal_mat,
+		"Mat_RichSoil": soil_mat,
+		"Mat_OuterTurf": shared["turf"],
+		"Mat_AbyssMist": abyss_mat,
+	}
+
+
+func _apply_scenic_materials_recursive(node: Node, mat_table: Dictionary) -> void:
+	if node is MeshInstance3D:
+		var mi := node as MeshInstance3D
+		if mi.mesh != null:
+			for s in mi.mesh.get_surface_count():
+				var orig := mi.mesh.surface_get_material(s)
+				var mname: String = orig.resource_name if orig != null else ""
+				if mat_table.has(mname):
+					var m_target: Material = mat_table[mname]
+					mi.set_surface_override_material(s, m_target)
+	for child in node.get_children():
+		_apply_scenic_materials_recursive(child, mat_table)
+
+
+func _install_center_medallion_if_needed(stage_id: String) -> void:
+	if stage_id not in ["stage_wentian_altar", "stage_pine_cliff", "stage_qingcheng_gate"]:
+		return
+	var alb: Texture2D = TEX_ALTAR_STONE_A if stage_id == "stage_wentian_altar" else TEX_CLOUD_A
+	var nrm: Texture2D = TEX_ALTAR_STONE_N if stage_id == "stage_wentian_altar" else TEX_CLOUD_N
+	var med_mat := _realism.create_pbr_stone_material(alb, nrm, 1.35)
+	var q := QuadMesh.new()
+	q.size = Vector2(3.4, 3.4) if stage_id == "stage_wentian_altar" else Vector2(2.4, 2.4)
+	var mi := MeshInstance3D.new()
+	mi.name = "CenterCarvedMedallion"
+	mi.mesh = q
+	mi.material_override = med_mat
+	mi.rotation_degrees.x = -90.0
+	mi.position = Vector3(0.0, 0.005, 0.0)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_scenic_craft_root.add_child(mi)
+
+
+func _install_scenic_obstacles(stage_id: String, mat_table: Dictionary) -> void:
+	if _battle == null or _battle.get("obstacles") == null:
+		return
+	var obs: Array = _battle.obstacles
+	if obs.is_empty():
+		return
+	var bot_scene := _realism.get_shared_botanicals_scene()
+	var arch_scene := _realism.get_shared_arch_props_scene()
+	var bot_inst: Node = bot_scene.instantiate() if bot_scene != null else null
+	var arch_inst: Node = arch_scene.instantiate() if arch_scene != null else null
+	var rock_a := bot_inst.get_node_or_null("Boulder_MossyTaihu_A") as MeshInstance3D if bot_inst != null else null
+	var rock_b := bot_inst.get_node_or_null("Boulder_MossyTaihu_B") as MeshInstance3D if bot_inst != null else null
+	var pal_tpl := arch_inst.get_node_or_null("Prop_MartialPalisade") as MeshInstance3D if arch_inst != null else null
+	var shared := _realism.get_shared_materials()
+
+	var mech_cells: Array[Vector2i] = []
+	if _battle.get("mechanisms") != null:
+		for mc: Dictionary in _battle.mechanisms:
+			if mc.has("cell"):
+				mech_cells.append(mc["cell"] as Vector2i)
+
+	for i in obs.size():
+		var oc: Vector2i = obs[i]
+		if oc in mech_cells:
+			continue
+		var wp := _world_position(oc)
+		if stage_id == "stage_autumn_arena" and pal_tpl != null:
+			var pal := pal_tpl.duplicate() as MeshInstance3D
+			pal.position = wp
+			pal.scale = Vector3(0.86, 0.86, 0.86)
+			pal.rotation.y = 0.25 if i % 2 == 0 else -0.25
+			for s in pal.mesh.get_surface_count():
+				var sm := pal.mesh.surface_get_material(s)
+				var sn: String = sm.resource_name if sm != null else ""
+				if (shared["arch_mats"] as Dictionary).has(sn):
+					pal.set_surface_override_material(s, shared["arch_mats"][sn])
+			_scenic_craft_root.add_child(pal)
+		else:
+			var r_tpl := rock_a if (i % 2 == 0) else rock_b
+			if r_tpl != null and r_tpl.mesh != null:
+				var rk := MeshInstance3D.new()
+				rk.mesh = r_tpl.mesh
+				rk.material_override = mat_table["Mat_MossBoulder"]
+				rk.position = wp
+				rk.scale = Vector3(1.18, 1.24, 1.18)
+				rk.rotation.y = float(oc.x * 1.1 + oc.y * 0.7)
+				_scenic_craft_root.add_child(rk)
+
+	if bot_inst != null:
+		bot_inst.free()
+	if arch_inst != null:
+		arch_inst.free()
+
+
+func _dress_scenic_stage_atmosphere(stage_id: String, mat_table: Dictionary) -> void:
+	var shared := _realism.get_shared_materials()
+	var arch_scene := _realism.get_shared_arch_props_scene()
+	var arch_src: Node = arch_scene.instantiate() if arch_scene != null else null
+	var lan_tpl := arch_src.get_node_or_null("Lantern_HexPalace") as MeshInstance3D if arch_src != null else null
+	var tas_tpl := arch_src.get_node_or_null("Lantern_SilkTassel") as MeshInstance3D if arch_src != null else null
+
+	var pine_spots: Array[Dictionary] = []
+	var maple_spots: Array[Dictionary] = []
+	var bamboo_spots: Array[Dictionary] = []
+	var flora_spots: Array[Dictionary] = []
+	var rock_spots: Array[Dictionary] = []
+	var cloud_spots: Array[Dictionary] = []
+	var peak_spots: Array[Dictionary] = []
+	var grass_zones: Array[Dictionary] = []
+	var lantern_locs: Array[Vector3] = []
+	var extra_trees: Array[Dictionary] = [] # {"pos": Vector3, "quad": Vector2, "sc": float}
+	var mote_color := Color("#fff2b8")
+	var mote_count := 10
+	var mote_mode := "firefly"
+
+	match stage_id:
+		"stage_pine_cliff":
+			pine_spots = [
+				{"pos": Vector3(-5.2, 0.0, -3.0), "sc": 1.24, "rot": 0.4},
+				{"pos": Vector3(5.3, 0.0, -2.9), "sc": 1.18, "rot": -0.5},
+				{"pos": Vector3(-5.4, 0.0, 2.2), "sc": 0.96, "rot": 1.2},
+			]
+			flora_spots = [
+				{"kind": "orchid", "pos": Vector3(-4.5, 0.0, -3.1), "sc": 1.1, "rot": 0.3},
+				{"kind": "fern", "pos": Vector3(4.4, 0.0, -3.1), "sc": 1.1, "rot": 1.8},
+			]
+			cloud_spots = [
+				{"pos": Vector3(-5.5, -0.55, -5.8), "rot": Vector3(-54, 18, 0)},
+				{"pos": Vector3(5.5, -0.55, -5.8), "rot": Vector3(-54, -18, 0)},
+			]
+			mote_color = Color("#e8f8ef")
+			mote_mode = "petal"
+		"stage_tingyu_rain":
+			maple_spots = [
+				{"pos": Vector3(5.55, 0.0, 2.25), "sc": 1.12, "rot": 0.6},
+			]
+			flora_spots = [
+				{"kind": "fern", "pos": Vector3(5.3, 0.0, -0.4), "sc": 1.05, "rot": 0.4},
+				{"kind": "orchid", "pos": Vector3(5.2, 0.0, 1.3), "sc": 1.0, "rot": 1.5},
+			]
+			lantern_locs = [
+				Vector3(-3.4, 2.15, -3.38), Vector3(0.0, 2.15, -3.38), Vector3(3.4, 2.15, -3.38),
+				Vector3(-5.05, 2.10, -2.2), Vector3(-5.05, 2.10, 1.2),
+				Vector3(4.95, 1.55, -1.6), Vector3(4.95, 1.55, 1.5),
+			]
+			mote_color = Color("#ffd498")
+			mote_mode = "lantern_mote"
+		"stage_bamboo_pavilion":
+			bamboo_spots = [
+				{"pos": Vector3(-5.3, 0.0, -1.8), "sc": 1.05, "rot": 0.2},
+				{"pos": Vector3(5.3, 0.0, -2.1), "sc": 1.08, "rot": 1.4},
+				{"pos": Vector3(5.2, 0.0, 1.4), "sc": 1.02, "rot": 2.4},
+			]
+			flora_spots = [
+				{"kind": "fern", "pos": Vector3(-4.8, 0.0, 2.6), "sc": 1.12, "rot": 0.5},
+				{"kind": "orchid", "pos": Vector3(4.6, 0.0, -3.0), "sc": 1.08, "rot": 1.7},
+				{"kind": "osmanthus", "pos": Vector3(1.5, 0.0, -3.6), "sc": 1.05, "rot": 0.9},
+			]
+			lantern_locs = [Vector3(-2.1, 2.28, -3.65)]
+			mote_color = Color("#b8f5a8")
+			mote_mode = "petal"
+		"stage_herb_valley":
+			maple_spots = [
+				{"pos": Vector3(-5.6, 0.0, -3.5), "sc": 1.10, "rot": 0.3},
+			]
+			flora_spots = [
+				{"kind": "osmanthus", "pos": Vector3(-5.55, 0.38, -2.4), "sc": 1.15, "rot": 0.4},
+				{"kind": "wildflower", "pos": Vector3(-5.55, 0.38, 0.2), "sc": 1.15, "rot": 1.2},
+				{"kind": "orchid", "pos": Vector3(-5.55, 0.38, 2.2), "sc": 1.15, "rot": 2.1},
+				{"kind": "fern", "pos": Vector3(4.9, 0.0, 2.4), "sc": 1.05, "rot": 0.8},
+			]
+			mote_color = Color("#9ef7b0")
+			mote_count = 14
+			mote_mode = "firefly"
+		"stage_market_street":
+			lantern_locs = [
+				Vector3(-3.8, 2.22, -3.45), Vector3(0.2, 2.22, -3.45), Vector3(4.2, 2.22, -3.45),
+				Vector3(-5.05, 2.08, -2.0), Vector3(-5.05, 2.08, 1.6),
+			]
+			flora_spots = [
+				{"kind": "osmanthus", "pos": Vector3(5.3, 0.0, 2.6), "sc": 1.12, "rot": 0.7},
+			]
+			mote_color = Color("#ffcf80")
+			mote_mode = "lantern_mote"
+		"stage_chengdu_wanli":
+			lantern_locs = [
+				Vector3(-5.05, 2.22, -2.65), Vector3(-5.05, 2.22, 2.65),
+				Vector3(1.5, 2.05, -4.45), Vector3(5.2, 2.05, -4.45),
+			]
+			pine_spots = [
+				{"pos": Vector3(-6.4, 0.0, -4.2), "sc": 1.15, "rot": 0.4},
+				{"pos": Vector3(6.6, 0.0, -4.4), "sc": 1.10, "rot": 2.1},
+			]
+			mote_color = Color("#a8d8ff")
+			mote_mode = "lantern_mote"
+		"stage_hangzhou_westlake":
+			lantern_locs = [
+				Vector3(-6.2, 2.05, -3.35), Vector3(-4.2, 2.05, -3.35),
+			]
+			pine_spots = [
+				{"pos": Vector3(-6.8, 0.0, -1.2), "sc": 1.20, "rot": 0.6},
+				{"pos": Vector3(6.2, 0.0, -3.6), "sc": 1.15, "rot": 1.9},
+			]
+			maple_spots = [
+				{"pos": Vector3(6.3, 0.0, 1.6), "sc": 1.08, "rot": 0.8},
+			]
+			mote_color = Color("#ffd6e6")
+			mote_count = 12
+			mote_mode = "firefly"
+		"stage_wentian_altar":
+			cloud_spots = [
+				{"pos": Vector3(-5.2, -0.65, -5.8), "rot": Vector3(-52, 16, 0)},
+				{"pos": Vector3(5.2, -0.65, -5.8), "rot": Vector3(-52, -16, 0)},
+			]
+			mote_color = Color("#ffe078")
+			mote_count = 16
+			mote_mode = "ember"
+		"stage_qingcheng_gate":
+			maple_spots = [
+				{"pos": Vector3(-5.6, 0.0, -2.2), "sc": 1.22, "rot": 0.4},
+				{"pos": Vector3(5.7, 0.0, -2.0), "sc": 1.18, "rot": 2.1},
+				{"pos": Vector3(-5.9, 0.0, 1.8), "sc": 1.05, "rot": 1.2},
+				{"pos": Vector3(5.9, 0.0, 1.9), "sc": 1.02, "rot": 2.6},
+			]
+			cloud_spots = [
+				{"pos": Vector3(-5.8, -0.55, -6.2), "rot": Vector3(-52, 18, 0)},
+				{"pos": Vector3(5.8, -0.55, -6.2), "rot": Vector3(-52, -18, 0)},
+			]
+			mote_color = Color("#ff8a62")
+			mote_count = 14
+			mote_mode = "petal"
+		"stage_autumn_arena":
+			maple_spots = [
+				{"pos": Vector3(-6.0, 0.0, -3.6), "sc": 1.24, "rot": 0.7},
+				{"pos": Vector3(6.0, 0.0, -3.6), "sc": 1.20, "rot": 1.9},
+				{"pos": Vector3(-6.1, 0.0, 0.8), "sc": 1.12, "rot": 2.8},
+				{"pos": Vector3(6.1, 0.0, 0.8), "sc": 1.10, "rot": 0.3},
+			]
+			mote_color = Color("#ffcf56")
+			mote_count = 16
+			mote_mode = "petal"
+		"stage_century_music_square":
+			mote_color = Color("#d8f6ff")
+			mote_count = 14
+			mote_mode = "mist"
+		"stage_tianheng_summit":
+			mote_color = Color("#ffd06b")
+			mote_count = 16
+			mote_mode = "ember"
+		"stage_north_pass_snow":
+			mote_color = Color("#e8f4ff")
+			mote_count = 20
+			mote_mode = "petal"
+
+	if not (pine_spots.is_empty() and maple_spots.is_empty() and bamboo_spots.is_empty() and flora_spots.is_empty() and cloud_spots.is_empty()):
+		_realism.populate_sanctuary_flora_and_vista(
+			_scenic_craft_root,
+			bamboo_spots, pine_spots, maple_spots, grass_zones,
+			flora_spots, rock_spots, cloud_spots, peak_spots
+		)
+
+	if lan_tpl != null and tas_tpl != null and not lantern_locs.is_empty():
+		for lp: Vector3 in lantern_locs:
+			_realism.add_hanging_palace_lantern(_scenic_craft_root, lp, lan_tpl, tas_tpl)
+			_realism.add_lantern_omni_light(lp + Vector3(0.0, -0.18, 0.0))
+
+	_spawn_scenic_motes(mote_color, mote_count, mote_mode)
+	if arch_src != null:
+		arch_src.free()
+
+
+func _spawn_scenic_motes(col: Color, count: int, mode: String) -> void:
+	_scenic_motes.clear()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = scenic_stage_id.hash()
+	var mm := StandardMaterial3D.new()
+	mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mm.albedo_color = Color(col.r, col.g, col.b, 0.88)
+	mm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	var qm := QuadMesh.new()
+	qm.size = Vector2(0.11, 0.09) if mode == "petal" else Vector2(0.075, 0.075)
+	for i in count:
+		var mi := MeshInstance3D.new()
+		mi.mesh = qm
+		mi.material_override = mm
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var home := Vector3(rng.randf_range(-5.2, 5.2), rng.randf_range(0.5, 2.8), rng.randf_range(-3.6, 3.2))
+		mi.position = home
+		_scenic_craft_root.add_child(mi)
+		_scenic_motes.append({
+			"node": mi,
+			"home": home,
+			"phase": rng.randf_range(0.0, TAU),
+			"speed": rng.randf_range(0.8, 1.7),
+			"mode": mode,
+		})
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	_scenic_time += delta
+	if century_park_cd_enabled:
+		if is_instance_valid(_fountain_core_omni):
+			var base_f_e := 0.66 if century_park_weather_mood == "night" else 0.36
+			_fountain_core_omni.light_energy = base_f_e + 0.10 * sin(_scenic_time * 3.2)
+		_sync_century_park_adaptive_standees()
+		if _spotlight_timer > 0.0:
+			_spotlight_timer = maxf(0.0, _spotlight_timer - delta)
+			var sp_s := get_boost_spotlight_strength()
+			if _spotlight_mat != null:
+				_spotlight_mat.set_shader_parameter("strength", sp_s)
+				if _camera != null and _viewport != null:
+					var vp_sz := Vector2(_viewport.size)
+					if vp_sz.x > 1.0 and vp_sz.y > 1.0:
+						var scr := _camera.unproject_position(_spotlight_world_pos + Vector3(0.0, 0.8, 0.0))
+						_spotlight_mat.set_shader_parameter("focus_uv", Vector2(clampf(scr.x / vp_sz.x, 0.1, 0.9), clampf(scr.y / vp_sz.y, 0.1, 0.9)))
+			if is_instance_valid(_spotlight_overlay):
+				_spotlight_overlay.visible = _spotlight_timer > 0.001
+		if _combat_dof_timer > 0.0:
+			_combat_dof_timer = maxf(0.0, _combat_dof_timer - delta)
+			var dof_s := get_combat_dof_strength()
+			if _century_park_plate_mat != null:
+				_century_park_plate_mat.set_shader_parameter("combat_dof_blur", dof_s)
+			_sync_fg_occluder_plate_uniforms()
+		elif _century_park_plate_mat != null:
+			_century_park_plate_mat.set_shader_parameter("combat_dof_blur", 0.0)
+			if _painted_plate_fg_mat != null:
+				_painted_plate_fg_mat.set_shader_parameter("combat_dof_blur", 0.0)
+		if not _century_park_decals.is_empty():
+			var keep_decals: Array[Dictionary] = []
+			for d: Dictionary in _century_park_decals:
+				var dn := d.get("node", null) as Node3D
+				var dm := d.get("mat", null) as ShaderMaterial
+				var ttl := float(d.get("ttl", 0.0)) - delta
+				if is_instance_valid(dn) and ttl > 0.0:
+					d["ttl"] = ttl
+					if dm != null:
+						dm.set_shader_parameter("opacity", clampf(ttl / 3.0, 0.0, 1.0) * 0.85)
+					keep_decals.append(d)
+				elif is_instance_valid(dn):
+					dn.queue_free()
+			_century_park_decals = keep_decals
+		if is_instance_valid(_battle_weather_overlay) and _battle_weather_overlay.visible:
+			(_battle_weather_overlay as _CenturyParkBattleWeatherDraw).step_time(_scenic_time)
+	for em: StandardMaterial3D in _ember_mats:
+		if em != null:
+			em.emission_energy_multiplier = 2.0 + sin(_scenic_time * 4.5) * 0.45
+	for m: Dictionary in _scenic_motes:
+		var node := m["node"] as Node3D
+		if not is_instance_valid(node):
+			continue
+		var h: Vector3 = m["home"]
+		var ph := float(m["phase"])
+		var sp := float(m["speed"])
+		var md := str(m["mode"])
+		var t := _scenic_time * sp + ph
+		if md == "petal":
+			var drop_y := fmod(t * 0.42, 2.8)
+			node.position = Vector3(h.x + sin(t * 1.3) * 0.55, 3.1 - drop_y, h.z + cos(t * 1.1) * 0.35)
+		elif md == "ember":
+			var rise_y := fmod(t * 0.48, 2.6)
+			node.position = Vector3(h.x + sin(t * 2.1) * 0.25, 0.35 + rise_y, h.z + cos(t * 1.7) * 0.25)
+		else:
+			node.position = h + Vector3(sin(t * 1.2) * 0.42, sin(t * 1.9) * 0.24, cos(t * 0.9) * 0.36)
+
+
+class _CenturyParkBattleWeatherDraw extends Control:
+	var weather_mood: String = "sunny"
+	var _t: float = 0.0
+
+	func step_time(t: float) -> void:
+		_t = t
+		queue_redraw()
+
+	func _draw() -> void:
+		var vp := size
+		if vp.x < 10.0 or vp.y < 10.0 or weather_mood == "sunny":
+			return
+		if weather_mood == "rain":
+			for i in 48:
+				var rx := fposmod(float(i) * 163.0 - _t * 210.0, vp.x + 120.0) - 60.0
+				var ry := fposmod(float(i) * 97.0 + _t * 680.0, vp.y + 120.0) - 60.0
+				draw_line(Vector2(rx, ry), Vector2(rx - 14.0, ry + 40.0), Color(0.84, 0.95, 1.0, 0.30), 1.3)
+			for p_i in 12:
+				var cyc := fmod(_t * 1.5 + float(p_i) * 0.27, 1.0)
+				var px := lerpf(vp.x * 0.20, vp.x * 0.80, float(p_i) / 11.0)
+				var py := lerpf(vp.y * 0.48, vp.y * 0.72, float((p_i * 5) % 7) / 6.0)
+				draw_set_transform(Vector2(px, py), 0.0, Vector2(1.0, 0.35))
+				draw_arc(Vector2.ZERO, 4.0 + cyc * 14.0, 0.0, TAU, 16, Color(0.86, 0.96, 1.0, (1.0 - cyc) * 0.32), 1.4, true)
+				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		elif weather_mood == "sunset":
+			for m_i in 18:
+				var mx := fposmod(float(m_i) * 197.0 + _t * 24.0, vp.x)
+				var my := fposmod(float(m_i) * 131.0 + sin(_t * 1.3 + float(m_i)) * 30.0, vp.y * 0.82)
+				draw_circle(Vector2(mx, my), 3.0, Color(1.0, 0.84, 0.42, 0.38))
+		elif weather_mood == "night":
+			for lp: Vector2 in [Vector2(vp.x * 0.125, vp.y * 0.40), Vector2(vp.x * 0.865, vp.y * 0.40)]:
+				draw_circle(lp, 26.0, Color(1.0, 0.80, 0.38, 0.18))
+				draw_circle(lp, 9.0, Color(1.0, 0.92, 0.64, 0.44))
+			for ff in 16:
+				var fx := fposmod(float(ff) * 179.0 + sin(_t * 0.9 + float(ff)) * 38.0, vp.x * 0.84) + vp.x * 0.08
+				var fy := vp.y * 0.38 + fposmod(float(ff) * 53.0 + cos(_t * 1.2 + float(ff)) * 22.0, vp.y * 0.34)
+				var fa := 0.35 + 0.65 * (0.5 + 0.5 * sin(_t * 2.6 + float(ff)))
+				draw_circle(Vector2(fx, fy), 2.8, Color(0.86, 1.0, 0.48, fa * 0.72))
+		elif weather_mood == "westlake_mist":
+			for wi in 10:
+				var wx := fposmod(float(wi) * 211.0 + _t * (18.0 + float(wi % 3) * 7.0), vp.x + 220.0) - 110.0
+				var wy := vp.y * 0.54 + float(wi % 5) * (vp.y * 0.065) + sin(_t * 0.7 + float(wi)) * 10.0
+				draw_set_transform(Vector2(wx, wy), 0.0, Vector2(3.6, 0.42))
+				draw_circle(Vector2.ZERO, 26.0, Color(0.84, 0.96, 0.98, 0.075))
+				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		elif weather_mood == "moon_wisps":
+			for mi in 14:
+				var mx2 := vp.x * 0.10 + fposmod(float(mi) * 173.0 + sin(_t * 0.8 + float(mi)) * 28.0, vp.x * 0.80)
+				var my2 := vp.y * 0.78 - fposmod(_t * 26.0 + float(mi) * 41.0, vp.y * 0.52)
+				var ma := 0.25 + 0.55 * (0.5 + 0.5 * sin(_t * 2.2 + float(mi)))
+				draw_circle(Vector2(mx2, my2), 2.4, Color(0.76, 0.92, 1.0, ma * 0.55))
+		elif weather_mood == "autumn_leaves":
+			for li in 18:
+				var lx := fposmod(float(li) * 149.0 + _t * 64.0 + sin(_t * 1.5 + float(li)) * 22.0, vp.x + 80.0) - 40.0
+				var ly := fposmod(float(li) * 89.0 + _t * 48.0, vp.y * 0.88)
+				var rot := _t * 2.1 + float(li) * 0.9
+				var lcol := Color(0.96, 0.48, 0.22, 0.56) if (li % 2 == 0) else Color(0.98, 0.80, 0.30, 0.52)
+				var d := Vector2(cos(rot), sin(rot)) * 5.2
+				draw_line(Vector2(lx, ly) - d, Vector2(lx, ly) + d, lcol, 2.2)
+		elif weather_mood == "tianheng_clouds":
+			for ci in 8:
+				var cx := fposmod(float(ci) * 240.0 + _t * (14.0 + float(ci % 3) * 6.0), vp.x + 260.0) - 130.0
+				var cy := vp.y * (0.20 + float(ci % 4) * 0.08) + sin(_t * 0.65 + float(ci)) * 8.0
+				draw_set_transform(Vector2(cx, cy), 0.0, Vector2(4.2, 0.45))
+				draw_circle(Vector2.ZERO, 28.0, Color(0.98, 0.82, 0.52, 0.065))
+				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			for ei in 14:
+				var ex := vp.x * 0.14 + fposmod(float(ei) * 167.0 + sin(_t * 1.1 + float(ei)) * 26.0, vp.x * 0.72)
+				var ey := vp.y * 0.78 - fposmod(_t * 32.0 + float(ei) * 39.0, vp.y * 0.58)
+				var ea := 0.28 + 0.52 * (0.5 + 0.5 * sin(_t * 2.8 + float(ei)))
+				draw_circle(Vector2(ex, ey), 2.3, Color(1.0, 0.80, 0.34, ea * 0.70))
+		elif weather_mood == "north_snow":
+			for lp_n: Vector2 in [Vector2(vp.x * 0.41, vp.y * 0.42), Vector2(vp.x * 0.76, vp.y * 0.45)]:
+				var flick := 0.86 + 0.14 * sin(_t * 6.4 + lp_n.x)
+				draw_circle(lp_n, 28.0 * flick, Color(1.0, 0.56, 0.18, 0.14))
+				draw_circle(lp_n, 10.0 * flick, Color(1.0, 0.84, 0.42, 0.32))
+			for si in 38:
+				var sx := fposmod(float(si) * 141.0 + _t * (48.0 + float(si % 3) * 16.0) + sin(_t * 1.4 + float(si)) * 18.0, vp.x + 80.0) - 40.0
+				var sy := fposmod(float(si) * 83.0 + _t * (95.0 + float(si % 4) * 24.0), vp.y + 40.0) - 20.0
+				var sr := 1.6 + float(si % 3) * 0.85
+				draw_circle(Vector2(sx, sy), sr, Color(0.92, 0.96, 1.0, 0.62 if (si % 2 == 0) else 0.40))

@@ -1,0 +1,144 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      838
+    ],
+    [
+      208,
+      836
+    ],
+    [
+      427,
+      827
+    ],
+    [
+      601,
+      826
+    ],
+    [
+      790,
+      830
+    ],
+    [
+      1040,
+      837
+    ],
+    [
+      1289,
+      849
+    ],
+    [
+      1508,
+      854
+    ],
+    [
+      1508,
+      978
+    ],
+    [
+      24,
+      978
+    ]
+  ],
+  "cell_size": 12,
+  "spawn": [
+    640,
+    870
+  ],
+  "entries": {
+    "from_hupao": [
+      160,
+      874
+    ],
+    "from_jade_emperor": [
+      1369,
+      907
+    ]
+  },
+  "stops": [
+    {
+      "id": "liuhe_post",
+      "label": "到汛柱旁看第一道白线",
+      "point": [
+        1348,
+        885
+      ],
+      "activity": "liuhe_post"
+    },
+    {
+      "id": "liuhe_echo",
+      "label": "退到低墙后听第二阵潮",
+      "point": [
+        626,
+        879
+      ],
+      "activity": "liuhe_echo"
+    },
+    {
+      "id": "exit_hupao",
+      "label": "循山道回虎跑",
+      "point": [
+        90,
+        875
+      ],
+      "activity": "liuhe_to_hupao"
+    },
+    {
+      "id": "exit_jade_emperor",
+      "label": "沿江坡上玉皇山",
+      "point": [
+        1440,
+        893
+      ],
+      "activity": "liuhe_to_jade_emperor"
+    }
+  ],
+  "residents": {
+    "seed": 6962,
+    "depth": [
+      724,
+      91,
+      975,
+      136
+    ],
+    "destinations": {
+      "river": [
+        [
+          709,
+          870
+        ],
+        [
+          923,
+          872
+        ],
+        [
+          1154,
+          875
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "qi_zhusheng",
+        "atlas": "res://assets/art/hangzhou_west_ridges/qi-zhusheng.png",
+        "home": [
+          973,
+          866
+        ],
+        "facing": "down",
+        "areas": [
+          "river"
+        ],
+        "speed": 0.73,
+        "height": 1.02,
+        "tint": "#fff5e5",
+        "delay": 1.2
+      }
+    ]
+  }
+}

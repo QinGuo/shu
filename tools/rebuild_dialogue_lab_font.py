@@ -33,6 +33,6 @@ if __name__ == '__main__':
     output=ROOT/'assets/fonts/ShuDialogueLabSerif.ttf';font.save(output)
     if chars-set(TTFont(output).getBestCmap()):
         raise SystemExit('Subset lacks required glyphs')
-    receipt={'SourceURL':'https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf','SourceSHA256':SOURCE_SHA,'License':'SIL Open Font License 1.1','LicenseFile':'OFL-Serif.txt','DerivedName':family,'DerivedSHA256':hashlib.sha256(output.read_bytes()).hexdigest(),'Tool':'fontTools '+fontTools.__version__,'RequiredCodepoints':sorted(chars),'MissingCodepoints':[],'Inputs':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
+    receipt={'SourceURL':'Google Fonts: Noto Serif SC (source SHA256 recorded)','SourceSHA256':SOURCE_SHA,'License':'SIL Open Font License 1.1','LicenseFile':'OFL-Serif.txt','DerivedName':family,'DerivedSHA256':hashlib.sha256(output.read_bytes()).hexdigest(),'Tool':'fontTools '+fontTools.__version__,'RequiredCodepoints':sorted(chars),'MissingCodepoints':[],'Inputs':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
     (ROOT/'assets/fonts/source-dialogue-lab.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps({'glyphs':len(chars),'bytes':output.stat().st_size,'coverage':'PASS'}))

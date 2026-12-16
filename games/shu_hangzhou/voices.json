@@ -1,0 +1,12 @@
+{
+  "beiwa_telling_a": {
+    "speaker": "beiwa_storyteller",
+    "text": "列位听真。那夜北关起雾，岸上的灯火一盏也瞧不见，船家只听见桥底三声响。",
+    "file": "res://assets/audio/hangzhou_beiwa/telling-a.wav"
+  },
+  "beiwa_telling_b": {
+    "speaker": "beiwa_storyteller",
+    "text": "头一声，是橹碰桥脚。第二声，是竹篓里一只鸭。第三声呢？是岸上等他的孩子，敲碗催他回家。",
+    "file": "res://assets/audio/hangzhou_beiwa/telling-b.wav"
+  }
+}

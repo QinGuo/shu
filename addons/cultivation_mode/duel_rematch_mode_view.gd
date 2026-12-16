@@ -4,7 +4,7 @@ const DuelRematchSession := preload("res://addons/cultivation_mode/duel_rematch_
 
 
 func _create_session(pack: Dictionary) -> RefCounted:
-	if pack.get("id") != CHAPTER_PACK:
+	if not _is_chapter_pack(pack):
 		return super._create_session(pack)
 	var session := DuelRematchSession.new()
 	session.swordbook_training = _swordbook

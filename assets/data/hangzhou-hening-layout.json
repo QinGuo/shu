@@ -1,0 +1,193 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      25,
+      841
+    ],
+    [
+      309,
+      839
+    ],
+    [
+      605,
+      831
+    ],
+    [
+      817,
+      825
+    ],
+    [
+      1000,
+      817
+    ],
+    [
+      1082,
+      798
+    ],
+    [
+      1118,
+      759
+    ],
+    [
+      1212,
+      745
+    ],
+    [
+      1253,
+      772
+    ],
+    [
+      1312,
+      810
+    ],
+    [
+      1510,
+      845
+    ],
+    [
+      1510,
+      962
+    ],
+    [
+      25,
+      962
+    ]
+  ],
+  "spawn": [
+    632,
+    880
+  ],
+  "entries": {
+    "from_north": [
+      208,
+      882
+    ],
+    "from_river": [
+      1402,
+      900
+    ],
+    "from_fenghuang": [
+      884,
+      874
+    ]
+  },
+  "stops": [
+    {
+      "id": "north",
+      "label": "回太庙的御街",
+      "point": [
+        115,
+        875
+      ],
+      "activity": "hening_to_north"
+    },
+    {
+      "id": "lantern",
+      "label": "石阶灯",
+      "point": [
+        1135,
+        818
+      ],
+      "activity": "hening_observe"
+    },
+    {
+      "id": "water_lane",
+      "label": "山脚河路",
+      "point": [
+        1395,
+        886
+      ],
+      "activity": "hening_to_fengshan"
+    },
+    {
+      "id": "fenghuang",
+      "label": "沿坡脚上凤凰山",
+      "point": [
+        921,
+        904
+      ],
+      "activity": "hening_to_fenghuang"
+    }
+  ],
+  "residents": {
+    "seed": 7383,
+    "depth": [
+      746,
+      84,
+      949,
+      136
+    ],
+    "destinations": {
+      "street": [
+        [
+          1060,
+          846
+        ],
+        [
+          1177,
+          794
+        ],
+        [
+          955,
+          854
+        ],
+        [
+          1237,
+          838
+        ]
+      ],
+      "nie_yujie": [
+        [
+          610,
+          859
+        ],
+        [
+          820,
+          865
+        ],
+        [
+          854,
+          899
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "qiu_tingzhao",
+        "atlas": "res://assets/art/hangzhou_south_city/qiu-tingzhao.png",
+        "home": [
+          1055,
+          846
+        ],
+        "facing": "down",
+        "areas": [
+          "street"
+        ],
+        "speed": 0.85,
+        "height": 1.0,
+        "tint": "#fff6e8",
+        "delay": 2.2
+      },
+      {
+        "id": "nie_yujie",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/nie-yujie.png",
+        "home": [
+          735,
+          867
+        ],
+        "areas": [
+          "nie_yujie"
+        ],
+        "height": 1.04,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.8699999999999999
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 > 本文保留首轮生趣及位置修订的历史记录。当前摸猫、频率、桌面走动与遮蔽落点已继续修订，最新实现和验证见[猫常来与桌面走动](TINGYU_CAT_DESK_SLICE.md)及[完整实施](TINGYU_COMPLETE_SLICE.md)；下文历史参数与检查不代表最新版本。
 
-客户端日期 2026-10-06。本地切片从最新 `origin/main` 的 `0589f5eedd64b3a1d528500bba320d1e504caaa2` 开始，位于隔离 worktree `/Users/guoq/.codex/worktrees/tingyu-ambient-life-v1/shu`、分支 `codex/tingyu-ambient-life-v1`。原 checkout `/Users/guoq/Developer/shu` 仍在 `main` / `7f34a5347e60c87fb982df1fb3d488a41d4d4f40`，tracked 与未跟踪状态未改；本轮不 commit、push、建 PR、merge 或部署。
+客户端日期 2026-10-06。本地切片从最新 `main baseline` 的 `0589f5eedd64b3a1d528500bba320d1e504caaa2` 开始，位于隔离 worktree `/Users/guoq/.codex/worktrees/tingyu-ambient-life-v1/shu`、分支 `codex/tingyu-ambient-life-v1`。原 checkout `/Users/guoq/Developer/shu` 仍在 `main` / `7f34a5347e60c87fb982df1fb3d488a41d4d4f40`，tracked 与未跟踪状态未改；本轮不 commit、push、建 PR、merge 或部署。
 
 本轮验证同一个 `AmbientLifePresenter` 是否能通过薄 adapter 和场景能力接入第二个真实场景。PR #6 的 EnvironmentPresenter 接入保持原样；本轮没有修改 `scripts/ambient_life_presenter.gd`，没有创建 addon，也没有接入 Squirrel、Fish、鸡、蝴蝶或其他动物。
 

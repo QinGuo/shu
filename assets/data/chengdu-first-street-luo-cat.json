@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "vendor": "cook",
+  "coordinate_space": "whole city logical pixels; ambient cat origin is [0,800]",
+  "spot": [
+    1120,
+    1112
+  ],
+  "cat_spot": [
+    1152.54,
+    1112
+  ],
+  "cook_speed": 16.0,
+  "cat_speed": 9.0,
+  "idle_delay": 0.8,
+  "settle_seconds": 0.5,
+  "play_seconds": 7.6,
+  "withdraw_seconds": 0.6,
+  "greet_distance": 48.0,
+  "notice_distance": 29.0,
+  "resume_distance": 42.0,
+  "work_return_lead": 2.2,
+  "labels": {
+    "walk_out": "歇手，到旁边看看",
+    "cat_approach": "等小猫过来",
+    "settle": "蹲下陪小猫",
+    "play": "蹲在摊边逗猫",
+    "withdraw": "收手看向来人",
+    "attention": "起身向你点头",
+    "greet": "停下来和你说话",
+    "return": "回面摊照看生意"
+  },
+  "policy": "One existing cook and one existing street cat. Presentation only; shared host Busy/Static, preserve progress across view rebuilds; no Session settlement or new pet progress. Ground routes checked with actual navigation. Source has crouch and standing key poses, no continuous stand/squat transition.",
+  "talk_spot": [
+    1156,
+    1100
+  ]
+}

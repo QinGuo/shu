@@ -1,0 +1,1991 @@
+{
+  "title": "成都舆图",
+  "orientation": "north",
+  "image": "res://assets/art/chengdu_districts/city-atlas.webp",
+  "size": [
+    1780,
+    1280
+  ],
+  "sources": {
+    "city": "https://cnhis.ncnu.edu.tw/var/file/29/1029/img/592/585843016.pdf",
+    "market": "https://ejournal.press.ntu.edu.tw/index.php?act=Article%2Fview%2F9178&lang=tw",
+    "museum": "https://www.cdmuseum.com/xinwen/202011/1691.html",
+    "bridge": "https://cdmuseum.com/bixuan/202303/3015.html",
+    "academy": "https://pandacd.cccic.org.cn/detail.html?id=d8115680-82f0-4231-a70b-b383b7b8b017",
+    "water": "https://www.csgpc.org/detail/6500.html",
+    "archaeology": "https://cssn.cn/kgxc/kgxc_kgsb/202207/t20220728_5431523.shtml",
+    "east": "https://ejournal.press.ntu.edu.tw/index.php?act=Article%2Fpdf%2F9178",
+    "yuju_market": "https://cdmuseum.com/xinwen/202011/2013.html",
+    "heji_wharf": "https://cdmuseum.com/xinwen/202108/2402.html",
+    "baihua_museum": "https://www.cddfct.cn/",
+    "wuhou_museum": "https://www.wuhouci.net.cn/about",
+    "fuchun_streets": "https://www.cssn.cn/kgxc/kgxc_kgsb/202207/t20220728_5431241.shtml",
+    "han_stelae": "https://www.cdmuseum.com/wenji/202006/1222.html",
+    "gazetteer": "https://ctext.org/wiki.pl?chapter=698643&if=gb&remap=gb",
+    "jingyin_report": "https://detail.youzan.com/show/goods?alias=3nizsh1m2nnbr&from_source=gbox_seo",
+    "outer_wall": "https://www.chnmuseum.cn/yj/xscg/xslw/201812/t20181224_36626.shtml",
+    "shengxian_book": "https://ctext.org/wiki.pl?chapter=400587&if=en&remap=gb",
+    "zhaojue_book": "https://www.cuhk.edu.hk/ics/journal/articles/v21p023.pdf",
+    "qingyang_history": "https://m.thepaper.cn/newsDetail_forward_28679057",
+    "dufu_museum": "https://www.cddfct.cn/go-c11.htm",
+    "dufu_stelae": "https://www.cddfct.cn/go-c114.htm",
+    "streets_archaeology": "https://ejournal.press.ntu.edu.tw/index.php?act=Article%2Fpdf%2F9178%2Fdownload",
+    "alpha_historical_gates": "https://aj.xhu.edu.cn/xhdxxbzskb/cn/article/pdf/preview/10.19642/j.issn.1672-8505.2010.05.007.pdf",
+    "xue_tao_archive": "https://archives.scu.edu.cn/info/1015/3828.htm",
+    "cd_cultural_sites": "https://zh.wikisource.org/wiki/成都市人民政府关于公布成都市第八批市级文物保护单位及保护范围的通知",
+    "tongren_excavation": "https://cssn.cn/kgxc/kgxc_kgsb/202207/t20220728_5431241.shtml",
+    "yongling_museum": "https://www.dpm.org.cn/study_detail/100199.html",
+    "yongling_music": "https://cdmuseum.com/xinwen/202011/1485.html",
+    "north_gates": "https://aj.xhu.edu.cn/xhdxxbzskb/cn/article/pdf/preview/10.19642/j.issn.1672-8505.2010.05.007.pdf",
+    "silkworm_fair": "https://sungshih.asiademo.com/wp-content/uploads/2020/01/%E8%A8%B1%E5%87%B1%E7%BF%94%E3%80%88%E5%94%90%E5%AE%8B%E8%9C%80%E5%9C%B0%E5%BB%9F%E5%B8%82%E7%9A%84%E5%AE%97%E6%95%99%E7%A9%BA%E9%96%93%E2%80%94%E2%80%94_%E4%BB%A5%E4%B8%89%E6%9C%88%E4%B8%89%E6%97%A5%E8%A0%B6%E5%B8%82%E7%82%BA%E4%BE%8B%E3%80%89.pdf",
+    "jiaozi_workshop": "https://www.cnfin.com/cmjj-lb/detail/20240116/4000793_1.html",
+    "jiaozi_location": "https://journal.scu.edu.cn/info/1109/14453.htm",
+    "jiaozi_trust": "https://www.nopss.gov.cn/BIG5/n1/2023/0911/c219544-40075019.html",
+    "south_zuo_gate": "https://wkxb.sicnu.edu.cn/Publish/201608/20160829081619796.pdf",
+    "south_zuo_bridge": "https://ctext.org/wiki.pl?chapter=698643&if=gb&remap=gb",
+    "south_jiangdu_temple": "https://www.shidianguji.com/book/HY0654/chapter/1klc86qwz7vve",
+    "south_jiangdu_pool": "https://www.shidianguji.com/book/NGJ89241199900506798353/chapter/1lup2nz3m2jb3",
+    "south_fanghua": "https://www.shidianguji.com/book/7482039257507299347/chapter/1lgzbrnjrihhl",
+    "south_banqiao": "https://zh.wikisource.org/zh-hans/%E5%9B%9B%E5%B7%9D%E9%80%9A%E5%BF%97_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B723",
+    "loops_jiuli_dike": "https://www.shidianguji.com/book/LG2CDSCXSMLSMS/chapter/1lxyi8wxy5xra",
+    "loops_wansui_pool": "https://ctext.org/wiki.pl?chapter=698643&if=gb&remap=gb",
+    "loops_wudan": "https://ctext.org/wiki.pl?chapter=698643&if=gb&remap=gb",
+    "loops_market_bridge": "https://ctext.org/wiki.pl?chapter=698643&if=gb&remap=gb",
+    "loops_qin_terrace": "https://ctext.org/wiki.pl?chapter=698643&if=gb&remap=gb",
+    "loops_jade_creek": "https://zh.wikisource.org/zh-hans/%E5%9B%9B%E5%B7%9D%E9%80%9A%E5%BF%97_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B723",
+    "loops_qianqiu_pool": "https://www.shidianguji.com/book/7501694217039642678/chapter/1lhqeldbtrls6",
+    "loops_yaolin": "https://upload.wikimedia.org/wikipedia/commons/1/1c/NLC416-06jh008542-2301_%E7%9F%B3%E6%B9%96%E8%A9%A9%E9%9B%86.pdf",
+    "loops_haiyun": "https://www.shidianguji.com/book/CADAL11200445/chapter/1lfty8ajp3u3n",
+    "loops_voyage": "https://www.shidianguji.com/book/SK3267/chapter/1m1ffkutnbcqa"
+  },
+  "geometry": {
+    "outer": [
+      [
+        580,
+        430
+      ],
+      [
+        701,
+        410
+      ],
+      [
+        760,
+        340
+      ],
+      [
+        872,
+        379
+      ],
+      [
+        936,
+        389
+      ],
+      [
+        1021,
+        476
+      ],
+      [
+        1145,
+        505
+      ],
+      [
+        1286,
+        601
+      ],
+      [
+        1229,
+        670
+      ],
+      [
+        1198,
+        748
+      ],
+      [
+        1158,
+        801
+      ],
+      [
+        1125,
+        931
+      ],
+      [
+        1023,
+        931
+      ],
+      [
+        941,
+        940
+      ],
+      [
+        747,
+        923
+      ],
+      [
+        656,
+        855
+      ],
+      [
+        545,
+        850
+      ],
+      [
+        501,
+        788
+      ],
+      [
+        528,
+        653
+      ],
+      [
+        546,
+        557
+      ]
+    ],
+    "inner": [
+      [
+        802,
+        569
+      ],
+      [
+        985,
+        621
+      ],
+      [
+        921,
+        782
+      ],
+      [
+        745,
+        721
+      ]
+    ],
+    "pool": [
+      [
+        692,
+        541
+      ],
+      [
+        747,
+        544
+      ],
+      [
+        780,
+        573
+      ],
+      [
+        766,
+        612
+      ],
+      [
+        739,
+        637
+      ],
+      [
+        695,
+        617
+      ],
+      [
+        675,
+        588
+      ]
+    ],
+    "rivers": [
+      [
+        [
+          0,
+          798
+        ],
+        [
+          50,
+          738
+        ],
+        [
+          110,
+          747
+        ],
+        [
+          165,
+          767
+        ],
+        [
+          219,
+          774
+        ],
+        [
+          260,
+          775
+        ],
+        [
+          352,
+          756
+        ],
+        [
+          427,
+          799
+        ],
+        [
+          496,
+          777
+        ],
+        [
+          547,
+          842
+        ],
+        [
+          587,
+          879
+        ],
+        [
+          670,
+          864
+        ],
+        [
+          733,
+          924
+        ],
+        [
+          790,
+          950
+        ],
+        [
+          885,
+          957
+        ],
+        [
+          946,
+          977
+        ],
+        [
+          1045,
+          948
+        ],
+        [
+          1117,
+          966
+        ],
+        [
+          1183,
+          985
+        ],
+        [
+          1264,
+          1007
+        ],
+        [
+          1350,
+          1032
+        ],
+        [
+          1460,
+          1055
+        ],
+        [
+          1490,
+          1146
+        ],
+        [
+          1563,
+          1196
+        ],
+        [
+          1667,
+          1192
+        ],
+        [
+          1780,
+          1250
+        ]
+      ],
+      [
+        [
+          500,
+          0
+        ],
+        [
+          576,
+          108
+        ],
+        [
+          645,
+          181
+        ],
+        [
+          687,
+          248
+        ],
+        [
+          747,
+          299
+        ],
+        [
+          794,
+          308
+        ],
+        [
+          861,
+          353
+        ],
+        [
+          915,
+          359
+        ],
+        [
+          976,
+          396
+        ],
+        [
+          1062,
+          459
+        ],
+        [
+          1138,
+          464
+        ],
+        [
+          1221,
+          522
+        ],
+        [
+          1337,
+          576
+        ],
+        [
+          1340,
+          649
+        ],
+        [
+          1276,
+          711
+        ],
+        [
+          1216,
+          790
+        ],
+        [
+          1203,
+          870
+        ],
+        [
+          1175,
+          954
+        ],
+        [
+          1183,
+          985
+        ]
+      ],
+      [
+        [
+          735,
+          43
+        ],
+        [
+          798,
+          75
+        ],
+        [
+          898,
+          107
+        ],
+        [
+          974,
+          135
+        ],
+        [
+          994,
+          152
+        ],
+        [
+          1062,
+          169
+        ],
+        [
+          1200,
+          165
+        ],
+        [
+          1334,
+          187
+        ],
+        [
+          1460,
+          226
+        ],
+        [
+          1576,
+          244
+        ],
+        [
+          1780,
+          277
+        ]
+      ]
+    ],
+    "streets": [
+      [
+        [
+          606,
+          460
+        ],
+        [
+          812,
+          529
+        ],
+        [
+          987,
+          591
+        ],
+        [
+          1272,
+          630
+        ]
+      ],
+      [
+        [
+          544,
+          585
+        ],
+        [
+          702,
+          643
+        ],
+        [
+          875,
+          709
+        ],
+        [
+          1165,
+          789
+        ]
+      ],
+      [
+        [
+          534,
+          727
+        ],
+        [
+          727,
+          783
+        ],
+        [
+          919,
+          852
+        ],
+        [
+          1115,
+          906
+        ]
+      ],
+      [
+        [
+          581,
+          834
+        ],
+        [
+          709,
+          858
+        ],
+        [
+          878,
+          916
+        ],
+        [
+          1088,
+          918
+        ]
+      ],
+      [
+        [
+          774,
+          373
+        ],
+        [
+          761,
+          442
+        ],
+        [
+          690,
+          621
+        ],
+        [
+          616,
+          838
+        ]
+      ],
+      [
+        [
+          876,
+          407
+        ],
+        [
+          837,
+          524
+        ],
+        [
+          788,
+          681
+        ],
+        [
+          723,
+          907
+        ]
+      ],
+      [
+        [
+          973,
+          460
+        ],
+        [
+          931,
+          574
+        ],
+        [
+          885,
+          750
+        ],
+        [
+          843,
+          929
+        ]
+      ],
+      [
+        [
+          1088,
+          495
+        ],
+        [
+          1035,
+          650
+        ],
+        [
+          991,
+          803
+        ],
+        [
+          961,
+          924
+        ]
+      ],
+      [
+        [
+          1200,
+          553
+        ],
+        [
+          1136,
+          710
+        ],
+        [
+          1077,
+          846
+        ],
+        [
+          1057,
+          921
+        ]
+      ]
+    ],
+    "banks": [
+      {
+        "name": "清远江",
+        "position": [
+          1318,
+          489
+        ],
+        "font_size": 17
+      },
+      {
+        "name": "锦江",
+        "position": [
+          974,
+          1000
+        ],
+        "font_size": 19
+      },
+      {
+        "name": "罗城",
+        "position": [
+          915,
+          458
+        ],
+        "font_size": 22
+      },
+      {
+        "name": "摩诃池",
+        "position": [
+          727,
+          596
+        ],
+        "font_size": 15
+      },
+      {
+        "name": "子城",
+        "position": [
+          865,
+          659
+        ],
+        "font_size": 17
+      },
+      {
+        "name": "北郊",
+        "position": [
+          760,
+          52
+        ],
+        "font_size": 21
+      },
+      {
+        "name": "西郊",
+        "position": [
+          95,
+          628
+        ],
+        "font_size": 19
+      },
+      {
+        "name": "浣花溪",
+        "position": [
+          132,
+          808
+        ],
+        "font_size": 16
+      },
+      {
+        "name": "东郊",
+        "position": [
+          1432,
+          908
+        ],
+        "font_size": 18
+      },
+      {
+        "name": "锦江下游",
+        "position": [
+          1420,
+          1080
+        ],
+        "font_size": 17
+      },
+      {
+        "name": "北郊池田",
+        "position": [
+          650,
+          139
+        ],
+        "font_size": 17
+      },
+      {
+        "name": "东郊旧道",
+        "position": [
+          1556,
+          798
+        ],
+        "font_size": 18
+      }
+    ],
+    "secondary_pools": [
+      [
+        [
+          730,
+          249
+        ],
+        [
+          746,
+          220
+        ],
+        [
+          778,
+          209
+        ],
+        [
+          818,
+          224
+        ],
+        [
+          839,
+          246
+        ],
+        [
+          827,
+          267
+        ],
+        [
+          796,
+          274
+        ],
+        [
+          760,
+          272
+        ]
+      ],
+      [
+        [
+          1409,
+          651
+        ],
+        [
+          1437,
+          645
+        ],
+        [
+          1460,
+          653
+        ],
+        [
+          1481,
+          683
+        ],
+        [
+          1471,
+          718
+        ],
+        [
+          1430,
+          726
+        ],
+        [
+          1405,
+          714
+        ],
+        [
+          1383,
+          684
+        ]
+      ]
+    ],
+    "streams": [
+      [
+        [
+          550,
+          121
+        ],
+        [
+          548,
+          153
+        ],
+        [
+          541,
+          175
+        ],
+        [
+          567,
+          201
+        ],
+        [
+          596,
+          204
+        ],
+        [
+          631,
+          186
+        ]
+      ],
+      [
+        [
+          1048,
+          746
+        ],
+        [
+          1095,
+          774
+        ],
+        [
+          1114,
+          808
+        ],
+        [
+          1158,
+          827
+        ],
+        [
+          1199,
+          823
+        ],
+        [
+          1215,
+          811
+        ]
+      ]
+    ]
+  },
+  "places": [
+    {
+      "id": "chengdu_southgate",
+      "name": "南门首街",
+      "point": [
+        839,
+        874
+      ],
+      "group": "street",
+      "status": "游戏布局",
+      "description": "从万里桥进城，茶铺、面摊、裁缝铺与三岔口连在同一片街面。",
+      "scene": "chengdu_southgate",
+      "action": true,
+      "label_side": [
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "chengdu_wanli",
+      "name": "万里桥",
+      "overview": true,
+      "point": [
+        790,
+        948
+      ],
+      "group": "water",
+      "status": "今址参照",
+      "description": "城南跨锦江，以今老南门大桥为参照。可从南门首街登上桥面，也可下桥去柳岸。",
+      "source": "bridge",
+      "label_side": [
+        -1,
+        1
+      ],
+      "action": true,
+      "scene": "chengdu_wanli"
+    },
+    {
+      "id": "chengdu_market",
+      "name": "城中市街",
+      "point": [
+        989,
+        735
+      ],
+      "group": "street",
+      "status": "游戏布局",
+      "description": "朱篷沿街摆开，花摊在市口。取材于唐宋罗城内逐渐兴盛的街市。",
+      "source": "market",
+      "scene": "chengdu_market",
+      "action": true,
+      "label_side": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "chengdu_temple",
+      "name": "大慈寺·药市",
+      "point": [
+        1137,
+        694
+      ],
+      "group": "street",
+      "status": "历史约址",
+      "description": "大慈寺在城东，唐宋寺前有节令市集。可走到檐下药筛，帮苏阿禾放回药签。",
+      "source": "east",
+      "scene": "chengdu_temple",
+      "action": true,
+      "label_side": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "chengdu_inner",
+      "name": "子城·信相寺",
+      "point": [
+        930,
+        645
+      ],
+      "group": "street",
+      "status": "游戏合景",
+      "description": "罗城以内的旧子城承担官署与府治功能。现有画景把子城墙外与信相寺合在一处，巡街人会在这里敲梆。",
+      "source": "city",
+      "scene": "chengdu_inner",
+      "action": true,
+      "label_side": [
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "chengdu_garden",
+      "name": "池苑·散花楼",
+      "point": [
+        757,
+        569
+      ],
+      "group": "street",
+      "status": "游戏合景",
+      "description": "池苑以古城中部的摩诃池为方位参照。画景将池岸和散花楼合置，可在岸边放纸舟。",
+      "source": "museum",
+      "scene": "chengdu_garden",
+      "action": true,
+      "label_side": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "chengdu_lanes",
+      "name": "城南坊巷",
+      "point": [
+        999,
+        856
+      ],
+      "group": "street",
+      "status": "游戏布局",
+      "description": "枇杷院门与巷道连到城南沿河侧门，可在墙下慢慢靠近橘猫。",
+      "scene": "chengdu_lanes",
+      "action": true,
+      "label_side": [
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "chengdu_academy",
+      "name": "文翁石室",
+      "point": [
+        735,
+        790
+      ],
+      "group": "street",
+      "status": "今址参照",
+      "description": "以文庙街的石室传统所在为参照。汉代初址另有东御街一说，场景表现的是学舍与墨纸。",
+      "source": "academy",
+      "scene": "chengdu_academy",
+      "action": true,
+      "label_side": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "chengdu_willow",
+      "name": "柳岸河街",
+      "point": [
+        1055,
+        934
+      ],
+      "group": "water",
+      "status": "游戏布局",
+      "description": "沿锦江安排的游戏河埠。往西回万里桥，往东走到织锦坊。",
+      "scene": "chengdu_willow",
+      "action": true,
+      "label_side": [
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "chengdu_brocade",
+      "name": "城外织锦坊",
+      "point": [
+        1218,
+        1017
+      ],
+      "group": "water",
+      "status": "游戏布局",
+      "description": "这里是为林绣娘和试织活动安排的城外作坊，位置服务于柳岸路网。",
+      "scene": "chengdu_brocade",
+      "action": true,
+      "label_side": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "chengdu_yuju",
+      "name": "玉局观",
+      "point": [
+        785,
+        740
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "城南观前以重九药市闻名。到阶下看菊盆，或给晚船做个认路记号。",
+      "source": "yuju_market",
+      "label_side": [
+        0,
+        -1
+      ],
+      "action": true,
+      "scene": "chengdu_yuju"
+    },
+    {
+      "id": "chengdu_fuchun",
+      "name": "富春坊",
+      "point": [
+        1081,
+        728
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "以唐宋坊市遗址作约址参照。沿坊路能到大慈寺或城中市街，檐下有人练板。",
+      "source": "fuchun_streets",
+      "label_side": [
+        0,
+        -1
+      ],
+      "action": true,
+      "scene": "chengdu_fuchun"
+    },
+    {
+      "id": "chengdu_east_gate",
+      "name": "小东门",
+      "point": [
+        1183,
+        767
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "罗城东墙偏南的门，研究约定于大慈寺东南。穿门洞可上大慈寺的路，出城沿河去合江亭。",
+      "source": "east",
+      "label_side": [
+        1,
+        0
+      ],
+      "action": true,
+      "scene": "chengdu_east_gate"
+    },
+    {
+      "id": "chengdu_west_gate",
+      "name": "大西门",
+      "point": [
+        554,
+        560
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "罗城西门的游戏约址。出门接青羊肆，门脚可查新旧城砖。",
+      "source": "city",
+      "label_side": [
+        -1,
+        0
+      ],
+      "action": true,
+      "scene": "chengdu_west_gate"
+    },
+    {
+      "id": "chengdu_tongjin",
+      "name": "通锦桥城墙址",
+      "overview": true,
+      "point": [
+        650,
+        429
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "以通锦桥片区的罗城西北段为参照。场景表现唐宋墙脚，走堤路可回池苑和大西门。",
+      "source": "archaeology",
+      "label_side": [
+        -1,
+        -1
+      ],
+      "action": true,
+      "scene": "chengdu_tongjin"
+    },
+    {
+      "id": "chengdu_heji",
+      "name": "合江亭",
+      "overview": true,
+      "point": [
+        1183,
+        985
+      ],
+      "group": "water",
+      "status": "历史约址",
+      "description": "两江在城东南合流，亭外有码头旧址。可沿石埠观察水纹，帮晁青给晚船留灯。",
+      "source": "heji_wharf",
+      "label_side": [
+        1,
+        0
+      ],
+      "action": true,
+      "scene": "chengdu_heji"
+    },
+    {
+      "id": "chengdu_dongyu",
+      "name": "东御街州学线索",
+      "point": [
+        858,
+        715
+      ],
+      "group": "history",
+      "status": "考古线索",
+      "description": "东御街发现的汉碑与早期州学可能有关。小院查字为宋式游戏演绎，可往玉局观或子城。",
+      "source": "han_stelae",
+      "label_side": [
+        1,
+        0
+      ],
+      "action": true,
+      "scene": "chengdu_dongyu"
+    },
+    {
+      "id": "chengdu_wuhou",
+      "name": "武侯祠·惠陵",
+      "overview": true,
+      "point": [
+        588,
+        965
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "城西南旧祠与惠陵。可在祠前柏下翻阅记纸，并在陵寝外侧辨方向。",
+      "source": "wuhou_museum",
+      "label_side": [
+        -1,
+        0
+      ],
+      "action": true,
+      "scene": "chengdu_wuhou"
+    },
+    {
+      "id": "chengdu_baihua",
+      "name": "百花潭",
+      "point": [
+        414,
+        827
+      ],
+      "group": "water",
+      "status": "历史约址",
+      "description": "参照浣花溪和草堂一带。可到溪边架前托干湿纸，沿溪去祠前。",
+      "source": "baihua_museum",
+      "label_side": [
+        0,
+        -1
+      ],
+      "action": true,
+      "scene": "chengdu_baihua"
+    },
+    {
+      "id": "chengdu_qingyang",
+      "name": "青羊肆",
+      "point": [
+        392,
+        668
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "城西青羊旧地。可在观外帮纸衣匠选托纸，再沿竹墙到浣花溪。",
+      "source": "gazetteer",
+      "label_side": [
+        0,
+        -1
+      ],
+      "action": true,
+      "scene": "chengdu_qingyang"
+    },
+    {
+      "id": "chengdu_jingyin",
+      "scene": "chengdu_jingyin",
+      "action": true,
+      "name": "净因寺园林",
+      "short": "净因寺",
+      "point": [
+        552,
+        314
+      ],
+      "label_side": [
+        -1,
+        0
+      ],
+      "description": "参考通锦路唐净众寺园林遗址，以宋代净因寺为名。砖沟出园接北垣，沿松阴可回通锦桥。",
+      "status": "考古线索",
+      "source": "jingyin_report",
+      "group": "history"
+    },
+    {
+      "id": "chengdu_northwall",
+      "scene": "chengdu_northwall",
+      "action": true,
+      "name": "罗城北垣",
+      "short": "罗城北垣",
+      "point": [
+        810,
+        366
+      ],
+      "label_side": [
+        1,
+        0
+      ],
+      "description": "北较场一带的城墙线索为方位参照。墙外路通净因寺和升仙桥，进城可走回子城。",
+      "status": "考古线索",
+      "source": "outer_wall",
+      "group": "history",
+      "overview": true
+    },
+    {
+      "id": "chengdu_shengxian",
+      "scene": "chengdu_shengxian",
+      "action": true,
+      "name": "升仙桥",
+      "short": "升仙桥",
+      "point": [
+        994,
+        152
+      ],
+      "label_side": [
+        -1,
+        -1
+      ],
+      "description": "用旧志中的城北升仙桥方位取意。今驷马桥留有题柱传说，旧桥址和题字版本各有说法。",
+      "status": "历史约址",
+      "source": "shengxian_book",
+      "group": "water",
+      "overview": true
+    },
+    {
+      "id": "chengdu_zhaojue",
+      "scene": "chengdu_zhaojue",
+      "action": true,
+      "name": "昭觉寺山门",
+      "short": "昭觉寺",
+      "point": [
+        1176,
+        64
+      ],
+      "label_side": [
+        0,
+        1
+      ],
+      "description": "城北禅寺，寺志记有圆悟克勤的道场。游戏画景从山门外的松阴铺地进入，可沿北郊道回升仙桥。",
+      "status": "历史约址",
+      "source": "zhaojue_book",
+      "group": "history",
+      "overview": true
+    },
+    {
+      "id": "chengdu_qingyang_palace",
+      "scene": "chengdu_qingyang_palace",
+      "action": true,
+      "name": "青羊宫·观前",
+      "short": "青羊宫",
+      "point": [
+        332,
+        704
+      ],
+      "label_side": [
+        -1,
+        0
+      ],
+      "description": "青羊宫遗址及旧名同属青羊一带。游戏中从青羊肆的市摊进入观前院，再沿溪路步行。",
+      "status": "历史约址",
+      "source": "qingyang_history",
+      "group": "history",
+      "overview": true
+    },
+    {
+      "id": "chengdu_huanhua",
+      "scene": "chengdu_huanhua",
+      "action": true,
+      "name": "浣花溪东汀",
+      "short": "浣花溪",
+      "point": [
+        208,
+        774
+      ],
+      "label_side": [
+        -1,
+        0
+      ],
+      "description": "从青羊宫沿西郊溪路到草堂外，南侧可接百花潭。画景以浣花溪、湿地与溪岸取意。",
+      "status": "今址参照",
+      "source": "dufu_museum",
+      "group": "water",
+      "overview": true
+    },
+    {
+      "id": "chengdu_caotang",
+      "scene": "chengdu_caotang",
+      "action": true,
+      "name": "杜甫草堂",
+      "short": "杜甫草堂",
+      "point": [
+        121,
+        723
+      ],
+      "label_side": [
+        -1,
+        -1
+      ],
+      "description": "杜甫寓居浣花溪畔，后世屡修。草堂采用宋人追访诗居的演绎，可回浣花溪或往百花潭。",
+      "status": "今址参照",
+      "source": "dufu_museum",
+      "group": "history",
+      "overview": true
+    },
+    {
+      "id": "chengdu_jiangnan",
+      "name": "江南馆街坊",
+      "short": "江南馆",
+      "point": [
+        1093,
+        658
+      ],
+      "group": "street",
+      "status": "考古线索",
+      "description": "大慈寺西侧一带发掘出唐宋街坊、砖路和水沟。画景取前店临街、两旁排水的形态。",
+      "source": "streets_archaeology",
+      "scene": "chengdu_jiangnan",
+      "action": true,
+      "label_side": [
+        1,
+        -1
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_kejia",
+      "name": "正科甲巷",
+      "short": "正科甲巷",
+      "point": [
+        1017,
+        622
+      ],
+      "group": "street",
+      "status": "考古线索",
+      "description": "今正科甲巷一带出土唐宋道路与街坊遗迹。游戏借今地名标方位，院落和商户为宋式演绎。",
+      "source": "streets_archaeology",
+      "scene": "chengdu_kejia",
+      "action": true,
+      "label_side": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "chengdu_great_east_gate",
+      "name": "罗城大东门",
+      "short": "大东门",
+      "point": [
+        1246,
+        613
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "旧志研究所述罗城东侧二门，大东门偏北、小东门偏南。画景为游戏约画，可从大慈寺沿墙抵达。",
+      "source": "alpha_historical_gates",
+      "scene": "chengdu_great_east_gate",
+      "action": true,
+      "label_side": [
+        1,
+        -1
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_jinjiang_bridge",
+      "name": "锦江桥埠",
+      "short": "锦江桥",
+      "point": [
+        1252,
+        812
+      ],
+      "group": "water",
+      "status": "历史约址",
+      "description": "参考宋代锦江桥与小东门一带的水陆商道。游戏约画桥埠，向南可沿堤去合江亭。",
+      "source": "streets_archaeology",
+      "scene": "chengdu_jinjiang_bridge",
+      "action": true,
+      "label_side": [
+        1,
+        0
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_xue_river",
+      "name": "薛涛故迹·江畔竹汀",
+      "short": "薛涛故迹",
+      "point": [
+        1369,
+        1095
+      ],
+      "group": "history",
+      "status": "今址参照",
+      "description": "取今望江楼公园附近的薛涛纪念地作方位参照。游戏在下游布置竹汀与抄笺小棚，楼园沿革在宋代以后。",
+      "source": "xue_tao_archive",
+      "scene": "chengdu_xue_river",
+      "action": true,
+      "label_side": [
+        1,
+        -1
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_shiye",
+      "name": "实业街·渠岸",
+      "short": "实业街",
+      "point": [
+        622,
+        574
+      ],
+      "group": "water",
+      "status": "考古线索",
+      "description": "参考实业街唐宋排水沟遗址，今地名称供舆图辨向。沿渠可去通锦桥、池苑或下同仁路。",
+      "source": "cd_cultural_sites",
+      "scene": "chengdu_shiye",
+      "action": true,
+      "label_side": [
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "chengdu_tongren",
+      "name": "下同仁路·石作院",
+      "short": "同仁石院",
+      "point": [
+        580,
+        649
+      ],
+      "group": "history",
+      "status": "考古线索",
+      "description": "附近曾发掘佛教造像坑及城市生活遗迹。游戏设石作院，沿外路可向西北访永陵。",
+      "source": "tongren_excavation",
+      "scene": "chengdu_tongren",
+      "action": true,
+      "label_side": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "chengdu_yongling",
+      "name": "前蜀永陵外径",
+      "short": "永陵",
+      "point": [
+        426,
+        407
+      ],
+      "group": "history",
+      "status": "今址参照",
+      "description": "以今成都西北一带的前蜀王建永陵为方位参照。可在陵外听人试弦，从西门或同仁石作院往返。",
+      "source": "yongling_museum",
+      "scene": "chengdu_yongling",
+      "action": true,
+      "label_side": [
+        -1,
+        -1
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_north_gate",
+      "name": "罗城北门·太玄门",
+      "short": "罗城北门",
+      "point": [
+        967,
+        405
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "北大街北段的罗城旧门，挑担人出城往清远江一带走。",
+      "source": "north_gates",
+      "scene": "chengdu_north_gate",
+      "action": true,
+      "label_side": [
+        1,
+        -1
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_silk_market",
+      "name": "通真观·蚕市",
+      "short": "通真观蚕市",
+      "point": [
+        907,
+        74
+      ],
+      "group": "street",
+      "status": "历史约址",
+      "description": "学射山一带的观外蚕市。桑枝、篓席和等人来验的小篮都摆在空地旁。",
+      "source": "silkworm_fair",
+      "scene": "chengdu_silk_market",
+      "action": true,
+      "label_side": [
+        -1,
+        0
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_paper_court",
+      "name": "净众寺·抄纸院",
+      "short": "净众抄纸院",
+      "point": [
+        587,
+        371
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "沿旧寺园林旁的支路进抄纸院，可看木槽、网帘和两排晒纸架。",
+      "source": "jiaozi_workshop",
+      "scene": "chengdu_paper_court",
+      "action": true,
+      "label_side": [
+        -1,
+        0
+      ],
+      "overview": false
+    },
+    {
+      "id": "chengdu_jiaozi_stall",
+      "name": "市街·交子柜",
+      "short": "市街交子柜",
+      "point": [
+        1055,
+        793
+      ],
+      "group": "street",
+      "status": "游戏布局",
+      "description": "布铺之间有一处柜桌，抬眼看钱串，低头翻两联木册。",
+      "source": "jiaozi_location",
+      "scene": "chengdu_jiaozi_stall",
+      "action": true,
+      "label_side": [
+        1,
+        0
+      ],
+      "overview": false
+    },
+    {
+      "id": "chengdu_zuo_gate",
+      "name": "罗城西南·笮桥门",
+      "short": "笮桥门",
+      "point": [
+        551,
+        832
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "旧罗城的西南出入口。门背有拧竹缆的棚，循城脚下去便到笮桥。",
+      "source": "south_zuo_gate",
+      "scene": "chengdu_zuo_gate",
+      "action": true,
+      "label_side": [
+        -1,
+        -1
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_zuo_bridge",
+      "name": "笮桥·竹索旧渡",
+      "short": "笮桥",
+      "point": [
+        588,
+        879
+      ],
+      "group": "water",
+      "status": "历史约址",
+      "description": "城西南锦江上的竹索桥。沿岸能去百花潭，过桥可转入万里桥岸道。",
+      "source": "south_zuo_bridge",
+      "scene": "chengdu_zuo_bridge",
+      "action": true,
+      "label_side": [
+        0,
+        1
+      ],
+      "overview": false
+    },
+    {
+      "id": "chengdu_jiangdu_temple",
+      "name": "城南·江渎庙",
+      "short": "江渎庙",
+      "point": [
+        651,
+        770
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "南宋陆游曾撰江渎庙碑。庙侧能出往城垣，庭前有通莲池的台路。",
+      "source": "south_jiangdu_temple",
+      "scene": "chengdu_jiangdu_temple",
+      "action": true,
+      "label_side": [
+        -1,
+        0
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_jiangdu_pool",
+      "name": "江渎池·莲岸",
+      "short": "江渎池",
+      "point": [
+        681,
+        827
+      ],
+      "group": "water",
+      "status": "历史约址",
+      "description": "江渎庙前的池。石阶间能看昨日与今晨的水痕，沿干岸可去万里桥。",
+      "source": "south_jiangdu_pool",
+      "scene": "chengdu_jiangdu_pool",
+      "action": true,
+      "label_side": [
+        -1,
+        1
+      ],
+      "overview": false
+    },
+    {
+      "id": "chengdu_fanghua",
+      "name": "合江亭畔·芳华楼",
+      "short": "芳华楼",
+      "point": [
+        1159,
+        929
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "临合流处的旧楼，台边植梅，楼下可以递行简、看船灯。",
+      "source": "south_fanghua",
+      "scene": "chengdu_fanghua",
+      "action": true,
+      "label_side": [
+        1,
+        -1
+      ],
+      "overview": false
+    },
+    {
+      "id": "chengdu_banqiao",
+      "name": "锦江下游·板桥滩",
+      "short": "板桥滩",
+      "point": [
+        1490,
+        1150
+      ],
+      "group": "water",
+      "status": "历史约址",
+      "description": "合江亭下游的旧滩。退水后能见滩脚的白石，上方回水处可以停候。",
+      "source": "south_banqiao",
+      "scene": "chengdu_banqiao",
+      "action": true,
+      "label_side": [
+        -1,
+        1
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_jiuli_dike",
+      "name": "西北·九里堤",
+      "short": "九里堤",
+      "point": [
+        559,
+        172
+      ],
+      "group": "water",
+      "status": "历史约址",
+      "description": "成都西北的堤岸，旧称刘公堤。可以顺田水往北郊池岸走。",
+      "source": "loops_jiuli_dike",
+      "scene": "chengdu_jiuli_dike",
+      "action": true,
+      "label_side": [
+        -1,
+        0
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_wansui_pool",
+      "name": "北郊·万岁池",
+      "short": "万岁池",
+      "point": [
+        784,
+        252
+      ],
+      "group": "water",
+      "status": "历史约址",
+      "description": "旧志所记府城北水面。靠岸有网、浅湾和一段可向各处报水的石脊。",
+      "source": "loops_wansui_pool",
+      "scene": "chengdu_wansui_pool",
+      "action": true,
+      "label_side": [
+        -1,
+        0
+      ],
+      "overview": false
+    },
+    {
+      "id": "chengdu_wudan",
+      "name": "府城西北·武担山",
+      "short": "武担山",
+      "point": [
+        718,
+        507
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "府城西北的旧地名。沿矮坡可往北垣，顺城里纸径可下去池苑。",
+      "source": "loops_wudan",
+      "scene": "chengdu_wudan",
+      "action": true,
+      "label_side": [
+        -1,
+        0
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_market_bridge",
+      "name": "少城旧路·市桥",
+      "short": "市桥",
+      "point": [
+        563,
+        736
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "古书把市桥系于少城西侧和旧市。沿桥头岸道可往笮桥门、石作院和琴台。",
+      "source": "loops_market_bridge",
+      "scene": "chengdu_market_bridge",
+      "action": true,
+      "label_side": [
+        0,
+        1
+      ],
+      "overview": false
+    },
+    {
+      "id": "chengdu_qin_terrace",
+      "name": "城西·琴台旧巷",
+      "short": "琴台旧巷",
+      "point": [
+        488,
+        701
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "从古籍所记司马相如琴台旧迹取意的小院，琴师在檐下试弦。",
+      "source": "loops_qin_terrace",
+      "scene": "chengdu_qin_terrace",
+      "action": true,
+      "label_side": [
+        -1,
+        0
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_jade_creek",
+      "name": "大慈寺南·解玉溪",
+      "short": "解玉溪",
+      "point": [
+        1120,
+        812
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "旧志记大慈寺南的解玉溪与磨玉细砂。可由侧巷去大慈寺或小东门。",
+      "source": "loops_jade_creek",
+      "scene": "chengdu_jade_creek",
+      "action": true,
+      "label_side": [
+        1,
+        1
+      ],
+      "overview": false
+    },
+    {
+      "id": "chengdu_qianqiu_pool",
+      "name": "东郊·千秋池",
+      "short": "千秋池",
+      "point": [
+        1448,
+        695
+      ],
+      "group": "water",
+      "status": "历史约址",
+      "description": "史籍所记城东旧池。绕池埂可回罗城大东门，也可顺东南小路去海云山。",
+      "source": "loops_qianqiu_pool",
+      "scene": "chengdu_qianqiu_pool",
+      "action": true,
+      "label_side": [
+        1,
+        0
+      ],
+      "overview": true
+    },
+    {
+      "id": "chengdu_yaolin",
+      "name": "合江亭对岸·瑶林庄",
+      "short": "瑶林庄",
+      "point": [
+        1286,
+        1087
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "范成大诗中隔江所见的梅庄。可回合江亭，也能沿同岸去江畔竹汀和海云山。",
+      "source": "loops_yaolin",
+      "scene": "chengdu_yaolin",
+      "action": true,
+      "label_side": [
+        -1,
+        1
+      ],
+      "overview": false
+    },
+    {
+      "id": "chengdu_haiyun",
+      "name": "东郊海云山·海云寺",
+      "short": "海云寺",
+      "point": [
+        1672,
+        1106
+      ],
+      "group": "history",
+      "status": "历史约址",
+      "description": "地方志所载城东海云山寺。山脚一处浅池旧有春游传说，沿旱地可接各条来路。",
+      "source": "loops_haiyun",
+      "scene": "chengdu_haiyun",
+      "action": true,
+      "label_side": [
+        -1,
+        -1
+      ],
+      "overview": true
+    }
+  ],
+  "route_bends": {
+    "chengdu_wanli|chengdu_willow": [
+      [
+        877,
+        965
+      ],
+      [
+        975,
+        951
+      ]
+    ],
+    "chengdu_tongjin|chengdu_west_gate": [
+      [
+        604,
+        465
+      ],
+      [
+        566,
+        513
+      ]
+    ],
+    "chengdu_qingyang|chengdu_baihua": [
+      [
+        371,
+        729
+      ],
+      [
+        380,
+        799
+      ]
+    ],
+    "chengdu_baihua|chengdu_wuhou": [
+      [
+        465,
+        881
+      ],
+      [
+        532,
+        942
+      ]
+    ],
+    "chengdu_east_gate|chengdu_heji": [
+      [
+        1215,
+        813
+      ],
+      [
+        1224,
+        916
+      ]
+    ],
+    "chengdu_willow|chengdu_heji": [
+      [
+        1112,
+        940
+      ],
+      [
+        1152,
+        968
+      ]
+    ],
+    "chengdu_southgate|chengdu_willow": [
+      [
+        820,
+        922
+      ],
+      [
+        902,
+        930
+      ],
+      [
+        985,
+        920
+      ]
+    ],
+    "chengdu_willow|chengdu_brocade": [
+      [
+        1124,
+        960
+      ],
+      [
+        1183,
+        985
+      ]
+    ],
+    "chengdu_willow|chengdu_lanes": [
+      [
+        1027,
+        896
+      ]
+    ],
+    "chengdu_garden|chengdu_academy": [
+      [
+        684,
+        641
+      ],
+      [
+        678,
+        743
+      ]
+    ],
+    "chengdu_northwall|chengdu_shengxian": [
+      [
+        828,
+        308
+      ],
+      [
+        935,
+        232
+      ]
+    ],
+    "chengdu_shengxian|chengdu_zhaojue": [
+      [
+        1035,
+        120
+      ],
+      [
+        1096,
+        91
+      ]
+    ],
+    "chengdu_huanhua|chengdu_baihua": [
+      [
+        274,
+        801
+      ],
+      [
+        368,
+        820
+      ]
+    ],
+    "chengdu_caotang|chengdu_baihua": [
+      [
+        158,
+        849
+      ],
+      [
+        337,
+        878
+      ]
+    ]
+  }
+}

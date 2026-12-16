@@ -1,0 +1,144 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      25,
+      775
+    ],
+    [
+      220,
+      763
+    ],
+    [
+      416,
+      769
+    ],
+    [
+      630,
+      763
+    ],
+    [
+      826,
+      772
+    ],
+    [
+      1051,
+      754
+    ],
+    [
+      1260,
+      752
+    ],
+    [
+      1505,
+      746
+    ],
+    [
+      1505,
+      976
+    ],
+    [
+      25,
+      976
+    ]
+  ],
+  "spawn": [
+    466,
+    865
+  ],
+  "entries": {
+    "from_lingyin": [
+      1360,
+      877
+    ],
+    "from_south_peak": [
+      235,
+      872
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "leaves",
+      "label": "石径上的湿叶",
+      "point": [
+        431,
+        812
+      ],
+      "activity": "feilai_leaves"
+    },
+    {
+      "id": "relief",
+      "label": "能望见龛影的溪边",
+      "point": [
+        1000,
+        797
+      ],
+      "activity": "feilai_relief"
+    },
+    {
+      "id": "return",
+      "label": "沿冷泉溪回灵隐",
+      "point": [
+        1442,
+        871
+      ],
+      "activity": "feilai_to_lingyin"
+    },
+    {
+      "id": "exit_south_peak",
+      "label": "石径上南高峰",
+      "point": [
+        180,
+        867
+      ],
+      "activity": "feilai_to_south_peak"
+    }
+  ],
+  "residents": {
+    "seed": 10836,
+    "depth": [
+      739,
+      86,
+      974,
+      137
+    ],
+    "destinations": {
+      "shu_yuanyin": [
+        [
+          369,
+          868
+        ],
+        [
+          749,
+          848
+        ],
+        [
+          880,
+          886
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "shu_yuanyin",
+        "atlas": "res://assets/art/hangzhou_west_hills/shu-yuanyin.png",
+        "home": [
+          610,
+          861
+        ],
+        "facing": "down",
+        "areas": [
+          "shu_yuanyin"
+        ],
+        "speed": 0.84,
+        "height": 1.0,
+        "tint": "#fff7e9",
+        "delay": 2.0
+      }
+    ]
+  }
+}

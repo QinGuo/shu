@@ -1,0 +1,165 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      27,
+      678
+    ],
+    [
+      205,
+      664
+    ],
+    [
+      385,
+      677
+    ],
+    [
+      578,
+      666
+    ],
+    [
+      776,
+      666
+    ],
+    [
+      916,
+      647
+    ],
+    [
+      1070,
+      649
+    ],
+    [
+      1203,
+      679
+    ],
+    [
+      1379,
+      669
+    ],
+    [
+      1510,
+      665
+    ],
+    [
+      1510,
+      971
+    ],
+    [
+      27,
+      971
+    ]
+  ],
+  "spawn": [
+    462,
+    814
+  ],
+  "entries": {
+    "from_xiling": [
+      173,
+      843
+    ],
+    "from_duanqiao": [
+      1372,
+      836
+    ],
+    "from_hill": [
+      1038,
+      731
+    ]
+  },
+  "stops": [
+    {
+      "id": "xiling",
+      "label": "回西泠桥的岸路",
+      "point": [
+        80,
+        845
+      ],
+      "activity": "beishan_to_xiling"
+    },
+    {
+      "id": "rope",
+      "label": "木桩上的双股绳",
+      "point": [
+        527,
+        710
+      ],
+      "activity": "beishan_observe"
+    },
+    {
+      "id": "slot",
+      "label": "木桩收绳槽",
+      "point": [
+        770,
+        706
+      ],
+      "activity": "beishan_finish"
+    },
+    {
+      "id": "hill",
+      "label": "宝石山脚石阶",
+      "point": [
+        1058,
+        692
+      ],
+      "activity": "beishan_to_gem_hill"
+    },
+    {
+      "id": "duanqiao",
+      "label": "沿北岸向断桥",
+      "point": [
+        1440,
+        839
+      ],
+      "activity": "beishan_to_duanqiao"
+    }
+  ],
+  "cell_size": 16,
+  "residents": {
+    "seed": 9923,
+    "depth": [
+      738,
+      88,
+      970,
+      135
+    ],
+    "destinations": {
+      "luo_wuyin": [
+        [
+          433,
+          752
+        ],
+        [
+          782,
+          751
+        ],
+        [
+          867,
+          794
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "luo_wuyin",
+        "atlas": "res://assets/art/hangzhou_north_shore/luo-wuyin.png",
+        "home": [
+          644,
+          759
+        ],
+        "facing": "down",
+        "areas": [
+          "luo_wuyin"
+        ],
+        "speed": 0.83,
+        "height": 1.0,
+        "tint": "#fffaee",
+        "delay": 1.8
+      }
+    ]
+  }
+}

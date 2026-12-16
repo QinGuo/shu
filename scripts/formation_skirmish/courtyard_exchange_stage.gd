@@ -104,10 +104,10 @@ func _draw_strikes(canvas: Control) -> void:
 func _draw_exchange_readout(canvas: Control) -> void:
 	if _readout_skin == null:
 		_readout_skin = StyleBoxFlat.new()
-		_readout_skin.bg_color = Color("#182720f5")
-		_readout_skin.border_color = Color("#57644c")
+		_readout_skin.bg_color = Color(0.97, 0.95, 0.91, 0.82)
+		_readout_skin.border_color = Color(0.58, 0.66, 0.62, 0.68)
 		_readout_skin.set_border_width_all(1)
-		_readout_skin.set_corner_radius_all(5)
+		_readout_skin.set_corner_radius_all(10)
 	var font := get_theme_default_font()
 	var title: String = _exchange_readout.title
 	var detail: String = _exchange_readout.detail
@@ -117,9 +117,9 @@ func _draw_exchange_readout(canvas: Control) -> void:
 	var beat_width := font.get_string_size(beat, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
 	var width := maxf(322.0, maxf(detail_width, title_width + 19.0 + beat_width) + 36.0)
 	var at := Vector2(canvas.size.x - width - 17.0, 14.0 + _caption_top_inset())
-	var ink: Color = _exchange_readout.ink
+	var ink: Color = (_exchange_readout.ink as Color).darkened(0.38)
 	canvas.draw_style_box(_readout_skin, Rect2(at, Vector2(width, 76.0)))
-	canvas.draw_line(at + Vector2(5, 12), at + Vector2(5, 64), ink, 2.0)
-	canvas.draw_string(font, at + Vector2(18, 31), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, READOUT_PAPER)
+	canvas.draw_line(at + Vector2(8, 13), at + Vector2(8, 63), ink, 2.5)
+	canvas.draw_string(font, at + Vector2(18, 31), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, Color("#1e2521"))
 	canvas.draw_string(font, at + Vector2(width - beat_width - 16, 29), beat, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, ink)
-	canvas.draw_string(font, at + Vector2(18, 60), detail, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, READOUT_NOTE)
+	canvas.draw_string(font, at + Vector2(18, 60), detail, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color("#4a564f"))

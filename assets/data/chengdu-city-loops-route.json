@@ -1,0 +1,592 @@
+{
+  "talk_radius": 54,
+  "residents": {
+    "chengdu_jiuli_dike": {
+      "seed": 3169,
+      "depth": [
+        477,
+        53,
+        979,
+        93
+      ],
+      "destinations": {
+        "work": [
+          [
+            343,
+            341
+          ],
+          [
+            409,
+            358
+          ],
+          [
+            488,
+            367
+          ],
+          [
+            532,
+            386
+          ],
+          [
+            463,
+            429
+          ],
+          [
+            366,
+            444
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "liu_shouzha",
+          "home": [
+            461,
+            389
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_city_loops/liu-shouzha.png",
+          "delay": 0.6,
+          "speed": 0.91,
+          "height": 1.03,
+          "facing": "right",
+          "tint": "#fff2e6"
+        }
+      ]
+    },
+    "chengdu_wansui_pool": {
+      "seed": 3242,
+      "depth": [
+        477,
+        53,
+        979,
+        93
+      ],
+      "destinations": {
+        "work": [
+          [
+            339,
+            341
+          ],
+          [
+            419,
+            346
+          ],
+          [
+            477,
+            360
+          ],
+          [
+            538,
+            388
+          ],
+          [
+            487,
+            420
+          ],
+          [
+            376,
+            445
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "tan_yuchi",
+          "home": [
+            468,
+            381
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_city_loops/tan-yuchi.png",
+          "delay": 0.6,
+          "speed": 0.91,
+          "height": 1.03,
+          "facing": "right",
+          "tint": "#fff2e6"
+        }
+      ]
+    },
+    "chengdu_wudan": {
+      "seed": 3315,
+      "depth": [
+        477,
+        53,
+        979,
+        93
+      ],
+      "destinations": {
+        "work": [
+          [
+            232,
+            326
+          ],
+          [
+            285,
+            341
+          ],
+          [
+            355,
+            356
+          ],
+          [
+            404,
+            391
+          ],
+          [
+            336,
+            428
+          ],
+          [
+            269,
+            430
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "zhan_yingjing",
+          "home": [
+            333,
+            372
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_city_loops/zhan-yingjing.png",
+          "delay": 0.6,
+          "speed": 0.91,
+          "height": 1.03,
+          "facing": "right",
+          "tint": "#fff2e6"
+        }
+      ]
+    },
+    "chengdu_market_bridge": {
+      "seed": 3388,
+      "depth": [
+        477,
+        53,
+        979,
+        93
+      ],
+      "destinations": {
+        "work": [
+          [
+            424,
+            326
+          ],
+          [
+            477,
+            347
+          ],
+          [
+            533,
+            355
+          ],
+          [
+            571,
+            390
+          ],
+          [
+            507,
+            431
+          ],
+          [
+            438,
+            433
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "guo_zhenxian",
+          "home": [
+            515,
+            374
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_city_loops/guo-zhenxian.png",
+          "delay": 0.6,
+          "speed": 0.91,
+          "height": 1.03,
+          "facing": "right",
+          "tint": "#fff2e6"
+        }
+      ]
+    },
+    "chengdu_qin_terrace": {
+      "seed": 3461,
+      "depth": [
+        477,
+        53,
+        979,
+        93
+      ],
+      "destinations": {
+        "work": [
+          [
+            300,
+            346
+          ],
+          [
+            364,
+            348
+          ],
+          [
+            423,
+            352
+          ],
+          [
+            476,
+            384
+          ],
+          [
+            412,
+            428
+          ],
+          [
+            336,
+            449
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "bai_tingsuo",
+          "home": [
+            414,
+            373
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_city_loops/bai-tingsuo.png",
+          "delay": 0.6,
+          "speed": 0.91,
+          "height": 1.03,
+          "facing": "right",
+          "tint": "#fff2e6"
+        }
+      ]
+    },
+    "chengdu_jade_creek": {
+      "seed": 3534,
+      "depth": [
+        477,
+        53,
+        979,
+        93
+      ],
+      "destinations": {
+        "work": [
+          [
+            402,
+            332
+          ],
+          [
+            467,
+            338
+          ],
+          [
+            531,
+            350
+          ],
+          [
+            494,
+            397
+          ],
+          [
+            434,
+            422
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "liao_feisha",
+          "home": [
+            501,
+            372
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_city_loops/liao-feisha.png",
+          "delay": 0.6,
+          "speed": 0.91,
+          "height": 1.03,
+          "facing": "right",
+          "tint": "#fff2e6"
+        }
+      ]
+    },
+    "chengdu_qianqiu_pool": {
+      "seed": 3607,
+      "depth": [
+        477,
+        53,
+        979,
+        93
+      ],
+      "destinations": {
+        "work": [
+          [
+            385,
+            341
+          ],
+          [
+            442,
+            348
+          ],
+          [
+            501,
+            356
+          ],
+          [
+            564,
+            378
+          ],
+          [
+            530,
+            417
+          ],
+          [
+            438,
+            447
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "wen_suhuan",
+          "home": [
+            497,
+            374
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_city_loops/wen-suhuan.png",
+          "delay": 0.6,
+          "speed": 0.91,
+          "height": 1.03,
+          "facing": "right",
+          "tint": "#fff2e6"
+        }
+      ]
+    },
+    "chengdu_yaolin": {
+      "seed": 3680,
+      "depth": [
+        477,
+        53,
+        979,
+        93
+      ],
+      "destinations": {
+        "work": [
+          [
+            357,
+            337
+          ],
+          [
+            408,
+            347
+          ],
+          [
+            477,
+            356
+          ],
+          [
+            530,
+            381
+          ],
+          [
+            493,
+            426
+          ],
+          [
+            403,
+            448
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "fan_chengda",
+          "home": [
+            466,
+            382
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_city_loops/fan-chengda.png",
+          "delay": 0.6,
+          "speed": 0.91,
+          "height": 1.03,
+          "facing": "right",
+          "tint": "#fff2e6"
+        }
+      ]
+    },
+    "chengdu_haiyun": {
+      "seed": 3753,
+      "depth": [
+        477,
+        53,
+        979,
+        93
+      ],
+      "destinations": {
+        "work": [
+          [
+            159,
+            346
+          ],
+          [
+            199,
+            360
+          ],
+          [
+            263,
+            363
+          ],
+          [
+            301,
+            391
+          ],
+          [
+            242,
+            423
+          ]
+        ],
+        "street": [
+          [
+            442,
+            324
+          ],
+          [
+            501,
+            352
+          ],
+          [
+            546,
+            369
+          ],
+          [
+            596,
+            409
+          ],
+          [
+            519,
+            447
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "pu_jingru",
+          "home": [
+            260,
+            387
+          ],
+          "areas": [
+            "work"
+          ],
+          "atlas": "res://assets/art/chengdu_city_loops/pu-jingru.png",
+          "delay": 0.6,
+          "speed": 0.91,
+          "height": 1.03,
+          "facing": "right",
+          "tint": "#fff2e6"
+        },
+        {
+          "id": "wei_xiaocen",
+          "home": [
+            533,
+            387
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_city_loops/wei-xiaocen.png",
+          "delay": 1.65,
+          "speed": 1.05,
+          "height": 0.94,
+          "facing": "left",
+          "tint": "#fff2e6"
+        }
+      ]
+    }
+  },
+  "stops": {
+    "city_loops_dike_start": [
+      446,
+      384
+    ],
+    "city_loops_dike_splitter": [
+      192,
+      344
+    ],
+    "city_loops_dike_shoal": [
+      302,
+      326
+    ],
+    "city_loops_dike_check": [
+      476,
+      385
+    ],
+    "city_loops_dike_end": [
+      446,
+      384
+    ],
+    "city_loops_qin_start": [
+      527,
+      376
+    ],
+    "city_loops_qin_knot": [
+      505,
+      320
+    ],
+    "city_loops_qin_dust": [
+      586,
+      333
+    ],
+    "city_loops_qin_check": [
+      527,
+      376
+    ],
+    "city_loops_qin_end": [
+      421,
+      388
+    ],
+    "city_loops_plum_start": [
+      458,
+      383
+    ],
+    "city_loops_plum_branch": [
+      243,
+      321
+    ],
+    "city_loops_plum_ink": [
+      196,
+      332
+    ],
+    "city_loops_plum_check": [
+      516,
+      391
+    ],
+    "city_loops_plum_end": [
+      458,
+      383
+    ]
+  }
+}

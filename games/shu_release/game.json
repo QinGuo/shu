@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "id": "shu_first_journey",
+  "version": "0.7.17",
+  "title": "初次下山",
+  "subtitle": "蜀山修习、南门首街与护药之行",
+  "description": "听师父点拨，任选一套剑法练习，再下山到茶摊接护药委托。山道胜败都会留下经历，返山复命即完成本章。剑术达到20：此行江砚秋体力+4。",
+  "initial_scene": "tingyu_corridor",
+  "initial_flags": {
+    "mentor_lesson_heard": false,
+    "mentor_lesson_accepted": false,
+    "breathing_hint": false,
+    "mentor_practice_finished": false,
+    "mentor_reported": false,
+    "town_visited": false,
+    "town_returned": false,
+    "town_observed": false,
+    "town_tea_greeted": false,
+    "town_sign_read": false,
+    "ambush_resolved": false,
+    "ambush_victory": false,
+    "ambush_defeat": false,
+    "journey_commission": false,
+    "journey_complete": false,
+    "journey_victory": false,
+    "journey_defeat": false,
+    "dock_keeper_met": false,
+    "street_cloth_worker_met": false,
+    "street_cloth_worker_helped": false,
+    "street_herb_apprentice_met": false,
+    "street_herb_apprentice_helped": false,
+    "street_book_seller_met": false,
+    "street_book_seller_helped": false,
+    "brocade_note_open": false,
+    "brocade_note_dock": false,
+    "brocade_note_shop": false,
+    "brocade_note_closed": false,
+    "brocade_note_signed": false,
+    "scale_note_open": false,
+    "scale_note_box": false,
+    "scale_note_paper": false,
+    "scale_note_closed": false,
+    "scale_note_public": false,
+    "ferry_light_marked": false,
+    "ferry_light_knot": false,
+    "ferry_light_tested": false,
+    "ferry_light_closed": false,
+    "ferry_light_pillar": false,
+    "rain_page_collected": false,
+    "rain_page_protected": false,
+    "rain_page_traced": false,
+    "rain_page_dry": false,
+    "rain_page_closed": false,
+    "rain_page_posted": false,
+    "beat_note_learned": false,
+    "beat_note_closed": false,
+    "beat_note_public": false,
+    "stone_note_ready": false,
+    "stone_note_closed": false,
+    "stone_note_cautious": false,
+    "yard_door_opened": false,
+    "yard_door_closed": false,
+    "yard_door_wedged": false,
+    "lamp_shadow_opened": false,
+    "lamp_shadow_low_seen": false,
+    "lamp_shadow_high_seen": false,
+    "lamp_shadow_closed": false,
+    "lamp_shadow_signed": false,
+    "garden_bench_opened": false,
+    "garden_bench_closed": false,
+    "garden_bench_by_pool": false,
+    "out_drain_started": false,
+    "out_drain_evidence": false,
+    "out_drain_closed": false,
+    "out_drain_marked": false,
+    "out_letter_started": false,
+    "out_letter_closed": false,
+    "out_letter_shared": false,
+    "out_poem_started": false,
+    "out_poem_closed": false,
+    "out_poem_copied": false,
+    "banks_street_open": false,
+    "banks_street_seen": false,
+    "banks_street_closed": false,
+    "banks_street_rail": false,
+    "banks_rope_open": false,
+    "banks_rope_seen": false,
+    "banks_rope_closed": false,
+    "banks_rope_knot": false,
+    "banks_paper_open": false,
+    "banks_paper_shaded": false,
+    "banks_paper_sunned": false,
+    "banks_paper_closed": false,
+    "banks_paper_pale": false,
+    "banks_music_open": false,
+    "banks_music_pipa": false,
+    "banks_music_pipe": false,
+    "banks_music_closed": false,
+    "banks_music_both": false,
+    "north_trade_silk_open": false,
+    "north_trade_silk_list": false,
+    "north_trade_silk_weave": false,
+    "north_trade_silk_identified": false,
+    "north_trade_silk_closed": false,
+    "north_trade_silk_common": false,
+    "north_trade_cash_open": false,
+    "north_trade_cash_ledger": false,
+    "north_trade_cash_example": false,
+    "north_trade_cash_identified": false,
+    "north_trade_cash_closed": false,
+    "north_trade_cash_public": false,
+    "south_water_pool_open": false,
+    "south_water_pool_rubbing": false,
+    "south_water_pool_trace": false,
+    "south_water_pool_identified": false,
+    "south_water_pool_closed": false,
+    "south_water_pool_public": false,
+    "south_water_boat_open": false,
+    "south_water_boat_rope": false,
+    "south_water_boat_light": false,
+    "south_water_boat_mud": false,
+    "south_water_boat_taught": false,
+    "south_water_boat_closed": false,
+    "south_water_boat_post": false,
+    "city_loops_dike_opened": false,
+    "city_loops_dike_splitter": false,
+    "city_loops_dike_shoal": false,
+    "city_loops_dike_logged": false,
+    "city_loops_dike_closed": false,
+    "city_loops_dike_rotation": false,
+    "city_loops_qin_opened": false,
+    "city_loops_qin_knot": false,
+    "city_loops_qin_dust": false,
+    "city_loops_qin_owner": false,
+    "city_loops_qin_closed": false,
+    "city_loops_qin_public": false,
+    "city_loops_plum_opened": false,
+    "city_loops_plum_branch": false,
+    "city_loops_plum_ink": false,
+    "city_loops_plum_compared": false,
+    "city_loops_plum_closed": false,
+    "city_loops_plum_note": false
+  },
+  "theme": {
+    "accent": "#397C78",
+    "paper": "#F3EBDD"
+  },
+  "files": {
+    "rules": "rules.json",
+    "characters": "characters.json",
+    "scenes": "scenes.json",
+    "actions": "activities.json",
+    "events": "events.json",
+    "motions": "motions.json",
+    "voices": "voices.json",
+    "walks": "walks.json"
+  },
+  "source_note": "由已验收的《初次下山》和成都南门首街组成。集镇与成都双向连接，沿用短章结尾、原对白与同一宿主。",
+  "journey": {
+    "training_sword_threshold": 20,
+    "training_hp_bonus": 4,
+    "endings": {
+      "victory": {
+        "title": "初次下山 · 护药而归",
+        "text": "你把护药的经过如实记下：江砚秋与沈听岚守住了山道，药篓平安送回。听雨廊的这一日，从听教练剑开始，以第一次护住同行的人收束。\n\n本章完成。你仍可歇息、练剑，继续山中生活；重新开始可体验另一段经历。"
+      },
+      "defeat": {
+        "title": "初次下山 · 平安归来",
+        "text": "你把护药的经过如实记下：这一次护送没能完成，你们退回集镇，再平安返回师门。山道上的失手和撤回，也没有被你瞒下。听雨廊的这一日，以认清自己的不足收束。\n\n本章完成。你仍可歇息、练剑，继续山中生活；重新开始可体验另一段经历。"
+      }
+    }
+  },
+  "previous_checkpoints": {
+    "0.7.16": [
+      "8bd1e8ba0fde9cdba242d1cc675b27506762b89b11edcc598a98fd88c9c4da5a"
+    ],
+    "0.7.15": [
+      "cf0b7d9bc0b40fd60c866f1694796623e8e3b23b83466104c0b8e8bff7539f5d"
+    ],
+    "0.7.14": [
+      "8f5823e5754eaa5a09a1aad29b8540d5b01ea6ca8dc5aa4202abc35b2b059ddd"
+    ],
+    "0.7.13": [
+      "bb7de5d41ed6de6bb2b479e58f69cb501bf09dc725980914d726d3e99a2651cc"
+    ],
+    "0.7.12": [
+      "70d403c000a65407b052dfb468068ea8b91b00d60e2aa7f8b837b5f0c9099147"
+    ],
+    "0.7.11": [
+      "4ca503e27bf5a03999024ae758ff2939549af42b547d0413d6d697cf81f4ab9f"
+    ],
+    "0.7.10": [
+      "3b2ed37f51a83bd38640180d8651909858411aa766f024a4ad7c523642934c01"
+    ],
+    "0.7.9": [
+      "79bc28a01e9a758cc65166bded835c5f4e3dd26205ff7cbad5aac3c55b0bc2e8"
+    ],
+    "0.7.8": [
+      "53e5ef2a97e5ad8de1f9e03fb179af1db7a34f5cf33b982d105e51baa231816f"
+    ],
+    "0.7.7": [
+      "b9264e5e9ef619aa2b7e76d028b2b15bb55e419f799e2c48ee595361383e0172"
+    ],
+    "0.7.6": [
+      "26c120da7ac5671e0d423f79a21d0202462992b7456d16b580b1b505091458b7"
+    ],
+    "0.7.5": [
+      "af48d5e1f7119681b4048ab349f6cab8924ced725e3b2a63c1eafba4fcf995e3"
+    ],
+    "0.7.4": [
+      "9407a3a74348e18eb83311e0ece84f7ffd4c2cec4219dc91d81a196d57a6d93f",
+      "47f0e5f2572cae0651038f8ffe1505449a043d218fb6e0909324ab14f263a907",
+      "e42c1b59a3b3bdaa207d916cffed84f51252e4b1d703a6444f6ed2c8b2d0f325",
+      "352332fe3d152e59d0d9a6dd4861ddb734cb453465c4738259e0ad8bab2c90e7",
+      "8918810e0ace61d48f0a60c0b7cdfc9a28897717fc4095371a325e0306f876a0"
+    ],
+    "0.7.3": [
+      "dbbce68b72476694e8a38e2fa8eb940c4ca729ed8934bf3dda7ef669428a58aa"
+    ],
+    "0.7.2": [
+      "1eeac589e9bbbf6c9891589c18e85561d695848a11f0d0e92c25304e5761f976"
+    ],
+    "0.7.1": [
+      "a87407f09525c832b88f1f75b58661f2e874414e56c8ca9ca19513bc2a9752cf"
+    ],
+    "0.7.0": [
+      "51e1ebc1c525cbe090a25cf661699cb2d646086c4852a8e592d6e28424a91ff8"
+    ]
+  }
+}

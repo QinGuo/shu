@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "seed": 151142,
+  "coordinate_space": "Whole connected city pixels; authored home positions remain in painted-citizens.json",
+  "policy": "Seven short pavement routes, with the cook managed by noodle service and the cat encounter. New shopkeepers resume work at their own stalls. Presentation only; dialogue and saved outcomes remain with the host.",
+  "people": {
+    "silk": {
+      "rest": "望着铺前",
+      "look_facing": "down",
+      "look_cycle": 14,
+      "first_wait": 4.2,
+      "work": {
+        "label": "折叠绸布",
+        "offer": "展示布样",
+        "sell": true,
+        "work_seconds": 7.0,
+        "offer_seconds": 3.0,
+        "rest_seconds": 4.0,
+        "wares": "布样"
+      },
+      "route": [
+        [
+          471,
+          441
+        ],
+        [
+          502,
+          433
+        ],
+        [
+          525,
+          434
+        ]
+      ],
+      "speed": 13,
+      "rest_min": 5.2,
+      "rest_max": 8.3,
+      "travel": "去铺前看看布样",
+      "work_at_home": true
+    },
+    "porter": {
+      "route": [
+        [
+          540,
+          1650
+        ],
+        [
+          530,
+          1620
+        ]
+      ],
+      "speed": 13,
+      "first_wait": 1.4,
+      "rest_min": 5,
+      "rest_max": 8,
+      "rest": "歇肩望街",
+      "travel": "沿桥送货",
+      "look_facing": "right",
+      "work": {
+        "label": "扶包歇肩",
+        "offer": "拉正背带",
+        "sell": false,
+        "work_seconds": 5.0,
+        "offer_seconds": 2.0,
+        "rest_seconds": 3.0
+      }
+    },
+    "scholar": {
+      "rest": "驻足看街",
+      "look_facing": "down",
+      "look_cycle": 17,
+      "first_wait": 8.5,
+      "work": {
+        "label": "捧书细读",
+        "offer": "翻看书页",
+        "sell": false,
+        "work_seconds": 9.0,
+        "offer_seconds": 3.0,
+        "rest_seconds": 5.0
+      },
+      "route": [
+        [
+          684,
+          408
+        ],
+        [
+          726,
+          400
+        ],
+        [
+          747,
+          390
+        ]
+      ],
+      "speed": 12,
+      "rest_min": 5.2,
+      "rest_max": 8.3,
+      "travel": "沿檐看书",
+      "work_at_home": true
+    },
+    "herbalist": {
+      "rest": "在药铺边歇脚",
+      "look_facing": "down",
+      "look_cycle": 19,
+      "first_wait": 3.0,
+      "work": {
+        "label": "分拣药草",
+        "offer": "展示药束",
+        "sell": true,
+        "work_seconds": 9.0,
+        "offer_seconds": 3.0,
+        "rest_seconds": 4.0,
+        "wares": "药草"
+      },
+      "route": [
+        [
+          649,
+          576
+        ],
+        [
+          671,
+          595
+        ],
+        [
+          690,
+          613
+        ]
+      ],
+      "speed": 11,
+      "rest_min": 5.2,
+      "rest_max": 8.3,
+      "travel": "沿铺前看药路",
+      "work_at_home": true
+    },
+    "child": {
+      "route": [
+        [
+          710,
+          1360
+        ],
+        [
+          730,
+          1340
+        ]
+      ],
+      "speed": 17,
+      "first_wait": 2.6,
+      "rest_min": 3.5,
+      "rest_max": 6.0,
+      "rest": "停下张望",
+      "travel": "在门前闲逛",
+      "look_facing": "right"
+    },
+    "guard": {
+      "route": [
+        [
+          800,
+          1380
+        ],
+        [
+          800,
+          1360
+        ]
+      ],
+      "speed": 12,
+      "first_wait": 5.0,
+      "rest_min": 6.0,
+      "rest_max": 10.0,
+      "rest": "驻足望街",
+      "travel": "沿街巡视",
+      "look_facing": "left"
+    },
+    "cook": {
+      "rest": "在巷口等客",
+      "look_facing": "left",
+      "look_cycle": 16,
+      "first_wait": 7.0,
+      "work": {
+        "label": "拌好一碗面",
+        "offer": "递上热面",
+        "sell": true,
+        "work_seconds": 8.0,
+        "offer_seconds": 3.0,
+        "rest_seconds": 4.0,
+        "wares": "热面"
+      }
+    },
+    "flower": {
+      "rest": "在路边卖花",
+      "look_facing": "left",
+      "look_cycle": 13,
+      "first_wait": 1.8,
+      "work": {
+        "label": "整理花篮",
+        "offer": "售卖鲜花",
+        "sell": true,
+        "work_seconds": 6.5,
+        "offer_seconds": 3.0,
+        "rest_seconds": 5.0,
+        "wares": "鲜花",
+        "offer_frames": [
+          2
+        ]
+      },
+      "route": [
+        [
+          948,
+          820
+        ],
+        [
+          973,
+          849
+        ],
+        [
+          994,
+          879
+        ]
+      ],
+      "speed": 14,
+      "rest_min": 5.2,
+      "rest_max": 8.3,
+      "travel": "往花篮旁理花",
+      "work_at_home": true
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      750
+    ],
+    [
+      207,
+      740
+    ],
+    [
+      404,
+      736
+    ],
+    [
+      704,
+      736
+    ],
+    [
+      901,
+      741
+    ],
+    [
+      1082,
+      719
+    ],
+    [
+      1297,
+      713
+    ],
+    [
+      1508,
+      755
+    ],
+    [
+      1508,
+      978
+    ],
+    [
+      24,
+      978
+    ]
+  ],
+  "cell_size": 12,
+  "spawn": [
+    590,
+    860
+  ],
+  "entries": {
+    "from_osmanthus": [
+      166,
+      848
+    ],
+    "from_huagang": [
+      1364,
+      844
+    ]
+  },
+  "stops": [
+    {
+      "id": "santai_ripples",
+      "label": "站到木槛边辨水影",
+      "point": [
+        705,
+        771
+      ],
+      "activity": "santai_ripples"
+    },
+    {
+      "id": "santai_step",
+      "label": "从芦边看两块高石",
+      "point": [
+        1076,
+        773
+      ],
+      "activity": "santai_step"
+    },
+    {
+      "id": "exit_osmanthus",
+      "label": "出石滩去满觉陇",
+      "point": [
+        95,
+        837
+      ],
+      "activity": "santai_to_osmanthus"
+    },
+    {
+      "id": "exit_huagang",
+      "label": "沿涧回花港",
+      "point": [
+        1434,
+        823
+      ],
+      "activity": "santai_to_huagang"
+    }
+  ],
+  "residents": {
+    "seed": 6381,
+    "depth": [
+      724,
+      91,
+      975,
+      136
+    ],
+    "destinations": {},
+    "people": []
+  }
+}

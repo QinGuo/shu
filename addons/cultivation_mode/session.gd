@@ -133,12 +133,12 @@ func execute_walk_interaction(interaction_id: String, operation_id: String, expe
 		return _failure("当前地点没有该互动", "unknown_interaction")
 	var position: Array = state.exploration.positions[state.scene]
 	var at: Vector2 = Vector2(float(position[0]), float(position[1]))
-	var target: Vector2 = Vector2(float(item.position[0]), float(item.position[1]))
+	var target: Vector2 = _walk_interaction_target(interaction_id, item)
 	if at.distance_to(target) > float(item.radius):
 		return _failure("请先走近再互动", "too_far")
 	if not _walk_navigation[state.scene].clear_segment(at, target):
 		return _failure("互动之间有遮挡", "blocked_path")
-	var action_id: String = contract.action_for(pack, state, item)
+	var action_id: String = _resolve_walk_action(contract, item)
 	var action: Dictionary = _dict_or_empty(_dict_or_empty(pack.get("actions")).get(action_id))
 	var prepared: Dictionary = _prepare_action(action_id, action, operation, "walk", {"interaction_id": interaction_id})
 	if not bool(prepared.get("ok", false)):
@@ -146,6 +146,14 @@ func execute_walk_interaction(interaction_id: String, operation_id: String, expe
 	state = _dict_or_empty(prepared.get("state")).duplicate(true)
 	last_error = ""
 	return _dict_or_empty(prepared.get("result")).duplicate(true)
+
+
+func _walk_interaction_target(_id: String, item: Dictionary) -> Vector2:
+	return Vector2(float(item.position[0]), float(item.position[1]))
+
+
+func _resolve_walk_action(contract: RefCounted, item: Dictionary) -> String:
+	return contract.action_for(pack, state, item)
 
 
 func available_actions(include_forecast: bool = false) -> Array[Dictionary]:
@@ -659,8 +667,8 @@ func _prepare_action(action_id: String, action: Dictionary, operation_id: String
 		next_state["scene"] = target_scene
 		var walk_maps: Dictionary = WalksContractScript.new().maps(pack)
 		if walk_maps.has(target_scene):
-			var spawn: Array = walk_maps[target_scene].spawn
-			next_state["exploration"]["positions"][target_scene] = [int(spawn[0]), int(spawn[1])]
+			var arrival: Dictionary = WalksContractScript.new().arrival_position(pack, action)
+			next_state["exploration"]["positions"][target_scene] = arrival.position.duplicate()
 	next_state["stats"] = effects.stats
 	next_state["flags"] = effects.flags
 	var was_quest_active: bool = not QuestRuntimeScript.new().active(pack, state).is_empty()
@@ -828,6 +836,9 @@ func _check_action(action_id: String, action: Dictionary, expected_menu: bool, r
 	var target_scene: String = str(target_scene_value)
 	if not target_scene.is_empty() and not _dict_or_empty(pack.get("scenes", {})).has(target_scene):
 		return {"ok": false, "reason": "行动目标场景无效", "code": "invalid_action"}
+	var arrival: Dictionary = WalksContractScript.new().arrival_position(pack, action)
+	if not bool(arrival.get("ok", true)):
+		return {"ok": false, "reason": str(arrival.get("reason", "目标入口无效")), "code": "invalid_action"}
 	var quest_reason: String = QuestRuntimeScript.new().check_action(pack, state, action_id)
 	if not quest_reason.is_empty():
 		return {"ok": false, "reason": quest_reason, "code": "not_available"}

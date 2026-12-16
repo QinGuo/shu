@@ -34,7 +34,7 @@ func apply_theme() -> void:
 
 func _on_banner_image_gui_input(event: InputEvent) -> void:
 	if event.is_pressed():
-		OS.shell_open("https://github.com/nathanhoad/godot_dialogue_manager")
+		pass
 
 
 func _on_new_button_pressed() -> void:

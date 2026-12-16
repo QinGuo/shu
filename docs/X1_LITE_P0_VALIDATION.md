@@ -6,7 +6,7 @@
 
 ## 源码与环境
 
-- 按用户要求先提交推送规划：[`403a25459f2ef78a995c70d5f2e7427215758b76`](https://github.com/jggagi/shu/commit/403a25459f2ef78a995c70d5f2e7427215758b76)，分支 `codex/x1-shu-integration-plan`，推送后本地与远端引用一致；没有合并 `main`。
+- 按用户要求先提交推送规划：`403a25459f2ef78a995c70d5f2e7427215758b76`，分支 `codex/x1-shu-integration-plan`，推送后本地与远端引用一致；没有合并 `main`。
 - 实际用户 `x1-lite`，Bash，Fedora 44 KDE 原生 Linux；工作副本 `/home/x1-lite/games/shu`。构建开始时该提交工作区干净，验收时只增加测试清理修正及本轮文档。初次试玩交付后，用户追加授权将 P0 记录、相关文档状态更新与测试修正一并提交推送到当前分支；构建来源仍以原提交加下述测试补丁为准。
 - Godot `/opt/agent-creator/godot/bin/godot`，`4.7.2.stable.official.ed1daf0bf`，Standard / GDScript / Compatibility；复用已有匹配模板，没有安装或全局配置变动。
 - 入口 `scenes/demos/cultivation_engine_v02_mentor.tscn`，`0.2.2-mentor-loop`；目录 `games/mentor_loop_catalog.json`，包含 `shu_mentor_loop` 与 `stream_study`。F5 旧 `DemoState`、完整 Tea 与 Chengping 来源副本未改。

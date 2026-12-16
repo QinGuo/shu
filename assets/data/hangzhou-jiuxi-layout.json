@@ -1,0 +1,271 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    185,
+    898
+  ],
+  "ground": [
+    [
+      60,
+      876
+    ],
+    [
+      161,
+      874
+    ],
+    [
+      266,
+      870
+    ],
+    [
+      415,
+      871
+    ],
+    [
+      555,
+      875
+    ],
+    [
+      700,
+      872
+    ],
+    [
+      840,
+      874
+    ],
+    [
+      998,
+      873
+    ],
+    [
+      1160,
+      874
+    ],
+    [
+      1304,
+      875
+    ],
+    [
+      1458,
+      879
+    ],
+    [
+      1510,
+      881
+    ],
+    [
+      1510,
+      918
+    ],
+    [
+      1419,
+      929
+    ],
+    [
+      1310,
+      944
+    ],
+    [
+      1166,
+      949
+    ],
+    [
+      982,
+      948
+    ],
+    [
+      800,
+      947
+    ],
+    [
+      661,
+      960
+    ],
+    [
+      542,
+      964
+    ],
+    [
+      424,
+      949
+    ],
+    [
+      300,
+      931
+    ],
+    [
+      175,
+      930
+    ],
+    [
+      60,
+      924
+    ]
+  ],
+  "stops": [
+    {
+      "id": "tea",
+      "label": "茶坡",
+      "point": [
+        230,
+        897
+      ],
+      "activity": "jiuxi_tea"
+    },
+    {
+      "id": "pond",
+      "label": "潭边",
+      "point": [
+        636,
+        908
+      ],
+      "activity": "jiuxi_leaf_open"
+    },
+    {
+      "id": "bridge",
+      "label": "观桥处",
+      "point": [
+        1190,
+        902
+      ],
+      "activity": "jiuxi_bridge"
+    }
+  ],
+  "water": {
+    "stream_end": [
+      1034,
+      705
+    ],
+    "eddy": [
+      574,
+      780
+    ],
+    "drift": [
+      [
+        653,
+        803
+      ],
+      [
+        714,
+        797
+      ],
+      [
+        791,
+        782
+      ],
+      [
+        879,
+        773
+      ],
+      [
+        964,
+        776
+      ],
+      [
+        1049,
+        787
+      ],
+      [
+        1130,
+        785
+      ],
+      [
+        1200,
+        775
+      ]
+    ]
+  },
+  "hangzhou_stops": [
+    {
+      "id": "exit_yunqi",
+      "label": "沿上游石径去云栖",
+      "point": [
+        137,
+        899
+      ],
+      "activity": "jiuxi_to_yunqi"
+    }
+  ],
+  "hangzhou_entries": {
+    "from_yunqi": [
+      209,
+      899
+    ]
+  },
+  "residents": {
+    "people": [
+      {
+        "id": "zhu_shanlan",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/zhu-shanlan.png",
+        "home": [
+          291,
+          906
+        ],
+        "areas": [
+          "zhu_shanlan"
+        ],
+        "height": 0.96,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.4
+      },
+      {
+        "id": "fang_duxi",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/fang-duxi.png",
+        "home": [
+          1218,
+          909
+        ],
+        "areas": [
+          "fang_duxi"
+        ],
+        "height": 1.07,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.8699999999999999
+      }
+    ],
+    "destinations": {
+      "zhu_shanlan": [
+        [
+          203,
+          905
+        ],
+        [
+          403,
+          908
+        ],
+        [
+          519,
+          924
+        ]
+      ],
+      "fang_duxi": [
+        [
+          1105,
+          910
+        ],
+        [
+          1281,
+          908
+        ],
+        [
+          1373,
+          899
+        ]
+      ]
+    },
+    "depth": [
+      870,
+      106,
+      955,
+      145
+    ],
+    "seed": 9007
+  }
+}

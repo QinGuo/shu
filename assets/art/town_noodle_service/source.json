@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "provider": "Alibaba Cloud Bailian CLI 2.10.1",
+  "model": "qwen-image-3.0",
+  "author": "AI-generated original Shu character action poses; Codex authored offline matte and integration",
+  "license": "Project-original generated assets, subject to provider terms; no third-party open license asserted",
+  "status": "agent-selected for local playtest; user visual acceptance pending",
+  "requests": 2,
+  "automatic_retries": 0,
+  "generated_frames": 8,
+  "selected_frames": 8,
+  "parameters": {
+    "size": "2048x1024",
+    "n": 1,
+    "watermark": false
+  },
+  "recipe": "2% exterior-connected matte; inward 1px alpha; uniform character scale to 340px, 320x384 cells, foot (160,368); runtime horizontal mirror to face the other participant; inter-figure split uses the gap between connected figure bounds, preserving extended hands",
+  "tools": {
+    "tools/generate_town_noodle_service.py": "69b4db3639266cb4838c56f407e06021308820020abf84f47fe507cec9b76de7",
+    "tools/package_town_noodle_service.py": "d02c7489bbcd7b4e327cb724521877e316cfd00c40697601b7c8489ab019610d"
+  },
+  "assets": [
+    {
+      "id": "guard",
+      "prompt": "art/prompts/town-noodle-service-v1/guard.txt",
+      "prompt_sha256": "cdc52049f5be2a869294d122790e85ca003cc4b846a27bb4c793d4a0882725d1",
+      "references": {
+        "assets/art/town_npc_painted/guard.png": "e3d4b42a89bbfee2cc87afcc79124e58966385a4d5907c30b46971306280e109",
+        "assets/art/town_npc_work/references/chengdu-context.png": "a565aca18b0735dab648972e8e363f525a710d31f7bffefbcc7241a735ce7264"
+      },
+      "original": "assets/art/town_noodle_service/originals/guard.png",
+      "original_sha256": "ef68338bdeb5d583435f967d2012298734a6155c67ef61dd952480ab21797d09",
+      "runtime": "assets/art/town_noodle_service/guard.png",
+      "runtime_sha256": "49216c8ec2e44ae730830b211c023a46612b0d27e646dc51db705a3579f2158d",
+      "exit_code": 0
+    },
+    {
+      "id": "cook",
+      "prompt": "art/prompts/town-noodle-service-v1/cook.txt",
+      "prompt_sha256": "9c4894fa8cc0169ff68f03fa3ee1f2f999a264583234c4c60653257ae5436808",
+      "references": {
+        "assets/art/town_npc_painted/cook.png": "3a3f421a927421101595b328542f9d5d14fbb091702e6a3f5e1f2699200f8bba",
+        "assets/art/town_npc_work/references/chengdu-context.png": "a565aca18b0735dab648972e8e363f525a710d31f7bffefbcc7241a735ce7264"
+      },
+      "original": "assets/art/town_noodle_service/originals/cook.png",
+      "original_sha256": "2a651915858d7ad79b328e70ece1d1b74505fa08f5674c82561b5ae2cd8df9a2",
+      "runtime": "assets/art/town_noodle_service/cook.png",
+      "runtime_sha256": "1061505efbb8b841c6f76436da8e62c707323b7fe09c8c0906a80ef4952a8246",
+      "exit_code": 0
+    }
+  ]
+}

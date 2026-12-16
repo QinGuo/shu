@@ -1,0 +1,186 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    181,
+    935
+  ],
+  "entries": {
+    "huagang_end": [
+      181,
+      935
+    ],
+    "garden_gate": [
+      1340,
+      708
+    ]
+  },
+  "ground": [
+    [
+      27,
+      904
+    ],
+    [
+      193,
+      879
+    ],
+    [
+      371,
+      851
+    ],
+    [
+      575,
+      815
+    ],
+    [
+      785,
+      774
+    ],
+    [
+      965,
+      739
+    ],
+    [
+      1085,
+      702
+    ],
+    [
+      1204,
+      665
+    ],
+    [
+      1281,
+      634
+    ],
+    [
+      1391,
+      629
+    ],
+    [
+      1498,
+      672
+    ],
+    [
+      1503,
+      990
+    ],
+    [
+      27,
+      990
+    ]
+  ],
+  "stops": [
+    {
+      "id": "wind",
+      "label": "石亭",
+      "point": [
+        531,
+        882
+      ],
+      "activity": "yanggong_read_wind"
+    },
+    {
+      "id": "garden",
+      "label": "进园",
+      "point": [
+        1360,
+        678
+      ],
+      "activity": "yanggong_enter_garden"
+    },
+    {
+      "id": "huagang",
+      "label": "回花港",
+      "point": [
+        105,
+        942
+      ],
+      "activity": "yanggong_return_huagang"
+    },
+    {
+      "id": "rough",
+      "label": "三根试芦",
+      "point": [
+        388,
+        921
+      ],
+      "activity": "yanggong_rough_reeds"
+    },
+    {
+      "id": "shelter",
+      "label": "临风的两枝细芦",
+      "point": [
+        843,
+        852
+      ],
+      "activity": "yanggong_reed_shelter"
+    },
+    {
+      "id": "gao",
+      "label": "石亭外找高岸蒲",
+      "point": [
+        679,
+        910
+      ],
+      "activity": "yanggong_gao_talk",
+      "hide_shortcut": true
+    }
+  ],
+  "residents": {
+    "seed": 2837,
+    "depth": [
+      650,
+      81,
+      956,
+      119
+    ],
+    "destinations": {
+      "shore": [
+        [
+          355,
+          921
+        ],
+        [
+          576,
+          886
+        ],
+        [
+          755,
+          849
+        ],
+        [
+          957,
+          818
+        ],
+        [
+          1085,
+          799
+        ],
+        [
+          1287,
+          727
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "gao_anpu",
+        "atlas": "res://assets/art/hangzhou_yanggong/gao-anpu.png",
+        "home": [
+          645,
+          884
+        ],
+        "facing": "left",
+        "areas": [
+          "shore"
+        ],
+        "speed": 0.85,
+        "height": 1.0,
+        "tint": "#fff6e6",
+        "delay": 1.05
+      }
+    ]
+  }
+}

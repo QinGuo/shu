@@ -1,0 +1,111 @@
+{
+  "scene": {
+    "hangzhou_yellow_dragon": {
+      "label": "栖霞岭 · 黄龙洞",
+      "description": "山北石洞的一线清泉落进苔洼。先看泉路，再到石台试净水。",
+      "background": "res://assets/art/hangzhou_west_hills/yellow_dragon.webp",
+      "accent": "#5d6a54",
+      "present": [
+        "player_yanqiu"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "yellow_dragon_to_gem_hill": {
+      "label": "沿山径回宝石山",
+      "description": "沿路到了宝石流霞。",
+      "result": "沿路到了宝石流霞。",
+      "scenes": [
+        "hangzhou_yellow_dragon"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_gem_hill",
+      "target_entry": "from_yellow"
+    },
+    "yellow_dragon_to_yue_tomb": {
+      "label": "绕栖霞岭去岳墓",
+      "description": "沿路到了岳墓。",
+      "result": "沿路到了岳墓。",
+      "scenes": [
+        "hangzhou_yellow_dragon"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_yue_tomb",
+      "target_entry": "from_yellow"
+    },
+    "yellow_dragon_drip": {
+      "label": "看石缝怎样聚出水线",
+      "description": "洞口深处还干，苔痕贴着石脊往薄处走。最轻的一串水珠在裂缝口合成一股，过了微凸的石尖才掉下。",
+      "result": "洞口深处还干，苔痕贴着石脊往薄处走。最轻的一串水珠在裂缝口合成一股，过了微凸的石尖才掉下。",
+      "scenes": [
+        "hangzhou_yellow_dragon"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yellow_dragon_drip_seen": false
+        }
+      },
+      "set_flags": {
+        "yellow_dragon_drip_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "yellow_dragon_bowl": {
+      "label": "挪盏到石尖下承滴",
+      "description": "把斗口从正下挪到靠外一指处，雨线落在碗心，溅声比先前轻。砚秋记下苔沟与盏沿的距离。",
+      "result": "把斗口从正下挪到靠外一指处，雨线落在碗心，溅声比先前轻。砚秋记下苔沟与盏沿的距离。",
+      "scenes": [
+        "hangzhou_yellow_dragon"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yellow_dragon_bowl_seen": false,
+          "yellow_dragon_drip_seen": true
+        }
+      },
+      "set_flags": {
+        "yellow_dragon_bowl_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "yellow_dragon_drip_seen": false,
+    "yellow_dragon_bowl_seen": false
+  },
+  "characters": {},
+  "resident_profiles": {}
+}

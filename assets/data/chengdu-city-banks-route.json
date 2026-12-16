@@ -1,0 +1,774 @@
+{
+  "residents": {
+    "chengdu_jiangnan": {
+      "seed": 893,
+      "depth": [
+        482,
+        57,
+        942,
+        101
+      ],
+      "destinations": {
+        "shop": [
+          [
+            286,
+            382
+          ],
+          [
+            318,
+            363
+          ],
+          [
+            370,
+            357
+          ],
+          [
+            406,
+            372
+          ],
+          [
+            318,
+            411
+          ]
+        ],
+        "street": [
+          [
+            494,
+            305
+          ],
+          [
+            531,
+            289
+          ],
+          [
+            565,
+            313
+          ],
+          [
+            584,
+            335
+          ],
+          [
+            542,
+            357
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "yan_wanxi",
+          "home": [
+            331,
+            382
+          ],
+          "areas": [
+            "shop"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/yan-wanxi.png",
+          "delay": 0.64,
+          "speed": 0.91,
+          "height": 1.01,
+          "facing": "right",
+          "tint": "#f9eee0"
+        },
+        {
+          "id": "dong_shixin",
+          "home": [
+            542,
+            323
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/dong-shixin.png",
+          "delay": 1.57,
+          "speed": 1.02,
+          "height": 0.96,
+          "facing": "left",
+          "tint": "#f9eee0"
+        }
+      ]
+    },
+    "chengdu_kejia": {
+      "seed": 934,
+      "depth": [
+        482,
+        57,
+        942,
+        101
+      ],
+      "destinations": {
+        "shop": [
+          [
+            248,
+            343
+          ],
+          [
+            293,
+            361
+          ],
+          [
+            323,
+            375
+          ],
+          [
+            367,
+            390
+          ],
+          [
+            293,
+            411
+          ]
+        ],
+        "street": [
+          [
+            536,
+            348
+          ],
+          [
+            573,
+            358
+          ],
+          [
+            623,
+            364
+          ],
+          [
+            665,
+            390
+          ],
+          [
+            586,
+            410
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "bai_zhihe",
+          "home": [
+            293,
+            371
+          ],
+          "areas": [
+            "shop"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/bai-zhihe.png",
+          "delay": 0.64,
+          "speed": 0.91,
+          "height": 1.01,
+          "facing": "right",
+          "tint": "#f9eee0"
+        },
+        {
+          "id": "bai_shuyu",
+          "home": [
+            602,
+            372
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/bai-shuyu.png",
+          "delay": 1.57,
+          "speed": 1.02,
+          "height": 0.75,
+          "facing": "left",
+          "tint": "#f9eee0"
+        }
+      ]
+    },
+    "chengdu_great_east_gate": {
+      "seed": 975,
+      "depth": [
+        482,
+        57,
+        942,
+        101
+      ],
+      "destinations": {
+        "shop": [
+          [
+            223,
+            278
+          ],
+          [
+            246,
+            306
+          ],
+          [
+            292,
+            318
+          ],
+          [
+            328,
+            336
+          ],
+          [
+            273,
+            372
+          ]
+        ],
+        "street": [
+          [
+            526,
+            320
+          ],
+          [
+            553,
+            340
+          ],
+          [
+            609,
+            332
+          ],
+          [
+            659,
+            317
+          ],
+          [
+            595,
+            363
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "geng_louming",
+          "home": [
+            277,
+            318
+          ],
+          "areas": [
+            "shop"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/geng-louming.png",
+          "delay": 0.64,
+          "speed": 0.91,
+          "height": 1.01,
+          "facing": "right",
+          "tint": "#f9eee0"
+        },
+        {
+          "id": "he_qiaogu",
+          "home": [
+            570,
+            337
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/he-qiaogu.png",
+          "delay": 1.57,
+          "speed": 1.02,
+          "height": 0.96,
+          "facing": "left",
+          "tint": "#f9eee0"
+        }
+      ]
+    },
+    "chengdu_jinjiang_bridge": {
+      "seed": 1016,
+      "depth": [
+        482,
+        57,
+        942,
+        101
+      ],
+      "destinations": {
+        "shop": [
+          [
+            300,
+            354
+          ],
+          [
+            341,
+            374
+          ],
+          [
+            396,
+            353
+          ],
+          [
+            444,
+            358
+          ],
+          [
+            435,
+            399
+          ]
+        ],
+        "street": [
+          [
+            499,
+            385
+          ],
+          [
+            532,
+            411
+          ],
+          [
+            573,
+            417
+          ],
+          [
+            624,
+            401
+          ],
+          [
+            580,
+            452
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "dai_hengbo",
+          "home": [
+            399,
+            375
+          ],
+          "areas": [
+            "shop"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/dai-hengbo.png",
+          "delay": 0.64,
+          "speed": 0.91,
+          "height": 1.01,
+          "facing": "right",
+          "tint": "#f9eee0"
+        },
+        {
+          "id": "nie_luqin",
+          "home": [
+            566,
+            409
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/nie-luqin.png",
+          "delay": 1.57,
+          "speed": 1.02,
+          "height": 0.96,
+          "facing": "left",
+          "tint": "#f9eee0"
+        }
+      ]
+    },
+    "chengdu_xue_river": {
+      "seed": 1057,
+      "depth": [
+        482,
+        57,
+        942,
+        101
+      ],
+      "destinations": {
+        "shop": [
+          [
+            375,
+            356
+          ],
+          [
+            412,
+            375
+          ],
+          [
+            462,
+            351
+          ],
+          [
+            491,
+            377
+          ],
+          [
+            449,
+            411
+          ]
+        ],
+        "street": [
+          [
+            553,
+            305
+          ],
+          [
+            594,
+            292
+          ],
+          [
+            650,
+            290
+          ],
+          [
+            682,
+            318
+          ],
+          [
+            629,
+            369
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "shen_jianhong",
+          "home": [
+            460,
+            376
+          ],
+          "areas": [
+            "shop"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/shen-jianhong.png",
+          "delay": 0.64,
+          "speed": 0.91,
+          "height": 1.01,
+          "facing": "right",
+          "tint": "#f9eee0"
+        },
+        {
+          "id": "mu_qiong",
+          "home": [
+            613,
+            322
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/mu-qiong.png",
+          "delay": 1.57,
+          "speed": 1.02,
+          "height": 0.96,
+          "facing": "left",
+          "tint": "#f9eee0"
+        }
+      ]
+    },
+    "chengdu_shiye": {
+      "seed": 1098,
+      "depth": [
+        482,
+        57,
+        942,
+        101
+      ],
+      "destinations": {
+        "shop": [
+          [
+            112,
+            279
+          ],
+          [
+            128,
+            307
+          ],
+          [
+            179,
+            320
+          ],
+          [
+            225,
+            341
+          ],
+          [
+            189,
+            374
+          ]
+        ],
+        "street": [
+          [
+            446,
+            349
+          ],
+          [
+            501,
+            356
+          ],
+          [
+            543,
+            368
+          ],
+          [
+            599,
+            355
+          ],
+          [
+            566,
+            421
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "tan_tonghe",
+          "home": [
+            164,
+            326
+          ],
+          "areas": [
+            "shop"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/tan-tonghe.png",
+          "delay": 0.64,
+          "speed": 0.91,
+          "height": 1.01,
+          "facing": "right",
+          "tint": "#f9eee0"
+        },
+        {
+          "id": "ning_baitang",
+          "home": [
+            526,
+            389
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/ning-baitang.png",
+          "delay": 1.57,
+          "speed": 1.02,
+          "height": 0.96,
+          "facing": "left",
+          "tint": "#f9eee0"
+        }
+      ]
+    },
+    "chengdu_tongren": {
+      "seed": 1139,
+      "depth": [
+        482,
+        57,
+        942,
+        101
+      ],
+      "destinations": {
+        "shop": [
+          [
+            193,
+            347
+          ],
+          [
+            225,
+            356
+          ],
+          [
+            272,
+            363
+          ],
+          [
+            321,
+            369
+          ],
+          [
+            290,
+            415
+          ]
+        ],
+        "street": [
+          [
+            487,
+            359
+          ],
+          [
+            531,
+            356
+          ],
+          [
+            564,
+            383
+          ],
+          [
+            622,
+            395
+          ],
+          [
+            575,
+            425
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "luo_qingsheng",
+          "home": [
+            255,
+            367
+          ],
+          "areas": [
+            "shop"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/luo-qingsheng.png",
+          "delay": 0.64,
+          "speed": 0.91,
+          "height": 1.01,
+          "facing": "right",
+          "tint": "#f9eee0"
+        },
+        {
+          "id": "cheng_shiqi",
+          "home": [
+            538,
+            385
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/cheng-shiqi.png",
+          "delay": 1.57,
+          "speed": 1.02,
+          "height": 0.96,
+          "facing": "left",
+          "tint": "#f9eee0"
+        }
+      ]
+    },
+    "chengdu_yongling": {
+      "seed": 1180,
+      "depth": [
+        482,
+        57,
+        942,
+        101
+      ],
+      "destinations": {
+        "shop": [
+          [
+            431,
+            322
+          ],
+          [
+            472,
+            316
+          ],
+          [
+            514,
+            304
+          ],
+          [
+            550,
+            323
+          ],
+          [
+            484,
+            376
+          ]
+        ],
+        "street": [
+          [
+            567,
+            316
+          ],
+          [
+            611,
+            303
+          ],
+          [
+            667,
+            318
+          ],
+          [
+            668,
+            355
+          ],
+          [
+            620,
+            398
+          ]
+        ]
+      },
+      "people": [
+        {
+          "id": "yun_huayin",
+          "home": [
+            500,
+            342
+          ],
+          "areas": [
+            "shop"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/yun-huayin.png",
+          "delay": 0.64,
+          "speed": 0.91,
+          "height": 1.01,
+          "facing": "right",
+          "tint": "#f9eee0"
+        },
+        {
+          "id": "yan_tingyuan",
+          "home": [
+            613,
+            365
+          ],
+          "areas": [
+            "street"
+          ],
+          "atlas": "res://assets/art/chengdu_city_banks/yan-tingyuan.png",
+          "delay": 1.57,
+          "speed": 1.02,
+          "height": 0.96,
+          "facing": "left",
+          "tint": "#f9eee0"
+        }
+      ]
+    }
+  },
+  "stops": {
+    "banks_street_start": [
+      350,
+      400
+    ],
+    "banks_street_compare": [
+      289,
+      390
+    ],
+    "banks_street_end": [
+      350,
+      400
+    ],
+    "banks_rope_start": [
+      310,
+      332
+    ],
+    "banks_rope_stone": [
+      384,
+      348
+    ],
+    "banks_rope_end": [
+      419,
+      386
+    ],
+    "banks_paper_start": [
+      477,
+      385
+    ],
+    "banks_paper_shade": [
+      580,
+      301
+    ],
+    "banks_paper_sun": [
+      621,
+      368
+    ],
+    "banks_paper_end": [
+      477,
+      385
+    ],
+    "banks_music_start": [
+      289,
+      385
+    ],
+    "banks_music_pipa": [
+      397,
+      353
+    ],
+    "banks_music_pipe": [
+      538,
+      315
+    ],
+    "banks_music_end": [
+      488,
+      377
+    ]
+  }
+}

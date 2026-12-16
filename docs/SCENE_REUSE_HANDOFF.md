@@ -8,19 +8,19 @@
 
 ## 方法整理阶段的 Repository/local 事实快照
 
-以下为方法整理阶段的核对时点：2026-10-06 读取本地 Git 与实时 GitHub API/refs，当时没有 fetch/pull 或切换工作树。随后安全保存阶段已 fetch origin/main 并创建隔离 worktree，见文末；原 local main 和工作文件保持。
+以下为方法整理阶段的核对时点：2026-10-06 读取本地 Git 与实时 远端仓库 API/refs，当时没有 fetch/pull 或切换工作树。随后安全保存阶段已 fetch main baseline 并创建隔离 worktree，见文末；原 local main 和工作文件保持。
 
 | 层次 | 已核对事实 |
 | --- | --- |
 | 本地 HEAD | `main` / `e7fa4207c721f78103abfb04a191a61a9bf05942`，即 Clouds v1 合并；存在大量 dirty/untracked Tea 与后山内容，保留原样 |
-| 已在 main | 实时远端 `89e43692deaacf9ca66fb39c3a91a8ea0f437b30`；[PR #3 后山橘猫](https://github.com/jggagi/shu/pull/3) 和 [PR #4 Tea](https://github.com/jggagi/shu/pull/4) 均 MERGED，不再是 draft |
+| 已在 main | 实时远端 `89e43692deaacf9ca66fb39c3a91a8ea0f437b30`；PR #3 后山橘猫 和 PR #4 Tea 均 MERGED，不再是 draft |
 | 功能分支归档 | `codex/back-mountain-orange-cat-v2` 为 `ecf40067ee9a7b8a408befcb71e8bd1ea4c6cea7`；Tea 分支 `codex/tea-full-past-scenes` 为 `973c4b2eddfb246000ddfe47e3f0e1f3389337f2`；当前 checkout 不是这些功能分支 |
 | 本地/远端差异 | 对实时 main 完整 Git tree 做 blob 哈希比较：45 个选定 Tea 源码/数据/测试/美术文件中 44 个一致；14 个选定后山模块与环境/生趣数据文件全部一致。唯一 Tea 差异是本地 provenance 的 memory 说明仍写 D032，远端已改 D033/D034/D037；完整运行正文一致。不是本地独有的新阶段 |
 | 本轮仅本地 | 新 skills 与本轮文档修订尚未 commit/push；原有 dirty/untracked 不等于从未归档，不能重复全量提交 |
 | 实现与玩家认可 | A/B、C、Clouds、晴天太阳、水彩橘猫分别有记录的试玩认可；完整 Tea 与最新过去画面仍待拍板，不能以方向认可、自动检查或 merge 代替 |
 | 尚未实施的提案 | Tingyu Corridor 对两个 presenter 的接入、`shu_scene_runtime` addon、通用 narrative player、通用 quest/state runtime |
 
-准确说法是 **local working state ahead of checked-out HEAD**；被检查的 Tea 功能已经进入 remote canonical main，不能再笼统声称本地实现领先远端。缓存 origin/main 在起点为 `07bd2ee`，不能替代实时查询。
+准确说法是 **local working state ahead of checked-out HEAD**；被检查的 Tea 功能已经进入 remote canonical main，不能再笼统声称本地实现领先远端。缓存 main baseline 在起点为 `07bd2ee`，不能替代实时查询。
 
 本轮未核对线上部署页面或重建游戏。README/交接记录线上根入口为 A/B 0.1.4、后山为 Clouds v1；这是先前部署记录，源码合并不证明线上已更新。
 
@@ -30,7 +30,7 @@
 
 `tea_stage_complete` 收齐 A/B 双杯，`tea_c_complete` 收齐生活物件/账册，`story_stage_complete()` 管后续段落；只有终点按序添两杯并经过宿主停顿才置 `tea_quest_complete`，之后允许返回养成。关浮层/回忆、歇息与中间阶段完成仍留在支线。`TeaMemoryScene` 实际存在、由 main 实例化，是 Tea 专用的过去场景表现。
 
-已检查既有日志：完整宿主 153、回忆专项 619、完整 UI 2257、原生 UI 2359 项，均 0 失败；[过去片段验证](TEA_PAST_ALL_VALIDATION.md)记录 Web/Windows 导出与真实 Web 完整玩家流程。[归档复核](TEA_GITHUB_HANDOFF.md)记录隔离副本检查。**本轮没有重新运行这些游戏检查。** Windows 实机、移动端、声音与长时运行未验证；完整体验及新画面待用户验收。来源与历史原稿保持，当前工作入口见 [TEA_HANDOFF](TEA_HANDOFF.md)。
+已检查既有日志：完整宿主 153、回忆专项 619、完整 UI 2257、原生 UI 2359 项，均 0 失败；[过去片段验证](TEA_PAST_ALL_VALIDATION.md)记录 Web/Windows 导出与真实 Web 完整玩家流程。[归档复核](TEA_ARCHIVE_HANDOFF.md)记录隔离副本检查。**本轮没有重新运行这些游戏检查。** Windows 实机、移动端、声音与长时运行未验证；完整体验及新画面待用户验收。来源与历史原稿保持，当前工作入口见 [TEA_HANDOFF](TEA_HANDOFF.md)。
 
 ## Skill routing 与职责
 
@@ -79,7 +79,7 @@ Environment/Ambient presentation observers 可读取 time/weather/busy，不能�
 
 ## 安全保存与 PR 边界（2026-10-06）
 
-用户随后明确授权安全快照、最新 origin/main 上的隔离分支、commit/push 和针对 main 的 PR；不授权 merge 或同步原 local main。此授权接替上文方法制作轮的“本轮不提交／推送”，保留前述快照和检查为历史证据。
+用户随后明确授权安全快照、最新 main baseline 上的隔离分支、commit/push 和针对 main 的 PR；不授权 merge 或同步原 local main。此授权接替上文方法制作轮的“本轮不提交／推送”，保留前述快照和检查为历史证据。
 
 保存基线 `89e43692deaacf9ca66fb39c3a91a8ea0f437b30`，分支 `codex/shu-scene-skills-v1`。仅带入 12 个 skill/文档改动及后山归档追记，共 13 文件；排序与 Tea provenance 保持远端版本，runtime/素材/本机产物不进入新 diff。原 checkout 仍保留 `main/e7fa420` 及全部并行文件；等待 PR 合并后再单独处理同步。安全快照仅在原 checkout `.local/safety/scene-skills-20261006T143032Z/`，含 263 个 tracked/untracked 文件、校验 manifest、原索引和 diff；恢复到新空目录核对，不覆盖当前文件。忽略的 `.local/.godot/art/work` 内容仍在原处，未提交或删除。
 
@@ -96,7 +96,7 @@ Second Adopter交付授权更新（2026-10-06）：用户已要求创建PR并mer
 
 ## AmbientLifePresenter 第二 adopter 本地切片（2026-10-06）
 
-EnvironmentPresenter：Tingyu 第二 adopter 已通过 PR #6。AmbientLifePresenter：Tingyu adapter 已在最新 `origin/main` `0589f5e` 上本地实现，仍待用户试玩认可。工作位于隔离 `codex/tingyu-ambient-life-v1` worktree；原 `/Users/guoq/Developer/shu` checkout 的 HEAD、分支与工作状态保持，本轮未 commit/push/PR/merge/部署。
+EnvironmentPresenter：Tingyu 第二 adopter 已通过 PR #6。AmbientLifePresenter：Tingyu adapter 已在最新 `main baseline` `0589f5e` 上本地实现，仍待用户试玩认可。工作位于隔离 `codex/tingyu-ambient-life-v1` worktree；原 `/Users/guoq/Developer/shu` checkout 的 HEAD、分支与工作状态保持，本轮未 commit/push/PR/merge/部署。
 
 AmbientLifePresenter 源文件不变。Tingyu 仅接 Birds + Cat，通过场景 `BirdLane`、两个 `CatSpot_*` 与薄 adapter 决定路径、脚点和天气选点；squirrel/fish 未启用。`foreground_attention_busy` 汇总训练演出、师傅对白/选择等待和 Tea 活跃态。审核修订后，露天猫遇雨原地淡出；Static 隐去飞鸟并冻结猫姿态、当前淡出透明度，Dynamic 连续恢复。当前 seed 的无 Busy 默认多云模拟首次猫约 51 秒，后续保持低频。Environment 与 Ambient observer 均不改 DemoState。
 

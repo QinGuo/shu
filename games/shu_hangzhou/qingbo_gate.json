@@ -1,0 +1,392 @@
+{
+  "scene": {
+    "hangzhou_qingbo_gate": {
+      "label": "临安 · 清波门",
+      "description": "临安西门外是柳岸，门内的窄巷和湖边的柴棚各有人等帖。",
+      "background": "res://assets/art/hangzhou_east_shore/qingbo_gate.webp",
+      "accent": "#657666",
+      "present": [
+        "player_yanqiu",
+        "qin_jiyun",
+        "wu_liansheng"
+      ],
+      "actors": []
+    }
+  },
+  "initial_flags": {
+    "qingbo_gate_observed": false,
+    "qingbo_gate_story_done": false,
+    "qingbo_gate_letter_inner": false,
+    "qingbo_gate_letter_shore": false,
+    "qingbo_gu_stamp_seen": false
+  },
+  "activities": {
+    "qingbo_gate_to_yongjin": {
+      "label": "沿湖北回涌金门",
+      "description": "沿路到了涌金门湖埠。",
+      "result": "沿路到了涌金门湖埠。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lake_street",
+      "target_entry": "east_shore"
+    },
+    "qingbo_gate_to_willow": {
+      "label": "出门去柳浪闻莺",
+      "description": "沿路到了柳浪闻莺。",
+      "result": "沿路到了柳浪闻莺。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_willow_orioles",
+      "target_entry": "from_qingbo"
+    },
+    "qingbo_gate_to_fengshan": {
+      "label": "穿城门去龙山河口",
+      "description": "沿路到了龙山河口。",
+      "result": "沿路到了龙山河口。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_fengshan_gate",
+      "target_entry": "from_qingbo"
+    },
+    "qingbo_gate_observe": {
+      "label": "比纸角印痕",
+      "description": "秦霁云把两张同姓帖摆在门外石台。方角浅印对湖边的柴棚，圆戳边磨毛了，送到巷内潮木门。",
+      "result": "秦霁云把两张同姓帖摆在门外石台。方角浅印对湖边的柴棚，圆戳边磨毛了，送到巷内潮木门。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "qingbo_gate_observed": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qingbo_gate_talk": {
+      "label": "请教秦霁云",
+      "description": "秦霁云停下来交谈。",
+      "result": "秦霁云停下来交谈。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qingbo_gate_observed": true,
+          "qingbo_gate_story_done": false,
+          "qingbo_gate_letter_inner": false,
+          "qingbo_gate_letter_shore": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "qingbo_gate_story"
+    },
+    "qingbo_gate_choose_inner": {
+      "label": "送圆印帖进内巷",
+      "description": "接过圆印帖。到门内巷口交帖。",
+      "result": "接过圆印帖。到门内巷口交帖。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qingbo_gate_observed": true,
+          "qingbo_gate_story_done": false,
+          "qingbo_gate_letter_inner": false,
+          "qingbo_gate_letter_shore": false
+        }
+      },
+      "set_flags": {
+        "qingbo_gate_letter_inner": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qingbo_gate_deliver_inner": {
+      "label": "递给潮木门的帖子",
+      "description": "潮木门先留了闩。柴棚那张帖由秦霁云沿湖送，傍晚两家都回过话。",
+      "result": "潮木门先留了闩。柴棚那张帖由秦霁云沿湖送，傍晚两家都回过话。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qingbo_gate_letter_inner": true,
+          "qingbo_gate_story_done": false
+        }
+      },
+      "set_flags": {
+        "qingbo_gate_letter_inner": false,
+        "qingbo_gate_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qingbo_gate_choose_shore": {
+      "label": "送方印帖到湖边",
+      "description": "接过方印帖。到柳岸柴棚边交帖。",
+      "result": "接过方印帖。到柳岸柴棚边交帖。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qingbo_gate_observed": true,
+          "qingbo_gate_story_done": false,
+          "qingbo_gate_letter_inner": false,
+          "qingbo_gate_letter_shore": false
+        }
+      },
+      "set_flags": {
+        "qingbo_gate_letter_shore": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qingbo_gate_deliver_shore": {
+      "label": "递给柴棚的帖子",
+      "description": "湖边收柴人留好一担干柴，欠脚力的那户随后到。秦霁云带圆印帖进巷，从门内传出一声应答。",
+      "result": "湖边收柴人留好一担干柴，欠脚力的那户随后到。秦霁云带圆印帖进巷，从门内传出一声应答。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qingbo_gate_letter_shore": true,
+          "qingbo_gate_story_done": false
+        }
+      },
+      "set_flags": {
+        "qingbo_gate_letter_shore": false,
+        "qingbo_gate_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qingbo_gate_to_qian_shrine": {
+      "label": "沿湖北行到表忠观",
+      "description": "沿路到了表忠观。",
+      "result": "沿路到了表忠观。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_qian_shrine",
+      "target_entry": "from_qingbo"
+    },
+    "qingbo_gu_stamp": {
+      "label": "请秦霁云辨认来信戳记",
+      "description": "秦霁云认出信角的戳，说写信的人近来在清波门边收包裹，留过一句话，请寄鞋的人有空来认她如今穿多大。",
+      "result": "秦霁云认出信角的戳，说写信的人近来在清波门边收包裹，留过一句话，请寄鞋的人有空来认她如今穿多大。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_gu_shoes_seen": true,
+          "qingbo_gu_stamp_seen": false
+        }
+      },
+      "set_flags": {
+        "qingbo_gu_stamp_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qingbo_gu_handoff": {
+      "label": "在收帖棚递交两只鞋底",
+      "description": "秦霁云把纸包递过去。收包人认出小的那只，她留下来给母亲，说下次要带自己如今的鞋样回来。",
+      "result": "秦霁云把纸包递过去。收包人认出小的那只，她留下来给母亲，说下次要带自己如今的鞋样回来。",
+      "scenes": [
+        "hangzhou_qingbo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_gu_carry": true,
+          "qiantang_gu_done": false
+        }
+      },
+      "set_flags": {
+        "qiantang_gu_done": true,
+        "qiantang_gu_carry": false
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "resident_profiles": {
+    "qin_jiyun": {
+      "name": "秦霁云",
+      "role": "沿湖递帖女",
+      "background": "从家塾的识字游戏练到能背三条水巷的门号，经常口述给忘带帖的客人。",
+      "opening_line": "同姓的有三户，门口都种柳也只是巧。"
+    },
+    "wu_liansheng": {
+      "name": "伍莲生",
+      "role": "湖边柴扉闩匠",
+      "background": "儿时怕闩后的铁响，做匠人后专给小户削无响的木闩。",
+      "opening_line": "半夜回来的人不怕门难开，怕惊醒屋里的病人。"
+    }
+  },
+  "characters": {
+    "qin_jiyun": {
+      "name": "秦霁云",
+      "role": "沿湖递帖女",
+      "portrait": ""
+    },
+    "wu_liansheng": {
+      "name": "伍莲生",
+      "role": "湖边柴扉闩匠",
+      "portrait": ""
+    }
+  },
+  "events": {
+    "qingbo_gate_story": {
+      "title": "秦霁云 · 同姓两封帖",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "qin_jiyun",
+          "text": "门口都种柳，姓也相同。一封是叫人收柴，一封请人留闩。要是拿错，两家今晚都得再等。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "qin_jiyun",
+          "text": "你瞧圆印右侧起了毛。潮木门的匣子太窄，报信的人总把圆印那角折一下。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "qin_jiyun",
+          "text": "你若进城，可以先送潮木门。若沿湖走，我给你拿柴棚那张。",
+          "options": [
+            {
+              "id": "inner",
+              "label": "送圆印帖进内巷",
+              "action": "qingbo_gate_choose_inner",
+              "next": "inner",
+              "conditions": {}
+            },
+            {
+              "id": "shore",
+              "label": "送方印帖到湖边",
+              "action": "qingbo_gate_choose_shore",
+              "next": "shore",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先去走走",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "inner": {
+          "type": "end",
+          "text": "秦霁云说：「你认住门旁那根柳。回来时灯在另一扇窗边。」"
+        },
+        "shore": {
+          "type": "end",
+          "text": "秦霁云说：「石台靠水那一面湿，帖递给坐在里头的人。」"
+        },
+        "leave": {
+          "type": "end",
+          "text": "我再把纸角分开，等你认好路。"
+        }
+      }
+    }
+  }
+}

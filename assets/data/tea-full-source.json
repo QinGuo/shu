@@ -4,9 +4,9 @@
   "entry_title": "归剑问天",
   "completed_title": "两盏茶",
   "source": {
-    "repository": "https://github.com/jggagi/sub",
+    "repository": "独立支线归档位置",
     "path": "tea/full-chain.json",
-    "historical_repository": "https://github.com/jggagi/shu",
+    "historical_repository": "local project",
     "historical_path": "story/sub/tea/README.md",
     "historical_commit": "086e13eb11bd3710e2b7f8daa1c617c1d386be2c",
     "historical_sha256": "20fc0889378091e70999bb0cee1ae99df28dad7da0469b9fa8ff76de20f2377c"

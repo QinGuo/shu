@@ -1,0 +1,582 @@
+{
+  "player_yanqiu": {
+    "name": "江砚秋",
+    "role": "入门弟子",
+    "portrait": "res://assets/art/v2/jiang-yanqiu-v2.png"
+  },
+  "mentor_zhixian": {
+    "name": "叶知闲",
+    "role": "掌门与生活导师",
+    "portrait": "res://assets/art/v2/ye-zhixian-v2.png"
+  },
+  "dock_tea_keeper": {
+    "name": "茶商",
+    "role": "柳岸茶棚的茶商",
+    "portrait": ""
+  },
+  "street_cloth_worker": {
+    "name": "布庄伙计",
+    "role": "理布备货",
+    "portrait": ""
+  },
+  "street_herb_apprentice": {
+    "name": "药铺学徒",
+    "role": "收匾理草",
+    "portrait": ""
+  },
+  "street_book_seller": {
+    "name": "书铺先生",
+    "role": "翻帖理书",
+    "portrait": ""
+  },
+  "tinglan": {
+    "name": "沈听岚",
+    "role": "剑术同门",
+    "portrait": ""
+  },
+  "xiaotang": {
+    "name": "唐小棠",
+    "role": "采药同门",
+    "portrait": ""
+  },
+  "yunzhou": {
+    "name": "顾云舟",
+    "role": "读书同门",
+    "portrait": ""
+  },
+  "du_zhaoshui": {
+    "name": "杜照水",
+    "role": "石门渡领船人",
+    "portrait": ""
+  },
+  "guantao": {
+    "name": "余观涛",
+    "role": "蜀山师叔",
+    "portrait": ""
+  },
+  "jianqing": {
+    "name": "唐见青",
+    "role": "药圃师父",
+    "portrait": ""
+  },
+  "tingyun": {
+    "name": "陆停云",
+    "role": "剑课师父",
+    "portrait": ""
+  },
+  "xuanshi": {
+    "name": "玄石真人",
+    "role": "山门长老",
+    "portrait": ""
+  },
+  "staffman": {
+    "name": "持棍客",
+    "role": "渡口脚夫",
+    "portrait": ""
+  },
+  "opera_child": {
+    "name": "阿圆",
+    "role": "留凳的人",
+    "portrait": ""
+  },
+  "opera_cook": {
+    "name": "罗师傅",
+    "role": "面摊师傅",
+    "portrait": ""
+  },
+  "opera_porter": {
+    "name": "杜大川",
+    "role": "脚夫",
+    "portrait": ""
+  },
+  "opera_silk": {
+    "name": "林绣娘",
+    "role": "绸铺娘子",
+    "portrait": ""
+  },
+  "opera_guard": {
+    "name": "程守安",
+    "role": "巡街人",
+    "portrait": ""
+  },
+  "opera_scholar": {
+    "name": "许文清",
+    "role": "游学书生",
+    "portrait": ""
+  },
+  "opera_flower": {
+    "name": "小芙",
+    "role": "卖花姑娘",
+    "portrait": ""
+  },
+  "he_shouchuan": {
+    "name": "何守川",
+    "role": "行栈掌柜",
+    "portrait": "res://assets/art/shanxia_residents/he_shouchuan.png"
+  },
+  "luo_songnian": {
+    "name": "罗松年",
+    "role": "药材行商",
+    "portrait": "res://assets/art/shanxia_residents/luo_songnian.png"
+  },
+  "liu_zhiheng": {
+    "name": "柳知衡",
+    "role": "祠前抄书人",
+    "portrait": ""
+  },
+  "zhou_xiaoman": {
+    "name": "周小满",
+    "role": "递信少年",
+    "portrait": "res://assets/art/shanxia_residents/zhou_xiaoman.png"
+  },
+  "su_ahe": {
+    "name": "苏阿禾",
+    "role": "药铺学徒",
+    "portrait": "res://assets/art/shanxia_residents/su_ahe.png"
+  },
+  "ding_suxian": {
+    "name": "丁素弦",
+    "role": "织锦坊学徒",
+    "portrait": ""
+  },
+  "meng_chao": {
+    "name": "孟潮",
+    "role": "柳岸船户",
+    "portrait": ""
+  },
+  "xia_song": {
+    "name": "夏松",
+    "role": "竹秤匠",
+    "portrait": ""
+  },
+  "tan_mingsong": {
+    "name": "谭明松",
+    "role": "街市传牌人",
+    "portrait": ""
+  },
+  "zheng_hu": {
+    "name": "郑槐",
+    "role": "做药匣的木匠",
+    "portrait": ""
+  },
+  "wen_bing": {
+    "name": "温冰",
+    "role": "香纸商",
+    "portrait": ""
+  },
+  "xu_zhonghe": {
+    "name": "徐重禾",
+    "role": "替学生裁纸",
+    "portrait": ""
+  },
+  "yang_zhihuan": {
+    "name": "杨执缓",
+    "role": "管砚台的老生",
+    "portrait": ""
+  },
+  "bai_wenyu": {
+    "name": "白汶鱼",
+    "role": "给祖母送花的人",
+    "portrait": ""
+  },
+  "yuan_shan": {
+    "name": "袁颤",
+    "role": "玉局观扫阶人",
+    "portrait": ""
+  },
+  "hua_ziwen": {
+    "name": "华子稳",
+    "role": "小东门抄更牌人",
+    "portrait": ""
+  },
+  "pei_shu": {
+    "name": "裴蔬",
+    "role": "小东门换篓人",
+    "portrait": ""
+  },
+  "chao_qing": {
+    "name": "晁青",
+    "role": "合江亭点灯人",
+    "portrait": ""
+  },
+  "fu_yan": {
+    "name": "傅砚",
+    "role": "画船的人",
+    "portrait": ""
+  },
+  "shao_li": {
+    "name": "邵砾",
+    "role": "大西门石工",
+    "portrait": ""
+  },
+  "qin_rui": {
+    "name": "秦芮",
+    "role": "大西门补漆工",
+    "portrait": ""
+  },
+  "yan_shuying": {
+    "name": "晏疏影",
+    "role": "青羊肆纸衣匠",
+    "portrait": ""
+  },
+  "rong_biao": {
+    "name": "荣标",
+    "role": "青羊肆磨剪人",
+    "portrait": ""
+  },
+  "zhi_ling": {
+    "name": "迟菱",
+    "role": "百花潭理叶人",
+    "portrait": ""
+  },
+  "lu_xiaohuan": {
+    "name": "卢小环",
+    "role": "百花潭调弦人",
+    "portrait": ""
+  },
+  "zheng_manchun": {
+    "name": "郑满春",
+    "role": "祠前看院人",
+    "portrait": ""
+  },
+  "feng_bo": {
+    "name": "冯伯",
+    "role": "桥上过客",
+    "portrait": ""
+  },
+  "luo_qian": {
+    "name": "罗浅",
+    "role": "桥上试灯的染匠",
+    "portrait": ""
+  },
+  "song_zhujin": {
+    "name": "宋竹锦",
+    "role": "富春坊练拍板的人",
+    "portrait": ""
+  },
+  "jiang_wan": {
+    "name": "蒋晚",
+    "role": "富春坊蜜饯摊主",
+    "portrait": ""
+  },
+  "he_zhen": {
+    "name": "何真",
+    "role": "通锦桥补瓦工",
+    "portrait": ""
+  },
+  "chen_lubo": {
+    "name": "陈露柏",
+    "role": "通锦桥看水人",
+    "portrait": ""
+  },
+  "qin_xiaoman": {
+    "name": "秦小满",
+    "role": "到东御街抄旧字的旁听生",
+    "portrait": ""
+  },
+  "sun_wu": {
+    "name": "孙杼",
+    "role": "来东御街修抄案的木工",
+    "portrait": ""
+  },
+  "guo_qilan": {
+    "name": "郭起澜",
+    "role": "替街坊看院门",
+    "portrait": ""
+  },
+  "qiu_ningen": {
+    "name": "邱凝恩",
+    "role": "买粥回家的孩子",
+    "portrait": ""
+  },
+  "hua_xun": {
+    "name": "花荀",
+    "role": "市口卖油灯",
+    "portrait": ""
+  },
+  "nie_hui": {
+    "name": "聂洄",
+    "role": "学划船的年轻人",
+    "portrait": ""
+  },
+  "cheng_tingxi": {
+    "name": "程听溪",
+    "role": "给门房送水",
+    "portrait": ""
+  },
+  "xiang_wanfang": {
+    "name": "向晚芳",
+    "role": "池苑修凳人",
+    "portrait": ""
+  },
+  "tao_kanxi": {
+    "name": "陶勘溪",
+    "role": "墙脚量砖人",
+    "portrait": ""
+  },
+  "wei_lucheng": {
+    "name": "韦露澄",
+    "role": "净因寺护园人",
+    "portrait": ""
+  },
+  "wen_nanbai": {
+    "name": "温南白",
+    "role": "桥头代写送客笺",
+    "portrait": ""
+  },
+  "shi_tinghong": {
+    "name": "释听宏",
+    "role": "昭觉寺录客沙弥",
+    "portrait": ""
+  },
+  "qiao_qingfang": {
+    "name": "乔晴芳",
+    "role": "观前理笺人",
+    "portrait": ""
+  },
+  "ren_suiying": {
+    "name": "任穗影",
+    "role": "浣花溪洗衣人",
+    "portrait": ""
+  },
+  "jing_yitang": {
+    "name": "井一棠",
+    "role": "草堂抄诗人",
+    "portrait": ""
+  },
+  "mao_yin": {
+    "name": "毛隐",
+    "role": "草堂扫席人",
+    "portrait": ""
+  },
+  "yan_wanxi": {
+    "name": "颜晚溪",
+    "role": "沿街理路人",
+    "portrait": ""
+  },
+  "dong_shixin": {
+    "name": "董石辛",
+    "role": "售砖人",
+    "portrait": ""
+  },
+  "bai_zhihe": {
+    "name": "白知禾",
+    "role": "拼砖匠",
+    "portrait": ""
+  },
+  "bai_shuyu": {
+    "name": "白书鱼",
+    "role": "理旧砖的孩子",
+    "portrait": ""
+  },
+  "geng_louming": {
+    "name": "耿漏明",
+    "role": "大东门守门人",
+    "portrait": ""
+  },
+  "he_qiaogu": {
+    "name": "何巧姑",
+    "role": "城门边卖水人",
+    "portrait": ""
+  },
+  "dai_hengbo": {
+    "name": "戴横波",
+    "role": "锦江桥牵缆人",
+    "portrait": ""
+  },
+  "nie_luqin": {
+    "name": "聂芦琴",
+    "role": "编芦浮子人",
+    "portrait": ""
+  },
+  "shen_jianhong": {
+    "name": "沈笺红",
+    "role": "江边试色人",
+    "portrait": ""
+  },
+  "mu_qiong": {
+    "name": "穆琼",
+    "role": "替人校笺的小吏",
+    "portrait": ""
+  },
+  "tan_tonghe": {
+    "name": "谭通河",
+    "role": "渠边管事",
+    "portrait": ""
+  },
+  "ning_baitang": {
+    "name": "宁白棠",
+    "role": "卖陶盏人",
+    "portrait": ""
+  },
+  "luo_qingsheng": {
+    "name": "罗磬生",
+    "role": "石作院核声人",
+    "portrait": ""
+  },
+  "cheng_shiqi": {
+    "name": "程石七",
+    "role": "刻石莲的匠人",
+    "portrait": ""
+  },
+  "yun_huayin": {
+    "name": "云画音",
+    "role": "在西门一带走场的琵琶手",
+    "portrait": ""
+  },
+  "yan_tingyuan": {
+    "name": "晏庭远",
+    "role": "陵外巡径人",
+    "portrait": ""
+  },
+  "yan_henggu": {
+    "name": "阎衡谷",
+    "role": "北门验担人",
+    "portrait": ""
+  },
+  "qiu_xiche": {
+    "name": "邱细车",
+    "role": "北门挑担妇",
+    "portrait": ""
+  },
+  "luo_sangzhi": {
+    "name": "罗桑枝",
+    "role": "蚕市采桑人",
+    "portrait": ""
+  },
+  "fu_xiran": {
+    "name": "傅洗染",
+    "role": "蚕市分篓学徒",
+    "portrait": ""
+  },
+  "du_jiqiu": {
+    "name": "杜霁秋",
+    "role": "抄纸院老纸匠",
+    "portrait": ""
+  },
+  "wu_sufen": {
+    "name": "伍素分",
+    "role": "纸院晾纸人",
+    "portrait": ""
+  },
+  "qiao_hongqian": {
+    "name": "乔红签",
+    "role": "市街交子柜账房",
+    "portrait": ""
+  },
+  "lai_hesheng": {
+    "name": "赖合生",
+    "role": "柜前交割学徒",
+    "portrait": ""
+  },
+  "bao_qiyun": {
+    "name": "鲍七云",
+    "role": "编缆妇",
+    "portrait": ""
+  },
+  "cao_xingci": {
+    "name": "曹行次",
+    "role": "守门递牌人",
+    "portrait": ""
+  },
+  "ke_zhuanshi": {
+    "name": "柯转石",
+    "role": "看笮桥人",
+    "portrait": ""
+  },
+  "he_shuangli": {
+    "name": "何双栗",
+    "role": "背篓脚夫",
+    "portrait": ""
+  },
+  "lu_you": {
+    "name": "陆游",
+    "role": "南宋诗人",
+    "portrait": ""
+  },
+  "huo_mingyu": {
+    "name": "霍明妪",
+    "role": "江渎庙护院人",
+    "portrait": ""
+  },
+  "rong_qiaozhen": {
+    "name": "容巧真",
+    "role": "莲池看水人",
+    "portrait": ""
+  },
+  "xiao_weisheng": {
+    "name": "肖苇生",
+    "role": "修池栅的篾工",
+    "portrait": ""
+  },
+  "meng_yunzhi": {
+    "name": "孟蕴枝",
+    "role": "芳华楼守灯人",
+    "portrait": ""
+  },
+  "jiang_tingmo": {
+    "name": "蒋听墨",
+    "role": "楼下代写行简人",
+    "portrait": ""
+  },
+  "peng_shiyuan": {
+    "name": "彭石缓",
+    "role": "板桥滩掌篙人",
+    "portrait": ""
+  },
+  "shi_manniang": {
+    "name": "施满娘",
+    "role": "滩头理绳人",
+    "portrait": ""
+  },
+  "liu_shouzha": {
+    "name": "柳守闸",
+    "role": "九里堤守渠人",
+    "portrait": ""
+  },
+  "tan_yuchi": {
+    "name": "谭雨池",
+    "role": "万岁池看网人",
+    "portrait": ""
+  },
+  "zhan_yingjing": {
+    "name": "詹映镜",
+    "role": "武担山抄录人",
+    "portrait": ""
+  },
+  "guo_zhenxian": {
+    "name": "郭振先",
+    "role": "市桥量货人",
+    "portrait": ""
+  },
+  "bai_tingsuo": {
+    "name": "白听索",
+    "role": "琴台制琴人",
+    "portrait": ""
+  },
+  "liao_feisha": {
+    "name": "廖飞砂",
+    "role": "解玉溪磨工",
+    "portrait": ""
+  },
+  "wen_suhuan": {
+    "name": "温溯环",
+    "role": "千秋池巡埂人",
+    "portrait": ""
+  },
+  "fan_chengda": {
+    "name": "范成大",
+    "role": "南宋诗人与仕人",
+    "portrait": ""
+  },
+  "pu_jingru": {
+    "name": "蒲净如",
+    "role": "海云寺看池学徒",
+    "portrait": ""
+  },
+  "wei_xiaocen": {
+    "name": "魏小岑",
+    "role": "海云山花匠",
+    "portrait": ""
+  }
+}

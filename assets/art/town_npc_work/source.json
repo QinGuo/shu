@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "status": "agent-selected; user visual acceptance pending",
+  "provider": "Alibaba Cloud Bailian CLI 2.10.1",
+  "model": "qwen-image-3.0",
+  "author": "AI-generated original project character poses; offline matte and integration by Codex",
+  "license": "Project-original generated assets; subject to provider terms, not a third-party open license",
+  "parameters": {
+    "size": "2048x1024",
+    "n": 1,
+    "watermark": false
+  },
+  "submitted_requests": 6,
+  "automatic_retries": 0,
+  "generated_frames": 24,
+  "selected_frames": 23,
+  "notes": [
+    "Cook and porter complete PNGs recovered after local driver interruption; no second request; CLI final exit unknown.",
+    "Flower frame 3 retained for provenance but unused: bouquet not held; flower matte uses 1% to preserve gray-green clothing.",
+    "Raw originals and scene reference are production sources, not runtime resources."
+  ],
+  "tools": {
+    "tools/generate_town_npc_work.py": "da097eb2d55351604aca3511d02de98e4db7dc37fabe9765893c6800e0752370",
+    "tools/package_town_npc_work.py": "9ecc094bcaa1d9fc08d07ae95a511cd01aa8806057911c6bb5ea8d5d086ca68c"
+  },
+  "assets": [
+    {
+      "id": "silk",
+      "original": "assets/art/town_npc_work/originals/silk.png",
+      "original_sha256": "576dbbf6db4c352ccb05cbec76873dd97c8e4705b7aea30834a150c8653f1db3",
+      "prompt": "art/prompts/town-npc-work-v1/silk.txt",
+      "prompt_sha256": "36000cf34d817140360056ca1deb019b9bcbe0b23e1ea19c1136b1061bc00051",
+      "references": {
+        "assets/art/town_npc_painted/silk.png": "b45024a2abafe87e7144499b7dac7388342518e6d9f153368694da0e8fee1b21",
+        "assets/art/town_npc_work/references/chengdu-context.png": "a565aca18b0735dab648972e8e363f525a710d31f7bffefbcc7241a735ce7264"
+      },
+      "cli_exit_code": 0,
+      "artifact_status": "downloaded-and-reviewed",
+      "runtime_sheet": "assets/art/town_npc_work/silk.png",
+      "runtime_sha256": "55c745b04eff35be62555c440b359ddefd362c76bd8a4c7116ad1f42224c1a64"
+    },
+    {
+      "id": "cook",
+      "original": "assets/art/town_npc_work/originals/cook.png",
+      "original_sha256": "8ce9005468178a5a1b008b9e9f5edf404e833e071b9d587ac75741b28844495e",
+      "prompt": "art/prompts/town-npc-work-v1/cook.txt",
+      "prompt_sha256": "1a8762f68b6578620a432d0c87847b8523b035c6dead7937fabaf098a28b9a3a",
+      "references": {
+        "assets/art/town_npc_painted/cook.png": "3a3f421a927421101595b328542f9d5d14fbb091702e6a3f5e1f2699200f8bba",
+        "assets/art/town_npc_work/references/chengdu-context.png": "a565aca18b0735dab648972e8e363f525a710d31f7bffefbcc7241a735ce7264"
+      },
+      "cli_exit_code": null,
+      "artifact_status": "complete-png-recovered-after-local-driver-interruption",
+      "runtime_sheet": "assets/art/town_npc_work/cook.png",
+      "runtime_sha256": "0efa2a2cf26e83e5c7c6482901d7286f3da0f3433cd549f3669c433e811a28c5"
+    },
+    {
+      "id": "herbalist",
+      "original": "assets/art/town_npc_work/originals/herbalist.png",
+      "original_sha256": "492086985f77109d597f4d69a70795772a8821c03da7ec09692806f96c56de90",
+      "prompt": "art/prompts/town-npc-work-v1/herbalist.txt",
+      "prompt_sha256": "bf98ca4f8cefb92c7e72b02b59f75fc6a03ca558d1a1ed7512ac0c48743d394f",
+      "references": {
+        "assets/art/town_npc_painted/herbalist.png": "3ce160e35b338d262bfb151e893791ef1d79e3ebb38eae57bf17911c8cb3f796",
+        "assets/art/town_npc_work/references/chengdu-context.png": "a565aca18b0735dab648972e8e363f525a710d31f7bffefbcc7241a735ce7264"
+      },
+      "cli_exit_code": 0,
+      "artifact_status": "downloaded-and-reviewed",
+      "runtime_sheet": "assets/art/town_npc_work/herbalist.png",
+      "runtime_sha256": "0ddb270129879f5561e3f5a0b906da7b3ba4592a6b5ab917427305446eaa7910"
+    },
+    {
+      "id": "flower",
+      "original": "assets/art/town_npc_work/originals/flower.png",
+      "original_sha256": "1e8b98c9fc1c45dc11f4621f05b41af2c89bc1c087edb005d490dc0dc39bc741",
+      "prompt": "art/prompts/town-npc-work-v1/flower.txt",
+      "prompt_sha256": "1519ffcd5f679fbb132fa2611075717611675d79eace4cb51763fde407a1a250",
+      "references": {
+        "assets/art/town_npc_painted/flower.png": "e9e9220ec819b396f6f82b1864ca89d815bd74bdf03072724d7eb0de269d5661",
+        "assets/art/town_npc_work/references/chengdu-context.png": "a565aca18b0735dab648972e8e363f525a710d31f7bffefbcc7241a735ce7264"
+      },
+      "cli_exit_code": 0,
+      "artifact_status": "downloaded-and-reviewed",
+      "runtime_sheet": "assets/art/town_npc_work/flower.png",
+      "runtime_sha256": "d9a4d8cf71b3ce9d682ed7b95670776706fa5a09e610537fbfc45b955aa2394c"
+    },
+    {
+      "id": "scholar",
+      "original": "assets/art/town_npc_work/originals/scholar.png",
+      "original_sha256": "17adc5c1e056cb8b7d5c7b653f2b19acc44e59115400e61576cf51b0c32ef4f4",
+      "prompt": "art/prompts/town-npc-work-v1/scholar.txt",
+      "prompt_sha256": "bffac32a5ea457df97485d2bfd105889fe60a23f92cdf06b4dc0656e960d0ea9",
+      "references": {
+        "assets/art/town_npc_painted/scholar.png": "3e5b253b547da9e9323393423a684a70344c72b55c7c36283cdbd6edd3c61b0c",
+        "assets/art/town_npc_work/references/chengdu-context.png": "a565aca18b0735dab648972e8e363f525a710d31f7bffefbcc7241a735ce7264"
+      },
+      "cli_exit_code": 0,
+      "artifact_status": "downloaded-and-reviewed",
+      "runtime_sheet": "assets/art/town_npc_work/scholar.png",
+      "runtime_sha256": "c639d7419e005953f219553328061ca155ae3298889a228d072578f09b1daf20"
+    },
+    {
+      "id": "porter",
+      "original": "assets/art/town_npc_work/originals/porter.png",
+      "original_sha256": "98715a4be099a4830bc73648c72dbed41fe461f44a7cc405cee860aa2a7309d1",
+      "prompt": "art/prompts/town-npc-work-v1/porter.txt",
+      "prompt_sha256": "f2abc73dea0117b7e4e1302a09478c4de94171d1413f5ef18f0d6b809d5bc734",
+      "references": {
+        "assets/art/town_npc_painted/porter.png": "2f0e8e2cdb98b93276cda9b2fa67aaf6b5db26de285e07ba35fe1660ad6f098c",
+        "assets/art/town_npc_work/references/chengdu-context.png": "a565aca18b0735dab648972e8e363f525a710d31f7bffefbcc7241a735ce7264"
+      },
+      "cli_exit_code": null,
+      "artifact_status": "complete-png-recovered-after-local-driver-interruption",
+      "runtime_sheet": "assets/art/town_npc_work/porter.png",
+      "runtime_sha256": "9765b0afef143db1242bcddb0d29453bc88a1b55f69b3392d3f140177210df9d"
+    }
+  ]
+}

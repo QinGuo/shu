@@ -1,10 +1,10 @@
 # Tingyu Corridor — Second Adopter：Environment v1
 
-客户端日期 2026-10-06；本机候选 `0.1.10-tingyu-environment-local`。初始制作授权仅独立 worktree、实现、本地验证；后续 GitHub 交付授权见文末。表现认可与源码合并分别记录。
+客户端日期 2026-10-06；本机候选 `0.1.10-tingyu-environment-local`。初始制作授权仅独立 worktree、实现、本地验证；后续 远端仓库 交付授权见文末。表现认可与源码合并分别记录。
 
 ## 起点与保全
 
-原 checkout `/Users/guoq/Developer/shu` 为 `main` / `7f34a5347e60c87fb982df1fb3d488a41d4d4f40`；tracked 干净、暂存区空、无非忽略 untracked。重新 fetch 后 origin/main 相同。从最新 origin/main 创建 `/Users/guoq/.codex/worktrees/tingyu-environment-v1/shu`，分支 `codex/tingyu-environment-v1`；保留原 `.local`／缓存／日志／截图／试玩包／安全快照，不做 clean/reset。原文件大小／mtime 与 safety SHA256 对照保存在本轮 `.local/qa/tingyu-environment-v1`。
+原 checkout `/Users/guoq/Developer/shu` 为 `main` / `7f34a5347e60c87fb982df1fb3d488a41d4d4f40`；tracked 干净、暂存区空、无非忽略 untracked。重新 fetch 后 main baseline 相同。从最新 main baseline 创建 `/Users/guoq/.codex/worktrees/tingyu-environment-v1/shu`，分支 `codex/tingyu-environment-v1`；保留原 `.local`／缓存／日志／截图／试玩包／安全快照，不做 clean/reset。原文件大小／mtime 与 safety SHA256 对照保存在本轮 `.local/qa/tingyu-environment-v1`。
 
 ## 本切片
 
@@ -50,6 +50,6 @@
 下一验收点：用户判断时辰氛围、天气差异、平滑过渡与克制动态是否自然，并确认师徒和 UI 的可读性。先修此切片，再讨论下一 adopter 范围；不提前抽取共用 addon。
 
 
-## GitHub 交付授权（2026-10-06）
+## 远端仓库 交付授权（2026-10-06）
 
-用户随后明确要求「创建 PR and merge」，授权将本轮17文件切片 commit/push、创建针对main的PR并合并。此授权接替制作阶段的不提交／推送／PR／merge限制；本轮不部署。最新fetch后的origin/main仍为7f34a53，已验证候选源码哈希全部一致；本次仅追加授权记录，没有新的runtime变更。PR/merge结果以GitHub状态与合并提交为准，原checkout继续保留，不据此更新其local main或改写本机产物。未收到新的具体视觉反馈，不把归档合并自动写成参数已获永久批准。
+用户随后明确要求「创建 PR and merge」，授权将本轮17文件切片 commit/push、创建针对main的PR并合并。此授权接替制作阶段的不提交／推送／PR／merge限制；本轮不部署。最新fetch后的主分支基线仍为7f34a53，已验证候选源码哈希全部一致；本次仅追加授权记录，没有新的runtime变更。PR/merge结果以源码归档状态与合并提交为准，原checkout继续保留，不据此更新其local main或改写本机产物。未收到新的具体视觉反馈，不把归档合并自动写成参数已获永久批准。

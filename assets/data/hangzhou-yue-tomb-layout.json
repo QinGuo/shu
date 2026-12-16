@@ -1,0 +1,165 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      842
+    ],
+    [
+      196,
+      838
+    ],
+    [
+      353,
+      856
+    ],
+    [
+      621,
+      845
+    ],
+    [
+      873,
+      843
+    ],
+    [
+      1124,
+      827
+    ],
+    [
+      1285,
+      806
+    ],
+    [
+      1378,
+      770
+    ],
+    [
+      1450,
+      772
+    ],
+    [
+      1510,
+      804
+    ],
+    [
+      1510,
+      980
+    ],
+    [
+      24,
+      980
+    ]
+  ],
+  "spawn": [
+    474,
+    910
+  ],
+  "entries": {
+    "from_xiling": [
+      1361,
+      913
+    ],
+    "from_lotus": [
+      162,
+      907
+    ],
+    "from_yellow": [
+      1310,
+      830
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "lotus",
+      "label": "南接曲院的石路",
+      "point": [
+        88,
+        911
+      ],
+      "activity": "yue_tomb_to_lotus_yard"
+    },
+    {
+      "id": "paper",
+      "label": "低台上的护纸",
+      "point": [
+        516,
+        882
+      ],
+      "activity": "yue_tomb_paper"
+    },
+    {
+      "id": "case",
+      "label": "装纸的木匣",
+      "point": [
+        794,
+        870
+      ],
+      "activity": "yue_tomb_case"
+    },
+    {
+      "id": "hill",
+      "label": "栖霞岭上的石阶",
+      "point": [
+        1401,
+        803
+      ],
+      "activity": "yue_tomb_to_yellow_dragon"
+    },
+    {
+      "id": "xiling",
+      "label": "回西泠桥的岸路",
+      "point": [
+        1440,
+        937
+      ],
+      "activity": "yue_tomb_to_xiling"
+    }
+  ],
+  "residents": {
+    "seed": 10831,
+    "depth": [
+      739,
+      86,
+      974,
+      137
+    ],
+    "destinations": {
+      "pei_yanqi": [
+        [
+          394,
+          905
+        ],
+        [
+          756,
+          902
+        ],
+        [
+          925,
+          896
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "pei_yanqi",
+        "atlas": "res://assets/art/hangzhou_west_hills/pei-yanqi.png",
+        "home": [
+          642,
+          907
+        ],
+        "facing": "down",
+        "areas": [
+          "pei_yanqi"
+        ],
+        "speed": 0.84,
+        "height": 1.0,
+        "tint": "#fff7e9",
+        "delay": 2.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "chengdu_market": {
+    "seed": 2017,
+    "depth": [
+      508,
+      54,
+      946,
+      103
+    ],
+    "destinations": {
+      "opera_flower_work": [
+        [
+          506,
+          367
+        ],
+        [
+          539,
+          367
+        ],
+        [
+          547,
+          401
+        ],
+        [
+          502,
+          427
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "opera_flower",
+        "art": "flower",
+        "home": [
+          522,
+          387
+        ],
+        "areas": [
+          "opera_flower_work"
+        ],
+        "return_home": true,
+        "delay": 2.1,
+        "speed": 0.98,
+        "height": 0.91,
+        "facing": "left",
+        "tint": "#f4e9db",
+        "work": "flower"
+      }
+    ]
+  },
+  "chengdu_inner": {
+    "seed": 2088,
+    "depth": [
+      508,
+      54,
+      946,
+      103
+    ],
+    "destinations": {
+      "opera_guard_work": [
+        [
+          504,
+          412
+        ],
+        [
+          566,
+          390
+        ],
+        [
+          610,
+          402
+        ],
+        [
+          594,
+          449
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "opera_guard",
+        "art": "guard",
+        "home": [
+          566,
+          409
+        ],
+        "areas": [
+          "opera_guard_work"
+        ],
+        "return_home": true,
+        "delay": 2.33,
+        "speed": 1.02,
+        "height": 1.12,
+        "facing": "left",
+        "tint": "#f4e9db"
+      }
+    ]
+  },
+  "chengdu_garden": {
+    "seed": 2159,
+    "depth": [
+      508,
+      54,
+      946,
+      103
+    ],
+    "destinations": {
+      "opera_child_work": [
+        [
+          372,
+          351
+        ],
+        [
+          401,
+          397
+        ],
+        [
+          445,
+          392
+        ],
+        [
+          479,
+          363
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "opera_child",
+        "art": "child",
+        "home": [
+          421,
+          359
+        ],
+        "areas": [
+          "opera_child_work"
+        ],
+        "return_home": true,
+        "delay": 2.56,
+        "speed": 1.04,
+        "height": 0.79,
+        "facing": "left",
+        "tint": "#f4e9db"
+      }
+    ]
+  },
+  "chengdu_academy": {
+    "seed": 2230,
+    "depth": [
+      508,
+      54,
+      946,
+      103
+    ],
+    "destinations": {
+      "opera_scholar_work": [
+        [
+          354,
+          348
+        ],
+        [
+          399,
+          354
+        ],
+        [
+          428,
+          388
+        ],
+        [
+          382,
+          423
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "opera_scholar",
+        "art": "scholar",
+        "home": [
+          396,
+          375
+        ],
+        "areas": [
+          "opera_scholar_work"
+        ],
+        "return_home": true,
+        "delay": 2.79,
+        "speed": 0.81,
+        "height": 1.12,
+        "facing": "left",
+        "tint": "#f4e9db",
+        "work": "scholar"
+      }
+    ]
+  },
+  "chengdu_willow": {
+    "seed": 2301,
+    "depth": [
+      508,
+      54,
+      946,
+      103
+    ],
+    "destinations": {
+      "opera_porter_work": [
+        [
+          396,
+          352
+        ],
+        [
+          417,
+          379
+        ],
+        [
+          472,
+          384
+        ],
+        [
+          506,
+          365
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "opera_porter",
+        "art": "porter",
+        "home": [
+          450,
+          356
+        ],
+        "areas": [
+          "opera_porter_work"
+        ],
+        "return_home": true,
+        "delay": 3.02,
+        "speed": 0.93,
+        "height": 1.09,
+        "facing": "down",
+        "tint": "#f4e9db",
+        "work": "porter"
+      }
+    ]
+  },
+  "chengdu_brocade": {
+    "seed": 2372,
+    "depth": [
+      508,
+      54,
+      946,
+      103
+    ],
+    "destinations": {
+      "opera_silk_work": [
+        [
+          325,
+          341
+        ],
+        [
+          350,
+          354
+        ],
+        [
+          395,
+          386
+        ],
+        [
+          418,
+          407
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "opera_silk",
+        "art": "silk",
+        "home": [
+          356,
+          363
+        ],
+        "areas": [
+          "opera_silk_work"
+        ],
+        "return_home": true,
+        "delay": 3.25,
+        "speed": 0.96,
+        "height": 0.98,
+        "facing": "right",
+        "tint": "#f4e9db",
+        "work": "silk"
+      }
+    ]
+  }
+}

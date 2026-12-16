@@ -1,0 +1,348 @@
+{
+  "scene": {
+    "hangzhou_gushan": {
+      "label": "临安 · 孤山",
+      "description": "暮色贴着湖面。石岸一头可以望桥，一头有棵老梅。",
+      "background": "res://assets/art/hangzhou_gushan/autumn-dusk.webp",
+      "accent": "#496760",
+      "present": [
+        "player_yanqiu",
+        "jian_qinglu",
+        "jiangkui",
+        "sang_zhaomei",
+        "zhu_zhiqiu"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "gushan_watch_bridge": {
+      "label": "望石桥",
+      "description": "站在石岸上，隔湖望一望石桥。",
+      "result": "石桥拱得很低，桥洞里还留着一点晚光。砚秋记下桥和树的位置，回到梅下便能把远桥也画进去。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "gushan_bridge_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "gushan_look_plum": {
+      "label": "题梅影",
+      "description": "在老梅下试两种构图，选一幅落款入手札。",
+      "result": "你在老梅下展纸，想起林和靖的诗。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "gushan_plum_album"
+    },
+    "gushan_album_plum": {
+      "label": "梅枝近景",
+      "description": "只取眼前梅枝和水影。",
+      "result": "《梅枝近景》已收入手札。你把岸边疏枝压低，让几笔淡墨落进湖水。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "gushan_album_ready": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "gushan_album_bridge": {
+      "label": "远桥入卷",
+      "description": "把望桥处记下的石拱和梅枝收入同一页。",
+      "result": "《远桥入卷》已收入手札。近处半枝梅探出画角，眼光越过留白，才见远岸的石拱。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "gushan_bridge_seen": true
+        }
+      },
+      "set_flags": {
+        "gushan_album_ready": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "gushan_walk_duanqiao": {
+      "label": "沿白堤回断桥",
+      "description": "沿白堤从孤山走回断桥。",
+      "result": "沿白堤从孤山走回断桥。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_duanqiao",
+      "target_entry": "baidi"
+    },
+    "gushan_walk_baidi": {
+      "label": "从孤山走上白堤",
+      "description": "沿路到了白堤。",
+      "result": "沿路到了白堤。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_baidi",
+      "target_entry": "from_gushan"
+    },
+    "gushan_walk_autumn_moon": {
+      "label": "沿湖回平湖秋月",
+      "description": "沿路到了平湖秋月。",
+      "result": "沿路到了平湖秋月。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_autumn_moon",
+      "target_entry": "from_gushan"
+    },
+    "gushan_walk_xiling": {
+      "label": "走西岸路去西泠桥",
+      "description": "沿路到了西泠桥。",
+      "result": "沿路到了西泠桥。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_xiling",
+      "target_entry": "from_gushan"
+    },
+    "gushan_qinglu_steps": {
+      "label": "到孤山临湖的高阶看背风处",
+      "description": "低石阶湿了两级。高阶在大石后头，浪只打湿最前一道沿，干鞋往岸巷还有一段。",
+      "result": "低石阶湿了两级。高阶在大石后头，浪只打湿最前一道沿，干鞋往岸巷还有一段。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_qinglu_box_seen": true,
+          "gushan_qinglu_steps_seen": false
+        }
+      },
+      "set_flags": {
+        "gushan_qinglu_steps_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "linan_qinglu_read_sail": {
+      "label": "去孤山看补写的背风渡牌",
+      "description": "高阶渡牌补了背风二字。匣中药包全干，客人已走完最后一段。",
+      "result": "高阶渡牌补了背风二字。匣中药包全干，客人已走完最后一段。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_qinglu_done": true,
+          "linan_qinglu_first": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "gushan_to_ruan_islet": {
+      "label": "从北泊搭船去菱洲",
+      "description": "船靠到阮墩环碧。",
+      "result": "船靠到阮墩环碧。",
+      "scenes": [
+        "hangzhou_gushan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_ruan_islet",
+      "target_entry": "from_gushan"
+    }
+  },
+  "initial_flags": {
+    "gushan_bridge_seen": false,
+    "gushan_album_ready": false,
+    "gushan_qinglu_steps_seen": false
+  },
+  "events": {
+    "gushan_plum_album": {
+      "title": "孤山题梅",
+      "start": "frame",
+      "nodes": {
+        "frame": {
+          "type": "choice",
+          "speaker": "player_yanqiu",
+          "text": "疏影横斜水清浅，暗香浮动月黄昏。",
+          "options": [
+            {
+              "id": "plum",
+              "label": "梅枝近景",
+              "action": "gushan_album_plum",
+              "next": "collect",
+              "conditions": {}
+            },
+            {
+              "id": "bridge",
+              "label": "远桥入卷",
+              "action": "gushan_album_bridge",
+              "next": "collect",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先收起",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "collect": {
+          "type": "end",
+          "text": "你压住纸角，盖下小印。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "你把纸收回袖中。"
+        }
+      }
+    }
+  },
+  "resident_profiles": {
+    "jian_qinglu": {
+      "name": "简晴芦",
+      "role": "渡船船家",
+      "background": "练划时常让姐姐在岸上捡飘走的篙。现在想独自做完一季渡运，留给家里的每张船单都按方向折。",
+      "opening_line": "这边是孤山，那边是苏堤。你先看见哪一处柳色？"
+    },
+    "jiangkui": {
+      "name": "姜夔",
+      "role": "白石道人、词人与音乐家",
+      "background": "游戏写他从湖上桨声听出两个不同的停顿。",
+      "opening_line": "划得匀是船家的本事。空出来的一拍，是湖上来的。"
+    },
+    "sang_zhaomei": {
+      "name": "桑照梅",
+      "role": "梅圃护园人",
+      "background": "祖母教她认梅先看枝皮。园里一棵老梅今年开得少，她更在意有没有人又掰了新枝。",
+      "opening_line": "来年还有花的，你看这儿。手别掰，让芽留在树上。"
+    },
+    "zhu_zhiqiu": {
+      "name": "朱知秋",
+      "role": "候船的湖景画工",
+      "background": "从纸铺赊来三张纸，画头两张总舍不得留白。第三张他准备先画水，失败也照样把纸交回去。",
+      "opening_line": "画少了还想添的时候，能不能先等一会儿？我前两张就没有等。"
+    }
+  },
+  "characters": {
+    "jiangkui": {
+      "name": "姜夔",
+      "role": "白石道人、词人与音乐家",
+      "portrait": ""
+    },
+    "sang_zhaomei": {
+      "name": "桑照梅",
+      "role": "梅圃护园人",
+      "portrait": ""
+    },
+    "zhu_zhiqiu": {
+      "name": "朱知秋",
+      "role": "候船的湖景画工",
+      "portrait": ""
+    }
+  }
+}

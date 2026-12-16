@@ -60,7 +60,7 @@ var _battle_audio_enabled := true
 
 
 func _create_session(pack: Dictionary) -> RefCounted:
-	if pack.get("id") != CHAPTER_PACK:
+	if not _is_chapter_pack(pack):
 		return super._create_session(pack)
 	var session := EscortSession.new()
 	session.swordbook_training = _swordbook

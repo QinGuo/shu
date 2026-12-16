@@ -4,6 +4,10 @@ extends "res://addons/cultivation_mode/town_walker.gd"
 const Painting := preload("res://assets/art/town_painted_street/painted-street.png")
 const PlayerSheet := preload("res://assets/art/shanxia_hd2d/player-walk.svg")
 const SellerSheet := preload("res://assets/art/shanxia_hd2d/tea-seller-walk.svg")
+const JIANG_LOCO_TEX := preload("res://assets/art/chapter1_cast/jiang_locomotion.webp")
+const JIANG_IDLE_TEX := preload("res://assets/art/chapter1_cast/jiang_idle_unified.webp")
+const JIANG_DORSAL_LOCO_TEX := preload("res://assets/art/chapter1_cast/jiang_dorsal_locomotion.webp")
+const JIANG_DORSAL_IDLE_TEX := preload("res://assets/art/chapter1_cast/jiang_dorsal_idle.webp")
 const SOURCE := "res://assets/art/town_painted_street/source.json"
 const FRAME := Vector2(1280, 720)
 const ORIGIN := Vector2(640, 400)
@@ -25,6 +29,7 @@ var _targets: Array[Dictionary] = []
 var _label_style := StyleBoxFlat.new()
 var _active_label_style := StyleBoxFlat.new()
 var _actor_tint := Color.WHITE
+var _loco_face_left := false
 
 
 func setup(host: RefCounted, map_id: String, map: Dictionary, font: Font, enabled: bool) -> void:
@@ -187,10 +192,45 @@ func _draw_backdrop() -> void:
 
 
 func _draw_player() -> void:
+	if JIANG_LOCO_TEX != null:
+		_draw_player_locomotion()
+		return
 	var row := DIRECTIONS.find(facing)
 	var step := int(walk_distance / 16.0) % 4 if not route.is_empty() else 0
 	_draw_person(PlayerSheet, _person_rect(player_position, 1.50, PlayerSheet, true),
 		_project(player_position), true, row, step)
+
+
+## Unified ~3.0-head 6-frame Walk billboard (same sheet as Century Park & HD-2D battles).
+func _draw_player_locomotion() -> void:
+	if facing == "left":
+		_loco_face_left = true
+	elif facing == "right":
+		_loco_face_left = false
+	var feet := _project(player_position)
+	var body_h := feet.y - _project(player_position, 1.50).y
+	var moving := not route.is_empty()
+	var is_dorsal := (facing == "up")
+	# Dual ground shadow: soft angled sun-cast projection + dark boot-sole contact AO.
+	draw_set_transform(_map_offset() + (feet + Vector2(14.0, -4.0)) * _map_scale(), -0.18, Vector2(1.15, 0.24) * _map_scale())
+	draw_circle(Vector2.ZERO, body_h * 0.25, Color(0.14, 0.12, 0.09, 0.18), true, -1.0, true)
+	draw_set_transform(_map_offset() + feet * _map_scale(), 0, Vector2(1.0, 0.30) * _map_scale())
+	draw_circle(Vector2(2, 1), body_h * 0.28, Color(0.18, 0.15, 0.10, 0.40), true, -1.0, true)
+	var sx := -1.0 if _loco_face_left else 1.0
+	draw_set_transform(_map_offset() + feet * _map_scale(), 0, Vector2(sx, 1.0) * _map_scale())
+	var sheet_tex: Texture2D = JIANG_DORSAL_LOCO_TEX if (is_dorsal and JIANG_DORSAL_LOCO_TEX != null) else JIANG_LOCO_TEX
+	var idle_tex: Texture2D = JIANG_DORSAL_IDLE_TEX if (is_dorsal and JIANG_DORSAL_IDLE_TEX != null) else JIANG_IDLE_TEX
+	if moving or idle_tex == null:
+		var px := body_h / 236.0
+		var step := int(walk_distance / 14.0) % 6 if moving else 0
+		var cell := Rect2(-128.0 * px, -276.0 * px, 256.0 * px, 288.0 * px)
+		draw_texture_rect_region(sheet_tex, cell, Rect2(step * 256, 0, 256, 288), _actor_tint)
+	else:
+		var ih := float(idle_tex.get_height())
+		var iw := float(idle_tex.get_width())
+		var ipx := body_h / maxf(ih, 1.0)
+		draw_texture_rect(idle_tex, Rect2(-iw * 0.5 * ipx, -ih * ipx, iw * ipx, ih * ipx), false, _actor_tint)
+	draw_set_transform(_map_offset(), 0, Vector2.ONE * _map_scale())
 
 
 func _draw_person(texture: Texture2D, body: Rect2, feet: Vector2, sheet: bool, row: int = 0, step: int = 0) -> void:

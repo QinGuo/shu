@@ -1,0 +1,158 @@
+{
+  "scene": {
+    "hangzhou_wansong": {
+      "label": "万松岭 · 松下书塾",
+      "description": "报恩寺一带的宋式山径和小书塾。颜松课摊开练字纸，周命溪沿松径送纸。",
+      "background": "res://assets/art/hangzhou_south_banks/wansong.webp",
+      "accent": "#626b56",
+      "present": [
+        "player_yanqiu",
+        "yan_songke",
+        "zhou_mingxi"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "wansong_to_nanping_bell": {
+      "label": "走西岭回钟院",
+      "description": "沿路到了净慈钟院。",
+      "result": "沿路到了净慈钟院。",
+      "scenes": [
+        "hangzhou_wansong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_nanping_bell",
+      "target_entry": "from_wansong"
+    },
+    "wansong_to_fenghuang": {
+      "label": "顺松路登凤凰山",
+      "description": "沿路到了凤凰山外岭。",
+      "result": "沿路到了凤凰山外岭。",
+      "scenes": [
+        "hangzhou_wansong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_fenghuang",
+      "target_entry": "from_wansong"
+    },
+    "wansong_to_wushan": {
+      "label": "沿岭回吴山",
+      "description": "沿路到了吴山天风。",
+      "result": "沿路到了吴山天风。",
+      "scenes": [
+        "hangzhou_wansong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_wushan",
+      "target_entry": "from_wansong"
+    },
+    "wansong_sheets": {
+      "label": "帮颜松课对两张习字纸",
+      "description": "一张先落干笔，另一张在最后一笔下压过旧墨。颜松课对着光照了照，认出多抄的那一笔是替练习刚起步的人留下的。",
+      "result": "一张先落干笔，另一张在最后一笔下压过旧墨。颜松课对着光照了照，认出多抄的那一笔是替练习刚起步的人留下的。",
+      "scenes": [
+        "hangzhou_wansong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "wansong_sheets_seen": false
+        }
+      },
+      "set_flags": {
+        "wansong_sheets_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "wansong_path": {
+      "label": "随周命溪看松针里的脚印",
+      "description": "松针只向坡下倒了一排。周命溪顺着这行脚印找回漏送的一户，把练字纸从方包里分出一张来。",
+      "result": "松针只向坡下倒了一排。周命溪顺着这行脚印找回漏送的一户，把练字纸从方包里分出一张来。",
+      "scenes": [
+        "hangzhou_wansong"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "wansong_sheets_seen": true,
+          "wansong_path_seen": false
+        }
+      },
+      "set_flags": {
+        "wansong_path_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "wansong_sheets_seen": false,
+    "wansong_path_seen": false
+  },
+  "characters": {
+    "yan_songke": {
+      "name": "颜松课",
+      "role": "万松岭授读人",
+      "portrait": ""
+    },
+    "zhou_mingxi": {
+      "name": "周命溪",
+      "role": "送纸的塾生",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "yan_songke": {
+      "name": "颜松课",
+      "role": "万松岭授读人",
+      "background": "借住岭上曾和学生一道抬过水，因此把抬水和读书同记在学簿里。",
+      "opening_line": "抄对一个字，有时该问原来想写哪个。"
+    },
+    "zhou_mingxi": {
+      "name": "周命溪",
+      "role": "送纸的塾生",
+      "background": "家里轮到他到井边取水时便赶不上头堂，先生准他背一段书来换下一页纸。",
+      "opening_line": "先生让我亲手把纸交给那户。送完我还赶得上末堂。"
+    }
+  }
+}

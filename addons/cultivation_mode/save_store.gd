@@ -35,6 +35,23 @@ func save_session(session: RefCounted) -> Dictionary:
 	if bytes.to_utf8_buffer().size() > MAX_BYTES:
 		return _fail("存档超过当前版本的容量限制；原存档保留。")
 	var target: String = _slot_path(pack, index)
+	if OS.has_feature("web"):
+		# Web MEMFS->IDBFS sync runs asynchronously on FileAccess.close(); creating and
+		# immediately renaming a transient .pending file causes ENOENT during IDBFS.reconcile().
+		# Rotating between two checkpoint slots already keeps the newest valid checkpoint intact.
+		var web_file: FileAccess = FileAccess.open(target, FileAccess.WRITE)
+		if web_file == null:
+			return _fail("存档无法写入；原存档保留。")
+		web_file.store_string(bytes)
+		web_file.flush()
+		var web_written: bool = web_file.get_error() == OK and web_file.get_position() == bytes.to_utf8_buffer().size()
+		web_file.close()
+		if not web_written:
+			return _fail("写入未完成；原存档保留。")
+		var web_final: Dictionary = _read(target)
+		if not web_final.ok or web_final.generation != generation or not _matches(web_final, pack):
+			return _fail("存档发布校验失败；可尝试恢复前一存档。")
+		return {"ok": true, "generation": generation, "message": "已保存至本机 · 第 " + str(generation) + " 次存档", "persistent": OS.is_userfs_persistent()}
 	var pending: String = target + ".pending"
 	var file: FileAccess = FileAccess.open(pending, FileAccess.WRITE)
 	if file == null:
@@ -79,7 +96,11 @@ func load_session(session: RefCounted) -> Dictionary:
 			had_problem = true
 			problem = "存档与当前内容版本不兼容，请新开一局。"
 			continue
-		var result: Dictionary = session.restore(item.payload.state)
+		var result: Dictionary
+		if session.has_method("restore_checkpoint"):
+			result = session.restore_checkpoint(item.payload.state, item.payload.content_version)
+		else:
+			result = session.restore(item.payload.state)
 		if not result.ok:
 			had_problem = true
 			problem = "存档状态无效：" + str(result.get("reason", "未知原因"))
@@ -147,7 +168,12 @@ func _read(path: String) -> Dictionary:
 	return {"ok": true, "exists": true, "generation": int(data.generation), "payload": payload}
 
 func _matches(item: Dictionary, pack: Dictionary) -> bool:
-	return item.payload.game_id == pack.id and item.payload.content_version == pack.version and item.payload.content_fingerprint == pack._fingerprint
+	if item.payload.game_id != pack.id:
+		return false
+	if item.payload.content_version == pack.version and item.payload.content_fingerprint == pack._fingerprint:
+		return true
+	# A content revision can explicitly approve an older fingerprint at the same version.
+	return item.payload.content_fingerprint in pack.get("previous_checkpoints", {}).get(item.payload.content_version, [])
 
 func _safe_identity(pack: Dictionary) -> bool:
 	var regex: RegEx = RegEx.new()

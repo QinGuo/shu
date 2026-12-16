@@ -1,0 +1,244 @@
+{
+  "scene": {
+    "hangzhou_baidi": {
+      "label": "临安 · 白堤",
+      "description": "白堤两端通断桥和孤山。姚荻青把浅篮搁在水边，等着试它的旧孔。",
+      "background": "res://assets/art/hangzhou_east_shore/baidi.webp",
+      "accent": "#657666",
+      "present": [
+        "player_yanqiu",
+        "yao_diqing"
+      ],
+      "actors": []
+    }
+  },
+  "initial_flags": {
+    "baidi_observed": false,
+    "baidi_story_done": false
+  },
+  "activities": {
+    "baidi_to_east": {
+      "label": "沿白堤去断桥",
+      "description": "沿路到了断桥。",
+      "result": "沿路到了断桥。",
+      "scenes": [
+        "hangzhou_baidi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_duanqiao",
+      "target_entry": "baidi"
+    },
+    "baidi_to_west": {
+      "label": "沿白堤去孤山",
+      "description": "沿路到了孤山。",
+      "result": "沿路到了孤山。",
+      "scenes": [
+        "hangzhou_baidi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_gushan",
+      "target_entry": "baidi"
+    },
+    "baidi_observe": {
+      "label": "看看裂柳篮",
+      "description": "篮底旧孔疏水，裂口却压在干柳梢最脆的一折。新淋上水时，两道地方看起来几乎一样。",
+      "result": "篮底旧孔疏水，裂口却压在干柳梢最脆的一折。新淋上水时，两道地方看起来几乎一样。",
+      "scenes": [
+        "hangzhou_baidi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "baidi_observed": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "baidi_talk": {
+      "label": "请教姚荻青",
+      "description": "姚荻青停下来交谈。",
+      "result": "姚荻青停下来交谈。",
+      "scenes": [
+        "hangzhou_baidi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "baidi_observed": true,
+          "baidi_story_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "baidi_story"
+    },
+    "baidi_choose_mend": {
+      "label": "沿旧孔补一道边",
+      "description": "补边绕过了旧孔。姚荻青把篮扣进浅水，抬上石头时，两道水从原孔落回湖里。",
+      "result": "补边绕过了旧孔。姚荻青把篮扣进浅水，抬上石头时，两道水从原孔落回湖里。",
+      "scenes": [
+        "hangzhou_baidi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "baidi_observed": true,
+          "baidi_story_done": false
+        }
+      },
+      "set_flags": {
+        "baidi_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "baidi_choose_weave": {
+      "label": "用晒好的柳换新篮",
+      "description": "新的柳篮可浮在浅水里，旧篮顺堤带回给姐姐。姐姐拆下那一折裂柳，留到来年做手样。",
+      "result": "新的柳篮可浮在浅水里，旧篮顺堤带回给姐姐。姐姐拆下那一折裂柳，留到来年做手样。",
+      "scenes": [
+        "hangzhou_baidi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "baidi_observed": true,
+          "baidi_story_done": false
+        }
+      },
+      "set_flags": {
+        "baidi_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "baidi_to_autumn_moon": {
+      "label": "沿白堤去平湖秋月",
+      "description": "沿路到了平湖秋月。",
+      "result": "沿路到了平湖秋月。",
+      "scenes": [
+        "hangzhou_baidi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_autumn_moon",
+      "target_entry": "from_baidi"
+    }
+  },
+  "resident_profiles": {
+    "yao_diqing": {
+      "name": "姚荻青",
+      "role": "北岸编柳人",
+      "background": "姐姐在孤山下收晒过的柳条，她在北岸编浅篮。每年落叶后两人都沿白堤走一趟，把下水就散的旧篮带回去重编。",
+      "opening_line": "从桥上看，白堤的柳子挨在一处。走近就知道，每棵树中间还留着湖。"
+    }
+  },
+  "events": {
+    "baidi_story": {
+      "title": "姚荻青 · 柳篮留孔",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "yao_diqing",
+          "text": "我和姐姐年年过堤，这只篮跟了一路。今日扣到浅水里，才见它比新篮多喝了半口水。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "yao_diqing",
+          "text": "旧孔是她留的，抬篮时能从这里把水放掉。该接的是旁边干裂的柳梢。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "yao_diqing",
+          "text": "姐姐还在孤山。我补住这道裂口去见她，或另编一只，让旧篮回屋里歇着？",
+          "options": [
+            {
+              "id": "mend",
+              "label": "沿旧孔补一道边",
+              "action": "baidi_choose_mend",
+              "next": "mend",
+              "conditions": {}
+            },
+            {
+              "id": "weave",
+              "label": "用晒好的柳换新篮",
+              "action": "baidi_choose_weave",
+              "next": "weave",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先去走走",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "mend": {
+          "type": "end",
+          "text": "姚荻青说：「这孔仍留着。姐姐见我多会了一扣，大概就先问明年几时来。」"
+        },
+        "weave": {
+          "type": "end",
+          "text": "姚荻青说：「今春先试新的。姐姐那口诀，我得连旧篮一道带回去问她。」"
+        },
+        "leave": {
+          "type": "end",
+          "text": "先把两只都搁在干石上。走一段再回来也来得及。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "scene": {
+    "hangzhou_liangzhu": {
+      "label": "余杭 · 良渚古城遗址",
+      "description": "沿浅泽的土路走到棚前，可以看土台与水泽，也能翻看一件石制仿琮。",
+      "background": "res://assets/art/hangzhou_liangzhu/earth-terrace.webp",
+      "accent": "#726748",
+      "present": [
+        "player_yanqiu",
+        "lu_qinghe",
+        "tu_shuhui"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "lu_qinghe": {
+      "name": "陆青禾",
+      "role": "北郊陶工",
+      "portrait": ""
+    },
+    "tu_shuhui": {
+      "name": "涂疏灰",
+      "role": "北郊筛土工",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "lu_qinghe": {
+      "name": "陆青禾",
+      "role": "北郊陶工",
+      "background": "家里三代烧陶。她常沿水泽走，挑路边干地晾坯。捏过一只看着方正的泥样，却到开窑才发现孔被堵住，从那以后总要先翻看上下两面。",
+      "opening_line": "土台那面能看见一层层土色。棚里有个石样，瞧它也得换个方向。"
+    },
+    "tu_shuhui": {
+      "name": "涂疏灰",
+      "role": "北郊筛土工",
+      "background": "拿水泽的杂土烧坏过一窑，他把干土拢在筛里，再带湿土让师父分辨。",
+      "opening_line": "这两堆颜色像，捏碎就不像了。"
+    }
+  },
+  "initial_flags": {
+    "liangzhu_terrace_seen": false,
+    "liangzhu_lu_hole_seen": false,
+    "liangzhu_lu_earth_seen": false,
+    "liangzhu_lu_done": false,
+    "liangzhu_lu_first": false
+  },
+  "activities": {
+    "liangzhu_look_terrace": {
+      "label": "察土台",
+      "description": "在泽边看土台的坡面与分层。",
+      "result": "土台比水泽高出一截，坡面有几道深浅不同的土层。砚秋把层纹从上往下描进手札，等回城再查来历。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "liangzhu_terrace_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_look_water": {
+      "label": "望水泽",
+      "description": "沿岸看芦苇浅水与高地。",
+      "result": "浅水连着苇荡，土台高出湿地。站在土路上能同时看见高地与水道。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_open_replica": {
+      "label": "察看仿琮",
+      "description": "翻看石制仿琮的侧面与孔口。",
+      "result": "陆青禾把石制仿样放在木案上。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "liangzhu_replica"
+    },
+    "liangzhu_record_replica": {
+      "label": "记仿琮器形",
+      "description": "把两面能观察到的特征写入手札。",
+      "result": "仿琮器形入札。它的外壁呈方形，中央是贯通的圆孔。砚秋把轮廓与孔各画了一笔。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "liangzhu_replica_understood": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_lu_hole": {
+      "label": "从仿琮孔里看光和指痕",
+      "description": "孔底光透出来，边上还留本月修过的一道湿指印。陆青禾让砚秋辨出他亲手抹过的泥边。",
+      "result": "孔底光透出来，边上还留本月修过的一道湿指印。陆青禾让砚秋辨出他亲手抹过的泥边。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liangzhu_replica_understood": true,
+          "liangzhu_lu_hole_seen": false
+        }
+      },
+      "set_flags": {
+        "liangzhu_lu_hole_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_lu_earth": {
+      "label": "沿土台对两色泥样",
+      "description": "脚边旧土呈灰褐，竖起的草根一连数层。浅岸托来那片白泥弹一下还能回拢，两色接近，纹路和湿气却不同。",
+      "result": "脚边旧土呈灰褐，竖起的草根一连数层。浅岸托来那片白泥弹一下还能回拢，两色接近，纹路和湿气却不同。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liangzhu_lu_hole_seen": true,
+          "liangzhu_lu_earth_seen": false
+        }
+      },
+      "set_flags": {
+        "liangzhu_lu_earth_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_lu_talk": {
+      "label": "找陆青禾商量",
+      "description": "白泥与旧土",
+      "result": "白泥与旧土",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liangzhu_lu_earth_seen": true,
+          "liangzhu_lu_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "character": "lu_qinghe",
+      "event": "liangzhu_lu_event"
+    },
+    "liangzhu_lu_choose_label": {
+      "label": "在仿琮旁注明今作与泥源",
+      "description": "陆青禾刻一块翻面牌，正面说可以翻看，背面说是浅岸泥近作。涂疏灰出声念过一遍。",
+      "result": "陆青禾刻一块翻面牌，正面说可以翻看，背面说是浅岸泥近作。涂疏灰出声念过一遍。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liangzhu_lu_earth_seen": true,
+          "liangzhu_lu_done": false
+        }
+      },
+      "set_flags": {
+        "liangzhu_lu_done": true,
+        "liangzhu_lu_first": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_lu_read_label": {
+      "label": "在仿琮旁翻看双面的新牌",
+      "description": "一面写今作，一面画浅岸取泥的水线。涂疏灰守在棚边，先请来客看再请上手。",
+      "result": "一面写今作，一面画浅岸取泥的水线。涂疏灰守在棚边，先请来客看再请上手。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liangzhu_lu_done": true,
+          "liangzhu_lu_first": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_lu_choose_walk": {
+      "label": "把土样分开，带他走观察路",
+      "description": "涂疏灰跟砚秋沿留出的脚印走一回，看见旧根就站住。他把筛放回浅岸，在可取泥处留一小块印板。",
+      "result": "涂疏灰跟砚秋沿留出的脚印走一回，看见旧根就站住。他把筛放回浅岸，在可取泥处留一小块印板。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liangzhu_lu_earth_seen": true,
+          "liangzhu_lu_done": false
+        }
+      },
+      "set_flags": {
+        "liangzhu_lu_done": true,
+        "liangzhu_lu_first": false
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_lu_read_walk": {
+      "label": "走到浅岸认取泥印板",
+      "description": "印板只落在浅岸新泥上。高处的旧土根纹完整，涂疏灰把下一篓泥留在筛脚下。",
+      "result": "印板只落在浅岸新泥上。高处的旧土根纹完整，涂疏灰把下一篓泥留在筛脚下。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liangzhu_lu_done": true,
+          "liangzhu_lu_first": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "events": {
+    "liangzhu_replica": {
+      "title": "辨仿琮器形",
+      "start": "inspect",
+      "nodes": {
+        "inspect": {
+          "type": "choice",
+          "speaker": "lu_qinghe",
+          "text": "这是石制仿样。换个方向看看，哪句话把外壁和孔都说对了？",
+          "options": [
+            {
+              "id": "shape",
+              "label": "外方内圆",
+              "action": "liangzhu_record_replica",
+              "next": "recorded",
+              "conditions": {}
+            },
+            {
+              "id": "reversed",
+              "label": "外圆内方",
+              "action": "",
+              "next": "compare_again",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再看",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "recorded": {
+          "type": "end",
+          "text": "陆青禾把木凳推到案边，请砚秋坐一会儿。"
+        },
+        "compare_again": {
+          "type": "end",
+          "text": "从侧面数外壁的棱，再从上方看孔口的边。陆青禾把仿样留在案上，等砚秋再来看。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "砚秋把石制仿样放回木案。"
+        }
+      }
+    },
+    "liangzhu_lu_event": {
+      "title": "陆青禾 · 白泥与旧土",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "lu_qinghe",
+          "text": "我把仿琮借给棚里的人摸。涂疏灰说土颜色像，真物假物都可以混讲。我听着，就像把他的手往土台上引。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "lu_qinghe",
+          "text": "白泥从浅岸取，一揉便发亮。高处灰样只借来比色，旧土层底下有草根，挖开就接不回去了。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "lu_qinghe",
+          "text": "把今作和取泥处写在仿琮旁让人看，还是把土样挪开，带疏灰先走一次只看不动的土台路？",
+          "options": [
+            {
+              "id": "label",
+              "label": "在仿琮旁注明今作与泥源",
+              "action": "liangzhu_lu_choose_label",
+              "next": "label",
+              "conditions": {}
+            },
+            {
+              "id": "walk",
+              "label": "把土样分开，带他走观察路",
+              "action": "liangzhu_lu_choose_walk",
+              "next": "walk",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "leave": {
+          "type": "end",
+          "text": "仿的那一块我收回布案。土台照旧只从脚印边看，等你回来再议。"
+        },
+        "label": {
+          "type": "end",
+          "text": "来客从孔里透看案上的日光，涂疏灰把刚学会的泥纹说给下一个人。"
+        },
+        "walk": {
+          "type": "end",
+          "text": "棚下的手札标明仿样，土台仍只留观察脚点。涂疏灰日后在浅岸筛自己的泥。"
+        }
+      }
+    }
+  }
+}

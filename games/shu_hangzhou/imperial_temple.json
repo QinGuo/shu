@@ -1,0 +1,254 @@
+{
+  "scene": {
+    "hangzhou_imperial_temple": {
+      "label": "临安 · 太庙东巷",
+      "description": "围墙外有一条供席出入的巷。墙在里，木匣与席册摊在街边。",
+      "background": "res://assets/art/hangzhou_south_city/imperial_temple.webp",
+      "accent": "#746359",
+      "present": [
+        "player_yanqiu",
+        "wei_huizhen",
+        "wen_susong",
+        "ji_fengzi"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "wei_huizhen": {
+      "name": "魏回真",
+      "role": "礼册誊手",
+      "portrait": ""
+    },
+    "wen_susong": {
+      "name": "温素松",
+      "role": "坊巷竹席编工",
+      "portrait": ""
+    },
+    "ji_fengzi": {
+      "name": "季奉梓",
+      "role": "木匣合页匠",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "imperial_temple_observed": false,
+    "imperial_temple_story_done": false
+  },
+  "activities": {
+    "imperial_temple_to_north": {
+      "label": "回朝天门",
+      "description": "沿路到了朝天门。",
+      "result": "沿路到了朝天门。",
+      "scenes": [
+        "hangzhou_imperial_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_chaotian",
+      "target_entry": "from_south"
+    },
+    "imperial_temple_to_palace": {
+      "label": "沿御街去和宁门",
+      "description": "沿路到了和宁门外。",
+      "result": "沿路到了和宁门外。",
+      "scenes": [
+        "hangzhou_imperial_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_hening",
+      "target_entry": "from_north"
+    },
+    "imperial_temple_observe": {
+      "label": "看匣底刻痕",
+      "description": "席匣底有三道和还席日期相合的刻痕。领册只记借席人家的户名，送回它的帮工没有一栏可写。",
+      "result": "席匣底有三道和还席日期相合的刻痕。领册只记借席人家的户名，送回它的帮工没有一栏可写。",
+      "scenes": [
+        "hangzhou_imperial_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "imperial_temple_observed": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "imperial_temple_talk": {
+      "label": "请教魏回真",
+      "description": "魏回真停下来交谈。",
+      "result": "魏回真停下来交谈。",
+      "scenes": [
+        "hangzhou_imperial_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "imperial_temple_observed": true,
+          "imperial_temple_story_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "imperial_temple_story"
+    },
+    "imperial_temple_choose_signed": {
+      "label": "加一栏由帮工署名",
+      "description": "原册另加送还一栏。第一次归还的页尾留了送席人自己的印，魏回真只在边注记下她愿说的事。",
+      "result": "原册另加送还一栏。第一次归还的页尾留了送席人自己的印，魏回真只在边注记下她愿说的事。",
+      "scenes": [
+        "hangzhou_imperial_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "imperial_temple_observed": true,
+          "imperial_temple_story_done": false
+        }
+      },
+      "set_flags": {
+        "imperial_temple_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "imperial_temple_choose_token": {
+      "label": "先用轮值木牌核对",
+      "description": "还席凭木牌和匣底的三道刻记核对。木牌回齐后才把数填进领册，原卷对上了。",
+      "result": "还席凭木牌和匣底的三道刻记核对。木牌回齐后才把数填进领册，原卷对上了。",
+      "scenes": [
+        "hangzhou_imperial_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "imperial_temple_observed": true,
+          "imperial_temple_story_done": false
+        }
+      },
+      "set_flags": {
+        "imperial_temple_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "events": {
+    "imperial_temple_story": {
+      "title": "魏回真 · 领册上的空格",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "wei_huizhen",
+          "text": "温素松说席子递回来了。你也见了匣底的刻痕，为什么这一行总对不上？",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "wei_huizhen",
+          "text": "来送席的女子借姑母的户名领过工。她来过三回，自己连一笔也没落下。我想留一格，先问她愿怎样写。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "wei_huizhen",
+          "text": "她肯作证，也怕把住处说给街边的人。你看今天先怎么对这卷席？",
+          "options": [
+            {
+              "id": "signed",
+              "label": "加一栏由帮工署名",
+              "action": "imperial_temple_choose_signed",
+              "next": "signed",
+              "conditions": {}
+            },
+            {
+              "id": "token",
+              "label": "先用轮值木牌核对",
+              "action": "imperial_temple_choose_token",
+              "next": "token",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再议",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "signed": {
+          "type": "end",
+          "text": "魏回真说：「够了。她写下名字，来过几回就有了准数。」"
+        },
+        "token": {
+          "type": "end",
+          "text": "魏回真说：「牌和数先对。她愿留下名字的那日，我还有一整页给她。」"
+        },
+        "leave": {
+          "type": "end",
+          "text": "空的一栏先留着。你再看看匣底也好。"
+        }
+      }
+    }
+  },
+  "resident_profiles": {
+    "wei_huizhen": {
+      "name": "魏回真",
+      "role": "礼册誊手",
+      "background": "从替祖母记忌日学会写小字，能读褪色墨记。她最怕端正的字替错事做证。",
+      "opening_line": "纸容易重抄，人却可能为那一笔多跑十里。"
+    },
+    "wen_susong": {
+      "name": "温素松",
+      "role": "坊巷竹席编工",
+      "background": "祖母教他编一边粗一边细的席，让老人扶着好起来。如今附近人都拿坏席找他。",
+      "opening_line": "新篾很好看，扎衣角也扎得最厉害。"
+    },
+    "ji_fengzi": {
+      "name": "季奉梓",
+      "role": "木匣合页匠",
+      "background": "从母亲学做药匣骨架，转做供礼器的空匣后，仍习惯在匣内留两处手指位。",
+      "opening_line": "壳子值几个钱？别叫开匣的人抬不动就好。"
+    }
+  }
+}

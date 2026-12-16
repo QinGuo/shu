@@ -1,0 +1,125 @@
+{
+  "scene": {
+    "hangzhou_qian_shrine": {
+      "label": "湖岸 · 表忠观",
+      "description": "表忠观外留着靠湖的老灰砖。唐海砺沿石台辨两道不同的水线。",
+      "background": "res://assets/art/hangzhou_south_banks/qian_shrine.webp",
+      "accent": "#626b56",
+      "present": [
+        "player_yanqiu",
+        "tang_haili"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "qian_shrine_to_qingbo_gate": {
+      "label": "沿岸回清波门",
+      "description": "沿路到了清波门。",
+      "result": "沿路到了清波门。",
+      "scenes": [
+        "hangzhou_qian_shrine"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_qingbo_gate",
+      "target_entry": "from_shrine"
+    },
+    "qian_shrine_to_wushan": {
+      "label": "循石阶去吴山",
+      "description": "沿路到了吴山天风。",
+      "result": "沿路到了吴山天风。",
+      "scenes": [
+        "hangzhou_qian_shrine"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_wushan",
+      "target_entry": "from_shrine"
+    },
+    "qian_shrine_brick": {
+      "label": "同唐海砺比砖缝水纹",
+      "description": "高处一线发白，低处的还吃着水。唐海砺用木尺指给砚秋看，昨天的湿痕到第三道砖才停。",
+      "result": "高处一线发白，低处的还吃着水。唐海砺用木尺指给砚秋看，昨天的湿痕到第三道砖才停。",
+      "scenes": [
+        "hangzhou_qian_shrine"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qian_shrine_brick_seen": false
+        }
+      },
+      "set_flags": {
+        "qian_shrine_brick_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qian_shrine_ledge": {
+      "label": "退到廊下试量一遍",
+      "description": "把尺贴平再看，白线比湿线高半寸。唐海砺把砖缝记在尺背，说搬料时就从干得快的廊脚绕过去。",
+      "result": "把尺贴平再看，白线比湿线高半寸。唐海砺把砖缝记在尺背，说搬料时就从干得快的廊脚绕过去。",
+      "scenes": [
+        "hangzhou_qian_shrine"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qian_shrine_brick_seen": true,
+          "qian_shrine_ledge_seen": false
+        }
+      },
+      "set_flags": {
+        "qian_shrine_ledge_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "qian_shrine_brick_seen": false,
+    "qian_shrine_ledge_seen": false
+  },
+  "characters": {
+    "tang_haili": {
+      "name": "唐海砺",
+      "role": "岸边识潮砖匠",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "tang_haili": {
+      "name": "唐海砺",
+      "role": "岸边识潮砖匠",
+      "background": "家中几代替临水的屋换砖。他在裁砖时留窄槽，让泥线干后也能读出来。",
+      "opening_line": "水落了就看砖，别抬头只看水。"
+    }
+  }
+}

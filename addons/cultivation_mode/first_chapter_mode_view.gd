@@ -1,24 +1,33 @@
 extends "res://addons/cultivation_mode/bridge_lesson_mode_view.gd"
 
 const CHAPTER_PACK := "shu_partner_opening"
+const CHAPTER_PACKS := ["shu_partner_opening", "shu_chapter1"]
 const CHAPTER_TITLE := "初次下山"
 
 var _show_all_chapters := false
 
 
+func _is_chapter_pack(pack: Dictionary) -> bool:
+	return str(pack.get("id", "")) in CHAPTER_PACKS
+
+
+func _chapter_display_title(pack: Dictionary) -> String:
+	return str(pack.get("chapter_title", CHAPTER_TITLE))
+
+
 func _current_title() -> String:
-	return "蜀 · " + CHAPTER_TITLE if _current_pack().get("id") == CHAPTER_PACK else super._current_title()
+	return "蜀 · " + _chapter_display_title(_current_pack()) if _is_chapter_pack(_current_pack()) else super._current_title()
 
 
 func _build_header() -> PanelContainer:
 	var header := super._build_header()
-	if _view_mode == "game" and _current_pack().get("id") == CHAPTER_PACK:
+	if _view_mode == "game" and _is_chapter_pack(_current_pack()):
 		header.find_child("HeaderContext", true, false).hide()
 	elif _view_mode == "library" and not _featured_pack().is_empty():
 		header.find_child("HeaderContext", true, false).hide()
 		(header.find_child("HeaderTitle", true, false) as Label).text = "篇章" if _show_all_chapters else "蜀"
 		if _show_all_chapters:
-			var back := _make_button("返回初次下山", "ReturnToFirstChapter", _open_chapter_catalog.bind(false), not _confirmation.is_empty())
+			var back := _make_button("返回" + _chapter_display_title(_featured_pack()), "ReturnToFirstChapter", _open_chapter_catalog.bind(false), not _confirmation.is_empty())
 			back.focus_mode = Control.FOCUS_ALL
 			_panel_body(header).get_node("HeaderTopRow").add_child(back)
 		else:
@@ -31,7 +40,7 @@ func _featured_pack() -> Dictionary:
 	if _catalog.is_empty() or not _catalog[0].get("ok", false):
 		return {}
 	var pack: Dictionary = _catalog[0].pack
-	return pack if pack.id == CHAPTER_PACK else {}
+	return pack if _is_chapter_pack(pack) else {}
 
 
 func _build_library_view() -> Control:
@@ -75,7 +84,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var copy := VBoxContainer.new()
 	copy.add_theme_constant_override("separation", 12)
 	panel.add_child(copy)
-	copy.add_child(_make_label(CHAPTER_TITLE, 44, INK, false, "FirstChapterTitle"))
+	copy.add_child(_make_label(_chapter_display_title(pack), 44, INK, false, "FirstChapterTitle"))
 	copy.add_child(_make_label("叶知闲在听雨廊等江砚秋。\n下山前可去后山练剑。\n赶在药铺收簿前到集镇，可帮忙验货。", 20, INK))
 	var space := Control.new()
 	space.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -129,14 +138,14 @@ func _open_chapter_catalog(show_all: bool) -> void:
 func _build_result_content(parent: VBoxContainer, state: Dictionary) -> void:
 	super._build_result_content(parent, state)
 	var title := parent.get_node_or_null("JourneyHomeResultTitle") as Label
-	if title != null and _current_pack().get("id") == CHAPTER_PACK:
-		title.text = CHAPTER_TITLE + " · 已记入江湖志"
+	if title != null and _is_chapter_pack(_current_pack()):
+		title.text = _chapter_display_title(_current_pack()) + " · 已记入江湖志"
 
 
 func _fill_journal_leads(content: VBoxContainer, state: Dictionary) -> void:
 	super._fill_journal_leads(content, state)
 	var session := _session as MorningLessonSession
-	if session == null or _current_pack().get("id") != CHAPTER_PACK or state.flags.morning_lesson_done:
+	if session == null or not _is_chapter_pack(_current_pack()) or state.flags.morning_lesson_done:
 		return
 	var day := session.lesson_day()
 	if day == 0:

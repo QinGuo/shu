@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1000" viewBox="0 0 840 1000">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8dec2"/>
+      <stop offset="100%" stop-color="#ebc49e"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#3c424b"/>
+      <stop offset="60%" stop-color="#262b33"/>
+      <stop offset="100%" stop-color="#1b1f26"/>
+    </linearGradient>
+    <linearGradient id="scholarWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f4ea"/>
+      <stop offset="100%" stop-color="#e2dccb"/>
+    </linearGradient>
+    <linearGradient id="indigo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#537294"/>
+      <stop offset="100%" stop-color="#354e6b"/>
+    </linearGradient>
+    <linearGradient id="fanPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6eed8"/>
+      <stop offset="100%" stop-color="#dfd0ae"/>
+    </linearGradient>
+    <linearGradient id="boot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#414854"/>
+      <stop offset="100%" stop-color="#272c35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Flowing back hair -->
+  <path d="M274 316 Q244 432 272 560 Q320 526 352 486 L496 486 Q532 528 574 560 Q598 432 566 316 Z"
+        fill="url(#hair)" stroke="#1a1d22" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Cloth scholar boots planted evenly on y=948 -->
+  <g stroke="#1e2229" stroke-width="6" stroke-linejoin="round">
+    <path d="M342 824 L334 926 Q330 948 358 948 L402 948 Q414 946 410 926 L402 824 Z" fill="url(#boot)"/>
+    <path d="M446 824 L438 926 Q434 946 448 948 L494 948 Q518 948 510 926 L500 824 Z" fill="url(#boot)"/>
+    <path d="M336 930 L408 930 M440 930 L512 930" fill="none" stroke="#e4decb" stroke-width="6"/>
+  </g>
+
+  <!-- Long Song scholar robes -->
+  <g stroke="#2a3545" stroke-width="6" stroke-linejoin="round">
+    <path d="M312 566 L278 858 Q420 890 562 858 L528 566 Z" fill="url(#scholarWhite)"/>
+    <path d="M286 838 Q420 870 554 838" fill="none" stroke="url(#indigo)" stroke-width="10"/>
+    <!-- Vertical indigo sash & scholar tassel -->
+    <path d="M388 616 L378 854 Q420 864 462 854 L452 616 Z" fill="#ebe6d8"/>
+    <path d="M388 616 L378 854 M452 616 L462 854" fill="none" stroke="url(#indigo)" stroke-width="6"/>
+  </g>
+
+  <!-- Torso & wide scholarly sleeves -->
+  <g stroke="#2a3545" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Left sleeve calmly folded at side -->
+    <path d="M512 488 Q588 538 598 672 L530 698 Q508 634 494 574 Z" fill="url(#scholarWhite)"/>
+    <path d="M530 698 Q566 686 598 672" fill="none" stroke="url(#indigo)" stroke-width="9"/>
+
+    <!-- Core robe -->
+    <path d="M326 488 Q420 458 514 488 L524 622 Q420 640 316 622 Z" fill="url(#scholarWhite)"/>
+    <!-- Crossed indigo collar -->
+    <path d="M358 478 L420 564 L482 478 L504 488 L420 594 L336 488 Z" fill="url(#indigo)"/>
+    <path d="M366 476 L420 548 L474 476" fill="none" stroke="#f7f4ea" stroke-width="8"/>
+
+    <!-- Waist cord & jade pendant -->
+    <path d="M320 596 Q420 618 520 596 L524 624 Q420 644 316 624 Z" fill="url(#indigo)"/>
+    <path d="M406 622 Q398 686 404 748 M434 622 Q442 686 436 748" fill="none" stroke="#47668a" stroke-width="7"/>
+    <circle cx="420" cy="616" r="12" fill="#89b0a8" stroke="#2c4445" stroke-width="4"/>
+
+    <!-- Right sleeve raised holding half-open paper fan -->
+    <path d="M332 492 Q256 544 268 656 L342 644 Q352 590 384 552 Z" fill="url(#scholarWhite)"/>
+    <path d="M268 656 Q304 652 342 644" fill="none" stroke="url(#indigo)" stroke-width="9"/>
+    <!-- Painted folding fan -->
+    <g>
+      <path d="M342 598 L214 522 Q262 440 356 468 Z" fill="url(#fanPaper)" stroke="#4c3e2e" stroke-width="5"/>
+      <!-- Subtle ink mountain stroke on fan -->
+      <path d="M250 518 Q282 486 306 508 Q322 494 340 514" fill="none" stroke="#5b6f7a" stroke-width="5" opacity="0.65"/>
+      <path d="M342 598 L244 494 M342 598 L280 474 M342 598 L318 468" fill="none" stroke="#7c6347" stroke-width="3" opacity="0.7"/>
+      <ellipse cx="348" cy="596" rx="22" ry="18" fill="url(#skin)" stroke="#5c4636" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- Neck & Head -->
+  <path d="M396 446 L396 488 Q420 502 444 488 L444 446 Z" fill="#e4be9a" stroke="#4a392d" stroke-width="4"/>
+
+  <!-- Ears -->
+  <ellipse cx="280" cy="326" rx="21" ry="28" fill="url(#skin)" stroke="#4a392d" stroke-width="5"/>
+  <ellipse cx="560" cy="326" rx="21" ry="28" fill="url(#skin)" stroke="#4a392d" stroke-width="5"/>
+
+  <!-- Face -->
+  <path d="M282 282 Q280 162 420 160 Q560 162 558 282 Q560 412 488 452 Q420 478 352 452 Q280 412 282 282 Z"
+        fill="url(#skin)" stroke="#433429" stroke-width="6"/>
+
+  <!-- Soft cheeks -->
+  <ellipse cx="326" cy="366" rx="24" ry="11" fill="#d99684" opacity="0.32"/>
+  <ellipse cx="514" cy="366" rx="24" ry="11" fill="#d99684" opacity="0.32"/>
+
+  <!-- Calm gentle eyes -->
+  <g>
+    <ellipse cx="354" cy="326" rx="26" ry="28" fill="#fbf9f2" stroke="#2c2824" stroke-width="4"/>
+    <ellipse cx="355" cy="328" rx="16" ry="20" fill="#3a4557"/>
+    <circle cx="354" cy="330" r="8" fill="#1b2029"/>
+    <circle cx="348" cy="320" r="5" fill="#ffffff"/>
+
+    <ellipse cx="486" cy="326" rx="26" ry="28" fill="#fbf9f2" stroke="#2c2824" stroke-width="4"/>
+    <ellipse cx="485" cy="328" rx="16" ry="20" fill="#3a4557"/>
+    <circle cx="486" cy="330" r="8" fill="#1b2029"/>
+    <circle cx="480" cy="320" r="5" fill="#ffffff"/>
+
+    <path d="M324 282 Q354 274 384 284 M456 284 Q486 274 516 282" fill="none" stroke="#2f333b" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Round dark-rimmed scholar spectacles -->
+  <g fill="#ffffff" fill-opacity="0.16" stroke="#2c2a29" stroke-width="7">
+    <circle cx="354" cy="328" r="44"/>
+    <circle cx="486" cy="328" r="44"/>
+    <path d="M398 326 Q420 318 442 326" fill="none" stroke="#2c2a29" stroke-width="6"/>
+    <line x1="286" y1="322" x2="310" y2="326" stroke="#2c2a29" stroke-width="5"/>
+    <line x1="530" y1="326" x2="554" y2="322" stroke="#2c2a29" stroke-width="5"/>
+  </g>
+
+  <!-- Gentle observant smile -->
+  <path d="M400 398 Q420 412 440 398" fill="none" stroke="#6b4b3c" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Neat topknot & blue-white ribbon + dark hair bangs -->
+  <g stroke="#1b1f26" stroke-width="6" stroke-linejoin="round">
+    <path d="M376 140 Q388 86 420 82 Q452 86 464 140 Z" fill="url(#hair)"/>
+    <path d="M372 136 Q420 118 468 136" fill="none" stroke="#6c8fb5" stroke-width="14" stroke-linecap="round"/>
+    <path d="M454 134 Q492 162 508 206" fill="none" stroke="#e8eff5" stroke-width="8" stroke-linecap="round"/>
+    <path d="M266 318 Q254 192 336 144 Q420 110 504 144 Q586 192 574 318
+             Q552 276 528 232 Q498 282 464 234 Q424 288 386 234 Q352 280 316 232 Q292 276 266 318 Z"
+          fill="url(#hair)"/>
+    <path d="M332 174 Q420 144 506 174" fill="none" stroke="#667080" stroke-width="5" opacity="0.55" stroke-linecap="round"/>
+  </g>
+</svg>

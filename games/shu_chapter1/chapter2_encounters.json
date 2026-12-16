@@ -1,0 +1,584 @@
+{
+  "ch2_chengdu_arena": {
+    "schema_version": 1,
+    "id": "ch2_chengdu_arena",
+    "width": 6,
+    "height": 5,
+    "round_limit": 12,
+    "obstacles": [[2, 0], [3, 4]],
+    "barricades": [
+      {"id": "arena_post", "name": "锦官蜀锦货箱", "pos": [3, 2], "hp": 8, "max_hp": 8}
+    ],
+    "presentation": {
+      "title": "川蜀武林会 · 万里桥码头",
+      "win": "陆沉舟横刀抱拳：「好剑法！川蜀武林帖已落你名下！」解锁或精进「断水斩浪刀」与 150 钱文！",
+      "loss": "武台切磋点到为止，整备经脉武学后再赴锦江之约。",
+      "open_log": "红灯笼雨夜照亮万里桥码头，西川刀主·陆沉舟携锦江神射手列阵石坪相候。"
+    },
+    "skills": [
+      {"id": "strike", "label": "基础剑式", "effect": "strike", "range": 1, "damage": 4, "cooldown": 0, "description": "平稳近身出剑。"},
+      {"id": "pine_wind_strike", "label": "松风剑", "effect": "guard_strike", "range": 1, "damage": 5, "guard_after": true, "cooldown": 1, "description": "近战护体剑盾。"},
+      {"id": "listening_rain_pierce", "label": "穿云剑", "effect": "pierce", "range": 2, "damage": 5, "cooldown": 1, "description": "两格直刺。"},
+      {"id": "returning_tide_push", "label": "回澜剑", "effect": "push", "range": 1, "damage": 5, "push_distance": 1, "cooldown": 1, "description": "震退敌手一格并断招。"},
+      {"id": "rising_peak_uppercut", "label": "挑月剑", "effect": "uppercut", "range": 1, "damage": 6, "break_guard": true, "cooldown": 1, "description": "破防打断蓄势。"}
+    ],
+    "companion_skills": [
+      {"id": "tinglan_strike", "label": "青锋直刺", "effect": "strike", "range": 1, "damage": 4, "cooldown": 0},
+      {"id": "tinglan_interrupt", "label": "截风点穴", "effect": "uppercut", "range": 1, "damage": 5, "break_guard": true, "cooldown": 1}
+    ],
+    "units": [
+      {
+        "id": "jiang",
+        "name": "江砚秋",
+        "team": "player",
+        "pos": [1, 2],
+        "hp": 30,
+        "max_hp": 30,
+        "skills": ["strike", "pine_wind_strike", "listening_rain_pierce", "returning_tide_push", "rising_peak_uppercut"]
+      },
+      {
+        "id": "tinglan",
+        "name": "沈听岚",
+        "team": "player",
+        "pos": [1, 3],
+        "hp": 26,
+        "max_hp": 26,
+        "skills": ["tinglan_strike", "tinglan_interrupt"]
+      },
+      {
+        "id": "ch2_lu_chenzhou",
+        "name": "西川刀主 · 陆沉舟",
+        "short_name": "陆沉舟",
+        "team": "enemy",
+        "role": "vanguard",
+        "weapon": "blade",
+        "advances": true,
+        "reach": 2,
+        "pos": [4, 2],
+        "hp": 34,
+        "max_hp": 34,
+        "attack": {"label": "断浪开山刀", "effect": "strike", "range": 1, "damage": 5},
+        "arsenal": [
+          {"id": "blade_wave_heavy", "label": "西川断浪重斩", "effect": "sweep", "range": 1, "damage": 6, "windup": true, "cooldown": 2},
+          {"id": "blade_push", "label": "重刀震岳", "effect": "push", "range": 1, "damage": 5, "push_distance": 1, "cooldown": 2}
+        ]
+      },
+      {
+        "id": "ch2_chengdu_archer",
+        "name": "锦江神射手",
+        "short_name": "神射手",
+        "team": "enemy",
+        "role": "ranged",
+        "weapon": "staff",
+        "advances": true,
+        "reach": 3,
+        "pos": [5, 1],
+        "hp": 24,
+        "max_hp": 24,
+        "attack": {"label": "急箭穿林", "effect": "pierce", "range": 3, "damage": 4},
+        "arsenal": [
+          {"id": "archer_triple", "label": "连珠重箭", "effect": "pierce", "range": 3, "damage": 5, "cooldown": 2}
+        ]
+      }
+    ]
+  },
+  "ch2_hangzhou_pavilion": {
+    "schema_version": 1,
+    "id": "ch2_hangzhou_pavilion",
+    "width": 6,
+    "height": 5,
+    "round_limit": 12,
+    "obstacles": [[2, 1], [3, 3]],
+    "barricades": [
+      {"id": "pavilion_screen", "name": "断桥白石栏", "pos": [3, 2], "hp": 8, "max_hp": 8}
+    ],
+    "presentation": {
+      "title": "听剑楼 · 西湖断桥十招约战",
+      "win": "谢清秋收剑微笑：「十招之内破我剑扇连招，蜀山少年果真名不虚传！」解锁「墨竹点穴扇」与 150 钱文！",
+      "loss": "湖风微凉，待稳住招架章法再来听剑楼试招。",
+      "open_log": "西湖细雨微散，听剑楼主谢清秋携烟雨琴剑客·苏清商立于断桥白石坪，邀你共较十招。"
+    },
+    "skills": [
+      {"id": "strike", "label": "基础剑式", "effect": "strike", "range": 1, "damage": 4, "cooldown": 0, "description": "平稳近身出剑。"},
+      {"id": "pine_wind_strike", "label": "松风剑", "effect": "guard_strike", "range": 1, "damage": 5, "guard_after": true, "cooldown": 1, "description": "近战护体剑盾。"},
+      {"id": "listening_rain_pierce", "label": "穿云剑", "effect": "pierce", "range": 2, "damage": 5, "cooldown": 1, "description": "两格直刺。"},
+      {"id": "rising_peak_uppercut", "label": "挑月剑", "effect": "uppercut", "range": 1, "damage": 6, "break_guard": true, "cooldown": 1, "description": "破防打断蓄势。"}
+    ],
+    "companion_skills": [
+      {"id": "tinglan_strike", "label": "青锋直刺", "effect": "strike", "range": 1, "damage": 4, "cooldown": 0},
+      {"id": "tinglan_interrupt", "label": "截风点穴", "effect": "uppercut", "range": 1, "damage": 5, "break_guard": true, "cooldown": 1}
+    ],
+    "units": [
+      {
+        "id": "jiang",
+        "name": "江砚秋",
+        "team": "player",
+        "pos": [1, 2],
+        "hp": 30,
+        "max_hp": 30,
+        "skills": ["strike", "pine_wind_strike", "listening_rain_pierce", "rising_peak_uppercut"]
+      },
+      {
+        "id": "tinglan",
+        "name": "沈听岚",
+        "team": "player",
+        "pos": [1, 3],
+        "hp": 26,
+        "max_hp": 26,
+        "skills": ["tinglan_strike", "tinglan_interrupt"]
+      },
+      {
+        "id": "ch2_xie_qingqiu",
+        "name": "听剑楼主 · 谢清秋",
+        "short_name": "谢清秋",
+        "team": "enemy",
+        "role": "flanker",
+        "weapon": "blade",
+        "advances": true,
+        "reach": 2,
+        "pos": [4, 2],
+        "hp": 35,
+        "max_hp": 35,
+        "attack": {"label": "听剑疾刺", "effect": "strike", "range": 1, "damage": 5},
+        "arsenal": [
+          {"id": "xie_lake_flash", "label": "烟雨十连剑", "effect": "lunge", "range": 2, "damage": 6, "windup": true, "cooldown": 2},
+          {"id": "xie_flurry", "label": "断桥回雪斩", "effect": "flurry", "range": 1, "damage": 4, "followup_damage": 3, "cooldown": 1}
+        ]
+      },
+      {
+        "id": "xihu_flute_scholar",
+        "name": "烟雨琴剑客·苏清商",
+        "short_name": "苏清商",
+        "team": "enemy",
+        "role": "ranged",
+        "weapon": "staff",
+        "advances": true,
+        "reach": 3,
+        "pos": [5, 1],
+        "hp": 25,
+        "max_hp": 25,
+        "attack": {"label": "清音指风", "effect": "pierce", "range": 3, "damage": 4},
+        "arsenal": [
+          {"id": "scholar_wave", "label": "湖心剑气", "effect": "thunder_fall", "range": 3, "damage": 5, "cooldown": 2}
+        ]
+      }
+    ]
+  },
+  "ch2_ancient_altar": {
+    "schema_version": 1,
+    "id": "ch2_ancient_altar",
+    "width": 6,
+    "height": 5,
+    "round_limit": 14,
+    "obstacles": [[2, 0], [3, 4]],
+    "mechanisms": [
+      {"id": "east_monolith", "name": "东垣古剑碑", "pos": [2, 1]},
+      {"id": "west_monolith", "name": "西垣古剑碑", "pos": [3, 3]}
+    ],
+    "barricades": [
+      {"id": "altar_pillar", "name": "残破石牌坊", "pos": [2, 2], "hp": 10, "max_hp": 10}
+    ],
+    "presentation": {
+      "title": "苍玄古剑坛 · 月夜道观残垣",
+      "win": "苍玄古剑归鞘清鸣！青石庭前月色如洗，江砚秋终成名动川湖的剑侠！",
+      "loss": "古剑坛威压沉重，先回茶亭重整穴位配招再破终局。",
+      "open_log": "冷月映照八角积水古庭院，苍玄古剑主·沉元携墨衣剑卫·玄卫立于古剑石碑之间试锋！"
+    },
+    "skills": [
+      {"id": "strike", "label": "基础剑式", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0, "description": "平稳近身出剑。"},
+      {"id": "pine_wind_strike", "label": "松风剑", "effect": "guard_strike", "range": 1, "damage": 5, "guard_after": true, "cooldown": 1, "description": "近战护体剑盾。"},
+      {"id": "listening_rain_pierce", "label": "穿云剑", "effect": "pierce", "range": 2, "damage": 6, "cooldown": 1, "description": "两格直刺。"},
+      {"id": "rising_peak_uppercut", "label": "挑月剑", "effect": "uppercut", "range": 1, "damage": 7, "break_guard": true, "cooldown": 1, "description": "破防打断蓄势。"}
+    ],
+    "companion_skills": [
+      {"id": "tinglan_strike", "label": "青锋直刺", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0},
+      {"id": "tinglan_interrupt", "label": "截风点穴", "effect": "uppercut", "range": 1, "damage": 6, "break_guard": true, "cooldown": 1}
+    ],
+    "units": [
+      {
+        "id": "jiang",
+        "name": "江砚秋",
+        "team": "player",
+        "pos": [1, 2],
+        "hp": 32,
+        "max_hp": 32,
+        "skills": ["strike", "pine_wind_strike", "listening_rain_pierce", "rising_peak_uppercut"]
+      },
+      {
+        "id": "tinglan",
+        "name": "沈听岚",
+        "team": "player",
+        "pos": [1, 3],
+        "hp": 28,
+        "max_hp": 28,
+        "skills": ["tinglan_strike", "tinglan_interrupt"]
+      },
+      {
+        "id": "ch2_cangyuan_boss",
+        "name": "苍玄古剑主·沉元",
+        "short_name": "沉元",
+        "team": "enemy",
+        "role": "vanguard",
+        "weapon": "blade",
+        "advances": true,
+        "reach": 2,
+        "pos": [4, 2],
+        "hp": 46,
+        "max_hp": 46,
+        "attack": {"label": "苍玄断岳剑", "effect": "strike", "range": 1, "damage": 5},
+        "arsenal": [
+          {"id": "cangyuan_sever", "label": "月夜古坛斩", "effect": "thunder_fall", "range": 3, "damage": 7, "windup": true, "cooldown": 2},
+          {"id": "cangyuan_whirl", "label": "残垣万锋阵", "effect": "myriad_swords", "range": 4, "damage": 5, "aoe_all": true, "cooldown": 3}
+        ]
+      },
+      {
+        "id": "ch2_altar_guard",
+        "name": "古道墨衣剑卫·玄卫",
+        "short_name": "玄卫",
+        "team": "enemy",
+        "role": "flanker",
+        "weapon": "blade",
+        "advances": true,
+        "reach": 2,
+        "pos": [5, 1],
+        "hp": 26,
+        "max_hp": 26,
+        "attack": {"label": "古碑重剑", "effect": "pierce", "range": 2, "damage": 4}
+      }
+    ]
+  },
+  "ch2_ngplus_guantao": {
+    "schema_version": 1,
+    "id": "ch2_ngplus_guantao",
+    "width": 6,
+    "height": 5,
+    "round_limit": 12,
+    "obstacles": [[2, 0], [3, 4]],
+    "barricades": [
+      {"id": "pine_post", "name": "松院木桩", "pos": [2, 2], "hp": 8, "max_hp": 8}
+    ],
+    "presentation": {
+      "title": "松风问剑 · 余观涛青松试剑",
+      "win": "余观涛拍手大笑：「青松剑意已有火候，蜀山之外尽可通行！」获「青松剑意」印章与 180 钱文！",
+      "loss": "前辈剑意沉凝，再调息配招后来讨教几手。",
+      "open_log": "二周目隐世切磋开启！师叔余观涛立于青石院中，携松门弟子考校你的实学底蕴。"
+    },
+    "skills": [
+      {"id": "strike", "label": "基础剑式", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0, "description": "平稳近身出剑。"},
+      {"id": "pine_wind_strike", "label": "松风剑", "effect": "guard_strike", "range": 1, "damage": 5, "guard_after": true, "cooldown": 1, "description": "近战护体剑盾。"},
+      {"id": "listening_rain_pierce", "label": "穿云剑", "effect": "pierce", "range": 2, "damage": 6, "cooldown": 1, "description": "两格直刺。"},
+      {"id": "rising_peak_uppercut", "label": "挑月剑", "effect": "uppercut", "range": 1, "damage": 7, "break_guard": true, "cooldown": 1, "description": "破防打断蓄势。"}
+    ],
+    "companion_skills": [
+      {"id": "tinglan_strike", "label": "青锋直刺", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0},
+      {"id": "tinglan_interrupt", "label": "截风点穴", "effect": "uppercut", "range": 1, "damage": 6, "break_guard": true, "cooldown": 1}
+    ],
+    "units": [
+      {
+        "id": "jiang",
+        "name": "江砚秋",
+        "team": "player",
+        "pos": [1, 2],
+        "hp": 32,
+        "max_hp": 32,
+        "skills": ["strike", "pine_wind_strike", "listening_rain_pierce", "rising_peak_uppercut"]
+      },
+      {
+        "id": "tinglan",
+        "name": "沈听岚",
+        "team": "player",
+        "pos": [1, 3],
+        "hp": 28,
+        "max_hp": 28,
+        "skills": ["tinglan_strike", "tinglan_interrupt"]
+      },
+      {
+        "id": "ch2_guantao_master",
+        "name": "师叔 · 余观涛",
+        "short_name": "余观涛",
+        "team": "enemy",
+        "role": "vanguard",
+        "weapon": "sword",
+        "advances": true,
+        "reach": 2,
+        "pos": [4, 2],
+        "hp": 42,
+        "max_hp": 42,
+        "attack": {"label": "青松老剑式", "effect": "strike", "range": 1, "damage": 5},
+        "arsenal": [
+          {"id": "guantao_heavy", "label": "松风惊涛", "effect": "sweep", "range": 1, "damage": 7, "windup": true, "cooldown": 2},
+          {"id": "guantao_pierce", "label": "听竹贯风", "effect": "pierce", "range": 2, "damage": 6, "cooldown": 2}
+        ]
+      },
+      {
+        "id": "blade_disciple",
+        "name": "松门陪练弟子",
+        "short_name": "松门弟子",
+        "team": "enemy",
+        "role": "flanker",
+        "weapon": "blade",
+        "advances": true,
+        "reach": 2,
+        "pos": [5, 1],
+        "hp": 24,
+        "max_hp": 24,
+        "attack": {"label": "松门沉刀", "effect": "strike", "range": 1, "damage": 4}
+      }
+    ]
+  },
+  "ch2_chengdu_hongying_duet": {
+    "schema_version": 1,
+    "id": "ch2_chengdu_hongying_duet",
+    "width": 6,
+    "height": 5,
+    "round_limit": 12,
+    "obstacles": [[2, 0], [3, 4]],
+    "barricades": [
+      {"id": "jinli_lantern_rack", "name": "锦里红灯木架", "pos": [3, 2], "hp": 8, "max_hp": 8}
+    ],
+    "presentation": {
+      "title": "锦里银杏合战 · 祝红缨并肩破相",
+      "win": "祝红缨收枪斜笑：「双刀配青锋，莫笑生那副假笑脸可算是崩了个彻底！」（解锁祝红缨同游 & 好感 +15）",
+      "loss": "莫笑生借面具身法退入银杏深处，整备后再以合击破相！",
+      "open_log": "秋风卷过成都锦里银杏道，祝红缨携赤卫双刀红缨枪与你并肩迎击残戏客·莫笑生！"
+    },
+    "skills": [
+      {"id": "strike", "label": "基础剑式", "effect": "strike", "range": 1, "damage": 4, "cooldown": 0},
+      {"id": "pine_wind_strike", "label": "松风剑", "effect": "guard_strike", "range": 1, "damage": 5, "guard_after": true, "cooldown": 1},
+      {"id": "listening_rain_pierce", "label": "穿云剑", "effect": "pierce", "range": 2, "damage": 5, "cooldown": 1},
+      {"id": "returning_tide_push", "label": "回澜剑", "effect": "push", "range": 1, "damage": 5, "push_distance": 1, "cooldown": 1},
+      {"id": "rising_peak_uppercut", "label": "挑月剑", "effect": "uppercut", "range": 1, "damage": 6, "break_guard": true, "cooldown": 1}
+    ],
+    "companion_skills": [
+      {"id": "hongying_blades_slash", "label": "双刀·斩风", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0},
+      {"id": "hongying_spear_pierce", "label": "红缨·破阵", "effect": "pierce", "range": 2, "damage": 6, "break_guard": true, "cooldown": 1}
+    ],
+    "units": [
+      {
+        "id": "jiang",
+        "name": "江砚秋",
+        "team": "player",
+        "pos": [1, 2],
+        "hp": 30,
+        "max_hp": 30,
+        "skills": ["strike", "pine_wind_strike", "listening_rain_pierce", "returning_tide_push", "rising_peak_uppercut"]
+      },
+      {
+        "id": "hongying",
+        "name": "祝红缨",
+        "team": "player",
+        "pos": [1, 3],
+        "hp": 28,
+        "max_hp": 28,
+        "skills": ["hongying_blades_slash", "hongying_spear_pierce"]
+      },
+      {
+        "id": "boss_moxiaosheng",
+        "name": "残戏客·莫笑生",
+        "short_name": "莫笑生",
+        "team": "enemy",
+        "role": "commander",
+        "weapon": "blade",
+        "advances": true,
+        "reach": 2,
+        "pos": [4, 2],
+        "hp": 30,
+        "max_hp": 30,
+        "shield": 1,
+        "attack": {"label": "白面·笑里藏锋", "effect": "strike", "range": 1, "damage": 5},
+        "arsenal": [
+          {"id": "mo_red_cleave", "label": "赤面·怒目快刃", "effect": "push", "range": 1, "damage": 6, "cooldown": 2},
+          {"id": "mo_ink_puppet", "label": "墨面·悬丝反绞", "effect": "flurry", "range": 1, "damage": 5, "followup_damage": 2, "cooldown": 2}
+        ]
+      },
+      {
+        "id": "blade_disciple",
+        "name": "青城暗卫刀客",
+        "short_name": "青城暗卫",
+        "team": "enemy",
+        "role": "flanker",
+        "weapon": "blade",
+        "advances": true,
+        "reach": 2,
+        "pos": [5, 1],
+        "hp": 22,
+        "max_hp": 22,
+        "attack": {"label": "暗巷截脉刀", "effect": "strike", "range": 1, "damage": 4}
+      }
+    ]
+  },
+  "ch2_hangzhou_chuxi_duet": {
+    "schema_version": 1,
+    "id": "ch2_hangzhou_chuxi_duet",
+    "width": 6,
+    "height": 5,
+    "round_limit": 12,
+    "obstacles": [[2, 0], [3, 4]],
+    "barricades": [
+      {"id": "tingyu_screen", "name": "听雨竹画屏风", "pos": [3, 2], "hp": 8, "max_hp": 8}
+    ],
+    "presentation": {
+      "title": "西湖听雨合战 · 林楚汐伞剑破相",
+      "win": "林楚汐轻拢青荷油纸伞靠近半步：「只要你在身侧，天心剑卷的宿命，我也不再畏惧了。」（解锁林楚汐同游 & 好感 +15）",
+      "loss": "天衡双煞借雨幕退走，稳住阵脚后再施合击破相。",
+      "open_log": "西湖烟雨微冷，天衡尊者·萧止戈与残戏客·莫笑生合围听雨阁！林楚汐展扇撑伞护在你身侧！"
+    },
+    "skills": [
+      {"id": "strike", "label": "基础剑式", "effect": "strike", "range": 1, "damage": 4, "cooldown": 0},
+      {"id": "pine_wind_strike", "label": "松风剑", "effect": "guard_strike", "range": 1, "damage": 5, "guard_after": true, "cooldown": 1},
+      {"id": "listening_rain_pierce", "label": "穿云剑", "effect": "pierce", "range": 2, "damage": 5, "cooldown": 1},
+      {"id": "returning_tide_push", "label": "回澜剑", "effect": "push", "range": 1, "damage": 5, "push_distance": 1, "cooldown": 1},
+      {"id": "rising_peak_uppercut", "label": "挑月剑", "effect": "uppercut", "range": 1, "damage": 6, "break_guard": true, "cooldown": 1}
+    ],
+    "companion_skills": [
+      {"id": "chuxi_umb_dianshui", "label": "收伞点水", "effect": "pierce", "range": 2, "damage": 5, "cooldown": 0},
+      {"id": "chuxi_umb_qinglan", "label": "听雨擎澜", "effect": "uppercut", "range": 2, "damage": 6, "break_guard": true, "cooldown": 1}
+    ],
+    "units": [
+      {
+        "id": "jiang",
+        "name": "江砚秋",
+        "team": "player",
+        "pos": [1, 2],
+        "hp": 30,
+        "max_hp": 30,
+        "skills": ["strike", "pine_wind_strike", "listening_rain_pierce", "returning_tide_push", "rising_peak_uppercut"]
+      },
+      {
+        "id": "chuxi",
+        "name": "林楚汐",
+        "team": "player",
+        "pos": [1, 3],
+        "hp": 26,
+        "max_hp": 26,
+        "skills": ["chuxi_umb_dianshui", "chuxi_umb_qinglan"]
+      },
+      {
+        "id": "boss_moxiaosheng",
+        "name": "残戏客·莫笑生",
+        "short_name": "莫笑生",
+        "team": "enemy",
+        "role": "flanker",
+        "weapon": "blade",
+        "advances": true,
+        "reach": 2,
+        "pos": [4, 1],
+        "hp": 28,
+        "max_hp": 28,
+        "shield": 1,
+        "attack": {"label": "白面·笑里藏锋", "effect": "strike", "range": 1, "damage": 5},
+        "arsenal": [
+          {"id": "mo_ink_puppet", "label": "墨面·悬丝反绞", "effect": "flurry", "range": 1, "damage": 5, "followup_damage": 2, "cooldown": 2}
+        ]
+      },
+      {
+        "id": "boss_xiaozhige",
+        "name": "天衡尊者·萧止戈",
+        "short_name": "萧止戈",
+        "team": "enemy",
+        "role": "vanguard",
+        "weapon": "sword",
+        "advances": true,
+        "reach": 2,
+        "pos": [4, 3],
+        "hp": 32,
+        "max_hp": 32,
+        "shield": 2,
+        "attack": {"label": "玄铁横扫", "effect": "push", "range": 1, "damage": 6},
+        "arsenal": [
+          {"id": "xiao_rock_uppercut", "label": "重剑断岳", "effect": "uppercut", "range": 2, "damage": 6, "cooldown": 2}
+        ]
+      }
+    ]
+  },
+  "ch2_tianheng_summit": {
+    "schema_version": 1,
+    "id": "ch2_tianheng_summit",
+    "width": 6,
+    "height": 5,
+    "round_limit": 14,
+    "obstacles": [[2, 0], [3, 4]],
+    "mechanisms": [
+      {"id": "east_seal_pillar", "name": "东垣封剑碑", "pos": [2, 1]},
+      {"id": "west_seal_pillar", "name": "西垣封剑碑", "pos": [3, 3]}
+    ],
+    "barricades": [
+      {"id": "tianheng_bell", "name": "天衡石鼎", "pos": [2, 2], "hp": 10, "max_hp": 10}
+    ],
+    "presentation": {
+      "title": "天衡绝顶 · 归寂封剑终战",
+      "win": "裂纹白瓷笑面碎落石台，萧止戈伏剑收势读完边陲急报，归寂大阵终破！（解锁双煞终局真相与 260 钱文）",
+      "loss": "天衡双煞联手合围势沉力猛，且先调息整备武学与同门合击后再登绝顶。",
+      "open_log": "天衡绝顶云雾翻涌，天衡尊者·萧止戈与残戏客·莫笑生并立归寂封剑台！先震响双碑破护罡，再破相制敌！"
+    },
+    "skills": [
+      {"id": "strike", "label": "基础剑式", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0, "description": "平稳近身出剑。"},
+      {"id": "pine_wind_strike", "label": "松风剑", "effect": "guard_strike", "range": 1, "damage": 5, "guard_after": true, "cooldown": 1, "description": "近战护体剑盾。"},
+      {"id": "listening_rain_pierce", "label": "穿云剑", "effect": "pierce", "range": 2, "damage": 6, "cooldown": 1, "description": "两格直刺。"},
+      {"id": "returning_tide_push", "label": "回澜剑", "effect": "push", "range": 1, "damage": 5, "push_distance": 1, "cooldown": 1, "description": "震退敌手一格并断招。"},
+      {"id": "rising_peak_uppercut", "label": "挑月剑", "effect": "uppercut", "range": 1, "damage": 7, "break_guard": true, "cooldown": 1, "description": "破防打断蓄势。"}
+    ],
+    "companion_skills": [
+      {"id": "tinglan_strike", "label": "青锋直刺", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0},
+      {"id": "tinglan_interrupt", "label": "截风点穴", "effect": "uppercut", "range": 1, "damage": 6, "break_guard": true, "cooldown": 1}
+    ],
+    "units": [
+      {
+        "id": "jiang",
+        "name": "江砚秋",
+        "team": "player",
+        "pos": [1, 2],
+        "hp": 34,
+        "max_hp": 34,
+        "skills": ["strike", "pine_wind_strike", "listening_rain_pierce", "returning_tide_push", "rising_peak_uppercut"]
+      },
+      {
+        "id": "tinglan",
+        "name": "沈听岚",
+        "team": "player",
+        "pos": [1, 3],
+        "hp": 28,
+        "max_hp": 28,
+        "skills": ["tinglan_strike", "tinglan_interrupt"]
+      },
+      {
+        "id": "boss_xiaozhige",
+        "name": "天衡尊者·萧止戈",
+        "short_name": "萧止戈",
+        "team": "enemy",
+        "role": "vanguard",
+        "weapon": "sword",
+        "advances": true,
+        "reach": 2,
+        "pos": [4, 2],
+        "hp": 40,
+        "max_hp": 40,
+        "shield": 2,
+        "attack": {"label": "玄铁横扫", "effect": "push", "range": 1, "damage": 6},
+        "arsenal": [
+          {"id": "xiao_rock_uppercut", "label": "重剑断岳", "effect": "uppercut", "range": 2, "damage": 6, "cooldown": 2},
+          {"id": "xiao_seal_array", "label": "归寂封剑阵", "effect": "myriad_swords", "range": 4, "damage": 5, "aoe_all": true, "cooldown": 3}
+        ]
+      },
+      {
+        "id": "boss_moxiaosheng",
+        "name": "残戏客·莫笑生",
+        "short_name": "莫笑生",
+        "team": "enemy",
+        "role": "flanker",
+        "weapon": "blade",
+        "advances": true,
+        "reach": 2,
+        "pos": [4, 1],
+        "hp": 32,
+        "max_hp": 32,
+        "shield": 1,
+        "attack": {"label": "白面·笑里藏锋", "effect": "strike", "range": 1, "damage": 5},
+        "arsenal": [
+          {"id": "mo_red_cleave", "label": "赤面·怒目快刃", "effect": "push", "range": 1, "damage": 6, "cooldown": 2},
+          {"id": "mo_ink_puppet", "label": "墨面·悬丝反绞", "effect": "flurry", "range": 1, "damage": 5, "followup_damage": 2, "cooldown": 2}
+        ]
+      }
+    ]
+  }
+}

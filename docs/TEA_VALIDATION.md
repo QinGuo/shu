@@ -36,19 +36,19 @@
 
 本机完整日志位于 .local/qa/tea-ab；最终 snapshot.json 记录本次运行源码/数据/美术校验，包内 build-info.json 记录基线及文件 SHA256。该 snapshot/Windows 预览包记录的是首次制作阶段；后续公开发布与源码归档另见下面的记录。
 
-归档说明：jggagi/sub 的 Git 读取需认证，已连接 GitHub 也返回 404；本轮无可用 sub 工作副本，不创建远端、不操作认证。仅复用历史 A/B/世人误解既有文字，UI 词条为实现文案，未写新支线剧情稿；历史原稿 SHA256 与原位不变。未来需要新剧情稿时先恢复指定 sub 归档入口。
+归档说明：独立支线归档位置 的 Git 读取需认证，已连接 远端仓库 也返回 404；本轮无可用 sub 工作副本，不创建远端、不操作认证。仅复用历史 A/B/世人误解既有文字，UI 词条为实现文案，未写新支线剧情稿；历史原稿 SHA256 与原位不变。未来需要新剧情稿时先恢复指定 sub 归档入口。
 
-## GitHub Pages 发布（客户端日期 2026-10-04，America/Los_Angeles）
+## public playtest hosting 发布（客户端日期 2026-10-04，America/Los_Angeles）
 
-- 在线地址：https://jggagi.github.io/shu/ ，版本 0.1.3-tea-ab；源为 gh-pages 分支根目录。
+- 在线地址： repository.io/shu/ ，版本 0.1.3-tea-ab；源为 playtest publishing branch 分支根目录。
 - 发布提交：f7d8a7eba184be35718e08a7399fcdbc3242f888；仅上传已验证 Web 导出、许可、.nojekyll 和版本信息。main 仍为 cc2f438b8d924624aa3ef5f24767dffe02f4116e，本机源码与 game-art 未提交内容保持原状。
-- GitHub Pages build / report / deploy 均成功；运行记录：https://github.com/jggagi/shu/actions/runs/37249919619 。Pages API status=built，在线 build-info.json 与准备包版本及运行文件散列记录一致。
+- public playtest hosting build / report / deploy 均成功；运行记录： 。Pages API status=built，在线 build-info.json 与准备包版本及运行文件散列记录一致。
 - 公网真实 UI 复核 PASS：在线加载、接受委托、第一杯确认 1/2、第二杯确认 2/2、结束返回养成；修炼 100/0 → 78/12，休息 → 100/12。960×600 桌面尺寸观察无裁切；随后重置到初始状态并清除临时浏览器窗口尺寸覆盖。
 - 本次发布不等同于用户对切片或美术验收。接下来的验收仍是 A/B 杯子尺寸、点击区、阅读/返回节奏。
 
 ## 源码提交后的发布约定（客户端日期 2026-10-04）
 
-用户授权聚焦源码提交/推送与重新发布。提交检查时运行文件与此前已通过检查的 snapshot 逐项 SHA256 一致，原稿 SHA256 不变；随后只清理新测试空行的尾随空白、补充本机候选范围及发布文档，玩法和图层字节未变；后续部署的 build-info.json 记录实际源码提交与导出文件散列。提交后的独立源码导出、上线结果写入本机 .local/qa/tea-ab/source-publication.json，在线部署状态由 GitHub Actions 与 Pages API 核验。初始本机工具/配置保持原字节且未暂存。
+用户授权聚焦源码提交/推送与重新发布。提交检查时运行文件与此前已通过检查的 snapshot 逐项 SHA256 一致，原稿 SHA256 不变；随后只清理新测试空行的尾随空白、补充本机候选范围及发布文档，玩法和图层字节未变；后续部署的 build-info.json 记录实际源码提交与导出文件散列。提交后的独立源码导出、上线结果写入本机 .local/qa/tea-ab/source-publication.json，在线部署状态由 远端仓库 Actions 与 Pages API 核验。初始本机工具/配置保持原字节且未暂存。
 
 ## 2026-10-05 本地修订：物品中心交互
 
@@ -83,6 +83,6 @@
 
 ## 2026-10-05：0.1.4 交付授权
 
-用户对当前物品交互和支线停留规则反馈“很好”，并要求“一键三连”。发布候选0.1.4-tea-objects（内容tea-ab-object-2、skill0.1.1），沿用 shu main → 既有 gh-pages → https://jggagi.github.io/shu/ 路径；先提交／PR合并，再从合并源码的固定快照导出，仅将 Web产物、许可与源码绑定build-info上传发布分支。当前C–I仍未实现，2/2不代表整条支线结束。game-art／Qwen本机工具、art配置、混合manifest及.gitignore原有未提交改动排除并保留；没有新增生图或改动凭据。
+用户对当前物品交互和支线停留规则反馈“很好”，并要求“一键三连”。发布候选0.1.4-tea-objects（内容tea-ab-object-2、skill0.1.1），沿用 shu main → 既有 playtest publishing branch →  repository.io/shu/ 路径；先提交／PR合并，再从合并源码的固定快照导出，仅将 Web产物、许可与源码绑定build-info上传发布分支。当前C–I仍未实现，2/2不代表整条支线结束。game-art／Qwen本机工具、art配置、混合manifest及.gitignore原有未提交改动排除并保留；没有新增生图或改动凭据。
 
 本次验证与部署提交、上线散列及真实公网输入记录另存本chat outputs/release-0.1.4，正式运行版本以线上 build-info.json 为准。不将以前的“本地未发布”记录当成本次交付结果。

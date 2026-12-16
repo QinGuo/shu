@@ -1,0 +1,90 @@
+{
+  "scene": {
+    "hangzhou_north_peak": {
+      "label": "西山 · 北高峰",
+      "description": "沿灵隐后山上北峰，在风口和松下比辨远湖与南峰。登顶可循原阶下山。",
+      "background": "res://assets/art/hangzhou_west_hills/north_peak.webp",
+      "accent": "#5d6a54",
+      "present": [
+        "player_yanqiu"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "north_peak_to_lingyin": {
+      "label": "循后山阶回灵隐",
+      "description": "沿路到了山门古径。",
+      "result": "沿路到了山门古径。",
+      "scenes": [
+        "hangzhou_north_peak"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lingyin",
+      "target_entry": "from_peak"
+    },
+    "north_peak_wind": {
+      "label": "从风口认来时的湖岸",
+      "description": "山梁的草梢倒向右边，风从谷口直过来。砚秋在薄雾里辨出水边一弯浅线，顺着它找到了过来的那道山口。",
+      "result": "山梁的草梢倒向右边，风从谷口直过来。砚秋在薄雾里辨出水边一弯浅线，顺着它找到了过来的那道山口。",
+      "scenes": [
+        "hangzhou_north_peak"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_peak_wind_seen": false
+        }
+      },
+      "set_flags": {
+        "north_peak_wind_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_peak_pine": {
+      "label": "退到松下等云从南峰过",
+      "description": "借松身挡一挡风，斜过来的云缓了一层，较远的南峰终于从白色里露出侧缘。砚秋在手札上把两座峰的方位补全。",
+      "result": "借松身挡一挡风，斜过来的云缓了一层，较远的南峰终于从白色里露出侧缘。砚秋在手札上把两座峰的方位补全。",
+      "scenes": [
+        "hangzhou_north_peak"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_peak_pine_seen": false,
+          "north_peak_wind_seen": true
+        }
+      },
+      "set_flags": {
+        "north_peak_pine_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "north_peak_wind_seen": false,
+    "north_peak_pine_seen": false
+  },
+  "characters": {},
+  "resident_profiles": {}
+}

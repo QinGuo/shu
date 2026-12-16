@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "scenes": {
+    "shanxia_town": {
+      "size": [
+        1280,
+        720
+      ],
+      "floor": [
+        60,
+        160,
+        1160,
+        490
+      ],
+      "spawn": [
+        150,
+        560
+      ],
+      "obstacles": [
+        [
+          480,
+          330,
+          220,
+          150
+        ],
+        [
+          320,
+          175,
+          540,
+          95
+        ]
+      ],
+      "actor_radius": 12,
+      "cell_size": 20,
+      "interactions": {
+        "tea_seller": {
+          "label": "茶摊掌柜",
+          "position": [
+            1010,
+            350
+          ],
+          "radius": 62,
+          "action": "greet_tea_seller",
+          "repeat_action": "greet_tea_seller_again",
+          "seen_flag": "town_tea_greeted",
+          "followup_actions": [
+            "open_river_tag_offer",
+            "recall_river_tag_zhou",
+            "recall_river_tag_inn"
+          ]
+        },
+        "street_sign": {
+          "label": "街口木牌",
+          "position": [
+            710,
+            560
+          ],
+          "radius": 58,
+          "action": "read_street_sign",
+          "followup_actions": [
+            "read_tray_mark_board"
+          ]
+        },
+        "mountain_exit": {
+          "label": "返山回廊 · 1时辰",
+          "position": [
+            160,
+            260
+          ],
+          "radius": 62,
+          "action": "return_from_town"
+        },
+        "he_shouchuan": {
+          "label": "何守川",
+          "position": [
+            341,
+            378
+          ],
+          "radius": 55,
+          "action": "meet_he_shouchuan",
+          "followup_actions": [
+            "open_river_tag_inn",
+            "ferry_missed_notice",
+            "open_ferry_resolution",
+            "open_ferry_ledger"
+          ]
+        },
+        "luo_songnian": {
+          "label": "罗松年",
+          "position": [
+            338,
+            562
+          ],
+          "radius": 55,
+          "action": "meet_luo_songnian",
+          "followup_actions": [
+            "ask_tray_mark",
+            "open_tray_mark_verdict",
+            "read_tray_mark_held",
+            "open_empty_tray_handoff",
+            "inspect_ferry_herbs"
+          ]
+        },
+        "liu_zhiheng": {
+          "label": "柳知衡",
+          "position": [
+            827,
+            509
+          ],
+          "radius": 55,
+          "action": "meet_liu_zhiheng",
+          "event_offer": {
+            "action": "open_bookstall_notes",
+            "resolved_flag": "bookstall_studied"
+          },
+          "followup_actions": [
+            "inspect_ferry_handwriting"
+          ]
+        },
+        "zhou_xiaoman": {
+          "label": "周小满",
+          "position": [
+            420,
+            303
+          ],
+          "radius": 55,
+          "action": "meet_zhou_xiaoman",
+          "followup_actions": [
+            "open_river_tag_zhou",
+            "inspect_ferry_receipt"
+          ]
+        },
+        "su_ahe": {
+          "label": "苏阿禾",
+          "position": [
+            1085,
+            530
+          ],
+          "radius": 55,
+          "action": "meet_su_ahe",
+          "event_window": {
+            "action": "open_herb_delivery",
+            "day": 1,
+            "first_slot": 1,
+            "last_slot": 3,
+            "resolved_flag": "herb_delivery_done"
+          },
+          "followup_actions": [
+            "hear_tray_mark_ahe",
+            "read_tray_mark_explained",
+            "open_bridge_handoff",
+            "open_relay_handoff",
+            "open_road_handoff",
+            "read_escort_hold",
+            "read_evening_tray_pending",
+            "read_evening_tray_thanks"
+          ],
+          "after_window_action": "open_evening_tray"
+        },
+        "bridge_post": {
+          "label": "交运木牌",
+          "position": [
+            940,
+            599
+          ],
+          "radius": 55,
+          "action": "read_bridge_post"
+        },
+        "city_ferry_post": {
+          "label": "远行舟渡 · 成都/杭州",
+          "position": [
+            1120,
+            260
+          ],
+          "radius": 58,
+          "action": "open_city_ferry_post"
+        }
+      }
+    }
+  }
+}

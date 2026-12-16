@@ -1,0 +1,899 @@
+{
+  "tingyu_corridor": {
+    "label": "听雨廊",
+    "description": "叶知闲在廊下等你。下山花一时辰。药铺首日辰时至午时收货，想搭把手可去找苏阿禾。",
+    "background": "res://assets/art/weather3/tingyu-clean-v3.png",
+    "actors": [
+      {
+        "character": "player_yanqiu",
+        "x": 0.31,
+        "y": 0.97,
+        "height": 0.5,
+        "flip": false
+      },
+      {
+        "character": "mentor_zhixian",
+        "x": 0.72,
+        "y": 0.915,
+        "height": 0.43,
+        "flip": false
+      }
+    ],
+    "present": [
+      "player_yanqiu",
+      "mentor_zhixian"
+    ],
+    "accent": "#397C78",
+    "foreground": {
+      "texture": "res://assets/art/v2/desk-v2.png",
+      "x": 0.5,
+      "y": 0.99,
+      "width": 0.95,
+      "height": 0.23
+    }
+  },
+  "back_mountain": {
+    "label": "后山",
+    "description": "沈听岚在剑坪摆了个旧木匣。可以和她合练，也可照常修习剑法。",
+    "background": "res://assets/art/back_mountain_training/far.png",
+    "actors": [
+      {
+        "character": "player_yanqiu",
+        "x": 0.68,
+        "y": 0.9,
+        "height": 0.65,
+        "flip": false,
+        "motion": "jiang_sword"
+      },
+      {
+        "character": "disciple_tinglan",
+        "x": 0.39,
+        "y": 0.9,
+        "height": 0.58,
+        "flip": false
+      }
+    ],
+    "present": [
+      "player_yanqiu",
+      "disciple_tinglan"
+    ],
+    "accent": "#5B806F",
+    "layers": [
+      {
+        "texture": "res://assets/art/back_mountain_training/mid.png"
+      },
+      {
+        "texture": "res://assets/art/back_mountain_training/near.png"
+      }
+    ]
+  },
+  "shanxia_town": {
+    "label": "山下集镇",
+    "description": "苏阿禾就在药铺柜前。街东立着交运木牌，柳知衡的书铺可随时来读存根。",
+    "background": "res://assets/art/shanxia_town/route-sketch.png",
+    "actors": [],
+    "present": [
+      "he_shouchuan",
+      "luo_songnian",
+      "liu_zhiheng",
+      "zhou_xiaoman",
+      "su_ahe"
+    ],
+    "accent": "#7A8067"
+  },
+  "tea.sword_terrace": {
+    "label": "问天峰 · 旧剑坪",
+    "title": "问天峰 · 旧剑坪",
+    "accent": "#466e65",
+    "description": "云岚微散，旧剑坪石案上静静放着两只旧茶杯。",
+    "background": "res://assets/art/tea/tea-terrace-v1.png",
+    "present": [],
+    "actors": [],
+    "objects": [
+      {
+        "id": "tea.cup_first",
+        "label": "第一只旧杯",
+        "description": "杯口有细小缺痕，杯底留有陈年茶渍。",
+        "quest": "tea",
+        "stage": "cups_first",
+        "only_in_stage": true,
+        "inspected_flag": "tea_cup_first_seen",
+        "inspect_action": "tea_inspect_cup_first",
+        "actions": [
+          "tea_first_repair",
+          "tea_first_ask"
+        ],
+        "rect": [
+          0.560028,
+          0.479624,
+          0.116525,
+          0.225705
+        ],
+        "anchor": [
+          0.618291,
+          0.592476
+        ],
+        "texture": "res://assets/art/tea/tea-cups-v1.png",
+        "region": [
+          139,
+          184,
+          611,
+          535
+        ]
+      },
+      {
+        "id": "tea.cup_second",
+        "label": "第二只旧杯",
+        "description": "杯底积着一层又一层茶渍。\n杯沿却几乎没有饮用留下的磨痕。\n\n顾青萝一直在等一个已经死去的人。",
+        "quest": "tea",
+        "stage": "cups_first",
+        "only_in_stage": true,
+        "inspected_flag": "tea_cup_second_seen",
+        "inspect_action": "tea_inspect_cup_second",
+        "actions": [
+          "tea_second_ask"
+        ],
+        "rect": [
+          0.733757,
+          0.484326,
+          0.116525,
+          0.225705
+        ],
+        "anchor": [
+          0.79202,
+          0.597179
+        ],
+        "texture": "res://assets/art/tea/tea-cups-v1.png",
+        "region": [
+          1024,
+          184,
+          613,
+          535
+        ]
+      },
+      {
+        "id": "tea.cup_first_return",
+        "label": "第一只旧杯",
+        "description": "她并没有在等谁。",
+        "pages": [
+          {
+            "speaker": "旧剑坪",
+            "text": "她并没有在等谁。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "cups_return",
+        "only_in_stage": true,
+        "inspected_flag": "tea_ending_cup_first_seen",
+        "inspect_action": "tea_inspect_ending_cup_first",
+        "actions": [
+          "tea_fill_first"
+        ],
+        "rect": [
+          0.560028,
+          0.479624,
+          0.116525,
+          0.225705
+        ],
+        "anchor": [
+          0.618291,
+          0.592476
+        ],
+        "texture": "res://assets/art/tea/tea-cups-v1.png",
+        "region": [
+          139,
+          184,
+          611,
+          535
+        ]
+      },
+      {
+        "id": "tea.cup_second_return",
+        "label": "第二只旧杯",
+        "description": "她已经忘了。\n\n只是一直记得，这里应该有两只杯子。",
+        "pages": [
+          {
+            "speaker": "旧剑坪",
+            "text": "她已经忘了。"
+          },
+          {
+            "speaker": "旧剑坪",
+            "text": "只是一直记得，这里应该有两只杯子。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "cups_return",
+        "only_in_stage": true,
+        "inspected_flag": "tea_ending_cup_second_seen",
+        "inspect_action": "tea_inspect_ending_cup_second",
+        "actions": [
+          "tea_fill_second"
+        ],
+        "rect": [
+          0.733757,
+          0.484326,
+          0.116525,
+          0.225705
+        ],
+        "anchor": [
+          0.79202,
+          0.597179
+        ],
+        "texture": "res://assets/art/tea/tea-cups-v1.png",
+        "region": [
+          1024,
+          184,
+          613,
+          535
+        ]
+      }
+    ]
+  },
+  "tea.old_courtyard": {
+    "label": "问天峰 · 旧院",
+    "title": "问天峰 · 旧院",
+    "accent": "#6c5d48",
+    "description": "旧院就在剑坪后。把旧剑放回去之前，看看这里留下的日常。",
+    "background": "res://assets/art/tea-c/tea-courtyard-reference-v1.png",
+    "present": [],
+    "actors": [],
+    "objects": [
+      {
+        "id": "tea.household",
+        "label": "两副碗筷",
+        "description": "柜边放着两副碗筷。两件冬衣的袖口反复补过，窗上也留着几次修补的痕迹。药罐旁，一只碗用来接漏下的水。\n\n不像专为纪念谁而留下的陈设。这里曾有人生火、吃饭、过冬，把日子过了很久。",
+        "pages": [
+          {
+            "speaker": "问天峰旧院",
+            "text": "柜边放着两副碗筷。两件冬衣的袖口反复补过，窗上也留着几次修补的痕迹。药罐旁，一只碗用来接漏下的水。"
+          },
+          {
+            "speaker": "江砚秋",
+            "text": "不像专为纪念谁而留下的陈设。这里曾有人生火、吃饭、过冬，把日子过了很久。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "late_dates",
+        "only_in_stage": true,
+        "inspected_flag": "tea_household_seen",
+        "inspect_action": "tea_inspect_household",
+        "actions": [],
+        "rect": [
+          0.593927,
+          0.658307,
+          0.209746,
+          0.188088
+        ],
+        "anchor": [
+          0.698799,
+          0.752351
+        ],
+        "texture": "",
+        "region": []
+      },
+      {
+        "id": "tea.coats",
+        "label": "两件冬衣",
+        "description": "两件冬衣的袖口反复补过。",
+        "pages": [
+          {
+            "speaker": "两件冬衣",
+            "text": "两件冬衣的袖口反复补过。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "late_dates",
+        "only_in_stage": true,
+        "inspected_flag": "tea_coats_seen",
+        "inspect_action": "tea_inspect_coats",
+        "actions": [],
+        "rect": [
+          0.564972,
+          0.358934,
+          0.142655,
+          0.227273
+        ],
+        "anchor": [
+          0.636299,
+          0.472571
+        ],
+        "texture": "",
+        "region": []
+      },
+      {
+        "id": "tea.medicine_pot",
+        "label": "药罐",
+        "description": "药罐旁，一只碗用来接漏下的水。",
+        "pages": [
+          {
+            "speaker": "药罐",
+            "text": "药罐旁，一只碗用来接漏下的水。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "late_dates",
+        "only_in_stage": true,
+        "inspected_flag": "tea_medicine_pot_seen",
+        "inspect_action": "tea_inspect_medicine_pot",
+        "actions": [],
+        "rect": [
+          0.114407,
+          0.669279,
+          0.059322,
+          0.115987
+        ],
+        "anchor": [
+          0.144068,
+          0.727273
+        ],
+        "texture": "",
+        "region": []
+      },
+      {
+        "id": "tea.window",
+        "label": "修补过的窗",
+        "description": "窗上留着几次修补的痕迹。",
+        "pages": [
+          {
+            "speaker": "修补过的窗",
+            "text": "窗上留着几次修补的痕迹。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "late_dates",
+        "only_in_stage": true,
+        "inspected_flag": "tea_window_seen",
+        "inspect_action": "tea_inspect_window",
+        "actions": [],
+        "rect": [
+          0.066384,
+          0.200627,
+          0.150424,
+          0.311912
+        ],
+        "anchor": [
+          0.141596,
+          0.356583
+        ],
+        "texture": "",
+        "region": []
+      },
+      {
+        "id": "tea.ledger",
+        "label": "生活账册",
+        "description": "起页记着两人迁居问天峰的年份。山下传闻，也从这一年起说谢长安已死。\n账上却一直有添米、补衣、买药的支出。\n\n其后第十一年，仍记着两人的衣食用度。\n谢长安没有在传闻所说的时候死去。他们在这里一起生活了许多年。",
+        "pages": [
+          {
+            "speaker": "旧页",
+            "text": "起页记着两人迁居问天峰的年份。山下传闻，也从这一年起说谢长安已死。\n账上却一直有添米、补衣、买药的支出。"
+          },
+          {
+            "speaker": "江砚秋",
+            "text": "其后第十一年，仍记着两人的衣食用度。\n谢长安没有在传闻所说的时候死去。他们在这里一起生活了许多年。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "late_dates",
+        "only_in_stage": true,
+        "inspected_flag": "tea_ledger_seen",
+        "inspect_action": "tea_inspect_ledger",
+        "actions": [],
+        "rect": [
+          0.810028,
+          0.700627,
+          0.15113,
+          0.183386
+        ],
+        "anchor": [
+          0.885593,
+          0.79232
+        ],
+        "texture": "",
+        "region": [],
+        "requires_flags": {
+          "tea_household_seen": true
+        }
+      },
+      {
+        "id": "tea.medical_early",
+        "label": "最早的诊录",
+        "description": "传闻之年前一年。\n顾青萝伤及神识后，医者开始留下诊录。那时谢长安尚在。\n\n旧事渐失。\n近事难留。\n剑法无损。\n故人难识。",
+        "pages": [
+          {
+            "speaker": "蜀山医者诊录",
+            "text": "传闻之年前一年。\n顾青萝伤及神识后，医者开始留下诊录。那时谢长安尚在。"
+          },
+          {
+            "speaker": "蜀山医者诊录",
+            "text": "旧事渐失。\n近事难留。\n剑法无损。\n故人难识。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "medical",
+        "only_in_stage": true,
+        "inspected_flag": "tea_medical_early_seen",
+        "inspect_action": "tea_inspect_medical_early",
+        "actions": [],
+        "rect": [
+          0.114407,
+          0.669279,
+          0.059322,
+          0.115987
+        ],
+        "anchor": [
+          0.144068,
+          0.727273
+        ],
+        "texture": "",
+        "region": [],
+        "memory_object_id": "tea.medical_early"
+      },
+      {
+        "id": "tea.medical_habits",
+        "label": "移居后的诊录",
+        "description": "新发生的事愈来愈难留下。较早的旧事随后脱落，人名、面孔与关系逐渐失去意义。\n剑法、步法、煮茶等熟练动作，保留得更久。\n\n这些诊录早于谢长安真正去世的时间。顾青萝不是在他死后，才开始忘记。",
+        "pages": [
+          {
+            "speaker": "蜀山医者诊录",
+            "text": "新发生的事愈来愈难留下。较早的旧事随后脱落，人名、面孔与关系逐渐失去意义。\n剑法、步法、煮茶等熟练动作，保留得更久。"
+          },
+          {
+            "speaker": "江砚秋",
+            "text": "这些诊录早于谢长安真正去世的时间。顾青萝不是在他死后，才开始忘记。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "medical",
+        "only_in_stage": true,
+        "inspected_flag": "tea_medical_habits_seen",
+        "inspect_action": "tea_inspect_medical_habits",
+        "actions": [],
+        "rect": [
+          0.810028,
+          0.700627,
+          0.15113,
+          0.183386
+        ],
+        "anchor": [
+          0.885593,
+          0.79232
+        ],
+        "texture": "",
+        "region": [],
+        "requires_flags": {
+          "tea_medical_early_seen": true
+        },
+        "memory_object_id": "tea.medical_habits"
+      },
+      {
+        "id": "tea.cabinet",
+        "label": "锁起的旧物",
+        "description": "旧信、剑穗、刻过名字的木牌，都收在柜中。旁边几页早期记录，一次次写着给她看信，帮她回想从前。\n\n“我是谢长安。”\n“这是你写给我的。”\n“我们认识很多年。你记得吗？”\n他说得越来越急，她却害怕，甚至哭了。\n\n今日不该逼她。",
+        "pages": [
+          {
+            "speaker": "柜中旧物",
+            "text": "旧信、剑穗、刻过名字的木牌，都收在柜中。旁边几页早期记录，一次次写着给她看信，帮她回想从前。"
+          },
+          {
+            "speaker": "谢长安旧记",
+            "text": "“我是谢长安。”\n“这是你写给我的。”\n“我们认识很多年。你记得吗？”\n他说得越来越急，她却害怕，甚至哭了。"
+          },
+          {
+            "speaker": "谢长安旧记",
+            "text": "今日不该逼她。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "letter",
+        "only_in_stage": true,
+        "inspected_flag": "tea_cabinet_seen",
+        "inspect_action": "tea_inspect_cabinet",
+        "actions": [],
+        "rect": [
+          0.864407,
+          0.282132,
+          0.093927,
+          0.347962
+        ],
+        "anchor": [
+          0.91137,
+          0.456113
+        ],
+        "texture": "",
+        "region": [],
+        "memory_object_id": "tea.cabinet"
+      },
+      {
+        "id": "tea.letter",
+        "label": "顾青萝的信",
+        "description": "长安：\n如果以后有一天，我问你是谁，你可以告诉我你的名字。\n\n但不要告诉我，我以前爱你。\n不要拿那些信给我看，也不要跟我说我们约好了什么。\n\n一个陌生人醒来，忽然有人告诉她：“你应该爱我，因为你以前爱过我。”\n我想那一定很害怕。\n\n如果到那一天，你还愿意见我，就再认识一次吧。\n如果我不喜欢你了，也不要怪我。",
+        "pages": [
+          {
+            "speaker": "顾青萝",
+            "text": "长安：\n如果以后有一天，我问你是谁，你可以告诉我你的名字。"
+          },
+          {
+            "speaker": "顾青萝",
+            "text": "但不要告诉我，我以前爱你。\n不要拿那些信给我看，也不要跟我说我们约好了什么。"
+          },
+          {
+            "speaker": "顾青萝",
+            "text": "一个陌生人醒来，忽然有人告诉她：“你应该爱我，因为你以前爱过我。”\n我想那一定很害怕。"
+          },
+          {
+            "speaker": "顾青萝",
+            "text": "如果到那一天，你还愿意见我，就再认识一次吧。\n如果我不喜欢你了，也不要怪我。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "letter",
+        "only_in_stage": true,
+        "inspected_flag": "tea_letter_seen",
+        "inspect_action": "tea_inspect_letter",
+        "actions": [],
+        "rect": [
+          0.810028,
+          0.700627,
+          0.15113,
+          0.183386
+        ],
+        "anchor": [
+          0.885593,
+          0.79232
+        ],
+        "texture": "",
+        "region": [],
+        "requires_flags": {
+          "tea_cabinet_seen": true
+        },
+        "memory_object_id": "tea.letter"
+      },
+      {
+        "id": "tea.memory",
+        "label": "旧记中的一日",
+        "description": "你是谁？\n\n谢长安。\n\n我们认识？\n\n谢长安停了一会儿。\n\n今天刚认识。\n\n喝茶吗？\n\n你泡得好吗？\n\n不好。\n\n那我为什么要喝？\n\n也是。\n\n谢长安自己坐下。\n过了一会儿，顾青萝回来，在对面坐下。\n\n……给我一杯。",
+        "pages": [
+          {
+            "speaker": "顾青萝",
+            "text": "你是谁？"
+          },
+          {
+            "speaker": "谢长安",
+            "text": "谢长安。"
+          },
+          {
+            "speaker": "顾青萝",
+            "text": "我们认识？"
+          },
+          {
+            "speaker": "旧记中的一日",
+            "text": "谢长安停了一会儿。"
+          },
+          {
+            "speaker": "谢长安",
+            "text": "今天刚认识。"
+          },
+          {
+            "speaker": "谢长安",
+            "text": "喝茶吗？"
+          },
+          {
+            "speaker": "顾青萝",
+            "text": "你泡得好吗？"
+          },
+          {
+            "speaker": "谢长安",
+            "text": "不好。"
+          },
+          {
+            "speaker": "顾青萝",
+            "text": "那我为什么要喝？"
+          },
+          {
+            "speaker": "谢长安",
+            "text": "也是。"
+          },
+          {
+            "speaker": "旧记中的一日",
+            "text": "谢长安自己坐下。\n过了一会儿，顾青萝回来，在对面坐下。"
+          },
+          {
+            "speaker": "顾青萝",
+            "text": "……给我一杯。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "memory",
+        "only_in_stage": true,
+        "inspected_flag": "tea_memory_seen",
+        "inspect_action": "tea_inspect_memory",
+        "actions": [],
+        "rect": [
+          0.810028,
+          0.700627,
+          0.15113,
+          0.183386
+        ],
+        "anchor": [
+          0.885593,
+          0.79232
+        ],
+        "texture": "",
+        "region": [],
+        "memory_object_id": "tea.memory"
+      },
+      {
+        "id": "tea.record_early",
+        "label": "前册",
+        "description": "三月初二。青萝今日认得我。\n三月初七。今日不认得。\n\n三月初八。茶太苦，她没喝。\n三月初九。少放一半茶叶，还是嫌苦。\n\n三月十二。她问我是不是天天来。我说是。她说，那你明天也来吧。",
+        "pages": [
+          {
+            "speaker": "谢长安旧记",
+            "text": "三月初二。青萝今日认得我。\n三月初七。今日不认得。"
+          },
+          {
+            "speaker": "谢长安旧记",
+            "text": "三月初八。茶太苦，她没喝。\n三月初九。少放一半茶叶，还是嫌苦。"
+          },
+          {
+            "speaker": "谢长安旧记",
+            "text": "三月十二。她问我是不是天天来。我说是。她说，那你明天也来吧。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "records",
+        "only_in_stage": true,
+        "inspected_flag": "tea_record_early_seen",
+        "inspect_action": "tea_inspect_record_early",
+        "actions": [],
+        "rect": [
+          0.810028,
+          0.700627,
+          0.049435,
+          0.183386
+        ],
+        "anchor": [
+          0.834746,
+          0.79232
+        ],
+        "texture": "",
+        "region": [],
+        "memory_object_id": "tea.record_early"
+      },
+      {
+        "id": "tea.record_late",
+        "label": "后册",
+        "description": "今天一起吃饭。\n\n今天喝茶。",
+        "pages": [
+          {
+            "speaker": "谢长安旧记",
+            "text": "今天一起吃饭。"
+          },
+          {
+            "speaker": "谢长安旧记",
+            "text": "今天喝茶。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "records",
+        "only_in_stage": true,
+        "inspected_flag": "tea_record_late_seen",
+        "inspect_action": "tea_inspect_record_late",
+        "actions": [],
+        "rect": [
+          0.859463,
+          0.700627,
+          0.049435,
+          0.183386
+        ],
+        "anchor": [
+          0.884181,
+          0.79232
+        ],
+        "texture": "",
+        "region": [],
+        "requires_flags": {
+          "tea_record_early_seen": true
+        },
+        "memory_object_id": "tea.record_late"
+      },
+      {
+        "id": "tea.record_last",
+        "label": "最后几页",
+        "description": "喝茶。\n\n喝茶。",
+        "pages": [
+          {
+            "speaker": "谢长安旧记",
+            "text": "喝茶。"
+          },
+          {
+            "speaker": "谢长安旧记",
+            "text": "喝茶。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "records",
+        "only_in_stage": true,
+        "inspected_flag": "tea_record_last_seen",
+        "inspect_action": "tea_inspect_record_last",
+        "actions": [],
+        "rect": [
+          0.908898,
+          0.700627,
+          0.05226,
+          0.183386
+        ],
+        "anchor": [
+          0.935028,
+          0.79232
+        ],
+        "texture": "",
+        "region": [],
+        "requires_flags": {
+          "tea_record_late_seen": true
+        },
+        "memory_object_id": "tea.record_last"
+      },
+      {
+        "id": "tea.last_day",
+        "label": "末页",
+        "description": "顾青萝看见他咳嗽，问：“你是不是病了？”\n谢长安说：“一点。”\n\n过了一会儿，她忘了刚才问过，又问：“你是不是病了？”\n“嗯。”\n\n傍晚。\n“你明天还来吗？”\n\n他停了很久。\n“来。”\n\n那就好。\n\n谢长安因旧伤与疾病走到生命尽头。\n当夜，他去世。",
+        "pages": [
+          {
+            "speaker": "最后一天",
+            "text": "顾青萝看见他咳嗽，问：“你是不是病了？”\n谢长安说：“一点。”"
+          },
+          {
+            "speaker": "最后一天",
+            "text": "过了一会儿，她忘了刚才问过，又问：“你是不是病了？”\n“嗯。”"
+          },
+          {
+            "speaker": "顾青萝",
+            "text": "傍晚。\n“你明天还来吗？”"
+          },
+          {
+            "speaker": "谢长安",
+            "text": "他停了很久。\n“来。”"
+          },
+          {
+            "speaker": "顾青萝",
+            "text": "那就好。"
+          },
+          {
+            "speaker": "末页",
+            "text": "谢长安因旧伤与疾病走到生命尽头。\n当夜，他去世。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "last_day",
+        "only_in_stage": true,
+        "inspected_flag": "tea_last_day_seen",
+        "inspect_action": "tea_inspect_last_day",
+        "actions": [],
+        "rect": [
+          0.810028,
+          0.700627,
+          0.15113,
+          0.183386
+        ],
+        "anchor": [
+          0.885593,
+          0.79232
+        ],
+        "texture": "",
+        "region": [],
+        "memory_object_id": "tea.last_day"
+      },
+      {
+        "id": "tea.notice_death",
+        "label": "次日的公文",
+        "description": "到问天峰。\n谢长安已于昨夜病故。\n顾青萝神志尚安。\n\n问其是否识得死者。\n\n答曰：不识。",
+        "pages": [
+          {
+            "speaker": "蜀山弟子后事记录",
+            "text": "到问天峰。\n谢长安已于昨夜病故。\n顾青萝神志尚安。"
+          },
+          {
+            "speaker": "蜀山弟子后事记录",
+            "text": "问其是否识得死者。\n\n答曰：不识。"
+          }
+        ],
+        "quest": "tea",
+        "stage": "official_notice",
+        "only_in_stage": true,
+        "inspected_flag": "tea_notice_death_seen",
+        "inspect_action": "tea_inspect_notice_death",
+        "actions": [],
+        "rect": [
+          0.783898,
+          0.628527,
+          0.088277,
+          0.136364
+        ],
+        "anchor": [
+          0.828037,
+          0.696708
+        ],
+        "texture": "",
+        "region": [],
+        "memory_object_id": "tea.notice_death"
+      },
+      {
+        "id": "tea.notice_cups",
+        "label": "午后的附记",
+        "description": "顾青萝自行至院中。\n煮水。\n取茶。\n置杯二。\n\n弟子问：“为何置二杯？”\n顾青萝想了很久。\n“不知道。”\n“总觉得少一只不对。”",
+        "pages": [
+          {
+            "speaker": "蜀山弟子后事记录",
+            "text": "顾青萝自行至院中。\n煮水。\n取茶。\n置杯二。"
+          },
+          {
+            "speaker": "午后的附记",
+            "text": "弟子问：“为何置二杯？”\n顾青萝想了很久。\n“不知道。”\n“总觉得少一只不对。”"
+          }
+        ],
+        "quest": "tea",
+        "stage": "official_notice",
+        "only_in_stage": true,
+        "inspected_flag": "tea_notice_cups_seen",
+        "inspect_action": "tea_inspect_notice_cups",
+        "actions": [],
+        "rect": [
+          0.810028,
+          0.700627,
+          0.15113,
+          0.183386
+        ],
+        "anchor": [
+          0.885593,
+          0.79232
+        ],
+        "texture": "",
+        "region": [],
+        "requires_flags": {
+          "tea_notice_death_seen": true
+        },
+        "memory_object_id": "tea.notice_cups"
+      }
+    ]
+  },
+  "mountain_gate": {
+    "label": "山门庭院",
+    "title": "山门庭院",
+    "accent": "#4b6b62",
+    "description": "青瓦石阶连着远山松色，檐下常有橘猫小憩，偶尔能撞见同门或师长路过。",
+    "background": "res://assets/art/courtyard/mountain-gate-v1.png",
+    "present": [
+      "player_yanqiu",
+      "disciple_xiaotang",
+      "disciple_yunzhou"
+    ],
+    "actors": [
+      {
+        "character": "player_yanqiu",
+        "texture": "res://assets/art/chapter1_cast/jiang_standing.webp",
+        "x": 0.24,
+        "y": 0.9,
+        "height": 0.62,
+        "z": 2,
+        "flip": false
+      },
+      {
+        "character": "disciple_xiaotang",
+        "x": 0.54,
+        "y": 0.9,
+        "height": 0.58,
+        "z": 2,
+        "flip": false
+      },
+      {
+        "character": "disciple_yunzhou",
+        "x": 0.77,
+        "y": 0.9,
+        "height": 0.63,
+        "z": 2,
+        "flip": false
+      }
+    ]
+  }
+}

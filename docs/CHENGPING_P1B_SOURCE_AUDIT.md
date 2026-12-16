@@ -4,8 +4,8 @@
 
 ## 来源与操作边界
 
-- 主项目是 `/home/x1-lite/games/shu`，实际 `pwd`、`whoami` 为该路径和 `x1-lite`，Bash / X1 Lite Fedora 原生 Linux；开始基线 `codex/x1-shu-integration-plan` / `e1e682a72af842253e613b30efd2d1f27f662fd9`，origin `https://github.com/jggagi/shu.git`，开始工作区干净。
-- 只读来源为 `/home/x1-lite/games/chengping`，`codex/vertical-slice` / **`a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6`**，origin `https://github.com/jggagi/chengping.git`。审查前后均为该 HEAD、工作区干净。没有在来源运行导入、改文件、共享缓存、整仓合并或复制目录覆盖。
+- 主项目是 `/home/x1-lite/games/shu`，实际 `pwd`、`whoami` 为该路径和 `x1-lite`，Bash / X1 Lite Fedora 原生 Linux；开始基线 `codex/x1-shu-integration-plan` / `e1e682a72af842253e613b30efd2d1f27f662fd9`，origin `
+- 只读来源为 `/home/x1-lite/games/chengping`，`codex/vertical-slice` / **`a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6`**，origin ` HEAD、工作区干净。没有在来源运行导入、改文件、共享缓存、整仓合并或复制目录覆盖。
 - 完整读取了承平 `AGENTS.md`、`CODEX_START_HERE.md`、`GAME_DESIGN_SPEC.md`、`IMPLEMENTATION_STATUS.md`、`PLAYTEST.md`、`ENVIRONMENT.md`；另读 Shu `AGENTS.md`、`README.md`、`SPEC.md`、`DECISIONS.md`、`DEVELOPMENT.md`、整合规划、X1 开发入口、P1a 记录和 P1b 交接。
 - 来源文档中的 Windows / WSL 位置是承平自身职责记录；本片遵从用户明确要求，在 X1 原生 Linux 的 Shu 工作副本实施。Mac mini 资料保留，承平保持独立来源。
 

@@ -237,7 +237,7 @@ func _open_trial_archive(run_id: String, revision: int, button_id: String) -> vo
 
 func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var panel := super._build_chapter_actions(pack)
-	if not title_trial_practice or pack.get("id") != CHAPTER_PACK:
+	if not title_trial_practice or not _is_chapter_pack(pack):
 		return panel
 	var wooden := panel.find_child("OpenFormationSkirmish", true, false) as Button
 	var row := wooden.get_parent() as HBoxContainer
@@ -337,7 +337,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _create_session(pack: Dictionary) -> RefCounted:
-	if pack.get("id") != CHAPTER_PACK:
+	if not _is_chapter_pack(pack):
 		return super._create_session(pack)
 	var session := TrialSession.new()
 	_configure_wooden_session(session)

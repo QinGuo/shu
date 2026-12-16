@@ -6,7 +6,7 @@
   "description": "街口的借匾记和药铺口述都找得到。回到罗松年摊前，给一道旧刻印找个说法。",
   "base_manifest": "res://games/shu_companion_handoff/game.json",
   "source": {
-    "repo": "jggagi/sub",
+    "repo": "独立支线归档位置",
     "path": "shanxia-tray-mark/episode.json",
     "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
     "sha256": "a2312e9e19ca6578fa3af8a840ac9fff180b7facce6b43c9cd9ff87ea6f221c2",

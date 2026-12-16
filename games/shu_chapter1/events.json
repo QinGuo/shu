@@ -1,0 +1,1531 @@
+{
+  "mentor_tip": {
+    "title": "慢半步",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "师父，刚才那一剑，我明明已经快了，怎么还是收不住？",
+        "voice": "opening",
+        "next": "sit"
+      },
+      "sit": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "过来坐。你这口气，还留在剑坪上呢。",
+        "voice": "sit",
+        "next": "hurry"
+      },
+      "hurry": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "我就是想早些练好，免得总让您等。",
+        "voice": "hurry",
+        "next": "advice"
+      },
+      "advice": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "剑快一点不难。难的是出剑时，心里不抢那一步。",
+        "voice": "advice",
+        "next": "choice"
+      },
+      "choice": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "先陪我听一会儿雨。等肩膀松了，再想刚才那一剑。",
+        "voice": "choice",
+        "options": [
+          {
+            "id": "take_lesson",
+            "label": "坐下来，随师父调息（精力8 · 1时辰）",
+            "next": "lesson_taken",
+            "action": "claim_mentor_lesson",
+            "conditions": {
+              "stats_gte": {
+                "energy": 8
+              },
+              "flags": {
+                "mentor_lesson_accepted": false
+              }
+            }
+          },
+          {
+            "id": "return_to_practice",
+            "label": "先回去自己试试",
+            "next": "lesson_skipped",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "lesson_taken": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "好，我不抢。先把这一口气放稳。",
+        "voice": "lesson_taken",
+        "next": "lesson_reply"
+      },
+      "lesson_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "这就对了。待会儿再出剑，记住此刻肩上的轻松。",
+        "voice": "lesson_reply",
+        "next": "end"
+      },
+      "lesson_skipped": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "那我先去试试。要是还不对，我再来找您。",
+        "voice": "lesson_skipped",
+        "next": "skip_reply"
+      },
+      "skip_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "去吧。慢半步，也无妨。",
+        "voice": "skip_reply",
+        "next": "end"
+      },
+      "end": {
+        "type": "end",
+        "text": "这番话先记在心里。下一次修习，看看剑势是否更稳。",
+        "set_flags": {
+          "mentor_lesson_heard": true
+        }
+      }
+    }
+  },
+  "mentor_practice_report": {
+    "title": "练剑回报",
+    "start": "report_question",
+    "nodes": {
+      "report_question": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "方才那套剑，练得如何？",
+        "voice": "report_question",
+        "options": [
+          {
+            "id": "with_lesson",
+            "label": "说说调息后的体会",
+            "next": "report_calm",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "mentor_lesson_accepted": true
+              }
+            }
+          },
+          {
+            "id": "self_practice",
+            "label": "说说自己试剑的体会",
+            "next": "report_try",
+            "action": "",
+            "conditions": {
+              "flags": {
+                "mentor_lesson_accepted": false
+              }
+            }
+          },
+          {
+            "id": "later",
+            "label": "稍后再向师父回报",
+            "next": "laterend",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "report_calm": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "这回我没急着抢那一步，剑也收稳了。",
+        "voice": "report_calm",
+        "next": "report_calm_reply"
+      },
+      "report_calm_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "嗯，先记住这份从容。明日再练，不必把今天的力气都用尽。",
+        "voice": "report_calm_reply",
+        "next": "end"
+      },
+      "report_try": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "刚才还是有些急，不过我知道该从哪儿改了。",
+        "voice": "report_try",
+        "next": "report_try_reply"
+      },
+      "report_try_reply": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "知道哪里急，就有了进步。先歇歇，明日再来。",
+        "voice": "report_try_reply",
+        "next": "end"
+      },
+      "end": {
+        "type": "end",
+        "text": "今日听教与练剑已记下，歇息后仍可继续修行。",
+        "set_flags": {
+          "mentor_reported": true
+        }
+      },
+      "laterend": {
+        "type": "end",
+        "text": "今日练剑已记录，稍后仍可回廊复命。"
+      }
+    }
+  },
+  "herb_delivery": {
+    "title": "午时验货",
+    "start": "delivery_choice",
+    "nodes": {
+      "delivery_choice": {
+        "type": "choice",
+        "text": "药铺柜前并着两面竹匾，苏阿禾把验货簿推到桌沿。\n两面匾看起来差不多。可以留下来逐匾复核，也可以核对货牌和匾脚的记号再动手。\n有一点理解，并看过货牌和竹匾，就能按记号分装。理解可在听雨廊领会，也可去书铺习得。",
+        "options": [
+          {
+            "id": "review_baskets",
+            "label": "逐匾复核 · 1时辰",
+            "action": "herb_delivery_review",
+            "next": "reviewed",
+            "conditions": {}
+          },
+          {
+            "id": "sort_baskets",
+            "label": "按记号分装 · 即刻",
+            "action": "herb_delivery_sort",
+            "next": "sorted",
+            "conditions": {}
+          },
+          {
+            "id": "visit_street",
+            "label": "先到街上看看",
+            "action": "",
+            "next": "left",
+            "conditions": {}
+          }
+        ]
+      },
+      "reviewed": {
+        "type": "end",
+        "text": "天光又移了一格。门边还压着罗松年的空收条。"
+      },
+      "sorted": {
+        "type": "end",
+        "text": "罗松年提走单绳竹匾。苏阿禾当场划掉了这笔退货。"
+      },
+      "left": {
+        "type": "end",
+        "text": "验货簿仍翻在原页。"
+      }
+    }
+  },
+  "bookstall_notes": {
+    "title": "书铺校记",
+    "start": "check_papers",
+    "nodes": {
+      "correct": {
+        "type": "end",
+        "text": "抄页已校定，渡簿的取货和签收在两岸各有一条。"
+      },
+      "mistake": {
+        "type": "end",
+        "text": "案上的原件仍可翻看。"
+      },
+      "copy": {
+        "type": "end",
+        "text": "两张带时辰与字号的小签已经抄齐。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "鹅卵石仍压着两张原件。"
+      },
+      "check_papers": {
+        "type": "choice",
+        "text": "柳知衡用鹅卵石压住卷起的纸角。抄页只剩一句待校：货船由西往东。\n核对两张同号存根，这一行该怎么记？\n校对正确可得两点理解，也可安心逐条抄录。",
+        "options": [
+          {
+            "id": "east_to_west",
+            "label": "东岸取，西岸交\n1时辰",
+            "action": "bookstall_correct",
+            "next": "correct",
+            "conditions": {}
+          },
+          {
+            "id": "west_to_east",
+            "label": "西岸取，东岸交\n1时辰",
+            "action": "bookstall_mistake",
+            "next": "mistake",
+            "conditions": {}
+          },
+          {
+            "id": "copy_bookstall",
+            "label": "逐条抄录\n2时辰 · 理解+1",
+            "action": "bookstall_copy",
+            "next": "copy",
+            "conditions": {}
+          },
+          {
+            "id": "leave_bookstall",
+            "label": "先去街上",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ],
+        "records": [
+          "荷字三号 · 辰时，船户在东岸取货。",
+          "荷字三号 · 巳时，货主在西岸签收。"
+        ]
+      }
+    }
+  },
+  "bridge_handoff_receipt": {
+    "title": "石桥签收回条",
+    "start": "read_papers",
+    "nodes": {
+      "read_papers": {
+        "type": "choice",
+        "text": "苏阿禾把两联回条一上一下压在柜角。\n校录两联可得两点理解。纸留在柜上，日后也能来读。",
+        "records": [
+          "出库联 · 山下药铺发出药篓，附号签。",
+          "签收联 · 对岸验签收篓，木签随返程交回。"
+        ],
+        "options": [
+          {
+            "id": "copy_handoff",
+            "label": "校录两联\n1时辰 · 理解+2",
+            "action": "copy_handoff_receipt",
+            "next": "copied",
+            "conditions": {}
+          },
+          {
+            "id": "leave_handoff",
+            "label": "先收起 · 免费",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "copied": {
+        "type": "end",
+        "text": "两张原件仍压在柜角，新抄页已夹进江砚秋的札记。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "两联照原样留在柜角，往后走近药铺还可翻看。"
+      }
+    }
+  },
+  "road_handoff_receipt": {
+    "title": "官道转递回条",
+    "start": "read_papers",
+    "nodes": {
+      "read_papers": {
+        "type": "choice",
+        "text": "苏阿禾把行栈刚送来的转递联和空白签收联并排铺开。\n校录两联可得两点理解。纸留在柜上，日后也能来读。",
+        "records": [
+          "转递联 · 行栈已接篓，登记接手人，改走官道。",
+          "签收联 · 暂空，待收货处签收后补回。"
+        ],
+        "options": [
+          {
+            "id": "copy_handoff",
+            "label": "校录两联\n1时辰 · 理解+2",
+            "action": "copy_handoff_receipt",
+            "next": "copied",
+            "conditions": {}
+          },
+          {
+            "id": "leave_handoff",
+            "label": "先收起 · 免费",
+            "action": "",
+            "next": "leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "copied": {
+        "type": "end",
+        "text": "两张原件仍压在柜角，新抄页已夹进江砚秋的札记。"
+      },
+      "leave": {
+        "type": "end",
+        "text": "两联照原样留在柜角，往后走近药铺还可翻看。"
+      }
+    }
+  },
+  "formation_debrief": {
+    "title": "阵后问剑",
+    "start": "question",
+    "nodes": {
+      "question": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "听岚把木人阵画在纸上。我看了两遍。那阵里，你最想重走哪一步？",
+        "options": [
+          {
+            "id": "study_blade",
+            "label": "复盘开阵",
+            "next": "blade",
+            "action": "debrief_blade",
+            "conditions": {}
+          },
+          {
+            "id": "study_team",
+            "label": "复盘接应",
+            "next": "team",
+            "action": "debrief_team",
+            "conditions": {}
+          },
+          {
+            "id": "debrief_later",
+            "label": "改日再谈",
+            "next": "later",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "blade": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "出了剑，脚还得能走。下回站到松木栅前，先找剑落下以后能退的那一格。",
+        "next": "blade_end"
+      },
+      "team": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "想一想听岚的脚步。她要从南面过来，你踏进中路的那一步就可以缓一缓。",
+        "next": "team_end"
+      },
+      "blade_end": {
+        "type": "end",
+        "text": "江砚秋在阵图上补了一个退步的记号。"
+      },
+      "team_end": {
+        "type": "end",
+        "text": "江砚秋换了一支笔，沿山石画出听岚可走的路。"
+      },
+      "later": {
+        "type": "end",
+        "text": "叶知闲把阵图压在砚台边，示意江砚秋有空再来。"
+      }
+    }
+  },
+  "evening_tray_offer": {
+    "title": "收簿之后",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "su_ahe",
+        "text": "验货簿已经收了。罗师傅留下这只空竹匾，说要换一道绳。你若往西边走，愿替我把它带过去吗？",
+        "options": [
+          {
+            "id": "take_empty_tray",
+            "label": "接下空竹匾",
+            "next": "accepted",
+            "action": "accept_empty_tray",
+            "conditions": {}
+          },
+          {
+            "id": "leave_empty_tray",
+            "label": "改日再说",
+            "next": "later",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "accepted": {
+        "type": "end",
+        "text": "苏阿禾捏住松绳，把匾托到江砚秋手里。罗松年的摊子在西边。"
+      },
+      "later": {
+        "type": "end",
+        "text": "苏阿禾把空匾靠回柜脚。"
+      }
+    }
+  },
+  "evening_tray_return": {
+    "title": "罗师傅的空匾",
+    "start": "handoff",
+    "nodes": {
+      "handoff": {
+        "type": "choice",
+        "speaker": "luo_songnian",
+        "text": "这只匾我认得，匾脚磨出一道白印。先放在这儿吧。你若有空，我正好教你怎么收这道绳。",
+        "options": [
+          {
+            "id": "hand_over_tray",
+            "label": "交还空匾",
+            "next": "returned",
+            "action": "return_empty_tray",
+            "conditions": {}
+          },
+          {
+            "id": "learn_tray_knot",
+            "label": "留下学扣绳",
+            "next": "lesson",
+            "action": "study_empty_tray_knot",
+            "conditions": {}
+          },
+          {
+            "id": "return_later",
+            "label": "稍后再来",
+            "next": "later",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "returned": {
+        "type": "end",
+        "text": "罗松年将空匾翻过来晾着，抬手向江砚秋道谢。"
+      },
+      "lesson": {
+        "type": "say",
+        "speaker": "luo_songnian",
+        "text": "一手压着绳根，另一手留一指余地，最后再收紧。你们手里握剑时，兴许也能试试这点余地。",
+        "next": "learned"
+      },
+      "learned": {
+        "type": "end",
+        "text": "江砚秋回想方才掌中的松紧，打算在下一趟练剑时试一试。"
+      },
+      "later": {
+        "type": "end",
+        "text": "江砚秋把空匾重新扶稳，等有空再来。"
+      }
+    }
+  },
+  "journey_home_bridge": {
+    "title": "石桥交割",
+    "summary": "江砚秋与沈听岚守住药篓，完成了石桥交割。",
+    "start": "question",
+    "nodes": {
+      "question": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "桥头那枚木签我已收好。你想想，那会儿是怎样一边看着来路，一边护住脚旁的药篓？",
+        "options": [
+          {
+            "id": "write_journey_entry",
+            "label": "记入江湖志",
+            "next": "inscribed",
+            "action": "inscribe_journey",
+            "conditions": {}
+          },
+          {
+            "id": "journey_later",
+            "label": "改日再写",
+            "next": "later",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "inscribed": {
+        "type": "end",
+        "text": "砚秋在「石桥」二字旁画下药篓落地的位置。"
+      },
+      "later": {
+        "type": "end",
+        "text": "叶知闲把江湖志留在桌上，等砚秋有空再写。"
+      }
+    }
+  },
+  "journey_home_relay": {
+    "title": "隔日补运",
+    "summary": "江砚秋与沈听岚首趟撤回，隔日重走石桥后交割。",
+    "start": "question",
+    "nodes": {
+      "question": {
+        "type": "choice",
+        "text": "叶知闲把两趟交运的凭据并排展在江湖志旁，替砚秋按住了翻起的纸角。",
+        "options": [
+          {
+            "id": "write_journey_entry",
+            "label": "记入江湖志",
+            "next": "inscribed",
+            "action": "inscribe_journey",
+            "conditions": {}
+          },
+          {
+            "id": "journey_later",
+            "label": "改日再写",
+            "next": "later",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "inscribed": {
+        "type": "end",
+        "text": "砚秋把两次上桥后的站位画在相邻的两页上。"
+      },
+      "later": {
+        "type": "end",
+        "text": "叶知闲把江湖志留在桌上，等砚秋有空再写。"
+      }
+    }
+  },
+  "journey_home_road": {
+    "title": "官道转递",
+    "summary": "药篓已交给行栈转走官道，对岸签收仍待回报。",
+    "start": "question",
+    "nodes": {
+      "question": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "行栈肯接后半段。你把交给谁写清，签收那一栏留给收货的人。",
+        "options": [
+          {
+            "id": "write_journey_entry",
+            "label": "记入江湖志",
+            "next": "inscribed",
+            "action": "inscribe_journey",
+            "conditions": {}
+          },
+          {
+            "id": "journey_later",
+            "label": "改日再写",
+            "next": "later",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "inscribed": {
+        "type": "end",
+        "text": "砚秋记下接手的是行栈，在签收处留了一行空白。"
+      },
+      "later": {
+        "type": "end",
+        "text": "叶知闲把江湖志留在桌上，等砚秋有空再写。"
+      }
+    }
+  },
+  "journey_home_tray": {
+    "title": "街西还匾",
+    "summary": "午时验货已经错过，江砚秋替苏阿禾把空竹匾还给了罗松年。",
+    "start": "question",
+    "nodes": {
+      "question": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "午时没赶上，空匾却送到了。罗师傅在街西哪一家，你趁还记得，写在页边吧。",
+        "options": [
+          {
+            "id": "write_journey_entry",
+            "label": "记入江湖志",
+            "next": "inscribed",
+            "action": "inscribe_journey",
+            "conditions": {}
+          },
+          {
+            "id": "journey_later",
+            "label": "改日再写",
+            "next": "later",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "inscribed": {
+        "type": "end",
+        "text": "砚秋顺着记忆画到街西，在罗松年的摊前圈了一个小点。"
+      },
+      "later": {
+        "type": "end",
+        "text": "叶知闲把江湖志留在桌上，等砚秋有空再写。"
+      }
+    }
+  },
+  "companion_drills": {
+    "title": "同门合练",
+    "start": "offer",
+    "nodes": {
+      "offer": {
+        "type": "choice",
+        "text": "石面上有两道脚印。木匣边也磨出了一小片亮色。沈听岚把木剑放在手边，等江砚秋选今日的功课。",
+        "options": [
+          {
+            "id": "drill_swap",
+            "label": "练换位 · 相邻互换",
+            "action": "drill_with_tinglan",
+            "next": "end",
+            "conditions": {}
+          },
+          {
+            "id": "drill_cover",
+            "label": "练护篓 · 首击减 3",
+            "action": "drill_basket_cover",
+            "next": "end",
+            "conditions": {}
+          },
+          {
+            "id": "drill_later",
+            "label": "改日再练",
+            "action": "",
+            "next": "later",
+            "conditions": {}
+          }
+        ]
+      },
+      "end": {
+        "type": "end",
+        "text": "两人收起木剑，旧木匣仍留在剑坪上。"
+      },
+      "later": {
+        "type": "end",
+        "text": "沈听岚将木剑搁回匣边，点点头。"
+      }
+    }
+  },
+  "morning_lesson": {
+    "title": "次日晨课",
+    "start": "lesson_choice",
+    "nodes": {
+      "lesson_choice": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "今日只练一个起手。你想先把脚跟站稳，还是多走一步去找空处？",
+        "options": [
+          {
+            "id": "choose_root",
+            "label": "练定桩",
+            "action": "learn_morning_root",
+            "next": "root_end",
+            "conditions": {}
+          },
+          {
+            "id": "choose_stride",
+            "label": "练活步",
+            "action": "learn_morning_stride",
+            "next": "stride_end",
+            "conditions": {}
+          },
+          {
+            "id": "morning_later",
+            "label": "改日再练",
+            "action": "",
+            "next": "later_end",
+            "conditions": {}
+          }
+        ]
+      },
+      "root_end": {
+        "type": "end",
+        "text": "砚秋把重心落回脚跟。叶知闲伸手轻推，衣袖动了，脚未离地。"
+      },
+      "stride_end": {
+        "type": "end",
+        "text": "砚秋跨过旧线。回身时，他在原先够不到的地方多看见了一条去路。"
+      },
+      "later_end": {
+        "type": "end",
+        "text": "叶知闲拂平台上的灰。两道脚印的位置都还留着。"
+      }
+    }
+  },
+  "river_tag_offer": {
+    "title": "茶棚捡到的木签",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "text": "掌柜从茶盘底下抽出一枚木签。签背有个「满」字。小满四处替人递信，自己取货的凭据倒落在这儿。北巷辰时至午时还点货。晚了，交给行栈的何掌柜也成。",
+        "options": [
+          {
+            "id": "take_river_tag",
+            "label": "带上木签",
+            "action": "take_river_tag",
+            "next": "taken",
+            "conditions": {}
+          },
+          {
+            "id": "defer_river_tag",
+            "label": "稍后再来",
+            "action": "",
+            "next": "later",
+            "conditions": {}
+          }
+        ]
+      },
+      "taken": {
+        "type": "end",
+        "text": "掌柜擦干签上的水，把它递给砚秋。"
+      },
+      "later": {
+        "type": "end",
+        "text": "掌柜把木签放回茶盘底下。"
+      }
+    }
+  },
+  "river_tag_zhou": {
+    "title": "北巷还签",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "zhou_xiaoman",
+        "text": "是我的签！挑担的人把要领的货分在两堆，我怕认错，一直没敢去搬。你若肯陪我把记号对一遍，我今天还能把这批交齐。",
+        "options": [
+          {
+            "id": "return_tag_to_zhou",
+            "label": "陪小满点清货件",
+            "action": "return_tag_to_zhou",
+            "next": "done",
+            "conditions": {}
+          },
+          {
+            "id": "keep_river_tag",
+            "label": "先把木签收好",
+            "action": "",
+            "next": "later",
+            "conditions": {}
+          }
+        ]
+      },
+      "done": {
+        "type": "end",
+        "text": "小满照着砚秋的指点，把相像的两捆分开。他拎起自己那捆，把木签系紧了才走。"
+      },
+      "later": {
+        "type": "end",
+        "text": "小满还在试着分辨包上的记号。砚秋把木签暂放回袖里。"
+      }
+    }
+  },
+  "river_tag_inn": {
+    "title": "行栈代收",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "he_shouchuan",
+        "text": "小满每天都要来行栈对一次簿。你把签放我这儿，我夹在他那一页，等他来亲手取。",
+        "options": [
+          {
+            "id": "leave_tag_at_inn",
+            "label": "托何守川保管",
+            "action": "leave_tag_at_inn",
+            "next": "done",
+            "conditions": {}
+          },
+          {
+            "id": "keep_river_tag",
+            "label": "先把木签收好",
+            "action": "",
+            "next": "later",
+            "conditions": {}
+          }
+        ]
+      },
+      "done": {
+        "type": "end",
+        "text": "何守川在簿边记下砚秋的名字，把木签压在小满那一页。"
+      },
+      "later": {
+        "type": "end",
+        "text": "何守川把簿子合上。若要代收，随时拿来便是。"
+      }
+    }
+  },
+  "companion_handoff": {
+    "title": "剑坪换手",
+    "start": "offer",
+    "nodes": {
+      "offer": {
+        "type": "choice",
+        "text": "听岚在匣边让出半步。「先挑一样练熟。到场上，一回合只接应一回。」",
+        "options": [
+          {
+            "id": "handoff_swap",
+            "label": "砚秋来领换位",
+            "action": "learn_handoff_swap",
+            "next": "swap_end",
+            "conditions": {}
+          },
+          {
+            "id": "handoff_cover",
+            "label": "砚秋来接护篓",
+            "action": "learn_handoff_cover",
+            "next": "cover_end",
+            "conditions": {}
+          },
+          {
+            "id": "handoff_later",
+            "label": "改日再练",
+            "action": "",
+            "next": "later",
+            "conditions": {}
+          }
+        ]
+      },
+      "swap_end": {
+        "type": "end",
+        "text": "听岚把自己那道脚印留给砚秋。「到时你来喊。我们走一步给彼此留一步。」"
+      },
+      "cover_end": {
+        "type": "end",
+        "text": "收剑以后，听岚没像往常一样去提木匣。她把匣绳递给砚秋。「这回你来。」"
+      },
+      "later": {
+        "type": "end",
+        "text": "「好。」听岚把木匣留在脚印旁，「想练时来叫我。」"
+      }
+    }
+  },
+  "tray_mark_verdict": {
+    "title": "匾脚旧印",
+    "start": "decide",
+    "nodes": {
+      "decide": {
+        "type": "choice",
+        "speaker": "luo_songnian",
+        "text": "你再看看。长印旁这道短横，正挨着补过的竹篾。能说明白，就把归处写清楚。拿不准，匾可以先搁我这里。",
+        "options": [
+          {
+            "id": "explain_tray_mark",
+            "label": "对照记载，把旧匾送回药铺",
+            "action": "explain_tray_mark",
+            "next": "explained",
+            "conditions": {}
+          },
+          {
+            "id": "hold_tray_mark",
+            "label": "留在街西等人来认",
+            "action": "hold_tray_mark",
+            "next": "held",
+            "conditions": {}
+          },
+          {
+            "id": "think_tray_mark",
+            "label": "再去看看",
+            "action": "",
+            "next": "later",
+            "conditions": {}
+          }
+        ]
+      },
+      "explained": {
+        "type": "end",
+        "text": "罗松年在「两道」旁添了一行小字。砚秋抱匾走去药铺时，特意让补过的那边朝上。"
+      },
+      "held": {
+        "type": "end",
+        "text": "罗松年翻了个面，把匾放到看得见的地方。「若有人来找，我就先请他说说匾脚。」"
+      },
+      "later": {
+        "type": "end",
+        "text": "旧匾仍扣在柜上。罗松年拍掉指尖的竹屑，等砚秋回来说话。"
+      }
+    }
+  },
+  "partner_opening": {
+    "title": "同门先手",
+    "start": "offer",
+    "nodes": {
+      "offer": {
+        "type": "choice",
+        "speaker": "disciple_tinglan",
+        "text": "听岚划了条短线。「一内一外。听见衣袖响，就知道头一步往哪儿落。」",
+        "options": [
+          {
+            "id": "practice_partner_opening",
+            "label": "陪听岚合一遍起手",
+            "action": "learn_partner_opening",
+            "next": "finish",
+            "conditions": {}
+          },
+          {
+            "id": "partner_opening_later",
+            "label": "今日先做别的事",
+            "action": "",
+            "next": "later",
+            "conditions": {}
+          }
+        ]
+      },
+      "finish": {
+        "type": "end",
+        "speaker": "disciple_tinglan",
+        "text": "最后一次，两柄木剑一前一后出鞘，从头到尾没碰着。听岚把木匣提回石阶边。「下回一起进场，就从这一步起。」"
+      },
+      "later": {
+        "type": "end",
+        "speaker": "disciple_tinglan",
+        "text": "听岚用脚把短线拨平。「好。你哪天有空，再叫我来。」"
+      }
+    }
+  },
+  "tea_commission": {
+    "title": "归剑问天",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "山下老人递来一柄包着旧布的长剑：「顾前辈清醒的时候说过，死后把这柄剑送回问天峰。少侠若顺路，替她走一趟吧。」\n叶知闲在一旁点头：「既受人之托，不妨走一趟问天峰。」",
+        "options": [
+          {
+            "id": "accept_tea",
+            "label": "接过旧剑，前往问天峰旧剑坪",
+            "action": "tea_accept",
+            "next": "accepted",
+            "conditions": {}
+          },
+          {
+            "id": "decline_tea",
+            "label": "今日尚有要事，改日再去",
+            "action": "",
+            "next": "declined",
+            "conditions": {}
+          }
+        ]
+      },
+      "accepted": {
+        "type": "end",
+        "text": "旧剑沉甸甸地落在掌中。沿山阶行去，便是问天峰旧剑坪。"
+      },
+      "declined": {
+        "type": "end",
+        "text": "老人收好旧剑，说改日再来候着。"
+      }
+    }
+  },
+  "uncle_guantao_gate": {
+    "title": "山门问心",
+    "start": "sight",
+    "nodes": {
+      "sight": {
+        "type": "say",
+        "speaker": "uncle_guantao",
+        "text": "叶师兄素来教你「慢半步」。可山下集镇里的人，会等你把气喘匀再出手吗？",
+        "next": "reply"
+      },
+      "reply": {
+        "type": "say",
+        "speaker": "player_yanqiu",
+        "text": "余师叔。师父说，先看清脚下，出剑才不会乱。",
+        "next": "probe"
+      },
+      "probe": {
+        "type": "say",
+        "speaker": "uncle_guantao",
+        "text": "道心如剑，宁折不曲。世事多变，唯人心最难。你且多看、多想、少轻信。",
+        "next": "choice"
+      },
+      "choice": {
+        "type": "choice",
+        "speaker": "uncle_guantao",
+        "text": "若在山下撞见有人改单赖账、说辞各异，你先凭什么断是非？",
+        "options": [
+          {
+            "id": "rule_path",
+            "label": "先守规矩与本分，不随人起哄（1 时辰 · 修为 +4）",
+            "action": "guantao_choose_rule",
+            "next": "end_rule",
+            "conditions": {}
+          },
+          {
+            "id": "heart_path",
+            "label": "先查物证与人心虚实，不轻信一面之词（1 时辰 · 理解 +2）",
+            "action": "guantao_choose_heart",
+            "next": "end_heart",
+            "conditions": {}
+          },
+          {
+            "id": "leave_gate",
+            "label": "弟子再多想想，先行告退",
+            "action": "",
+            "next": "end_leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "end_rule": {
+        "type": "end",
+        "speaker": "uncle_guantao",
+        "text": "「记住了。后山松院我已经安排了两位门下师兄，等你和听岚去过一回实招。」"
+      },
+      "end_heart": {
+        "type": "end",
+        "speaker": "uncle_guantao",
+        "text": "「光会想不够，手里也得立得住。后山松院有两位门下师兄候着，去试一回真刀真棍。」"
+      },
+      "end_leave": {
+        "type": "end",
+        "speaker": "uncle_guantao",
+        "text": "余观涛收回目光，负手望向山门外的云阶。"
+      }
+    }
+  },
+  "xiaotang_herbs": {
+    "title": "山草辨潮",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "type": "choice",
+        "speaker": "disciple_xiaotang",
+        "text": "「砚秋！你快闻闻这把半夏干姜。山下潮气重，药材晒透和回潮的斤两能差出一成呢！要不要跟我学认一认？」",
+        "options": [
+          {
+            "id": "learn_herbs",
+            "label": "随小棠学认药草折耗（1 时辰 · 精力 10 · 习得药理）",
+            "action": "study_herb_lore",
+            "next": "learned",
+            "conditions": {
+              "stats_gte": {
+                "energy": 10
+              },
+              "flags": {
+                "herb_lore_learned": false
+              }
+            }
+          },
+          {
+            "id": "help_sort_herbs",
+            "label": "再帮小棠晒药理草（1 时辰 · 精力 10 · 修为 +6）",
+            "action": "chat_xiaotang_again",
+            "next": "helped",
+            "conditions": {
+              "stats_gte": {
+                "energy": 10
+              },
+              "flags": {
+                "herb_lore_learned": true
+              }
+            }
+          },
+          {
+            "id": "leave_xiaotang",
+            "label": "我先去忙别的，待会儿再来",
+            "action": "",
+            "next": "later",
+            "conditions": {}
+          }
+        ]
+      },
+      "learned": {
+        "type": "end",
+        "speaker": "disciple_xiaotang",
+        "text": "「记住啦！油纸衬底才不回潮。要是山下药行闹斤两误会，你一摸成色就能说清！」"
+      },
+      "helped": {
+        "type": "end",
+        "speaker": "disciple_xiaotang",
+        "text": "「嘿嘿，两个人分药快多了！这包清凉草留给你下山路上解乏。」"
+      },
+      "later": {
+        "type": "end",
+        "speaker": "disciple_xiaotang",
+        "text": "「好呀！我把药篮摆在石阶边，随时来找我！」"
+      }
+    }
+  },
+  "yunzhou_records": {
+    "title": "对册辨微",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "type": "choice",
+        "speaker": "disciple_yunzhou",
+        "text": "「砚秋，书中自有山河，账册里也藏着世情。凡见单据涂改，未必是私改斤两——多半要看抄录行格和入库日期。一起对两页？」",
+        "options": [
+          {
+            "id": "learn_archive",
+            "label": "随云舟学对册查证（1 时辰 · 精力 10 · 理解 +4）",
+            "action": "study_archive_sense",
+            "next": "learned",
+            "conditions": {
+              "stats_gte": {
+                "energy": 10
+              },
+              "flags": {
+                "archive_sense_learned": false
+              }
+            }
+          },
+          {
+            "id": "read_more",
+            "label": "与云舟续读山志（1 时辰 · 精力 10 · 理解 +3）",
+            "action": "chat_yunzhou_again",
+            "next": "read",
+            "conditions": {
+              "stats_gte": {
+                "energy": 10
+              },
+              "flags": {
+                "archive_sense_learned": true
+              }
+            }
+          },
+          {
+            "id": "leave_yunzhou",
+            "label": "改日再来讨教",
+            "action": "",
+            "next": "later",
+            "conditions": {}
+          }
+        ]
+      },
+      "learned": {
+        "type": "end",
+        "speaker": "disciple_yunzhou",
+        "text": "「记下这三条核对次序。下山若逢书铺或行栈起争执，或许比拔剑更管用。」"
+      },
+      "read": {
+        "type": "end",
+        "speaker": "disciple_yunzhou",
+        "text": "顾云舟轻摇折扇：「多记一桩风物，便多懂一分人心。」"
+      },
+      "later": {
+        "type": "end",
+        "speaker": "disciple_yunzhou",
+        "text": "「无妨，我常在山门石阶旁读书。」"
+      }
+    }
+  },
+  "ferry_ledger_open": {
+    "title": "渡口旧单",
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "type": "choice",
+        "speaker": "he_shouchuan",
+        "text": "「少侠来得巧。前日渡口发来一单半夏干姜，单上斤两有涂改，称出来又少了近一成。若第三日午时封单前查不清，只能先扣跑腿的周小满押银了。」",
+        "options": [
+          {
+            "id": "take_ferry",
+            "label": "我替你问问街坊，赶在第三日午时前查明",
+            "action": "accept_ferry_case",
+            "next": "taken",
+            "conditions": {}
+          },
+          {
+            "id": "skip_ferry",
+            "label": "我眼下尚有别事，稍后再说",
+            "action": "",
+            "next": "skipped",
+            "conditions": {}
+          }
+        ]
+      },
+      "taken": {
+        "type": "end",
+        "speaker": "he_shouchuan",
+        "text": "「有劳少侠！周小满、书铺柳先生、行商罗掌柜都在街上，去问问不费时辰，查出头绪再来找我。」"
+      },
+      "skipped": {
+        "type": "end",
+        "speaker": "he_shouchuan",
+        "text": "何守川摇摇头，把货单重新压在算盘底下。"
+      }
+    }
+  },
+  "ferry_ledger_resolve": {
+    "title": "渡口旧单 · 回话",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "type": "choice",
+        "speaker": "he_shouchuan",
+        "text": "何守川摊开单据与算盘：「少侠问过街坊了？这笔半夏干姜的账，依你看该怎么断？」",
+        "options": [
+          {
+            "id": "opt_herb",
+            "label": "【药理辨潮】指明回潮缩称与油纸防潮法（需小棠药理 + 验药 · 1 时辰）",
+            "action": "resolve_ferry_herb",
+            "next": "end_herb",
+            "conditions": {
+              "flags": {
+                "herb_lore_learned": true,
+                "ferry_clue_herbs": true
+              }
+            }
+          },
+          {
+            "id": "opt_archive",
+            "label": "【核册对笔】比对书铺旧簿证明串行补字（需云舟对册或理解≥6 + 核笔 · 1 时辰）",
+            "action": "resolve_ferry_archive",
+            "next": "end_archive",
+            "conditions": {
+              "flags": {
+                "ferry_clue_book": true
+              }
+            }
+          },
+          {
+            "id": "opt_mediate",
+            "label": "【居中调停】先缓扣押银，留待下批货补验（1 时辰）",
+            "action": "resolve_ferry_mediate",
+            "next": "end_mediate",
+            "conditions": {}
+          },
+          {
+            "id": "opt_more",
+            "label": "我再去街上多问两句",
+            "action": "",
+            "next": "end_more",
+            "conditions": {}
+          }
+        ]
+      },
+      "end_herb": {
+        "type": "end",
+        "speaker": "he_shouchuan",
+        "text": "「原来是没衬油纸回了潮！少侠在山上学的药理真管用，我这就把押银还给小满！」"
+      },
+      "end_archive": {
+        "type": "end",
+        "speaker": "he_shouchuan",
+        "text": "「行格一核便清清楚楚，原是账房自己抄串了行！险些冤枉了孩子，多谢少侠！」"
+      },
+      "end_mediate": {
+        "type": "end",
+        "speaker": "he_shouchuan",
+        "text": "「既如此，先记作缓账。等下回船到，再把斤两对清吧。」"
+      },
+      "end_more": {
+        "type": "end",
+        "speaker": "he_shouchuan",
+        "text": "「好，封单在第三日午时前，少侠趁早。」"
+      }
+    }
+  },
+  "city_ferry_post_event": {
+    "title": "远行舟渡",
+    "start": "choose_city",
+    "nodes": {
+      "choose_city": {
+        "type": "choice",
+        "speaker": "",
+        "text": "舟渡木牌挂着南往成都与东赴杭州的船期。眼前画舫轻泊，要前往哪一座名城漫游？",
+        "options": [
+          {
+            "id": "opt_chengdu",
+            "label": "赴成都城 · 锦官行旅",
+            "action": "travel_chengdu_from_post",
+            "next": "end_chengdu",
+            "conditions": {}
+          },
+          {
+            "id": "opt_hangzhou",
+            "label": "赴杭州城 · 临安行旅",
+            "action": "travel_hangzhou_from_post",
+            "next": "end_hangzhou",
+            "conditions": {}
+          },
+          {
+            "id": "opt_stay",
+            "label": "暂留山下集镇",
+            "action": "",
+            "next": "end_stay",
+            "conditions": {}
+          }
+        ]
+      },
+      "end_chengdu": {
+        "type": "end",
+        "speaker": "",
+        "text": "客舟离岸过万里桥，即将踏入成都锦官城。"
+      },
+      "end_hangzhou": {
+        "type": "end",
+        "speaker": "",
+        "text": "轻舟顺流而下，即将入杭州临安西湖。"
+      },
+      "end_stay": {
+        "type": "end",
+        "speaker": "",
+        "text": "且在集镇街口再走走。"
+      }
+    }
+  },
+  "tinglan_moon_sword": {
+    "title": "霜灯试剑",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "disciple_tinglan",
+        "text": "听岚独自在石坪灯影下收剑吐纳，见你走近，剑尖微挑：「砚秋，你觉得寒霜剑意最难在出剑，还是在收势？」",
+        "next": "choice"
+      },
+      "choice": {
+        "type": "choice",
+        "speaker": "disciple_tinglan",
+        "text": "山风拂动青衫衣角，她等着你的回应。",
+        "options": [
+          {
+            "id": "opt_spar",
+            "label": "陪她拆解寒霜收势三拍（1时辰 · 精力8 · 听岚情义+20 · 剑术+4）",
+            "action": "bond_tinglan_opt_a",
+            "next": "end_spar",
+            "conditions": {
+              "stats_gte": {"energy": 8}
+            }
+          },
+          {
+            "id": "opt_tea",
+            "label": "递上热茶，听她讲初入蜀山的旧事（1时辰 · 精力8 · 听岚情义+20 · 心情+15）",
+            "action": "bond_tinglan_opt_b",
+            "next": "end_tea",
+            "conditions": {
+              "stats_gte": {"energy": 8}
+            }
+          },
+          {
+            "id": "opt_leave",
+            "label": "先退开片刻",
+            "action": "",
+            "next": "end_leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "end_spar": {
+        "type": "end",
+        "speaker": "disciple_tinglan",
+        "text": "两柄剑在灯下交错收住。听岚唇角微扬：「你肯护我半寸退路，往后入阵更稳了。」"
+      },
+      "end_tea": {
+        "type": "end",
+        "speaker": "disciple_tinglan",
+        "text": "听岚捧盏低声道：「师门里人人催我练快些，只有你叫我别急。」"
+      },
+      "end_leave": {
+        "type": "end",
+        "speaker": "disciple_tinglan",
+        "text": "听岚轻轻点头：「待你得了闲，再陪我拆两式。」"
+      }
+    }
+  },
+  "xiaotang_night_decoction": {
+    "title": "药房夜煎",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "disciple_xiaotang",
+        "text": "药炉青烟飘散，唐小棠正蹲在炉旁拨炭火，见你探头进来连忙招手：「这炉安神汤差最后半柱香成药，要不帮忙盯着？」",
+        "next": "choice"
+      },
+      "choice": {
+        "type": "choice",
+        "speaker": "disciple_xiaotang",
+        "text": "炭火轻响，药香漫满廊檐。",
+        "options": [
+          {
+            "id": "opt_fire",
+            "label": "替她看火辨味，顺手理齐药包（1时辰 · 精力8 · 小棠情义+20 · 修为+4 · 钱文+30）",
+            "action": "bond_xiaotang_opt_a",
+            "next": "end_fire",
+            "conditions": {
+              "stats_gte": {"energy": 8}
+            }
+          },
+          {
+            "id": "opt_story",
+            "label": "盘腿坐下，听她讲青城山采药趣事（1时辰 · 精力8 · 小棠情义+20 · 心情+18 · 理解+3）",
+            "action": "bond_xiaotang_opt_b",
+            "next": "end_story",
+            "conditions": {
+              "stats_gte": {"energy": 8}
+            }
+          },
+          {
+            "id": "opt_leave",
+            "label": "先去忙别的，待会儿再来",
+            "action": "",
+            "next": "end_leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "end_fire": {
+        "type": "end",
+        "speaker": "disciple_xiaotang",
+        "text": "唐小棠把余下药钱硬塞进你袖里：「火候比我还准，往后下山少不了要你搭把手！」"
+      },
+      "end_story": {
+        "type": "end",
+        "speaker": "disciple_xiaotang",
+        "text": "她双眼亮晶晶的：「等三日功课了结，我带你认几株只有雨后才肯露头的灵草。」"
+      },
+      "end_leave": {
+        "type": "end",
+        "speaker": "disciple_xiaotang",
+        "text": "小棠朝你摆摆手：「那我先看火啦！」"
+      }
+    }
+  },
+  "yunzhou_bamboo_chess": {
+    "title": "松下对棋",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "type": "say",
+        "speaker": "disciple_yunzhou",
+        "text": "顾云舟将棋盘搁在青石几上，取扇掩唇一笑：「棋盘方寸最见兵阵生门，砚秋可愿与我手谈一局？」",
+        "next": "choice"
+      },
+      "choice": {
+        "type": "choice",
+        "speaker": "disciple_yunzhou",
+        "text": "黑白棋子映着松影，他指尖轻扣棋盒。",
+        "options": [
+          {
+            "id": "opt_tactics",
+            "label": "落子争先，以战棋绕背之理对局（1时辰 · 精力8 · 云舟情义+20 · 理解+5 · 剑术+2）",
+            "action": "bond_yunzhou_opt_a",
+            "next": "end_tactics",
+            "conditions": {
+              "stats_gte": {"energy": 8}
+            }
+          },
+          {
+            "id": "opt_scroll",
+            "label": "缓落闲子，同他翻谈蜀山与临安旧卷（1时辰 · 精力8 · 云舟情义+20 · 修为+4 · 钱文+30）",
+            "action": "bond_yunzhou_opt_b",
+            "next": "end_scroll",
+            "conditions": {
+              "stats_gte": {"energy": 8}
+            }
+          },
+          {
+            "id": "opt_leave",
+            "label": "改日再来对棋手谈",
+            "action": "",
+            "next": "end_leave",
+            "conditions": {}
+          }
+        ]
+      },
+      "end_tactics": {
+        "type": "end",
+        "speaker": "disciple_yunzhou",
+        "text": "顾云舟击扇赞叹：「好一记虚晃穿隙！这一招用进真阵里，必能撕开破绽。」"
+      },
+      "end_scroll": {
+        "type": "end",
+        "speaker": "disciple_yunzhou",
+        "text": "他收起棋秤笑道：「这卷舆图手抄原本卖三十文，既与知音对坐，便是你的了。」"
+      },
+      "end_leave": {
+        "type": "end",
+        "speaker": "disciple_yunzhou",
+        "text": "顾云舟执扇施礼：「棋秤暂留此处，随时奉陪。」"
+      }
+    }
+  }
+}

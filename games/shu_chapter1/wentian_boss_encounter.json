@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "id": "wentian_boss_sanctum",
+  "width": 6,
+  "height": 5,
+  "round_limit": 12,
+  "obstacles": [
+    [2, 0],
+    [3, 4]
+  ],
+  "mechanisms": [
+    {
+      "id": "north_monolith",
+      "name": "北辰共鸣剑石",
+      "pos": [2, 1]
+    },
+    {
+      "id": "south_monolith",
+      "name": "南明共鸣剑石",
+      "pos": [3, 3]
+    }
+  ],
+  "barricades": [
+    {
+      "id": "wooden_gate",
+      "name": "问天镇剑石台",
+      "pos": [2, 2],
+      "hp": 8,
+      "max_hp": 8
+    }
+  ],
+  "presentation": {
+    "title": "问天剑坛 · 暮霞崖顶试炼",
+    "win": "玄霄与衡岳收剑归鞘，问天古石碑静鸣不止，江砚秋正式承得「问天归真剑」真传！",
+    "loss": "绝顶夕风沉重，暂且收剑稳住内息，记下玄霄蓄势与双石碑破招之机。",
+    "open_log": "夕阳映照问天古石坛，双座刻剑石碑静立，问天守坛长老·玄霄携护坛剑卫·衡岳考校蜀山剑道。"
+  },
+  "skills": [
+    {
+      "id": "strike",
+      "label": "基础剑式",
+      "effect": "strike",
+      "range": 1,
+      "damage": 4,
+      "cooldown": 0,
+      "description": "平稳近身出剑，造成 4 点伤害。"
+    },
+    {
+      "id": "pine_wind_strike",
+      "label": "松风剑",
+      "effect": "guard_strike",
+      "range": 1,
+      "damage": 5,
+      "guard_after": true,
+      "cooldown": 1,
+      "description": "【守势】松风连招 5 伤并结青莲剑盾抵挡 3 伤。"
+    },
+    {
+      "id": "listening_rain_pierce",
+      "label": "穿云剑",
+      "effect": "pierce",
+      "range": 2,
+      "damage": 5,
+      "cooldown": 1,
+      "description": "【远刺】两格长虹贯刺 5 伤。"
+    },
+    {
+      "id": "returning_tide_push",
+      "label": "回澜剑",
+      "effect": "push",
+      "range": 1,
+      "damage": 5,
+      "push_distance": 1,
+      "cooldown": 1,
+      "description": "【震退】怒涛剑波 5 伤，震退 1 格并断招。"
+    },
+    {
+      "id": "rising_peak_uppercut",
+      "label": "挑月剑",
+      "effect": "uppercut",
+      "range": 1,
+      "damage": 6,
+      "break_guard": true,
+      "cooldown": 1,
+      "description": "【破招】跃空皓月上挑 6 伤，可打断玄霄蓄势重招！"
+    },
+    {
+      "id": "swift_swallow_sweep",
+      "label": "斜影剑",
+      "effect": "sweep",
+      "range": 1,
+      "damage": 5,
+      "cooldown": 1,
+      "description": "【横扫】半月斩横扫身前与两翼各 5 伤。"
+    },
+    {
+      "id": "startled_swan_lunge",
+      "label": "惊鸿步剑",
+      "effect": "lunge",
+      "range": 2,
+      "damage": 6,
+      "cooldown": 1,
+      "description": "【闪步】瞬步贴身直斩 6 伤。"
+    },
+    {
+      "id": "azure_lotus_flurry",
+      "label": "青莲剑歌",
+      "effect": "flurry",
+      "range": 1,
+      "damage": 4,
+      "followup_damage": 3,
+      "cooldown": 1,
+      "description": "【连斩】青莲双剑连环斩（4+3 共 7 伤）。"
+    },
+    {
+      "id": "returning_origin_heal",
+      "label": "归元剑意",
+      "effect": "heal",
+      "range": 1,
+      "damage": 4,
+      "heal_amount": 4,
+      "heal_ally": false,
+      "cooldown": 2,
+      "description": "【养气】回风斩 4 伤，自身回气 +4。"
+    },
+    {
+      "id": "nine_heavens_thunder",
+      "label": "九霄惊雷剑",
+      "effect": "thunder_fall",
+      "range": 3,
+      "damage": 7,
+      "break_guard": true,
+      "cooldown": 2,
+      "description": "【雷劫绝学】引九天神雷劈落 3 格内敌阵，7 伤破防断势！"
+    },
+    {
+      "id": "myriad_swords_return",
+      "label": "万剑归宗",
+      "effect": "myriad_swords",
+      "range": 4,
+      "damage": 5,
+      "aoe_all": true,
+      "cooldown": 3,
+      "description": "【镇派绝学】二十四柄灵剑齐鸣轰击全场敌人！"
+    },
+    {
+      "id": "dual_taiji_array",
+      "label": "太虚两仪阵",
+      "effect": "dual_taiji",
+      "range": 4,
+      "damage": 6,
+      "aoe_all": true,
+      "heal_amount": 3,
+      "heal_ally": true,
+      "cooldown": 3,
+      "description": "【双剑合璧】太极剑域轰击全场并为全队回气 +3！"
+    },
+    {
+      "id": "wentian_sever_illusion",
+      "label": "问天归真剑",
+      "effect": "thunder_fall",
+      "range": 4,
+      "damage": 9,
+      "break_guard": true,
+      "cooldown": 2,
+      "description": "【问天传承绝学】引问天剑坛万载剑意贯霄轰落 9 伤，直接震碎玄霄护体剑罡并破招！"
+    }
+  ],
+  "companion_skills": [
+    {
+      "id": "tinglan_strike",
+      "label": "青锋直刺",
+      "effect": "strike",
+      "range": 1,
+      "damage": 4,
+      "cooldown": 0,
+      "description": "平稳近身出剑，造成 4 点伤害。"
+    },
+    {
+      "id": "tinglan_guard_counter",
+      "label": "听岚护剑",
+      "effect": "guard_strike",
+      "range": 1,
+      "damage": 4,
+      "guard_after": true,
+      "cooldown": 1,
+      "description": "【护身】出剑 4 伤并结护盾抵挡 3 伤。"
+    },
+    {
+      "id": "tinglan_interrupt",
+      "label": "截风点穴",
+      "effect": "uppercut",
+      "range": 1,
+      "damage": 5,
+      "break_guard": true,
+      "cooldown": 1,
+      "description": "【截势】点破来锋造 5 伤，打断首领蓄势。"
+    },
+    {
+      "id": "tinglan_mend",
+      "label": "回春拂袖",
+      "effect": "heal",
+      "range": 1,
+      "damage": 4,
+      "heal_amount": 4,
+      "heal_ally": true,
+      "cooldown": 2,
+      "description": "【疗伤】挥剑 4 伤并为同门回气 +4。"
+    },
+    {
+      "id": "tinglan_frost_blossom",
+      "label": "寒江映雪剑",
+      "effect": "frost_blossom",
+      "range": 3,
+      "damage": 5,
+      "aoe_all": true,
+      "guard_after": true,
+      "cooldown": 3,
+      "description": "【冰魄绝学】寒霜飞剑齐射全场并结寒玉护盾！"
+    }
+  ],
+  "units": [
+    {
+      "id": "jiang",
+      "name": "江砚秋",
+      "team": "player",
+      "pos": [1, 2],
+      "hp": 30,
+      "max_hp": 30,
+      "skills": [
+        "strike",
+        "pine_wind_strike",
+        "listening_rain_pierce",
+        "returning_tide_push",
+        "rising_peak_uppercut",
+        "swift_swallow_sweep",
+        "startled_swan_lunge",
+        "azure_lotus_flurry",
+        "returning_origin_heal",
+        "nine_heavens_thunder",
+        "myriad_swords_return",
+        "dual_taiji_array"
+      ]
+    },
+    {
+      "id": "tinglan",
+      "name": "沈听岚",
+      "team": "player",
+      "pos": [1, 3],
+      "hp": 28,
+      "max_hp": 28,
+      "skills": [
+        "tinglan_strike",
+        "tinglan_guard_counter",
+        "tinglan_interrupt",
+        "tinglan_mend",
+        "tinglan_frost_blossom"
+      ]
+    },
+    {
+      "id": "boss_xuanxiao",
+      "name": "问天守坛长老·玄霄",
+      "short_name": "玄霄",
+      "team": "enemy",
+      "role": "raider",
+      "weapon": "staff",
+      "advances": true,
+      "pos": [4, 2],
+      "hp": 38,
+      "max_hp": 38,
+      "attack": {
+        "label": "玄铁重剑斩",
+        "effect": "strike",
+        "range": 1,
+        "damage": 5
+      },
+      "arsenal": [
+        {
+          "id": "staff_mountain_push",
+          "label": "玄铁崩云势",
+          "effect": "push",
+          "range": 1,
+          "damage": 5,
+          "push_distance": 1,
+          "cooldown": 1
+        },
+        {
+          "id": "staff_whirl_sweep",
+          "label": "万钧横扫剑势",
+          "effect": "sweep",
+          "range": 1,
+          "damage": 5,
+          "cooldown": 1
+        },
+        {
+          "id": "staff_sky_crack",
+          "label": "裂天重剑大式",
+          "effect": "uppercut",
+          "range": 2,
+          "damage": 7,
+          "break_guard": true,
+          "cooldown": 2
+        }
+      ]
+    },
+    {
+      "id": "sword_phantom",
+      "name": "护坛试剑卫士·衡岳",
+      "short_name": "衡岳",
+      "team": "enemy",
+      "role": "flanker",
+      "weapon": "blade",
+      "advances": true,
+      "pos": [4, 3],
+      "hp": 20,
+      "max_hp": 20,
+      "attack": {
+        "label": "衡岳立碑剑",
+        "effect": "strike",
+        "range": 1,
+        "damage": 4
+      },
+      "arsenal": [
+        {
+          "id": "blade_shadow_lunge",
+          "label": "夕霞掠影剑",
+          "effect": "lunge",
+          "range": 2,
+          "damage": 4,
+          "cooldown": 2
+        },
+        {
+          "id": "blade_whirl_flurry",
+          "label": "残阳回锋斩",
+          "effect": "flurry",
+          "range": 1,
+          "damage": 3,
+          "followup_damage": 2,
+          "cooldown": 1
+        }
+      ]
+    }
+  ]
+}

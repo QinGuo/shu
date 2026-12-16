@@ -38,7 +38,7 @@ def main():
         raise SystemExit(f"Missing codepoints: {missing}")
     output = root / "assets/fonts/ShuStreamTeahouseSerif.ttf"
     font.save(output)
-    meta = {"Source":"https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+    meta = {"Source":"Google Fonts: Noto Serif SC (source SHA256 recorded)",
             "SourceSHA256":SOURCE_SHA256,"Name":"Noto Serif SC","License":"SIL Open Font License 1.1",
             "LicenseFile":"OFL-Serif.txt","DerivedName":"Shu Stream Teahouse Serif",
             "Modifications":"Subset to stream_teahouse.gd UI; static weight 550; renamed.",

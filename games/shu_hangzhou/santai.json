@@ -1,0 +1,111 @@
+{
+  "scene": {
+    "hangzhou_santai": {
+      "label": "西湖 · 三台云水",
+      "description": "从花港往湖西走，涧水经过石滩。先到槛边分清桥影和云影，再去芦边拣一条干路。",
+      "background": "res://assets/art/hangzhou_west_ridges/santai.webp",
+      "accent": "#566f61",
+      "actors": [],
+      "present": [
+        "player_yanqiu"
+      ]
+    }
+  },
+  "activities": {
+    "santai_ripples": {
+      "label": "站到木槛边辨水影",
+      "description": "灰桥的脚影一直贴着桥孔。云影横过水面，却到石头边才碎成两道。",
+      "result": "灰桥的脚影一直贴着桥孔。云影横过水面，却到石头边才碎成两道。",
+      "scenes": [
+        "hangzhou_santai"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "santai_ripples_seen": false
+        }
+      },
+      "set_flags": {
+        "santai_ripples_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "santai_step": {
+      "label": "从芦边看两块高石",
+      "description": "砚秋循水线找出两块仍干着的石面。水涨时，沿上面这一列便不用踩进涧心。",
+      "result": "砚秋循水线找出两块仍干着的石面。水涨时，沿上面这一列便不用踩进涧心。",
+      "scenes": [
+        "hangzhou_santai"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "santai_ripples_seen": true,
+          "santai_step_seen": false
+        }
+      },
+      "set_flags": {
+        "santai_step_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "santai_to_osmanthus": {
+      "label": "出石滩去满觉陇",
+      "description": "沿路到了满陇桂雨。",
+      "result": "沿路到了满陇桂雨。",
+      "scenes": [
+        "hangzhou_santai"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_osmanthus",
+      "target_entry": "from_santai"
+    },
+    "santai_to_huagang": {
+      "label": "沿涧回花港",
+      "description": "沿路到了花港观鱼。",
+      "result": "沿路到了花港观鱼。",
+      "scenes": [
+        "hangzhou_santai"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_huagang",
+      "target_entry": "from_santai"
+    }
+  },
+  "initial_flags": {
+    "santai_ripples_seen": false,
+    "santai_step_seen": false
+  },
+  "characters": {},
+  "resident_profiles": {}
+}

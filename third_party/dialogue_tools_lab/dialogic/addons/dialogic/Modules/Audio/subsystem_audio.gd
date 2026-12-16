@@ -175,7 +175,7 @@ func update_audio(channel_name:= "", path := "", settings_overrides := {}) -> vo
 		var play_position: float = current_audio_channels[audio_settings.sync_channel].get_playback_position()
 		new_player.play(play_position)
 
-		# TODO Remove this once https://github.com/godotengine/godot/issues/18878 is fixed
+		# TODO Remove this once  is fixed
 		if new_player.stream is AudioStreamWAV and new_player.stream.format == AudioStreamWAV.FORMAT_IMA_ADPCM:
 			printerr("[Dialogic] WAV files using Ima-ADPCM compression cannot be synced. Reimport the file using a different compression mode.")
 			dialogic.print_debug_moment()

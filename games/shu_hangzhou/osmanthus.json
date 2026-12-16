@@ -1,0 +1,146 @@
+{
+  "scene": {
+    "hangzhou_osmanthus": {
+      "label": "西山 · 满陇桂雨",
+      "description": "水滴和桂屑都往石坳里落。祝桂子在背风处摆了一只干匾。",
+      "background": "res://assets/art/hangzhou_west_ridges/osmanthus.webp",
+      "accent": "#566f61",
+      "actors": [],
+      "present": [
+        "player_yanqiu",
+        "zhu_guizi"
+      ]
+    }
+  },
+  "activities": {
+    "osmanthus_stone": {
+      "label": "到承露石辨桂屑和水点",
+      "description": "石坳里的花一沾湿就沉到缝里。祝桂子给砚秋看树根背风一侧，那里还有落下未潮的桂屑。",
+      "result": "石坳里的花一沾湿就沉到缝里。祝桂子给砚秋看树根背风一侧，那里还有落下未潮的桂屑。",
+      "scenes": [
+        "hangzhou_osmanthus"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "osmanthus_stone_seen": false
+        }
+      },
+      "set_flags": {
+        "osmanthus_stone_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "osmanthus_sieve": {
+      "label": "到桂树背风处摇竹匾",
+      "description": "只摇半圈，干的桂屑便滑向低处，湿叶还留在匾面。祝桂子把可用的一小把收到布袋。",
+      "result": "只摇半圈，干的桂屑便滑向低处，湿叶还留在匾面。祝桂子把可用的一小把收到布袋。",
+      "scenes": [
+        "hangzhou_osmanthus"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "osmanthus_stone_seen": true,
+          "osmanthus_sieve_seen": false
+        }
+      },
+      "set_flags": {
+        "osmanthus_sieve_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "osmanthus_to_longjing": {
+      "label": "循谷道去龙井",
+      "description": "沿路到了龙井问茶。",
+      "result": "沿路到了龙井问茶。",
+      "scenes": [
+        "hangzhou_osmanthus"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_longjing",
+      "target_entry": "from_osmanthus"
+    },
+    "osmanthus_to_santai": {
+      "label": "从桂坳去三台涧",
+      "description": "沿路到了三台云水。",
+      "result": "沿路到了三台云水。",
+      "scenes": [
+        "hangzhou_osmanthus"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_santai",
+      "target_entry": "from_osmanthus"
+    },
+    "osmanthus_to_hupao": {
+      "label": "从桂岭走虎跑山路",
+      "description": "沿路到了虎跑梦泉。",
+      "result": "沿路到了虎跑梦泉。",
+      "scenes": [
+        "hangzhou_osmanthus"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_hupao",
+      "target_entry": "from_osmanthus"
+    }
+  },
+  "initial_flags": {
+    "osmanthus_stone_seen": false,
+    "osmanthus_sieve_seen": false
+  },
+  "characters": {
+    "zhu_guizi": {
+      "name": "祝桂子",
+      "role": "山坳拾桂女",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "zhu_guizi": {
+      "name": "祝桂子",
+      "role": "山坳拾桂女",
+      "background": "小时帮母亲捣桂末，总把落花同新枝一锅研。现在替客人留两包不同香气。",
+      "opening_line": "这包先拿远，湿的香一下就把别的盖住。"
+    }
+  }
+}

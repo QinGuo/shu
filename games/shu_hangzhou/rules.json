@@ -1,0 +1,21 @@
+{
+  "clock": {
+    "slots": [
+      "申时"
+    ],
+    "start_day": 1,
+    "start_slot": 0,
+    "unit": "时辰"
+  },
+  "stats": [
+    {
+      "id": "energy",
+      "label": "精力",
+      "initial": 100,
+      "min": 0,
+      "max": 100,
+      "color": "#5B9B91"
+    }
+  ],
+  "goals": []
+}

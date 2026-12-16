@@ -6,7 +6,7 @@
   "description": "茶棚拾到一枚木签。在收簿前在北巷还给周小满，或托行栈替他留着。",
   "base_manifest": "res://games/shu_morning_lesson/game.json",
   "source": {
-    "repo": "jggagi/sub",
+    "repo": "独立支线归档位置",
     "path": "shanxia-river-lost-tag/episode.json",
     "source_checkout_head": "bd46007b6fe79f05c0e197cbf81c90541a90e13c",
     "sha256": "76459478cfebde0b1cdd72aec7516f65a329da07399f5d21be900c14091cc2bd",

@@ -1,0 +1,112 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      833
+    ],
+    [
+      194,
+      815
+    ],
+    [
+      356,
+      830
+    ],
+    [
+      592,
+      826
+    ],
+    [
+      855,
+      834
+    ],
+    [
+      1075,
+      834
+    ],
+    [
+      1280,
+      821
+    ],
+    [
+      1506,
+      820
+    ],
+    [
+      1506,
+      975
+    ],
+    [
+      24,
+      975
+    ]
+  ],
+  "spawn": [
+    467,
+    911
+  ],
+  "entries": {
+    "from_lotus": [
+      155,
+      914
+    ],
+    "from_lingyin": [
+      1370,
+      922
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "lotus",
+      "label": "回曲院的溪路",
+      "point": [
+        82,
+        907
+      ],
+      "activity": "twin_peaks_to_lotus_yard"
+    },
+    {
+      "id": "near",
+      "label": "旧桥石边",
+      "point": [
+        458,
+        861
+      ],
+      "activity": "twin_peaks_near"
+    },
+    {
+      "id": "far",
+      "label": "疏枝外的望峰处",
+      "point": [
+        1071,
+        863
+      ],
+      "activity": "twin_peaks_far"
+    },
+    {
+      "id": "lingyin",
+      "label": "向灵隐的山路",
+      "point": [
+        1445,
+        903
+      ],
+      "activity": "twin_peaks_to_lingyin"
+    }
+  ],
+  "residents": {
+    "seed": 10833,
+    "depth": [
+      739,
+      86,
+      974,
+      137
+    ],
+    "destinations": {},
+    "people": []
+  }
+}

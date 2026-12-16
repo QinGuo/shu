@@ -1,0 +1,297 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      25,
+      860
+    ],
+    [
+      170,
+      822
+    ],
+    [
+      277,
+      790
+    ],
+    [
+      321,
+      732
+    ],
+    [
+      354,
+      665
+    ],
+    [
+      419,
+      649
+    ],
+    [
+      462,
+      711
+    ],
+    [
+      484,
+      758
+    ],
+    [
+      558,
+      790
+    ],
+    [
+      766,
+      792
+    ],
+    [
+      1100,
+      790
+    ],
+    [
+      1248,
+      737
+    ],
+    [
+      1326,
+      711
+    ],
+    [
+      1478,
+      785
+    ],
+    [
+      1510,
+      825
+    ],
+    [
+      1510,
+      963
+    ],
+    [
+      25,
+      963
+    ]
+  ],
+  "spawn": [
+    790,
+    868
+  ],
+  "entries": {
+    "from_north": [
+      180,
+      865
+    ],
+    "from_south": [
+      464,
+      794
+    ],
+    "from_east": [
+      1375,
+      826
+    ],
+    "from_wushan": [
+      273,
+      847
+    ]
+  },
+  "stops": [
+    {
+      "id": "guan",
+      "label": "官巷口方向",
+      "point": [
+        138,
+        880
+      ],
+      "activity": "chaotian_to_guan"
+    },
+    {
+      "id": "temple",
+      "label": "楼下穿行",
+      "point": [
+        402,
+        729
+      ],
+      "activity": "chaotian_to_temple"
+    },
+    {
+      "id": "drum",
+      "label": "补鼓架",
+      "point": [
+        938,
+        819
+      ],
+      "activity": "chaotian_observe"
+    },
+    {
+      "id": "gengzhi",
+      "label": "修鼓台",
+      "point": [
+        751,
+        824
+      ],
+      "activity": "chaotian_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "river",
+      "label": "东侧河街",
+      "point": [
+        1425,
+        826
+      ],
+      "activity": "chaotian_to_river"
+    },
+    {
+      "id": "wushan",
+      "label": "从城西石路上吴山",
+      "point": [
+        319,
+        876
+      ],
+      "activity": "chaotian_to_wushan"
+    },
+    {
+      "id": "lv_board",
+      "label": "河街靠岸的旧牌",
+      "point": [
+        1182,
+        844
+      ],
+      "activity": "chaotian_lv_board"
+    }
+  ],
+  "residents": {
+    "seed": 6832,
+    "depth": [
+      690,
+      77,
+      948,
+      136
+    ],
+    "destinations": {
+      "street": [
+        [
+          745,
+          817
+        ],
+        [
+          943,
+          825
+        ],
+        [
+          1052,
+          852
+        ]
+      ],
+      "river": [
+        [
+          1042,
+          871
+        ],
+        [
+          1265,
+          870
+        ],
+        [
+          1329,
+          899
+        ]
+      ],
+      "zhao_cuijin": [
+        [
+          516,
+          880
+        ],
+        [
+          638,
+          881
+        ],
+        [
+          706,
+          849
+        ]
+      ],
+      "wen_zhaoyan": [
+        [
+          925,
+          891
+        ],
+        [
+          1070,
+          874
+        ],
+        [
+          1128,
+          900
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "shao_gengzhi",
+        "atlas": "res://assets/art/hangzhou_south_city/shao-gengzhi.png",
+        "home": [
+          836,
+          816
+        ],
+        "facing": "down",
+        "areas": [
+          "street"
+        ],
+        "speed": 0.85,
+        "height": 1.0,
+        "tint": "#fff6e8",
+        "delay": 2.2
+      },
+      {
+        "id": "lv_yingchuan",
+        "atlas": "res://assets/art/hangzhou_south_banks/lv-yingchuan.png",
+        "home": [
+          1186,
+          884
+        ],
+        "areas": [
+          "river"
+        ],
+        "speed": 0.88,
+        "height": 1.0,
+        "facing": "down",
+        "tint": "#fff3df",
+        "delay": 3.1
+      },
+      {
+        "id": "zhao_cuijin",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/zhao-cuijin.png",
+        "home": [
+          594,
+          849
+        ],
+        "areas": [
+          "zhao_cuijin"
+        ],
+        "height": 1.0,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.34
+      },
+      {
+        "id": "wen_zhaoyan",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/wen-zhaoyan.png",
+        "home": [
+          1016,
+          883
+        ],
+        "areas": [
+          "wen_zhaoyan"
+        ],
+        "height": 0.93,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.8099999999999996
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "activities": {
+    "three_pools_markers": {
+      "label": "在桩绳旁认三道水标",
+      "description": "近处两标隔得开，最远的第三标几乎贴住夜山。裴照穗举灯到膝边，让砚秋看见第三标底下的水路。",
+      "result": "近处两标隔得开，最远的第三标几乎贴住夜山。裴照穗举灯到膝边，让砚秋看见第三标底下的水路。",
+      "scenes": [
+        "hangzhou_three_pools"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "three_pools_markers_seen": false
+        }
+      },
+      "set_flags": {
+        "three_pools_markers_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "three_pools_moon": {
+      "label": "到船尾错开桩影望月",
+      "description": "从船尾望去，桩影避开了月光。三标的缺口里只余一点微白，宽处拖着天上那一轮月。",
+      "result": "从船尾望去，桩影避开了月光。三标的缺口里只余一点微白，宽处拖着天上那一轮月。",
+      "scenes": [
+        "hangzhou_three_pools"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "three_pools_markers_seen": true,
+          "three_pools_moon_seen": false
+        }
+      },
+      "set_flags": {
+        "three_pools_moon_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "three_pools_to_lake_pavilion": {
+      "label": "搭舟回湖心歇泊",
+      "description": "船靠到湖心亭。",
+      "result": "船靠到湖心亭。",
+      "scenes": [
+        "hangzhou_three_pools"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lake_pavilion",
+      "target_entry": "from_three_pools"
+    },
+    "three_pools_to_huagang": {
+      "label": "在外桩搭舟回花港",
+      "description": "船靠到花港观鱼。",
+      "result": "船靠到花港观鱼。",
+      "scenes": [
+        "hangzhou_three_pools"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_huagang",
+      "target_entry": "from_three_pools"
+    },
+    "three_pools_to_sudi": {
+      "label": "渡去苏堤南埠",
+      "description": "船靠到苏堤南埠。",
+      "result": "船靠到苏堤南埠。",
+      "scenes": [
+        "hangzhou_three_pools"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_sudi",
+      "target_entry": "from_three_pools"
+    }
+  },
+  "scene": {
+    "hangzhou_three_pools": {
+      "label": "西湖 · 三潭水标",
+      "description": "夜舟停在三道石标以外。裴照穗守着一盏小灯，邀人先认水界，再到船尾望月。",
+      "background": "res://assets/art/hangzhou_lake_crossings/three_pools.webp",
+      "accent": "#546c72",
+      "present": [
+        "player_yanqiu",
+        "pei_zhaosui"
+      ],
+      "actors": []
+    }
+  },
+  "resident_profiles": {
+    "pei_zhaosui": {
+      "name": "裴照穗",
+      "role": "湖上检灯学徒",
+      "background": "长辈教她看隔水灯火便能知道船身在摇，后来她做的灯能搁住杯口一圈风。",
+      "opening_line": "火没灭。只在水里摔了一跤。"
+    }
+  },
+  "characters": {
+    "pei_zhaosui": {
+      "name": "裴照穗",
+      "role": "湖上检灯学徒",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "three_pools_markers_seen": false,
+    "three_pools_moon_seen": false
+  }
+}

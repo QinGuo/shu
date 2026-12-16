@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "source_route": "Reuse actual existing empty-hand pose, with no bowl or chopstick layer in either action. New crouch sheet unavailable after one timed-out Bailian request.",
+  "actors": {
+    "talk": {
+      "texture": "res://assets/art/town_noodle_service/cook.png",
+      "region": [
+        640,
+        0
+      ],
+      "cell": [
+        320,
+        384
+      ],
+      "foot": [
+        160,
+        368
+      ],
+      "neck_y": 120,
+      "hip_y": 250,
+      "elbow_side": 1,
+      "bones": [
+        [
+          "Root",
+          "",
+          160,
+          252
+        ],
+        [
+          "Torso",
+          "Root",
+          171,
+          213
+        ],
+        [
+          "Head",
+          "Torso",
+          189,
+          94
+        ],
+        [
+          "Upper",
+          "Torso",
+          220,
+          135
+        ],
+        [
+          "Fore",
+          "Upper",
+          247,
+          180
+        ],
+        [
+          "Hand",
+          "Fore",
+          273,
+          180
+        ],
+        [
+          "Jaw",
+          "Head",
+          199,
+          95
+        ]
+      ],
+      "zones": [
+        {
+          "polygon": [
+            [
+              211,
+              119
+            ],
+            [
+              237,
+              133
+            ],
+            [
+              258,
+              153
+            ],
+            [
+              281,
+              162
+            ],
+            [
+              319,
+              161
+            ],
+            [
+              319,
+              207
+            ],
+            [
+              272,
+              206
+            ],
+            [
+              244,
+              201
+            ],
+            [
+              226,
+              178
+            ],
+            [
+              215,
+              153
+            ]
+          ],
+          "chain": [
+            "Upper",
+            "Fore",
+            "Hand"
+          ]
+        },
+        {
+          "polygon": [
+            [
+              187,
+              91
+            ],
+            [
+              212,
+              91
+            ],
+            [
+              212,
+              102
+            ],
+            [
+              187,
+              102
+            ]
+          ],
+          "chain": [
+            "Jaw"
+          ],
+          "feather": 2
+        }
+      ],
+      "markers": {
+        "finger": {
+          "point": [
+            302,
+            187
+          ],
+          "bone": "Hand"
+        }
+      }
+    },
+    "pet": {
+      "texture": "res://assets/art/town_noodle_service/cook.png",
+      "region": [
+        640,
+        0
+      ],
+      "cell": [
+        320,
+        384
+      ],
+      "foot": [
+        160,
+        368
+      ],
+      "neck_y": 120,
+      "hip_y": 250,
+      "elbow_side": 1,
+      "bones": [
+        [
+          "Root",
+          "",
+          160,
+          252
+        ],
+        [
+          "Torso",
+          "Root",
+          171,
+          213
+        ],
+        [
+          "Head",
+          "Torso",
+          189,
+          94
+        ],
+        [
+          "Upper",
+          "Torso",
+          220,
+          135
+        ],
+        [
+          "Fore",
+          "Upper",
+          247,
+          180
+        ],
+        [
+          "Hand",
+          "Fore",
+          273,
+          180
+        ],
+        [
+          "Jaw",
+          "Head",
+          199,
+          95
+        ]
+      ],
+      "zones": [
+        {
+          "polygon": [
+            [
+              211,
+              119
+            ],
+            [
+              237,
+              133
+            ],
+            [
+              258,
+              153
+            ],
+            [
+              281,
+              162
+            ],
+            [
+              319,
+              161
+            ],
+            [
+              319,
+              207
+            ],
+            [
+              272,
+              206
+            ],
+            [
+              244,
+              201
+            ],
+            [
+              226,
+              178
+            ],
+            [
+              215,
+              153
+            ]
+          ],
+          "chain": [
+            "Upper",
+            "Fore",
+            "Hand"
+          ]
+        },
+        {
+          "polygon": [
+            [
+              187,
+              91
+            ],
+            [
+              212,
+              91
+            ],
+            [
+              212,
+              102
+            ],
+            [
+              187,
+              102
+            ]
+          ],
+          "chain": [
+            "Jaw"
+          ],
+          "feather": 2
+        }
+      ],
+      "markers": {
+        "finger": {
+          "point": [
+            302,
+            187
+          ],
+          "bone": "Hand"
+        }
+      }
+    },
+    "partner": {
+      "texture": "res://assets/art/town_npc_painted/silk.png",
+      "region": [
+        512,
+        0
+      ],
+      "cell": [
+        256,
+        384
+      ],
+      "foot": [
+        128,
+        368
+      ],
+      "neck_y": 124,
+      "hip_y": 258,
+      "bones": [
+        [
+          "Root",
+          "",
+          128,
+          268
+        ],
+        [
+          "Torso",
+          "Root",
+          130,
+          205
+        ],
+        [
+          "Head",
+          "Torso",
+          128,
+          101
+        ]
+      ],
+      "zones": [],
+      "markers": {}
+    },
+    "cat": {
+      "texture": "res://assets/art/ambient_life/orange-cat-painterly-v2.png",
+      "region": [
+        443,
+        0
+      ],
+      "cell": [
+        444,
+        443
+      ],
+      "foot": [
+        219,
+        423
+      ],
+      "neck_y": 338,
+      "hip_y": 404,
+      "head_box": [
+        245,
+        160,
+        195,
+        190
+      ],
+      "bones": [
+        [
+          "Root",
+          "",
+          219,
+          423
+        ],
+        [
+          "Torso",
+          "Root",
+          253,
+          357
+        ],
+        [
+          "Head",
+          "Torso",
+          340,
+          290
+        ],
+        [
+          "Hand",
+          "Torso",
+          385,
+          400
+        ],
+        [
+          "Tail",
+          "Root",
+          125,
+          366
+        ]
+      ],
+      "zones": [
+        {
+          "polygon": [
+            [
+              324,
+              353
+            ],
+            [
+              441,
+              353
+            ],
+            [
+              441,
+              442
+            ],
+            [
+              310,
+              442
+            ]
+          ],
+          "chain": [
+            "Hand"
+          ],
+          "feather": 18
+        },
+        {
+          "polygon": [
+            [
+              15,
+              320
+            ],
+            [
+              210,
+              320
+            ],
+            [
+              210,
+              435
+            ],
+            [
+              15,
+              435
+            ]
+          ],
+          "chain": [
+            "Tail"
+          ],
+          "feather": 25
+        }
+      ],
+      "markers": {
+        "forehead": {
+          "point": [
+            365,
+            255
+          ],
+          "bone": "Head"
+        },
+        "paw": {
+          "point": [
+            388,
+            403
+          ],
+          "bone": "Hand"
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No new crouching pose available; petting is standing beside a low wooden bench",
+    "Existing fixed palm-up empty hand used for conversation and gentle play; no new palm-down hand drawing",
+    "Subtle local jaw deformation is gesture animation, not phoneme lip sync"
+  ]
+}

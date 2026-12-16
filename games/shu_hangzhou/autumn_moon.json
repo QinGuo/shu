@@ -1,0 +1,137 @@
+{
+  "scene": {
+    "hangzhou_autumn_moon": {
+      "label": "西湖 · 平湖秋月",
+      "description": "在白堤西端看平湖初月。书棚摊着严背文的旧校本，姚水题沿水栏替人寻留白。",
+      "background": "res://assets/art/hangzhou_north_shore/autumn_moon.webp",
+      "accent": "#5a6a5f",
+      "present": [
+        "player_yanqiu",
+        "yan_beiwen",
+        "yao_shuiti"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "autumn_moon_to_baidi": {
+      "label": "沿水回白堤",
+      "description": "沿路到了白堤。",
+      "result": "沿路到了白堤。",
+      "scenes": [
+        "hangzhou_autumn_moon"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_baidi",
+      "target_entry": "from_gushan"
+    },
+    "autumn_moon_to_gushan": {
+      "label": "沿湖去孤山",
+      "description": "沿路到了孤山。",
+      "result": "沿路到了孤山。",
+      "scenes": [
+        "hangzhou_autumn_moon"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_gushan",
+      "target_entry": "baidi"
+    },
+    "autumn_moon_observe": {
+      "label": "水边辨一轮月影",
+      "description": "柳影下的月被水纹拉成两截。往石台中间挪两步，整轮才进了同一小片静水。姚水题说，给水留一点空，题字也才能看清。",
+      "result": "柳影下的月被水纹拉成两截。往石台中间挪两步，整轮才进了同一小片静水。姚水题说，给水留一点空，题字也才能看清。",
+      "scenes": [
+        "hangzhou_autumn_moon"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "autumn_moon_observe_seen": false
+        }
+      },
+      "set_flags": {
+        "autumn_moon_observe_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "autumn_moon_compare": {
+      "label": "查严背文的旧校本",
+      "description": "严背文把旧校本翻到背页。两条线上的楔口和渡桩记号相同，校本年款早于纸铺刚题过的画页。旧纸上的小圈是旧水埠，后来被水冲掉了。",
+      "result": "严背文把旧校本翻到背页。两条线上的楔口和渡桩记号相同，校本年款早于纸铺刚题过的画页。旧纸上的小圈是旧水埠，后来被水冲掉了。",
+      "scenes": [
+        "hangzhou_autumn_moon"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_song_paper_seen": true,
+          "autumn_moon_compare_seen": false
+        }
+      },
+      "set_flags": {
+        "autumn_moon_compare_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "autumn_moon_observe_seen": false,
+    "autumn_moon_compare_seen": false
+  },
+  "characters": {
+    "yan_beiwen": {
+      "name": "严背文",
+      "role": "湖边校书人",
+      "portrait": ""
+    },
+    "yao_shuiti": {
+      "name": "姚水题",
+      "role": "湖边代题签人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "yan_beiwen": {
+      "name": "严背文",
+      "role": "湖边校书人",
+      "background": "在山阴念书时总把作者的字读成自己的。后来专找书坊借同卷三本，校完再在末页记来源。",
+      "opening_line": "看看背面。页上没写的人，有时还在纸上。"
+    },
+    "yao_shuiti": {
+      "name": "姚水题",
+      "role": "湖边代题签人",
+      "background": "沿白堤卖过扇子，发现有人不敢问纸价，改在柜角用不同扇形贴价。",
+      "opening_line": "这张签写给坐着看的人，字得向他那边站。"
+    }
+  }
+}

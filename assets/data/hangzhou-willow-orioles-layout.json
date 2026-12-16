@@ -1,0 +1,120 @@
+{
+  "ground": [
+    [
+      25,
+      791
+    ],
+    [
+      210,
+      775
+    ],
+    [
+      447,
+      773
+    ],
+    [
+      553,
+      766
+    ],
+    [
+      754,
+      766
+    ],
+    [
+      915,
+      766
+    ],
+    [
+      1133,
+      770
+    ],
+    [
+      1308,
+      754
+    ],
+    [
+      1470,
+      732
+    ],
+    [
+      1508,
+      761
+    ],
+    [
+      1508,
+      975
+    ],
+    [
+      25,
+      975
+    ]
+  ],
+  "spawn": [
+    392,
+    880
+  ],
+  "entries": {
+    "from_qingbo": [
+      199,
+      872
+    ],
+    "from_long_bridge": [
+      1353,
+      851
+    ]
+  },
+  "stops": [
+    {
+      "id": "qingbo",
+      "label": "回清波门的柳岸",
+      "point": [
+        94,
+        856
+      ],
+      "activity": "willow_orioles_to_qingbo"
+    },
+    {
+      "id": "open_willow",
+      "label": "临湖柳下",
+      "point": [
+        426,
+        807
+      ],
+      "activity": "willow_orioles_observe_shore"
+    },
+    {
+      "id": "sheltered_bench",
+      "label": "背风石凳",
+      "point": [
+        798,
+        796
+      ],
+      "activity": "willow_orioles_observe_shelter"
+    },
+    {
+      "id": "long_bridge",
+      "label": "向长桥的石径",
+      "point": [
+        1440,
+        840
+      ],
+      "activity": "willow_orioles_to_long_bridge"
+    }
+  ],
+  "size": [
+    1536,
+    1024
+  ],
+  "cell_size": 16,
+  "residents": {
+    "seed": 9814,
+    "depth": [
+      750,
+      88,
+      960,
+      134
+    ],
+    "destinations": {},
+    "people": []
+  }
+}

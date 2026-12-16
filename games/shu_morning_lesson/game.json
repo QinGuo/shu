@@ -6,7 +6,7 @@
   "description": "回来记下那一程，次日跟叶知闲从定桩与活步里选一个起手。",
   "base_manifest": "res://games/shu_bridge_reflection/game.json",
   "source": {
-    "repo": "jggagi/shu",
+    "repo": "local project",
     "path": "trunk/morning-lesson.json",
     "sha256": "c45e5b1bde83b9a0a20e7d9f482667677a0e220020be2d36e660b84d1801387c",
     "status": "本机工作树原创候选"

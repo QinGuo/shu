@@ -52,7 +52,7 @@ def main(source: Path, refresh: bool) -> None:
     font.save(dest)
     data = dest.getvalue()
     font_path.write_bytes(data)
-    meta = {'SourceURL': 'https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf',
+    meta = {'SourceURL': 'Google Fonts: Noto Serif SC (source SHA256 recorded)',
             'SourceSHA256': PINNED_SHA, 'DerivedName': NAME, 'DerivedSHA256': hashlib.sha256(data).hexdigest(),
             'License': 'SIL Open Font License 1.1', 'LicenseFile': 'OFL-Serif.txt', 'WeightAxisValue': 550,
             'RequiredCodepoints': sorted(codes), 'MissingCodepoints': [], 'Inputs': inputs_hashes}

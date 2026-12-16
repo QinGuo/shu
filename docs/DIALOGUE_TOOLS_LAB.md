@@ -57,7 +57,7 @@ godot --headless --path <returned-stage> --export-release Web <returned-stage>/w
 
 ## Godot 4.7.2 导入崩溃修复（2026-10-23）
 
-21:28 的 `WorkerThread 3 / EXC_BAD_ACCESS` 来自独立 stage 的 `--editor --import`，日志停在 `Roboto-Regular.ttf`。安装二进制 UUID 与报告相同，但无匹配本地调试符号，不能声称已符号化定位引擎源码。表现与 Godot 上游 [并行字体导入崩溃 #111039](https://github.com/godotengine/godot/issues/111039) 一致。
+21:28 的 `WorkerThread 3 / EXC_BAD_ACCESS` 来自独立 stage 的 `--editor --import`，日志停在 `Roboto-Regular.ttf`。安装二进制 UUID 与报告相同，但无匹配本地调试符号，不能声称已符号化定位引擎源码。表现与 Godot 上游 并行字体导入崩溃 #111039 一致。
 
 `tools/build_dialogue_tools_lab.py` 现仅在生成的实验 `project.godot` 设置 `editor/import/use_multiple_threads=false`；原失败 stage 也已补入相同设置，以便继续原修复命令。保持 Godot 4.7.2、Compatibility、两个固定插件及正式项目设置。该设置是项目级规避措施，不是引擎补丁。
 

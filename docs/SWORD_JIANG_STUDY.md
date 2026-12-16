@@ -72,4 +72,4 @@ python3 tools/sword_mocap/serve_preview.py --directory /path/to/exported-web --p
 
 下一项待验证提案是离线图像驱动动画：已认可的3D动作提供动作视频／骨架控制，既有江砚秋全身原画提供身份和画风参考，再以时序模型生成短片并检查脸、衣服、手、剑和背转。官方Wan2.2 Animate和ComfyUI Move工作流支持参考角色图与动作视频，但这不保证生成帧严格服从3D几何。本项目尚未安装该工作流、运行推理或验证Q版持剑适配；不将它视为已选路线。先以2–3秒背转加斜劈片段验证，不扩展五本剑谱。零付费探索与购买另行确认保持。
 
-参考：[Wan2.2官方仓库](https://github.com/Wan-Video/Wan2.2)、[ComfyUI官方Wan2.2 Animate指南](https://docs.comfy.org/tutorials/video/wan/wan2-2-animate)。这轮只审计现有资料并记录反馈，没有付费生成、云端素材上传、依赖安装、玩法变更或发布。
+参考：Wan2.2官方仓库、[ComfyUI官方Wan2.2 Animate指南](https://docs.comfy.org/tutorials/video/wan/wan2-2-animate)。这轮只审计现有资料并记录反馈，没有付费生成、云端素材上传、依赖安装、玩法变更或发布。

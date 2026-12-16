@@ -1,0 +1,26 @@
+{
+  "stops": {
+    "brocade_note_intro": [225, 287],
+    "brocade_note_dock_open": [394, 323],
+    "brocade_note_shop_open": [555, 367],
+    "brocade_note_finish": [317, 335]
+  },
+  "residents": {
+    "chengdu_brocade": {
+      "seed": 427,
+      "depth": [523, 60, 928, 110],
+      "destinations": {"workyard": [[246, 281], [270, 288], [300, 300], [280, 317], [248, 315]]},
+      "people": [
+        {"id": "ding_suxian", "atlas": "res://assets/art/chengdu_brocade/ding-suxian.png", "home": [253, 290], "facing": "left", "areas": ["workyard"], "speed": 0.90, "height": 0.97, "tint": "#fff1dc", "delay": 1.0}
+      ]
+    },
+    "chengdu_willow": {
+      "seed": 712,
+      "depth": [523, 58, 924, 112],
+      "destinations": {"landing": [[375, 274], [389, 311], [419, 374], [490, 376], [525, 374]]},
+      "people": [
+        {"id": "meng_chao", "atlas": "res://assets/art/chengdu_brocade/meng-chao.png", "home": [405, 309], "facing": "up", "areas": ["landing"], "speed": 0.89, "height": 1.04, "tint": "#edf0db", "delay": 1.3}
+      ]
+    }
+  }
+}

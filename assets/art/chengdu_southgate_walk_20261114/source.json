@@ -1,0 +1,17 @@
+{
+  "provider": "codex-imagegen",
+  "model": null,
+  "purpose": "continuous near-scene composition reference integrated into an isolated playable prototype; user visual acceptance pending",
+  "prompt_file": "art/prompts/chengdu-southgate-walk-20261114/environment.txt",
+  "references": [
+    "docs/concepts/chengdu-selected-style-20261114/district-slices.png",
+    "docs/concepts/chengdu-selected-style-20261114/city-overview.png"
+  ],
+  "output": "res://assets/art/chengdu_southgate_walk_20261114/background.png",
+  "sha256": "26bff2bbede856965324ba62dd9ca71f62979bbf8674aad5f05189dccf99d05c",
+  "reference_hashes": {
+    "docs/concepts/chengdu-selected-style-20261114/district-slices.png": "a08fcc70e94e79c5ad3dc8b67c0977d57017c6def89d4588fe96179cf9159b28",
+    "docs/concepts/chengdu-selected-style-20261114/city-overview.png": "3b44bda488b4ef027bf92d4b57a2f6c1f9a5afd95addf5e809879411e6030b47"
+  },
+  "license_note": "Original project concept generated with built-in imagegen under provider terms; selected references retain their original provenance. No additional third-party license asserted."
+}

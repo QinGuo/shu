@@ -1,0 +1,1391 @@
+{
+  "title": "成都三条补游线",
+  "titles": [
+    "谁先开小渠",
+    "桥市收琴",
+    "两岸梅信"
+  ],
+  "credit": "《蜀》原创调查、对白和结局，范成大为历史人物。",
+  "historical_context": "九里堤、万岁池、武担山和市桥按文献方位约画。琴台从古籍所记司马相如旧迹取意。解玉溪、千秋池、海云寺与瑶林庄各有方志或宋代诗文记载。范成大确曾过江访瑶林庄梅；花期签、走访、人物对白和所留物件均为游戏创作。",
+  "historical_reference": [
+    "https://www.shidianguji.com/book/LG2CDSCXSMLSMS/chapter/1lxyi8wxy5xra",
+    "https://ctext.org/wiki.pl?chapter=698643&if=gb&remap=gb",
+    "https://zh.wikisource.org/zh-hans/%E5%9B%9B%E5%B7%9D%E9%80%9A%E5%BF%97_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B723",
+    "https://www.shidianguji.com/book/7501694217039642678/chapter/1lhqeldbtrls6",
+    "https://upload.wikimedia.org/wikipedia/commons/1/1c/NLC416-06jh008542-2301_%E7%9F%B3%E6%B9%96%E8%A9%A9%E9%9B%86.pdf",
+    "https://www.shidianguji.com/book/CADAL11200445/chapter/1lfty8ajp3u3n",
+    "https://www.shidianguji.com/book/SK3267/chapter/1m1ffkutnbcqa"
+  ],
+  "characters": {
+    "liu_shouzha": {
+      "name": "柳守闸",
+      "role": "九里堤守渠人",
+      "portrait": ""
+    },
+    "tan_yuchi": {
+      "name": "谭雨池",
+      "role": "万岁池看网人",
+      "portrait": ""
+    },
+    "zhan_yingjing": {
+      "name": "詹映镜",
+      "role": "武担山抄录人",
+      "portrait": ""
+    },
+    "guo_zhenxian": {
+      "name": "郭振先",
+      "role": "市桥量货人",
+      "portrait": ""
+    },
+    "bai_tingsuo": {
+      "name": "白听索",
+      "role": "琴台制琴人",
+      "portrait": ""
+    },
+    "liao_feisha": {
+      "name": "廖飞砂",
+      "role": "解玉溪磨工",
+      "portrait": ""
+    },
+    "wen_suhuan": {
+      "name": "温溯环",
+      "role": "千秋池巡埂人",
+      "portrait": ""
+    },
+    "fan_chengda": {
+      "name": "范成大",
+      "role": "南宋诗人与仕人",
+      "portrait": ""
+    },
+    "pu_jingru": {
+      "name": "蒲净如",
+      "role": "海云寺看池学徒",
+      "portrait": ""
+    },
+    "wei_xiaocen": {
+      "name": "魏小岑",
+      "role": "海云山花匠",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "liu_shouzha": {
+      "background": "家里两亩晚稻曾因下游缺水枯了一半。他守堤以后，把每回转渠的位置都画到门板背面。",
+      "opening_line": "别站在高处只看水宽。找一眼细流，才晓得水往哪边去。",
+      "work": "巡量水桩、摸渠石，回堤上把湿蓑摊开"
+    },
+    "tan_yuchi": {
+      "background": "年轻时跑北郊晒网，后来最忙的时候仍给每家渔户留一段岸。入夜后她会抄记当天哪一面先露石。",
+      "opening_line": "要看昨夜水往哪退，先看旧船木底下有没有水草。",
+      "work": "查浅湾网眼，从高岸取细桩，折回石脊量水"
+    },
+    "zhan_yingjing": {
+      "background": "祖母说石镜是旧闻里的山石，邻里却请她把传说当成界桩写入新图。她如今给地名做两栏，一栏记人怎么讲，一栏记脚怎么走。",
+      "opening_line": "石字写得深，旁边还可以添上谁在何处说的。",
+      "work": "沿石阶抄地名，在小亭与城墙之间复看方位"
+    },
+    "guo_zhenxian": {
+      "background": "少年替家里搬竹席，挑错担后给陌生人送回去过两回。现在他拿到无名的包裹，总先问谁认得包法。",
+      "opening_line": "桥上留着一尺给客过，我的旧货筐摆在墙根。",
+      "work": "在桥头看货、挪脚凳，收摊前挨个点空筐"
+    },
+    "bai_tingsuo": {
+      "background": "小时候蹲在木匠凳旁听刨声。一家远客在琴台教他调弦，他把空谱页一直留到学徒能自己听准。",
+      "opening_line": "弦按得重，声音就迟。想学打谱，先学听半个停顿。",
+      "work": "在琴案前擦弦、向井边找干木，从檐下回院门"
+    },
+    "liao_feisha": {
+      "background": "从补陶磨到磨玉，不敢一开始就接整块石，现在宁可把细砂筛两回，也给雇主留得出看匠记的余地。",
+      "opening_line": "我分几种砂，靠的不是颜色。你用指头拈一回。",
+      "work": "挑细砂、理旧磨片，在上案和溪边石台之间走动"
+    },
+    "wen_suhuan": {
+      "background": "家中曾靠租来的城外水田度冬。她替乡邻看水埂时爱带一叠写过的瓷签，用背面记风和水的方向。",
+      "opening_line": "大池无风时也有小流。石缝一脱水，我就能认出原先的线。",
+      "work": "绕池埂看水草，捡掉在草里用来记水的瓷签"
+    },
+    "fan_chengda": {
+      "background": "范成大曾任四川制置使、知成都府，在诗中记下过江访问瑶林庄梅景，又在《吴船录》记录自合江亭下登舟东去。此处园中见面与梅信为原创。",
+      "opening_line": "我在亭上只看得到白，走近才知道有的还是花苞。",
+      "work": "从梅树背风处走到看江处，察花形，回石台写记"
+    },
+    "pu_jingru": {
+      "background": "家住远郊，看着人们踏春时往寺里来。见过有人掉了鞋，他习惯先把干石上的好走路给初来者指出。",
+      "opening_line": "游人喜欢看石头，也常在这里问花开什么颜色。",
+      "work": "沿浅池看踏脚石、拾落花，去寺前给人指路"
+    },
+    "wei_xiaocen": {
+      "background": "年轻时择清早卖折枝，如今自己养过几株山茶仍觉得记花比折花有意思。她愿意把开得晚的那枝让人慢看。",
+      "opening_line": "先写瓣数，再写花开在什么枝上。我带你去看正背两面。",
+      "work": "到池石和树下剪去干叶，去石案写花期"
+    }
+  },
+  "stops": {
+    "city_loops_dike_start": {
+      "scene": "chengdu_jiuli_dike",
+      "label": "柳守闸 · 小渠没有到田角"
+    },
+    "city_loops_dike_splitter": {
+      "scene": "chengdu_jiuli_dike",
+      "label": "扒开大渠细口的枯草"
+    },
+    "city_loops_dike_shoal": {
+      "scene": "chengdu_wansui_pool",
+      "label": "比池岸旧泥与小渠末端的灰石"
+    },
+    "city_loops_dike_check": {
+      "scene": "chengdu_wansui_pool",
+      "label": "谭雨池 · 告诉晚田的人能不能取水"
+    },
+    "city_loops_dike_end": {
+      "scene": "chengdu_jiuli_dike",
+      "label": "柳守闸 · 定晚田下次怎么等水"
+    },
+    "city_loops_qin_start": {
+      "scene": "chengdu_market_bridge",
+      "label": "郭振先 · 桥上落了两只布包"
+    },
+    "city_loops_qin_knot": {
+      "scene": "chengdu_qin_terrace",
+      "label": "看护弦软结的方向"
+    },
+    "city_loops_qin_dust": {
+      "scene": "chengdu_jade_creek",
+      "label": "听砂盆里的粉末落到石面"
+    },
+    "city_loops_qin_check": {
+      "scene": "chengdu_market_bridge",
+      "label": "郭振先 · 把桥市两只包交给谁"
+    },
+    "city_loops_qin_end": {
+      "scene": "chengdu_qin_terrace",
+      "label": "白听索 · 留一张什么样的谱页"
+    },
+    "city_loops_plum_start": {
+      "scene": "chengdu_yaolin",
+      "label": "范成大 · 一眼的白，到了近处是哪朵"
+    },
+    "city_loops_plum_branch": {
+      "scene": "chengdu_yaolin",
+      "label": "寻江边白梅和内墙蓄苞的枝"
+    },
+    "city_loops_plum_ink": {
+      "scene": "chengdu_haiyun",
+      "label": "翻魏小岑给山茶写的花期签"
+    },
+    "city_loops_plum_check": {
+      "scene": "chengdu_haiyun",
+      "label": "魏小岑 · 试写两岸见到的花"
+    },
+    "city_loops_plum_end": {
+      "scene": "chengdu_yaolin",
+      "label": "范成大 · 把梅信交给谁"
+    }
+  },
+  "flags": {
+    "city_loops_dike_opened": false,
+    "city_loops_dike_splitter": false,
+    "city_loops_dike_shoal": false,
+    "city_loops_dike_logged": false,
+    "city_loops_dike_closed": false,
+    "city_loops_dike_rotation": false,
+    "city_loops_qin_opened": false,
+    "city_loops_qin_knot": false,
+    "city_loops_qin_dust": false,
+    "city_loops_qin_owner": false,
+    "city_loops_qin_closed": false,
+    "city_loops_qin_public": false,
+    "city_loops_plum_opened": false,
+    "city_loops_plum_branch": false,
+    "city_loops_plum_ink": false,
+    "city_loops_plum_compared": false,
+    "city_loops_plum_closed": false,
+    "city_loops_plum_note": false
+  },
+  "actions": {
+    "city_loops_dike_start": {
+      "label": "小渠没有到田角",
+      "description": "小渠没有到田角",
+      "scenes": [
+        "chengdu_jiuli_dike"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_dike_opened": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "city_loops_dike_start",
+      "target_scene": "",
+      "result": "两片田都等水。我怕上游看见一股大水，就以为池边也收到了。请先看这里木闸的细口，再去万岁池看看小渠尽头有没有湿。",
+      "character": "liu_shouzha"
+    },
+    "city_loops_dike_start_go": {
+      "label": "去看渠头和渠尾",
+      "description": "去看渠头和渠尾",
+      "scenes": [
+        "chengdu_jiuli_dike"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_dike_opened": false
+        }
+      },
+      "set_flags": {
+        "city_loops_dike_opened": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "柳守闸把上头的草塞松开，给你指出池边的旱路。",
+      "character": "liu_shouzha"
+    },
+    "city_loops_dike_splitter": {
+      "label": "扒开大渠细口的枯草",
+      "description": "扒开大渠细口的枯草",
+      "scenes": [
+        "chengdu_jiuli_dike"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_dike_opened": true,
+          "city_loops_dike_splitter": false
+        }
+      },
+      "set_flags": {
+        "city_loops_dike_splitter": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "闸缝有两处。朝大渠的那侧水线很宽，去晚田的细口被枯草挂住，里面露出的石头没沾上水。",
+      "character": ""
+    },
+    "city_loops_dike_shoal": {
+      "label": "比池岸旧泥与小渠末端的灰石",
+      "description": "比池岸旧泥与小渠末端的灰石",
+      "scenes": [
+        "chengdu_wansui_pool"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_dike_opened": true,
+          "city_loops_dike_shoal": false
+        }
+      },
+      "set_flags": {
+        "city_loops_dike_shoal": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "池里深处有水，去晚田的小渠末端仍是灰白的。新泥只在向池的岔口贴住，刚过大渠的水还没抵晚田。",
+      "character": ""
+    },
+    "city_loops_dike_check": {
+      "label": "告诉晚田的人能不能取水",
+      "description": "告诉晚田的人能不能取水",
+      "scenes": [
+        "chengdu_wansui_pool"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_dike_splitter": true,
+          "city_loops_dike_shoal": true,
+          "city_loops_dike_logged": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "city_loops_dike_check",
+      "target_scene": "",
+      "result": "池心还满，岸边也有新泥。你准备让晚田的人现在去取水，还是把这两条支流分开报？",
+      "character": "tan_yuchi"
+    },
+    "city_loops_dike_check_full": {
+      "label": "看池里的好水位，先叫他们取",
+      "description": "看池里的好水位，先叫他们取",
+      "scenes": [
+        "chengdu_wansui_pool"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_dike_splitter": true,
+          "city_loops_dike_shoal": true,
+          "city_loops_dike_logged": false
+        }
+      },
+      "set_flags": {
+        "city_loops_dike_logged": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "谭雨池领你瞧灰石。都在一个池边，晚田那一道往低处去的口子却还干。",
+      "character": "tan_yuchi"
+    },
+    "city_loops_dike_check_dry": {
+      "label": "按小渠灰石，报晚田仍缺水",
+      "description": "按小渠灰石，报晚田仍缺水",
+      "scenes": [
+        "chengdu_wansui_pool"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_dike_splitter": true,
+          "city_loops_dike_shoal": true,
+          "city_loops_dike_logged": false
+        }
+      },
+      "set_flags": {
+        "city_loops_dike_logged": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "谭雨池把小渠的灰石画进报水签，水线标到离岔口两尺。",
+      "character": "tan_yuchi"
+    },
+    "city_loops_dike_end": {
+      "label": "定晚田下次怎么等水",
+      "description": "定晚田下次怎么等水",
+      "scenes": [
+        "chengdu_jiuli_dike"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_dike_logged": true,
+          "city_loops_dike_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "city_loops_dike_end",
+      "target_scene": "",
+      "result": "我今天把细口清好了。以后可以让两边轮看，互相报到水没到；也可以在最尾留一根能两边看见的青桩，清闸后请邻户来对高度。",
+      "character": "liu_shouzha"
+    },
+    "city_loops_dike_end_rotation": {
+      "label": "两岸轮看，人到再递轮签",
+      "description": "两岸轮看，人到再递轮签",
+      "scenes": [
+        "chengdu_jiuli_dike"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_dike_logged": true,
+          "city_loops_dike_closed": false
+        }
+      },
+      "set_flags": {
+        "city_loops_dike_closed": true,
+        "city_loops_dike_rotation": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "晚田的人在木亭里领到下一次轮签，把过渠的时间亲手划好。",
+      "character": "liu_shouzha"
+    },
+    "city_loops_dike_end_post": {
+      "label": "在小渠尽头共立一根青桩",
+      "description": "在小渠尽头共立一根青桩",
+      "scenes": [
+        "chengdu_jiuli_dike"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_dike_logged": true,
+          "city_loops_dike_closed": false
+        }
+      },
+      "set_flags": {
+        "city_loops_dike_closed": true,
+        "city_loops_dike_rotation": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "柳守闸和彩绳匠一起定下青桩，清完闸有人去尾端报线，晚田能先来对高度。",
+      "character": "liu_shouzha"
+    },
+    "city_loops_qin_start": {
+      "label": "桥上落了两只布包",
+      "description": "桥上落了两只布包",
+      "scenes": [
+        "chengdu_market_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_qin_opened": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "city_loops_qin_start",
+      "target_scene": "",
+      "result": "昨晚撤摊时剩了两个差不多的长布包。我只记得有人抱琴跑过。你去琴台看那种护弦结，再沿大慈寺南边去解玉溪问哪种细末出自磨台。",
+      "character": "guo_zhenxian"
+    },
+    "city_loops_qin_start_go": {
+      "label": "借空包样去问",
+      "description": "借空包样去问",
+      "scenes": [
+        "chengdu_market_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_qin_opened": false
+        }
+      },
+      "set_flags": {
+        "city_loops_qin_opened": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "郭振先拿空布试出两种折法，先给失主留下同样一张寻物签。",
+      "character": "guo_zhenxian"
+    },
+    "city_loops_qin_knot": {
+      "label": "看护弦软结的方向",
+      "description": "看护弦软结的方向",
+      "scenes": [
+        "chengdu_qin_terrace"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_qin_opened": true,
+          "city_loops_qin_knot": false
+        }
+      },
+      "set_flags": {
+        "city_loops_qin_knot": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "琴台试用的布拧结放在布边，压弦处平而软。两包中带斜软结的那只相符，结头还见松脂色。",
+      "character": ""
+    },
+    "city_loops_qin_dust": {
+      "label": "听砂盆里的粉末落到石面",
+      "description": "听砂盆里的粉末落到石面",
+      "scenes": [
+        "chengdu_jade_creek"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_qin_opened": true,
+          "city_loops_qin_dust": false
+        }
+      },
+      "set_flags": {
+        "city_loops_qin_dust": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "刚磨过的玉屑和裹砂发出很短的簌声。郭的另一只包也有同样的浅粉，硬包角正好藏得住磨具。",
+      "character": ""
+    },
+    "city_loops_qin_check": {
+      "label": "把桥市两只包交给谁",
+      "description": "把桥市两只包交给谁",
+      "scenes": [
+        "chengdu_market_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_qin_knot": true,
+          "city_loops_qin_dust": true,
+          "city_loops_qin_owner": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "city_loops_qin_check",
+      "target_scene": "",
+      "result": "两包都差不多长。我该先请琴师认松结，还是看颜色，找浅布那个交给他？",
+      "character": "guo_zhenxian"
+    },
+    "city_loops_qin_check_cloth": {
+      "label": "照布的颜色交给琴师",
+      "description": "照布的颜色交给琴师",
+      "scenes": [
+        "chengdu_market_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_qin_knot": true,
+          "city_loops_qin_dust": true,
+          "city_loops_qin_owner": false
+        }
+      },
+      "set_flags": {
+        "city_loops_qin_owner": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "桥风吹卷了两只包边，都是改染过的褐布。郭振先把有玉屑的硬角和松脂结摆开，你可以再认。",
+      "character": "guo_zhenxian"
+    },
+    "city_loops_qin_check_loop": {
+      "label": "软结请琴师认，硬角交磨工复核",
+      "description": "软结请琴师认，硬角交磨工复核",
+      "scenes": [
+        "chengdu_market_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_qin_knot": true,
+          "city_loops_qin_dust": true,
+          "city_loops_qin_owner": false
+        }
+      },
+      "set_flags": {
+        "city_loops_qin_owner": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "琴台的软结护住了里面的残弦；廖飞砂也摸出自己的磨片。郭振先把两份收歇的货逐一交回。",
+      "character": "guo_zhenxian"
+    },
+    "city_loops_qin_end": {
+      "label": "留一张什么样的谱页",
+      "description": "留一张什么样的谱页",
+      "scenes": [
+        "chengdu_qin_terrace"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_qin_owner": true,
+          "city_loops_qin_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "city_loops_qin_end",
+      "target_scene": "",
+      "result": "护住的是我师父留下的半段打谱。我可以留两行空纸和谱台，让常来的人试补；也可以把残弦和旧页包好，给原来的学徒逐个来看。",
+      "character": "bai_tingsuo"
+    },
+    "city_loops_qin_end_shared": {
+      "label": "架起空谱，约邻人轮流试补",
+      "description": "架起空谱，约邻人轮流试补",
+      "scenes": [
+        "chengdu_qin_terrace"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_qin_owner": true,
+          "city_loops_qin_closed": false
+        }
+      },
+      "set_flags": {
+        "city_loops_qin_closed": true,
+        "city_loops_qin_public": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "白听索夹起空谱，把认得的半段写在一侧，另一侧故意空着。",
+      "character": "bai_tingsuo"
+    },
+    "city_loops_qin_end_kept": {
+      "label": "保留旧包，给旧学徒传看",
+      "description": "保留旧包，给旧学徒传看",
+      "scenes": [
+        "chengdu_qin_terrace"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_qin_owner": true,
+          "city_loops_qin_closed": false
+        }
+      },
+      "set_flags": {
+        "city_loops_qin_closed": true,
+        "city_loops_qin_public": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "旧袋旁添了磨工赠的护角，连原来褪色的结都留好。",
+      "character": "bai_tingsuo"
+    },
+    "city_loops_plum_start": {
+      "label": "一眼的白，到了近处是哪朵",
+      "description": "一眼的白，到了近处是哪朵",
+      "scenes": [
+        "chengdu_yaolin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_plum_opened": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "city_loops_plum_start",
+      "target_scene": "",
+      "result": "从合江亭望来只觉一庄都白。园人说背风的枝和朝江的枝开得不同。我今欲留张梅信给过桥的人，想请你先找庄边两丛梅，再往海云寺看魏小岑如何记并排的花枝。",
+      "character": "fan_chengda"
+    },
+    "city_loops_plum_start_go": {
+      "label": "去近看两丛，再问怎么记",
+      "description": "去近看两丛，再问怎么记",
+      "scenes": [
+        "chengdu_yaolin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_plum_opened": false
+        }
+      },
+      "set_flags": {
+        "city_loops_plum_opened": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "范成大在梅信上只写园名，花开的轻重留到看完再记。",
+      "character": "fan_chengda"
+    },
+    "city_loops_plum_branch": {
+      "label": "寻江边白梅和内墙蓄苞的枝",
+      "description": "寻江边白梅和内墙蓄苞的枝",
+      "scenes": [
+        "chengdu_yaolin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_plum_opened": true,
+          "city_loops_plum_branch": false
+        }
+      },
+      "set_flags": {
+        "city_loops_plum_branch": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "近江的枝细，能隔岸认见，多数仍挂白苞。内墙看不见江水，花瓣早开，地上已落了几片。",
+      "character": ""
+    },
+    "city_loops_plum_ink": {
+      "label": "翻魏小岑给山茶写的花期签",
+      "description": "翻魏小岑给山茶写的花期签",
+      "scenes": [
+        "chengdu_haiyun"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_plum_opened": true,
+          "city_loops_plum_ink": false
+        }
+      },
+      "set_flags": {
+        "city_loops_plum_ink": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "每签写清朝向和时段。魏小岑把隔着池见到的满树红放在一栏，绕近看过的花瓣放在另一栏。",
+      "character": ""
+    },
+    "city_loops_plum_check": {
+      "label": "试写两岸见到的花",
+      "description": "试写两岸见到的花",
+      "scenes": [
+        "chengdu_haiyun"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_plum_branch": true,
+          "city_loops_plum_ink": true,
+          "city_loops_plum_compared": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "city_loops_plum_check",
+      "target_scene": "",
+      "result": "你给来的人写瑶林庄，是写隔江就已看过一庄的盛花，还是留下彼此不同的两处停步？",
+      "character": "wei_xiaocen"
+    },
+    "city_loops_plum_check_same": {
+      "label": "写隔江一眼就看过整庄白花",
+      "description": "写隔江一眼就看过整庄白花",
+      "scenes": [
+        "chengdu_haiyun"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_plum_branch": true,
+          "city_loops_plum_ink": true,
+          "city_loops_plum_compared": false
+        }
+      },
+      "set_flags": {
+        "city_loops_plum_compared": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "她把两支签相叠，指给你看一支写的是花苞，另一支已经有落瓣。隔江只能给来人认白枝。",
+      "character": "wei_xiaocen"
+    },
+    "city_loops_plum_check_both": {
+      "label": "隔江认白枝，近墙看展开的花",
+      "description": "隔江认白枝，近墙看展开的花",
+      "scenes": [
+        "chengdu_haiyun"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_plum_branch": true,
+          "city_loops_plum_ink": true,
+          "city_loops_plum_compared": false
+        }
+      },
+      "set_flags": {
+        "city_loops_plum_compared": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "魏小岑照你说的分两栏写，折一枝花也用不着。",
+      "character": "wei_xiaocen"
+    },
+    "city_loops_plum_end": {
+      "label": "把梅信交给谁",
+      "description": "把梅信交给谁",
+      "scenes": [
+        "chengdu_yaolin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_plum_compared": true,
+          "city_loops_plum_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "city_loops_plum_end",
+      "target_scene": "",
+      "result": "把远近分开以后，好找梅了。一张可留在江岸，过了水就有图可看；一张也可交园人手边，每日照新花续写，带来客从两处各看一遍。",
+      "character": "fan_chengda"
+    },
+    "city_loops_plum_end_copy": {
+      "label": "江岸挂图，给初到之人认路",
+      "description": "江岸挂图，给初到之人认路",
+      "scenes": [
+        "chengdu_yaolin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_plum_compared": true,
+          "city_loops_plum_closed": false
+        }
+      },
+      "set_flags": {
+        "city_loops_plum_closed": true,
+        "city_loops_plum_note": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "岸前有了双幅梅图，一张认白枝，一张认花墙。有人照着图牵孩子走过园角。",
+      "character": "fan_chengda"
+    },
+    "city_loops_plum_end_garden": {
+      "label": "园内留册，按当天开花续写",
+      "description": "园内留册，按当天开花续写",
+      "scenes": [
+        "chengdu_yaolin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "city_loops_plum_compared": true,
+          "city_loops_plum_closed": false
+        }
+      },
+      "set_flags": {
+        "city_loops_plum_closed": true,
+        "city_loops_plum_note": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "园人把梅信合进手册，来客沿记观察，再添一行自己看过的朝向。",
+      "character": "fan_chengda"
+    }
+  },
+  "events": {
+    "city_loops_dike_start": {
+      "title": "谁先开小渠",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "go": {
+          "type": "end",
+          "text": "他用手背贴了一下扳木，没有急着搬。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "liu_shouzha",
+          "text": "两片田都等水。我怕上游看见一股大水，就以为池边也收到了。请先看这里木闸的细口，再去万岁池看看小渠尽头有没有湿。",
+          "options": [
+            {
+              "id": "go",
+              "label": "去看渠头和渠尾",
+              "next": "go",
+              "action": "city_loops_dike_start_go",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "city_loops_dike_check": {
+      "title": "谁先开小渠",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "full": {
+          "type": "end",
+          "text": "她把两道旧水签各放一边，等你再认。"
+        },
+        "dry": {
+          "type": "end",
+          "text": "她留下一份给晚田，另一份请你递回堤边。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "tan_yuchi",
+          "text": "池心还满，岸边也有新泥。你准备让晚田的人现在去取水，还是把这两条支流分开报？",
+          "options": [
+            {
+              "id": "full",
+              "label": "看池里的好水位，先叫他们取",
+              "next": "full",
+              "action": "city_loops_dike_check_full",
+              "conditions": {}
+            },
+            {
+              "id": "dry",
+              "label": "按小渠灰石，报晚田仍缺水",
+              "next": "dry",
+              "action": "city_loops_dike_check_dry",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "city_loops_dike_end": {
+      "title": "谁先开小渠",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "rotation": {
+          "type": "end",
+          "text": "柳守闸给归来的那个人留了一块画水线的空木板。"
+        },
+        "post": {
+          "type": "end",
+          "text": "青桩上预留了一道刻痕，平日不轻易挪。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "liu_shouzha",
+          "text": "我今天把细口清好了。以后可以让两边轮看，互相报到水没到；也可以在最尾留一根能两边看见的青桩，清闸后请邻户来对高度。",
+          "options": [
+            {
+              "id": "rotation",
+              "label": "两岸轮看，人到再递轮签",
+              "next": "rotation",
+              "action": "city_loops_dike_end_rotation",
+              "conditions": {}
+            },
+            {
+              "id": "post",
+              "label": "在小渠尽头共立一根青桩",
+              "next": "post",
+              "action": "city_loops_dike_end_post",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "city_loops_qin_start": {
+      "title": "桥市收琴",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "go": {
+          "type": "end",
+          "text": "原包都在他案里，签上只写桥头等候。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "guo_zhenxian",
+          "text": "昨晚撤摊时剩了两个差不多的长布包。我只记得有人抱琴跑过。你去琴台看那种护弦结，再沿大慈寺南边去解玉溪问哪种细末出自磨台。",
+          "options": [
+            {
+              "id": "go",
+              "label": "借空包样去问",
+              "next": "go",
+              "action": "city_loops_qin_start_go",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "city_loops_qin_check": {
+      "title": "桥市收琴",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "cloth": {
+          "type": "end",
+          "text": "他还是把两只包都留下。"
+        },
+        "loop": {
+          "type": "end",
+          "text": "白听索说晚一点请你上琴台。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "guo_zhenxian",
+          "text": "两包都差不多长。我该先请琴师认松结，还是看颜色，找浅布那个交给他？",
+          "options": [
+            {
+              "id": "cloth",
+              "label": "照布的颜色交给琴师",
+              "next": "cloth",
+              "action": "city_loops_qin_check_cloth",
+              "conditions": {}
+            },
+            {
+              "id": "loop",
+              "label": "软结请琴师认，硬角交磨工复核",
+              "next": "loop",
+              "action": "city_loops_qin_check_loop",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "city_loops_qin_end": {
+      "title": "桥市收琴",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "shared": {
+          "type": "end",
+          "text": "桥上有人带来一声听过的调，他请那人明日再来试。"
+        },
+        "kept": {
+          "type": "end",
+          "text": "白听索约学生先听完会的半段，再请他们轮流说哪句认得。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "bai_tingsuo",
+          "text": "护住的是我师父留下的半段打谱。我可以留两行空纸和谱台，让常来的人试补；也可以把残弦和旧页包好，给原来的学徒逐个来看。",
+          "options": [
+            {
+              "id": "shared",
+              "label": "架起空谱，约邻人轮流试补",
+              "next": "shared",
+              "action": "city_loops_qin_end_shared",
+              "conditions": {}
+            },
+            {
+              "id": "kept",
+              "label": "保留旧包，给旧学徒传看",
+              "next": "kept",
+              "action": "city_loops_qin_end_kept",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "city_loops_plum_start": {
+      "title": "两岸梅信",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "go": {
+          "type": "end",
+          "text": "他走到树荫外，把道让给来客。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "fan_chengda",
+          "text": "从合江亭望来只觉一庄都白。园人说背风的枝和朝江的枝开得不同。我今欲留张梅信给过桥的人，想请你先找庄边两丛梅，再往海云寺看魏小岑如何记并排的花枝。",
+          "options": [
+            {
+              "id": "go",
+              "label": "去近看两丛，再问怎么记",
+              "next": "go",
+              "action": "city_loops_plum_start_go",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "city_loops_plum_check": {
+      "title": "两岸梅信",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "same": {
+          "type": "end",
+          "text": "她把两支重新分开。"
+        },
+        "both": {
+          "type": "end",
+          "text": "开放最早的是近墙的几株，听人说了才晓得走进去。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "wei_xiaocen",
+          "text": "你给来的人写瑶林庄，是写隔江就已看过一庄的盛花，还是留下彼此不同的两处停步？",
+          "options": [
+            {
+              "id": "same",
+              "label": "写隔江一眼就看过整庄白花",
+              "next": "same",
+              "action": "city_loops_plum_check_same",
+              "conditions": {}
+            },
+            {
+              "id": "both",
+              "label": "隔江认白枝，近墙看展开的花",
+              "next": "both",
+              "action": "city_loops_plum_check_both",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "city_loops_plum_end": {
+      "title": "两岸梅信",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "copy": {
+          "type": "end",
+          "text": "范成大请他把眼下的花苞样讲给下一位。"
+        },
+        "garden": {
+          "type": "end",
+          "text": "树下又掉了两瓣，当天多了一个新日记。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "fan_chengda",
+          "text": "把远近分开以后，好找梅了。一张可留在江岸，过了水就有图可看；一张也可交园人手边，每日照新花续写，带来客从两处各看一遍。",
+          "options": [
+            {
+              "id": "copy",
+              "label": "江岸挂图，给初到之人认路",
+              "next": "copy",
+              "action": "city_loops_plum_end_copy",
+              "conditions": {}
+            },
+            {
+              "id": "garden",
+              "label": "园内留册，按当天开花续写",
+              "next": "garden",
+              "action": "city_loops_plum_end_garden",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    }
+  }
+}

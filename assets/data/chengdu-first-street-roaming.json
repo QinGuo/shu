@@ -1,0 +1,26 @@
+{
+  "seed": 146937,
+  "depth": [320, 83, 1110, 104],
+  "destinations": {
+    "inn": [[1060, 1045], [1039, 1027], [1073, 1065], [1054, 1075]],
+    "medicines": [[1005, 865], [1014, 890], [1030, 936], [1046, 966]],
+    "books": [[930, 730], [904, 721], [950, 761], [912, 745]],
+    "letters": [[760, 365], [694, 390], [672, 320], [867, 389], [939, 395]],
+    "apprentice": [[766, 640], [738, 638], [791, 664], [817, 681]],
+    "cloth": [[500, 430], [530, 433], [557, 423], [500, 447]],
+    "herbs": [[700, 606], [676, 574], [708, 623], [727, 604]],
+    "bookshop": [[850, 700], [829, 679], [875, 717], [862, 725]],
+    "tea": [[1210, 1099], [1169, 1103], [1159, 1111], [1140, 1123]]
+  },
+  "people": [
+    {"id": "he_shouchuan", "area": "inn", "atlas": "he_shouchuan", "delay": 1.6, "speed": 0.78, "facing": "down"},
+    {"id": "luo_songnian", "area": "medicines", "atlas": "luo_songnian", "delay": 1.2, "speed": 0.85, "facing": "down"},
+    {"id": "liu_zhiheng", "area": "books", "atlas": "liu_zhiheng", "delay": 2.2, "speed": 0.73, "facing": "down"},
+    {"id": "zhou_xiaoman", "area": "letters", "atlas": "zhou_xiaoman", "delay": 0.45, "speed": 1.22, "facing": "down"},
+    {"id": "su_ahe", "area": "apprentice", "atlas": "su_ahe", "delay": 2.0, "speed": 0.90, "facing": "down"},
+    {"id": "street_cloth_worker", "area": "cloth", "delay": 2.1, "speed": 0.84, "facing": "left"},
+    {"id": "street_herb_apprentice", "area": "herbs", "delay": 3.0, "speed": 0.77, "facing": "left"},
+    {"id": "street_book_seller", "area": "bookshop", "delay": 2.5, "speed": 0.72, "facing": "left"},
+    {"id": "dock_keeper", "area": "tea", "delay": 4.4, "speed": 0.69, "facing": "left"}
+  ]
+}

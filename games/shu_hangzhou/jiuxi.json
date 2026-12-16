@@ -1,0 +1,33 @@
+{
+  "activities": {},
+  "resident_profiles": {
+    "zhu_shanlan": {
+      "name": "祝山岚",
+      "role": "茶坡领采人",
+      "background": "母亲教她摘叶时留芽。如今带来帮忙的侄女急着把筐摘满，她改为先各摘一小把比香。",
+      "opening_line": "一筐看着是满了，你闻闻，是不是少了点我们要的香？"
+    },
+    "fang_duxi": {
+      "name": "方渡溪",
+      "role": "溪桥养护人",
+      "background": "冬水涨大时丢过一块踏石，他找回石头后在手杖刻下一道水线，以便比较下一回。",
+      "opening_line": "去年我把线刻在这里。今年这几场雨，离线还差一指。"
+    }
+  },
+  "additional_present": [
+    "zhu_shanlan",
+    "fang_duxi"
+  ],
+  "characters": {
+    "zhu_shanlan": {
+      "name": "祝山岚",
+      "role": "茶坡领采人",
+      "portrait": ""
+    },
+    "fang_duxi": {
+      "name": "方渡溪",
+      "role": "溪桥养护人",
+      "portrait": ""
+    }
+  }
+}

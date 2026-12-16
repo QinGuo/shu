@@ -1,0 +1,254 @@
+{
+  "scene": {
+    "hangzhou_fengshan_gate": {
+      "label": "临安 · 龙山河口",
+      "description": "龙山河口有木水关。岸桩留下早潮与迟潮的湿痕，旧尺压着一张交班纸。",
+      "background": "res://assets/art/hangzhou_east_shore/fengshan_gate.webp",
+      "accent": "#657666",
+      "present": [
+        "player_yanqiu",
+        "cui_yanzhang",
+        "niu_jinzhou",
+        "chou_lanpu"
+      ],
+      "actors": []
+    }
+  },
+  "initial_flags": {
+    "fengshan_gate_observed": false,
+    "fengshan_gate_story_done": false
+  },
+  "activities": {
+    "fengshan_gate_to_hening": {
+      "label": "回和宁门外",
+      "description": "沿路到了和宁门外。",
+      "result": "沿路到了和宁门外。",
+      "scenes": [
+        "hangzhou_fengshan_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_hening",
+      "target_entry": "from_river"
+    },
+    "fengshan_gate_to_qingbo": {
+      "label": "沿河街去清波门",
+      "description": "沿路到了清波门。",
+      "result": "沿路到了清波门。",
+      "scenes": [
+        "hangzhou_fengshan_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_qingbo_gate",
+      "target_entry": "from_fengshan"
+    },
+    "fengshan_gate_observe": {
+      "label": "对木尺与链节",
+      "description": "木尺比门桩的水线高半指，链节背面却湿了一圈。先到的潮已抬过木闸，岸上第二声响是山壁折回的。",
+      "result": "木尺比门桩的水线高半指，链节背面却湿了一圈。先到的潮已抬过木闸，岸上第二声响是山壁折回的。",
+      "scenes": [
+        "hangzhou_fengshan_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "fengshan_gate_observed": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "fengshan_gate_talk": {
+      "label": "请教崔砚丈",
+      "description": "崔砚丈停下来交谈。",
+      "result": "崔砚丈停下来交谈。",
+      "scenes": [
+        "hangzhou_fengshan_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "fengshan_gate_observed": true,
+          "fengshan_gate_story_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "fengshan_gate_story"
+    },
+    "fengshan_gate_choose_witness": {
+      "label": "三人同验潮线和链节",
+      "description": "新手先报链节，听哨人照着水线复核。三人分签交班页，旧误记旁添了一笔说明。",
+      "result": "新手先报链节，听哨人照着水线复核。三人分签交班页，旧误记旁添了一笔说明。",
+      "scenes": [
+        "hangzhou_fengshan_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "fengshan_gate_observed": true,
+          "fengshan_gate_story_done": false
+        }
+      },
+      "set_flags": {
+        "fengshan_gate_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "fengshan_gate_choose_teach": {
+      "label": "请船稍候，让新手独记",
+      "description": "船队等了一刻。新手自己写下潮先到、回声后到，把木尺交给崔砚丈复核。",
+      "result": "船队等了一刻。新手自己写下潮先到、回声后到，把木尺交给崔砚丈复核。",
+      "scenes": [
+        "hangzhou_fengshan_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "fengshan_gate_observed": true,
+          "fengshan_gate_story_done": false
+        }
+      },
+      "set_flags": {
+        "fengshan_gate_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "resident_profiles": {
+    "cui_yanzhang": {
+      "name": "崔砚丈",
+      "role": "水门锁链工",
+      "background": "当年给开合迟了的水门背过责，从此每次交班都把水线与绳缆分开记。",
+      "opening_line": "锁链不会说谎，记锁链的人倒会怕。"
+    },
+    "niu_jinzhou": {
+      "name": "牛近舟",
+      "role": "水门缆桩木匠",
+      "background": "祖父留给他一堆不够长的硬木，他靠把木节转向做成了二十根小桩。",
+      "opening_line": "一直看的地方没有坏，脚底下那截呢？"
+    },
+    "chou_lanpu": {
+      "name": "仇兰蒲",
+      "role": "芦席渡口贩",
+      "background": "家口都在江岸边，懂得用铺垫过的芦席让湿脚不滑。",
+      "opening_line": "用脚踩一踩，粗面才肯咬住湿鞋底。"
+    }
+  },
+  "characters": {
+    "cui_yanzhang": {
+      "name": "崔砚丈",
+      "role": "水门锁链工",
+      "portrait": ""
+    },
+    "niu_jinzhou": {
+      "name": "牛近舟",
+      "role": "水门缆桩木匠",
+      "portrait": ""
+    },
+    "chou_lanpu": {
+      "name": "仇兰蒲",
+      "role": "芦席渡口贩",
+      "portrait": ""
+    }
+  },
+  "events": {
+    "fengshan_gate_story": {
+      "title": "崔砚丈 · 潮在链节上",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "cui_yanzhang",
+          "text": "交班的人要我签一张空纸。我做学徒那年也签过。后来门慢了一刻，那一行只记得我的名。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "cui_yanzhang",
+          "text": "看这半节湿链。哨子的回声晚到，水已经到了。如果一张纸只容写一个时辰，后来的人还会说是上回那人的错。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "cui_yanzhang",
+          "text": "船在等。叫听哨人与新手一道核签，或让船候一会，教新手自己落笔？",
+          "options": [
+            {
+              "id": "witness",
+              "label": "三人同验潮线和链节",
+              "action": "fengshan_gate_choose_witness",
+              "next": "witness",
+              "conditions": {}
+            },
+            {
+              "id": "teach",
+              "label": "请船稍候，让新手独记",
+              "action": "fengshan_gate_choose_teach",
+              "next": "teach",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先去走走",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "witness": {
+          "type": "end",
+          "text": "崔砚丈说：「他报的那一刻写在第一行。我的名写第二行，留给下班的人看。」"
+        },
+        "teach": {
+          "type": "end",
+          "text": "崔砚丈说：「下一班这把尺你拿。我在岸上，见了哪一道线只记哪一道。」"
+        },
+        "leave": {
+          "type": "end",
+          "text": "那纸先用木尺压住，等水再退一点。"
+        }
+      }
+    }
+  }
+}

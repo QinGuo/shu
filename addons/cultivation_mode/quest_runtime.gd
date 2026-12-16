@@ -239,7 +239,12 @@ func object_for(pack: Dictionary, state: Dictionary, object_id: String) -> Dicti
 	var o: Dictionary = registered_object(pack, object_id)
 	var q: Dictionary = active(pack, state)
 	if o.is_empty() or q.is_empty() or o.get("quest", "") != q.get("id", "") or o.get("scene_id", "") != state.get("scene", ""): return {}
-	if o.get("stage", "") != q.get("stage_id", "") and not _array(q.get("completed_stages")).has(o.get("stage", "")): return {}
+	if bool(o.get("only_in_stage", false)):
+		if o.get("stage", "") != q.get("stage_id", ""): return {}
+	elif o.get("stage", "") != q.get("stage_id", "") and not _array(q.get("completed_stages")).has(o.get("stage", "")):
+		return {}
+	if o.has("requires_flags") and not _matches(_dict(state.get("flags")), _dict(o.get("requires_flags"))):
+		return {}
 	return o
 
 func object_action_error(pack: Dictionary, state: Dictionary, object_id: String, action_id: String) -> String:

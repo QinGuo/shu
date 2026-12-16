@@ -1,0 +1,132 @@
+{
+  "scene": {
+    "hangzhou_fenghuang": {
+      "label": "临安 · 凤凰山外岭",
+      "description": "沿宫城外山径走，隔松看旧墙和江湾。由此可回和宁门外。",
+      "background": "res://assets/art/hangzhou_south_banks/fenghuang.webp",
+      "accent": "#626b56",
+      "present": [
+        "player_yanqiu"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "fenghuang_to_wansong": {
+      "label": "沿松径回万松岭",
+      "description": "沿路到了松下书塾。",
+      "result": "沿路到了松下书塾。",
+      "scenes": [
+        "hangzhou_fenghuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_wansong",
+      "target_entry": "from_fenghuang"
+    },
+    "fenghuang_to_hening": {
+      "label": "从外岭回和宁门",
+      "description": "沿路到了和宁门外。",
+      "result": "沿路到了和宁门外。",
+      "scenes": [
+        "hangzhou_fenghuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_hening",
+      "target_entry": "from_fenghuang"
+    },
+    "fenghuang_peg": {
+      "label": "沿旧木桩辨墙的走向",
+      "description": "木桩挨着露出来的一截石城根。沿桩的斜面往下看，墙贴着坡转，远处屋檐才顺着另一边平开。",
+      "result": "木桩挨着露出来的一截石城根。沿桩的斜面往下看，墙贴着坡转，远处屋檐才顺着另一边平开。",
+      "scenes": [
+        "hangzhou_fenghuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "fenghuang_peg_seen": false
+        }
+      },
+      "set_flags": {
+        "fenghuang_peg_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "fenghuang_river": {
+      "label": "到松下数出江湾",
+      "description": "江水从山肩外拐过去。数过近处两层屋顶，再沿远帆看，才分得出亮的是水，暗的是岸。砚秋把岸和外墙各记一笔。",
+      "result": "江水从山肩外拐过去。数过近处两层屋顶，再沿远帆看，才分得出亮的是水，暗的是岸。砚秋把岸和外墙各记一笔。",
+      "scenes": [
+        "hangzhou_fenghuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "fenghuang_peg_seen": true,
+          "fenghuang_river_seen": false
+        }
+      },
+      "set_flags": {
+        "fenghuang_river_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "fenghuang_to_jade_emperor": {
+      "label": "沿西岭去玉皇山",
+      "description": "沿路到了玉皇飞云。",
+      "result": "沿路到了玉皇飞云。",
+      "scenes": [
+        "hangzhou_fenghuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_jade_emperor",
+      "target_entry": "from_fenghuang"
+    }
+  },
+  "initial_flags": {
+    "fenghuang_peg_seen": false,
+    "fenghuang_river_seen": false
+  },
+  "characters": {},
+  "resident_profiles": {}
+}

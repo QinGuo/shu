@@ -1,0 +1,486 @@
+{
+  "title": "一匹锦的落款",
+  "credit": "《蜀》原创成都支线",
+  "historical_reference": "https://cdmuseum.com/xinwen/202011/1999.html",
+  "characters": {
+    "ding_suxian": {
+      "name": "丁素弦",
+      "role": "织锦坊学徒",
+      "portrait": ""
+    },
+    "meng_chao": {
+      "name": "孟潮",
+      "role": "柳岸船户",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "ding_suxian": {
+      "background": "她的母亲靠修断经养大一家。素弦十二岁起替母亲绕丝，如今能独立对出一整幅花样，却习惯在每一卷丝尾留一股红线，给自己数先后。",
+      "opening_line": "小心那团红线。旁人见它乱，只有我知道数到哪一股了。",
+      "work": "校花样、补断经，来回于花机与晒架。"
+    },
+    "meng_chao": {
+      "background": "少年时跟舅父在合江口撑船。有一年两家布货包得一样，他送混了，从此宁可耽搁一篙，也会在收货的纸上多写一个姓名。",
+      "opening_line": "船上的东西靠绳捆，到了岸上，还得靠一张纸分清。",
+      "work": "照看系船，来回核对岸边货件与缆桩。"
+    }
+  },
+  "flags": {
+    "brocade_note_open": false,
+    "brocade_note_dock": false,
+    "brocade_note_shop": false,
+    "brocade_note_closed": false,
+    "brocade_note_signed": false
+  },
+  "stops": {
+    "brocade_note_intro": {
+      "scene": "chengdu_brocade",
+      "label": "丁素弦 · 看样锦"
+    },
+    "brocade_note_dock_open": {
+      "scene": "chengdu_willow",
+      "label": "孟潮 · 核船簿"
+    },
+    "brocade_note_shop_open": {
+      "scene": "chengdu_market",
+      "label": "小芙 · 对货签"
+    },
+    "brocade_note_finish": {
+      "scene": "chengdu_brocade",
+      "label": "议样锦落款"
+    }
+  },
+  "actions": {
+    "brocade_note_intro": {
+      "label": "看样锦",
+      "description": "看样锦",
+      "scenes": [
+        "chengdu_brocade"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "brocade_note_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "brocade_note_intro",
+      "target_scene": "",
+      "result": "丁素弦翻开一角样锦。",
+      "character": "ding_suxian"
+    },
+    "brocade_note_accept": {
+      "label": "帮素弦查落款",
+      "description": "帮素弦查落款",
+      "scenes": [
+        "chengdu_brocade"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "brocade_note_open": false
+        }
+      },
+      "set_flags": {
+        "brocade_note_open": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "丁素弦织了一匹试样，货签却只写铺名。去柳岸找孟潮核船簿，再到城中市街找小芙对货签。两处可以先去任意一处。",
+      "character": "ding_suxian"
+    },
+    "brocade_note_dock_open": {
+      "label": "核船簿",
+      "description": "核船簿",
+      "scenes": [
+        "chengdu_willow"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "brocade_note_open": true,
+          "brocade_note_closed": false,
+          "brocade_note_dock": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "brocade_note_dock",
+      "target_scene": "",
+      "result": "孟潮找出当天收货的折纸。",
+      "character": "meng_chao"
+    },
+    "brocade_note_read_boat": {
+      "label": "抄下船簿",
+      "description": "抄下船簿",
+      "scenes": [
+        "chengdu_willow"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "brocade_note_open": true,
+          "brocade_note_closed": false
+        }
+      },
+      "set_flags": {
+        "brocade_note_dock": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "孟潮的船簿记着「丁家一卷，边露朱丝一股」。货到柳岸时，孟潮是从丁素弦手里接的。",
+      "character": "meng_chao"
+    },
+    "brocade_note_shop_open": {
+      "label": "对货签",
+      "description": "对货签",
+      "scenes": [
+        "chengdu_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "brocade_note_open": true,
+          "brocade_note_closed": false,
+          "brocade_note_shop": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "brocade_note_shop",
+      "target_scene": "",
+      "result": "小芙拿出一张折过的旧货签。",
+      "character": "opera_flower"
+    },
+    "brocade_note_read_shop": {
+      "label": "比对两张货签",
+      "description": "比对两张货签",
+      "scenes": [
+        "chengdu_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "brocade_note_open": true,
+          "brocade_note_closed": false
+        }
+      },
+      "set_flags": {
+        "brocade_note_shop": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "小芙留下旧签。旧签写着素弦的名字，换过的新签只留下铺名。小芙说她亲眼看见素弦从花机上取下锦。",
+      "character": "opera_flower"
+    },
+    "brocade_note_finish": {
+      "label": "议样锦落款",
+      "description": "议样锦落款",
+      "scenes": [
+        "chengdu_brocade"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "brocade_note_open": true,
+          "brocade_note_closed": false,
+          "brocade_note_dock": true,
+          "brocade_note_shop": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "brocade_note_finish",
+      "target_scene": "",
+      "result": "素弦把船簿和旧签并在花机旁。",
+      "character": "ding_suxian"
+    },
+    "brocade_note_full_name": {
+      "label": "把两行名字挂出来",
+      "description": "把两行名字挂出来",
+      "scenes": [
+        "chengdu_brocade"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "brocade_note_open": true,
+          "brocade_note_closed": false,
+          "brocade_note_dock": true,
+          "brocade_note_shop": true
+        }
+      },
+      "set_flags": {
+        "brocade_note_closed": true,
+        "brocade_note_signed": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "试样挂出时，第一行仍写铺名，第二行写「丁素弦织」。小芙帮人指第二行，邀素弦从花机旁走出来，亲自答一个纹样的问题。",
+      "character": "ding_suxian"
+    },
+    "brocade_note_private_name": {
+      "label": "名字记进织坊账",
+      "description": "名字记进织坊账",
+      "scenes": [
+        "chengdu_brocade"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "brocade_note_open": true,
+          "brocade_note_closed": false,
+          "brocade_note_dock": true,
+          "brocade_note_shop": true
+        }
+      },
+      "set_flags": {
+        "brocade_note_closed": true,
+        "brocade_note_signed": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "样锦继续用铺签，织坊账上补明丁素弦的名字。素弦约好下一匹与小芙同去市街，亲手把自己的签系上。",
+      "character": "ding_suxian"
+    }
+  },
+  "events": {
+    "brocade_note_intro": {
+      "title": "一匹锦的落款",
+      "start": "open",
+      "nodes": {
+        "open": {
+          "type": "choice",
+          "speaker": "ding_suxian",
+          "text": "这匹是我头一回独自织完的。织的时候，掌柜叫我在边上留一股红线。如今要挂出去，签上怎么只有铺名？",
+          "options": [
+            {
+              "id": "help",
+              "label": "去查船簿和货签",
+              "action": "brocade_note_accept",
+              "next": "accepted",
+              "conditions": {}
+            },
+            {
+              "id": "look",
+              "label": "问红线的用处",
+              "action": "",
+              "next": "thread",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "改日再谈",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "thread": {
+          "type": "say",
+          "speaker": "ding_suxian",
+          "text": "起初我用来数卷数。这一匹出了花机还没剪，谁接的货，应当见过它。",
+          "next": "after_thread"
+        },
+        "accepted": {
+          "type": "end",
+          "text": "素弦把没有剪掉的红线翻给你看，报了孟潮和小芙的名字。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "素弦拿一块干布把样锦盖住。"
+        },
+        "after_thread": {
+          "type": "choice",
+          "speaker": "ding_suxian",
+          "text": "孟潮先收锦，小芙后来拿了旧签。哪一个先问都成。",
+          "options": [
+            {
+              "id": "help",
+              "label": "去查船簿和货签",
+              "action": "brocade_note_accept",
+              "next": "accepted",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "改日再谈",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "brocade_note_dock": {
+      "title": "柳岸 · 核船簿",
+      "start": "listen",
+      "nodes": {
+        "listen": {
+          "type": "choice",
+          "speaker": "meng_chao",
+          "text": "干货写在右页。那日我抱上船的不过一卷，外沿露了一股朱丝，送货的姑娘问我可否把她的姓写全。",
+          "options": [
+            {
+              "id": "record",
+              "label": "抄下这一行",
+              "action": "brocade_note_read_boat",
+              "next": "done",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先记住口述",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "done": {
+          "type": "end",
+          "text": "孟潮把折纸搁在石桩上，用拇指压住另一角让你抄。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "他把纸折回原样，重新压进木匣。"
+        }
+      }
+    },
+    "brocade_note_shop": {
+      "title": "城中市街 · 对货签",
+      "start": "listen",
+      "nodes": {
+        "listen": {
+          "type": "choice",
+          "speaker": "opera_flower",
+          "text": "先到的是带名字的旧签。后来换签，我留着这一张，想问素弦是不是她自己要换。她那副对花的纸，我借去包过一枝花，记得她在边上画了两笔。",
+          "options": [
+            {
+              "id": "record",
+              "label": "把旧签带给素弦看",
+              "action": "brocade_note_read_shop",
+              "next": "done",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先把签还给小芙",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "done": {
+          "type": "end",
+          "text": "小芙把签从花纸包里抽出来。背面的两道线，碰巧把折角分成三块。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "小芙捏住纸尖，把旧签收回袖里。"
+        }
+      }
+    },
+    "brocade_note_finish": {
+      "title": "织锦坊 · 议落款",
+      "start": "choose",
+      "nodes": {
+        "choose": {
+          "type": "choice",
+          "speaker": "ding_suxian",
+          "text": "铺名我想给他留着，丝钱是他先垫的。我那一行，挂出去就得自己招呼人。也可以这回先写进账，下一匹等我准备好再挂。你帮我把话说顺？",
+          "options": [
+            {
+              "id": "sign",
+              "label": "铺名和织者都挂牌",
+              "action": "brocade_note_full_name",
+              "next": "public",
+              "conditions": {}
+            },
+            {
+              "id": "record",
+              "label": "先记进织坊账",
+              "action": "brocade_note_private_name",
+              "next": "private",
+              "conditions": {}
+            },
+            {
+              "id": "later",
+              "label": "让素弦再想想",
+              "action": "",
+              "next": "wait",
+              "conditions": {}
+            }
+          ]
+        },
+        "public": {
+          "type": "end",
+          "text": "素弦先把铺签系上，再取一张纸，一笔一笔写自己的名字。"
+        },
+        "private": {
+          "type": "end",
+          "text": "素弦自己在账页划了一道直线，把织者和出丝的人各写一边。"
+        },
+        "wait": {
+          "type": "end",
+          "text": "她把两张纸压在织梭下，继续对着下一段花样。"
+        }
+      }
+    }
+  }
+}

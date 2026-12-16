@@ -1,0 +1,394 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    1418,
+    565
+  ],
+  "entries": {
+    "west_bank": [
+      1418,
+      565
+    ],
+    "from_nanping": [
+      182,
+      863
+    ],
+    "from_santai": [
+      1016,
+      842
+    ],
+    "from_three_pools": [
+      495,
+      926
+    ]
+  },
+  "ground": [
+    [
+      95,
+      819
+    ],
+    [
+      228,
+      834
+    ],
+    [
+      410,
+      852
+    ],
+    [
+      621,
+      862
+    ],
+    [
+      781,
+      852
+    ],
+    [
+      960,
+      818
+    ],
+    [
+      1124,
+      775
+    ],
+    [
+      1261,
+      730
+    ],
+    [
+      1330,
+      680
+    ],
+    [
+      1367,
+      618
+    ],
+    [
+      1357,
+      604
+    ],
+    [
+      1327,
+      577
+    ],
+    [
+      1351,
+      547
+    ],
+    [
+      1392,
+      510
+    ],
+    [
+      1441,
+      510
+    ],
+    [
+      1462,
+      546
+    ],
+    [
+      1492,
+      582
+    ],
+    [
+      1498,
+      628
+    ],
+    [
+      1464,
+      683
+    ],
+    [
+      1417,
+      735
+    ],
+    [
+      1333,
+      789
+    ],
+    [
+      1183,
+      862
+    ],
+    [
+      1020,
+      898
+    ],
+    [
+      887,
+      926
+    ],
+    [
+      660,
+      956
+    ],
+    [
+      401,
+      971
+    ],
+    [
+      236,
+      935
+    ],
+    [
+      95,
+      876
+    ]
+  ],
+  "stops": [
+    {
+      "id": "pond",
+      "label": "去池边",
+      "point": [
+        700,
+        887
+      ],
+      "activity": "huagang_watch_fish"
+    },
+    {
+      "id": "west_bank",
+      "label": "湖西堤",
+      "point": [
+        1418,
+        565
+      ],
+      "activity": "huagang_walk_to_yanggong"
+    },
+    {
+      "id": "nanping_bell",
+      "label": "循湖东去南屏钟院",
+      "point": [
+        154,
+        858
+      ],
+      "activity": "huagang_to_nanping_bell"
+    },
+    {
+      "id": "exit_santai",
+      "label": "往湖西涧口去三台",
+      "point": [
+        1044,
+        837
+      ],
+      "activity": "huagang_to_santai"
+    },
+    {
+      "id": "huagang_to_three_pools",
+      "label": "从花港西滩登舟去三潭",
+      "point": [
+        462,
+        923
+      ],
+      "activity": "huagang_to_three_pools"
+    }
+  ],
+  "fish": {
+    "path": [
+      [
+        307,
+        736,
+        40,
+        -15
+      ],
+      [
+        452,
+        694,
+        47,
+        -10
+      ],
+      [
+        619,
+        690,
+        55,
+        13
+      ],
+      [
+        800,
+        728,
+        54,
+        -4
+      ],
+      [
+        927,
+        682,
+        37,
+        -21
+      ],
+      [
+        1022,
+        634,
+        30,
+        -23
+      ]
+    ],
+    "first_after": 1.8,
+    "scheduler": {
+      "seed": 4029,
+      "fish": {
+        "enabled": true,
+        "interval_min": 3.8,
+        "interval_max": 6.2,
+        "duration_min": 16.0,
+        "duration_max": 19.0,
+        "count_min": 3,
+        "count_max": 4,
+        "weather_chance": {
+          "sunny": 1.0
+        }
+      }
+    }
+  },
+  "waterfowl": {
+    "swim_path": [
+      [
+        232,
+        568
+      ],
+      [
+        367,
+        574
+      ],
+      [
+        485,
+        587
+      ],
+      [
+        635,
+        604
+      ],
+      [
+        765,
+        609
+      ],
+      [
+        888,
+        596
+      ]
+    ],
+    "view_from_x": 1540,
+    "swimmer_width": 36,
+    "first_after": 7.5,
+    "scheduler": {
+      "seed": 1086,
+      "birds": {
+        "enabled": true,
+        "interval_min": 13.0,
+        "interval_max": 21.0,
+        "duration_min": 19.0,
+        "duration_max": 24.0,
+        "count_min": 1,
+        "count_max": 1,
+        "weather_chance": {
+          "cloudy": 1.0
+        }
+      }
+    }
+  },
+  "residents": {
+    "people": [
+      {
+        "id": "zhangzi",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/zhangzi.png",
+        "home": [
+          1057,
+          829
+        ],
+        "areas": [
+          "zhangzi"
+        ],
+        "height": 1.01,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.4
+      },
+      {
+        "id": "li_liuhong",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/li-liuhong.png",
+        "home": [
+          700,
+          908
+        ],
+        "areas": [
+          "li_liuhong"
+        ],
+        "height": 0.97,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.8699999999999999
+      },
+      {
+        "id": "bai_xiaodou",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/bai-xiaodou.png",
+        "home": [
+          342,
+          887
+        ],
+        "areas": [
+          "bai_xiaodou"
+        ],
+        "height": 0.69,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.34
+      }
+    ],
+    "destinations": {
+      "zhangzi": [
+        [
+          957,
+          863
+        ],
+        [
+          1121,
+          809
+        ],
+        [
+          1219,
+          786
+        ]
+      ],
+      "li_liuhong": [
+        [
+          624,
+          903
+        ],
+        [
+          763,
+          888
+        ],
+        [
+          871,
+          899
+        ]
+      ],
+      "bai_xiaodou": [
+        [
+          235,
+          877
+        ],
+        [
+          398,
+          893
+        ],
+        [
+          484,
+          898
+        ]
+      ]
+    },
+    "depth": [
+      555,
+      69,
+      963,
+      153
+    ],
+    "seed": 8931
+  }
+}

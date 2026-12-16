@@ -1,0 +1,195 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      770
+    ],
+    [
+      182,
+      754
+    ],
+    [
+      395,
+      750
+    ],
+    [
+      584,
+      754
+    ],
+    [
+      768,
+      756
+    ],
+    [
+      946,
+      757
+    ],
+    [
+      1146,
+      742
+    ],
+    [
+      1280,
+      729
+    ],
+    [
+      1400,
+      721
+    ],
+    [
+      1506,
+      758
+    ],
+    [
+      1506,
+      976
+    ],
+    [
+      24,
+      976
+    ]
+  ],
+  "spawn": [
+    602,
+    860
+  ],
+  "entries": {
+    "from_bell": [
+      148,
+      883
+    ],
+    "from_fenghuang": [
+      1370,
+      896
+    ],
+    "from_wushan": [
+      1281,
+      797
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "bell",
+      "label": "去钟院的西岭路",
+      "point": [
+        83,
+        870
+      ],
+      "activity": "wansong_to_nanping_bell"
+    },
+    {
+      "id": "sheets",
+      "label": "书棚的习字纸",
+      "point": [
+        447,
+        798
+      ],
+      "activity": "wansong_sheets"
+    },
+    {
+      "id": "path",
+      "label": "松针留脚印的路",
+      "point": [
+        1012,
+        813
+      ],
+      "activity": "wansong_path"
+    },
+    {
+      "id": "wushan",
+      "label": "上吴山的回岭口",
+      "point": [
+        1273,
+        775
+      ],
+      "activity": "wansong_to_wushan"
+    },
+    {
+      "id": "fenghuang",
+      "label": "登凤凰山的松径",
+      "point": [
+        1441,
+        889
+      ],
+      "activity": "wansong_to_fenghuang"
+    }
+  ],
+  "residents": {
+    "seed": 14135,
+    "depth": [
+      735,
+      86,
+      976,
+      135
+    ],
+    "destinations": {
+      "yan_songke": [
+        [
+          308,
+          861
+        ],
+        [
+          559,
+          841
+        ],
+        [
+          675,
+          880
+        ]
+      ],
+      "zhou_mingxi": [
+        [
+          900,
+          854
+        ],
+        [
+          1245,
+          842
+        ],
+        [
+          1349,
+          904
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "yan_songke",
+        "atlas": "res://assets/art/hangzhou_south_banks/yan-songke.png",
+        "home": [
+          458,
+          859
+        ],
+        "facing": "down",
+        "areas": [
+          "yan_songke"
+        ],
+        "speed": 0.86,
+        "height": 1,
+        "tint": "#fff6e8",
+        "delay": 1.9
+      },
+      {
+        "id": "zhou_mingxi",
+        "atlas": "res://assets/art/hangzhou_south_banks/zhou-mingxi.png",
+        "home": [
+          1121,
+          863
+        ],
+        "facing": "down",
+        "areas": [
+          "zhou_mingxi"
+        ],
+        "speed": 0.86,
+        "height": 1,
+        "tint": "#fff6e8",
+        "delay": 2.55
+      }
+    ]
+  }
+}

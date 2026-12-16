@@ -1,0 +1,502 @@
+{
+  "scene": {
+    "hangzhou_qiantang_gate": {
+      "label": "临安 · 钱塘门",
+      "description": "城门内是市巷，城门外是西湖。几位香客在墙根歇脚。",
+      "background": "res://assets/art/hangzhou_qiantang/gate.webp",
+      "accent": "#6a7159",
+      "present": [
+        "player_yanqiu",
+        "qiantang_pilgrim",
+        "liu_shijun"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "qiantang_pilgrim": {
+      "name": "顾阿霁",
+      "role": "过钱塘门去进香的老妪",
+      "portrait": ""
+    },
+    "liu_shijun": {
+      "name": "柳时均",
+      "role": "守门值更人",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "qiantang_basket_returned": false,
+    "qiantang_watch_story_done": false,
+    "qiantang_gu_shoes_seen": false,
+    "qiantang_gu_carry": false,
+    "qiantang_gu_measure": false,
+    "qiantang_gu_done": false
+  },
+  "activities": {
+    "qiantang_basket_open": {
+      "label": "认香篮",
+      "description": "看看香客放在案上的三只竹篮。",
+      "result": "看看香客放在案上的三只竹篮。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_basket_returned": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "qiantang_recognize_basket"
+    },
+    "qiantang_basket_return": {
+      "label": "还了香篮",
+      "description": "把认出来的香篮还给香客。",
+      "result": "钱塘门外，砚秋凭提梁的蓝线和篮盖的缺角认回了香篮。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "qiantang_basket_returned": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qiantang_walk_to_beiwa": {
+      "label": "回众安桥北瓦",
+      "description": "穿过钱塘门，沿市巷回到北瓦。",
+      "result": "穿过钱塘门，沿市巷回到北瓦。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_north_market",
+      "target_entry": "west_lane"
+    },
+    "qiantang_walk_to_lake": {
+      "label": "沿湖去涌金门",
+      "description": "贴着湖岸往南走，来到涌金门湖埠。",
+      "result": "贴着湖岸往南走，来到涌金门湖埠。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lake_street",
+      "target_entry": "north_lakeshore"
+    },
+    "qiantang_watch_open": {
+      "label": "看更牌",
+      "description": "到门柱旁看值更人的交班纸。",
+      "result": "柳时均把昨夜的交班纸摊开。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_watch_story_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "qiantang_watch_story"
+    },
+    "qiantang_watch_annotate": {
+      "label": "联署补注",
+      "description": "在原簿下联署补注。",
+      "result": "旧记保留，补注写明落闩偏早，一联交给那位提药的晚归人。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_watch_story_done": false
+        }
+      },
+      "set_flags": {
+        "qiantang_watch_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qiantang_watch_check": {
+      "label": "留给下一班复核",
+      "description": "请下一班按新牌复核。",
+      "result": "试鼓与报更在更牌上分列，下一班照着核对。提药人的申说附在旧页。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_watch_story_done": false
+        }
+      },
+      "set_flags": {
+        "qiantang_watch_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qiantang_gu_talk": {
+      "label": "和顾阿霁商量",
+      "description": "篮里的一双鞋",
+      "result": "篮里的一双鞋",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_gu_shoes_seen": true,
+          "qingbo_gu_stamp_seen": true,
+          "qiantang_gu_carry": false,
+          "qiantang_gu_measure": false,
+          "qiantang_gu_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "character": "qiantang_pilgrim",
+      "event": "qiantang_gu_story"
+    },
+    "qiantang_gu_choose_carry": {
+      "label": "陪她把两只鞋底送到清波门",
+      "description": "顾阿霁包好两张鞋底。请沿湖走去清波门，在秦霁云认过的收帖棚交包。",
+      "result": "顾阿霁包好两张鞋底。请沿湖走去清波门，在秦霁云认过的收帖棚交包。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_gu_shoes_seen": true,
+          "qingbo_gu_stamp_seen": true,
+          "qiantang_gu_carry": false,
+          "qiantang_gu_measure": false,
+          "qiantang_gu_done": false
+        }
+      },
+      "set_flags": {
+        "qiantang_gu_carry": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qiantang_gu_choose_measure": {
+      "label": "请应二泉先留鞋，再递信约量脚",
+      "description": "顾阿霁把篮线重新压紧。到钱塘门靠墙的旧鞋摊，让应二泉给她打一双留足尺寸的鞋。",
+      "result": "顾阿霁把篮线重新压紧。到钱塘门靠墙的旧鞋摊，让应二泉给她打一双留足尺寸的鞋。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_gu_shoes_seen": true,
+          "qingbo_gu_stamp_seen": true,
+          "qiantang_gu_carry": false,
+          "qiantang_gu_measure": false,
+          "qiantang_gu_done": false
+        }
+      },
+      "set_flags": {
+        "qiantang_gu_measure": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qiantang_gu_shoes": {
+      "label": "看归还篮中的两只鞋底",
+      "description": "顾阿霁翻开归还的香篮。两只鞋底一长一短。小的按女儿离家时的脚裁，大的照最近一封信里的新尺码。",
+      "result": "顾阿霁翻开归还的香篮。两只鞋底一长一短。小的按女儿离家时的脚裁，大的照最近一封信里的新尺码。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_basket_returned": true,
+          "qiantang_gu_shoes_seen": false
+        }
+      },
+      "set_flags": {
+        "qiantang_gu_shoes_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "qiantang_gu_finish_measure": {
+      "label": "把尺码交给应二泉",
+      "description": "应二泉用粗线在新鞋楦上多量半指。信先送去，母女再见时都从脚走过的路说起，新鞋留在篮里等她量。",
+      "result": "应二泉用粗线在新鞋楦上多量半指。信先送去，母女再见时都从脚走过的路说起，新鞋留在篮里等她量。",
+      "scenes": [
+        "hangzhou_qiantang_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "qiantang_gu_measure": true,
+          "qiantang_gu_done": false
+        }
+      },
+      "set_flags": {
+        "qiantang_gu_done": true,
+        "qiantang_gu_measure": false
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "events": {
+    "qiantang_recognize_basket": {
+      "title": "钱塘门外 · 认香篮",
+      "start": "clues",
+      "nodes": {
+        "clues": {
+          "type": "say",
+          "speaker": "qiantang_pilgrim",
+          "text": "劳烦帮我认认。我的香篮提梁缠了蓝线，盖子前沿还缺一角。三只放在一处，方才拿混了。",
+          "next": "inspect"
+        },
+        "inspect": {
+          "type": "choice",
+          "speaker": "qiantang_pilgrim",
+          "text": "我的篮子提梁缠蓝线，盖子前沿缺一角。",
+          "options": [
+            {
+              "id": "left",
+              "label": "左边的篮子",
+              "action": "",
+              "next": "wrong_left",
+              "conditions": {}
+            },
+            {
+              "id": "middle",
+              "label": "中间的篮子",
+              "action": "",
+              "next": "wrong_middle",
+              "conditions": {}
+            },
+            {
+              "id": "right",
+              "label": "右边的篮子",
+              "action": "qiantang_basket_return",
+              "next": "returned",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先放回去",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "wrong_left": {
+          "type": "end",
+          "text": "这只也缠蓝线，可盖子是齐的。再看看别的。"
+        },
+        "wrong_middle": {
+          "type": "end",
+          "text": "缺角倒是有，可提梁缠的是红线。再看看旁边的。"
+        },
+        "returned": {
+          "type": "end",
+          "text": "香客接过篮子，捋平提梁上的线。「多谢。你沿湖岸向南，见到渡船便是涌金门。」"
+        },
+        "leave": {
+          "type": "end",
+          "text": "砚秋把香篮轻轻放回案上。"
+        }
+      }
+    },
+    "qiantang_watch_story": {
+      "title": "柳时均 · 半扇门",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "liu_shijun",
+          "text": "簿里只写听见三声。那三声从哪儿来，我那时没有问。提药的人在外头等了许久，今早才来找我，说要留下一笔。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "liu_shijun",
+          "text": "门柱那块试更牌上，前一格是一声试鼓，后一格是两声报更。两格之间隔了一刻。若把它们并作一回，就是我闩早了。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "liu_shijun",
+          "text": "旧记要留。你愿同我当场补一笔，还是先把两种鼓声分列，让下一班也来对？",
+          "options": [
+            {
+              "id": "annotate",
+              "label": "在原簿下联署补注",
+              "action": "qiantang_watch_annotate",
+              "next": "annotate",
+              "conditions": {}
+            },
+            {
+              "id": "check",
+              "label": "请下一班按新牌复核",
+              "action": "qiantang_watch_check",
+              "next": "check",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先放下交班纸",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "annotate": {
+          "type": "end",
+          "text": "柳时均说：「旧字还在。下面这一笔我署名，你给我作见证。副联就交给那位提药的。」"
+        },
+        "check": {
+          "type": "end",
+          "text": "柳时均说：「好，试鼓与报更各记一格。我先把来人的话附在旧页，交班时请他们对过再署。」"
+        },
+        "leave": {
+          "type": "end",
+          "text": "更牌还在这里。等你想好了，再来同我说。"
+        }
+      }
+    },
+    "qiantang_gu_story": {
+      "title": "顾阿霁 · 篮里的一双鞋",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "qiantang_pilgrim",
+          "text": "我要想她还是从前那个样子，是我的事。鞋也做成从前那样，就为难她了。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "qiantang_pilgrim",
+          "text": "她走过的这些年，我只听过一封信。我带着两只鞋去，或者请应二泉帮我先打一双留得开脚的，再递信约她回来量。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "qiantang_pilgrim",
+          "text": "你肯陪我走一段么？去清波门送两只鞋底，还是先去钱塘门鞋摊？",
+          "options": [
+            {
+              "id": "carry",
+              "label": "陪她把两只鞋底送到清波门",
+              "action": "qiantang_gu_choose_carry",
+              "next": "carry",
+              "conditions": {}
+            },
+            {
+              "id": "measure",
+              "label": "请应二泉先留鞋，再递信约量脚",
+              "action": "qiantang_gu_choose_measure",
+              "next": "measure",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "carry": {
+          "type": "end",
+          "text": "小的那只放最上面。她看见就知道，我还记得那双脚。"
+        },
+        "measure": {
+          "type": "end",
+          "text": "鞋先在我手里。信里我写，请你回来时让我重新量一量。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "我先收起来。你愿意时，还来篮摊找我。"
+        }
+      }
+    }
+  }
+}

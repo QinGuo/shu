@@ -1,0 +1,463 @@
+{
+  "scene": {
+    "hangzhou_guozhuang": {
+      "label": "临安 · 临湖小园",
+      "description": "白墙开两扇景。月门里是西湖，方窗里是红枫，亭廊的倒影落在池上。",
+      "background": "res://assets/art/hangzhou_guozhuang/autumn-garden.webp",
+      "accent": "#645b58",
+      "present": [
+        "player_yanqiu",
+        "shen_qinghua"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "shen_qinghua": {
+      "name": "沈晴画",
+      "role": "临湖园理窗人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "shen_qinghua": {
+      "name": "沈晴画",
+      "role": "临湖园理窗人",
+      "background": "早年为裱画铺压纸，后来到临湖园修窗扇。每回扫过枫径，她便取两枚薄木框，到墙前比一比，哪一枝该留给路人看。",
+      "opening_line": "我以前靠裁纸定一幅画。到这儿才知道，挪半步，也能裁一幅。"
+    }
+  },
+  "initial_flags": {
+    "guozhuang_moon_seen": false,
+    "guozhuang_maple_seen": false,
+    "guozhuang_shen_done": false,
+    "guozhuang_shen_compare_seen": false,
+    "guozhuang_bench_arranged": false
+  },
+  "activities": {
+    "guozhuang_look_moon": {
+      "label": "月门望湖",
+      "description": "走近月门看墙外的湖。",
+      "result": "远树和湖光被月门收进一圈。退一步，门内石路多出来，湖面显得更远了。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "guozhuang_moon_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "guozhuang_look_maple": {
+      "label": "方窗看枫",
+      "description": "走近方窗，看枫枝怎样入画。",
+      "result": "方窗截下横斜的一枝红枫，露出背后淡墙和朱柱。窗里有近处的叶，也有较远的廊。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "guozhuang_maple_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "guozhuang_open_frame": {
+      "label": "在池边借景",
+      "description": "比较两扇窗，把其中一幅收进手札。",
+      "result": "比较两扇窗，把其中一幅收进手札。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "guozhuang_moon_seen": true,
+          "guozhuang_maple_seen": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "guozhuang_frame"
+    },
+    "guozhuang_take_moon": {
+      "label": "月门湖色",
+      "description": "收录月门里的湖色。",
+      "result": "《月门湖色》记入手札。圆门把墙外的远湖借进园内，纸上留了大半幅水。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "guozhuang_moon_seen": true,
+          "guozhuang_maple_seen": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "guozhuang_take_maple": {
+      "label": "方窗枫色",
+      "description": "收录方窗里的枫色。",
+      "result": "《方窗枫色》记入手札。枫枝从左上伸进窗，朱柱压住右边，纸上留给秋光一线。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "guozhuang_moon_seen": true,
+          "guozhuang_maple_seen": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "guozhuang_return_dike": {
+      "label": "回湖西堤路",
+      "description": "从园门回到湖西堤路。",
+      "result": "从园门回到湖西堤路。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_yanggong",
+      "target_entry": "garden_gate"
+    },
+    "guozhuang_to_lotus_yard": {
+      "label": "沿荷岸去曲院",
+      "description": "沿路到了曲院风荷。",
+      "result": "沿路到了曲院风荷。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lotus_yard",
+      "target_entry": "from_garden"
+    },
+    "guozhuang_reed_handoff": {
+      "label": "把粗芦交给沈晴画",
+      "description": "沈晴画从窗脚找出旧孔，疏插这捆粗芦，果然把迎面一股风分开了。她把窗右的窄格让出来，留待高岸蒲下回看细波。",
+      "result": "沈晴画从窗脚找出旧孔，疏插这捆粗芦，果然把迎面一股风分开了。她把窗右的窄格让出来，留待高岸蒲下回看细波。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yanggong_gao_carry": true,
+          "yanggong_gao_done": false
+        }
+      },
+      "set_flags": {
+        "yanggong_gao_carry": false,
+        "yanggong_gao_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "guozhuang_shen_compare": {
+      "label": "在擦窗凳旁比站姿",
+      "description": "砚秋蹲到擦窗凳旁，月门下沿放出一段湖水。站回扫地的位置，低窗只剩下厚砖框和擦旧的木边。",
+      "result": "砚秋蹲到擦窗凳旁，月门下沿放出一段湖水。站回扫地的位置，低窗只剩下厚砖框和擦旧的木边。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "guozhuang_moon_seen": true,
+          "guozhuang_maple_seen": true,
+          "guozhuang_shen_compare_seen": false
+        }
+      },
+      "set_flags": {
+        "guozhuang_shen_compare_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "guozhuang_shen_read_bench": {
+      "label": "再看月门外的共用凳",
+      "description": "矮凳坐人的地方亮了一小片。到月门边时，扫径的人把凳让给客人，过一阵又换他自己坐。",
+      "result": "矮凳坐人的地方亮了一小片。到月门边时，扫径的人把凳让给客人，过一阵又换他自己坐。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "guozhuang_shen_done": true,
+          "guozhuang_bench_arranged": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "guozhuang_shen_read_hour": {
+      "label": "再来读晨间开窗木牌",
+      "description": "园工在旧窗边拨开两个木闩。扫完晨院才开这一扇，园主答应留下来的时刻已经写进了值事木牌。",
+      "result": "园工在旧窗边拨开两个木闩。扫完晨院才开这一扇，园主答应留下来的时刻已经写进了值事木牌。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "guozhuang_shen_done": true,
+          "guozhuang_bench_arranged": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "guozhuang_shen_talk": {
+      "label": "和沈晴画商量",
+      "description": "借谁的湖色",
+      "result": "借谁的湖色",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "guozhuang_shen_compare_seen": true,
+          "guozhuang_shen_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "guozhuang_shen_story",
+      "character": "shen_qinghua"
+    },
+    "guozhuang_shen_choose_bench": {
+      "label": "在月门外留一张共用凳",
+      "description": "两人挪开待擦的花盆，把矮凳放在人人看得到的空处。过几日凳面一边擦得发亮，园工和游人轮着坐。",
+      "result": "两人挪开待擦的花盆，把矮凳放在人人看得到的空处。过几日凳面一边擦得发亮，园工和游人轮着坐。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "guozhuang_shen_compare_seen": true,
+          "guozhuang_shen_done": false
+        }
+      },
+      "set_flags": {
+        "guozhuang_shen_done": true,
+        "guozhuang_bench_arranged": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "guozhuang_shen_choose_hour": {
+      "label": "邀园主试站墙外，约开窗时辰",
+      "description": "园主站到墙外才看清，风过时只有一线水。沈晴画记下晨扫之后开窗，由她和园工各扶一扇木框。",
+      "result": "园主站到墙外才看清，风过时只有一线水。沈晴画记下晨扫之后开窗，由她和园工各扶一扇木框。",
+      "scenes": [
+        "hangzhou_guozhuang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "guozhuang_shen_compare_seen": true,
+          "guozhuang_shen_done": false
+        }
+      },
+      "set_flags": {
+        "guozhuang_shen_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "events": {
+    "guozhuang_frame": {
+      "title": "园中借景",
+      "start": "choose_view",
+      "nodes": {
+        "choose_view": {
+          "type": "choice",
+          "speaker": "shen_qinghua",
+          "text": "一扇借墙外的湖，一扇收园内的叶。今天你想留哪幅？",
+          "options": [
+            {
+              "id": "moon",
+              "label": "收月门湖色",
+              "action": "guozhuang_take_moon",
+              "next": "moon_end",
+              "conditions": {}
+            },
+            {
+              "id": "maple",
+              "label": "收方窗枫色",
+              "action": "guozhuang_take_maple",
+              "next": "maple_end",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "再走走",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "moon_end": {
+          "type": "end",
+          "text": "沈晴画扶住纸角。砚秋只勾了门圈和远岸，把湖面的光留在空白处。"
+        },
+        "maple_end": {
+          "type": "end",
+          "text": "砚秋落笔画枫梢。沈晴画沿着纸边比了比，替他留出见得着后廊的一角。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "砚秋收起纸，仍可去两扇窗前再看一眼。"
+        }
+      }
+    },
+    "guozhuang_shen_story": {
+      "title": "沈晴画 · 借谁的湖色",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "shen_qinghua",
+          "text": "窗是照园主坐着看开的。可我在这间园里，已经站了十几年。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "shen_qinghua",
+          "text": "芦匠试过一片矮屏，窗前坐着也能把风让开。凳子往外移，人便不挤。园主若肯站到墙外看，兴许愿意留一段时候给做活的。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "shen_qinghua",
+          "text": "这窗开着的时候，是先留一条大家都能停脚的路，还是请园主到墙外看，再和他定下清早开窗的时辰？",
+          "options": [
+            {
+              "id": "bench",
+              "label": "在月门外留一张共用凳",
+              "action": "guozhuang_shen_choose_bench",
+              "next": "bench",
+              "conditions": {}
+            },
+            {
+              "id": "hour",
+              "label": "邀园主试站墙外，约开窗时辰",
+              "action": "guozhuang_shen_choose_hour",
+              "next": "hour",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "bench": {
+          "type": "end",
+          "text": "园主留下的旧窗刻痕还在。你看那一格水，坐到谁这里都是一格。"
+        },
+        "hour": {
+          "type": "end",
+          "text": "今日是他们第一次比我先看到湖。园主也留下来站了一会。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "我把凳子先挪回去。想好了，再沿枫径来找我。"
+        }
+      }
+    }
+  }
+}

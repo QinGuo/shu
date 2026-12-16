@@ -1,0 +1,124 @@
+{
+  "id": "herbalist",
+  "path": "res://assets/art/town_npc_work/herbalist.png",
+  "sha256": "0ddb270129879f5561e3f5a0b906da7b3ba4592a6b5ab917427305446eaa7910",
+  "original": "assets/art/town_npc_work/originals/herbalist.png",
+  "original_sha256": "492086985f77109d597f4d69a70795772a8821c03da7ec09692806f96c56de90",
+  "cell_size": [
+    256,
+    384
+  ],
+  "foot_anchor": [
+    128,
+    368
+  ],
+  "facing": "down",
+  "actions": {
+    "work": [
+      0,
+      1
+    ],
+    "offer": [
+      2,
+      3
+    ]
+  },
+  "poses": [
+    {
+      "frame": 0,
+      "source_region": [
+        71,
+        82,
+        366,
+        874
+      ],
+      "source_foot": [
+        262.5,
+        956
+      ],
+      "packed_bounds": [
+        54,
+        30,
+        142,
+        338
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 1,
+      "source_region": [
+        557,
+        85,
+        355,
+        872
+      ],
+      "source_foot": [
+        740.0,
+        957
+      ],
+      "packed_bounds": [
+        57,
+        31,
+        137,
+        337
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 2,
+      "source_region": [
+        1083,
+        76,
+        440,
+        883
+      ],
+      "source_foot": [
+        1281.0,
+        959
+      ],
+      "packed_bounds": [
+        51,
+        26,
+        170,
+        342
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 3,
+      "source_region": [
+        1523,
+        77,
+        394,
+        885
+      ],
+      "source_foot": [
+        1770.0,
+        962
+      ],
+      "packed_bounds": [
+        32,
+        25,
+        152,
+        343
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    }
+  ],
+  "uniform_scale": 0.3870233352305065,
+  "alpha_method": "4% exterior-connected neutral flood fill, 1px inward matte, Lanczos; no global color deletion",
+  "tool": "tools/package_town_npc_work.py",
+  "tool_sha256": "8353f1458fe2430104917cbacb1e36a5b1e2569c9226054207a251eabb908b6c"
+}

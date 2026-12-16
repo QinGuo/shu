@@ -1,0 +1,448 @@
+{
+  "purpose": "2.5D harmonic-dome 3D normal + height relief maps eliminating flat paper-cutout shading on HD-2D courtyard fighters.",
+  "generator": "tools/bake_hd2d_character_normals.py",
+  "license": "Derived in-repo from Shu original character artwork.",
+  "maps": {
+    "assets/art/chapter1_cast/hd2d_combat_poses_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/hd2d_combat_poses.webp",
+      "size": [
+        3150,
+        1440
+      ],
+      "bytes": 827932,
+      "sha256": "2f55c8ab09aa88325f330c9a5f7fdf1b5f43a93afc2d55cf9a69edbbb3a3e5f6"
+    },
+    "assets/art/tinglan/back-mountain_normal.webp": {
+      "derived_from": "assets/art/tinglan/back-mountain.webp",
+      "size": [
+        420,
+        500
+      ],
+      "bytes": 49820,
+      "sha256": "cc72fddf527bc3ee423ca67889b98b13ef8a2b96715644227da653da4a8a79fe"
+    },
+    "assets/art/shanxia_stone_bridge/token-sample_normal.webp": {
+      "derived_from": "assets/art/shanxia_stone_bridge/token-sample.png",
+      "size": [
+        887,
+        444
+      ],
+      "bytes": 69388,
+      "sha256": "4b16b06f1dfc02ee86aed49381727934459d84e563238f6ea0ff3959c56494cb"
+    },
+    "assets/art/jiang_sword_cycle/idle/atlas-00_normal.webp": {
+      "derived_from": "assets/art/jiang_sword_cycle/idle/atlas-00.png",
+      "size": [
+        1280,
+        1280
+      ],
+      "bytes": 172670,
+      "sha256": "e61a6a44975a1e8c40082977813b23fd06fafa9f90afc23696613f1890b23364"
+    },
+    "assets/art/back_mountain_battle/wooden-tokens_normal.webp": {
+      "derived_from": "assets/art/back_mountain_battle/wooden-tokens.png",
+      "size": [
+        627,
+        627
+      ],
+      "bytes": 51238,
+      "sha256": "3af67bb84bc028283b304b3d34df6ba7d7bc80cfd16485c1eb04580027f58bbf"
+    },
+    "assets/art/v2/jiang-yanqiu-v2_normal.webp": {
+      "derived_from": "assets/art/v2/jiang-yanqiu-v2.png",
+      "size": [
+        543,
+        724
+      ],
+      "bytes": 93604,
+      "sha256": "76acc55c302e9e384e14aa7cdd32f961edfbbb0bc25ee75216e54e5cace4fc50"
+    },
+    "assets/art/v2/ye-zhixian-v2_normal.webp": {
+      "derived_from": "assets/art/v2/ye-zhixian-v2.png",
+      "size": [
+        543,
+        724
+      ],
+      "bytes": 86210,
+      "sha256": "de5da226df696b2dab64224f40ef418cff56141c6287fda319f99bd92a3d79f3"
+    },
+    "assets/art/chapter1_cast/uncle_guantao_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/uncle_guantao.webp",
+      "size": [
+        266,
+        500
+      ],
+      "bytes": 34944,
+      "sha256": "51c4661e100e369f4b0a3eda4219871d345119739863fa4f40419782c9c13671"
+    },
+    "assets/art/chapter1_cast/disciple_xiaotang_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/disciple_xiaotang.webp",
+      "size": [
+        370,
+        500
+      ],
+      "bytes": 54354,
+      "sha256": "cc4a307198f124152184e06779416b4987b92e19fe6ffb0e9f5eff4b3eb1eccf"
+    },
+    "assets/art/chapter1_cast/disciple_yunzhou_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/disciple_yunzhou.webp",
+      "size": [
+        267,
+        500
+      ],
+      "bytes": 37034,
+      "sha256": "2299f53cb853e08936a83c7a937995772ec9ebf6ac77b0bb2186002e10eaf506"
+    },
+    "assets/art/chapter1_cast/boss_xuanxiao_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/boss_xuanxiao.webp",
+      "size": [
+        376,
+        500
+      ],
+      "bytes": 66876,
+      "sha256": "3fa1c1378d195cf629e804ee683be61a3ced2616d8d8436c15eab1f040d6c766"
+    },
+    "assets/art/shanxia_residents/he_shouchuan_normal.webp": {
+      "derived_from": "assets/art/shanxia_residents/he_shouchuan.png",
+      "size": [
+        90,
+        200
+      ],
+      "bytes": 6760,
+      "sha256": "a46c1ee7075ac1e2128f2da3a240be827d4a967137b7a6ca94341be907763b41"
+    },
+    "assets/art/shanxia_residents/luo_songnian_normal.webp": {
+      "derived_from": "assets/art/shanxia_residents/luo_songnian.png",
+      "size": [
+        90,
+        204
+      ],
+      "bytes": 6660,
+      "sha256": "7686d9fd047b4d11ab05dc27a0ec511ef4bfc3acdcdd040fd05024504f7f3369"
+    },
+    "assets/art/shanxia_residents/liu_zhiheng_normal.webp": {
+      "derived_from": "assets/art/shanxia_residents/liu_zhiheng.png",
+      "size": [
+        90,
+        202
+      ],
+      "bytes": 6734,
+      "sha256": "229c26f3a417724690df9dc7c675e15618c05466cf9ab26204486c856ded74f0"
+    },
+    "assets/art/shanxia_residents/zhou_xiaoman_normal.webp": {
+      "derived_from": "assets/art/shanxia_residents/zhou_xiaoman.png",
+      "size": [
+        92,
+        206
+      ],
+      "bytes": 7146,
+      "sha256": "554f4bf8addc018e8406396b03e7e3d2adef5f87179ca07cf60df53674f6cbae"
+    },
+    "assets/art/shanxia_residents/su_ahe_normal.webp": {
+      "derived_from": "assets/art/shanxia_residents/su_ahe.png",
+      "size": [
+        90,
+        202
+      ],
+      "bytes": 6680,
+      "sha256": "2f7e3f83802e1238c26c7048425bc906678576f218363e2eae667740dd3c5e8a"
+    },
+    "assets/art/ambient_life/orange-cat-painterly-v2_normal.webp": {
+      "derived_from": "assets/art/ambient_life/orange-cat-painterly-v2.png",
+      "size": [
+        887,
+        444
+      ],
+      "bytes": 62160,
+      "sha256": "fd842d8dd107d99ce0fb681eaa994facc3fb2c5ebde6621e899e6787b40c0a16"
+    },
+    "assets/art/shanxia_hd2d/tea-seller-walk-hd_normal.webp": {
+      "derived_from": "assets/art/shanxia_hd2d/tea-seller-walk-hd.webp",
+      "size": [
+        320,
+        448
+      ],
+      "bytes": 49286,
+      "sha256": "23bb32306af15ee9b8c0d2fdac380e50651f12f80c2c3fbb222e367014512a71"
+    },
+    "assets/art/chapter1_cast/jiang_standing_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/jiang_standing.webp",
+      "size": [
+        244,
+        500
+      ],
+      "bytes": 34040,
+      "sha256": "21d4e766c965e25bd4a6654927b5be9adf533e3685cd526c4892128e4093bc63"
+    },
+    "assets/art/chapter1_cast/enemy_jinjiang_archer_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/enemy_jinjiang_archer.webp",
+      "size": [
+        371,
+        500
+      ],
+      "bytes": 47350,
+      "sha256": "4ce94720db958089e6ea0ae39297b7540cadb6a14da1105911a5c8c9de17d39d"
+    },
+    "assets/art/chapter1_cast/enemy_xihu_swordsman_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/enemy_xihu_swordsman.webp",
+      "size": [
+        370,
+        500
+      ],
+      "bytes": 45876,
+      "sha256": "0418a9c044551516277db593d2a0fac0e5c073320a1924410355f737de8fdd52"
+    },
+    "assets/art/chapter1_cast/enemy_lu_chenzhou_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/enemy_lu_chenzhou.webp",
+      "size": [
+        414,
+        500
+      ],
+      "bytes": 42182,
+      "sha256": "58ec310eed1cfece7876f3ade16088bc5bc82f754181c2ef0d1e345bb3a33112"
+    },
+    "assets/art/chapter1_cast/enemy_xie_qingqiu_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/enemy_xie_qingqiu.webp",
+      "size": [
+        371,
+        500
+      ],
+      "bytes": 44870,
+      "sha256": "baf2c78fd23fd630f63b3071d7ab85615950aaf558a8918faad51987061bf9a4"
+    },
+    "assets/art/chapter1_cast/boss_cangyuan_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/boss_cangyuan.webp",
+      "size": [
+        380,
+        500
+      ],
+      "bytes": 55028,
+      "sha256": "aa783859e1b180d7303d9eccddba752b884c103e87fa80d86c797b5e08e6cabe"
+    },
+    "assets/art/chapter1_cast/hd2d_poses_allies_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/hd2d_poses_allies.webp",
+      "size": [
+        1792,
+        816
+      ],
+      "bytes": 331928,
+      "sha256": "b41920712825ff945b7327636c423179ae77c267ac5de35dfd4deaba2c82333d"
+    },
+    "assets/art/chapter1_cast/hd2d_poses_jiang_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/hd2d_poses_jiang.webp",
+      "size": [
+        1792,
+        272
+      ],
+      "bytes": 114408,
+      "sha256": "b345f82430dd3cbcefa0830846be126435d887d54d9323bdbba887311c205a82"
+    },
+    "assets/art/chapter1_cast/hd2d_poses_rivals_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/hd2d_poses_rivals.webp",
+      "size": [
+        1792,
+        816
+      ],
+      "bytes": 270924,
+      "sha256": "943dcf9fa7b52854be450951ae6a9447253e5d612e7d997bed25ee010f2e7ed5"
+    },
+    "assets/art/chapter1_cast/hd2d_poses_bosses_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/hd2d_poses_bosses.webp",
+      "size": [
+        1792,
+        816
+      ],
+      "bytes": 332108,
+      "sha256": "3f70e26c50e834f8b067f5748c8dc26fbd7c363837e87346e3b7ae66077af857"
+    },
+    "assets/art/chapter1_cast/enemy_shushan_rival_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/enemy_shushan_rival.webp",
+      "size": [
+        472,
+        500
+      ],
+      "bytes": 40526,
+      "sha256": "da55f8a4a0f301156b654593a5b386f59ba1e6dbc14a795cf3a10f3054d597f6"
+    },
+    "assets/art/chapter1_cast/enemy_wentian_guardian_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/enemy_wentian_guardian.webp",
+      "size": [
+        346,
+        500
+      ],
+      "bytes": 33806,
+      "sha256": "634364b0ced5d427e969632c0a19e0fea57cf4afca1fd06b85abdf188784d198"
+    },
+    "assets/art/chapter1_cast/enemy_chengdu_artificer_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/enemy_chengdu_artificer.webp",
+      "size": [
+        440,
+        500
+      ],
+      "bytes": 43956,
+      "sha256": "97bd405e5d5c5b666b4611a72c9950b4f2cb9d204829448aa335db4ab3116c0d"
+    },
+    "assets/art/chapter1_cast/enemy_hangzhou_musician_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/enemy_hangzhou_musician.webp",
+      "size": [
+        366,
+        500
+      ],
+      "bytes": 40990,
+      "sha256": "ed13c243550c3a88b503251cd87e21646d7d9f8e59d9ecab097c7cfeafaa8e1d"
+    },
+    "assets/art/chapter1_cast/enemy_cangxuan_guard_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/enemy_cangxuan_guard.webp",
+      "size": [
+        428,
+        500
+      ],
+      "bytes": 35084,
+      "sha256": "a0741233017af81287d952052b4d21b3c7073c974f6521c8442cf5f4349e1a0e"
+    },
+    "assets/art/chapter1_cast/hd2d_poses_heroines_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/hd2d_poses_heroines.webp",
+      "size": [
+        1344,
+        816
+      ],
+      "bytes": 347276,
+      "sha256": "55ca6c9b79bf9712d394696ddddb3518b6486b67c8c031799d1a53fb17bf2911"
+    },
+    "assets/art/chapter1_cast/hd2d_poses_villains_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/hd2d_poses_villains.webp",
+      "size": [
+        1344,
+        408
+      ],
+      "bytes": 186048,
+      "sha256": "b2ceea621accf7a1cf2d33536b89836378df8d4185720ef68af4b8fa25b14548"
+    },
+    "assets/art/chapter1_cast/jiang_idle_unified_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/jiang_idle_unified.webp",
+      "size": [
+        136,
+        256
+      ],
+      "bytes": 15464,
+      "sha256": "573249e04f23ae3602f365b624bfea22d40584e061b3ce9b33b1b947761c6aa7"
+    },
+    "assets/art/chapter1_cast/jiang_locomotion_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/jiang_locomotion.webp",
+      "size": [
+        768,
+        288
+      ],
+      "bytes": 64122,
+      "sha256": "1b1aafc213af337f6f59905c45e92bffe3caf1056a243d5a0d1ee0c961f9696e"
+    },
+    "assets/art/chapter1_cast/jiang_dorsal_idle_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/jiang_dorsal_idle.webp",
+      "size": [
+        136,
+        256
+      ],
+      "bytes": 14968,
+      "sha256": "c3637b269ca048bf2906e4f8411f4a54b377ac2772626959732451d199ae2aba"
+    },
+    "assets/art/chapter1_cast/jiang_dorsal_locomotion_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/jiang_dorsal_locomotion.webp",
+      "size": [
+        768,
+        288
+      ],
+      "bytes": 63040,
+      "sha256": "0c48231bf7b84ef097453f8653ffeff7b3e1943de78055e46488422b6b47ba36"
+    },
+    "assets/art/chapter1_cast/hd2d_poses_park_beasts_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/hd2d_poses_park_beasts.webp",
+      "size": [
+        461,
+        230
+      ],
+      "bytes": 38422,
+      "sha256": "732136c80e378b139001a408f940dd9309ee24da07f8b5433f9c60f5a5f672c3"
+    },
+    "assets/art/chapter1_cast/park_unified_cast_6_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/park_unified_cast_6.webp",
+      "size": [
+        691,
+        144
+      ],
+      "bytes": 23610,
+      "sha256": "92f489a151d616774172ee8db2e29cff829fb5bed65f0abdf02bed63332164e3"
+    },
+    "assets/art/chapter1_cast/tinglan_locomotion_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/tinglan_locomotion.webp",
+      "size": [
+        553,
+        207
+      ],
+      "bytes": 38990,
+      "sha256": "03ec143da0ac22cf7c4771278a7a7c1c524494fc14d3ea1f9f924a1aeffb2f40"
+    },
+    "assets/art/chapter1_cast/xiaotang_locomotion_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/xiaotang_locomotion.webp",
+      "size": [
+        553,
+        207
+      ],
+      "bytes": 37522,
+      "sha256": "fb7fa55420151ae70f252e71c6e57c559a7c9c602c2d8374bc7b9e4a78537e1e"
+    },
+    "assets/art/chapter1_cast/yunzhou_locomotion_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/yunzhou_locomotion.webp",
+      "size": [
+        553,
+        207
+      ],
+      "bytes": 31570,
+      "sha256": "9d6c881c8550772f177ab1aab390030483a302351fe285adc0dd2cafae431303"
+    },
+    "assets/art/chapter1_cast/chuxi_locomotion_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/chuxi_locomotion.webp",
+      "size": [
+        553,
+        207
+      ],
+      "bytes": 33796,
+      "sha256": "41a475f09bbb0aa92dbd58f4b339244fa60ea471f8b66343a08099485b390a83"
+    },
+    "assets/art/chapter1_cast/hongying_locomotion_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/hongying_locomotion.webp",
+      "size": [
+        553,
+        207
+      ],
+      "bytes": 39240,
+      "sha256": "0c4d7f2e6d740b0a367ba8906da2744687309683ccbf605dfcb7cc6ca8953618"
+    },
+    "assets/art/chapter1_cast/moxiaosheng_locomotion_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/moxiaosheng_locomotion.webp",
+      "size": [
+        553,
+        207
+      ],
+      "bytes": 43232,
+      "sha256": "0a386bc54c1c992189cbb2a88d0c18c20d913b07515b0be716e03c06445e4cae"
+    },
+    "assets/art/chapter1_cast/xiaozhige_locomotion_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/xiaozhige_locomotion.webp",
+      "size": [
+        553,
+        207
+      ],
+      "bytes": 39774,
+      "sha256": "8ac4e6cf4f2c1c560c25c5125f2615e9c312ebbcb219454dcdccb7a203a18902"
+    },
+    "assets/art/chapter1_cast/ye_zhixian_locomotion_normal.webp": {
+      "derived_from": "assets/art/chapter1_cast/ye_zhixian_locomotion.webp",
+      "size": [
+        553,
+        207
+      ],
+      "bytes": 34866,
+      "sha256": "a2931f2f77acf8983f24584be69d863a964af1a2def6d977d999aac549e31ea4"
+    }
+  }
+}

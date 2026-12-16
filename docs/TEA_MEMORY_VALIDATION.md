@@ -4,7 +4,7 @@
 
 ## 来源与范围
 
-- 宿主、历史原稿及完整剧情运行快照保持字节不变。历史原稿 SHA256 `20fc0889378091e70999bb0cee1ae99df28dad7da0469b9fa8ff76de20f2377c`；完整快照 `8fe564cb9455c8006e2441560bbd1d64c9053b46ae79691b5797bd4f4a319afc`，源 `jggagi/sub/tea/full-chain.json`，revision `50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5`。
+- 宿主、历史原稿及完整剧情运行快照保持字节不变。历史原稿 SHA256 `20fc0889378091e70999bb0cee1ae99df28dad7da0469b9fa8ff76de20f2377c`；完整快照 `8fe564cb9455c8006e2441560bbd1d64c9053b46ae79691b5797bd4f4a319afc`，源 `独立支线归档位置中的 tea/full-chain.json`，revision `50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5`。
 - 一个原创人物／生活旧院参考，四个参考驱动的 Qwen Image 3.0 分镜；喝茶帧出现多余杯子，最终由 Codex 局部编辑修正为两杯。成功返回但未修正杯子的 Qwen 编辑候选未选入，保留提示与 SHA256。精确提示、输入、提供方、选入状态、SHA256 见 `assets/art/tea-memory/source.json` 与 `art/manifest.jsonl`。本 chat 已明确授权具体图片／提示词外发；钥匙串与私有 endpoint 未写入项目。四个分镜仍待玩家认可。
 - 演出适配器没有第二套剧情进度，当前阅读实例和阶段仍由 DemoState 管理。没有奖励、人物分支、复活或新增结局。
 

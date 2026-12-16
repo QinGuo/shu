@@ -1,0 +1,401 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "cell_size": 8,
+  "actor_radius": 6,
+  "spawn": [
+    1094,
+    888
+  ],
+  "entries": {
+    "north_bank": [
+      1094,
+      888
+    ],
+    "baidi": [
+      182,
+      463
+    ],
+    "from_beishan": [
+      1243,
+      877
+    ]
+  },
+  "ground": [
+    [
+      137,
+      444
+    ],
+    [
+      240,
+      439
+    ],
+    [
+      278,
+      454
+    ],
+    [
+      310,
+      475
+    ],
+    [
+      353,
+      480
+    ],
+    [
+      425,
+      473
+    ],
+    [
+      521,
+      458
+    ],
+    [
+      624,
+      456
+    ],
+    [
+      698,
+      461
+    ],
+    [
+      792,
+      461
+    ],
+    [
+      888,
+      473
+    ],
+    [
+      998,
+      504
+    ],
+    [
+      1138,
+      538
+    ],
+    [
+      1253,
+      569
+    ],
+    [
+      1375,
+      593
+    ],
+    [
+      1423,
+      638
+    ],
+    [
+      1404,
+      694
+    ],
+    [
+      1380,
+      749
+    ],
+    [
+      1358,
+      842
+    ],
+    [
+      1315,
+      890
+    ],
+    [
+      1330,
+      977
+    ],
+    [
+      1366,
+      1015
+    ],
+    [
+      379,
+      1015
+    ],
+    [
+      528,
+      960
+    ],
+    [
+      691,
+      893
+    ],
+    [
+      828,
+      850
+    ],
+    [
+      934,
+      799
+    ],
+    [
+      1010,
+      742
+    ],
+    [
+      1068,
+      689
+    ],
+    [
+      1075,
+      638
+    ],
+    [
+      1046,
+      600
+    ],
+    [
+      977,
+      581
+    ],
+    [
+      890,
+      552
+    ],
+    [
+      821,
+      518
+    ],
+    [
+      761,
+      499
+    ],
+    [
+      694,
+      490
+    ],
+    [
+      622,
+      485
+    ],
+    [
+      562,
+      482
+    ],
+    [
+      492,
+      494
+    ],
+    [
+      432,
+      504
+    ],
+    [
+      365,
+      514
+    ],
+    [
+      295,
+      511
+    ],
+    [
+      250,
+      497
+    ],
+    [
+      194,
+      485
+    ],
+    [
+      139,
+      485
+    ]
+  ],
+  "stops": [
+    {
+      "id": "arch",
+      "label": "岸边",
+      "point": [
+        965,
+        816
+      ],
+      "activity": "duanqiao_look_arch"
+    },
+    {
+      "id": "snow",
+      "label": "桥脊",
+      "point": [
+        598,
+        472
+      ],
+      "activity": "duanqiao_open_snow"
+    },
+    {
+      "id": "tower",
+      "label": "望塔",
+      "point": [
+        362,
+        497
+      ],
+      "activity": "duanqiao_view_tower"
+    },
+    {
+      "id": "gushan",
+      "label": "去孤山",
+      "point": [
+        180,
+        463
+      ],
+      "activity": "duanqiao_walk_baidi"
+    },
+    {
+      "id": "beishan",
+      "label": "沿北岸去北山湖岸",
+      "point": [
+        1293,
+        930
+      ],
+      "activity": "duanqiao_walk_beishan"
+    },
+    {
+      "id": "duanqiao_ren_wedge",
+      "label": "从侧岸比桥样和新补石条",
+      "point": [
+        1265,
+        786
+      ],
+      "activity": "duanqiao_ren_wedge",
+      "hide_shortcut": true
+    },
+    {
+      "id": "duanqiao_ren_talk",
+      "label": "找任秋木商量",
+      "point": [
+        1172,
+        879
+      ],
+      "activity": "duanqiao_ren_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "duanqiao_ren_read_open",
+      "label": "看新通的浅沟和桥样",
+      "point": [
+        1129,
+        809
+      ],
+      "activity": "duanqiao_ren_read_open",
+      "hide_shortcut": true
+    },
+    {
+      "id": "duanqiao_ren_read_detour",
+      "label": "看临时绕行和试步记",
+      "point": [
+        1250,
+        897
+      ],
+      "activity": "duanqiao_ren_read_detour",
+      "hide_shortcut": true
+    }
+  ],
+  "residents": {
+    "seed": 3109,
+    "depth": [
+      444,
+      53,
+      992,
+      118
+    ],
+    "destinations": {
+      "span": [
+        [
+          252,
+          468
+        ],
+        [
+          430,
+          490
+        ],
+        [
+          595,
+          470
+        ],
+        [
+          780,
+          482
+        ],
+        [
+          950,
+          518
+        ],
+        [
+          1104,
+          619
+        ],
+        [
+          1238,
+          749
+        ],
+        [
+          1174,
+          876
+        ]
+      ],
+      "shore": [
+        [
+          1126,
+          725
+        ],
+        [
+          1200,
+          674
+        ],
+        [
+          1253,
+          785
+        ],
+        [
+          1226,
+          888
+        ],
+        [
+          965,
+          881
+        ],
+        [
+          866,
+          955
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "ren_qiumu",
+        "atlas": "res://assets/art/hangzhou_duanqiao/ren-qiumu.png",
+        "home": [
+          1214,
+          775
+        ],
+        "facing": "left",
+        "areas": [
+          "span"
+        ],
+        "speed": 0.81,
+        "height": 1.02,
+        "tint": "#fff4e4",
+        "delay": 0.7
+      },
+      {
+        "id": "yao_diqing",
+        "atlas": "res://assets/art/hangzhou_duanqiao/yao-diqing.png",
+        "home": [
+          427,
+          492
+        ],
+        "facing": "right",
+        "areas": [
+          "span",
+          "shore"
+        ],
+        "speed": 0.93,
+        "height": 0.94,
+        "tint": "#fff8ed",
+        "delay": 1.35
+      }
+    ]
+  }
+}

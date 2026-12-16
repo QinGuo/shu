@@ -1,0 +1,828 @@
+{
+  "title": "成都街坊三事",
+  "titles": [
+    "半掩的院门",
+    "灯影不走直路",
+    "短凳留给谁"
+  ],
+  "credit": "《蜀》原创。承接成都人物册中的既有人物背景。",
+  "historical_context": "成都宋式坊巷、集市游赏与摩诃池池苑作为环境背景。门楔、灯影认路及短凳归置均为虚构的邻里故事。",
+  "historical_reference": [
+    "https://m.thepaper.cn/newsDetail_forward_20924831",
+    "https://wkxb.sicnu.edu.cn/Publish/201608/20160829081619796.pdf"
+  ],
+  "flags": {
+    "yard_door_opened": false,
+    "yard_door_closed": false,
+    "yard_door_wedged": false,
+    "lamp_shadow_opened": false,
+    "lamp_shadow_low_seen": false,
+    "lamp_shadow_high_seen": false,
+    "lamp_shadow_closed": false,
+    "lamp_shadow_signed": false,
+    "garden_bench_opened": false,
+    "garden_bench_closed": false,
+    "garden_bench_by_pool": false
+  },
+  "characters": {
+    "guo_qilan": {
+      "name": "郭起澜",
+      "role": "替街坊看院门",
+      "portrait": ""
+    },
+    "qiu_ningen": {
+      "name": "邱凝恩",
+      "role": "买粥回家的孩子",
+      "portrait": ""
+    },
+    "hua_xun": {
+      "name": "花荀",
+      "role": "市口卖油灯",
+      "portrait": ""
+    },
+    "nie_hui": {
+      "name": "聂洄",
+      "role": "学划船的年轻人",
+      "portrait": ""
+    },
+    "cheng_tingxi": {
+      "name": "程听溪",
+      "role": "给门房送水",
+      "portrait": ""
+    },
+    "xiang_wanfang": {
+      "name": "向晚芳",
+      "role": "池苑修凳人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "guo_qilan": {
+      "background": "分不清来访亲戚的辈分，只照大家喜欢的坐处记人。谁常坐门槛他尤其清楚。",
+      "opening_line": "你是来找那只猫？门槛下面看看。",
+      "work": "开门、搬矮凳、带陌生人认巷"
+    },
+    "qiu_ningen": {
+      "background": "阿圆教过他把碗端稳。他把第一次没洒的那碗粥分了半碗给病中的手足。",
+      "opening_line": "我今天自己回去，你帮我把门掩一半。",
+      "work": "端粥、跟猫走两步、回院"
+    },
+    "hua_xun": {
+      "background": "给客商拎灯跑夜路的旧习惯留下来，卖灯时总问客人要不要他陪着试过巷口。",
+      "opening_line": "灯有风门，过桥时先用手护一下。",
+      "work": "修灯、送灯、在收摊时借火"
+    },
+    "nie_hui": {
+      "background": "曾撑着船在柳荫底下兜了半天，从此记路线先看枝梢倒向哪头。",
+      "opening_line": "你看桨下那层叶，比水面上的波好认。",
+      "work": "练篙、擦船板、跟着末船"
+    },
+    "cheng_tingxi": {
+      "background": "兄长常忙着巡街，替她留门的小木凳从前太高，她后来锯短它给别的孩子坐。",
+      "opening_line": "这担半满。石阶上慢一步才不洒。",
+      "work": "挑水、探门房、去寺阶借扫帚"
+    },
+    "xiang_wanfang": {
+      "background": "幼时跟祖母逛池边，总把她走到半路要歇脚的事忘掉。如今自己修板凳，凡试凳先用最软的鞋底踩一遍，看它会不会晃。",
+      "opening_line": "这只木楔塞好才算完，你且坐稳试一回。",
+      "work": "削凳楔、在池道边收修好的凳、帮人找歇脚处"
+    }
+  },
+  "stops": {
+    "yard_door_ask": {
+      "scene": "chengdu_lanes",
+      "label": "郭起澜 · 找门槛上的湿印"
+    },
+    "yard_door_try": {
+      "scene": "chengdu_lanes",
+      "label": "邱凝恩 · 试端碗过门"
+    },
+    "lamp_shadow_ask": {
+      "scene": "chengdu_market",
+      "label": "花荀 · 认灯上的斜缺"
+    },
+    "lamp_shadow_low": {
+      "scene": "chengdu_willow",
+      "label": "蹲到岸阶看灯影"
+    },
+    "lamp_shadow_high": {
+      "scene": "chengdu_willow",
+      "label": "走到高处找桥栏白角"
+    },
+    "lamp_shadow_tell": {
+      "scene": "chengdu_willow",
+      "label": "聂洄 · 教聂洄认三角白"
+    },
+    "garden_bench_ask": {
+      "scene": "chengdu_inner",
+      "label": "程听溪 · 摸短凳磨亮的两角"
+    },
+    "garden_bench_place": {
+      "scene": "chengdu_garden",
+      "label": "向晚芳 · 替修好的短凳找位置"
+    }
+  },
+  "actions": {
+    "yard_door_ask": {
+      "label": "找门槛上的湿印",
+      "description": "找门槛上的湿印",
+      "scenes": [
+        "chengdu_lanes"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yard_door_opened": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "yard_door_ask",
+      "target_scene": "",
+      "result": "郭起澜在门槛边摸到一道湿印。",
+      "character": "guo_qilan"
+    },
+    "yard_door_read": {
+      "label": "记住半扇门的湿印",
+      "description": "记住半扇门的湿印",
+      "scenes": [
+        "chengdu_lanes"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yard_door_opened": false
+        }
+      },
+      "set_flags": {
+        "yard_door_opened": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "郭起澜指给你看枇杷墙脚的湿印。沿巷往下找邱凝恩，请他空手比一下宽窄。",
+      "character": "guo_qilan"
+    },
+    "yard_door_try": {
+      "label": "试端碗过门",
+      "description": "试端碗过门",
+      "scenes": [
+        "chengdu_lanes"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yard_door_opened": true,
+          "yard_door_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "yard_door_try",
+      "target_scene": "",
+      "result": "邱凝恩端着一只空碗，在巷口等。",
+      "character": "qiu_ningen"
+    },
+    "yard_door_wedge": {
+      "label": "留木楔，给下一碗粥留门",
+      "description": "留木楔，给下一碗粥留门",
+      "scenes": [
+        "chengdu_lanes"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yard_door_opened": true,
+          "yard_door_closed": false
+        }
+      },
+      "set_flags": {
+        "yard_door_closed": true,
+        "yard_door_wedged": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "郭起澜在湿印边塞了楔。邱凝恩端着下一碗回来时，没换手就进了院。",
+      "character": "qiu_ningen"
+    },
+    "yard_door_loop": {
+      "label": "留一圈软带，回来自己勾门",
+      "description": "留一圈软带，回来自己勾门",
+      "scenes": [
+        "chengdu_lanes"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yard_door_opened": true,
+          "yard_door_closed": false
+        }
+      },
+      "set_flags": {
+        "yard_door_closed": true,
+        "yard_door_wedged": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "邱凝恩把软带结在手肘能碰到的高处。他左右各试一次，再自己把门掩好。",
+      "character": "qiu_ningen"
+    },
+    "lamp_shadow_ask": {
+      "label": "认灯上的斜缺",
+      "description": "认灯上的斜缺",
+      "scenes": [
+        "chengdu_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lamp_shadow_opened": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "lamp_shadow_ask",
+      "target_scene": "",
+      "result": "花荀翻转袖边一盏没点火的小灯。",
+      "character": "hua_xun"
+    },
+    "lamp_shadow_take": {
+      "label": "记住灯罩上的斜缺",
+      "description": "记住灯罩上的斜缺",
+      "scenes": [
+        "chengdu_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lamp_shadow_opened": false
+        }
+      },
+      "set_flags": {
+        "lamp_shadow_opened": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "花荀给你看斜缺，并指向柳岸石埠和桥栏。",
+      "character": "hua_xun"
+    },
+    "lamp_shadow_low": {
+      "label": "蹲到岸阶看灯影",
+      "description": "蹲到岸阶看灯影",
+      "scenes": [
+        "chengdu_willow"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lamp_shadow_opened": true,
+          "lamp_shadow_low_seen": false
+        }
+      },
+      "set_flags": {
+        "lamp_shadow_low_seen": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "岸阶的水光移了半尺，斜缺也跟着拉长。水光会动，先记住它靠不住。",
+      "character": ""
+    },
+    "lamp_shadow_high": {
+      "label": "走到高处找桥栏白角",
+      "description": "走到高处找桥栏白角",
+      "scenes": [
+        "chengdu_willow"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lamp_shadow_opened": true,
+          "lamp_shadow_high_seen": false
+        }
+      },
+      "set_flags": {
+        "lamp_shadow_high_seen": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "桥栏外露着灯罩的三角白。换了眼睛的高低，这一角还是挨着第三根栏柱。",
+      "character": ""
+    },
+    "lamp_shadow_tell": {
+      "label": "教聂洄认三角白",
+      "description": "教聂洄认三角白",
+      "scenes": [
+        "chengdu_willow"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lamp_shadow_low_seen": true,
+          "lamp_shadow_high_seen": true,
+          "lamp_shadow_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "lamp_shadow_tell",
+      "target_scene": "",
+      "result": "聂洄把练过的短桨放低，看你指哪边。",
+      "character": "nie_hui"
+    },
+    "lamp_shadow_sign": {
+      "label": "在栏边留一块三角木",
+      "description": "在栏边留一块三角木",
+      "scenes": [
+        "chengdu_willow"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lamp_shadow_low_seen": true,
+          "lamp_shadow_high_seen": true,
+          "lamp_shadow_closed": false
+        }
+      },
+      "set_flags": {
+        "lamp_shadow_closed": true,
+        "lamp_shadow_signed": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "三角木挨着第三根栏柱。聂洄请新手先抬头找它，再看水。",
+      "character": "nie_hui"
+    },
+    "lamp_shadow_paddle": {
+      "label": "刻在旧桨上，当面领人认",
+      "description": "刻在旧桨上，当面领人认",
+      "scenes": [
+        "chengdu_willow"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lamp_shadow_low_seen": true,
+          "lamp_shadow_high_seen": true,
+          "lamp_shadow_closed": false
+        }
+      },
+      "set_flags": {
+        "lamp_shadow_closed": true,
+        "lamp_shadow_signed": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "聂洄把三角刻进旧桨把，下一趟上船他会带新手亲自认一次栏柱。",
+      "character": "nie_hui"
+    },
+    "garden_bench_ask": {
+      "label": "摸短凳磨亮的两角",
+      "description": "摸短凳磨亮的两角",
+      "scenes": [
+        "chengdu_inner"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "garden_bench_opened": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "garden_bench_ask",
+      "target_scene": "",
+      "result": "程听溪在两桶水之间放着一只倒扣的短凳。",
+      "character": "cheng_tingxi"
+    },
+    "garden_bench_take": {
+      "label": "看清短脚，记给向晚芳",
+      "description": "看清短脚，记给向晚芳",
+      "scenes": [
+        "chengdu_inner"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "garden_bench_opened": false
+        }
+      },
+      "set_flags": {
+        "garden_bench_opened": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "程听溪指给你看短凳右脚。去池苑沿石岸找向晚芳。",
+      "character": "cheng_tingxi"
+    },
+    "garden_bench_place": {
+      "label": "替修好的短凳找位置",
+      "description": "替修好的短凳找位置",
+      "scenes": [
+        "chengdu_garden"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "garden_bench_opened": true,
+          "garden_bench_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "garden_bench_place",
+      "target_scene": "",
+      "result": "向晚芳扶着短凳，在池边石路上点了两处。",
+      "character": "xiang_wanfang"
+    },
+    "garden_bench_pool": {
+      "label": "搬到看荷的栏边",
+      "description": "搬到看荷的栏边",
+      "scenes": [
+        "chengdu_garden"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "garden_bench_opened": true,
+          "garden_bench_closed": false
+        }
+      },
+      "set_flags": {
+        "garden_bench_closed": true,
+        "garden_bench_by_pool": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "短凳留在荷池石栏外。向晚芳先替路过的孩子试坐，让他能刚好看得见水。",
+      "character": "xiang_wanfang"
+    },
+    "garden_bench_path": {
+      "label": "搬到子城来路的弯处",
+      "description": "搬到子城来路的弯处",
+      "scenes": [
+        "chengdu_garden"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "garden_bench_opened": true,
+          "garden_bench_closed": false
+        }
+      },
+      "set_flags": {
+        "garden_bench_closed": true,
+        "garden_bench_by_pool": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "短凳放在子城来路的转弯处。程听溪下次挑水，卸下一边担子便能歇肩。",
+      "character": "xiang_wanfang"
+    }
+  },
+  "events": {
+    "yard_door_ask": {
+      "title": "半掩的院门",
+      "start": "choose",
+      "nodes": {
+        "read": {
+          "type": "end",
+          "text": "她用手背比了两下，最后把手停在湿印上。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "她把门拉住，让你先过。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "guo_qilan",
+          "text": "小邱回家时两手都端着粥，空不出手拉门。你看这道湿印，正好在半扇门停住的地方。帮我试试这样的门缝？",
+          "options": [
+            {
+              "id": "read",
+              "label": "记住半扇门的湿印",
+              "next": "read",
+              "action": "yard_door_read",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先过巷子",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "yard_door_try": {
+      "title": "半掩的院门",
+      "start": "start",
+      "nodes": {
+        "wedge": {
+          "type": "end",
+          "text": "他走过去才低头看，粥面只轻轻颤了一下。"
+        },
+        "loop": {
+          "type": "end",
+          "text": "他把布环抻平，笑着请你让我留半步。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "他把碗搁到台沿，门的事晚些试。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "qiu_ningen",
+          "text": "我手里满着就只好用肩膀。低处塞个楔子，门会先留好缝。也能拴一根软带，我到了门边用手肘一勾就够得着。",
+          "options": [
+            {
+              "id": "wedge",
+              "label": "留木楔，给下一碗粥留门",
+              "next": "wedge",
+              "action": "yard_door_wedge",
+              "conditions": {}
+            },
+            {
+              "id": "loop",
+              "label": "留一圈软带，回来自己勾门",
+              "next": "loop",
+              "action": "yard_door_loop",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "等这碗粥凉些再试",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "start": {
+          "type": "say",
+          "speaker": "qiu_ningen",
+          "text": "他用空碗试了一次，门从半掩处掠过他的袖口，郭起澜的湿印正好量到了。",
+          "next": "choose"
+        }
+      }
+    },
+    "lamp_shadow_ask": {
+      "title": "灯影不走直路",
+      "start": "choose",
+      "nodes": {
+        "take": {
+          "type": "end",
+          "text": "灯摆得正时，木栏旁会露出一点三角白。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "花荀收好灯罩，等你路过再问。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "hua_xun",
+          "text": "聂洄跟我说，水中那粒白光明明在左，找过去灯却在右。我把灯罩剪去一斜角让他认。你去柳岸两个脚点，近处看水，远处认那一角，看看会不会还走错。",
+          "options": [
+            {
+              "id": "take",
+              "label": "记住灯罩上的斜缺",
+              "next": "take",
+              "action": "lamp_shadow_take",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先替他让开摊口",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "lamp_shadow_tell": {
+      "title": "灯影不走直路",
+      "start": "choose",
+      "nodes": {
+        "sign": {
+          "type": "end",
+          "text": "岸边的木角在动水上方站得稳稳的。"
+        },
+        "paddle": {
+          "type": "end",
+          "text": "他用拇指蹭去桨柄的木屑，把旧桨架到一旁。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "他把短桨收在一侧，等你来再商量。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "nie_hui",
+          "text": "水底的白跟船走，栏边的白才认得准。我想把今天这一眼留给下一个学划的。是刻一块三角木挂上栏柱，还是在我的旧桨柄上刻，等我当面带他认一次？",
+          "options": [
+            {
+              "id": "sign",
+              "label": "在栏边留一块三角木",
+              "next": "sign",
+              "action": "lamp_shadow_sign",
+              "conditions": {}
+            },
+            {
+              "id": "paddle",
+              "label": "刻在旧桨上，当面领人认",
+              "next": "paddle",
+              "action": "lamp_shadow_paddle",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先看看下一班船",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "garden_bench_ask": {
+      "title": "短凳留给谁",
+      "start": "choose",
+      "nodes": {
+        "take": {
+          "type": "end",
+          "text": "她在木脚下抹了道白灰，免得你说错边。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "程听溪把凳重新倒扣好。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "cheng_tingxi",
+          "text": "我小时候够不着兄长那只守门凳，后来锯短了两寸。凳脚现下晃得厉害。池边向晚芳会削木楔，劳你替我问她，修好后哪儿的路过人用得上。",
+          "options": [
+            {
+              "id": "take",
+              "label": "看清短脚，记给向晚芳",
+              "next": "take",
+              "action": "garden_bench_take",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先让她把水担稳",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "garden_bench_place": {
+      "title": "短凳留给谁",
+      "start": "choose",
+      "nodes": {
+        "pool": {
+          "type": "end",
+          "text": "她坐下压了一回，半池荷叶从栏角露出来。"
+        },
+        "path": {
+          "type": "end",
+          "text": "向晚芳拿脚拨拨，凳脚离开了正中的石路。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "她请你先把短凳留在石道旁。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "xiang_wanfang",
+          "text": "楔紧了，坐哪边都平。留在池栏外能给看荷的人歇脚，放到回子城的石径边，拎水的人一到弯处就能看见。你往哪头搬？",
+          "options": [
+            {
+              "id": "pool",
+              "label": "搬到看荷的栏边",
+              "next": "pool",
+              "action": "garden_bench_pool",
+              "conditions": {}
+            },
+            {
+              "id": "path",
+              "label": "搬到子城来路的弯处",
+              "next": "path",
+              "action": "garden_bench_path",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "再沿岸看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    }
+  }
+}

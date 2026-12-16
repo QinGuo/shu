@@ -45,7 +45,7 @@ func _build_phase_panel() -> PanelContainer:
 
 func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var panel := super._build_chapter_actions(pack)
-	if pack.get("id") != CHAPTER_PACK:
+	if not _is_chapter_pack(pack):
 		return panel
 	panel.custom_minimum_size.x = 504
 	var actions := panel.get_child(0) as VBoxContainer

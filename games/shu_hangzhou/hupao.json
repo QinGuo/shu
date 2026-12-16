@@ -1,0 +1,33 @@
+{
+  "activities": {},
+  "resident_profiles": {
+    "yuan_jian": {
+      "name": "圆简",
+      "role": "寺中汲泉僧",
+      "background": "起初打扫经幢时不敢询问残字，住持反问他回去有没有看水。现在他留意每一旬泉流的微小变化。",
+      "opening_line": "过来先听一会儿。水若换了声，才回头找是哪片叶挡住了。"
+    },
+    "tian_yigu": {
+      "name": "田一姑",
+      "role": "卖草绳鞋垫的山居妇",
+      "background": "忙季从早走到晚，曾被湿草鞋磨破脚。做出更厚的垫后先拿给赶山路的挑夫试。",
+      "opening_line": "鞋垫厚还得软。磨半个坡就知道，比坐家里猜强。"
+    }
+  },
+  "additional_present": [
+    "yuan_jian",
+    "tian_yigu"
+  ],
+  "characters": {
+    "yuan_jian": {
+      "name": "圆简",
+      "role": "寺中汲泉僧",
+      "portrait": ""
+    },
+    "tian_yigu": {
+      "name": "田一姑",
+      "role": "卖草绳鞋垫的山居妇",
+      "portrait": ""
+    }
+  }
+}

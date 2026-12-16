@@ -166,9 +166,9 @@ progressive_web_app/enabled=false
 ''')
     (target / 'web').mkdir()
     notice = ['This local evaluation includes the following third-party software and fonts.',
-              'Dialogue Manager v4.1.0 — https://github.com/nathanhoad/godot_dialogue_manager',
+              'Dialogue Manager v4.1.0 (MIT)',
               (ROOT / 'third_party/dialogue_tools_lab/dialogue_manager/addons/dialogue_manager/LICENSE').read_text(),
-              'Dialogic 2.0-alpha-20 — https://github.com/dialogic-godot/dialogic',
+              'Dialogic 2.0-alpha-20 (MIT)',
               (ROOT / 'third_party/dialogue_tools_lab/dialogic/LICENSE').read_text(),
               'Shu Dialogue Lab Serif, derived from Noto Serif SC',
               (ROOT / 'assets/fonts/OFL-Serif.txt').read_text()]

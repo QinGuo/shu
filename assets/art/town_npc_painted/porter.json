@@ -1,0 +1,124 @@
+{
+  "id": "porter",
+  "source": "art/work/town-npc-polish-v1/porter/porter-four-view.png",
+  "source_sha256": "edf1aa02abdad1c9c0edb758da64a3ff2d3a8eaf957306d248042205d14097ef",
+  "path": "res://assets/art/town_npc_painted/porter.png",
+  "sha256": "2f0e8e2cdb98b93276cda9b2fa67aaf6b5db26de285e07ba35fe1660ad6f098c",
+  "cell_size": [
+    256,
+    384
+  ],
+  "foot_anchor": [
+    128,
+    368
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "frames_per_direction": 1,
+  "poses": [
+    {
+      "direction": "down",
+      "region": [
+        15,
+        99,
+        502,
+        850
+      ],
+      "foot": [
+        264.0,
+        949
+      ],
+      "scale": 0.3930635838150289,
+      "packed_bounds": [
+        30,
+        34,
+        197,
+        334
+      ],
+      "packed_foot_anchor": [
+        128,
+        368
+      ]
+    },
+    {
+      "direction": "up",
+      "region": [
+        557,
+        98,
+        484,
+        850
+      ],
+      "foot": [
+        804.0,
+        948
+      ],
+      "scale": 0.3930635838150289,
+      "packed_bounds": [
+        31,
+        34,
+        190,
+        334
+      ],
+      "packed_foot_anchor": [
+        128,
+        368
+      ]
+    },
+    {
+      "direction": "left",
+      "region": [
+        1041,
+        96,
+        379,
+        862
+      ],
+      "foot": [
+        1274.5,
+        958
+      ],
+      "scale": 0.3930635838150289,
+      "packed_bounds": [
+        36,
+        29,
+        149,
+        339
+      ],
+      "packed_foot_anchor": [
+        128,
+        368
+      ]
+    },
+    {
+      "direction": "right",
+      "region": [
+        1651,
+        96,
+        291,
+        865
+      ],
+      "foot": [
+        1810.5,
+        961
+      ],
+      "scale": 0.3930635838150289,
+      "packed_bounds": [
+        65,
+        28,
+        114,
+        340
+      ],
+      "packed_foot_anchor": [
+        128,
+        368
+      ]
+    }
+  ],
+  "alpha_method": "Exterior-connected neutral gray flood fill, 7% fuzz; source alpha eroded 1px to remove matte fringe; Lanczos resize to padded cells",
+  "runtime_scope": "Static four-direction original art; no generated walking frames",
+  "tool": "tools/package_town_npc_paint.py",
+  "tool_sha256": "74d1ad27d9ff952b8cfb87345a4c115afc40bad9ebb8eacf4169446ce7926ef1"
+}

@@ -1,0 +1,772 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    170,
+    883
+  ],
+  "entries": {
+    "tea_street": [
+      1123,
+      867
+    ],
+    "north_lakeshore": [
+      103,
+      891
+    ],
+    "south_street": [
+      1483,
+      890
+    ],
+    "east_shore": [
+      522,
+      893
+    ],
+    "from_hubin": [
+      412,
+      903
+    ],
+    "from_lake_pavilion": [
+      349,
+      890
+    ]
+  },
+  "ground": [
+    [
+      32,
+      872
+    ],
+    [
+      154,
+      866
+    ],
+    [
+      231,
+      857
+    ],
+    [
+      321,
+      848
+    ],
+    [
+      486,
+      837
+    ],
+    [
+      611,
+      831
+    ],
+    [
+      628,
+      822
+    ],
+    [
+      635,
+      771
+    ],
+    [
+      745,
+      771
+    ],
+    [
+      752,
+      810
+    ],
+    [
+      769,
+      831
+    ],
+    [
+      872,
+      830
+    ],
+    [
+      1040,
+      831
+    ],
+    [
+      1172,
+      829
+    ],
+    [
+      1330,
+      825
+    ],
+    [
+      1505,
+      828
+    ],
+    [
+      1505,
+      905
+    ],
+    [
+      1360,
+      911
+    ],
+    [
+      1218,
+      916
+    ],
+    [
+      1030,
+      922
+    ],
+    [
+      854,
+      924
+    ],
+    [
+      661,
+      923
+    ],
+    [
+      479,
+      925
+    ],
+    [
+      289,
+      921
+    ],
+    [
+      130,
+      915
+    ],
+    [
+      32,
+      911
+    ]
+  ],
+  "stops": [
+    {
+      "id": "dock",
+      "label": "湖埠",
+      "point": [
+        225,
+        875
+      ],
+      "activity": "linan_dock"
+    },
+    {
+      "id": "ferry",
+      "label": "渡口",
+      "point": [
+        350,
+        883
+      ],
+      "activity": "linan_open_ferry"
+    },
+    {
+      "id": "gate",
+      "label": "涌金门",
+      "point": [
+        682,
+        815
+      ]
+    },
+    {
+      "id": "tea",
+      "label": "茶肆",
+      "point": [
+        1135,
+        866
+      ],
+      "activity": "linan_tea_ask"
+    },
+    {
+      "id": "paper",
+      "label": "纸铺",
+      "point": [
+        1437,
+        865
+      ],
+      "activity": "linan_tea_handoff"
+    },
+    {
+      "id": "album",
+      "label": "纸铺案前",
+      "point": [
+        1470,
+        887
+      ],
+      "activity": "linan_share_album",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north",
+      "label": "御街北口",
+      "point": [
+        1360,
+        895
+      ],
+      "activity": "linan_walk_to_beiwa"
+    },
+    {
+      "id": "north_lake",
+      "label": "钱塘门",
+      "point": [
+        103,
+        891
+      ],
+      "activity": "linan_walk_to_qiantang"
+    },
+    {
+      "id": "south",
+      "label": "御街南口",
+      "point": [
+        1474,
+        899
+      ],
+      "activity": "linan_walk_to_chaotian"
+    },
+    {
+      "id": "qingbo",
+      "label": "南岸湖路",
+      "point": [
+        532,
+        898
+      ],
+      "activity": "linan_walk_to_qingbo"
+    },
+    {
+      "id": "song_paper",
+      "label": "竹尺下的薄纸",
+      "point": [
+        1286,
+        850
+      ],
+      "activity": "linan_song_paper",
+      "hide_shortcut": true
+    },
+    {
+      "id": "song_talk",
+      "label": "宋知书的裁纸案",
+      "point": [
+        1339,
+        848
+      ],
+      "activity": "linan_song_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "hubin",
+      "label": "沿北岸去湖滨",
+      "point": [
+        432,
+        882
+      ],
+      "activity": "lake_street_to_hubin"
+    },
+    {
+      "id": "linan_jian_mast",
+      "label": "在湖埠问简晴芦旧帆杆",
+      "point": [
+        388,
+        902
+      ],
+      "activity": "linan_jian_mast",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_jian_read_cut",
+      "label": "去湖埠看小帆的收绳",
+      "point": [
+        455,
+        900
+      ],
+      "activity": "north_jian_read_cut",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_jian_read_join",
+      "label": "去湖埠看两船的遮雨布",
+      "point": [
+        561,
+        907
+      ],
+      "activity": "north_jian_read_join",
+      "hide_shortcut": true
+    },
+    {
+      "id": "linan_qinglu_box",
+      "label": "和简晴芦查看檐下的药匣",
+      "point": [
+        291,
+        907
+      ],
+      "activity": "linan_qinglu_box",
+      "hide_shortcut": true
+    },
+    {
+      "id": "linan_qinglu_talk",
+      "label": "找简晴芦商量",
+      "point": [
+        391,
+        877
+      ],
+      "activity": "linan_qinglu_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "linan_qinglu_read_hold",
+      "label": "回湖埠看隔夜药匣的收据",
+      "point": [
+        325,
+        899
+      ],
+      "activity": "linan_qinglu_read_hold",
+      "hide_shortcut": true
+    },
+    {
+      "id": "lake_street_to_lake_pavilion",
+      "label": "在湖埠登舟去湖心",
+      "point": [
+        328,
+        870
+      ],
+      "activity": "lake_street_to_lake_pavilion"
+    }
+  ],
+  "flask": {
+    "tea_counter": [
+      1123,
+      725
+    ],
+    "paper_counter": [
+      1425,
+      735
+    ]
+  },
+  "sound": {
+    "crossfade": [
+      490,
+      970
+    ],
+    "tea_x": 1140
+  },
+  "lake_life": {
+    "swim_path": [
+      [
+        -18,
+        672
+      ],
+      [
+        49,
+        670
+      ],
+      [
+        108,
+        666
+      ],
+      [
+        169,
+        659
+      ],
+      [
+        224,
+        654
+      ],
+      [
+        271,
+        650
+      ],
+      [
+        325,
+        648
+      ]
+    ],
+    "swimmer_width": 30,
+    "first_after": 2.7,
+    "view_from_x": 750,
+    "scheduler": {
+      "seed": 112713,
+      "birds": {
+        "enabled": true,
+        "interval_min": 10.0,
+        "interval_max": 17.0,
+        "duration_min": 16.0,
+        "duration_max": 20.0,
+        "count_min": 1,
+        "count_max": 1,
+        "weather_chance": {
+          "cloudy": 1.0
+        }
+      }
+    }
+  },
+  "residents": {
+    "seed": 9940,
+    "depth": [
+      825,
+      164,
+      908,
+      214
+    ],
+    "destinations": {
+      "song_zhishu": [
+        [
+          1236,
+          879
+        ],
+        [
+          1308,
+          861
+        ],
+        [
+          1382,
+          855
+        ]
+      ],
+      "ferry_crew": [
+        [
+          310,
+          905
+        ],
+        [
+          378,
+          887
+        ],
+        [
+          487,
+          900
+        ]
+      ],
+      "fan_yuanbo": [
+        [
+          73,
+          896
+        ],
+        [
+          165,
+          884
+        ],
+        [
+          222,
+          891
+        ]
+      ],
+      "pu_xiaoman": [
+        [
+          143,
+          889
+        ],
+        [
+          214,
+          877
+        ],
+        [
+          270,
+          889
+        ]
+      ],
+      "zou_tiexian": [
+        [
+          236,
+          874
+        ],
+        [
+          315,
+          900
+        ],
+        [
+          349,
+          878
+        ]
+      ],
+      "xinqiji": [
+        [
+          475,
+          885
+        ],
+        [
+          550,
+          879
+        ],
+        [
+          602,
+          862
+        ]
+      ],
+      "ye_yunzhi": [
+        [
+          778,
+          873
+        ],
+        [
+          871,
+          857
+        ],
+        [
+          937,
+          884
+        ]
+      ],
+      "yu_xiuhe": [
+        [
+          881,
+          870
+        ],
+        [
+          955,
+          883
+        ],
+        [
+          999,
+          866
+        ]
+      ],
+      "kong_eryue": [
+        [
+          973,
+          873
+        ],
+        [
+          1074,
+          854
+        ],
+        [
+          1110,
+          879
+        ]
+      ],
+      "luo_tingou": [
+        [
+          1079,
+          871
+        ],
+        [
+          1167,
+          863
+        ],
+        [
+          1210,
+          881
+        ]
+      ],
+      "luoyou": [
+        [
+          1155,
+          887
+        ],
+        [
+          1223,
+          850
+        ],
+        [
+          1304,
+          871
+        ]
+      ],
+      "gou_yaxing": [
+        [
+          1384,
+          851
+        ],
+        [
+          1416,
+          885
+        ],
+        [
+          1468,
+          852
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "song_zhishu",
+        "atlas": "res://assets/art/hangzhou_north_shore/song-zhishu.png",
+        "home": [
+          1340,
+          852
+        ],
+        "facing": "down",
+        "areas": [
+          "song_zhishu"
+        ],
+        "speed": 0.83,
+        "height": 1.0,
+        "tint": "#fffaee",
+        "delay": 2.0
+      },
+      {
+        "id": "jian_qinglu",
+        "atlas": "res://assets/art/hangzhou_west_ridges/jian-qinglu.png",
+        "home": [
+          410,
+          872
+        ],
+        "facing": "down",
+        "areas": [
+          "ferry_crew"
+        ],
+        "speed": 0.73,
+        "height": 1.01,
+        "tint": "#fff5e5",
+        "delay": 1.2
+      },
+      {
+        "id": "fan_yuanbo",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/fan-yuanbo.png",
+        "home": [
+          105,
+          892
+        ],
+        "areas": [
+          "fan_yuanbo"
+        ],
+        "height": 1.0,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.34
+      },
+      {
+        "id": "pu_xiaoman",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/pu-xiaoman.png",
+        "home": [
+          197,
+          897
+        ],
+        "areas": [
+          "pu_xiaoman"
+        ],
+        "height": 0.76,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.8099999999999996
+      },
+      {
+        "id": "zou_tiexian",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/zou-tiexian.png",
+        "home": [
+          285,
+          890
+        ],
+        "areas": [
+          "zou_tiexian"
+        ],
+        "height": 1.06,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 3.28
+      },
+      {
+        "id": "xinqiji",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/xinqiji.png",
+        "home": [
+          513,
+          874
+        ],
+        "areas": [
+          "xinqiji"
+        ],
+        "height": 1.04,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 3.7499999999999996
+      },
+      {
+        "id": "ye_yunzhi",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/ye-yunzhi.png",
+        "home": [
+          820,
+          874
+        ],
+        "areas": [
+          "ye_yunzhi"
+        ],
+        "height": 0.91,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 4.22
+      },
+      {
+        "id": "yu_xiuhe",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/yu-xiuhe.png",
+        "home": [
+          921,
+          883
+        ],
+        "areas": [
+          "yu_xiuhe"
+        ],
+        "height": 0.88,
+        "speed": 0.64,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 4.6899999999999995
+      },
+      {
+        "id": "kong_eryue",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/kong-eryue.png",
+        "home": [
+          1017,
+          856
+        ],
+        "areas": [
+          "kong_eryue"
+        ],
+        "height": 0.96,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 5.16
+      },
+      {
+        "id": "luo_tingou",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/luo-tingou.png",
+        "home": [
+          1132,
+          850
+        ],
+        "areas": [
+          "luo_tingou"
+        ],
+        "height": 0.98,
+        "speed": 0.75,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.4
+      },
+      {
+        "id": "luoyou",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/luoyou.png",
+        "home": [
+          1239,
+          869
+        ],
+        "areas": [
+          "luoyou"
+        ],
+        "height": 1.0,
+        "speed": 0.78,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.8699999999999999
+      },
+      {
+        "id": "gou_yaxing",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/gou-yaxing.png",
+        "home": [
+          1430,
+          869
+        ],
+        "areas": [
+          "gou_yaxing"
+        ],
+        "height": 0.95,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.34
+      }
+    ]
+  }
+}

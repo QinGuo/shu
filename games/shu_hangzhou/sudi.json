@@ -1,0 +1,169 @@
+{
+  "scene": {
+    "hangzhou_sudi": {
+      "label": "临安 · 苏堤",
+      "description": "从堤头走过柳荫，停在石岸隔湖望雷峰。",
+      "background": "res://assets/art/hangzhou_sudi/autumn-dike.webp",
+      "accent": "#496760",
+      "present": [
+        "player_yanqiu",
+        "wu_dengqiao",
+        "mo_qingyan",
+        "mo_fenglin",
+        "ren_qiumu"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "sudi_willow": {
+      "label": "看柳影",
+      "description": "在长堤的树荫下停一停。",
+      "result": "风把柳梢拨开，湖光从枝间漏下来。石路上两道斜影接在一起，一阵风来又分开了。",
+      "scenes": [
+        "hangzhou_sudi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "sudi_tower": {
+      "label": "望雷峰",
+      "description": "在堤上朝对岸的塔望去。",
+      "result": "塔檐在对岸的秋树上露出几层。湖心过了一只小篷船，橹痕先到了岸边，塔影还留在远处。",
+      "scenes": [
+        "hangzhou_sudi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "sudi_enter_chunxiao": {
+      "label": "进碑亭",
+      "description": "从长堤拐上通往碑亭的石径。",
+      "result": "已到苏堤春晓。",
+      "scenes": [
+        "hangzhou_sudi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_sudi_chunxiao"
+    },
+    "sudi_to_three_pools": {
+      "label": "从南埠搭舟去三潭",
+      "description": "船靠到三潭印月。",
+      "result": "船靠到三潭印月。",
+      "scenes": [
+        "hangzhou_sudi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_three_pools",
+      "target_entry": "from_sudi"
+    },
+    "sudi_ren_drain": {
+      "label": "到苏堤验旧楔边的流水",
+      "description": "苏堤的旧楔留着指宽的小口。栏下水沿纹流走，桥样上那一撇原来是一条泄水沟。",
+      "result": "苏堤的旧楔留着指宽的小口。栏下水沿纹流走，桥样上那一撇原来是一条泄水沟。",
+      "scenes": [
+        "hangzhou_sudi"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "duanqiao_ren_wedge_seen": true,
+          "sudi_ren_drain_seen": false
+        }
+      },
+      "set_flags": {
+        "sudi_ren_drain_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "resident_profiles": {
+    "wu_dengqiao": {
+      "name": "吴登桥",
+      "role": "护柳人",
+      "background": "小时候掉入浅水，被岸柳低枝拦住，捡回一命。现在修剪时总给向水那支多留一段。",
+      "opening_line": "绑得牢，还要让它往外长。明年会粗到这里。"
+    },
+    "mo_qingyan": {
+      "name": "莫轻砚",
+      "role": "陪父访碑的书塾学生",
+      "background": "父亲眼睛看近处费力，她把看到的残笔用竹枝在沙面描给他听。会读诗，也肯在认不出时留白。",
+      "opening_line": "这笔是石面剥了，还是我画轻了？你站偏一点帮我看。"
+    },
+    "mo_fenglin": {
+      "name": "莫奉林",
+      "role": "塾师",
+      "background": "患眼疾后让女儿代读时，发现她会把不懂的几处记到次日再问。打算书塾也试试这办法。",
+      "opening_line": "你们先都读一遍。我看不清石，耳朵还听得清你们。"
+    },
+    "ren_qiumu": {
+      "name": "任秋木",
+      "role": "堤桥石作",
+      "background": "跟师父学修的是桥侧滴水沟。拖旧石时伤过肩，因此特别留意人多时把待换石放到哪一边。",
+      "opening_line": "花纹早给人磨掉了。脚在同一处歇久了，石头会记得。"
+    }
+  },
+  "characters": {
+    "wu_dengqiao": {
+      "name": "吴登桥",
+      "role": "护柳人",
+      "portrait": ""
+    },
+    "mo_qingyan": {
+      "name": "莫轻砚",
+      "role": "陪父访碑的书塾学生",
+      "portrait": ""
+    },
+    "mo_fenglin": {
+      "name": "莫奉林",
+      "role": "塾师",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "sudi_ren_drain_seen": false
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      25,
+      843
+    ],
+    [
+      193,
+      788
+    ],
+    [
+      328,
+      781
+    ],
+    [
+      452,
+      787
+    ],
+    [
+      528,
+      819
+    ],
+    [
+      651,
+      830
+    ],
+    [
+      1030,
+      829
+    ],
+    [
+      1162,
+      837
+    ],
+    [
+      1281,
+      852
+    ],
+    [
+      1510,
+      859
+    ],
+    [
+      1510,
+      968
+    ],
+    [
+      25,
+      968
+    ]
+  ],
+  "spawn": [
+    477,
+    879
+  ],
+  "entries": {
+    "from_west": [
+      205,
+      859
+    ]
+  },
+  "stops": [
+    {
+      "id": "west",
+      "label": "回朝天门的河街",
+      "point": [
+        109,
+        866
+      ],
+      "activity": "deshou_to_west"
+    },
+    {
+      "id": "drain",
+      "label": "岸阶水线",
+      "point": [
+        600,
+        859
+      ],
+      "activity": "deshou_observe"
+    },
+    {
+      "id": "mason",
+      "label": "墙脚石函",
+      "point": [
+        943,
+        860
+      ],
+      "activity": "deshou_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "lv_steps",
+      "label": "旧阶的水下黄线",
+      "point": [
+        451,
+        847
+      ],
+      "activity": "deshou_lv_steps",
+      "hide_shortcut": true
+    },
+    {
+      "id": "lv_upper",
+      "label": "上游的高石阶",
+      "point": [
+        1248,
+        897
+      ],
+      "activity": "deshou_lv_upper",
+      "hide_shortcut": true
+    },
+    {
+      "id": "lv_talk",
+      "label": "找吕映川翻渡牌",
+      "point": [
+        1091,
+        919
+      ],
+      "activity": "deshou_lv_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "lv_high",
+      "label": "改向高阶的渡牌",
+      "point": [
+        1363,
+        927
+      ],
+      "activity": "deshou_lv_read_high",
+      "hide_shortcut": true
+    },
+    {
+      "id": "lv_wait",
+      "label": "旧阶边的关步牌",
+      "point": [
+        785,
+        903
+      ],
+      "activity": "deshou_lv_read_wait",
+      "hide_shortcut": true
+    }
+  ],
+  "residents": {
+    "seed": 9810,
+    "depth": [
+      806,
+      88,
+      956,
+      136
+    ],
+    "destinations": {
+      "street": [
+        [
+          703,
+          874
+        ],
+        [
+          1002,
+          880
+        ],
+        [
+          1108,
+          882
+        ]
+      ],
+      "river": [
+        [
+          1088,
+          890
+        ],
+        [
+          1322,
+          905
+        ],
+        [
+          1384,
+          922
+        ]
+      ],
+      "lu_suyan": [
+        [
+          545,
+          858
+        ],
+        [
+          742,
+          878
+        ],
+        [
+          814,
+          905
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "han_zhaobi",
+        "atlas": "res://assets/art/hangzhou_south_city/han-zhaobi.png",
+        "home": [
+          909,
+          891
+        ],
+        "facing": "down",
+        "areas": [
+          "street"
+        ],
+        "speed": 0.85,
+        "height": 1.0,
+        "tint": "#fff6e8",
+        "delay": 2.2
+      },
+      {
+        "id": "lv_yingchuan",
+        "atlas": "res://assets/art/hangzhou_south_banks/lv-yingchuan.png",
+        "home": [
+          1212,
+          913
+        ],
+        "areas": [
+          "river"
+        ],
+        "speed": 0.88,
+        "height": 1.0,
+        "facing": "down",
+        "tint": "#fff3df",
+        "delay": 3.1
+      },
+      {
+        "id": "lu_suyan",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/lu-suyan.png",
+        "home": [
+          682,
+          877
+        ],
+        "areas": [
+          "lu_suyan"
+        ],
+        "height": 0.94,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.34
+      }
+    ]
+  }
+}

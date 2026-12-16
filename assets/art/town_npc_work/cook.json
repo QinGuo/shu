@@ -1,0 +1,143 @@
+{
+  "id": "cook",
+  "path": "res://assets/art/town_npc_work/cook.png",
+  "sha256": "0efa2a2cf26e83e5c7c6482901d7286f3da0f3433cd549f3669c433e811a28c5",
+  "original": "assets/art/town_npc_work/originals/cook.png",
+  "original_sha256": "8ce9005468178a5a1b008b9e9f5edf404e833e071b9d587ac75741b28844495e",
+  "cell_size": [
+    256,
+    384
+  ],
+  "foot_anchor": [
+    128,
+    368
+  ],
+  "facing": "down",
+  "actions": {
+    "work": [
+      0,
+      1
+    ],
+    "offer": [
+      2,
+      3
+    ]
+  },
+  "poses": [
+    {
+      "frame": 0,
+      "source_region": [
+        31,
+        101,
+        420,
+        829
+      ],
+      "source_foot": [
+        251.0,
+        930
+      ],
+      "packed_bounds": [
+        38,
+        27,
+        173,
+        341
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 1,
+      "source_region": [
+        533,
+        105,
+        422,
+        827
+      ],
+      "source_foot": [
+        749.0,
+        932
+      ],
+      "packed_bounds": [
+        39,
+        28,
+        173,
+        340
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 2,
+      "source_region": [
+        1073,
+        107,
+        402,
+        826
+      ],
+      "source_foot": [
+        1273.5,
+        933
+      ],
+      "packed_bounds": [
+        46,
+        29,
+        165,
+        339
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 3,
+      "source_region": [
+        1587,
+        103,
+        409,
+        828
+      ],
+      "source_foot": [
+        1791.5,
+        931
+      ],
+      "packed_bounds": [
+        44,
+        28,
+        168,
+        340
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    }
+  ],
+  "uniform_scale": 0.4108761329305136,
+  "alpha_method": "4% exterior-connected neutral flood fill, 1px inward matte, Lanczos; no global color deletion",
+  "tool": "tools/package_town_npc_work.py",
+  "tool_sha256": "8353f1458fe2430104917cbacb1e36a5b1e2569c9226054207a251eabb908b6c",
+  "steam_anchors": [
+    [
+      131,
+      184
+    ],
+    [
+      133,
+      185
+    ],
+    [
+      128,
+      182
+    ],
+    [
+      130,
+      182
+    ]
+  ],
+  "steam_anchor_space": "packed cell pixels; bowl rim, top-left origin"
+}

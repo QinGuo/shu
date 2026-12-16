@@ -1,0 +1,146 @@
+{
+  "scene": {
+    "hangzhou_yue_tomb": {
+      "label": "栖霞岭 · 岳墓",
+      "description": "栖霞岭南麓的宋式墓道，沿石阶可停看落叶与护纸。",
+      "background": "res://assets/art/hangzhou_west_hills/yue_tomb.webp",
+      "accent": "#5d6a54",
+      "present": [
+        "player_yanqiu",
+        "pei_yanqi"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "yue_tomb_to_xiling": {
+      "label": "沿墓道回西泠桥",
+      "description": "沿路到了西泠桥。",
+      "result": "沿路到了西泠桥。",
+      "scenes": [
+        "hangzhou_yue_tomb"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_xiling",
+      "target_entry": "from_yue"
+    },
+    "yue_tomb_to_lotus_yard": {
+      "label": "往南去曲院荷塘",
+      "description": "沿路到了曲院风荷。",
+      "result": "沿路到了曲院风荷。",
+      "scenes": [
+        "hangzhou_yue_tomb"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lotus_yard",
+      "target_entry": "from_yue"
+    },
+    "yue_tomb_to_yellow_dragon": {
+      "label": "上栖霞岭去黄龙洞",
+      "description": "沿路到了黄龙洞。",
+      "result": "沿路到了黄龙洞。",
+      "scenes": [
+        "hangzhou_yue_tomb"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_yellow_dragon",
+      "target_entry": "from_yue"
+    },
+    "yue_tomb_paper": {
+      "label": "看裴延契包护纸",
+      "description": "裴延契把潮纸摊在干布上。上山时纸底蹭过松根，墨边凝成三粒。他想等风干了，再把它压在两张旧纸中。",
+      "result": "裴延契把潮纸摊在干布上。上山时纸底蹭过松根，墨边凝成三粒。他想等风干了，再把它压在两张旧纸中。",
+      "scenes": [
+        "hangzhou_yue_tomb"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yue_tomb_paper_seen": false
+        }
+      },
+      "set_flags": {
+        "yue_tomb_paper_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "yue_tomb_case": {
+      "label": "替裴延契干叠入匣",
+      "description": "砚秋捏住对角，不让湿墨蹭上木匣。裴延契收好纸，沿墓道拾出两片挡路的长叶，才把匣子夹到臂弯。",
+      "result": "砚秋捏住对角，不让湿墨蹭上木匣。裴延契收好纸，沿墓道拾出两片挡路的长叶，才把匣子夹到臂弯。",
+      "scenes": [
+        "hangzhou_yue_tomb"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "yue_tomb_case_seen": false,
+          "yue_tomb_paper_seen": true
+        }
+      },
+      "set_flags": {
+        "yue_tomb_case_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "yue_tomb_paper_seen": false,
+    "yue_tomb_case_seen": false
+  },
+  "characters": {
+    "pei_yanqi": {
+      "name": "裴延契",
+      "role": "山麓碑拓装匣人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "pei_yanqi": {
+      "name": "裴延契",
+      "role": "山麓碑拓装匣人",
+      "background": "在外埠见过拓片被雨毁，从此给带拓的行人多留一角不封，让纸能慢慢透干。",
+      "opening_line": "归去的路长，封牢容易，活纸难。"
+    }
+  }
+}

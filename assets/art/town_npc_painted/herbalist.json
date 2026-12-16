@@ -1,0 +1,131 @@
+{
+  "id": "herbalist",
+  "source": "art/work/town-npc-polish-v1/herbalist/herbalist-four-view.png",
+  "source_sha256": "f8bd3a0677362eb390170c6da096b50c336312d2921f242d2cbe8029646d5257",
+  "path": "res://assets/art/town_npc_painted/herbalist.png",
+  "sha256": "3ce160e35b338d262bfb151e893791ef1d79e3ebb38eae57bf17911c8cb3f796",
+  "cell_size": [
+    256,
+    384
+  ],
+  "foot_anchor": [
+    128,
+    368
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "frames_per_direction": 1,
+  "poses": [
+    {
+      "direction": "down",
+      "region": [
+        61,
+        70,
+        402,
+        887
+      ],
+      "foot": [
+        255.0,
+        957
+      ],
+      "scale": 0.38159371492704824,
+      "packed_bounds": [
+        54,
+        30,
+        153,
+        338
+      ],
+      "packed_foot_anchor": [
+        128,
+        368
+      ]
+    },
+    {
+      "direction": "up",
+      "region": [
+        612,
+        69,
+        369,
+        891
+      ],
+      "foot": [
+        791.5,
+        960
+      ],
+      "scale": 0.38159371492704824,
+      "packed_bounds": [
+        60,
+        28,
+        141,
+        340
+      ],
+      "packed_foot_anchor": [
+        128,
+        368
+      ]
+    },
+    {
+      "direction": "left",
+      "region": [
+        1111,
+        80,
+        316,
+        883
+      ],
+      "foot": [
+        1260.0,
+        963
+      ],
+      "scale": 0.38159371492704824,
+      "packed_bounds": [
+        71,
+        31,
+        121,
+        337
+      ],
+      "packed_foot_anchor": [
+        128,
+        368
+      ]
+    },
+    {
+      "direction": "right",
+      "region": [
+        1617,
+        78,
+        297,
+        883
+      ],
+      "foot": [
+        1777.5,
+        961
+      ],
+      "scale": 0.38159371492704824,
+      "packed_bounds": [
+        67,
+        31,
+        113,
+        337
+      ],
+      "packed_foot_anchor": [
+        128,
+        368
+      ]
+    }
+  ],
+  "alpha_method": "Exterior-connected neutral gray flood fill, 7% fuzz; source alpha eroded 1px to remove matte fringe; Lanczos resize to padded cells",
+  "runtime_scope": "Static four-direction original art; no generated walking frames",
+  "pale_detail_protection": {
+    "fuzz": "3%",
+    "regions": [
+      "170x320+1135+210",
+      "160x320+1820+210"
+    ]
+  },
+  "tool": "tools/package_town_npc_paint.py",
+  "tool_sha256": "9aec3d0188d20baf082329fdfae09f56e29b08f6cc89f5e4ec16b7132757a27a"
+}

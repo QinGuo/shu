@@ -1,8 +1,8 @@
 # 《两盏茶》当前交接（2026-10-06）
 
-制作方法整理时重新核对（2026-10-06）：[Tea PR #4](https://github.com/jggagi/shu/pull/4) 已 MERGED，功能分支 head 为 `973c4b2`，实时 remote main 为 `89e4369`；本机仍是 dirty 的 `main/e7fa420`。完整 Tea 源码与运行正文已在远端，下面的“不合并／归档分支”是先前交付时点，不再描述当前 PR 状态。完整体验/最新过去画面仍待用户拍板，本轮未核对或更新线上部署；事实比较与 skill 入口见 [制作方法 v1](SCENE_REUSE_HANDOFF.md)。不 pull/reset/clean 本机并行内容。
+制作方法整理时重新核对（2026-10-06）：Tea PR #4 已 MERGED，功能分支 head 为 `973c4b2`，实时 remote main 为 `89e4369`；本机仍是 dirty 的 `main/e7fa420`。完整 Tea 源码与运行正文已在远端，下面的“不合并／归档分支”是先前交付时点，不再描述当前 PR 状态。完整体验/最新过去画面仍待用户拍板，本轮未核对或更新线上部署；事实比较与 skill 入口见 [制作方法 v1](SCENE_REUSE_HANDOFF.md)。不 pull/reset/clean 本机并行内容。
 
-用户本轮要求「总结目前状态，提交到 GitHub，我会新开 chat 继续开发」，已授权本轮源码提交与推送；不据此认定完整视觉验收或线上发布。归档分支为 `codex/tea-full-past-scenes`，基于最新 main `07bd2ee`（已含独立后山橘猫合并）。准确提交号看该分支 Git 记录；不合并或部署 Pages。
+用户本轮要求「总结目前状态，提交到 远端仓库，我会新开 chat 继续开发」，已授权本轮源码提交与推送；不据此认定完整视觉验收或线上发布。归档分支为 `codex/tea-full-past-scenes`，基于最新 main `07bd2ee`（已含独立后山橘猫合并）。准确提交号看该分支 Git 记录；不合并或部署 Pages。
 
 ## 当前可玩状态
 
@@ -14,15 +14,15 @@
 
 ## 验证与素材入口
 
-最新 [任务卡](TEA_PAST_ALL_SLICE.md)、[验证](TEA_PAST_ALL_VALIDATION.md)。此前回忆专项618项、本机副本619项、完整UI2257项、原生2359项通过；26张原生截图和真实Web全流程已检查。Web／Windows包已导出；Windows实机、移动端、声音、长时运行未验证。此次隔离归档副本的复核见 [GitHub 归档验证](TEA_GITHUB_HANDOFF.md)。自动通过不等于用户拍板。
+最新 [任务卡](TEA_PAST_ALL_SLICE.md)、[验证](TEA_PAST_ALL_VALIDATION.md)。此前回忆专项618项、本机副本619项、完整UI2257项、原生2359项通过；26张原生截图和真实Web全流程已检查。Web／Windows包已导出；Windows实机、移动端、声音、长时运行未验证。此次隔离归档副本的复核见 [历史归档验证](TEA_ARCHIVE_HANDOFF.md)。自动通过不等于用户拍板。
 
-来源：`jggagi/sub/tea/full-chain.json`，运行快照固定于 `50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5`，正文SHA256 `8fe564cb9455c8006e2441560bbd1d64c9053b46ae79691b5797bd4f4a319afc`。历史 `story/sub/tea/README.md` 不迁移／改写，新支线稿仍归 `jggagi/sub`。运行图、精确提示、作者／模型／使用说明与哈希随仓库；`art/work` 候选及 `.local` 日志／包不上 GitHub。美术入口为 `assets/art/tea-c/source.json`、`assets/art/tea-memory/source.json`、`past-scenes-source.json`。
+来源：`独立支线归档位置中的 tea/full-chain.json`，运行快照固定于 `50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5`，正文SHA256 `8fe564cb9455c8006e2441560bbd1d64c9053b46ae79691b5797bd4f4a319afc`。历史 `story/sub/tea/README.md` 不迁移／改写，新支线稿仍归 `独立支线归档位置`。运行图、精确提示、作者／模型／使用说明与哈希随仓库；`art/work` 候选及 `.local` 日志／包不上 远端仓库。美术入口为 `assets/art/tea-c/source.json`、`assets/art/tea-memory/source.json`、`past-scenes-source.json`。
 
 ## 新 chat 的继续方式
 
 在 `/Users/guoq/Developer/shu` 继续《两盏茶》。先核对当前分支、HEAD、remote 和 dirty；本机副本可能仍停在历史 main 并有并行内容，不能直接重置或清理。远端分支 `codex/tea-full-past-scenes` 保存当前支线；若继续隔离开发，先查工作树附件并复用合适副本。按 AGENTS.md 依次读 README、SPEC、DECISIONS、DEVELOPMENT，再读本文件及最新任务／验证。
 
-使用仓库 `game-cultivation-build` 0.1.1 与 `game-art` skill。先收取用户对当前完整试玩与四个新增过去画面的反馈，再决定一个小型可玩修订；不要凭历史阶段C边界重做A/B或阻止已授权全支线，不默认扩建存档／音频／奖励／新剧情。继续保持日期证据和认知揭示顺序；新增美术云调用授权仍按批次，不沿用旧四张的授权。GitHub归档不授权继续提交新改动、合并或发布。
+使用仓库 `game-cultivation-build` 0.1.1 与 `game-art` skill。先收取用户对当前完整试玩与四个新增过去画面的反馈，再决定一个小型可玩修订；不要凭历史阶段C边界重做A/B或阻止已授权全支线，不默认扩建存档／音频／奖励／新剧情。继续保持日期证据和认知揭示顺序；新增美术云调用授权仍按批次，不沿用旧四张的授权。源码归档不授权继续提交新改动、合并或发布。
 
 本机试玩 `http://127.0.0.1:8767/` 的存活和版本必须重新检查，不把旧PID／窗口当当前证据。若需重建，锁定Godot4.7.2及匹配模板，README命令为入口，日志置`.local/`，按本机工作站规则检查外置卷并包装构建。
 
@@ -46,13 +46,13 @@ A/B 0.1.4 已验收发布。阶段 C 已于2026-10-05获用户验收，本机实
 
 2026-10-05 更新：A/B 已实现，当前入口为 [任务卡](TEA_SLICE.md)、[验证记录](TEA_VALIDATION.md)。先等待用户试玩反馈并修订，不重复初始化、不自动开始阶段 C。以下保留上一轮历史交接内容。
 
-在 `C:\Users\guoqi\GameDev\projects\shu`（GitHub：`https://github.com/jggagi/shu`）继续开发。使用仓库里的 `.agents/skills/game-cultivation-build/SKILL.md`；如果当前 chat 未发现 `$game-cultivation-build`，直接读取该文件执行，不重新初始化游戏或修改全局 skill 配置。
+在 `C:\Users\guoqi\GameDev\projects\shu`（远端仓库：` `.agents/skills/game-cultivation-build/SKILL.md`；如果当前 chat 未发现 `$game-cultivation-build`，直接读取该文件执行，不重新初始化游戏或修改全局 skill 配置。
 
 先检查分支、HEAD、remote 和未提交内容，按 AGENTS.md 依次读取 README、SPEC、DECISIONS、DEVELOPMENT，再读 `docs/TEA_HANDOFF.md` 和 skill 中与支线有关的引用。保留已有用户修改。
 
 现在开始制作养成模式中的 tea 支线《两盏茶》。按现有原稿 `story/sub/tea/README.md`，先交付阶段 A「归剑问天」与 B「第一次看见两只杯子」的小型可玩切片：接受归还旧剑的委托 → 访问固定剑坪场景 → 两只杯子都可调查 → 阶段完成后留在支线，支线内歇息，整条终点完成后才返回养成主面板。开头只显示《归剑问天》，不提前透露失忆真相、后事公文或最终标题。
 
-故事约束：江砚秋是见证者，不绑定主角身世或主线谜团；顾青萝与谢长安的既定人物选择及结局保持。茶杯使用稳定 ID，后续结尾复用同一物件。不要强加修为/装备奖励或未定日期门槛。原稿仍保留历史路径；新支线原稿按规则进 `jggagi/sub`，不自动迁移旧稿。
+故事约束：江砚秋是见证者，不绑定主角身世或主线谜团；顾青萝与谢长安的既定人物选择及结局保持。茶杯使用稳定 ID，后续结尾复用同一物件。不要强加修为/装备奖励或未定日期门槛。原稿仍保留历史路径；新支线原稿按规则进 `独立支线归档位置`，不自动迁移旧稿。
 
 技术基线：Godot 4.7.2 stable + GDScript + Compatibility，同工程 Web/Windows。保留宋式中国画、Q 版人物、固定背景面板；天气独立于养成时间，UI 不参与环境光照。当前可玩基线包含 D01-weather3 和 tea A/B 的物品中心交互；`addons/cultivation_mode` 与其接口仍是设计，尚未实现。检查实际代码后，只补本切片必要能力，不先搭完整插件或通用剧情引擎。素材从仓库现有资源与来源记录开始，必要时补最小固定场景美术，明确占位与完成状态。
 

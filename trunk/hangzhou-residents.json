@@ -1,0 +1,1652 @@
+{
+  "title": "杭州行旅人物册",
+  "historical_frame": "南宋嘉泰前后为历史人物的编年取材区间。各人物按史实分时出现，故事总年份仍待确认。原创居民的经历、职责细节和所有相遇玩法均为《蜀》创作。",
+  "setting_sources": [
+    {
+      "title": "《都城纪胜》市井、茶坊、瓦舍众伎、舟船与铺席诸门",
+      "url": "https://zh.wikisource.org/wiki/都城紀勝_(四庫全書本)"
+    },
+    {
+      "title": "杭州西湖博物馆总馆·南宋钱塘门遗址",
+      "url": "https://z.hangzhou.com.cn/2021/syjy/content/content_8203344.html"
+    }
+  ],
+  "regions": [
+    {
+      "place": "canal_dock",
+      "label": "北郭埠",
+      "people": [
+        {
+          "id": "he_wanchao",
+          "name": "何晚潮",
+          "role": "运河驳船船头",
+          "background": "湖州船户出身，幼时跟母亲认潮痕。如今带两名新手进水门，怕他们认灯不认水。",
+          "routine": "卯时在缆桩绷绳，巳时沿水门清点舱口，与周盐生交单。",
+          "appearance": "肩宽、盐霜短褐、手腕两匝白麻绳",
+          "encounter": "随他看三根缆绳，辨出哪根在受力。",
+          "opening_line": "绳若只见直，不见颤，先别用手去解。",
+          "connections": [
+            "zhou_yansheng"
+          ],
+          "story": "he_wanchao"
+        },
+        {
+          "id": "zhou_yansheng",
+          "name": "周盐生",
+          "role": "货签记账人",
+          "background": "小时候只会认自己的乳名，靠在米栈照抄货签学会写字。如今他给不识字的脚夫画各家货记。",
+          "routine": "上午在卸货石阶与账桌之间核单，收市前去修斗匠处。",
+          "appearance": "方下巴、黑折帽、红漆夹板",
+          "encounter": "把同一船的双鱼货记配回被水洇花的底单。",
+          "opening_line": "你找鱼尾朝里的那张。我画鱼，从来先画尾。",
+          "connections": [
+            "he_wanchao",
+            "qin_zhaodou"
+          ],
+          "story": "zhou_yansheng"
+        },
+        {
+          "id": "qin_zhaodou",
+          "name": "秦照斗",
+          "role": "木斗修匠",
+          "background": "曾在外埠因一只缺角量斗吃过亏，回临安便专修旧斗。他把能留下的旧木留给客人。",
+          "routine": "先到木棚选补片，午后带旧斗去米摊试量。",
+          "appearance": "缺一颗门牙、橙褐小袖、腰挂三块不同木片",
+          "encounter": "请玩家听敲击声，找出木斗哪一块松了。",
+          "opening_line": "松的是这块，我听了三十年。你不妨也敲一下。",
+          "connections": [
+            "zhou_yansheng"
+          ]
+        },
+        {
+          "id": "jian_liuniang",
+          "name": "简柳娘",
+          "role": "旧帆补缀匠",
+          "background": "年轻时和哥哥跑河，后来在岸边补帆。她替妹妹偷偷留了一块新帆布，预备让她自己学撑小船。",
+          "routine": "芦棚下铺帆，风大移到背风石窗，傍晚到涌金门收线。",
+          "appearance": "瘦高、湖蓝头巾、大卷灰白旧帆",
+          "encounter": "扶住一块旧帆，看她怎样只拆一寸坏线。",
+          "opening_line": "旧布越薄，针脚越得往哪儿躲？你捏捏看。",
+          "connections": [
+            "jian_qinglu"
+          ],
+          "story": "jian_liuniang"
+        },
+        {
+          "id": "sun_yuzhi",
+          "name": "孙雨织",
+          "role": "卖热饭的老妇",
+          "background": "丈夫曾是埠头夜班脚夫，她记得空腹下船是什么滋味。第一甑饭总留一碗给夜里靠岸的人。",
+          "routine": "天亮提竹甑到石阶，空筐收摊后去桥背买姜。",
+          "appearance": "低矮、宽黄围裙、竹甑和深口木匙",
+          "encounter": "认出盖着粗布的那碗饭是谁预留的。",
+          "opening_line": "这碗还盖着。夜船的人得走到这里才吃得上。",
+          "connections": [
+            "he_wanchao"
+          ]
+        },
+        {
+          "id": "pei_aqiao",
+          "name": "裴阿巧",
+          "role": "撑篙学徒",
+          "background": "母亲经营小磨坊，他却想载船。还掌不住重篙时先替船头递篙，也记住了什么风该等。",
+          "routine": "在石埠试篙，退至桥影避让卸货人，每日下工前到岸边擦篙。",
+          "appearance": "长臂卷袖、短绿褙、头发扎得歪",
+          "encounter": "帮他从岸上辨一根漂木究竟向哪段水口去了。",
+          "opening_line": "我看它往前，师父说它在打圈。你从岸上瞧得清么？",
+          "connections": [
+            "he_wanchao"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "north_vaudeville",
+      "label": "众安桥·北瓦",
+      "people": [
+        {
+          "id": "lu_shengwen",
+          "name": "娄声闻",
+          "role": "北瓦说话人",
+          "background": "早年替馆里敲醒木，听熟了渔父故事却总忘一个尾声。女儿说每卷都可讲短些，先让最后一排听清。",
+          "routine": "开场前在门口试声，散场去后台写下当晚听众的反应。",
+          "appearance": "高额窄眼、深褐长衫、竹醒木",
+          "encounter": "听现有《雾里三声》，散场时聊他为什么保留一声空拍。",
+          "opening_line": "我歇那一息，是留给你们想的。真把每一息都填满，还听甚么？",
+          "connections": [
+            "lu_xiaoyao"
+          ],
+          "existing_character": "beiwa_storyteller",
+          "story": "lu_shengwen"
+        },
+        {
+          "id": "mao_dunying",
+          "name": "茅顿影",
+          "role": "影戏灯手",
+          "background": "师从舅父。初学时把渡江剪成了一场大火，从此每副皮影背面都记一处灯距。",
+          "routine": "幕后试灯，开场前搬灯罩，散场检点油壶与影偶。",
+          "appearance": "左眉断、短朱袄、黑护袖、竹提灯",
+          "encounter": "从近灯与远灯的轮廓猜哪一侧是旧桥。",
+          "opening_line": "拿近了，它倒大，可你看得见桥洞么？",
+          "connections": [
+            "pan_shisui"
+          ],
+          "story": "mao_dunying"
+        },
+        {
+          "id": "pan_shisui",
+          "name": "潘石穗",
+          "role": "影偶刻工",
+          "background": "做过伞骨，改刻皮影后仍照旧箱尺寸存刀。她正在为受潮裂开的渔翁补一只可弯的手。",
+          "routine": "众安桥下晒皮，午后到幕后替换旧铆结。",
+          "appearance": "尖下巴、青绿束发布、扁牛皮刀匣",
+          "encounter": "把渔翁新手转到合适角度，试过帘子再信手感。",
+          "opening_line": "只有在灯前弯一下，我才知道它是不是一只手。",
+          "connections": [
+            "mao_dunying"
+          ]
+        },
+        {
+          "id": "lu_xiaoyao",
+          "name": "娄小遥",
+          "role": "戏棚候场童",
+          "background": "说话人的女儿，替父亲数迟到的听客。她画下每场的开头和结尾，回家说给耳背的外婆听。",
+          "routine": "围着外席走一周，开场时在最后一排坐下，散场捡回纸签。",
+          "appearance": "年幼、两枚短髻、腰挂叠纸册",
+          "encounter": "找她画的三张图里哪张留给还没看完的人。",
+          "opening_line": "结尾画在背面。外婆要我翻到那里才许告诉她。",
+          "connections": [
+            "lu_shengwen"
+          ]
+        },
+        {
+          "id": "ran_qingxin",
+          "name": "冉青心",
+          "role": "瓦前汤饼摊主",
+          "background": "弟弟曾做棚里鼓手，过世后她把他留下的节拍用来记出碗先后。忙起来从不叫客人按衣着排队。",
+          "routine": "把碗送到檐下，入更前给谢不空端最后一碗。",
+          "appearance": "宽脸和深眼窝、茶红袖、铜汤勺",
+          "encounter": "听她用一短两长的敲声记三份点单。",
+          "opening_line": "我敲三下，他听得懂是汤饼。台上若敲三下，那又是另一回事。",
+          "connections": [
+            "xie_bukong"
+          ]
+        },
+        {
+          "id": "xie_bukong",
+          "name": "谢不空",
+          "role": "收场鼓手",
+          "background": "年轻时赶过三家戏棚，左耳听力渐差便转到后台收场。他把磨破的旧鼓皮留给学徒练手。",
+          "routine": "沿戏棚两侧听回声，散场靠近汤饼摊收鼓。",
+          "appearance": "左耳塞棉、蓑色背心、腰鼓横背",
+          "encounter": "站在回声最大的廊柱边，为他举手打拍子。",
+          "opening_line": "我要看得见你的手。你举得稳，我就敲得稳。",
+          "connections": [
+            "ran_qingxin"
+          ]
+        },
+        {
+          "id": "tang_xiucai",
+          "name": "唐修才",
+          "role": "替人读榜的布衣",
+          "background": "两次应试未中，在桥下为脚夫读租铺榜和家信。上周一封信写错埠头，他开始在纸边画小图。",
+          "routine": "晴天守桥头，雨天避到瓦口檐下，空闲去官巷口买半页纸。",
+          "appearance": "细胡、宽旧白衣、棕布笔套",
+          "encounter": "旁听他怎样把一封难懂的家信念给送信人的家人。",
+          "opening_line": "信上说初三，他娘问的是新鞋穿了没。等我找找这一句。",
+          "connections": [
+            "song_zhishu"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "qiantang_gate",
+      "label": "钱塘门",
+      "people": [
+        {
+          "id": "ma_jinlu",
+          "name": "马进路",
+          "role": "背篓客",
+          "background": "儿时背茶篓进城，从门内回望总能看见湖光。如今给沿湖各摊带轻货，也替一位走不远的邻人捎信。",
+          "routine": "从门口背篓进深巷，折返到摊边与湖岸交货。",
+          "appearance": "竹背篓、灰麻斗笠、外绽的左肘补丁",
+          "encounter": "跟到门洞内侧，听他辨认两条看着相似的市巷。",
+          "opening_line": "认石板上那条车辙。两道分开，右边的才通湖。",
+          "connections": [
+            "cheng_wenhuo"
+          ],
+          "qiantang_resident": "porter"
+        },
+        {
+          "id": "ying_erquan",
+          "name": "应二泉",
+          "role": "草鞋匠",
+          "background": "父亲从湖边带来一枚石鞋楦，他学作草鞋时砸裂了半角。如今那道缺口反而能认出自己打的鞋。",
+          "routine": "从左铺墙根走到门前试鞋，再朝器摊一带回收旧鞋。",
+          "appearance": "厚掌矮个、赭色短褐、石楦和乱草穗",
+          "encounter": "帮他点出三双旧鞋里哪双最适合走湿石。",
+          "opening_line": "鞋底花的那双是我打的，漏了个角，磨久了就认得。",
+          "connections": [
+            "qi_wansheng"
+          ],
+          "qiantang_resident": "city_walker"
+        },
+        {
+          "id": "bian_qin",
+          "name": "卞琴",
+          "role": "见习算手",
+          "background": "在舅舅账桌看大人可靠指头认数字，引出一套自己的货签记号。她想攒够钱买一把折叠算盘。",
+          "routine": "在左铺门槛数货签，走到城墙路口和送货人对数。",
+          "appearance": "短额、平直双辫、蓝小袖与木筹袋",
+          "encounter": "对一对刻了横纹的三根竹筹，各放到对应货堆。",
+          "opening_line": "我算给你看。你若听懂了，就替我把最后那根放上去。",
+          "connections": [
+            "ma_jinlu"
+          ],
+          "qiantang_resident": "city_neighbor"
+        },
+        {
+          "id": "zhong_youshuang",
+          "name": "钟有霜",
+          "role": "布边拼缝匠",
+          "background": "童时穿姐姐剩的半旧衣，学会用不同窄幅布拼出耐穿的前襟。现在正给第一次出门做工的女儿改新褙子。",
+          "routine": "左铺看布边，过市巷去篮摊借剪，湖岸背光处看缝线。",
+          "appearance": "长脸、高髻带一枚木簪、绛色围腰",
+          "encounter": "给一条旧布找两块色异却厚薄接近的拼边。",
+          "opening_line": "颜色自然有两样，穿在一件衣上，手摸过去得一样厚才好。",
+          "connections": [
+            "gu_aji"
+          ],
+          "qiantang_resident": "city_guest"
+        },
+        {
+          "id": "shen_zhitang",
+          "name": "沈纸棠",
+          "role": "粘纸灯笼匠",
+          "background": "小时候给庙会提灯，第一次大雨便淋散了。搬进城门里的小屋后把旧灯拆开，才明白骨架比花样重要。",
+          "routine": "深巷晾灯纸，时而去门柱量避风处，傍晚拿样灯走到左铺。",
+          "appearance": "驼背、浅褐长襦、圆灯骨与浆糊盒",
+          "encounter": "一起看门里两块地哪个更适合阴干灯纸。",
+          "opening_line": "这会儿灯还没糊，提着倒像个空篓，轻得很。",
+          "connections": [
+            "zhong_youshuang"
+          ],
+          "qiantang_resident": "gate_robed"
+        },
+        {
+          "id": "liu_shijun",
+          "name": "柳时均",
+          "role": "守门值更人",
+          "background": "早年在内河巡望，熟悉水面回声。调到钱塘门后习惯记跑进城的孩子走哪条巷回家。",
+          "routine": "走两端门槛，停在内街看人流，再换到外柱旁避车。",
+          "appearance": "眉骨高、束黑巾、墨青公服、扁木更牌",
+          "encounter": "随他在内外两处听敲牌，让玩家自己辨回声远近。",
+          "opening_line": "在这儿敲一次，里头还能再听一次。别把第二声也算作换更。",
+          "connections": [
+            "shen_zhitang"
+          ],
+          "qiantang_resident": "gate_far",
+          "story": "liu_shijun"
+        },
+        {
+          "id": "zhang_xiaowei",
+          "name": "章小畦",
+          "role": "蔬菜担贩",
+          "background": "从城外小田送菜进门，曾替母亲抬半担菘菜。如今把压坏的菜叶单束起来，留给喂鹅的人。",
+          "routine": "提浅篮由内巷过城墙，午前在市摊交换当天剩菜。",
+          "appearance": "俏圆鼻、雾蓝斜襟、两只浅肩篮和一根青葱",
+          "encounter": "认出跟风散开的叶子是哪一束。",
+          "opening_line": "整的先过秤，碎的我给花港那个喂鹅的小孩带去。",
+          "connections": [
+            "bai_xiaodou"
+          ],
+          "qiantang_resident": "gate_blue"
+        },
+        {
+          "id": "xue_pin",
+          "name": "薛频",
+          "role": "营造木作帮工",
+          "background": "兄长曾遭门轴夹伤，他从那天起看门先看销子。最近帮师傅估老铺门板能否只换一根榫。",
+          "routine": "从深巷木工铺来回量门柱，择人少时去左铺看旧门。",
+          "appearance": "狭长眼、灰棕包发、板尺插在后领",
+          "encounter": "量一量一块掉下来的榫片，猜它从哪边门轴脱出。",
+          "opening_line": "你不用抬整片门。看断头木纹，便知它先裂在哪里。",
+          "connections": [
+            "shen_zhitang"
+          ],
+          "qiantang_resident": "gate_gray"
+        },
+        {
+          "id": "cheng_wenhuo",
+          "name": "程闻火",
+          "role": "陶货卸担人",
+          "background": "出身临安城西窑工之家，因怕烟改送陶器。耳朵对空盏的碰响特别灵，碰到坏货先挑出来再交。",
+          "routine": "从城墙边接担，往返深巷、器摊和沿湖客铺。",
+          "appearance": "大耳、扁蒲草帽、腰扎七字绳扣和空筐",
+          "encounter": "轻敲一对同样的盏，听他分辨暗裂。",
+          "opening_line": "好盏尾音走得远，裂盏只有个开头。你一听便晓得。",
+          "connections": [
+            "ma_jinlu",
+            "qi_wansheng"
+          ],
+          "qiantang_resident": "straw_hat"
+        },
+        {
+          "id": "qi_wansheng",
+          "name": "戚万声",
+          "role": "陶器摊主",
+          "background": "母亲补碗，父亲卖盏，自己守着城门边的摊。账本中特意留一行记录赔出去的坏货。",
+          "routine": "摊前分盏，带两只杯去城墙角看光，空当回摊擦桌。",
+          "appearance": "低圆髻、沙黄色围身、胸前挂粗布擦盏巾",
+          "encounter": "把刚试过的旧盏放到他要留给熟客的一边。",
+          "opening_line": "新的在这里。那只旧盏，我娘拿来比声音，用了三十年。",
+          "connections": [
+            "cheng_wenhuo"
+          ],
+          "qiantang_resident": "pottery_vendor"
+        },
+        {
+          "id": "gu_aji",
+          "name": "顾阿霁",
+          "role": "去湖边进香的老妇",
+          "background": "丈夫手不好时以蓝线缠了香篮，方便提握。她后来常和邻人结伴走湖边，一人管香，一人管路。",
+          "routine": "香篮摊外验篮，沿摊沿走到湖岸看看同伴是否已到。",
+          "appearance": "白发挽低结、靛青长褙、蓝线提梁的缺角竹篮",
+          "encounter": "沿用现有认香篮互动，归还后闲谈她为什么在篮边缠蓝线。",
+          "opening_line": "老伴缠的。他手抖，足足缠了一顿饭，才把这个头压好。",
+          "connections": [
+            "zhong_youshuang"
+          ],
+          "existing_character": "qiantang_pilgrim",
+          "qiantang_resident": "seated_pilgrim",
+          "story": "gu_aji"
+        }
+      ]
+    },
+    {
+      "place": "guan_lane",
+      "label": "御街·官巷口",
+      "people": [
+        {
+          "id": "luo_tingou",
+          "name": "罗听瓯",
+          "role": "茶博士",
+          "background": "跟着姐姐学煎茶，年幼时只许洗杯。接手茶肆后给隔壁纸铺留了一只缺釉却顺手的杯。",
+          "routine": "柜边温盏，短程出门迎客，早午各去纸铺取一次壶。",
+          "appearance": "细长脸、鼠灰巾、深靛手袖、长嘴提壶",
+          "encounter": "接既有送茶互动，送完后可听缺釉杯的来历。",
+          "opening_line": "隔壁掌柜用惯这杯，换个新的，他还要问我旧杯去哪儿了。",
+          "connections": [
+            "song_zhishu"
+          ],
+          "existing_character": "linan_tea_seller"
+        },
+        {
+          "id": "song_zhishu",
+          "name": "宋知书",
+          "role": "纸铺掌柜",
+          "background": "年轻时在城外晒纸，至今看纸先举到有光的地方。最近在收一张留白好的湖景打算挂在门前。",
+          "routine": "早上展纸样，午后去茶肆还壶，门前背光处验纸面。",
+          "appearance": "斗纹眉、短褐须、墨绿大袖和白竹裁尺",
+          "encounter": "沿用孤山展卷，让他用两种纸接住同一块墨色。",
+          "opening_line": "空出来的地方，也有风要过。你这水面留得恰当。",
+          "connections": [
+            "luo_tingou",
+            "tang_xiucai"
+          ],
+          "existing_character": "linan_paper_seller",
+          "story": "song_zhishu"
+        },
+        {
+          "id": "ye_yunzhi",
+          "name": "叶云枝",
+          "role": "卖花嫂",
+          "background": "幼时陪祖母走乡，如今按街坊窗户朝向配不同枝条。她正攒一把新剪送给常偷偷捡断枝的学徒。",
+          "routine": "晨间沿御街分花，近午带余枝回茶肆旁挑挑剪剪。",
+          "appearance": "鹅蛋脸、墨紫两股高辫、单肩长枝筐",
+          "encounter": "给西向的窗挑一束不怕日晒的枝叶。",
+          "opening_line": "西窗是晒花的厉害处，盆够深才留得住这枝。",
+          "connections": [
+            "luo_tingou"
+          ]
+        },
+        {
+          "id": "luoyou",
+          "name": "陆游",
+          "role": "山阴诗人、修史官",
+          "background": "游戏写他在两份材料有出入时先留空，等可信来本。",
+          "routine": "修史在京期间，拟在官巷口纸铺短留后返回公事。",
+          "appearance": "年长清隽、短白须、松色长袍、褐色书囊",
+          "encounter": "在纸铺比两份抄件，看他把一行有疑的字圈出。",
+          "opening_line": "我宁空着一行，也要弄清是谁把这几个字抄在这里。",
+          "connections": [
+            "song_zhishu"
+          ],
+          "historical": {
+            "fact": "越州山阴人，嘉泰二年（1202）奉诏参与修国史和实录，次年书成后致仕。",
+            "window": "嘉泰二年奉诏入朝至嘉泰三年书成前。纸铺会面为虚构。",
+            "sources": [
+              {
+                "title": "《宋史》卷三九五·陆游传",
+                "url": "https://zh.wikisource.org/zh-hans/宋史_(四庫全書本)/卷395"
+              }
+            ]
+          }
+        },
+        {
+          "id": "yu_xiuhe",
+          "name": "俞修鹤",
+          "role": "旧书补页匠",
+          "background": "是纸铺掌柜的老交情，腿伤后把整册装帧生意交给徒弟。自己仍肯做别人嫌麻烦的断页。",
+          "routine": "在纸铺门侧晒浆，走到茶肆檐下等最薄的修补纸干。",
+          "appearance": "腿脚不便、宽布护膝、驼色小褂、平头骨刀",
+          "encounter": "替他从三种补纸中选一片合适厚薄的。",
+          "opening_line": "书翻过十回，补过的地方也该还能翻。平整些就好。",
+          "connections": [
+            "song_zhishu"
+          ]
+        },
+        {
+          "id": "kong_eryue",
+          "name": "孔二月",
+          "role": "递水小贩",
+          "background": "家中井浅，小时看母亲天亮前排队汲水。现在把水桶从巷头搬到茶铺，按熟人各留一碗。",
+          "routine": "穿茶肆门前到背街井阶，遇长衣客便暂时靠墙提桶。",
+          "appearance": "卷眉圆肩、亮青小褙、一短一长两根桶绳",
+          "encounter": "辨路上两处水迹，帮他找出哪一桶一路在滴。",
+          "opening_line": "左右本该一样沉。你看，是哪边先轻了？",
+          "connections": [
+            "luo_tingou"
+          ]
+        },
+        {
+          "id": "gou_yaxing",
+          "name": "苟牙行",
+          "role": "代写借条的先生",
+          "background": "幼年随母亲摆摊，见过条款不明让熟客反目。写借条时总读两遍，让借主与还物人各自确认。",
+          "routine": "搬小桌于御街边，遇阴天收桌去纸铺檐下。",
+          "appearance": "窄胡颧骨高、银灰折巾、三孔笔架",
+          "encounter": "帮他读清应还的是两只空笼还是连鸡一起还。",
+          "opening_line": "借的时候糊涂，归还时便要吵。我再给你念一回。",
+          "connections": [
+            "yu_xiuhe"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "yongjin_gate",
+      "label": "涌金门湖埠",
+      "people": [
+        {
+          "id": "jian_qinglu",
+          "name": "简晴芦",
+          "role": "渡船船家",
+          "background": "练划时常让姐姐在岸上捡飘走的篙。现在想独自做完一季渡运，留给家里的每张船单都按方向折。",
+          "routine": "船在三根系桩间轮靠，空船时上石阶招呼去苏堤或孤山的人。",
+          "appearance": "短壮、右臂卷袖、白灰斗笠、一支浅色短桨",
+          "encounter": "从现有问船路入口上前，辨她用桨指的方向。",
+          "opening_line": "这边是孤山，那边是苏堤。你先看见哪一处柳色？",
+          "connections": [
+            "jian_liuniang"
+          ],
+          "story": "jian_qinglu"
+        },
+        {
+          "id": "xinqiji",
+          "name": "辛弃疾",
+          "role": "稼轩、赴阙官员",
+          "background": "游戏写他过都途中向船家打听短程水路。",
+          "routine": "仅在嘉泰三年冬赴阙的时段候选中短暂经过湖埠，随即离埠。",
+          "appearance": "粗眉方颐、深紫不垂地的氅、皮护腕、折叠行图",
+          "encounter": "比较一条迎风的宽水路和一条可避风的岸路。",
+          "opening_line": "只看图上的远近，常把水上的风给忘了。船家怎么说？",
+          "connections": [
+            "jian_qinglu"
+          ],
+          "historical": {
+            "fact": "字幼安，号稼轩。嘉泰三年冬任绍兴府，在过阙入见时论及用兵。《两朝纲目备要》亦在嘉泰四年条记录入见。",
+            "window": "采用嘉泰三年冬赴阙过临安的记载。湖埠相遇、行图与水路问答为虚构。",
+            "sources": [
+              {
+                "title": "《宋史》卷四〇一·辛弃疾传",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/SSID-12983445_%E5%AE%8B%E5%8F%B2_%E5%8D%B7388-441.pdf"
+              },
+              {
+                "title": "《两朝纲目备要》卷八·辛弃疾赞开边",
+                "url": "https://wk.100ke.info/zh-hans/兩朝綱目備要/卷08"
+              },
+              {
+                "title": "《建炎以来朝野杂记》相关引文及官历校勘",
+                "url": "https://www.ritsumei.ac.jp/~hagiwara/murakami02.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "id": "zou_tiexian",
+          "name": "邹铁线",
+          "role": "绳结匠",
+          "background": "曾给大舟编缆，拇指伤后改教女儿编小绳。每次有人买新绳，他都拿一段旧绳教人摸出将断的地方。",
+          "routine": "木桩边试结，背风处捻线，傍晚把成卷绳交给船家。",
+          "appearance": "拇指缺节、墨红护腰、三色粗麻绳束",
+          "encounter": "在三段绳里凭磨毛方向找出最常浸水的一段。",
+          "opening_line": "缆断以前会发白。你把它翻过来，指尖比眼睛先知道。",
+          "connections": [
+            "jian_qinglu"
+          ]
+        },
+        {
+          "id": "fan_yuanbo",
+          "name": "樊远泊",
+          "role": "城门外鱼贩",
+          "background": "十年前病后不再独自下水，把自家舟位让给小女婿。现在卖鱼时先压平砧板，不愿把鱼摔死在石阶上。",
+          "routine": "在石阶边看鱼篓，日头升高就把砧板移到墙根阴处。",
+          "appearance": "高窄鼻梁、棕襟配白护手、长细鱼篓",
+          "encounter": "看他用两指挑一尾该放回水里的过小河鱼。",
+          "opening_line": "这条青得太嫩。卖是能卖，明年到哪里再买一条呢？",
+          "connections": [
+            "zou_tiexian"
+          ]
+        },
+        {
+          "id": "pu_xiaoman",
+          "name": "蒲筱满",
+          "role": "等船的篮编学徒",
+          "background": "第一次独自送篮，想给买主看自己编得多齐，装船前却找不到一只扣。她重新编一扣，比头一个更合用。",
+          "routine": "抱篮在两段石阶间走动，船靠岸时把篮分两趟送过去。",
+          "appearance": "双平髻、浅柳色短衫、胸前抱一摞方底浅箩",
+          "encounter": "帮她用新旧两扣各扣一次，选提着稳的那只。",
+          "opening_line": "丢的那只我已经找着了。你试试新的，看值不值得把旧的收起来。",
+          "connections": [
+            "jian_qinglu"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "su_causeway",
+      "label": "苏堤及碑亭小径",
+      "people": [
+        {
+          "id": "ren_qiumu",
+          "name": "任秋木",
+          "role": "堤桥石作",
+          "background": "跟师父学修的是桥侧滴水沟。拖旧石时伤过肩，因此特别留意人多时把待换石放到哪一边。",
+          "routine": "在堤头与桥坡巡看路面，湿天在桥侧等积水退。",
+          "appearance": "左肩低、红褐套领、榔头和短木水准尺",
+          "encounter": "辨桥面三处磨痕，找到担子经过最多的一侧。",
+          "opening_line": "花纹早给人磨掉了。脚在同一处歇久了，石头会记得。",
+          "connections": [
+            "wu_dengqiao"
+          ],
+          "story": "ren_qiumu"
+        },
+        {
+          "id": "wu_dengqiao",
+          "name": "吴登桥",
+          "role": "护柳人",
+          "background": "小时候掉入浅水，被岸柳低枝拦住，捡回一命。现在修剪时总给向水那支多留一段。",
+          "routine": "从堤头循柳荫至桥畔，停看新绑树枝，夕照时回堤岸。",
+          "appearance": "黝黑长脸、宽蓑肩、麻绳卷和柳剪",
+          "encounter": "在两个系绳法里选能给新枝留生长余地的。",
+          "opening_line": "绑得牢，还要让它往外长。明年会粗到这里。",
+          "connections": [
+            "ren_qiumu"
+          ]
+        },
+        {
+          "id": "mo_qingyan",
+          "name": "莫轻砚",
+          "role": "陪父访碑的书塾学生",
+          "background": "父亲眼睛看近处费力，她把看到的残笔用竹枝在沙面描给他听。会读诗，也肯在认不出时留白。",
+          "routine": "沿堤到碑亭后找背光处，等游人散些再回亭边。",
+          "appearance": "少女束高髻、黛青长衫、腕套与薄木写板",
+          "encounter": "在长划与缺笔中指出她漏下的那一段。",
+          "opening_line": "这笔是石面剥了，还是我画轻了？你站偏一点帮我看。",
+          "connections": [
+            "mo_fenglin"
+          ]
+        },
+        {
+          "id": "mo_fenglin",
+          "name": "莫奉林",
+          "role": "塾师",
+          "background": "患眼疾后让女儿代读时，发现她会把不懂的几处记到次日再问。打算书塾也试试这办法。",
+          "routine": "和女儿沿苏堤同行，背光时坐碑亭外听她读。",
+          "appearance": "高瘦白鬓、藤墨手杖、米白披衫和深褐眼纱",
+          "encounter": "让他听两种不同读法，再一起讨论哪处顿句合适。",
+          "opening_line": "你们先都读一遍。我看不清石，耳朵还听得清你们。",
+          "connections": [
+            "mo_qingyan"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "gushan",
+      "label": "孤山",
+      "people": [
+        {
+          "id": "jiangkui",
+          "name": "姜夔",
+          "role": "白石道人、词人与音乐家",
+          "background": "游戏写他从湖上桨声听出两个不同的停顿。",
+          "routine": "傍晚候选从近岸到望桥处，在梅树外侧停听水声。",
+          "appearance": "清瘦长颈、素白长衣、无饰布冠、折得窄的谱纸",
+          "encounter": "听两段长短不同的桨声，把节拍轻轻打给他听。",
+          "opening_line": "划得匀是船家的本事。空出来的一拍，是湖上来的。",
+          "connections": [
+            "sang_zhaomei"
+          ],
+          "historical": {
+            "fact": "字尧章，号白石道人。《白石道人歌曲》写到冬日到孤山寻访林逋遗迹，也有经西泠桥、咏梅的作品。",
+            "window": "采用其作品所见的孤山与西泠活动作为取材。出现年月未锁定，听桨相遇为虚构。",
+            "sources": [
+              {
+                "title": "姜夔《白石道人歌曲·别集》",
+                "url": "https://zh.wikisource.org/zh-hans/白石道人歌曲_(四庫全書本)/別集"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sang_zhaomei",
+          "name": "桑照梅",
+          "role": "梅圃护园人",
+          "background": "祖母教她认梅先看枝皮。园里一棵老梅今年开得少，她更在意有没有人又掰了新枝。",
+          "routine": "从近岸上坡看老梅，再去望桥处收拾被风折断的小枝。",
+          "appearance": "短身齐眉、灰白发带、长绿坎肩与对开剪",
+          "encounter": "从柳、梅的枯枝中找出哪根还留着芽点。",
+          "opening_line": "来年还有花的，你看这儿。手别掰，让芽留在树上。",
+          "connections": [
+            "jiangkui"
+          ]
+        },
+        {
+          "id": "zhu_zhiqiu",
+          "name": "朱知秋",
+          "role": "候船的湖景画工",
+          "background": "从纸铺赊来三张纸，画头两张总舍不得留白。第三张他准备先画水，失败也照样把纸交回去。",
+          "routine": "晨靠船岸观察水色，午前到望桥处试远近构图。",
+          "appearance": "乱卷双鬓、短褐外罩、宽圆画筒",
+          "encounter": "在两张草图中找留水更多的一张，和现有题梅画页相呼应。",
+          "opening_line": "画少了还想添的时候，能不能先等一会儿？我前两张就没有等。",
+          "connections": [
+            "song_zhishu"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "huagang",
+      "label": "花港观鱼",
+      "people": [
+        {
+          "id": "zhangzi",
+          "name": "张镃",
+          "role": "约斋、南湖园主与诗人",
+          "background": "游戏写他把园中布置的习惯带到一次访友观鱼。",
+          "routine": "拟在嘉泰年间某日经月门访友，沿枫径至池廊短停。",
+          "appearance": "眉尾上扬、墨蓝长袍、鹤纹窄扇与朱带",
+          "encounter": "两种空座朝向各试片刻，比较能看见的是鱼、倒影还是来客。",
+          "opening_line": "若怕人声惊鱼，把人请到哪一边坐？我想听听你怎么挑。",
+          "connections": [
+            "li_liuhong"
+          ],
+          "historical": {
+            "fact": "字功甫，号约斋，家族徙居临安，著有《南湖集》。四库提要引《武林旧事》等记载其筑南湖园。",
+            "window": "以嘉泰年间为候选。花港小游、访友、摆凳与对白为虚构。",
+            "sources": [
+              {
+                "title": "张镃《南湖集》四库全书提要及本文",
+                "url": "https://zh.wikisource.org/zh-hans/南湖集_(張鎡,_四庫全書本)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "li_liuhong",
+          "name": "栗留红",
+          "role": "池苑值守",
+          "background": "年轻时在湖边采菱，将原先透竹篓鱼的手艺用来疏挑水草。近来水里浮叶多，她在挑漏网的枝。",
+          "routine": "月门开园，沿枫径清叶，池边随光影调整坐凳。",
+          "appearance": "发髻高、绯红领衫、长网柄和白布护指",
+          "encounter": "沿着水流捞帘前一片浮叶，观察能不能避开鱼群。",
+          "opening_line": "水推叶，你慢慢等它。篓一急，鱼倒先让你赶散了。",
+          "connections": [
+            "zhangzi",
+            "bai_xiaodou"
+          ]
+        },
+        {
+          "id": "bai_xiaodou",
+          "name": "白小豆",
+          "role": "来取碎叶的牧鹅少年",
+          "background": "邻家的章姐姐在城里担菜，他领两只鹅在院后。每晚先管会咬人的那只，才给胆小的另一只倒水。",
+          "routine": "在侧径与池外墙等候，提两小篮碎叶回院后。",
+          "appearance": "平短刘海、灰青短裤、叶兜和鹤脚形木哨",
+          "encounter": "把一堆叶分成两份，让两只鹅都吃得上。",
+          "opening_line": "别转身，那只灰的最会装作没看见你。",
+          "connections": [
+            "zhang_xiaowei",
+            "li_liuhong"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "hupao",
+      "label": "虎跑",
+      "people": [
+        {
+          "id": "yuan_jian",
+          "name": "圆简",
+          "role": "寺中汲泉僧",
+          "background": "起初打扫经幢时不敢询问残字，住持反问他回去有没有看水。现在他留意每一旬泉流的微小变化。",
+          "routine": "山门扫径，林间看经幢，沿泉亭往返扶低处的水盏。",
+          "appearance": "头圆素灰衣、绿褐草履、竹刮和木汲桶",
+          "encounter": "结合现有通槽与承滴交互，听他分辨何时该清叶。",
+          "opening_line": "过来先听一会儿。水若换了声，才回头找是哪片叶挡住了。",
+          "connections": [
+            "tian_yigu"
+          ]
+        },
+        {
+          "id": "tian_yigu",
+          "name": "田一姑",
+          "role": "卖草绳鞋垫的山居妇",
+          "background": "忙季从早走到晚，曾被湿草鞋磨破脚。做出更厚的垫后先拿给赶山路的挑夫试。",
+          "routine": "山门外纳垫，午后绕泉亭东径送水，雨时从石阶檐下折回。",
+          "appearance": "微跛、羊角木簪、姜黄粗褂、半圆鞋垫束",
+          "encounter": "从捻紧和略松两片中挑雨天不容易打滑的一片。",
+          "opening_line": "鞋垫厚还得软。磨半个坡就知道，比坐家里猜强。",
+          "connections": [
+            "yuan_jian"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "jiuxi",
+      "label": "九溪烟树",
+      "people": [
+        {
+          "id": "zhu_shanlan",
+          "name": "祝山岚",
+          "role": "茶坡领采人",
+          "background": "母亲教她摘叶时留芽。如今带来帮忙的侄女急着把筐摘满，她改为先各摘一小把比香。",
+          "routine": "从茶坡巡到林桥，歇晌在碧潭外洗手，避开最窄的溪岸。",
+          "appearance": "眉长眼细、高髻扎青布、月白短褙、浅青小茶筐",
+          "encounter": "从两把新叶里闻出哪把混进了老叶。",
+          "opening_line": "一筐看着是满了，你闻闻，是不是少了点我们要的香？",
+          "connections": [
+            "fang_duxi"
+          ]
+        },
+        {
+          "id": "fang_duxi",
+          "name": "方渡溪",
+          "role": "溪桥养护人",
+          "background": "冬水涨大时丢过一块踏石，他找回石头后在手杖刻下一道水线，以便比较下一回。",
+          "routine": "沿潭岸看水线，绕桥检查桥脚，在浅滩外收过水的短杖。",
+          "appearance": "一眉高一眉低、泥蓝高绑腿、有刻痕的黑木杖",
+          "encounter": "用已有放枫叶互动比潭边与浅流，再和他对手杖的水线。",
+          "opening_line": "去年我把线刻在这里。今年这几场雨，离线还差一指。",
+          "connections": [
+            "zhu_shanlan"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "chaotian",
+      "label": "朝天门 · 鼓楼",
+      "people": [
+        {
+          "id": "shao_gengzhi",
+          "name": "邵更直",
+          "role": "鼓楼补鼓匠",
+          "background": "父亲教他补破鼓，不许换掉还能用的木圈。他至今留着一面被自己补坏的小鼓。",
+          "routine": "午前在楼脚试鼓皮，雨后去找柳时均对更声。",
+          "appearance": "左耳塞棉、暗红短袄、弯骨针",
+          "encounter": "听两声回响，替他找出松动的压边。",
+          "opening_line": "鼓面绷得太紧，隔一条街就只剩响，听不出几更。",
+          "connections": [
+            "liu_shijun"
+          ],
+          "story": "shao_gengzhi"
+        },
+        {
+          "id": "lv_yingchuan",
+          "name": "吕映川",
+          "role": "盐桥河摆渡人",
+          "background": "守了十年短渡，能背过河的熟客，却很少进隔河的宫苑街。",
+          "routine": "早晚撑短渡，水涨便移到高阶读渡牌。",
+          "appearance": "靛布头裹、细竹篙、裤脚一边长",
+          "encounter": "把两个落脚点同水尺对上，免得晚归的人踏进水里。",
+          "opening_line": "船能到，人的脚未必够得到。",
+          "connections": [
+            "cui_yanzhang"
+          ],
+          "story": "lv_yingchuan"
+        },
+        {
+          "id": "zhao_cuijin",
+          "name": "赵寸金",
+          "role": "铜秤验记人",
+          "background": "在母亲的油铺练会估重，后来专给御街的小铺校秤。她把错过的秤星描在门板背面。",
+          "routine": "辰时在鼓楼夹巷试秤，午后沿御街查小秤。",
+          "appearance": "浓眉、窄袖绛衫、铜秤匣",
+          "encounter": "用同一枚砝码测两头，指出哪一次是手托住了盘。",
+          "opening_line": "秤星再亮，手伸在盘底下也没用。",
+          "connections": [
+            "zhou_yansheng"
+          ]
+        },
+        {
+          "id": "wen_zhaoyan",
+          "name": "闻照檐",
+          "role": "避雨摊棚匠",
+          "background": "小时随父亲到处搭棚，记得暴雨中有人给过他们半幅油布。如今做下掀角让低处也能走。",
+          "routine": "早上量楼脚滴线，下雨前替邻摊收好布角。",
+          "appearance": "矮壮、皂色卷袖、肩搭折竹杆",
+          "encounter": "把两边绳头换位，让雨水离摊客的鞋远一点。",
+          "opening_line": "卖伞的檐下也会漏，这是我要先修的。",
+          "connections": [
+            "shao_gengzhi"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "imperial_temple",
+      "label": "南宋太庙一带",
+      "people": [
+        {
+          "id": "wei_huizhen",
+          "name": "魏回真",
+          "role": "礼册誊手",
+          "background": "从替祖母记忌日学会写小字，能读褪色墨记。她最怕端正的字替错事做证。",
+          "routine": "上午核领用册，午后去坊巷比对旧借单。",
+          "appearance": "细眼、淡灰褙子、手背墨痣",
+          "encounter": "把重了一笔的数目同木牌上三道刻痕对读。",
+          "opening_line": "纸容易重抄，人却可能为那一笔多跑十里。",
+          "connections": [
+            "han_zhaobi"
+          ],
+          "story": "wei_huizhen"
+        },
+        {
+          "id": "wen_susong",
+          "name": "温素松",
+          "role": "坊巷竹席编工",
+          "background": "祖母教他编一边粗一边细的席，让老人扶着好起来。如今附近人都拿坏席找他。",
+          "routine": "巳时晒竹篾，午后把补好的席送到门边。",
+          "appearance": "高瘦、青灰围裙、耳后夹竹篾",
+          "encounter": "摸两段席边，替他选出可以给旧席补上的一段。",
+          "opening_line": "新篾很好看，扎衣角也扎得最厉害。",
+          "connections": [
+            "wei_huizhen"
+          ]
+        },
+        {
+          "id": "ji_fengzi",
+          "name": "季奉梓",
+          "role": "木匣合页匠",
+          "background": "从母亲学做药匣骨架，转做供礼器的空匣后，仍习惯在匣内留两处手指位。",
+          "routine": "晨起在巷口领旧匣，未时去榫案试合。",
+          "appearance": "弓背、朱色护指、小扁锤",
+          "encounter": "判断匣盖是木头受潮还是合页松了。",
+          "opening_line": "壳子值几个钱？别叫开匣的人抬不动就好。",
+          "connections": [
+            "wei_huizhen"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "hening",
+      "label": "和宁门外 · 凤凰山大内",
+      "people": [
+        {
+          "id": "qiu_tingzhao",
+          "name": "邱听照",
+          "role": "宫墙外巡灯人",
+          "background": "哥哥当年在山脚摔过一跤，他随后认了三条路，每条都能闭眼数完石阶。",
+          "routine": "酉前上墙外坡看灯笼罩，天暗折回井街。",
+          "appearance": "细长身形、青弁、腰悬三角灯",
+          "encounter": "从两盏灯之间判断哪一级石沿没有照到。",
+          "opening_line": "先看脚下。灯光够亮，也照不到最下头那一级。",
+          "connections": [
+            "shao_gengzhi"
+          ]
+        },
+        {
+          "id": "nie_yujie",
+          "name": "聂余阶",
+          "role": "山脚石级修匠",
+          "background": "少年搬过最沉的阶石，如今靠手掌分辨哪些石级会在雨后松动。",
+          "routine": "辰时扫下级泥沙，午后从坡顶逐级敲石。",
+          "appearance": "脸阔、石青围腰、双短铁凿",
+          "encounter": "用木楔垫住松石，再走一遍听它是否仍响。",
+          "opening_line": "给脚抬不起的人修，才知道哪里算陡。",
+          "connections": [
+            "ren_qiumu"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "deshou",
+      "label": "德寿宫外 · 盐桥河",
+      "people": [
+        {
+          "id": "han_zhaobi",
+          "name": "韩照壁",
+          "role": "园墙滴水匠",
+          "background": "师父只教他修漂亮的瓦当，他先替墙外小户看漏雨，才发现水从来记不住墙是谁的。",
+          "routine": "在河东查墙脚水痕，午后向对岸摆渡人问当日水位。",
+          "appearance": "红褐皂袍、眼角白疤、燕尾墨斗",
+          "encounter": "沿一处干墙追雨路，找出积水其实从哪一边过来。",
+          "opening_line": "墙里那滴水住不住得下，得问墙外收没收伞。",
+          "connections": [
+            "lv_yingchuan"
+          ],
+          "story": "han_zhaobi"
+        },
+        {
+          "id": "lu_suyan",
+          "name": "鲁素盐",
+          "role": "河东淘釉师",
+          "background": "从渔家嫁到河东，做釉失败的坯都留下来给小孩当水尺。",
+          "routine": "晴天在窑棚外淘料，阴天到渡口收试片。",
+          "appearance": "银簪横插、灰蓝围衣、赭白釉斑",
+          "encounter": "从三块试片中找出被盐霜弄白的一片。",
+          "opening_line": "烧出来的白在里头，挂上去的白一抹在手上。",
+          "connections": [
+            "lu_qinghe"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "fengshan_gate",
+      "label": "凤山水门",
+      "people": [
+        {
+          "id": "cui_yanzhang",
+          "name": "崔砚丈",
+          "role": "水门锁链工",
+          "background": "当年给开合迟了的水门背过责，从此每次交班都把水线与绳缆分开记。",
+          "routine": "退水后到水门下量链余，酉前将量尺带回岸棚。",
+          "appearance": "宽鼻、靛黑厚褐、挂蜡木尺",
+          "encounter": "对水纹和链节两份记号，找到哪一段在空拉。",
+          "opening_line": "锁链不会说谎，记锁链的人倒会怕。",
+          "connections": [
+            "lv_yingchuan"
+          ],
+          "story": "cui_yanzhang"
+        },
+        {
+          "id": "niu_jinzhou",
+          "name": "牛近舟",
+          "role": "水门缆桩木匠",
+          "background": "祖父留给他一堆不够长的硬木，他靠把木节转向做成了二十根小桩。",
+          "routine": "午前对榫磨桩，退潮后换掉岸边一根烂桩。",
+          "appearance": "壮实、灰鬓、松褐皮护膝",
+          "encounter": "挑一根木头让硬节朝外，试试绳结会不会滑。",
+          "opening_line": "一直看的地方没有坏，脚底下那截呢？",
+          "connections": [
+            "cui_yanzhang"
+          ]
+        },
+        {
+          "id": "chou_lanpu",
+          "name": "仇兰蒲",
+          "role": "芦席渡口贩",
+          "background": "家口都在江岸边，懂得用铺垫过的芦席让湿脚不滑。",
+          "routine": "晨间背席进水门，傍晚回江堤收没晒干的席。",
+          "appearance": "长眼浅绿披肩、束两卷窄席",
+          "encounter": "比两面芦席，留粗面给坐着脱鞋的人。",
+          "opening_line": "用脚踩一踩，粗面才肯咬住湿鞋底。",
+          "connections": [
+            "gao_anpu"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "qingbo_gate",
+      "label": "清波门",
+      "people": [
+        {
+          "id": "qin_jiyun",
+          "name": "秦霁云",
+          "role": "沿湖递帖女",
+          "background": "从家塾的识字游戏练到能背三条水巷的门号，经常口述给忘带帖的客人。",
+          "routine": "午前在城门收急帖，暮前贴湖岸送最后一封。",
+          "appearance": "高髻垂短绦、豆青斜襟、方纸袋",
+          "encounter": "按纸角红痕，把两封同姓的人家分开。",
+          "opening_line": "同姓的有三户，门口都种柳也只是巧。",
+          "connections": [
+            "song_zhishu"
+          ]
+        },
+        {
+          "id": "wu_liansheng",
+          "name": "伍莲生",
+          "role": "湖边柴扉闩匠",
+          "background": "儿时怕闩后的铁响，做匠人后专给小户削无响的木闩。",
+          "routine": "晨起靠门洞校闩，午后带木样去两户量门框。",
+          "appearance": "嘴窄、月白汗巾、怀里两段方木",
+          "encounter": "听木闩擦过门孔的声音，找出哪一边该留缝。",
+          "opening_line": "半夜回来的人不怕门难开，怕惊醒屋里的病人。",
+          "connections": [
+            "nie_yujie"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "duanqiao_bridge",
+      "label": "断桥",
+      "people": [
+        {
+          "id": "yao_diqing",
+          "name": "姚荻青",
+          "role": "北岸编柳人",
+          "background": "姐姐在孤山下收晒过的柳条，她在北岸编浅篮。每年落叶后两人都沿白堤走一趟，把下水就散的旧篮带回去重编。",
+          "routine": "清早在堤岸试篮，晌午过白堤取姐姐晒好的柳。",
+          "appearance": "鹅黄衣、肩挂浅柳篮、手腕缠细枝",
+          "encounter": "和她分辨泡软的旧柳与晒裂的旧柳，试修一只浅篮。",
+          "opening_line": "从桥上看，白堤的柳子挨在一处。走近就知道，每棵树中间还留着湖。",
+          "connections": [
+            "ren_qiumu",
+            "sang_zhaomei"
+          ],
+          "story": "yao_diqing"
+        }
+      ]
+    },
+    {
+      "place": "yanggong_dike",
+      "label": "杨公堤",
+      "people": [
+        {
+          "id": "gao_anpu",
+          "name": "高岸蒲",
+          "role": "湖西编芦人",
+          "background": "小时跟父亲割芦，长大把每一截芦杆按受风处与背风处收开。她以为父亲留的那捆粗苇有别的用处。",
+          "routine": "辰时往南石阶晒芦，午后绕亭看水。",
+          "appearance": "瘦高、红褐头巾、腰挂一束细芦",
+          "encounter": "比较水纹与芦尖，再定哪处可晒新苇。",
+          "opening_line": "先看芦梢。水面两处都在动，总有一处是回来的。",
+          "connections": [
+            "shen_qinghua"
+          ],
+          "story": "gao_anpu"
+        }
+      ]
+    },
+    {
+      "place": "guozhuang_garden",
+      "label": "郭庄 · 临湖小园",
+      "people": [
+        {
+          "id": "shen_qinghua",
+          "name": "沈晴画",
+          "role": "临湖园理窗人",
+          "background": "早年记得祖母总坐在月门前看水，园墙修好后却再也看不见从前那道湖面。",
+          "routine": "早上开临池窗，午后来回擦拭月门和方窗。",
+          "appearance": "束袖墨绿衫、发边铜簪、白布窗擦",
+          "encounter": "先分别望过两扇窗，再从池边选哪幅湖色带走。",
+          "opening_line": "同一片水，站在不同的窗前，连你想等的人都不一样。",
+          "connections": [
+            "gao_anpu"
+          ],
+          "story": "shen_qinghua"
+        }
+      ]
+    },
+    {
+      "place": "lotus_yard",
+      "label": "曲院风荷",
+      "people": [
+        {
+          "id": "sui_pingye",
+          "name": "隋平叶",
+          "role": "荷塘看埂人",
+          "background": "青少年时被荷叶遮住视线踩坏新埂，从此在叶下插低低的细竹给人辨路。",
+          "routine": "清早绕塘检查埂竹，午后替经过的荷舟清出一尺道。",
+          "appearance": "短斗笠、灰绿臂套、竹尖束",
+          "encounter": "沿水草间隙找埂，扶起被雨打歪的记号。",
+          "opening_line": "路在叶子下边，花只管开。",
+          "connections": [
+            "li_liuhong"
+          ]
+        },
+        {
+          "id": "du_qingbei",
+          "name": "杜清杯",
+          "role": "曲院洗瓮人",
+          "background": "祖母做曲，教她一掀瓮盖先找霉味。她后来替近湖各家保管停用的瓮。",
+          "routine": "早晨在背水处倒置空瓮，晴时换一排晒口。",
+          "appearance": "宽袖靛蓝衣、竹瓮盖、腰系粗匙",
+          "encounter": "听瓮身轻响，找出该送去补缝的那只。",
+          "opening_line": "敲瓮像叩门，敲太重它就不应了。",
+          "connections": [
+            "qi_wansheng"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "autumn_moon",
+      "label": "平湖秋月",
+      "people": [
+        {
+          "id": "yan_beiwen",
+          "name": "严背文",
+          "role": "湖边校书人",
+          "background": "在山阴念书时总把作者的字读成自己的。后来专找书坊借同卷三本，校完再在末页记来源。",
+          "routine": "日间靠窗读本，入夜把纸稿送回官巷口。",
+          "appearance": "黑布帽侧塌、苍白面色、三色书签",
+          "encounter": "校两句湖题，翻到背页找谁先把字写错。",
+          "opening_line": "看看背面。页上没写的人，有时还在纸上。",
+          "connections": [
+            "yu_xiuhe"
+          ]
+        },
+        {
+          "id": "yao_shuiti",
+          "name": "姚水题",
+          "role": "湖边代题签人",
+          "background": "沿白堤卖过扇子，发现有人不敢问纸价，改在柜角用不同扇形贴价。",
+          "routine": "午后在岸边磨墨，入夜把字小的题签移到近灯处。",
+          "appearance": "柳青小幅头巾、乌木笔挂、右袖挽起",
+          "encounter": "替一位客人选适合留白的位置，试题两种字。",
+          "opening_line": "这张签写给坐着看的人，字得向他那边站。",
+          "connections": [
+            "yao_diqing"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "three_pools",
+      "label": "三潭印月",
+      "people": [
+        {
+          "id": "pei_zhaosui",
+          "name": "裴照穗",
+          "role": "湖上检灯学徒",
+          "background": "长辈教她看隔水灯火便能知道船身在摇，后来她做的灯能搁住杯口一圈风。",
+          "routine": "酉时试灯，灭灯后数响水辨船回了哪一岸。",
+          "appearance": "棕红窄袄、发绳系穗、小灯罩",
+          "encounter": "对照两盏倒影，分清灯灭了还是正被浪遮住。",
+          "opening_line": "火没灭。只在水里摔了一跤。",
+          "connections": [
+            "jian_qinglu"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "ruan_islet",
+      "label": "阮墩环碧",
+      "people": [
+        {
+          "id": "qiu_lianwu",
+          "name": "邱莲雾",
+          "role": "湖中护洲人",
+          "background": "来这一带收水草前做过织网，知道出水过急会把刚扎根的岸草带走。",
+          "routine": "天亮用长柄捞水草，风起前移舟到洲背。",
+          "appearance": "小圆帽、紫褐蓑衣、双柄竹耙",
+          "encounter": "分辨水草堆在哪一边会挡住窄水口。",
+          "opening_line": "水从细处挤出去，那排草就保不住。",
+          "connections": [
+            "sui_pingye"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "lake_pavilion",
+      "label": "湖心亭",
+      "people": [
+        {
+          "id": "lv_tingzhou",
+          "name": "吕停舟",
+          "role": "湖心歇桨人",
+          "background": "小船多排在他身后，他留两处桩给撑不到岸的新人。喜欢记游人下船时数了几步。",
+          "routine": "在亭脚绕绳，斜阳时帮最后一条船松缆。",
+          "appearance": "墨青短褐、眉须相连、红绳结",
+          "encounter": "辨短桩和长桩在水涨时各能缚住哪条船。",
+          "opening_line": "先把松绳交到脚稳的人手里。",
+          "connections": [
+            "jian_qinglu"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "leifeng",
+      "label": "雷峰夕照",
+      "people": [
+        {
+          "id": "shen_guiya",
+          "name": "沈归鸦",
+          "role": "山脚望火人",
+          "background": "父亲归船靠山顶的光辨夕照，他小时候却总把鸦群当成要变天。后来练会兼看光与风。",
+          "routine": "申后在石径记塔影，昏暗时回来给望火牌上油。",
+          "appearance": "赭白长袖、掌心黑斑、细木光板",
+          "encounter": "比塔影和云影哪一道是从湖面移过去的。",
+          "opening_line": "你数完三声鸦叫，那条光往哪边去了？",
+          "connections": [
+            "zhu_zhiqiu"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "nanping_bell",
+      "label": "南屏晚钟",
+      "people": [
+        {
+          "id": "jing_zhou",
+          "name": "净舟",
+          "role": "钟院执事僧",
+          "background": "少年耳疾，先看铜铃影再学按绳长听钟。如今给来借住的行脚人留一处背风板床。",
+          "routine": "午后擦钟槌，黄昏在坡转角听尾声。",
+          "appearance": "灰缁衣、左手厚茧、不佩饰",
+          "encounter": "在墙内外各停一息，找出钟声拖到哪里才散。",
+          "opening_line": "山替钟留了一息，等没了再走。",
+          "connections": [
+            "yuan_jian"
+          ]
+        },
+        {
+          "id": "shao_shengniang",
+          "name": "邵声娘",
+          "role": "坡脚修木屐人",
+          "background": "自小脚疾，木底总由兄长削得一半厚一半薄。她学会后把旧木屐拆成足样给人挑。",
+          "routine": "午前在坡脚设板凳，日落随钟声收下响得不匀的木屐。",
+          "appearance": "麻白上褐、肩挂一串小鞋样、步伐一高一低",
+          "encounter": "听两步木屐，辨哪块横梁该重新楔紧。",
+          "opening_line": "有声不怕，我得知道哪一步打偏。",
+          "connections": [
+            "shao_gengzhi"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "wansong",
+      "label": "万松书院一带",
+      "people": [
+        {
+          "id": "yan_songke",
+          "name": "颜松课",
+          "role": "万松岭授读人",
+          "background": "借住岭上曾和学生一道抬过水，因此把抬水和读书同记在学簿里。",
+          "routine": "晨课先在松下识字，日暮给走山路的孩子送去习纸。",
+          "appearance": "眉重、素面绛衫、手提榆木学簿",
+          "encounter": "比较两张练习纸落笔前后，看是谁替谁抄了一笔。",
+          "opening_line": "抄对一个字，有时该问原来想写哪个。",
+          "connections": [
+            "mo_fenglin"
+          ]
+        },
+        {
+          "id": "zhou_mingxi",
+          "name": "周命溪",
+          "role": "送纸的塾生",
+          "background": "家里轮到他到井边取水时便赶不上头堂，先生准他背一段书来换下一页纸。",
+          "routine": "辰时走岭脊送纸，午间回院角晒草鞋。",
+          "appearance": "身窄、衣摆墨点、斜背方包",
+          "encounter": "从松针界的脚印找漏送的一户，而后走一遍。",
+          "opening_line": "先生让我亲手把纸交给那户。送完我还赶得上末堂。",
+          "connections": [
+            "yan_songke"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "wushan",
+      "label": "吴山天风",
+      "people": [
+        {
+          "id": "you_qiwen",
+          "name": "游栖闻",
+          "role": "山头辨风的风筝匠",
+          "background": "摆过桥东纸鹞摊，常有人捧断线回来。他在山头试短线，让手小的孩子也能放。",
+          "routine": "上午系线试风，午后沿城坡收卡树的短线。",
+          "appearance": "尖下巴、半袖绀衫、竹制线轴",
+          "encounter": "望两面旗找长风，再拢线收回纸鹞。",
+          "opening_line": "风走得比你快，线松慢一步就追不上了。",
+          "connections": [
+            "shen_zhitang"
+          ]
+        },
+        {
+          "id": "e_qiguai",
+          "name": "鄂七拐",
+          "role": "吴山挑水人",
+          "background": "坡道石滑时曾摔碎全家唯一的罐，如今给新挑夫示范怎样转最后一个急弯。",
+          "routine": "辰时从泉边出发，午前到城坡分水。",
+          "appearance": "高壮、灰白头裹、扁担上有七道刻槽",
+          "encounter": "学他在弯内侧放低水桶，再走到转角看水面。",
+          "opening_line": "走外圈省一点力，摔下去要多走二里。",
+          "connections": [
+            "kong_eryue"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "lingyin",
+      "label": "灵隐一带",
+      "people": [
+        {
+          "id": "yi_wuwang",
+          "name": "易无往",
+          "role": "山门修伞人",
+          "background": "年轻时撑伞走山路，被落枝连伞带人掀倒，此后常给伞骨做可拆的接头。",
+          "routine": "晨开石阶摊，雨大到山门背坡修湿伞。",
+          "appearance": "深黑短披肩、灰须、七根散竹骨",
+          "encounter": "辨哪根伞骨适合换进常折的一节。",
+          "opening_line": "撑开看骨，收拢看人肯不肯背它走。",
+          "connections": [
+            "wen_zhaoyan"
+          ]
+        },
+        {
+          "id": "zong_qingfang",
+          "name": "宗清舫",
+          "role": "进山领路人",
+          "background": "出身西湖船户，他从水边改走山径，每逢雨大便带人绕开旧泥阶。",
+          "routine": "巳前在山门等人，回程去水亭问山下路况。",
+          "appearance": "黄色小风帽、斜布包、长竹杖",
+          "encounter": "认出哪一处苔色说明午后容易走滑。",
+          "opening_line": "脚道没长青苔的那段，正是人都不敢踩的。",
+          "connections": [
+            "nie_yujie"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "feilai",
+      "label": "飞来峰",
+      "people": [
+        {
+          "id": "shu_yuanyin",
+          "name": "舒圆印",
+          "role": "石窟前扫径人",
+          "background": "父亲常抹掉石面乱刻的红蜡。她如今留可搬的试拓石给人摸纹。",
+          "routine": "早上扫岩脚碎叶，日午去山门替换试拓石。",
+          "appearance": "绛青束袖、雨痕斗笠、纸包小刷",
+          "encounter": "从石纹和乱涂里认出纸该贴在哪一面。",
+          "opening_line": "想试手就用这块。山上的风雨已经够忙了。",
+          "connections": [
+            "yi_wuwang"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "longjing",
+      "label": "龙井村",
+      "people": [
+        {
+          "id": "fu_yinfen",
+          "name": "傅饮分",
+          "role": "龙井辨水人",
+          "background": "母亲用同一铫水煎两味草药教她辨水温。她把法子移到茶上，每回只留一盏比较。",
+          "routine": "上午守井，午后到茶槽记火候。",
+          "appearance": "圆额、深绿褙子、窄口双盏",
+          "encounter": "将井水和放凉一刻的水分盏试茶。",
+          "opening_line": "先别说香。入口哪一盏让你想停一息？",
+          "connections": [
+            "zhu_shanlan"
+          ]
+        },
+        {
+          "id": "tang_qingyan",
+          "name": "唐青筵",
+          "role": "茶籝赶脚人",
+          "background": "第一年被催着快走，茶芽闷坏了半篮。现在宁多走一趟，也给每篮留缝。",
+          "routine": "辰时在茶坡借籝，午后沿背坡送到摊晒棚。",
+          "appearance": "褐衣短襟、双肩宽带、扁茶籝",
+          "encounter": "把新芽分装，不压住晒篱上还软的一批。",
+          "opening_line": "人急能歇，叶子闷坏只好丢了。",
+          "connections": [
+            "fu_yinfen"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "yunqi",
+      "label": "云栖竹径",
+      "people": [
+        {
+          "id": "shi_menghuang",
+          "name": "施梦篁",
+          "role": "竹径疏枝匠",
+          "background": "少年照料过行动不便的父亲，如今遇弯枝不先砍，先看有没有人扶着过坡。",
+          "routine": "卯后听风选枝，午后给竹栏补一截扶手。",
+          "appearance": "淡棕斗笠、青袖套、薄竹锯",
+          "encounter": "把两根弯竹拿来试扶，找出会碰头的一根。",
+          "opening_line": "这里有人借它上下坡。疏一点，就留一点。",
+          "connections": [
+            "fang_duxi"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "osmanthus",
+      "label": "满陇桂雨",
+      "people": [
+        {
+          "id": "zhu_guizi",
+          "name": "祝桂子",
+          "role": "山坳拾桂女",
+          "background": "小时帮母亲捣桂末，总把落花同新枝一锅研。现在替客人留两包不同香气。",
+          "routine": "晨间收落花，起风后从篱间撤去空布。",
+          "appearance": "黄绿头巾、短布袋、指尖桂粉",
+          "encounter": "分开两包沾水与只带露的桂花。",
+          "opening_line": "这包先拿远，湿的香一下就把别的盖住。",
+          "connections": [
+            "zhu_shanlan"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "meijiawu",
+      "label": "梅家坞",
+      "people": [
+        {
+          "id": "hao_qingbi",
+          "name": "郝青篦",
+          "role": "焙棚看火人",
+          "background": "跟叔父守过冬夜火塘，知道炭眼一塌就坏了一整坪茶。最讨厌别人只看火色不闻烟。",
+          "routine": "上午理炭，试焙时去棚外背风处站片刻辨烟。",
+          "appearance": "短发、褐布护脸、扁青篦",
+          "encounter": "辨烟往哪一面走，再决定哪层筛该撤。",
+          "opening_line": "鼻子里先闻到焦，手就得慢下来。",
+          "connections": [
+            "tang_qingyan"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "yue_tomb",
+      "label": "岳墓一带",
+      "people": [
+        {
+          "id": "pei_yanqi",
+          "name": "裴延契",
+          "role": "山麓碑拓装匣人",
+          "background": "在外埠见过拓片被雨毁，从此给带拓的行人多留一角不封，让纸能慢慢透干。",
+          "routine": "辰时晾旧纸，未时在栖霞岭脚裹拓片。",
+          "appearance": "黑衣束下摆、牛皮纸筒、铜扣",
+          "encounter": "把干片与半湿片分包，给后者留出一线气。",
+          "opening_line": "归去的路长，封牢容易，活纸难。",
+          "connections": [
+            "yan_beiwen"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "beishan",
+      "label": "北山湖岸",
+      "people": [
+        {
+          "id": "luo_wuyin",
+          "name": "罗无隐",
+          "role": "湖岸夜栏绳工",
+          "background": "年少沿岸送夜灯，知道有人靠水边手摸旧绳行路，便把接头藏到另一侧。",
+          "routine": "午前沿岸换磨损的绳，暮时把手摸过一遍。",
+          "appearance": "方脸、暗紫罩衫、掌有绳皮",
+          "encounter": "找一个转角试绳结会不会绊住手指。",
+          "opening_line": "白天看着齐整的结，夜里勒手是另一回事。",
+          "connections": [
+            "zou_tiexian"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "qian_shrine",
+      "label": "钱王祠一带",
+      "people": [
+        {
+          "id": "tang_haili",
+          "name": "唐海砺",
+          "role": "岸边识潮砖匠",
+          "background": "家中几代替临水的屋换砖。他在裁砖时留窄槽，让泥线干后也能读出来。",
+          "routine": "午前刷旧砖的沙，退水后去找前日潮印。",
+          "appearance": "宽颧、灰白短褐、铁铲厚重",
+          "encounter": "比较砖缝的两道纹，找准昨天的高水线。",
+          "opening_line": "水落了就看砖，别抬头只看水。",
+          "connections": [
+            "han_zhaobi"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "liuhe",
+      "label": "六和塔下",
+      "people": [
+        {
+          "id": "qi_zhusheng",
+          "name": "戚逐声",
+          "role": "江岸传汛哨手",
+          "background": "年轻时把远舟的梆子听成催岸的汛哨，后来每回都先等山崖回声折过来。",
+          "routine": "水急时登塔下坡听哨，把汛讯传到干石一侧。",
+          "appearance": "草青短披、口袋三孔哨、裤脚扎紧",
+          "encounter": "在岸弯听同一哨声两次，分清哪声才是回响。",
+          "opening_line": "再等一声。远舟会停，石壁不会。",
+          "connections": [
+            "cui_yanzhang"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "gem_hill",
+      "label": "宝石山",
+      "people": [
+        {
+          "id": "zhong_zaoxia",
+          "name": "钟早霞",
+          "role": "山脊送灯人",
+          "background": "从前挑药到山脚时见过夜路人领错村子，从此在石壁背风面留小灯。",
+          "routine": "申末沿脊试灯，黄昏下到石栏确认山下看得见。",
+          "appearance": "短绿罩衣、矮藤灯、背一脚补布",
+          "encounter": "找一个风口做遮挡，再退两层台阶核看灯点。",
+          "opening_line": "光照自己脚下容易，照到别人的路还得走两步。",
+          "connections": [
+            "qiu_tingzhao"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "long_bridge",
+      "label": "长桥",
+      "people": [
+        {
+          "id": "jiang_xiaozao",
+          "name": "蒋晓藻",
+          "role": "长桥水口看护人",
+          "background": "学数鱼时发现草影会从桥洞两侧折回来，他用两道刻纹分别标死水和活水。",
+          "routine": "晨雾未散前巡桥口，午后拉走卡在石缝的枯枝。",
+          "appearance": "茶色粗衫、宽阔额、肩挑弯枝钩",
+          "encounter": "给两段水各放一根叶柄，看哪段把叶柄带出桥洞。",
+          "opening_line": "等叶走完。转一圈叫它自己选去处。",
+          "connections": [
+            "li_liuhong"
+          ]
+        }
+      ]
+    },
+    {
+      "place": "liangzhu",
+      "label": "良渚古城遗址 · 北郊",
+      "people": [
+        {
+          "id": "lu_qinghe",
+          "name": "陆青禾",
+          "role": "北郊陶工",
+          "background": "家里做船上存米的陶罐。他按土坛上偶见的器形做了一件仿琮，希望来客摸到泥的重量。",
+          "routine": "日上时在棚前理坯，午后沿水泽岸找颜色不同的泥。",
+          "appearance": "米白长袖、指甲有红土、藤坯筐",
+          "encounter": "在棚前看仿琮的侧面和孔口，辨出外方内圆。",
+          "opening_line": "别只看角上的轮廓。拿它对着天光，孔才看得清。",
+          "connections": [
+            "dao_sheng",
+            "lu_suyan"
+          ],
+          "story": "lu_qinghe"
+        },
+        {
+          "id": "dao_sheng",
+          "name": "稻生",
+          "role": "史前梦境中的泽边种稻人",
+          "background": "在低处种稻，年轻时跟亲近的人抢过一回涨水。现在会看浮稻叶辨哪道水先急。",
+          "routine": "梦中沿田埂由棚前走到弯口，再在涨水处停一停。",
+          "appearance": "枯绿短衣、缚腿布、臂夹稻束",
+          "encounter": "随稻生察水口，在护堤和先抬稻篮之间作决定。",
+          "opening_line": "你帮我看住水。若这头快了，我就先放手。",
+          "connections": [
+            "lu_qinghe"
+          ],
+          "story": "dao_sheng"
+        },
+        {
+          "id": "tu_shuhui",
+          "name": "涂疏灰",
+          "role": "北郊筛土工",
+          "background": "拿水泽的杂土烧坏过一窑，他把干土拢在筛里，再带湿土让师父分辨。",
+          "routine": "日出筛砂，午间到浅水边取一罐，新旧两罐都分开放。",
+          "appearance": "褐帽、浅灰束腰、长柄筛",
+          "encounter": "从筛底砂粒和泥灰痕迹分出两种土。",
+          "opening_line": "这两堆颜色像，捏碎就不像了。",
+          "connections": [
+            "lu_qinghe"
+          ]
+        }
+      ]
+    }
+  ]
+}

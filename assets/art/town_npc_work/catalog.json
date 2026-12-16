@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "characters": {
+    "silk": {
+      "path": "res://assets/art/town_npc_work/silk.png",
+      "metadata": "res://assets/art/town_npc_work/silk.json"
+    },
+    "cook": {
+      "path": "res://assets/art/town_npc_work/cook.png",
+      "metadata": "res://assets/art/town_npc_work/cook.json"
+    },
+    "herbalist": {
+      "path": "res://assets/art/town_npc_work/herbalist.png",
+      "metadata": "res://assets/art/town_npc_work/herbalist.json"
+    },
+    "flower": {
+      "path": "res://assets/art/town_npc_work/flower.png",
+      "metadata": "res://assets/art/town_npc_work/flower.json"
+    },
+    "scholar": {
+      "path": "res://assets/art/town_npc_work/scholar.png",
+      "metadata": "res://assets/art/town_npc_work/scholar.json"
+    },
+    "porter": {
+      "path": "res://assets/art/town_npc_work/porter.png",
+      "metadata": "res://assets/art/town_npc_work/porter.json"
+    }
+  },
+  "source": "res://assets/art/town_npc_work/source.json"
+}

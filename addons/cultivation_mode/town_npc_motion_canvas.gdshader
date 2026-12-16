@@ -1,0 +1,18 @@
+shader_type canvas_item;
+uniform vec4 region = vec4(0.0, 0.0, 1.0, 1.0);
+uniform int motion_mode = 0;
+uniform float phase = 0.0;
+uniform float amount = 1.0;
+vec2 motion_uv(vec2 uv) {
+    vec2 p = (uv - region.xy) / region.zw;
+    float torso = smoothstep(0.44, 0.53, p.y) * (1.0 - smoothstep(0.68, 0.89, p.y));
+    if (motion_mode == 1) {
+        p.x = 0.5 + (p.x - 0.5) / (1.0 + 0.024 * sin(phase) * amount * torso);
+        p.y += 0.008 * sin(phase) * amount * torso;
+    } else if (motion_mode == 2) {
+        p.x -= 0.018 * sin(phase) * amount * (1.0 - smoothstep(0.60, 0.90, p.y));
+        p.y += 0.003 * (1.0 - cos(2.0 * phase)) * amount * torso;
+    }
+    return region.xy + clamp(p, vec2(0.001), vec2(0.999)) * region.zw;
+}
+void fragment() { COLOR = texture(TEXTURE, motion_uv(UV)); }

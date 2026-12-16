@@ -1,0 +1,19 @@
+{
+  "author": "Shu original code-derived first street receiver mask",
+  "license": "Original project geometry-derived mask",
+  "origin": [
+    0,
+    0
+  ],
+  "size": [
+    1536,
+    1824
+  ],
+  "source_hashes": {
+    "assets/data/chengdu-southgate-layout.json": "0f6ee3c33d4e1cedee7cc421bb6a071882f8c572cf945cae9ae92da53b1dff81",
+    "assets/data/chengdu-first-street-layout.json": "5c28786616c2cf041e29749a3cd812942f0618b6e993dd60244d85781a161d33",
+    "assets/data/chengdu-first-street-seam.json": "e479530fc5507679e9ef37bf30a9d2dc19da43545c4c151d4bb3c4e2fa1c4a1b",
+    "tools/art/build_first_street_shadow_mask.py": "0cea2ea077c39329635f9579077a7a5c63c15a39f0a388de9cedcdb522047145",
+    "assets/masks/chengdu_first_street/ground.png": "32f314ce1a3dc59782a68a9d27f2bdf3816aa93ad94f9da19fc218b36a0167f3"
+  }
+}

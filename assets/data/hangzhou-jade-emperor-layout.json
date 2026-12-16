@@ -1,0 +1,126 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      743
+    ],
+    [
+      223,
+      730
+    ],
+    [
+      508,
+      733
+    ],
+    [
+      704,
+      728
+    ],
+    [
+      926,
+      730
+    ],
+    [
+      1189,
+      728
+    ],
+    [
+      1440,
+      740
+    ],
+    [
+      1508,
+      750
+    ],
+    [
+      1508,
+      978
+    ],
+    [
+      24,
+      978
+    ]
+  ],
+  "cell_size": 12,
+  "spawn": [
+    660,
+    824
+  ],
+  "entries": {
+    "from_liuhe": [
+      170,
+      840
+    ],
+    "from_nanping_bell": [
+      772,
+      849
+    ],
+    "from_fenghuang": [
+      1367,
+      846
+    ]
+  },
+  "stops": [
+    {
+      "id": "jade_emperor_streamer",
+      "label": "站在松下等布尾转向",
+      "point": [
+        486,
+        743
+      ],
+      "activity": "jade_emperor_streamer"
+    },
+    {
+      "id": "jade_emperor_gap",
+      "label": "绕过背风岩望江口",
+      "point": [
+        1125,
+        766
+      ],
+      "activity": "jade_emperor_gap"
+    },
+    {
+      "id": "exit_liuhe",
+      "label": "沿江坡下六和塔",
+      "point": [
+        91,
+        815
+      ],
+      "activity": "jade_emperor_to_liuhe"
+    },
+    {
+      "id": "exit_nanping_bell",
+      "label": "沿山北道回南屏",
+      "point": [
+        761,
+        835
+      ],
+      "activity": "jade_emperor_to_nanping_bell"
+    },
+    {
+      "id": "exit_fenghuang",
+      "label": "循石脊去凤凰山",
+      "point": [
+        1438,
+        826
+      ],
+      "activity": "jade_emperor_to_fenghuang"
+    }
+  ],
+  "residents": {
+    "seed": 6879,
+    "depth": [
+      724,
+      91,
+      975,
+      136
+    ],
+    "destinations": {},
+    "people": []
+  },
+  "look_up_at_y": 726
+}

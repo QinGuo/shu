@@ -1,0 +1,146 @@
+{
+  "scene": {
+    "hangzhou_beishan": {
+      "label": "西湖 · 北山湖岸",
+      "description": "北山湖岸一面有石栏，一面是上山阶。罗无隐沿木桩反复试夜栏的绳。",
+      "background": "res://assets/art/hangzhou_north_shore/beishan.webp",
+      "accent": "#5a6a5f",
+      "present": [
+        "player_yanqiu",
+        "luo_wuyin"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "beishan_to_xiling": {
+      "label": "沿岸回西泠桥",
+      "description": "沿路到了西泠桥。",
+      "result": "沿路到了西泠桥。",
+      "scenes": [
+        "hangzhou_beishan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_xiling",
+      "target_entry": "from_beishan"
+    },
+    "beishan_to_duanqiao": {
+      "label": "沿北岸去断桥",
+      "description": "沿路到了断桥。",
+      "result": "沿路到了断桥。",
+      "scenes": [
+        "hangzhou_beishan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_duanqiao",
+      "target_entry": "from_beishan"
+    },
+    "beishan_to_gem_hill": {
+      "label": "上石阶去宝石山",
+      "description": "沿路到了宝石流霞。",
+      "result": "沿路到了宝石流霞。",
+      "scenes": [
+        "hangzhou_beishan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_gem_hill",
+      "target_entry": "from_beishan"
+    },
+    "beishan_observe": {
+      "label": "帮罗无隐试夜栏绳结",
+      "description": "罗无隐把双股绳放到手上。外侧圈会钩袖角，收进木桩的槽才不会碰到过路人。他递给砚秋一截短绳一起试。",
+      "result": "罗无隐把双股绳放到手上。外侧圈会钩袖角，收进木桩的槽才不会碰到过路人。他递给砚秋一截短绳一起试。",
+      "scenes": [
+        "hangzhou_beishan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "beishan_observe_seen": false
+        }
+      },
+      "set_flags": {
+        "beishan_observe_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "beishan_finish": {
+      "label": "把绳结收进桩槽",
+      "description": "两人沿石栏走过一趟。袖口擦着木桩顺过去，旧绳仍留着半指松紧，风里有水声，也听得见收绳人喊回家。",
+      "result": "两人沿石栏走过一趟。袖口擦着木桩顺过去，旧绳仍留着半指松紧，风里有水声，也听得见收绳人喊回家。",
+      "scenes": [
+        "hangzhou_beishan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "beishan_finish_seen": false,
+          "beishan_observe_seen": true
+        }
+      },
+      "set_flags": {
+        "beishan_finish_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "beishan_observe_seen": false,
+    "beishan_finish_seen": false
+  },
+  "characters": {
+    "luo_wuyin": {
+      "name": "罗无隐",
+      "role": "湖岸夜栏绳工",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "luo_wuyin": {
+      "name": "罗无隐",
+      "role": "湖岸夜栏绳工",
+      "background": "年少沿岸送夜灯，知道有人靠水边手摸旧绳行路，便把接头藏到另一侧。",
+      "opening_line": "白天看着齐整的结，夜里勒手是另一回事。"
+    }
+  }
+}

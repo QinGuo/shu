@@ -1,0 +1,148 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      765
+    ],
+    [
+      239,
+      765
+    ],
+    [
+      465,
+      759
+    ],
+    [
+      679,
+      744
+    ],
+    [
+      832,
+      754
+    ],
+    [
+      1049,
+      752
+    ],
+    [
+      1211,
+      737
+    ],
+    [
+      1367,
+      721
+    ],
+    [
+      1509,
+      740
+    ],
+    [
+      1509,
+      976
+    ],
+    [
+      24,
+      976
+    ]
+  ],
+  "spawn": [
+    695,
+    857
+  ],
+  "entries": {
+    "from_bridge": [
+      1358,
+      865
+    ],
+    "from_bell": [
+      165,
+      871
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "bell",
+      "label": "沿山脚去南屏",
+      "point": [
+        85,
+        881
+      ],
+      "activity": "leifeng_to_nanping_bell"
+    },
+    {
+      "id": "board",
+      "label": "松下托板的位置",
+      "point": [
+        442,
+        805
+      ],
+      "activity": "leifeng_board"
+    },
+    {
+      "id": "shadow",
+      "label": "临芦草的望塔处",
+      "point": [
+        1112,
+        801
+      ],
+      "activity": "leifeng_shadow"
+    },
+    {
+      "id": "bridge",
+      "label": "下坡回长桥",
+      "point": [
+        1443,
+        854
+      ],
+      "activity": "leifeng_to_long_bridge"
+    }
+  ],
+  "residents": {
+    "seed": 14133,
+    "depth": [
+      735,
+      86,
+      976,
+      135
+    ],
+    "destinations": {
+      "shen_guiya": [
+        [
+          618,
+          862
+        ],
+        [
+          959,
+          842
+        ],
+        [
+          1211,
+          848
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "shen_guiya",
+        "atlas": "res://assets/art/hangzhou_south_banks/shen-guiya.png",
+        "home": [
+          788,
+          851
+        ],
+        "facing": "down",
+        "areas": [
+          "shen_guiya"
+        ],
+        "speed": 0.86,
+        "height": 1,
+        "tint": "#fff6e8",
+        "delay": 1.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "scene": {
+    "hangzhou_nanping_bell": {
+      "label": "南屏 · 净慈钟院",
+      "description": "钟院外的墙会收去钟音的头一响。先近钟，再到墙外停一息。",
+      "background": "res://assets/art/hangzhou_south_banks/nanping_bell.webp",
+      "accent": "#626b56",
+      "present": [
+        "player_yanqiu",
+        "jing_zhou",
+        "shao_shengniang"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "nanping_bell_to_leifeng": {
+      "label": "出院回雷峰",
+      "description": "沿路到了雷峰夕照。",
+      "result": "沿路到了雷峰夕照。",
+      "scenes": [
+        "hangzhou_nanping_bell"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_leifeng",
+      "target_entry": "from_bell"
+    },
+    "nanping_bell_to_huagang": {
+      "label": "沿湖去花港",
+      "description": "沿路到了花港。",
+      "result": "沿路到了花港。",
+      "scenes": [
+        "hangzhou_nanping_bell"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_huagang",
+      "target_entry": "from_nanping"
+    },
+    "nanping_bell_to_wansong": {
+      "label": "沿松岭去书塾",
+      "description": "沿路到了松下书塾。",
+      "result": "沿路到了松下书塾。",
+      "scenes": [
+        "hangzhou_nanping_bell"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_wansong",
+      "target_entry": "from_bell"
+    },
+    "nanping_bell_court": {
+      "label": "在钟棚旁听晚钟",
+      "description": "净舟请砚秋在梁下站稳。钟响的头一声重，从胸前过去；离墙后还能听见余音。",
+      "result": "净舟请砚秋在梁下站稳。钟响的头一声重，从胸前过去；离墙后还能听见余音。",
+      "scenes": [
+        "hangzhou_nanping_bell"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "nanping_bell_court_seen": false
+        }
+      },
+      "set_flags": {
+        "nanping_bell_court_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "nanping_bell_wall": {
+      "label": "到墙外辨两次余响",
+      "description": "第一声隔着墙变轻了。邵声娘把木屐放下，等两道远响散开才起身。砚秋记下两处听见的差别。",
+      "result": "第一声隔着墙变轻了。邵声娘把木屐放下，等两道远响散开才起身。砚秋记下两处听见的差别。",
+      "scenes": [
+        "hangzhou_nanping_bell"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "nanping_bell_court_seen": true,
+          "nanping_bell_wall_seen": false
+        }
+      },
+      "set_flags": {
+        "nanping_bell_wall_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "nanping_bell_to_jade_emperor": {
+      "label": "出钟院上南山",
+      "description": "沿路到了玉皇飞云。",
+      "result": "沿路到了玉皇飞云。",
+      "scenes": [
+        "hangzhou_nanping_bell"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_jade_emperor",
+      "target_entry": "from_nanping_bell"
+    }
+  },
+  "initial_flags": {
+    "nanping_bell_court_seen": false,
+    "nanping_bell_wall_seen": false
+  },
+  "characters": {
+    "jing_zhou": {
+      "name": "净舟",
+      "role": "钟院执事僧",
+      "portrait": ""
+    },
+    "shao_shengniang": {
+      "name": "邵声娘",
+      "role": "坡脚修木屐人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "jing_zhou": {
+      "name": "净舟",
+      "role": "钟院执事僧",
+      "background": "少年耳疾，先看铜铃影再学按绳长听钟。如今给来借住的行脚人留一处背风板床。",
+      "opening_line": "山替钟留了一息，等没了再走。"
+    },
+    "shao_shengniang": {
+      "name": "邵声娘",
+      "role": "坡脚修木屐人",
+      "background": "自小脚疾，木底总由兄长削得一半厚一半薄。她学会后把旧木屐拆成足样给人挑。",
+      "opening_line": "有声不怕，我得知道哪一步打偏。"
+    }
+  }
+}

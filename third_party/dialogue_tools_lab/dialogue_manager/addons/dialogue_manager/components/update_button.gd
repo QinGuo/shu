@@ -2,7 +2,7 @@
 extends Button
 
 
-const REMOTE_RELEASES_URL: String = "https://api.github.com/repos/nathanhoad/godot_dialogue_manager/releases"
+const REMOTE_RELEASES_URL: String = ""
 
 
 @onready var http_request: HTTPRequest = $HTTPRequest
@@ -22,7 +22,7 @@ func _ready() -> void:
 	hide()
 	apply_theme()
 
-	# Check for updates on GitHub
+	# Check for updates on 远端仓库
 	check_for_update()
 
 	# Check again every few hours
@@ -51,7 +51,7 @@ func apply_theme() -> void:
 
 
 func check_for_update() -> void:
-	if DMSettings.get_user_value("check_for_updates", true):
+	if DMSettings.get_user_value("check_for_updates", true) and not REMOTE_RELEASES_URL.is_empty():
 		http_request.request(REMOTE_RELEASES_URL)
 
 
@@ -63,11 +63,11 @@ func _on_http_request_request_completed(result: int, _response_code: int, _heade
 
 	var current_version: String = DMPlugin.get_version()
 
-	# Work out the next version from the releases information on GitHub
+	# Work out the next version from the releases information on 远端仓库
 	var response: Variant = JSON.parse_string(body.get_string_from_utf8())
 	if typeof(response) != TYPE_ARRAY: return
 
-	# GitHub releases are in order of creation, not order of version
+	# 远端仓库 releases are in order of creation, not order of version
 	var versions: Array = (response as Array).filter(func(release: Dictionary) -> bool:
 		var version: String = release.tag_name.substr(1)
 		var major_version: int = version.split(".")[0].to_int()

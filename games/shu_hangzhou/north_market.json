@@ -1,0 +1,1538 @@
+{
+  "scene": {
+    "hangzhou_north_market": {
+      "label": "临安 · 北郭埠与北瓦",
+      "description": "沿运河石街，从北郭埠走到众安桥边的瓦舍。",
+      "background": "res://assets/art/hangzhou_west_ridges/north_market.webp",
+      "accent": "#496760",
+      "present": [
+        "player_yanqiu",
+        "beiwa_storyteller",
+        "he_wanchao",
+        "zhou_yansheng",
+        "qin_zhaodou",
+        "jian_liuniang",
+        "sun_yuzhi",
+        "pei_aqiao",
+        "lu_shengwen",
+        "mao_dunying",
+        "pan_shisui",
+        "lu_xiaoyao",
+        "ran_qingxin",
+        "xie_bukong",
+        "tang_xiucai"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "beiwa_storyteller": {
+      "name": "娄声闻",
+      "role": "众安桥边说书艺人",
+      "portrait": ""
+    },
+    "he_wanchao": {
+      "name": "何晚潮",
+      "role": "运河驳船船头",
+      "portrait": ""
+    },
+    "zhou_yansheng": {
+      "name": "周盐生",
+      "role": "货签记账人",
+      "portrait": ""
+    },
+    "qin_zhaodou": {
+      "name": "秦照斗",
+      "role": "木斗修匠",
+      "portrait": ""
+    },
+    "jian_liuniang": {
+      "name": "简柳娘",
+      "role": "旧帆补缀匠",
+      "portrait": ""
+    },
+    "sun_yuzhi": {
+      "name": "孙雨织",
+      "role": "卖热饭的老妇",
+      "portrait": ""
+    },
+    "pei_aqiao": {
+      "name": "裴阿巧",
+      "role": "撑篙学徒",
+      "portrait": ""
+    },
+    "lu_shengwen": {
+      "name": "娄声闻",
+      "role": "北瓦说话人",
+      "portrait": ""
+    },
+    "mao_dunying": {
+      "name": "茅顿影",
+      "role": "影戏灯手",
+      "portrait": ""
+    },
+    "pan_shisui": {
+      "name": "潘石穗",
+      "role": "影偶刻工",
+      "portrait": ""
+    },
+    "lu_xiaoyao": {
+      "name": "娄小遥",
+      "role": "戏棚候场童",
+      "portrait": ""
+    },
+    "ran_qingxin": {
+      "name": "冉青心",
+      "role": "瓦前汤饼摊主",
+      "portrait": ""
+    },
+    "xie_bukong": {
+      "name": "谢不空",
+      "role": "收场鼓手",
+      "portrait": ""
+    },
+    "tang_xiucai": {
+      "name": "唐修才",
+      "role": "替人读榜的布衣",
+      "portrait": ""
+    }
+  },
+  "activities": {
+    "beiwa_dock_look": {
+      "label": "看卸货",
+      "description": "停在石阶边看看卸货的人。",
+      "result": "一船米过秤入市。下船的客人跟着扛竹箩的人往前走，过了桥便听见瓦舍的锣。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "beiwa_bridge_look": {
+      "label": "看桥市",
+      "description": "在众安桥边看看通往瓦舍的路。",
+      "result": "桥边有卖竹箩和灯草的摊子。布棚下排着两处勾栏，一边的说话人收起扇子，隔壁有人试灯。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "beiwa_show_open": {
+      "label": "挑一场",
+      "description": "在勾栏前选听说书或看影戏。",
+      "result": "你在勾栏边找到一个空座。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "beiwa_two_shows"
+    },
+    "beiwa_record_story": {
+      "label": "记下说书",
+      "description": "把北瓦说话的一段记入手札。",
+      "result": "北瓦《雾里三声》。说话人的扇子停在半空，等听客猜完，才说第三声是孩子敲碗催船家回家。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "north_heard_story": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "beiwa_record_shadow": {
+      "label": "记下影戏",
+      "description": "把北瓦灯幕上的一折记入手札。",
+      "result": "北瓦《灯下归鸟》。锣声落下，灯幕上先留半树空枝。鸟影贴着水纹飞进来，最后落在树上。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "north_heard_shadow": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "beiwa_walk_to_guan": {
+      "label": "沿御街去官巷口",
+      "description": "从瓦舍南边的街口去官巷口。",
+      "result": "沿御街来到官巷口。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lake_street",
+      "target_entry": "tea_street"
+    },
+    "beiwa_walk_to_qiantang": {
+      "label": "向西去钱塘门",
+      "description": "离开北瓦，沿西边街巷来到钱塘门内。",
+      "result": "离开北瓦，沿西边街巷来到钱塘门内。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_qiantang_gate"
+    },
+    "north_he_rope": {
+      "label": "看卸米石阶的旧缆",
+      "description": "空船那条绳看着直，纤维却松。靠滩的船起伏时，另一条绳把桩缝压得一颤。",
+      "result": "空船那条绳看着直，纤维却松。靠滩的船起伏时，另一条绳把桩缝压得一颤。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_he_rope_seen": false
+        }
+      },
+      "set_flags": {
+        "north_he_rope_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_he_tag": {
+      "label": "请裴阿巧比湿货签",
+      "description": "阿巧把两张鱼签并起来，都是同一笔鱼鳞。他把桩上的细白痕指给砚秋，说船尾的水才是缆向。",
+      "result": "阿巧把两张鱼签并起来，都是同一笔鱼鳞。他把桩上的细白痕指给砚秋，说船尾的水才是缆向。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_he_rope_seen": true,
+          "north_he_tag_seen": false
+        }
+      },
+      "set_flags": {
+        "north_he_tag_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_he_talk": {
+      "label": "找何晚潮商量",
+      "description": "一船两岸",
+      "result": "一船两岸",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_he_tag_seen": true,
+          "north_he_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "character": "he_wanchao",
+      "event": "north_he_event"
+    },
+    "north_he_choose_public": {
+      "label": "让阿巧当众指缆",
+      "description": "晚潮随阿巧站到桩边，只护住回绳，让他当着两家指认装米的船。",
+      "result": "晚潮随阿巧站到桩边，只护住回绳，让他当着两家指认装米的船。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_he_tag_seen": true,
+          "north_he_done": false
+        }
+      },
+      "set_flags": {
+        "north_he_done": true,
+        "north_he_first": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_he_read_public": {
+      "label": "看阿巧写过名的交单",
+      "description": "交单角上第一次多了阿巧的名。何晚潮在下面补写了一行短短的护绳记。",
+      "result": "交单角上第一次多了阿巧的名。何晚潮在下面补写了一行短短的护绳记。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_he_done": true,
+          "north_he_first": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_he_choose_quiet": {
+      "label": "到小埠先试，再当面交货",
+      "description": "两人移到一旁的小埠试松绳。货延了一会儿，晚潮请老客等阿巧把先前的误会讲清。",
+      "result": "两人移到一旁的小埠试松绳。货延了一会儿，晚潮请老客等阿巧把先前的误会讲清。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_he_tag_seen": true,
+          "north_he_done": false
+        }
+      },
+      "set_flags": {
+        "north_he_done": true,
+        "north_he_first": false
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_he_read_quiet": {
+      "label": "看小埠边的练缆记",
+      "description": "小埠木柱新绕了一圈白麻。老客把下一回的轻货数写在绳结旁，留给阿巧认领。",
+      "result": "小埠木柱新绕了一圈白麻。老客把下一回的轻货数写在绳结旁，留给阿巧认领。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_he_done": true,
+          "north_he_first": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_zhou_ledger": {
+      "label": "在账桌边比两张鱼签",
+      "description": "雨水洇掉左边的鳞尾。两个搬工都指着同一张签，周盐生把夹板打开让砚秋看旧账。",
+      "result": "雨水洇掉左边的鳞尾。两个搬工都指着同一张签，周盐生把夹板打开让砚秋看旧账。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_zhou_ledger_seen": false
+        }
+      },
+      "set_flags": {
+        "north_zhou_ledger_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_zhou_measure": {
+      "label": "去秦照斗处验试量木片",
+      "description": "浅斗的试片只刻半道，深斗的刻穿刻痕。砚秋把试片和领斗记对上，才辨开原来的两工。",
+      "result": "浅斗的试片只刻半道，深斗的刻穿刻痕。砚秋把试片和领斗记对上，才辨开原来的两工。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_zhou_ledger_seen": true,
+          "north_zhou_measure_seen": false
+        }
+      },
+      "set_flags": {
+        "north_zhou_measure_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_zhou_talk": {
+      "label": "找周盐生商量",
+      "description": "鱼尾朝里",
+      "result": "鱼尾朝里",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_zhou_measure_seen": true,
+          "north_zhou_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "character": "zhou_yansheng",
+      "event": "north_zhou_event"
+    },
+    "north_zhou_choose_mark": {
+      "label": "当面保留旧签附上两记",
+      "description": "周盐生在账桌前挂出原签，亲口认下代画，随即把两工的新记分别附上。",
+      "result": "周盐生在账桌前挂出原签，亲口认下代画，随即把两工的新记分别附上。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_zhou_measure_seen": true,
+          "north_zhou_done": false
+        }
+      },
+      "set_flags": {
+        "north_zhou_done": true,
+        "north_zhou_first": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_zhou_read_mark": {
+      "label": "回看账桌前挂起的附记",
+      "description": "新号和旧签扎在一起。等工钱的下一只手伸过去，先摸自己的记号，再到周盐生跟前。",
+      "result": "新号和旧签扎在一起。等工钱的下一只手伸过去，先摸自己的记号，再到周盐生跟前。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_zhou_done": true,
+          "north_zhou_first": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_zhou_choose_witness": {
+      "label": "去后桌各画新签互为见证",
+      "description": "两位搬工在后桌分别画了一横一折，彼此指认，两份旧账都写明该找哪个新号。",
+      "result": "两位搬工在后桌分别画了一横一折，彼此指认，两份旧账都写明该找哪个新号。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_zhou_measure_seen": true,
+          "north_zhou_done": false
+        }
+      },
+      "set_flags": {
+        "north_zhou_done": true,
+        "north_zhou_first": false
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_zhou_read_witness": {
+      "label": "看后桌收好的两份见证",
+      "description": "后桌两张新签各有另一个人的押痕。夹板上只画箭头，指向两份本人画的记。",
+      "result": "后桌两张新签各有另一个人的押痕。夹板上只画箭头，指向两份本人画的记。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_zhou_done": true,
+          "north_zhou_first": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_jian_threads": {
+      "label": "帮简柳娘翻开旧帆的夹层",
+      "description": "帆边最粗两道针脚向内缩。柳娘用指尖沿了一遍，说晴芦从前记路，也是顺着这两行看。",
+      "result": "帆边最粗两道针脚向内缩。柳娘用指尖沿了一遍，说晴芦从前记路，也是顺着这两行看。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_jian_threads_seen": false
+        }
+      },
+      "set_flags": {
+        "north_jian_threads_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_jian_talk": {
+      "label": "找简柳娘商量",
+      "description": "半幅新帆",
+      "result": "半幅新帆",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_jian_mast_seen": true,
+          "north_jian_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "character": "jian_liuniang",
+      "event": "north_jian_event"
+    },
+    "north_jian_choose_cut": {
+      "label": "按晴芦的收束手势裁小帆",
+      "description": "柳娘沿杆长裁新布，两指压住转角，让晴芦自己补上最后一针。",
+      "result": "柳娘沿杆长裁新布，两指压住转角，让晴芦自己补上最后一针。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_jian_mast_seen": true,
+          "north_jian_done": false
+        }
+      },
+      "set_flags": {
+        "north_jian_done": true,
+        "north_jian_first": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_jian_choose_join": {
+      "label": "保住新布，用旧帆缝两段",
+      "description": "姐妹用旧帆缝了能分开束起的两段。两人一左一右试到顺风，留下完整的新布。",
+      "result": "姐妹用旧帆缝了能分开束起的两段。两人一左一右试到顺风，留下完整的新布。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_jian_mast_seen": true,
+          "north_jian_done": false
+        }
+      },
+      "set_flags": {
+        "north_jian_done": true,
+        "north_jian_first": false
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_lu_book": {
+      "label": "到后排看娄小遥的三格画",
+      "description": "听过《雾里三声》，再看纸上的第三格，只见门扇往里开。娄小遥把纸贴近椅背，叫砚秋听屋里人应门。",
+      "result": "听过《雾里三声》，再看纸上的第三格，只见门扇往里开。娄小遥把纸贴近椅背，叫砚秋听屋里人应门。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_heard_story": true,
+          "north_lu_book_seen": false
+        }
+      },
+      "set_flags": {
+        "north_lu_book_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_lu_clap": {
+      "label": "从末座比两次醒木",
+      "description": "两下挨得很近，末排的应声就消了。小遥把醒木轻托在掌中，等了两息再放回台边。",
+      "result": "两下挨得很近，末排的应声就消了。小遥把醒木轻托在掌中，等了两息再放回台边。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_lu_book_seen": true,
+          "north_lu_clap_seen": false
+        }
+      },
+      "set_flags": {
+        "north_lu_clap_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_lu_talk": {
+      "label": "找娄声闻商量",
+      "description": "第三声的名字",
+      "result": "第三声的名字",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_lu_clap_seen": true,
+          "north_lu_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "character": "lu_shengwen",
+      "event": "north_lu_event"
+    },
+    "north_lu_choose_invite": {
+      "label": "请后排应声，由小遥先敲",
+      "description": "娄声闻把矮凳搬上台，小遥敲第一下，等末座空处传来一声应门。",
+      "result": "娄声闻把矮凳搬上台，小遥敲第一下，等末座空处传来一声应门。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_lu_clap_seen": true,
+          "north_lu_done": false
+        }
+      },
+      "set_flags": {
+        "north_lu_done": true,
+        "north_lu_first": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_lu_read_invite": {
+      "label": "看台前新添的小矮凳",
+      "description": "凳上只放一块短醒木。娄小遥从第三格那道门开始，等后排有人应才接下一句。",
+      "result": "凳上只放一块短醒木。娄小遥从第三格那道门开始，等后排有人应才接下一句。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_lu_done": true,
+          "north_lu_first": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_lu_choose_keep": {
+      "label": "留住空拍，让她讲给散场熟客",
+      "description": "娄声闻仍在第三声停住。他把女儿的名字补在说本背面，留着晚饭后的慢讲。",
+      "result": "娄声闻仍在第三声停住。他把女儿的名字补在说本背面，留着晚饭后的慢讲。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_lu_clap_seen": true,
+          "north_lu_done": false
+        }
+      },
+      "set_flags": {
+        "north_lu_done": true,
+        "north_lu_first": false
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_lu_read_keep": {
+      "label": "翻说本背页看小遥的名字",
+      "description": "背页新添娄小遥三个字。台上依然有两息的空，散场后画册摊在外婆膝上。",
+      "result": "背页新添娄小遥三个字。台上依然有两息的空，散场后画册摊在外婆膝上。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_lu_done": true,
+          "north_lu_first": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_mao_joint": {
+      "label": "请潘石穗试渔翁的新关节",
+      "description": "杆一抬，渔翁掌心就跟着抬。石穗把坏掉的旧手并在旁边，低声说新手能留住末一指的动作。",
+      "result": "杆一抬，渔翁掌心就跟着抬。石穗把坏掉的旧手并在旁边，低声说新手能留住末一指的动作。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_heard_shadow": true,
+          "north_mao_joint_seen": false
+        }
+      },
+      "set_flags": {
+        "north_mao_joint_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_mao_light": {
+      "label": "在矮席比远近两处灯影",
+      "description": "远灯的桥洞口整，桨影瘦。近灯能看见脱桨，双膝往前一伸就看不全桥。",
+      "result": "远灯的桥洞口整，桨影瘦。近灯能看见脱桨，双膝往前一伸就看不全桥。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_mao_joint_seen": true,
+          "north_mao_light_seen": false
+        }
+      },
+      "set_flags": {
+        "north_mao_light_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_mao_talk": {
+      "label": "找茅顿影商量",
+      "description": "影偶过桥",
+      "result": "影偶过桥",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_mao_light_seen": true,
+          "north_mao_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "character": "mao_dunying",
+      "event": "north_mao_event"
+    },
+    "north_mao_choose_bridge": {
+      "label": "移远灯，保住桥洞和过桥",
+      "description": "茅顿影挪远一寸，渔翁先松桨再迈过桥洞。潘石穗在底稿记远灯位置，并给旧手裹布。",
+      "result": "茅顿影挪远一寸，渔翁先松桨再迈过桥洞。潘石穗在底稿记远灯位置，并给旧手裹布。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_mao_light_seen": true,
+          "north_mao_done": false
+        }
+      },
+      "set_flags": {
+        "north_mao_done": true,
+        "north_mao_first": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_mao_read_bridge": {
+      "label": "查看远灯落位的木记",
+      "description": "旧幕桥洞下新划一尺墨线，记远灯回退的一寸。潘石穗把旧手覆布留到下场。",
+      "result": "旧幕桥洞下新划一尺墨线，记远灯回退的一寸。潘石穗把旧手覆布留到下场。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_mao_done": true,
+          "north_mao_first": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_mao_choose_hands": {
+      "label": "留近灯，把过桥换成解船绳",
+      "description": "新关节抓住船绳，从指尖到松手的动作都透过幕。短板替旧桥交代水声，台下听完才散。",
+      "result": "新关节抓住船绳，从指尖到松手的动作都透过幕。短板替旧桥交代水声，台下听完才散。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_mao_light_seen": true,
+          "north_mao_done": false
+        }
+      },
+      "set_flags": {
+        "north_mao_done": true,
+        "north_mao_first": false
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_mao_read_hands": {
+      "label": "翻画箱看新关节的场记",
+      "description": "写有灯手和刻工的夹页夹进木箱。皮偶新手套着一小截细绳，留给下场接着用。",
+      "result": "写有灯手和刻工的夹页夹进木箱。皮偶新手套着一小截细绳，留给下场接着用。",
+      "scenes": [
+        "hangzhou_north_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_mao_done": true,
+          "north_mao_first": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "events": {
+    "beiwa_two_shows": {
+      "title": "北瓦开场",
+      "start": "choose",
+      "nodes": {
+        "choose": {
+          "type": "choice",
+          "speaker": "player_yanqiu",
+          "text": "说书正要开讲，隔壁的影戏也在试灯。想看哪一场？",
+          "options": [
+            {
+              "id": "story",
+              "label": "听说书",
+              "action": "",
+              "next": "story_a",
+              "conditions": {}
+            },
+            {
+              "id": "shadow",
+              "label": "看影戏",
+              "action": "",
+              "next": "shadow_a",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "沿街走走",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "story_a": {
+          "type": "say",
+          "speaker": "beiwa_storyteller",
+          "text": "列位听真。那夜北关起雾，岸上的灯火一盏也瞧不见，船家只听见桥底三声响。",
+          "next": "story_guess",
+          "voice": "beiwa_telling_a"
+        },
+        "story_b": {
+          "type": "say",
+          "speaker": "beiwa_storyteller",
+          "text": "头一声，是橹碰桥脚。第二声，是竹篓里一只鸭。第三声呢？是岸上等他的孩子，敲碗催他回家。",
+          "next": "story_reply",
+          "voice": "beiwa_telling_b"
+        },
+        "story_reply": {
+          "type": "choice",
+          "speaker": "player_yanqiu",
+          "text": "说话人合上扇子，台下才笑起来。",
+          "options": [
+            {
+              "id": "keep_story",
+              "label": "记入手札",
+              "action": "beiwa_record_story",
+              "next": "story_end",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "散场",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "shadow_a": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "一声小锣，灯照上白幕。树影初定，鸟影从水边飞来。",
+          "next": "shadow_reply"
+        },
+        "shadow_reply": {
+          "type": "choice",
+          "speaker": "player_yanqiu",
+          "text": "鸟停在枝头，台下静了一拍才响起掌声。",
+          "options": [
+            {
+              "id": "keep_shadow",
+              "label": "记入手札",
+              "action": "beiwa_record_shadow",
+              "next": "shadow_end",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "散场",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "story_end": {
+          "type": "end",
+          "text": "棚外有人催着去过桥，砚秋收起手札。"
+        },
+        "shadow_end": {
+          "type": "end",
+          "text": "灯幕收起，石路上的暮色露了出来。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "你让出座位，沿街继续走。"
+        },
+        "story_guess": {
+          "type": "choice",
+          "speaker": "beiwa_storyteller",
+          "text": "说话人把折扇停在半空。「列位猜猜，第三声是从哪儿来的？」",
+          "options": [
+            {
+              "id": "guess_water",
+              "label": "还是桥下",
+              "action": "",
+              "next": "story_b",
+              "conditions": {}
+            },
+            {
+              "id": "guess_bank",
+              "label": "像是岸上",
+              "action": "",
+              "next": "story_b",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "north_he_event": {
+      "title": "何晚潮 · 一船两岸",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "he_wanchao",
+          "text": "我管两条船二十年。今朝来的人只认货签，阿巧一个人立在旧缆边，我却不大敢让他出声。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "he_wanchao",
+          "text": "湿签上两条鱼朝一个方向，那根缆压进木头，才是真的吃上力。阿巧先前就认得，我怕他在众人前说错，又把话截了。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "he_wanchao",
+          "text": "就在大埠当着众人卸米，还是往后移一点，先由我俩试一次？",
+          "options": [
+            {
+              "id": "public",
+              "label": "让阿巧当众指缆",
+              "action": "north_he_choose_public",
+              "next": "public",
+              "conditions": {}
+            },
+            {
+              "id": "quiet",
+              "label": "到小埠先试，再当面交货",
+              "action": "north_he_choose_quiet",
+              "next": "quiet",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "leave": {
+          "type": "end",
+          "text": "我先让两边把篷收好。你若还来，先到缆桩边等我。"
+        },
+        "public": {
+          "type": "end",
+          "text": "阿巧喊了船名，没有喊错。晚潮接住绳尾，让他第一次在交单上写自己的名。"
+        },
+        "quiet": {
+          "type": "end",
+          "text": "老客把轻货留给阿巧下回带。晚潮把小埠留作新人第一天练缆的地方。"
+        }
+      }
+    },
+    "north_zhou_event": {
+      "title": "周盐生 · 鱼尾朝里",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "zhou_yansheng",
+          "text": "来拿工钱的是两个人，湿掉的是一张签。我自作聪明，把两家的鱼都照同一个样子画了。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "zhou_yansheng",
+          "text": "秦师傅两片试斗木有凹口，抵在纹里一摆，才知道谁试过浅斗、谁抬过深斗。旧签还得留下，日后要翻得出来。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "zhou_yansheng",
+          "text": "在账桌前一并说明，留两条新记，还是到后桌由本人各画一条？",
+          "options": [
+            {
+              "id": "mark",
+              "label": "当面保留旧签附上两记",
+              "action": "north_zhou_choose_mark",
+              "next": "mark",
+              "conditions": {}
+            },
+            {
+              "id": "witness",
+              "label": "去后桌各画新签互为见证",
+              "action": "north_zhou_choose_witness",
+              "next": "witness",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "leave": {
+          "type": "end",
+          "text": "两份工钱我先分开放在账底。今晚前总要给他们一句明白话。"
+        },
+        "mark": {
+          "type": "end",
+          "text": "等工钱的邻人靠过来对自己的单子。周盐生把空白笔盒推到木斗旁，往后由领钱人先落记号。"
+        },
+        "witness": {
+          "type": "end",
+          "text": "两人约好明早自己来核对。周盐生收起夹板，谢他们肯把旧错留在账上。"
+        }
+      }
+    },
+    "north_jian_event": {
+      "title": "简柳娘 · 半幅新帆",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "jian_liuniang",
+          "text": "我留半幅新布在旧帆背后。晴芦却抱着要拆售的旧杆，要我放她自己找绑绳的位置。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "jian_liuniang",
+          "text": "她要的是哥哥留下的杆。小时我替她收住两边帆角，如今她一只手就能拢自己的那一角。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "jian_liuniang",
+          "text": "依她手势裁一幅小帆，还是先用旧帆做成两段，在一条船上试？",
+          "options": [
+            {
+              "id": "cut",
+              "label": "按晴芦的收束手势裁小帆",
+              "action": "north_jian_choose_cut",
+              "next": "cut",
+              "conditions": {}
+            },
+            {
+              "id": "join",
+              "label": "保住新布，用旧帆缝两段",
+              "action": "north_jian_choose_join",
+              "next": "join",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "leave": {
+          "type": "end",
+          "text": "我把旧布先折回去。剪子平放在桌上，你到了湖埠再问问晴芦。"
+        },
+        "cut": {
+          "type": "end",
+          "text": "她把剪剩的小幅叠好。晴芦一路没让手，带着兄长的杆出了近岸。"
+        },
+        "join": {
+          "type": "end",
+          "text": "待回船，两人合手裁出一张能从这条船搭到那条船的雨布。"
+        }
+      }
+    },
+    "north_lu_event": {
+      "title": "娄声闻 · 第三声的名字",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "lu_shengwen",
+          "text": "女儿画了三格，第三格空着。我每到那里总要补一下醒木，怕客人当我是忘词。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "lu_shengwen",
+          "text": "小遥叫我到后排去听。前一声敲完，隔两息才听见末座上有人应门，快一点就会盖住那道气。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "lu_shengwen",
+          "text": "下一场让她敲醒木请后排应声，还是仍由我留空拍，让她把画说给散场的人？",
+          "options": [
+            {
+              "id": "invite",
+              "label": "请后排应声，由小遥先敲",
+              "action": "north_lu_choose_invite",
+              "next": "invite",
+              "conditions": {}
+            },
+            {
+              "id": "keep",
+              "label": "留住空拍，让她讲给散场熟客",
+              "action": "north_lu_choose_keep",
+              "next": "keep",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "leave": {
+          "type": "end",
+          "text": "醒木先别收。我们下场前还来得及走到后排听一遍。"
+        },
+        "invite": {
+          "type": "end",
+          "text": "她扶着矮凳第一次守完一折。父亲把下一场的空拍留给她起头。"
+        },
+        "keep": {
+          "type": "end",
+          "text": "散场后一圈小客等她翻开纸页。她的外婆先坐下来，旁边留了半席。"
+        }
+      }
+    },
+    "north_mao_event": {
+      "title": "茅顿影 · 影偶过桥",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "mao_dunying",
+          "text": "潘石穗昨晚换了渔翁的手，今天头一回上灯就折成黑块。远一寸能保桥，近一寸能看手。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "mao_dunying",
+          "text": "新关节抬得稳。孩子坐的那半边低，前排后脑一挡，远灯照得到桥洞，近灯只剩桨和绳。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "mao_dunying",
+          "text": "把灯拉远一寸，用旧过桥那一折，还是把灯近着，用船绳的手势唱出过桥？",
+          "options": [
+            {
+              "id": "bridge",
+              "label": "移远灯，保住桥洞和过桥",
+              "action": "north_mao_choose_bridge",
+              "next": "bridge",
+              "conditions": {}
+            },
+            {
+              "id": "hands",
+              "label": "留近灯，把过桥换成解船绳",
+              "action": "north_mao_choose_hands",
+              "next": "hands",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "leave": {
+          "type": "end",
+          "text": "灯还热。等我到后面重看一遍，再请你来。"
+        },
+        "bridge": {
+          "type": "end",
+          "text": "影桥在末排仍留下一道干净的空。木箱里只留新关节上一圈试灯的蜡光。"
+        },
+        "hands": {
+          "type": "end",
+          "text": "潘石穗和灯手一起在底稿上署名。今晚的桥没人画在幕上，孩子们却跟着解了两次绳。"
+        }
+      }
+    }
+  },
+  "voices": {
+    "beiwa_telling_a": {
+      "speaker": "beiwa_storyteller",
+      "text": "列位听真。那夜北关起雾，岸上的灯火一盏也瞧不见，船家只听见桥底三声响。",
+      "file": "res://assets/audio/hangzhou_beiwa/telling-a.wav"
+    },
+    "beiwa_telling_b": {
+      "speaker": "beiwa_storyteller",
+      "text": "头一声，是橹碰桥脚。第二声，是竹篓里一只鸭。第三声呢？是岸上等他的孩子，敲碗催他回家。",
+      "file": "res://assets/audio/hangzhou_beiwa/telling-b.wav"
+    }
+  },
+  "initial_flags": {
+    "north_heard_story": false,
+    "north_heard_shadow": false,
+    "north_he_rope_seen": false,
+    "north_he_tag_seen": false,
+    "north_he_done": false,
+    "north_he_first": false,
+    "north_zhou_ledger_seen": false,
+    "north_zhou_measure_seen": false,
+    "north_zhou_done": false,
+    "north_zhou_first": false,
+    "north_jian_threads_seen": false,
+    "north_jian_done": false,
+    "north_jian_first": false,
+    "north_lu_book_seen": false,
+    "north_lu_clap_seen": false,
+    "north_lu_done": false,
+    "north_lu_first": false,
+    "north_mao_joint_seen": false,
+    "north_mao_light_seen": false,
+    "north_mao_done": false,
+    "north_mao_first": false
+  },
+  "resident_profiles": {
+    "he_wanchao": {
+      "name": "何晚潮",
+      "role": "运河驳船船头",
+      "background": "湖州船户出身，幼时跟母亲认潮痕。如今带两名新手进水门，怕他们认灯不认水。",
+      "opening_line": "绳若只见直，不见颤，先别用手去解。"
+    },
+    "zhou_yansheng": {
+      "name": "周盐生",
+      "role": "货签记账人",
+      "background": "小时候只会认自己的乳名，靠在米栈照抄货签学会写字。如今他给不识字的脚夫画各家货记。",
+      "opening_line": "你找鱼尾朝里的那张。我画鱼，从来先画尾。"
+    },
+    "qin_zhaodou": {
+      "name": "秦照斗",
+      "role": "木斗修匠",
+      "background": "曾在外埠因一只缺角量斗吃过亏，回临安便专修旧斗。他把能留下的旧木留给客人。",
+      "opening_line": "松的是这块，我听了三十年。你不妨也敲一下。"
+    },
+    "jian_liuniang": {
+      "name": "简柳娘",
+      "role": "旧帆补缀匠",
+      "background": "年轻时和哥哥跑河，后来在岸边补帆。她替妹妹偷偷留了一块新帆布，预备让她自己学撑小船。",
+      "opening_line": "旧布越薄，针脚越得往哪儿躲？你捏捏看。"
+    },
+    "sun_yuzhi": {
+      "name": "孙雨织",
+      "role": "卖热饭的老妇",
+      "background": "丈夫曾是埠头夜班脚夫，她记得空腹下船是什么滋味。第一甑饭总留一碗给夜里靠岸的人。",
+      "opening_line": "这碗还盖着。夜船的人得走到这里才吃得上。"
+    },
+    "pei_aqiao": {
+      "name": "裴阿巧",
+      "role": "撑篙学徒",
+      "background": "母亲经营小磨坊，他却想载船。还掌不住重篙时先替船头递篙，也记住了什么风该等。",
+      "opening_line": "我看它往前，师父说它在打圈。你从岸上瞧得清么？"
+    },
+    "lu_shengwen": {
+      "name": "娄声闻",
+      "role": "北瓦说话人",
+      "background": "早年替馆里敲醒木，听熟了渔父故事却总忘一个尾声。女儿说每卷都可讲短些，先让最后一排听清。",
+      "opening_line": "我歇那一息，是留给你们想的。真把每一息都填满，还听甚么？"
+    },
+    "mao_dunying": {
+      "name": "茅顿影",
+      "role": "影戏灯手",
+      "background": "师从舅父。初学时把渡江剪成了一场大火，从此每副皮影背面都记一处灯距。",
+      "opening_line": "拿近了，它倒大，可你看得见桥洞么？"
+    },
+    "pan_shisui": {
+      "name": "潘石穗",
+      "role": "影偶刻工",
+      "background": "做过伞骨，改刻皮影后仍照旧箱尺寸存刀。她正在为受潮裂开的渔翁补一只可弯的手。",
+      "opening_line": "只有在灯前弯一下，我才知道它是不是一只手。"
+    },
+    "lu_xiaoyao": {
+      "name": "娄小遥",
+      "role": "戏棚候场童",
+      "background": "说话人的女儿，替父亲数迟到的听客。她画下每场的开头和结尾，回家说给耳背的外婆听。",
+      "opening_line": "结尾画在背面。外婆要我翻到那里才许告诉她。"
+    },
+    "ran_qingxin": {
+      "name": "冉青心",
+      "role": "瓦前汤饼摊主",
+      "background": "弟弟曾做棚里鼓手，过世后她把他留下的节拍用来记出碗先后。忙起来从不叫客人按衣着排队。",
+      "opening_line": "我敲三下，他听得懂是汤饼。台上若敲三下，那又是另一回事。"
+    },
+    "xie_bukong": {
+      "name": "谢不空",
+      "role": "收场鼓手",
+      "background": "年轻时赶过三家戏棚，左耳听力渐差便转到后台收场。他把磨破的旧鼓皮留给学徒练手。",
+      "opening_line": "我要看得见你的手。你举得稳，我就敲得稳。"
+    },
+    "tang_xiucai": {
+      "name": "唐修才",
+      "role": "替人读榜的布衣",
+      "background": "两次应试未中，在桥下为脚夫读租铺榜和家信。上周一封信写错埠头，他开始在纸边画小图。",
+      "opening_line": "信上说初三，他娘问的是新鞋穿了没。等我找找这一句。"
+    }
+  }
+}

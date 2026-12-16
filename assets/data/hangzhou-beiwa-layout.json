@@ -1,0 +1,657 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    145,
+    869
+  ],
+  "entries": {
+    "beiwa": [
+      1084,
+      873
+    ],
+    "south_gate": [
+      1440,
+      868
+    ],
+    "west_lane": [
+      1250,
+      875
+    ]
+  },
+  "ground": [
+    [
+      24,
+      835
+    ],
+    [
+      223,
+      823
+    ],
+    [
+      438,
+      819
+    ],
+    [
+      745,
+      817
+    ],
+    [
+      979,
+      816
+    ],
+    [
+      1293,
+      817
+    ],
+    [
+      1508,
+      819
+    ],
+    [
+      1508,
+      930
+    ],
+    [
+      25,
+      930
+    ]
+  ],
+  "stops": [
+    {
+      "id": "dock",
+      "label": "货埠",
+      "point": [
+        243,
+        857
+      ],
+      "activity": "beiwa_dock_look"
+    },
+    {
+      "id": "bridge",
+      "label": "桥市",
+      "point": [
+        629,
+        858
+      ],
+      "activity": "beiwa_bridge_look"
+    },
+    {
+      "id": "show",
+      "label": "北瓦",
+      "point": [
+        1084,
+        873
+      ],
+      "activity": "beiwa_show_open"
+    },
+    {
+      "id": "south",
+      "label": "御街南行",
+      "point": [
+        1455,
+        868
+      ],
+      "activity": "beiwa_walk_to_guan"
+    },
+    {
+      "id": "west",
+      "label": "钱塘门",
+      "point": [
+        1250,
+        875
+      ],
+      "activity": "beiwa_walk_to_qiantang"
+    },
+    {
+      "id": "north_he_rope",
+      "label": "看卸米石阶的旧缆",
+      "point": [
+        225,
+        906
+      ],
+      "activity": "north_he_rope",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_he_tag",
+      "label": "请裴阿巧比湿货签",
+      "point": [
+        285,
+        873
+      ],
+      "activity": "north_he_tag",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_he_talk",
+      "label": "找何晚潮商量",
+      "point": [
+        302,
+        907
+      ],
+      "activity": "north_he_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_he_read_public",
+      "label": "看阿巧写过名的交单",
+      "point": [
+        333,
+        894
+      ],
+      "activity": "north_he_read_public",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_he_read_quiet",
+      "label": "看小埠边的练缆记",
+      "point": [
+        118,
+        900
+      ],
+      "activity": "north_he_read_quiet",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_zhou_ledger",
+      "label": "在账桌边比两张鱼签",
+      "point": [
+        461,
+        864
+      ],
+      "activity": "north_zhou_ledger",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_zhou_measure",
+      "label": "去秦照斗处验试量木片",
+      "point": [
+        565,
+        894
+      ],
+      "activity": "north_zhou_measure",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_zhou_talk",
+      "label": "找周盐生商量",
+      "point": [
+        448,
+        900
+      ],
+      "activity": "north_zhou_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_zhou_read_mark",
+      "label": "回看账桌前挂起的附记",
+      "point": [
+        484,
+        866
+      ],
+      "activity": "north_zhou_read_mark",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_zhou_read_witness",
+      "label": "看后桌收好的两份见证",
+      "point": [
+        521,
+        900
+      ],
+      "activity": "north_zhou_read_witness",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_jian_threads",
+      "label": "帮简柳娘翻开旧帆的夹层",
+      "point": [
+        367,
+        893
+      ],
+      "activity": "north_jian_threads",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_jian_talk",
+      "label": "找简柳娘商量",
+      "point": [
+        395,
+        863
+      ],
+      "activity": "north_jian_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_lu_book",
+      "label": "到后排看娄小遥的三格画",
+      "point": [
+        966,
+        861
+      ],
+      "activity": "north_lu_book",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_lu_clap",
+      "label": "从末座比两次醒木",
+      "point": [
+        997,
+        906
+      ],
+      "activity": "north_lu_clap",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_lu_talk",
+      "label": "找娄声闻商量",
+      "point": [
+        1085,
+        832
+      ],
+      "activity": "north_lu_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_lu_read_invite",
+      "label": "看台前新添的小矮凳",
+      "point": [
+        1131,
+        882
+      ],
+      "activity": "north_lu_read_invite",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_lu_read_keep",
+      "label": "翻说本背页看小遥的名字",
+      "point": [
+        1025,
+        842
+      ],
+      "activity": "north_lu_read_keep",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_mao_joint",
+      "label": "请潘石穗试渔翁的新关节",
+      "point": [
+        1362,
+        858
+      ],
+      "activity": "north_mao_joint",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_mao_light",
+      "label": "在矮席比远近两处灯影",
+      "point": [
+        1217,
+        842
+      ],
+      "activity": "north_mao_light",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_mao_talk",
+      "label": "找茅顿影商量",
+      "point": [
+        1277,
+        865
+      ],
+      "activity": "north_mao_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_mao_read_bridge",
+      "label": "查看远灯落位的木记",
+      "point": [
+        1199,
+        889
+      ],
+      "activity": "north_mao_read_bridge",
+      "hide_shortcut": true
+    },
+    {
+      "id": "north_mao_read_hands",
+      "label": "翻画箱看新关节的场记",
+      "point": [
+        1397,
+        905
+      ],
+      "activity": "north_mao_read_hands",
+      "hide_shortcut": true
+    }
+  ],
+  "sound": {
+    "crossfade": [
+      330,
+      930
+    ],
+    "tea_x": -1000,
+    "calls": [
+      {
+        "id": "dock",
+        "x": 236,
+        "radius": 174
+      },
+      {
+        "id": "show",
+        "x": 1084,
+        "radius": 218
+      }
+    ]
+  },
+  "residents": {
+    "depth": [
+      831,
+      127,
+      925,
+      167
+    ],
+    "seed": 32937,
+    "destinations": {
+      "boats": [
+        [
+          104,
+          872
+        ],
+        [
+          174,
+          843
+        ],
+        [
+          275,
+          879
+        ]
+      ],
+      "ledger": [
+        [
+          446,
+          839
+        ],
+        [
+          466,
+          898
+        ],
+        [
+          552,
+          865
+        ]
+      ],
+      "sails": [
+        [
+          333,
+          854
+        ],
+        [
+          366,
+          891
+        ],
+        [
+          402,
+          852
+        ]
+      ],
+      "food": [
+        [
+          598,
+          858
+        ],
+        [
+          699,
+          874
+        ],
+        [
+          793,
+          862
+        ]
+      ],
+      "story": [
+        [
+          908,
+          890
+        ],
+        [
+          1019,
+          855
+        ],
+        [
+          1098,
+          904
+        ],
+        [
+          1159,
+          855
+        ]
+      ],
+      "shadow": [
+        [
+          1220,
+          879
+        ],
+        [
+          1303,
+          898
+        ],
+        [
+          1420,
+          835
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "he_wanchao",
+        "atlas": "res://assets/art/hangzhou_west_ridges/he-wanchao.png",
+        "home": [
+          241,
+          880
+        ],
+        "facing": "down",
+        "areas": [
+          "boats"
+        ],
+        "speed": 0.73,
+        "height": 1.06,
+        "tint": "#fff5e5",
+        "delay": 1.2
+      },
+      {
+        "id": "zhou_yansheng",
+        "atlas": "res://assets/art/hangzhou_west_ridges/zhou-yansheng.png",
+        "home": [
+          473,
+          860
+        ],
+        "facing": "down",
+        "areas": [
+          "ledger"
+        ],
+        "speed": 0.79,
+        "height": 0.98,
+        "tint": "#fff5e5",
+        "delay": 1.93
+      },
+      {
+        "id": "qin_zhaodou",
+        "atlas": "res://assets/art/hangzhou_west_ridges/qin-zhaodou.png",
+        "home": [
+          536,
+          874
+        ],
+        "facing": "down",
+        "areas": [
+          "ledger"
+        ],
+        "speed": 0.85,
+        "height": 0.9,
+        "tint": "#fff5e5",
+        "delay": 2.66
+      },
+      {
+        "id": "jian_liuniang",
+        "atlas": "res://assets/art/hangzhou_west_ridges/jian-liuniang.png",
+        "home": [
+          373,
+          838
+        ],
+        "facing": "down",
+        "areas": [
+          "sails"
+        ],
+        "speed": 0.9099999999999999,
+        "height": 1.06,
+        "tint": "#fff5e5",
+        "delay": 3.3899999999999997
+      },
+      {
+        "id": "sun_yuzhi",
+        "atlas": "res://assets/art/hangzhou_west_ridges/sun-yuzhi.png",
+        "home": [
+          650,
+          879
+        ],
+        "facing": "down",
+        "areas": [
+          "food"
+        ],
+        "speed": 0.73,
+        "height": 0.81,
+        "tint": "#fff5e5",
+        "delay": 4.12
+      },
+      {
+        "id": "pei_aqiao",
+        "atlas": "res://assets/art/hangzhou_west_ridges/pei-aqiao.png",
+        "home": [
+          133,
+          854
+        ],
+        "facing": "down",
+        "areas": [
+          "boats"
+        ],
+        "speed": 0.79,
+        "height": 1.04,
+        "tint": "#fff5e5",
+        "delay": 4.85
+      },
+      {
+        "id": "lu_shengwen",
+        "atlas": "res://assets/art/hangzhou_west_ridges/lu-shengwen.png",
+        "home": [
+          1087,
+          866
+        ],
+        "facing": "down",
+        "areas": [
+          "story"
+        ],
+        "speed": 0.85,
+        "height": 1.05,
+        "tint": "#fff5e5",
+        "delay": 5.58
+      },
+      {
+        "id": "mao_dunying",
+        "atlas": "res://assets/art/hangzhou_west_ridges/mao-dunying.png",
+        "home": [
+          1254,
+          839
+        ],
+        "facing": "down",
+        "areas": [
+          "shadow"
+        ],
+        "speed": 0.9099999999999999,
+        "height": 0.96,
+        "tint": "#fff5e5",
+        "delay": 6.31
+      },
+      {
+        "id": "pan_shisui",
+        "atlas": "res://assets/art/hangzhou_west_ridges/pan-shisui.png",
+        "home": [
+          1344,
+          854
+        ],
+        "facing": "down",
+        "areas": [
+          "shadow"
+        ],
+        "speed": 0.73,
+        "height": 0.93,
+        "tint": "#fff5e5",
+        "delay": 7.04
+      },
+      {
+        "id": "lu_xiaoyao",
+        "atlas": "res://assets/art/hangzhou_west_ridges/lu-xiaoyao.png",
+        "home": [
+          984,
+          886
+        ],
+        "facing": "down",
+        "areas": [
+          "story"
+        ],
+        "speed": 0.79,
+        "height": 0.72,
+        "tint": "#fff5e5",
+        "delay": 7.7700000000000005
+      },
+      {
+        "id": "ran_qingxin",
+        "atlas": "res://assets/art/hangzhou_west_ridges/ran-qingxin.png",
+        "home": [
+          785,
+          847
+        ],
+        "facing": "down",
+        "areas": [
+          "food"
+        ],
+        "speed": 0.85,
+        "height": 1.0,
+        "tint": "#fff5e5",
+        "delay": 8.5
+      },
+      {
+        "id": "xie_bukong",
+        "atlas": "res://assets/art/hangzhou_west_ridges/xie-bukong.png",
+        "home": [
+          1434,
+          874
+        ],
+        "facing": "down",
+        "areas": [
+          "shadow"
+        ],
+        "speed": 0.9099999999999999,
+        "height": 0.95,
+        "tint": "#fff5e5",
+        "delay": 9.229999999999999
+      },
+      {
+        "id": "tang_xiucai",
+        "atlas": "res://assets/art/hangzhou_west_ridges/tang-xiucai.png",
+        "home": [
+          889,
+          861
+        ],
+        "facing": "down",
+        "areas": [
+          "story"
+        ],
+        "speed": 0.73,
+        "height": 1.04,
+        "tint": "#fff5e5",
+        "delay": 9.959999999999999
+      }
+    ]
+  }
+}

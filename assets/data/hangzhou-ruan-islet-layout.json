@@ -1,0 +1,152 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    665,
+    847
+  ],
+  "ground": [
+    [
+      32,
+      812
+    ],
+    [
+      167,
+      790
+    ],
+    [
+      330,
+      811
+    ],
+    [
+      473,
+      758
+    ],
+    [
+      671,
+      736
+    ],
+    [
+      818,
+      730
+    ],
+    [
+      1004,
+      766
+    ],
+    [
+      1177,
+      814
+    ],
+    [
+      1408,
+      842
+    ],
+    [
+      1504,
+      840
+    ],
+    [
+      1504,
+      936
+    ],
+    [
+      32,
+      937
+    ]
+  ],
+  "stops": [
+    {
+      "id": "ruan_islet_mud",
+      "label": "在苇边试两格浅泥",
+      "point": [
+        421,
+        828
+      ],
+      "activity": "ruan_islet_mud"
+    },
+    {
+      "id": "ruan_islet_channel",
+      "label": "到木排另一头找短水路",
+      "point": [
+        1002,
+        819
+      ],
+      "activity": "ruan_islet_channel"
+    },
+    {
+      "id": "ruan_islet_to_lake_pavilion",
+      "label": "沿浅水搭舟回湖心",
+      "point": [
+        1379,
+        874
+      ],
+      "activity": "ruan_islet_to_lake_pavilion"
+    },
+    {
+      "id": "ruan_islet_to_gushan",
+      "label": "搭渡船往孤山北岸",
+      "point": [
+        118,
+        878
+      ],
+      "activity": "ruan_islet_to_gushan"
+    }
+  ],
+  "entries": {
+    "from_lake_pavilion": [
+      1297,
+      879
+    ],
+    "from_gushan": [
+      193,
+      868
+    ]
+  },
+  "cell_size": 12,
+  "residents": {
+    "people": [
+      {
+        "id": "qiu_lianwu",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/qiu-lianwu.png",
+        "home": [
+          564,
+          820
+        ],
+        "areas": [
+          "qiu_lianwu"
+        ],
+        "height": 1.0,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.4
+      }
+    ],
+    "destinations": {
+      "qiu_lianwu": [
+        [
+          437,
+          851
+        ],
+        [
+          639,
+          851
+        ],
+        [
+          770,
+          838
+        ]
+      ]
+    },
+    "depth": [
+      750,
+      96,
+      970,
+      140
+    ],
+    "seed": 3551
+  }
+}

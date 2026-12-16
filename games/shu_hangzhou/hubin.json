@@ -1,0 +1,90 @@
+{
+  "scene": {
+    "hangzhou_hubin": {
+      "label": "西湖 · 湖滨晴雨",
+      "description": "沿湖岸西望。先在檐下等一阵雨，再去石栏那边看湖上开晴。",
+      "background": "res://assets/art/hangzhou_south_banks/hubin.webp",
+      "accent": "#626b56",
+      "present": [
+        "player_yanqiu"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "hubin_to_lake_street": {
+      "label": "沿石岸回涌金门",
+      "description": "沿路到了涌金门湖埠。",
+      "result": "沿路到了涌金门湖埠。",
+      "scenes": [
+        "hangzhou_hubin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lake_street",
+      "target_entry": "from_hubin"
+    },
+    "hubin_shelter": {
+      "label": "在檐下停步避雨",
+      "description": "雨点从第一片瓦滑下，石沿先湿了一半。砚秋在檐下稍停，等湖那头的云往东移。",
+      "result": "雨点从第一片瓦滑下，石沿先湿了一半。砚秋在檐下稍停，等湖那头的云往东移。",
+      "scenes": [
+        "hangzhou_hubin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "hubin_shelter_seen": false
+        }
+      },
+      "set_flags": {
+        "hubin_shelter_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "hubin_clear": {
+      "label": "走到石栏看晴缝",
+      "description": "雨收住了。远处的山脚先亮，近湖还灰。砚秋沿石栏记下同一段湖面在晴雨里的两种颜色。",
+      "result": "雨收住了。远处的山脚先亮，近湖还灰。砚秋沿石栏记下同一段湖面在晴雨里的两种颜色。",
+      "scenes": [
+        "hangzhou_hubin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "hubin_shelter_seen": true,
+          "hubin_clear_seen": false
+        }
+      },
+      "set_flags": {
+        "hubin_clear_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "hubin_shelter_seen": false,
+    "hubin_clear_seen": false
+  },
+  "characters": {},
+  "resident_profiles": {}
+}

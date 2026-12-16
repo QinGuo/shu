@@ -1,0 +1,253 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    435,
+    725
+  ],
+  "entries": {
+    "lakeside": [
+      1406,
+      875
+    ]
+  },
+  "player_perspective": {
+    "model_height": 195.0,
+    "far": [
+      725,
+      110
+    ],
+    "near": [
+      875,
+      137
+    ]
+  },
+  "porter": {
+    "pause": 4.0,
+    "standing_height": 174,
+    "foot_anchor": 184,
+    "path": [
+      [
+        0.0,
+        625,
+        690,
+        107,
+        -1,
+        0.88
+      ],
+      [
+        1.45,
+        574,
+        712,
+        106,
+        -1,
+        0.98
+      ],
+      [
+        3.1,
+        529,
+        714,
+        101,
+        0,
+        0.96
+      ],
+      [
+        5.25,
+        472,
+        680,
+        75,
+        0,
+        0.82
+      ],
+      [
+        6.85,
+        451,
+        659,
+        54,
+        0,
+        0.92
+      ],
+      [
+        8.2,
+        451,
+        646,
+        41,
+        1,
+        0.98
+      ],
+      [
+        9.65,
+        476,
+        641,
+        36,
+        1,
+        0.95
+      ],
+      [
+        11.25,
+        524,
+        639,
+        32,
+        1,
+        0.84
+      ]
+    ]
+  },
+  "ground": [
+    [
+      28,
+      829
+    ],
+    [
+      327,
+      813
+    ],
+    [
+      369,
+      755
+    ],
+    [
+      381,
+      699
+    ],
+    [
+      557,
+      699
+    ],
+    [
+      591,
+      770
+    ],
+    [
+      658,
+      817
+    ],
+    [
+      930,
+      828
+    ],
+    [
+      1200,
+      829
+    ],
+    [
+      1507,
+      828
+    ],
+    [
+      1507,
+      932
+    ],
+    [
+      28,
+      932
+    ]
+  ],
+  "stops": [
+    {
+      "id": "city",
+      "label": "城内街口",
+      "point": [
+        435,
+        725
+      ],
+      "activity": "qiantang_walk_to_beiwa"
+    },
+    {
+      "id": "watch",
+      "label": "门洞更牌",
+      "point": [
+        533,
+        760
+      ],
+      "activity": "qiantang_watch_open"
+    },
+    {
+      "id": "baskets",
+      "label": "香篮摊",
+      "point": [
+        910,
+        858
+      ],
+      "activity": "qiantang_basket_open"
+    },
+    {
+      "id": "lake",
+      "label": "湖岸",
+      "point": [
+        1406,
+        875
+      ],
+      "activity": "qiantang_walk_to_lake"
+    },
+    {
+      "id": "gu_basket",
+      "label": "归还的香篮",
+      "point": [
+        986,
+        881
+      ],
+      "activity": "qiantang_gu_shoes",
+      "hide_shortcut": true
+    },
+    {
+      "id": "gu_talk",
+      "label": "篮摊边找顾阿霁",
+      "point": [
+        1082,
+        873
+      ],
+      "activity": "qiantang_gu_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "gu_shoe_counter",
+      "label": "墙边应二泉的鞋摊",
+      "point": [
+        736,
+        879
+      ],
+      "activity": "qiantang_gu_finish_measure",
+      "hide_shortcut": true
+    }
+  ],
+  "sound": {
+    "crossfade": [
+      540,
+      1240
+    ],
+    "water_at_right": true,
+    "tea_x": -1000
+  },
+  "baskets": {
+    "left": {
+      "detail": "提梁缠着蓝线，篮盖的边沿完好。",
+      "crop": [
+        52,
+        248,
+        468,
+        546
+      ]
+    },
+    "middle": {
+      "detail": "提梁缠着红线，篮盖前沿缺了一角。",
+      "crop": [
+        532,
+        248,
+        468,
+        546
+      ]
+    },
+    "right": {
+      "detail": "提梁缠着蓝线，篮盖前沿缺了一角。",
+      "crop": [
+        1014,
+        248,
+        468,
+        546
+      ]
+    }
+  }
+}

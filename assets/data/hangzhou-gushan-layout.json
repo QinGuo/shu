@@ -1,0 +1,294 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "spawn": [
+    760,
+    943
+  ],
+  "entries": {
+    "baidi": [
+      1410,
+      965
+    ],
+    "from_xiling": [
+      153,
+      938
+    ],
+    "from_ruan_islet": [
+      246,
+      951
+    ]
+  },
+  "ground": [
+    [
+      24,
+      893
+    ],
+    [
+      295,
+      886
+    ],
+    [
+      651,
+      886
+    ],
+    [
+      946,
+      887
+    ],
+    [
+      1215,
+      889
+    ],
+    [
+      1273,
+      921
+    ],
+    [
+      1510,
+      927
+    ],
+    [
+      1510,
+      1003
+    ],
+    [
+      24,
+      1003
+    ]
+  ],
+  "stops": [
+    {
+      "id": "bridge",
+      "label": "望桥处",
+      "point": [
+        334,
+        914
+      ],
+      "activity": "gushan_watch_bridge"
+    },
+    {
+      "id": "plum",
+      "label": "梅树下",
+      "point": [
+        1250,
+        937
+      ],
+      "activity": "gushan_look_plum"
+    },
+    {
+      "id": "baidi",
+      "label": "沿湖回平湖秋月",
+      "point": [
+        1410,
+        965
+      ],
+      "activity": "gushan_walk_autumn_moon"
+    },
+    {
+      "id": "xiling",
+      "label": "走西岸路去西泠桥",
+      "point": [
+        113,
+        951
+      ],
+      "activity": "gushan_walk_xiling"
+    },
+    {
+      "id": "gushan_qinglu_steps",
+      "label": "到孤山临湖的高阶看背风处",
+      "point": [
+        414,
+        906
+      ],
+      "activity": "gushan_qinglu_steps",
+      "hide_shortcut": true
+    },
+    {
+      "id": "linan_qinglu_read_sail",
+      "label": "去孤山看补写的背风渡牌",
+      "point": [
+        462,
+        910
+      ],
+      "activity": "linan_qinglu_read_sail",
+      "hide_shortcut": true
+    },
+    {
+      "id": "gushan_to_ruan_islet",
+      "label": "从北泊搭船去菱洲",
+      "point": [
+        275,
+        943
+      ],
+      "activity": "gushan_to_ruan_islet"
+    }
+  ],
+  "sampan": {
+    "path": [
+      [
+        105,
+        725
+      ],
+      [
+        309,
+        720
+      ],
+      [
+        509,
+        711
+      ],
+      [
+        704,
+        702
+      ],
+      [
+        886,
+        692
+      ],
+      [
+        1080,
+        690
+      ]
+    ],
+    "first_after": 0.6,
+    "duration": 27.0,
+    "interval": 7.0,
+    "width": 104
+  },
+  "residents": {
+    "depth": [
+      887,
+      120,
+      994,
+      154
+    ],
+    "seed": 14231,
+    "destinations": {
+      "ferry_crew": [
+        [
+          358,
+          933
+        ],
+        [
+          427,
+          917
+        ],
+        [
+          553,
+          936
+        ]
+      ],
+      "jiangkui": [
+        [
+          779,
+          918
+        ],
+        [
+          916,
+          948
+        ],
+        [
+          1002,
+          936
+        ]
+      ],
+      "sang_zhaomei": [
+        [
+          1139,
+          922
+        ],
+        [
+          1213,
+          940
+        ],
+        [
+          1360,
+          953
+        ]
+      ],
+      "zhu_zhiqiu": [
+        [
+          555,
+          910
+        ],
+        [
+          680,
+          941
+        ],
+        [
+          743,
+          962
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "jian_qinglu",
+        "atlas": "res://assets/art/hangzhou_west_ridges/jian-qinglu.png",
+        "home": [
+          417,
+          921
+        ],
+        "facing": "down",
+        "areas": [
+          "ferry_crew"
+        ],
+        "speed": 0.73,
+        "height": 1.0,
+        "tint": "#fff5e5",
+        "delay": 1.2
+      },
+      {
+        "id": "jiangkui",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/jiangkui.png",
+        "home": [
+          853,
+          926
+        ],
+        "areas": [
+          "jiangkui"
+        ],
+        "height": 1.06,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.8699999999999999
+      },
+      {
+        "id": "sang_zhaomei",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/sang-zhaomei.png",
+        "home": [
+          1264,
+          954
+        ],
+        "areas": [
+          "sang_zhaomei"
+        ],
+        "height": 0.87,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.34
+      },
+      {
+        "id": "zhu_zhiqiu",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/zhu-zhiqiu.png",
+        "home": [
+          630,
+          934
+        ],
+        "areas": [
+          "zhu_zhiqiu"
+        ],
+        "height": 1.0,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.8099999999999996
+      }
+    ]
+  }
+}

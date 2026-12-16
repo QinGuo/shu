@@ -1,0 +1,64 @@
+{
+  "source": "res://assets/art/shanxia_residents/source.json",
+  "usage": "依用户 2026-11-26 的请求，将选定角色造型适配到《蜀》的本机试玩。角色条目未登记独立许可。",
+  "motion": "Same pinned deck/walk asset, source and license documented in the source record.",
+  "bake": "Godot 4.7.2 stable Compatibility with AMD Radeon 780M. Fixed orthographic camera; bearings aligned to sprite facings. Copy the bake script into the pinned source motion project and pass a destination directory.",
+  "recipe": "tools/render_chengdu_first_street_walk.gd",
+  "cell": [
+    160,
+    240
+  ],
+  "anchor": [
+    80,
+    203
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "rows": "1 idle pose followed by 8 evenly sampled frames of one walk cycle",
+  "assets": [
+    {
+      "id": "he_shouchuan",
+      "asset_id": "zheng-zhilong",
+      "model_version": "1.0.0",
+      "model_sha256": "322ffc6a15b7821834ecbb7fb835ab4157da24e77245dd4fc5ccc445d4a38adb",
+      "atlas": "res://assets/art/chengdu_first_street_walk/he_shouchuan.png",
+      "atlas_sha256": "6a30434fc99848752b63c8124b8a7fb2d1e2164e786f81e64b4b40daee2f55ae"
+    },
+    {
+      "id": "luo_songnian",
+      "asset_id": "zheng-chenggong",
+      "model_version": "1.0.0",
+      "model_sha256": "44dfd8e012c07c837109f068d41462bebe4975ec1384bcf66945c1cce71a978b",
+      "atlas": "res://assets/art/chengdu_first_street_walk/luo_songnian.png",
+      "atlas_sha256": "d8ca7e1e3acac527a27dc462e068a617b7967446a19f7d32fada0fc41726047f"
+    },
+    {
+      "id": "liu_zhiheng",
+      "asset_id": "zheng-jing",
+      "model_version": "1.0.0",
+      "model_sha256": "8bf0303a3571a375f896d425ee003d9ae80ee3664232358d7343758ae996cec7",
+      "atlas": "res://assets/art/chengdu_first_street_walk/liu_zhiheng.png",
+      "atlas_sha256": "aa37e74ab0696b059850f80d3c20b251fd15347753a010e5248c4bd299d9faa2"
+    },
+    {
+      "id": "zhou_xiaoman",
+      "asset_id": "zheng-sen",
+      "model_version": "1.0.0",
+      "model_sha256": "714e50fe4d52daad7eeb51133af2dad3c7ef1b04155f41060d7e86535f3f9692",
+      "atlas": "res://assets/art/chengdu_first_street_walk/zhou_xiaoman.png",
+      "atlas_sha256": "b8924790ff69f6e2f43e34b62b7e9f8e220f1529ea326a9a11d8021fae86d5b5"
+    },
+    {
+      "id": "su_ahe",
+      "asset_id": "zheng-keshuang",
+      "model_version": "1.0.0",
+      "model_sha256": "f14d45678f1aadb8f8ece32da8e7063e112725e96a4903fd47357f5fc77aa5b4",
+      "atlas": "res://assets/art/chengdu_first_street_walk/su_ahe.png",
+      "atlas_sha256": "486c92d2549451b4404b42b37f988c461102ab01b2d8651f900c3b4ad5662716"
+    }
+  ]
+}

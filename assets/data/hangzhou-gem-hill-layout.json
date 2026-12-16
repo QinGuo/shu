@@ -1,0 +1,161 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      25,
+      749
+    ],
+    [
+      193,
+      741
+    ],
+    [
+      380,
+      741
+    ],
+    [
+      550,
+      728
+    ],
+    [
+      735,
+      725
+    ],
+    [
+      910,
+      736
+    ],
+    [
+      1088,
+      748
+    ],
+    [
+      1358,
+      737
+    ],
+    [
+      1510,
+      730
+    ],
+    [
+      1510,
+      974
+    ],
+    [
+      25,
+      974
+    ]
+  ],
+  "spawn": [
+    465,
+    858
+  ],
+  "entries": {
+    "from_beishan": [
+      157,
+      846
+    ],
+    "from_tower": [
+      1352,
+      841
+    ],
+    "from_yellow": [
+      442,
+      849
+    ]
+  },
+  "stops": [
+    {
+      "id": "beishan",
+      "label": "石阶下北山湖岸",
+      "point": [
+        88,
+        838
+      ],
+      "activity": "gem_hill_to_beishan"
+    },
+    {
+      "id": "alcove",
+      "label": "背风的石龛",
+      "point": [
+        241,
+        790
+      ],
+      "activity": "gem_hill_shelter"
+    },
+    {
+      "id": "gap",
+      "label": "能看湖的风口",
+      "point": [
+        896,
+        776
+      ],
+      "activity": "gem_hill_gap"
+    },
+    {
+      "id": "tower",
+      "label": "去保俶塔的山脊小径",
+      "point": [
+        1449,
+        839
+      ],
+      "activity": "gem_hill_to_bao_chu"
+    },
+    {
+      "id": "yellow_dragon",
+      "label": "过山径去黄龙洞",
+      "point": [
+        392,
+        820
+      ],
+      "activity": "gem_hill_to_yellow_dragon"
+    }
+  ],
+  "cell_size": 16,
+  "residents": {
+    "seed": 9924,
+    "depth": [
+      738,
+      88,
+      970,
+      135
+    ],
+    "destinations": {
+      "zhong_zaoxia": [
+        [
+          375,
+          818
+        ],
+        [
+          723,
+          810
+        ],
+        [
+          991,
+          826
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "zhong_zaoxia",
+        "atlas": "res://assets/art/hangzhou_north_shore/zhong-zaoxia.png",
+        "home": [
+          587,
+          836
+        ],
+        "facing": "down",
+        "areas": [
+          "zhong_zaoxia"
+        ],
+        "speed": 0.83,
+        "height": 1.0,
+        "tint": "#fffaee",
+        "delay": 1.8
+      }
+    ]
+  }
+}

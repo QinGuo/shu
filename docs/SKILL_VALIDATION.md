@@ -6,7 +6,7 @@
 
 - shu 基线：main / acf2bf8；当前 Mac 独立副本，Godot 4.7.2.stable.official.ed1daf0bf。
 - game-cultivation-build：沿用 shu 仓库级 0.1.0，已读必需资料、项目绑定、支线接入与 tea 原稿。
-- game-art：来自 https://github.com/jggagi/skills/tree/main/.agents/skills/game-art ，固定读取提交 d97b8e7eda1239f3ebb2e894baa1ac3e93c06517；按 skill 要求安装到 shu 的 .agents/skills/game-art，逐文件字节校验通过。
+- game-art：来自  ，固定读取提交 d97b8e7eda1239f3ebb2e894baa1ac3e93c06517；按 skill 要求安装到 shu 的 .agents/skills/game-art，逐文件字节校验通过。
 - 复用 docs/concepts、assets/art、art/prompts；新增 art/config.json、art/.gdignore，忽略 art/work 与 Python 缓存。现有素材、来源记录、剧情原稿与玩法代码保持原字节。
 - 使用已有 Python 3.12.9；无需安装依赖或修改全局环境。
 
@@ -35,4 +35,4 @@ Qwen 当前进程缺少 DASHSCOPE_API_KEY 与 QWEN_IMAGE_ENDPOINT，真实生成
 
 ## 后续源码归档复核（2026-10-05）
 
-用户后续确认默认分工为 Codex 建立 reference、Qwen 检查小样后生成批量美术，并要求保存到 GitHub；该规则已更新本项目 game-art 的 SKILL 与 provider policy。上文逐字节来源校验和模型路由描述属于最初安装阶段，不代表当前修改后的包仍与上游原提交逐字节相同。此次用现有 Python 3.12.7 重跑 35 项离线 unittest，全部通过；没有新的在线生图调用。项目配置／来源记录保持相对路径且无凭据；art/work 候选和测试日志不提交。
+用户后续确认默认分工为 Codex 建立 reference、Qwen 检查小样后生成批量美术，并要求保存到 远端仓库；该规则已更新本项目 game-art 的 SKILL 与 provider policy。上文逐字节来源校验和模型路由描述属于最初安装阶段，不代表当前修改后的包仍与上游原提交逐字节相同。此次用现有 Python 3.12.7 重跑 35 项离线 unittest，全部通过；没有新的在线生图调用。项目配置／来源记录保持相对路径且无凭据；art/work 候选和测试日志不提交。

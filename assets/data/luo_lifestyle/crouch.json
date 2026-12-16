@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "source": "docs/concepts/luo-cat-reference-v2/reference.png",
+  "source_sha256": "61904aa2868017bc4ae2d6521d5657761b5d3ec9bd2e13eced11ad24062d8505",
+  "art_scale": 0.3,
+  "actors": {
+    "chef": {
+      "texture": "res://assets/art/luo_cat_crouch/chef.png",
+      "region": [
+        0,
+        0
+      ],
+      "cell": [
+        800,
+        928
+      ],
+      "foot": [
+        332,
+        904
+      ],
+      "neck_y": 317,
+      "hip_y": 592,
+      "head_box": [
+        290,
+        20,
+        310,
+        300
+      ],
+      "elbow_side": 1,
+      "bones": [
+        [
+          "Root",
+          "",
+          342,
+          772
+        ],
+        [
+          "Torso",
+          "Root",
+          342,
+          497
+        ],
+        [
+          "Head",
+          "Torso",
+          452,
+          302
+        ],
+        [
+          "Upper",
+          "Torso",
+          527,
+          427
+        ],
+        [
+          "Fore",
+          "Upper",
+          614,
+          497
+        ],
+        [
+          "Hand",
+          "Fore",
+          708,
+          544
+        ]
+      ],
+      "zones": [
+        {
+          "polygon": [
+            [
+              493,
+              385
+            ],
+            [
+              561,
+              404
+            ],
+            [
+              602,
+              445
+            ],
+            [
+              658,
+              486
+            ],
+            [
+              738,
+              506
+            ],
+            [
+              784,
+              581
+            ],
+            [
+              789,
+              622
+            ],
+            [
+              757,
+              631
+            ],
+            [
+              724,
+              590
+            ],
+            [
+              674,
+              587
+            ],
+            [
+              648,
+              557
+            ],
+            [
+              587,
+              536
+            ],
+            [
+              547,
+              504
+            ],
+            [
+              498,
+              481
+            ]
+          ],
+          "chain": [
+            "Upper",
+            "Fore",
+            "Hand"
+          ],
+          "feather": 12
+        }
+      ],
+      "markers": {
+        "finger": {
+          "point": [
+            774,
+            610
+          ],
+          "bone": "Hand"
+        }
+      }
+    },
+    "cat": {
+      "texture": "res://assets/art/luo_cat_crouch/cat.png",
+      "region": [
+        0,
+        0
+      ],
+      "cell": [
+        576,
+        448
+      ],
+      "foot": [
+        250,
+        428
+      ],
+      "neck_y": 220,
+      "hip_y": 367,
+      "head_box": [
+        35,
+        25,
+        245,
+        220
+      ],
+      "bones": [
+        [
+          "Root",
+          "",
+          250,
+          428
+        ],
+        [
+          "Torso",
+          "Root",
+          274,
+          309
+        ],
+        [
+          "Head",
+          "Torso",
+          188,
+          193
+        ],
+        [
+          "Hand",
+          "Torso",
+          140,
+          290
+        ],
+        [
+          "Tail",
+          "Root",
+          374,
+          388
+        ]
+      ],
+      "zones": [
+        {
+          "polygon": [
+            [
+              -10,
+              198
+            ],
+            [
+              110,
+              190
+            ],
+            [
+              170,
+              265
+            ],
+            [
+              170,
+              335
+            ],
+            [
+              85,
+              335
+            ],
+            [
+              -10,
+              300
+            ]
+          ],
+          "chain": [
+            "Hand"
+          ],
+          "feather": 22
+        },
+        {
+          "polygon": [
+            [
+              355,
+              340
+            ],
+            [
+              530,
+              310
+            ],
+            [
+              563,
+              391
+            ],
+            [
+              530,
+              445
+            ],
+            [
+              355,
+              445
+            ]
+          ],
+          "chain": [
+            "Tail"
+          ],
+          "feather": 18
+        }
+      ],
+      "markers": {
+        "nose": {
+          "point": [
+            55,
+            142
+          ],
+          "bone": "Head"
+        },
+        "paw": {
+          "point": [
+            39,
+            262
+          ],
+          "bone": "Hand"
+        },
+        "support": {
+          "point": [
+            112,
+            414
+          ],
+          "bone": "Root"
+        }
+      }
+    }
+  }
+}

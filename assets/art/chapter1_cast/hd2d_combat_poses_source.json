@@ -1,0 +1,272 @@
+{
+  "purpose": "7-pose skeletal-articulated HD-2D combat, guard, recoil & painterly dorsal stances (windup, strike_a, strike_b, finisher, turn_back, guard_brace, hit_recoil) for Shen Tinglan, Qingya Staff Disciple, and Songmen Blade Disciple.",
+  "generator": "tools/render_hd2d_action_frames.py",
+  "derived_from": [
+    "assets/art/tinglan/back-mountain.webp",
+    "assets/art/shanxia_stone_bridge/token-sample.png"
+  ],
+  "license": "Original Shu repository art + continuous split-limb skeletal mesh articulation, symmetric painterly quilting & procedural Inkscape Song-ink vector weapons/forearms.",
+  "sheet_size": [
+    6300,
+    2880
+  ],
+  "cell_size": [
+    900,
+    960
+  ],
+  "sha256": "886f4dcf51fe53a5a54cb2cbd50d836cb325937f7e504f6dc3bb29499e6c62fd",
+  "poses": {
+    "tinglan_windup": {
+      "region": [
+        0,
+        0,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 847.0,
+      "natural_facing": 1.0
+    },
+    "tinglan_strike_a": {
+      "region": [
+        900,
+        0,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 847.0,
+      "natural_facing": 1.0
+    },
+    "tinglan_strike_b": {
+      "region": [
+        1800,
+        0,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 847.0,
+      "natural_facing": 1.0
+    },
+    "tinglan_finisher": {
+      "region": [
+        2700,
+        0,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 847.0,
+      "natural_facing": 1.0
+    },
+    "tinglan_turn_back": {
+      "region": [
+        3600,
+        0,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 847.0,
+      "natural_facing": 1.0
+    },
+    "tinglan_guard_brace": {
+      "region": [
+        4500,
+        0,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 847.0,
+      "natural_facing": 1.0
+    },
+    "tinglan_hit_recoil": {
+      "region": [
+        5400,
+        0,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 847.0,
+      "natural_facing": 1.0
+    },
+    "staff_windup": {
+      "region": [
+        0,
+        960,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 794.0,
+      "natural_facing": -1.0
+    },
+    "staff_strike_a": {
+      "region": [
+        900,
+        960,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 794.0,
+      "natural_facing": -1.0
+    },
+    "staff_strike_b": {
+      "region": [
+        1800,
+        960,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 794.0,
+      "natural_facing": -1.0
+    },
+    "staff_finisher": {
+      "region": [
+        2700,
+        960,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 794.0,
+      "natural_facing": -1.0
+    },
+    "staff_turn_back": {
+      "region": [
+        3600,
+        960,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 794.0,
+      "natural_facing": -1.0
+    },
+    "staff_guard_brace": {
+      "region": [
+        4500,
+        960,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 794.0,
+      "natural_facing": -1.0
+    },
+    "staff_hit_recoil": {
+      "region": [
+        5400,
+        960,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 794.0,
+      "natural_facing": -1.0
+    },
+    "blade_windup": {
+      "region": [
+        0,
+        1920,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 823.0,
+      "natural_facing": -1.0
+    },
+    "blade_strike_a": {
+      "region": [
+        900,
+        1920,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 823.0,
+      "natural_facing": -1.0
+    },
+    "blade_strike_b": {
+      "region": [
+        1800,
+        1920,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 823.0,
+      "natural_facing": -1.0
+    },
+    "blade_finisher": {
+      "region": [
+        2700,
+        1920,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 823.0,
+      "natural_facing": -1.0
+    },
+    "blade_turn_back": {
+      "region": [
+        3600,
+        1920,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 823.0,
+      "natural_facing": -1.0
+    },
+    "blade_guard_brace": {
+      "region": [
+        4500,
+        1920,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 823.0,
+      "natural_facing": -1.0
+    },
+    "blade_hit_recoil": {
+      "region": [
+        5400,
+        1920,
+        900,
+        926
+      ],
+      "foot_y_in_cell": 920,
+      "spine_x_in_cell": 450,
+      "body_px": 823.0,
+      "natural_facing": -1.0
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "source": "docs/concepts/luo-cat-reference-v2/reference.png",
+  "source_sha256": "61904aa2868017bc4ae2d6521d5657761b5d3ec9bd2e13eced11ad24062d8505",
+  "reference_source": "docs/concepts/luo-cat-reference-v2/source.json",
+  "provider": "Alibaba Cloud Bailian CLI 2.10.1",
+  "model": "qwen-image-3.0",
+  "author": "Original generated reference; offline alpha and native motion by Codex for Shu",
+  "license": "Project-generated assets subject to original provider terms, no third-party open license asserted",
+  "recipe": "Row-wise warm-paper estimate from outer60px borders, exterior-connected max RGB distance <23; retain seeded person/cat components; authored sole/paw silhouette gates remove baked floor patches; inward1px alpha feather65%; source RGB unchanged",
+  "tool": "tools/package_luo_cat_crouch.py",
+  "tool_sha256": "a61f7e4368911ff78ebe57cc6310da835293308c633c59f65b1cd4bc50504422",
+  "new_cloud_calls": 0,
+  "new_models": 0,
+  "assets": {
+    "chef": {
+      "file": "assets/art/luo_cat_crouch/chef.png",
+      "sha256": "1261f17bd773893da77b33a7bda99f1610f92d8cb24c382df8a804d8173981c0",
+      "crop_from_reference": [
+        128,
+        48,
+        928,
+        976
+      ],
+      "size": [
+        800,
+        928
+      ],
+      "foot": [
+        332,
+        904
+      ],
+      "alpha_bbox": [
+        32,
+        24,
+        782,
+        905
+      ],
+      "opaque_pixels": 335322,
+      "rgb_identical_to_reference_crop": true
+    },
+    "cat": {
+      "file": "assets/art/luo_cat_crouch/cat.png",
+      "sha256": "69de8f56f7abd8896e8fef472d296de7e38ad7a916b97c6b3c79d268a2c2bd56",
+      "crop_from_reference": [
+        896,
+        512,
+        1472,
+        960
+      ],
+      "size": [
+        576,
+        448
+      ],
+      "foot": [
+        250,
+        428
+      ],
+      "alpha_bbox": [
+        13,
+        26,
+        527,
+        429
+      ],
+      "opaque_pixels": 94206,
+      "rgb_identical_to_reference_crop": true
+    }
+  },
+  "status": "packaged for local rig review, animation user acceptance pending"
+}

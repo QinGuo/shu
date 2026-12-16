@@ -1,0 +1,158 @@
+{
+  "scene": {
+    "hangzhou_lotus_yard": {
+      "label": "西湖 · 曲院风荷",
+      "description": "从宋时麯院旁的荷塘取景。可辨风中的荷叶，到洗瓮架旁搭把手。",
+      "background": "res://assets/art/hangzhou_west_hills/lotus_yard.webp",
+      "accent": "#5d6a54",
+      "present": [
+        "player_yanqiu",
+        "sui_pingye",
+        "du_qingbei"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "lotus_yard_to_yue_tomb": {
+      "label": "循竹径去栖霞岭",
+      "description": "沿路到了岳墓。",
+      "result": "沿路到了岳墓。",
+      "scenes": [
+        "hangzhou_lotus_yard"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_yue_tomb",
+      "target_entry": "from_lotus"
+    },
+    "lotus_yard_to_twin_peaks": {
+      "label": "往洪春桥看双峰",
+      "description": "沿路到了双峰插云。",
+      "result": "沿路到了双峰插云。",
+      "scenes": [
+        "hangzhou_lotus_yard"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_twin_peaks",
+      "target_entry": "from_lotus"
+    },
+    "lotus_yard_to_guozhuang": {
+      "label": "沿水边去郭庄",
+      "description": "沿路到了郭庄小园。",
+      "result": "沿路到了郭庄小园。",
+      "scenes": [
+        "hangzhou_lotus_yard"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_guozhuang",
+      "target_entry": "from_lotus"
+    },
+    "lotus_yard_leaf": {
+      "label": "帮隋平叶辨迎风荷",
+      "description": "隋平叶将一截细竹平在水面。从埂这头望，最外一圈荷叶先露白背，再往里才见花梗摇动。砚秋记下风转的方向。",
+      "result": "隋平叶将一截细竹平在水面。从埂这头望，最外一圈荷叶先露白背，再往里才见花梗摇动。砚秋记下风转的方向。",
+      "scenes": [
+        "hangzhou_lotus_yard"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lotus_yard_leaf_seen": false
+        }
+      },
+      "set_flags": {
+        "lotus_yard_leaf_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "lotus_yard_vat": {
+      "label": "同杜清杯倒净瓮底水",
+      "description": "杜清杯把瓮沿靠在木架上，请砚秋顺着刚辨出的下风处让半步。细水从瓮底走净，回风只吹散几滴，没打上岸边晒着的盖。",
+      "result": "杜清杯把瓮沿靠在木架上，请砚秋顺着刚辨出的下风处让半步。细水从瓮底走净，回风只吹散几滴，没打上岸边晒着的盖。",
+      "scenes": [
+        "hangzhou_lotus_yard"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "lotus_yard_vat_seen": false,
+          "lotus_yard_leaf_seen": true
+        }
+      },
+      "set_flags": {
+        "lotus_yard_vat_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "lotus_yard_leaf_seen": false,
+    "lotus_yard_vat_seen": false
+  },
+  "characters": {
+    "sui_pingye": {
+      "name": "隋平叶",
+      "role": "荷塘看埂人",
+      "portrait": ""
+    },
+    "du_qingbei": {
+      "name": "杜清杯",
+      "role": "曲院洗瓮人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "sui_pingye": {
+      "name": "隋平叶",
+      "role": "荷塘看埂人",
+      "background": "青少年时被荷叶遮住视线踩坏新埂，从此在叶下插低低的细竹给人辨路。",
+      "opening_line": "路在叶子下边，花只管开。"
+    },
+    "du_qingbei": {
+      "name": "杜清杯",
+      "role": "曲院洗瓮人",
+      "background": "祖母做曲，教她一掀瓮盖先找霉味。她后来替近湖各家保管停用的瓮。",
+      "opening_line": "敲瓮像叩门，敲太重它就不应了。"
+    }
+  }
+}

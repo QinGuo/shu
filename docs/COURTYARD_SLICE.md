@@ -1,6 +1,6 @@
 # 山门庭院 v1 · 独立动态场景切片
 
-日期：2026-10-07（客户端日期）。基线 `origin/main` / `9cab32a52a497e93ac52f3eaa4e71c814b8b30d4`；分支 `codex/mountain-gate-courtyard-v1`。主 checkout 干净但比远端落后6提交，本轮只刷新远端并建立新隔离工作树；已有工作树和 `.local` 保留。未提交／推送／合并／公开部署。
+日期：2026-10-07（客户端日期）。基线 `main baseline` / `9cab32a52a497e93ac52f3eaa4e71c814b8b30d4`；分支 `codex/mountain-gate-courtyard-v1`。主 checkout 干净但比远端落后6提交，本轮只刷新远端并建立新隔离工作树；已有工作树和 `.local` 保留。未提交／推送／合并／公开部署。
 
 ## 体验与范围
 
@@ -41,6 +41,6 @@ EnvironmentPresenter复用profile组合和独立平滑过渡，AmbientLifePresen
 
 全部日志／截图在本工作树 `.local/qa/courtyard-v1/`，不进入Git。原生完整参考 `02-clear.png`、`04-light-rain.png`；Web完整截图 `courtyard-web-clear-day.jpg`、`courtyard-web-rain-dusk.jpg`、`courtyard-web-moving-pet.jpg`、`courtyard-web-resume-pet.jpg`。
 
-回归边界：原听雨廊ambient套件154项有12项失败；对同一最新origin/main建立未修改基线并运行，逐项结果完全一致（142通过／12失败）。失效断言涉及既有落点／雨退休／鸟Static及headless tween；记录 `tingyu-baseline-comparison.json`。不能将该套件写成全通过，也没有把既有失败算作庭院新增回归。
+回归边界：原听雨廊ambient套件154项有12项失败；对同一最新主分支基线建立未修改基线并运行，逐项结果完全一致（142通过／12失败）。失效断言涉及既有落点／雨退休／鸟Static及headless tween；记录 `tingyu-baseline-comparison.json`。不能将该套件写成全通过，也没有把既有失败算作庭院新增回归。
 
 Windows实机、手机、低配、长时运行未验证；本轮没有声音系统。用户于本chat确认「验收通过」，本轮构图、天气、阵风、橘猫与交互体验收尾。下一独立验收项为Windows实机及其他尚未执行的平台／稳定性检查；本次认可不扩展到这些项目。Git归档或公开发布按后续明确授权处理。

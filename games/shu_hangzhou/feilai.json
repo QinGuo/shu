@@ -1,0 +1,125 @@
+{
+  "scene": {
+    "hangzhou_feilai": {
+      "label": "西山 · 飞来峰",
+      "description": "冷泉溪畔的石灰岩龛影。沿干石径找舒圆印，辨清石龛背光处。",
+      "background": "res://assets/art/hangzhou_west_hills/feilai.webp",
+      "accent": "#5d6a54",
+      "present": [
+        "player_yanqiu",
+        "shu_yuanyin"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "feilai_to_lingyin": {
+      "label": "沿冷泉溪回灵隐",
+      "description": "沿路到了山门古径。",
+      "result": "沿路到了山门古径。",
+      "scenes": [
+        "hangzhou_feilai"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lingyin",
+      "target_entry": "from_feilai"
+    },
+    "feilai_leaves": {
+      "label": "帮舒圆印扫开石径湿叶",
+      "description": "舒圆印把小刷包在手心，叫砚秋只扫脚边石路，不去碰岩上的龛口。翻开的湿叶边下露出浅浅的旧水线。",
+      "result": "舒圆印把小刷包在手心，叫砚秋只扫脚边石路，不去碰岩上的龛口。翻开的湿叶边下露出浅浅的旧水线。",
+      "scenes": [
+        "hangzhou_feilai"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "feilai_leaves_seen": false
+        }
+      },
+      "set_flags": {
+        "feilai_leaves_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "feilai_relief": {
+      "label": "退到溪边看背光石龛",
+      "description": "退两步，方才藏在石影里的浅龛多出两轮衣纹。舒圆印指着水线说，抬眼认纹时也得先认脚下的干石。砚秋记下看清这两处的站位。",
+      "result": "退两步，方才藏在石影里的浅龛多出两轮衣纹。舒圆印指着水线说，抬眼认纹时也得先认脚下的干石。砚秋记下看清这两处的站位。",
+      "scenes": [
+        "hangzhou_feilai"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "feilai_relief_seen": false,
+          "feilai_leaves_seen": true
+        }
+      },
+      "set_flags": {
+        "feilai_relief_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "feilai_to_south_peak": {
+      "label": "石径上南高峰",
+      "description": "沿路到了南高峰。",
+      "result": "沿路到了南高峰。",
+      "scenes": [
+        "hangzhou_feilai"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_south_peak",
+      "target_entry": "from_feilai"
+    }
+  },
+  "initial_flags": {
+    "feilai_leaves_seen": false,
+    "feilai_relief_seen": false
+  },
+  "characters": {
+    "shu_yuanyin": {
+      "name": "舒圆印",
+      "role": "石窟前扫径人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "shu_yuanyin": {
+      "name": "舒圆印",
+      "role": "石窟前扫径人",
+      "background": "父亲常抹掉石面乱刻的红蜡。她如今留可搬的试拓石给人摸纹。",
+      "opening_line": "想试手就用这块。山上的风雨已经够忙了。"
+    }
+  }
+}

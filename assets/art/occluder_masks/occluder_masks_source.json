@@ -1,0 +1,172 @@
+{
+  "purpose": "Compact lossless-WebP RGB foreground prop alpha (R), baseline UV Y (G), and silhouette peek (B) masks for Y-sort roaming and 3D dynamic occlusion.",
+  "generator": "tools/bake_foreground_occluder_masks.py",
+  "total_bytes": 178750,
+  "masks": {
+    "assets/art/occluder_masks/tea_sword_terrace_occ.webp": {
+      "file": "assets/art/occluder_masks/tea_sword_terrace_occ.webp",
+      "derived_from": "assets/art/tea/tea-terrace-v1.png",
+      "size": [
+        640,
+        240
+      ],
+      "bytes": 18266,
+      "coverage_pct": 24.63,
+      "sha256": "11b0f7bc946a722518ff41ff81d1fe03d4d8fabe37e131f6e919385dea700619"
+    },
+    "assets/art/occluder_masks/tea_old_courtyard_occ.webp": {
+      "file": "assets/art/occluder_masks/tea_old_courtyard_occ.webp",
+      "derived_from": "assets/art/tea-c/tea-courtyard-reference-v1.png",
+      "size": [
+        623,
+        280
+      ],
+      "bytes": 1008,
+      "coverage_pct": 34.35,
+      "sha256": "92d7156d2a37d240a2dfe286212c22c3cb2da2aa42ed6fb8a403add07c1aaffc"
+    },
+    "assets/art/occluder_masks/century_park_bg_occ.webp": {
+      "file": "assets/art/occluder_masks/century_park_bg_occ.webp",
+      "derived_from": "assets/art/xiake_ui/century_park_bg.webp",
+      "size": [
+        960,
+        288
+      ],
+      "bytes": 17806,
+      "coverage_pct": 22.34,
+      "sha256": "396840bfa2a49b00a0e5b84b558b7230f061977165ef80748acac0bf91b0a6de"
+    },
+    "assets/art/occluder_masks/plate_shushan_courtyard_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_shushan_courtyard_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_shushan_courtyard.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 23906,
+      "coverage_pct": 10.13,
+      "sha256": "8aaaf99abb373cccd4207752fea5f9775b31066665a5e9de2ad3bbd743b63e89"
+    },
+    "assets/art/occluder_masks/plate_tingyu_rain_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_tingyu_rain_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_tingyu_rain.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 34718,
+      "coverage_pct": 12.56,
+      "sha256": "2b5c752345601a8e91f23d6225a5566c85fcdcfcb3dfac3f5ed1494f967c68f2"
+    },
+    "assets/art/occluder_masks/plate_bamboo_pavilion_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_bamboo_pavilion_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_bamboo_pavilion.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 13236,
+      "coverage_pct": 8.47,
+      "sha256": "5acb64ef168a64586b1b4fcecb958795b713eae97fb80c404495dd9d5d6f359c"
+    },
+    "assets/art/occluder_masks/plate_herb_valley_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_herb_valley_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_herb_valley.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 10402,
+      "coverage_pct": 6.34,
+      "sha256": "ac96658e2ba7a3fb7bd3826d662d99c74ed03e8dba2b9102c2d2f01bdc43310e"
+    },
+    "assets/art/occluder_masks/plate_market_street_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_market_street_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_market_street.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 872,
+      "coverage_pct": 6.83,
+      "sha256": "82beff5bcbfca843c8dff58c0a060e7d5040c4aed7d550cf6222604a58ac75ce"
+    },
+    "assets/art/occluder_masks/plate_wentian_terrace_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_wentian_terrace_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_wentian_terrace.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 10702,
+      "coverage_pct": 13.59,
+      "sha256": "f2a55e671cec3420c15be3db682ad814137bf8d2d9a99a64923235e76596d935"
+    },
+    "assets/art/occluder_masks/plate_chengdu_wanli_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_chengdu_wanli_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_chengdu_wanli.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 800,
+      "coverage_pct": 13.07,
+      "sha256": "3e58c06b8202762719e9014494f304963a7ccc3db51a61247e5a9c4d4d85ade6"
+    },
+    "assets/art/occluder_masks/plate_hangzhou_westlake_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_hangzhou_westlake_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_hangzhou_westlake.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 21530,
+      "coverage_pct": 20.31,
+      "sha256": "b6d16d2941b6dcedb2527e0423d46ec69fdc1ddc46204081c2f61ce9a70c6f17"
+    },
+    "assets/art/occluder_masks/plate_cangxuan_ruins_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_cangxuan_ruins_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_cangxuan_ruins.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 10190,
+      "coverage_pct": 20.34,
+      "sha256": "f4fa17fdd1990db6a3fdc890d078cb025382fd8d5e42be15905d83eb84c94e82"
+    },
+    "assets/art/occluder_masks/plate_qingcheng_gate_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_qingcheng_gate_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_qingcheng_gate.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 11520,
+      "coverage_pct": 14.96,
+      "sha256": "b9e4613859ceab49197147be67f995aa1e7c8cddf18c6b95b80bfc26e6531fa7"
+    },
+    "assets/art/occluder_masks/plate_autumn_arena_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_autumn_arena_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_autumn_arena.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 204,
+      "coverage_pct": 10.89,
+      "sha256": "44e6c97f343c123a4a97fb2a92df7595eb08491e4303c06a43dd7347009cef8a"
+    },
+    "assets/art/occluder_masks/plate_century_music_square_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_century_music_square_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_century_music_square.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 3590,
+      "coverage_pct": 5.71,
+      "sha256": "0b396d5ac41be8534009e714b4f3d2cb4a09d5ce46f6068014ddd37f97a83f17"
+    }
+  }
+}

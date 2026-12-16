@@ -1,0 +1,125 @@
+{
+  "scene": {
+    "hangzhou_meijiawu": {
+      "label": "西山 · 梅坞",
+      "description": "谷口梅枝刚展。焙棚里郝青篦正等火退，棚外还有一只透风的竹匾。",
+      "background": "res://assets/art/hangzhou_west_ridges/meijiawu.webp",
+      "accent": "#566f61",
+      "actors": [],
+      "present": [
+        "player_yanqiu",
+        "hao_qingbi"
+      ]
+    }
+  },
+  "activities": {
+    "meijiawu_fire": {
+      "label": "在焙棚看炭火退红",
+      "description": "郝青篦留一指门缝。红火退进炭里，棚底的热气才从直冲变成缓缓往外走。",
+      "result": "郝青篦留一指门缝。红火退进炭里，棚底的热气才从直冲变成缓缓往外走。",
+      "scenes": [
+        "hangzhou_meijiawu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "meijiawu_fire_seen": false
+        }
+      },
+      "set_flags": {
+        "meijiawu_fire_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "meijiawu_tray": {
+      "label": "到梅下帮放透风的竹匾",
+      "description": "竹匾垫上两片薄木，底下就有风了。郝青篦把这一匾留到阴处，等露水全退再送进棚。",
+      "result": "竹匾垫上两片薄木，底下就有风了。郝青篦把这一匾留到阴处，等露水全退再送进棚。",
+      "scenes": [
+        "hangzhou_meijiawu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "meijiawu_fire_seen": true,
+          "meijiawu_tray_seen": false
+        }
+      },
+      "set_flags": {
+        "meijiawu_tray_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "meijiawu_to_longjing": {
+      "label": "沿山路回龙井",
+      "description": "沿路到了龙井问茶。",
+      "result": "沿路到了龙井问茶。",
+      "scenes": [
+        "hangzhou_meijiawu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_longjing",
+      "target_entry": "from_meijiawu"
+    },
+    "meijiawu_to_yunqi": {
+      "label": "从梅枝下去云栖",
+      "description": "沿路到了云栖竹径。",
+      "result": "沿路到了云栖竹径。",
+      "scenes": [
+        "hangzhou_meijiawu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_yunqi",
+      "target_entry": "from_meijiawu"
+    }
+  },
+  "initial_flags": {
+    "meijiawu_fire_seen": false,
+    "meijiawu_tray_seen": false
+  },
+  "characters": {
+    "hao_qingbi": {
+      "name": "郝青篦",
+      "role": "焙棚看火人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "hao_qingbi": {
+      "name": "郝青篦",
+      "role": "焙棚看火人",
+      "background": "跟叔父守过冬夜火塘，知道炭眼一塌就坏了一整坪茶。最讨厌别人只看火色不闻烟。",
+      "opening_line": "鼻子里先闻到焦，手就得慢下来。"
+    }
+  }
+}

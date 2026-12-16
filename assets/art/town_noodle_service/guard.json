@@ -1,0 +1,126 @@
+{
+  "id": "guard",
+  "path": "res://assets/art/town_noodle_service/guard.png",
+  "sha256": "49216c8ec2e44ae730830b211c023a46612b0d27e646dc51db705a3579f2158d",
+  "original": "assets/art/town_noodle_service/originals/guard.png",
+  "original_sha256": "ef68338bdeb5d583435f967d2012298734a6155c67ef61dd952480ab21797d09",
+  "cell_size": [
+    320,
+    384
+  ],
+  "foot_anchor": [
+    160,
+    368
+  ],
+  "facing": "down",
+  "actions": {
+    "eat": [
+      2,
+      3
+    ],
+    "receive": [
+      0,
+      1
+    ]
+  },
+  "poses": [
+    {
+      "frame": 0,
+      "source_region": [
+        127,
+        86,
+        360,
+        866
+      ],
+      "source_foot": [
+        274.0,
+        952
+      ],
+      "packed_bounds": [
+        103,
+        32,
+        140,
+        336
+      ],
+      "packed_foot": [
+        160,
+        368
+      ]
+    },
+    {
+      "frame": 1,
+      "source_region": [
+        591,
+        84,
+        331,
+        879
+      ],
+      "source_foot": [
+        832.5,
+        963
+      ],
+      "packed_bounds": [
+        66,
+        27,
+        128,
+        341
+      ],
+      "packed_foot": [
+        160,
+        368
+      ]
+    },
+    {
+      "frame": 2,
+      "source_region": [
+        1071,
+        84,
+        365,
+        879
+      ],
+      "source_foot": [
+        1341.0,
+        963
+      ],
+      "packed_bounds": [
+        55,
+        27,
+        142,
+        341
+      ],
+      "packed_foot": [
+        160,
+        368
+      ]
+    },
+    {
+      "frame": 3,
+      "source_region": [
+        1609,
+        88,
+        332,
+        875
+      ],
+      "source_foot": [
+        1847.5,
+        963
+      ],
+      "packed_bounds": [
+        68,
+        29,
+        129,
+        339
+      ],
+      "packed_foot": [
+        160,
+        368
+      ]
+    }
+  ],
+  "uniform_scale": 0.38768529076396807,
+  "alpha_method": "2% exterior-connected neutral flood fill, 1px inward matte, Lanczos; no global color deletion",
+  "tool": "tools/package_town_npc_work.py",
+  "tool_sha256": "d02c7489bbcd7b4e327cb724521877e316cfd00c40697601b7c8489ab019610d",
+  "mirror_x": true,
+  "mirror_reason": "Face the other participant at the actual service point; crop bounds are mirrored at runtime"
+}

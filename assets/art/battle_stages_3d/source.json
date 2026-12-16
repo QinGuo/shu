@@ -1,0 +1,114 @@
+{
+  "purpose": "10 Exquisite 3D HD-2D Wuxia Battle Stage Craft Packages built via Blender 5.3.0 headless + 512px seamless PBR/normal textures & SVG/calligraphy atlases.",
+  "generators": [
+    "tools/generate_10_stage_pbr_textures.py",
+    "tools/build_10_stage_blender_assets.py (Blender 5.3.0 headless)"
+  ],
+  "license": "Original procedural & vector-crafted Shu repository 3D/PBR assets.",
+  "assets": {
+    "atlas_autumn_canopy.webp": {
+      "bytes": 79364,
+      "sha256": "9d491b39c99b7df03501329664cd5ec1ccb7343c259955391680fb6c1f251cd4"
+    },
+    "atlas_banners.webp": {
+      "bytes": 25872,
+      "sha256": "a60c675c3337f085f98a753806d721a6a6ac7f02c5d28a9c934ffc0d770c3750"
+    },
+    "pbr_altar_stone_albedo.webp": {
+      "bytes": 23718,
+      "sha256": "e416274bd4f8c83cbc70de910218741196075ca7e1d027a37ab376727ce87ea1"
+    },
+    "pbr_altar_stone_normal.png": {
+      "bytes": 192660,
+      "sha256": "d68f903d871075a8507561be555bc28f8c9ec885f80ae93f743694d345661dd0"
+    },
+    "pbr_arena_sand_albedo.webp": {
+      "bytes": 12542,
+      "sha256": "4764fffccb8324ba1fe61cb16b86d444aede2284768eeceb9ce3f96c6d6b1a7c"
+    },
+    "pbr_arena_sand_normal.png": {
+      "bytes": 153174,
+      "sha256": "960c85cec6c4549daaa7a61b54dcaaa097f9e13f11d16eae72935b88990a0d98"
+    },
+    "pbr_market_cobble_albedo.webp": {
+      "bytes": 10060,
+      "sha256": "1f299c6ce0f1437daa13e003c8ff19221c446b638032abea52757b77b07c42aa"
+    },
+    "pbr_market_cobble_normal.png": {
+      "bytes": 134119,
+      "sha256": "aedeb6eb972b124e14a7b58923be0a93a271ae1fdffc3ab2b0e7678be7e7d59d"
+    },
+    "pbr_moss_flagstone_albedo.webp": {
+      "bytes": 9450,
+      "sha256": "4ab2825c6cd1abe209dc4b8e2a625c90e539cb600de5e490c915c610de768c52"
+    },
+    "pbr_moss_flagstone_normal.png": {
+      "bytes": 173167,
+      "sha256": "4f628913d519d110aff81e172a08182074e0eb3c61a519ccff8650060aaf6b66"
+    },
+    "pbr_slate_roof_albedo.webp": {
+      "bytes": 3464,
+      "sha256": "ccbe58a9d1c944cf13234c23646138027fc9e9978f8f42e129a712e27379b529"
+    },
+    "pbr_slate_roof_normal.png": {
+      "bytes": 60319,
+      "sha256": "494d5006a602fd60bb41f730e81da644b1045efc6e29243f21dc6222ee1cb35e"
+    },
+    "pbr_wet_slate_albedo.webp": {
+      "bytes": 10456,
+      "sha256": "447e49bba58b930f171aa5ba1afc94414537bbc20f014d6f6214255bb858b1d5"
+    },
+    "pbr_wet_slate_normal.png": {
+      "bytes": 214808,
+      "sha256": "8b05a94dc1cea572abb84bfb839ad491917f32bf6312ddce11904163e8527218"
+    },
+    "pbr_white_marble_albedo.webp": {
+      "bytes": 8904,
+      "sha256": "35a0806f3ae87932185a563a21e43f3a9e2bd87c4869c65b6f6a528ac3b3c1a0"
+    },
+    "pbr_white_marble_normal.png": {
+      "bytes": 108710,
+      "sha256": "12cd0dfb67126dcf3521dc2bb81592fd6bd2562591d6c449acb7519f64967857"
+    },
+    "stage_autumn_arena.glb": {
+      "bytes": 880320,
+      "sha256": "2d5fa6d7936955f531b84c749dedc24940ae53c9f1799ebe0fa592b3c12987c3"
+    },
+    "stage_bamboo_pavilion.glb": {
+      "bytes": 1596244,
+      "sha256": "87c64139df729cba3b215770e61ba2ec3b194b1844f91a5fe90f6b7443212307"
+    },
+    "stage_chengdu_wanli.glb": {
+      "bytes": 1016836,
+      "sha256": "a0173ebbb1dcb62c2a58184736d5233ac99094f9e561a448c6f6d497c9e73d0a"
+    },
+    "stage_hangzhou_westlake.glb": {
+      "bytes": 646336,
+      "sha256": "bf9f34649422c070ffc8a6b69081aebaf71229ecef31251695aceec31e831f9d"
+    },
+    "stage_herb_valley.glb": {
+      "bytes": 527404,
+      "sha256": "08616eedbf489800e7ec26ff9bd47b6f8f1bb66daa168ee4f64611bde023ac68"
+    },
+    "stage_market_street.glb": {
+      "bytes": 1433288,
+      "sha256": "05102001ef6b5177ad587225a80a69a569beb7fd159efa7b7b5da43f09865a80"
+    },
+    "stage_pine_cliff.glb": {
+      "bytes": 413208,
+      "sha256": "14c5cf286a087f05487252af40612ba56c4f1225f47e61868483192e5920f485"
+    },
+    "stage_qingcheng_gate.glb": {
+      "bytes": 811092,
+      "sha256": "8c38076f67c99514b364fe6b78190561491ebdb933ecaa71efa0f7f9d848e18c"
+    },
+    "stage_tingyu_rain.glb": {
+      "bytes": 1641096,
+      "sha256": "d76281bafbc89ceb790002651faa27580adb507871895f368730def6f6ef0fdf"
+    },
+    "stage_wentian_altar.glb": {
+      "bytes": 539844,
+      "sha256": "2992926f96be2223234d8f1984c93044fc8e1a32c08125918a31fd6c8c590960"
+    }
+  }
+}

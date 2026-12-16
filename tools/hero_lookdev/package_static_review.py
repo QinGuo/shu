@@ -215,9 +215,9 @@ def make_html(sheet_size: tuple[int, int]) -> str:
             '<h2>{caption}</h2>'
             '<a class="image-link" href="views/{name}.png" target="_blank" rel="noopener">'
             '<img src="views/{name}.png" alt="江砚秋{caption}静态视图，原始透明 PNG">'
-            '</a>'
+            ''
             '<a class="raw-link" href="views/{name}.png" target="_blank" rel="noopener">'
-            '在浏览器中打开原始透明 PNG</a>'
+            '在浏览器中打开原始透明 PNG'
             '</article>'.format(name=name, caption=caption)
         )
     return """<!doctype html>
@@ -259,14 +259,14 @@ def make_html(sheet_size: tuple[int, int]) -> str:
     <h2>三视图接触表</h2>
     <a href="{sheet_name}" target="_blank" rel="noopener">
       <img src="{sheet_name}" width="{sheet_width}" height="{sheet_height}" alt="江砚秋正面、侧面、背面三视图接触表">
-    </a>
+    
   </section>
   <section class="reference">
     <h2>参考原画</h2>
     <a href="source/hero-reference.png" target="_blank" rel="noopener">
       <img src="source/hero-reference.png" alt="用于本轮造型参考的项目原画">
-    </a>
-    <p><a href="source/hero-reference.png" target="_blank" rel="noopener">在浏览器中打开参考原图</a></p>
+    
+    <p><a href="source/hero-reference.png" target="_blank" rel="noopener">在浏览器中打开参考原图</p>
   </section>
   <p class="note">视图保留原始透明 PNG，可点击图片在浏览器中查看原图。静态造型候选，待确认；动画不属于本次审阅范围。</p>
 </main>

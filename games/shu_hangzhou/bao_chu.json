@@ -1,0 +1,90 @@
+{
+  "scene": {
+    "hangzhou_bao_chu": {
+      "label": "西湖 · 保俶塔",
+      "description": "保俶塔旁的山台可以看旧砖与朝湖的塔影，原路沿石阶下山。",
+      "background": "res://assets/art/hangzhou_north_shore/bao_chu.webp",
+      "accent": "#5a6a5f",
+      "present": [
+        "player_yanqiu"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "bao_chu_to_gem_hill": {
+      "label": "沿山脊回宝石流霞",
+      "description": "沿路到了宝石流霞。",
+      "result": "沿路到了宝石流霞。",
+      "scenes": [
+        "hangzhou_bao_chu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_gem_hill",
+      "target_entry": "from_tower"
+    },
+    "bao_chu_joint": {
+      "label": "沿塔脚看旧砖缝",
+      "description": "近地的灰缝深色，向上的新补处薄了一线。砚秋在手札里记下雨水从斜砖边散开的去向。",
+      "result": "近地的灰缝深色，向上的新补处薄了一线。砚秋在手札里记下雨水从斜砖边散开的去向。",
+      "scenes": [
+        "hangzhou_bao_chu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "bao_chu_joint_seen": false
+        }
+      },
+      "set_flags": {
+        "bao_chu_joint_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "bao_chu_view": {
+      "label": "退到松影下望塔",
+      "description": "退到松影处，塔身和山脊分开一线。沿山石向下看，湖岸让薄雾遮了一半，仍认得来路。",
+      "result": "退到松影处，塔身和山脊分开一线。沿山石向下看，湖岸让薄雾遮了一半，仍认得来路。",
+      "scenes": [
+        "hangzhou_bao_chu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "bao_chu_view_seen": false,
+          "bao_chu_joint_seen": true
+        }
+      },
+      "set_flags": {
+        "bao_chu_view_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "initial_flags": {
+    "bao_chu_joint_seen": false,
+    "bao_chu_view_seen": false
+  },
+  "characters": {},
+  "resident_profiles": {}
+}

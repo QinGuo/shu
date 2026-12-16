@@ -4,7 +4,7 @@
 
 **Codex 做可玩 demo → 用户试玩拍板 → Codex 修订 → 更新决定与扩展计划。**
 
-后续开发以 GitHub `main` 为唯一源码基准，主工作副本在 **X1 Lite / Fedora** 的 `/home/x1-lite/games/shu`，收尾保持在 `main`。城镇整合已通过 [PR #13](https://github.com/jggagi/shu/pull/13) 合入，已合并功能分支已清理；`gh-pages` 仅保留既有公开试玩产物。Mac mini 停止后续开发并保留资料。实际环境、命令和待验收项见 [X1 开发入口](docs/X1_LITE_DEVELOPMENT.md)，此前源码汇合来源见 [原交接快照](docs/X1_LITE_HANDOFF.md)。
+后续开发在当前本地副本继续：`/home/x1-lite/Work/agy/games/shu`。本副本使用 Godot 4.7.2 stable 与 GDScript，独立于原项目工作区，不配置远端。实际环境、命令和待验收项见 [X1 开发入口](docs/X1_LITE_DEVELOPMENT.md)。
 
 统一产品方向：**原创《蜀》＝蜀山养成＋城镇游玩**。《承平》提供城镇探索、人物互动、调查、任务后果与空间战斗的适配来源；有限时间与机会成本是玩法。接入顺序、现有内核边界和下一切片见 [整合规划](docs/CHENGPING_INTEGRATION_PLAN.md)。
 
@@ -1128,7 +1128,7 @@
 
 城镇已把简绘替换为真实3D建筑、瓦顶、石路、光影与全身四向2D人物。继续使用原P1b城镇数据、走近互动、费用与存档，返山后继续师徒五剑。新原生入口 `scenes/demos/cultivation_engine_v05_town_hd2d.tscn`；同源网页升级 [18814/hd2d/](http://127.0.0.1:18814/hd2d/) 保留原18814站点存储，独立新预览 [18815](http://127.0.0.1:18815/) 的浏览器存储隔离。均应在X1桌面内打开；浏览器实际继续／刷新未验证。
 
-源码与兼容边界、最终检查、原生独立包与试玩步骤见 [混合场景切片](docs/P1B_TOWN_HD2D_SLICE.md)；用户授权的GitHub归档与整合后本地开发路径见[归档说明](docs/X1_TOWN_INTEGRATION_GITHUB.md)。原生窗口使用同一P1b用户存档目录，可直接继续原档；原18812／18813／18814入口保留。当前构图与人物外观待试玩调整。
+源码与兼容边界、最终检查、原生独立包与试玩步骤见 [混合场景切片](docs/P1B_TOWN_HD2D_SLICE.md)；用户授权的源码归档与整合后本地开发路径见[归档说明](docs/X1_TOWN_INTEGRATION_HANDOFF.md)。原生窗口使用同一P1b用户存档目录，可直接继续原档；原18812／18813／18814入口保留。当前构图与人物外观待试玩调整。
 
 ## 此前 P1b 试玩：街口走走
 
@@ -1160,17 +1160,17 @@ F5 仍启动旧正式 `scenes/main.tscn` / `DemoState` 流程；新内核使用 
 
 ## 旧正式流程：《两盏茶》完整支线
 
-[在线正式版](https://jggagi.github.io/shu/)仍为 **0.1.4-tea-objects**（A/B 已验收发布）。阶段 C 已获用户验收；用户随后授权完整支线。本机候选 **0.1.9-tea-past-local** 已补齐医者诊察、写信和后事过去场景，完成本机专项与真实 Web 全流程验证；新画面与完整体验待你试玩拍板；用户已授权将当前源码归档至 GitHub 分支 `codex/tea-full-past-scenes`，在线试玩尚未发布本候选。
+在线正式版仍为 **0.1.4-tea-objects**（A/B 已验收发布）。阶段 C 已获用户验收；用户随后授权完整支线。本机候选 **0.1.9-tea-past-local** 已补齐医者诊察、写信和后事过去场景，完成本机专项与真实 Web 全流程验证；新画面与完整体验待你试玩拍板；用户已授权将当前源码归档至 远端仓库 分支 `codex/tea-full-past-scenes`，在线试玩尚未发布本候选。
 
 接受旧剑委托 → 剑坪双杯 → 旧院账册 → 诊录 → 柜中旧信 → 今天刚认识 → 几册旧记 → 最后一天 → 后事公文 → 归剑回到原剑坪。文书逐页读；医案、写信、日记与后事片段进入过去旧院，人物对白与时间变化在画面中呈现，收起回到当下调查。没有底部确认或右侧菜单。阶段完成、歇息与场景往返都留在支线内；最终重新调查同一双杯，先添一杯、停一会儿、再添另一杯，才显示《两盏茶》并允许返回养成。
 
 查看与阅读不花精力或养成时间；原修炼、师傅与歇息数值保持。重新开始／刷新清空当前运行，无磁盘存档；《两盏茶》支线无声音或新奖励。听雨廊本地候选新增可开关的雨声与檐滴，见 [环境声音切片](docs/TINGYU_AUDIO_SLICE.md)。
 
-[过去片段任务卡](docs/TEA_PAST_ALL_SLICE.md) · [过去片段验证](docs/TEA_PAST_ALL_VALIDATION.md) · [节奏收尾任务卡](docs/TEA_PACING_SLICE.md) · [本轮验证](docs/TEA_PACING_VALIDATION.md) · [日记演出任务卡](docs/TEA_MEMORY_SLICE.md) · [演出验证](docs/TEA_MEMORY_VALIDATION.md) · [完整支线任务卡](docs/TEA_FULL_SLICE.md) · [验证记录](docs/TEA_FULL_VALIDATION.md) · [已验收 C](docs/TEA_C_VALIDATION.md) · [旧院美术来源](assets/art/tea-c/source.json)。新支线归档入口已核实为 `jggagi/sub/tea/full-chain.json`，完整运行快照及来源哈希在 `assets/data/tea-full-source.json`、`tea-full-provenance.json`；历史原稿不迁移、不改写。
+[过去片段任务卡](docs/TEA_PAST_ALL_SLICE.md) · [过去片段验证](docs/TEA_PAST_ALL_VALIDATION.md) · [节奏收尾任务卡](docs/TEA_PACING_SLICE.md) · [本轮验证](docs/TEA_PACING_VALIDATION.md) · [日记演出任务卡](docs/TEA_MEMORY_SLICE.md) · [演出验证](docs/TEA_MEMORY_VALIDATION.md) · [完整支线任务卡](docs/TEA_FULL_SLICE.md) · [验证记录](docs/TEA_FULL_VALIDATION.md) · [已验收 C](docs/TEA_C_VALIDATION.md) · [旧院美术来源](assets/art/tea-c/source.json)。新支线归档入口已核实为 `独立支线归档位置中的 tea/full-chain.json`，完整运行快照及来源哈希在 `assets/data/tea-full-source.json`、`tea-full-provenance.json`；历史原稿不迁移、不改写。
 
 ## 后山独立表现实验
 
-[后山 Clouds v1 独立试玩](https://jggagi.github.io/shu/back-mountain/)：已认可的流动增强版，高空远云和山腰云气缓缓经过山体；4 动静、1 修炼、R 重置，L 保留旧光影对照。独立入口与版本／源码绑定见该入口 `build-info.json`；发布结果以实际部署为准。
+后山 Clouds v1 独立试玩：已认可的流动增强版，高空远云和山腰云气缓缓经过山体；4 动静、1 修炼、R 重置，L 保留旧光影对照。独立入口与版本／源码绑定见该入口 `build-info.json`；发布结果以实际部署为准。
 
 「蜀山后山 · 独自修炼」沿用 DemoState，只提供修炼、动静／光影对比和重置；不接入正式主流程。运行：
 
@@ -1188,7 +1188,7 @@ godot --windowed --path . res://scenes/demos/back_mountain_training.tscn
 
 此前本机 **大橘猫 v1 · 摸摸与自娱**：胖乎乎的橘色虎斑猫更容易在岩石边遇见，点击猫可摸摸，它会眯眼蹭手；闲着时会舔爪、拨落叶、翻身玩。晴天中午偏爱打盹，修炼时安静待着，小雨／夜景隐藏，关闭动态保留静卧并暂停互动。C 立即查看大橘，U 恢复自动；不消耗时间或资源。[本轮记录](docs/BACK_MOUNTAIN_SLICE.md#大橘猫-v1摸摸与自娱2026-10-06)。外形、节奏与互动仍待用户试玩，未发布。
 
-当前本机窗口为 **大橘猫 v2 · 水彩画风**：按「画风有点违和」反馈，以现有后山与主角作风格参考，重新设计细线、水彩毛色、柔和阴影的胖橘。八个透明 PNG 姿态已接入，摸摸与自己玩的行为沿用 v1；旧 SVG 保留作历史。[素材与实际效果](docs/BACK_MOUNTAIN_SLICE.md#大橘猫-v2水彩画风2026-10-06)，新画风已获用户认可（2026-10-06「很好 我喜欢」），授权保存到 GitHub；在线试玩尚未更新。
+当前本机窗口为 **大橘猫 v2 · 水彩画风**：按「画风有点违和」反馈，以现有后山与主角作风格参考，重新设计细线、水彩毛色、柔和阴影的胖橘。八个透明 PNG 姿态已接入，摸摸与自己玩的行为沿用 v1；旧 SVG 保留作历史。[素材与实际效果](docs/BACK_MOUNTAIN_SLICE.md#大橘猫-v2水彩画风2026-10-06)，新画风已获用户认可（2026-10-06「很好 我喜欢」），授权保存到 远端仓库；在线试玩尚未更新。
 
 历史 Mac mini 启动记录（保留，不作为后续开发入口）：
 
@@ -1306,7 +1306,7 @@ Web 导出使用独立 `.local` 快照覆盖入口，正式 project.godot 主场
 
 ## 动作方案对照实验
 
-[动作对照试玩入口](https://jggagi.github.io/shu/animation-lab/)：Godot 原生 2D 骨骼、Blender 30 fps 透明序列、同一 Blender 模型的实时 3D，三段原创研究动作共用镜头和时钟。支持半速／逐帧／时间轴／单看；用户已选择 A（Godot 原生 2D 骨骼）；研究人物和具体身法仍需打磨。零付费探索，购买另行确认；不接入正式养成结算。制作与验证见 [实验报告](docs/ANIMATION_OPTIONS_LAB.md)，实际公开构建以该入口 `build-info.json` 为准。
+动作对照试玩入口：Godot 原生 2D 骨骼、Blender 30 fps 透明序列、同一 Blender 模型的实时 3D，三段原创研究动作共用镜头和时钟。支持半速／逐帧／时间轴／单看；用户已选择 A（Godot 原生 2D 骨骼）；研究人物和具体身法仍需打磨。零付费探索，购买另行确认；不接入正式养成结算。制作与验证见 [实验报告](docs/ANIMATION_OPTIONS_LAB.md)，实际公开构建以该入口 `build-info.json` 为准。
 
 
 ## 真人动作灰模对照（2026-10-11，本地研究）

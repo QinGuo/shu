@@ -1,0 +1,187 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      743
+    ],
+    [
+      223,
+      730
+    ],
+    [
+      508,
+      733
+    ],
+    [
+      704,
+      728
+    ],
+    [
+      926,
+      730
+    ],
+    [
+      1189,
+      728
+    ],
+    [
+      1440,
+      740
+    ],
+    [
+      1508,
+      750
+    ],
+    [
+      1508,
+      978
+    ],
+    [
+      24,
+      978
+    ]
+  ],
+  "cell_size": 12,
+  "spawn": [
+    680,
+    841
+  ],
+  "entries": {
+    "from_south_peak": [
+      1356,
+      859
+    ],
+    "from_meijiawu": [
+      163,
+      857
+    ],
+    "from_osmanthus": [
+      339,
+      848
+    ]
+  },
+  "stops": [
+    {
+      "id": "longjing_well",
+      "label": "请傅饮分看井边的两盏水",
+      "point": [
+        540,
+        756
+      ],
+      "activity": "longjing_well"
+    },
+    {
+      "id": "longjing_cups",
+      "label": "到茶棚看两盏回香",
+      "point": [
+        1056,
+        767
+      ],
+      "activity": "longjing_cups"
+    },
+    {
+      "id": "exit_south_peak",
+      "label": "从井后石径登南高峰",
+      "point": [
+        1425,
+        819
+      ],
+      "activity": "longjing_to_south_peak"
+    },
+    {
+      "id": "exit_meijiawu",
+      "label": "从谷路去梅坞",
+      "point": [
+        92,
+        832
+      ],
+      "activity": "longjing_to_meijiawu"
+    },
+    {
+      "id": "exit_osmanthus",
+      "label": "顺茶坡下满觉陇",
+      "point": [
+        289,
+        813
+      ],
+      "activity": "longjing_to_osmanthus"
+    }
+  ],
+  "residents": {
+    "seed": 6547,
+    "depth": [
+      724,
+      91,
+      975,
+      136
+    ],
+    "destinations": {
+      "well": [
+        [
+          441,
+          811
+        ],
+        [
+          572,
+          818
+        ],
+        [
+          668,
+          825
+        ]
+      ],
+      "tea": [
+        [
+          887,
+          797
+        ],
+        [
+          1039,
+          804
+        ],
+        [
+          1178,
+          806
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "fu_yinfen",
+        "atlas": "res://assets/art/hangzhou_west_ridges/fu-yinfen.png",
+        "home": [
+          530,
+          804
+        ],
+        "facing": "down",
+        "areas": [
+          "well"
+        ],
+        "speed": 0.73,
+        "height": 1.0,
+        "tint": "#fff5e5",
+        "delay": 1.2
+      },
+      {
+        "id": "tang_qingyan",
+        "atlas": "res://assets/art/hangzhou_west_ridges/tang-qingyan.png",
+        "home": [
+          996,
+          806
+        ],
+        "facing": "down",
+        "areas": [
+          "tea"
+        ],
+        "speed": 0.79,
+        "height": 1.02,
+        "tint": "#fff5e5",
+        "delay": 1.93
+      }
+    ]
+  }
+}

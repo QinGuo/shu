@@ -1,0 +1,72 @@
+{
+  "author": "OpenAI built-in imagegen under user direction",
+  "provider": "codex-imagegen",
+  "model": null,
+  "purpose": "Precise first street house and shopfront variety edit, retaining approved bridge/gate palette and navigation",
+  "status": "shopfront revision implemented candidate; user review pending; native4K remains deferred per prior user choice",
+  "prompt": "art/prompts/chengdu-first-street-shops-20261114/shopfront-variety.txt",
+  "references": [
+    "docs/concepts/chengdu-first-street-shops-20261114/before-north.png",
+    "assets/art/chengdu_southgate_walk_20261114/background.png"
+  ],
+  "reference_sha256": {
+    "docs/concepts/chengdu-first-street-shops-20261114/before-north.png": "9f9585ac439582ccc137f7a49e0c2cdd445f61dbfaddad2d402e290a0505c25a",
+    "assets/art/chengdu_southgate_walk_20261114/background.png": "26bff2bbede856965324ba62dd9ca71f62979bbf8674aad5f05189dccf99d05c"
+  },
+  "output": "assets/art/chengdu_first_street_20261114/north.png",
+  "sha256": "6bd0057c6d7bf76dc6e8de4e7b2ff6ec0538b211225c0b324951d6605fa6cb04",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "usage": "Original generated game scene; existing reference provenance/usage terms remain recorded with their sources.",
+  "integration": "Original north/south PNGs unchanged in navigation0.2.0. Same1536x1824 world and original origin[0,800]; current layout re-authors paving and ownership follows actual visibility contour. Calibrated lane handoff extends north painting visibility to988 in the seam, without editing PNGs.",
+  "initial_prompt": "art/prompts/chengdu-first-street-20261114/north-extension.txt",
+  "initial_output": "docs/concepts/chengdu-first-street-20261114/north-v1.png",
+  "initial_reference_sha256": {
+    "assets/art/chengdu_southgate_walk_20261114/background.png": "26bff2bbede856965324ba62dd9ca71f62979bbf8674aad5f05189dccf99d05c",
+    "docs/concepts/chengdu-expansion-plan-20261114/south-loop.png": "39919920b594ce5d93769508c464d51d5bd4438c8ee150577ed3e6ebd10277dd"
+  },
+  "revision_note": "Distinguish cloth shop, two-storey tea/wine house, apothecary, book/paper shop and small food counter; keep fixtures recessed inside existing building footprints. Lower seam and road topology preserved by art brief, requires actual composite review. Generated source is not pixel-identical to prior plate.",
+  "initial_output_sha256": "899eca4969277b16aa690dab9fdd8278128c659c6fcf4ef4491ca9fd329fe12a",
+  "seam_profile": "assets/data/chengdu-first-street-seam.json",
+  "previous_version": {
+    "image": "docs/concepts/chengdu-first-street-shops-20261114/before-north.png",
+    "source": "docs/concepts/chengdu-first-street-shops-20261114/before-source.json",
+    "seam": "docs/concepts/chengdu-first-street-shops-20261114/before-seam.json"
+  },
+  "resolution_request": {
+    "desired": [
+      4096,
+      2732
+    ],
+    "actual": [
+      1536,
+      1024
+    ],
+    "second_attempt": "docs/concepts/chengdu-first-street-4k-20261114/detail-request-native.png",
+    "second_attempt_prompt": "art/prompts/chengdu-first-street-4k-20261114/north-4096-master.txt",
+    "second_attempt_actual": [
+      1536,
+      1024
+    ],
+    "upscale": "Not performed. User explicitly requires native 4K details and chooses to retain the color draft.",
+    "user_decision": "Must be native 4K; keep the color draft for now."
+  },
+  "contour_rebuild": "python3 tools/art/build_first_street_seam.py --preserve-contour docs/concepts/chengdu-first-street-shops-20261114/before-seam.json",
+  "trades": [
+    "cloth merchant",
+    "tea/wine house",
+    "apothecary",
+    "book and paper shop",
+    "small food counter"
+  ],
+  "navigation_revision": {
+    "layout": "assets/data/chengdu-first-street-layout.json",
+    "visible_source_ownership": true,
+    "version": "0.2.0",
+    "save": "user://chengdu_first_street_v02",
+    "art_regenerated": false,
+    "join_repair": "res://assets/art/chengdu_first_street_join_20261114/source.json"
+  }
+}

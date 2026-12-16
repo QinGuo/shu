@@ -1,0 +1,641 @@
+{
+  "hangzhou_hupao": {
+    "label": "临安 · 虎跑",
+    "description": "从山门沿青石林径往里走，枫树下就是泉亭。",
+    "background": "res://assets/art/hangzhou_hupao/afternoon.webp",
+    "accent": "#496760",
+    "present": [
+      "player_yanqiu",
+      "yuan_jian",
+      "tian_yigu"
+    ],
+    "actors": []
+  },
+  "hangzhou_jiuxi": {
+    "label": "临安 · 九溪烟树",
+    "description": "茶坡接着潭岸，瀑布从石拱桥下落进水里。",
+    "background": "res://assets/art/hangzhou_jiuxi/autumn.webp",
+    "accent": "#496760",
+    "present": [
+      "player_yanqiu",
+      "zhu_shanlan",
+      "fang_duxi"
+    ],
+    "actors": []
+  },
+  "hangzhou_qiantang_gate": {
+    "label": "临安 · 钱塘门",
+    "description": "城门内是市巷，城门外是西湖。几位香客在墙根歇脚。",
+    "background": "res://assets/art/hangzhou_qiantang/gate.webp",
+    "accent": "#6a7159",
+    "present": [
+      "player_yanqiu",
+      "qiantang_pilgrim",
+      "liu_shijun"
+    ],
+    "actors": []
+  },
+  "hangzhou_chaotian": {
+    "label": "临安 · 朝天门",
+    "description": "御街从城楼木构下穿过。楼脚有旧鼓，东边的河街可去德寿宫。",
+    "background": "res://assets/art/hangzhou_south_city/chaotian.webp",
+    "accent": "#906657",
+    "present": [
+      "player_yanqiu",
+      "shao_gengzhi",
+      "lv_yingchuan",
+      "zhao_cuijin",
+      "wen_zhaoyan"
+    ],
+    "actors": []
+  },
+  "hangzhou_imperial_temple": {
+    "label": "临安 · 太庙东巷",
+    "description": "围墙外有一条供席出入的巷。墙在里，木匣与席册摊在街边。",
+    "background": "res://assets/art/hangzhou_south_city/imperial_temple.webp",
+    "accent": "#746359",
+    "present": [
+      "player_yanqiu",
+      "wei_huizhen",
+      "wen_susong",
+      "ji_fengzi"
+    ],
+    "actors": []
+  },
+  "hangzhou_hening": {
+    "label": "临安 · 和宁门外",
+    "description": "石阶循山脚上行。皇城门扇在墙内合着，井街灯照到行路人的脚边。",
+    "background": "res://assets/art/hangzhou_south_city/hening.webp",
+    "accent": "#50586a",
+    "present": [
+      "player_yanqiu",
+      "qiu_tingzhao",
+      "nie_yujie"
+    ],
+    "actors": []
+  },
+  "hangzhou_deshou": {
+    "label": "临安 · 德寿宫外",
+    "description": "沿盐桥河走到宫墙外。雨停后，墙脚和河埠仍带着两道不齐的水痕。",
+    "background": "res://assets/art/hangzhou_south_city/deshou.webp",
+    "accent": "#596b67",
+    "present": [
+      "player_yanqiu",
+      "han_zhaobi",
+      "lv_yingchuan",
+      "lu_suyan"
+    ],
+    "actors": []
+  },
+  "hangzhou_yanggong": {
+    "label": "临安 · 湖西堤路",
+    "description": "湖西石径沿芦岸伸开，前头石亭听得见风。堤尽头有一座临湖小园。",
+    "background": "res://assets/art/hangzhou_yanggong/west-bank.webp",
+    "accent": "#586b5e",
+    "present": [
+      "player_yanqiu",
+      "gao_anpu"
+    ],
+    "actors": []
+  },
+  "hangzhou_guozhuang": {
+    "label": "临安 · 临湖小园",
+    "description": "白墙开两扇景。月门里是西湖，方窗里是红枫，亭廊的倒影落在池上。",
+    "background": "res://assets/art/hangzhou_guozhuang/autumn-garden.webp",
+    "accent": "#645b58",
+    "present": [
+      "player_yanqiu",
+      "shen_qinghua"
+    ],
+    "actors": []
+  },
+  "hangzhou_duanqiao": {
+    "label": "临安 · 断桥",
+    "description": "石拱横过湖口，两岸疏柳相接。从桥脊望去，白堤穿过秋水，宝石山上露出一线塔影。",
+    "background": "res://assets/art/hangzhou_duanqiao/autumn-bridge.webp",
+    "accent": "#536b70",
+    "present": [
+      "player_yanqiu",
+      "ren_qiumu",
+      "yao_diqing"
+    ],
+    "actors": []
+  },
+  "hangzhou_liangzhu": {
+    "label": "余杭 · 良渚古城遗址",
+    "description": "沿浅泽的土路走到棚前，可以看土台与水泽，也能翻看一件石制仿琮。",
+    "background": "res://assets/art/hangzhou_liangzhu/earth-terrace.webp",
+    "accent": "#726748",
+    "present": [
+      "player_yanqiu",
+      "lu_qinghe",
+      "tu_shuhui"
+    ],
+    "actors": []
+  },
+  "hangzhou_liangzhu_dream": {
+    "label": "良渚一梦 · 史前水泽",
+    "description": "沿稻田边的土路走，看水从哪里漫上堤脚。",
+    "background": "res://assets/art/hangzhou_liangzhu_dream/dawn-terrace.webp",
+    "accent": "#567569",
+    "present": [
+      "player_yanqiu",
+      "dao_sheng"
+    ],
+    "actors": []
+  },
+  "hangzhou_fengshan_gate": {
+    "label": "临安 · 龙山河口",
+    "description": "龙山河口有木水关。岸桩留下早潮与迟潮的湿痕，旧尺压着一张交班纸。",
+    "background": "res://assets/art/hangzhou_east_shore/fengshan_gate.webp",
+    "accent": "#657666",
+    "present": [
+      "player_yanqiu",
+      "cui_yanzhang",
+      "niu_jinzhou",
+      "chou_lanpu"
+    ],
+    "actors": []
+  },
+  "hangzhou_qingbo_gate": {
+    "label": "临安 · 清波门",
+    "description": "临安西门外是柳岸，门内的窄巷和湖边的柴棚各有人等帖。",
+    "background": "res://assets/art/hangzhou_east_shore/qingbo_gate.webp",
+    "accent": "#657666",
+    "present": [
+      "player_yanqiu",
+      "qin_jiyun",
+      "wu_liansheng"
+    ],
+    "actors": []
+  },
+  "hangzhou_willow_orioles": {
+    "label": "临安 · 柳浪闻莺",
+    "description": "临湖柳树挡住半面风。绕到背风的石凳，可以听见隔叶的第二声。",
+    "background": "res://assets/art/hangzhou_east_shore/willow_orioles.webp",
+    "accent": "#657666",
+    "present": [
+      "player_yanqiu"
+    ],
+    "actors": []
+  },
+  "hangzhou_long_bridge": {
+    "label": "临安 · 长桥水口",
+    "description": "低石桥跨过浅浅的湖汊。洞中有回水，近岸另有一股向外湖去。",
+    "background": "res://assets/art/hangzhou_east_shore/long_bridge.webp",
+    "accent": "#657666",
+    "present": [
+      "player_yanqiu",
+      "jiang_xiaozao"
+    ],
+    "actors": []
+  },
+  "hangzhou_baidi": {
+    "label": "临安 · 白堤",
+    "description": "白堤两端通断桥和孤山。姚荻青把浅篮搁在水边，等着试它的旧孔。",
+    "background": "res://assets/art/hangzhou_east_shore/baidi.webp",
+    "accent": "#657666",
+    "present": [
+      "player_yanqiu",
+      "yao_diqing"
+    ],
+    "actors": []
+  },
+  "hangzhou_autumn_moon": {
+    "label": "西湖 · 平湖秋月",
+    "description": "在白堤西端看平湖初月。书棚摊着严背文的旧校本，姚水题沿水栏替人寻留白。",
+    "background": "res://assets/art/hangzhou_north_shore/autumn_moon.webp",
+    "accent": "#5a6a5f",
+    "present": [
+      "player_yanqiu",
+      "yan_beiwen",
+      "yao_shuiti"
+    ],
+    "actors": []
+  },
+  "hangzhou_xiling": {
+    "label": "西湖 · 西泠桥",
+    "description": "西泠桥接孤山与北岸。两侧水口的浮叶走向不同，可上桥试着追看同一片叶。",
+    "background": "res://assets/art/hangzhou_north_shore/xiling.webp",
+    "accent": "#5a6a5f",
+    "present": [
+      "player_yanqiu"
+    ],
+    "actors": []
+  },
+  "hangzhou_beishan": {
+    "label": "西湖 · 北山湖岸",
+    "description": "北山湖岸一面有石栏，一面是上山阶。罗无隐沿木桩反复试夜栏的绳。",
+    "background": "res://assets/art/hangzhou_north_shore/beishan.webp",
+    "accent": "#5a6a5f",
+    "present": [
+      "player_yanqiu",
+      "luo_wuyin"
+    ],
+    "actors": []
+  },
+  "hangzhou_gem_hill": {
+    "label": "西湖 · 宝石流霞",
+    "description": "斜日照红山石。钟早霞把藤灯带上高处，先在两处山口试风，再往塔下送灯。",
+    "background": "res://assets/art/hangzhou_north_shore/gem_hill.webp",
+    "accent": "#5a6a5f",
+    "present": [
+      "player_yanqiu",
+      "zhong_zaoxia"
+    ],
+    "actors": []
+  },
+  "hangzhou_bao_chu": {
+    "label": "西湖 · 保俶塔",
+    "description": "保俶塔旁的山台可以看旧砖与朝湖的塔影，原路沿石阶下山。",
+    "background": "res://assets/art/hangzhou_north_shore/bao_chu.webp",
+    "accent": "#5a6a5f",
+    "present": [
+      "player_yanqiu"
+    ],
+    "actors": []
+  },
+  "hangzhou_yue_tomb": {
+    "label": "栖霞岭 · 岳墓",
+    "description": "栖霞岭南麓的宋式墓道，沿石阶可停看落叶与护纸。",
+    "background": "res://assets/art/hangzhou_west_hills/yue_tomb.webp",
+    "accent": "#5d6a54",
+    "present": [
+      "player_yanqiu",
+      "pei_yanqi"
+    ],
+    "actors": []
+  },
+  "hangzhou_lotus_yard": {
+    "label": "西湖 · 曲院风荷",
+    "description": "从宋时麯院旁的荷塘取景。可辨风中的荷叶，到洗瓮架旁搭把手。",
+    "background": "res://assets/art/hangzhou_west_hills/lotus_yard.webp",
+    "accent": "#5d6a54",
+    "present": [
+      "player_yanqiu",
+      "sui_pingye",
+      "du_qingbei"
+    ],
+    "actors": []
+  },
+  "hangzhou_twin_peaks": {
+    "label": "西山 · 双峰插云",
+    "description": "洪春桥旁的山路可在两处换位，比较南北高峰怎样从云层里露出。",
+    "background": "res://assets/art/hangzhou_west_hills/twin_peaks.webp",
+    "accent": "#5d6a54",
+    "present": [
+      "player_yanqiu"
+    ],
+    "actors": []
+  },
+  "hangzhou_yellow_dragon": {
+    "label": "栖霞岭 · 黄龙洞",
+    "description": "山北石洞的一线清泉落进苔洼。先看泉路，再到石台试净水。",
+    "background": "res://assets/art/hangzhou_west_hills/yellow_dragon.webp",
+    "accent": "#5d6a54",
+    "present": [
+      "player_yanqiu"
+    ],
+    "actors": []
+  },
+  "hangzhou_lingyin": {
+    "label": "灵隐 · 山门古径",
+    "description": "过山门可沿谷去冷泉溪，也可向后山登北高峰。雨棚里有人换伞骨。",
+    "background": "res://assets/art/hangzhou_west_hills/lingyin.webp",
+    "accent": "#5d6a54",
+    "present": [
+      "player_yanqiu",
+      "yi_wuwang",
+      "zong_qingfang"
+    ],
+    "actors": []
+  },
+  "hangzhou_feilai": {
+    "label": "西山 · 飞来峰",
+    "description": "冷泉溪畔的石灰岩龛影。沿干石径找舒圆印，辨清石龛背光处。",
+    "background": "res://assets/art/hangzhou_west_hills/feilai.webp",
+    "accent": "#5d6a54",
+    "present": [
+      "player_yanqiu",
+      "shu_yuanyin"
+    ],
+    "actors": []
+  },
+  "hangzhou_north_peak": {
+    "label": "西山 · 北高峰",
+    "description": "沿灵隐后山上北峰，在风口和松下比辨远湖与南峰。登顶可循原阶下山。",
+    "background": "res://assets/art/hangzhou_west_hills/north_peak.webp",
+    "accent": "#5d6a54",
+    "present": [
+      "player_yanqiu"
+    ],
+    "actors": []
+  },
+  "hangzhou_hubin": {
+    "label": "西湖 · 湖滨晴雨",
+    "description": "沿湖岸西望。先在檐下等一阵雨，再去石栏那边看湖上开晴。",
+    "background": "res://assets/art/hangzhou_south_banks/hubin.webp",
+    "accent": "#626b56",
+    "present": [
+      "player_yanqiu"
+    ],
+    "actors": []
+  },
+  "hangzhou_qian_shrine": {
+    "label": "湖岸 · 表忠观",
+    "description": "表忠观外留着靠湖的老灰砖。唐海砺沿石台辨两道不同的水线。",
+    "background": "res://assets/art/hangzhou_south_banks/qian_shrine.webp",
+    "accent": "#626b56",
+    "present": [
+      "player_yanqiu",
+      "tang_haili"
+    ],
+    "actors": []
+  },
+  "hangzhou_leifeng": {
+    "label": "西湖 · 雷峰夕照",
+    "description": "夕照山脚可望临湖塔影。沈归鸦在岸边用一片薄木比云影和塔影。",
+    "background": "res://assets/art/hangzhou_south_banks/leifeng.webp",
+    "accent": "#626b56",
+    "present": [
+      "player_yanqiu",
+      "shen_guiya"
+    ],
+    "actors": []
+  },
+  "hangzhou_nanping_bell": {
+    "label": "南屏 · 净慈钟院",
+    "description": "钟院外的墙会收去钟音的头一响。先近钟，再到墙外停一息。",
+    "background": "res://assets/art/hangzhou_south_banks/nanping_bell.webp",
+    "accent": "#626b56",
+    "present": [
+      "player_yanqiu",
+      "jing_zhou",
+      "shao_shengniang"
+    ],
+    "actors": []
+  },
+  "hangzhou_wansong": {
+    "label": "万松岭 · 松下书塾",
+    "description": "报恩寺一带的宋式山径和小书塾。颜松课摊开练字纸，周命溪沿松径送纸。",
+    "background": "res://assets/art/hangzhou_south_banks/wansong.webp",
+    "accent": "#626b56",
+    "present": [
+      "player_yanqiu",
+      "yan_songke",
+      "zhou_mingxi"
+    ],
+    "actors": []
+  },
+  "hangzhou_fenghuang": {
+    "label": "临安 · 凤凰山外岭",
+    "description": "沿宫城外山径走，隔松看旧墙和江湾。由此可回和宁门外。",
+    "background": "res://assets/art/hangzhou_south_banks/fenghuang.webp",
+    "accent": "#626b56",
+    "present": [
+      "player_yanqiu"
+    ],
+    "actors": []
+  },
+  "hangzhou_wushan": {
+    "label": "临安 · 吴山天风",
+    "description": "山梁的两面风旗起落不同。可帮游栖闻试鹞线，再看鄂七拐挑水过弯。",
+    "background": "res://assets/art/hangzhou_south_banks/wushan.webp",
+    "accent": "#626b56",
+    "present": [
+      "player_yanqiu",
+      "you_qiwen",
+      "e_qiguai"
+    ],
+    "actors": []
+  },
+  "hangzhou_santai": {
+    "label": "西湖 · 三台云水",
+    "description": "从花港往湖西走，涧水经过石滩。先到槛边分清桥影和云影，再去芦边拣一条干路。",
+    "background": "res://assets/art/hangzhou_west_ridges/santai.webp",
+    "accent": "#566f61",
+    "actors": [],
+    "present": [
+      "player_yanqiu"
+    ]
+  },
+  "hangzhou_south_peak": {
+    "label": "西山 · 南高峰",
+    "description": "山脊上有两处可以驻足。先在石堆边认峰，再去孤松旁等云开。",
+    "background": "res://assets/art/hangzhou_west_ridges/south_peak.webp",
+    "accent": "#566f61",
+    "actors": [],
+    "present": [
+      "player_yanqiu"
+    ]
+  },
+  "hangzhou_longjing": {
+    "label": "西山 · 龙井",
+    "description": "井台和茶棚隔着一条石径。傅饮分留了两盏，唐青筵在棚外理茶籝。",
+    "background": "res://assets/art/hangzhou_west_ridges/longjing.webp",
+    "accent": "#566f61",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "fu_yinfen",
+      "tang_qingyan"
+    ]
+  },
+  "hangzhou_meijiawu": {
+    "label": "西山 · 梅坞",
+    "description": "谷口梅枝刚展。焙棚里郝青篦正等火退，棚外还有一只透风的竹匾。",
+    "background": "res://assets/art/hangzhou_west_ridges/meijiawu.webp",
+    "accent": "#566f61",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "hao_qingbi"
+    ]
+  },
+  "hangzhou_yunqi": {
+    "label": "西山 · 云栖竹径",
+    "description": "施梦篁正在竹径分水。左边有低枝压着破水槽，向上可走到留出空隙的竹林。",
+    "background": "res://assets/art/hangzhou_west_ridges/yunqi.webp",
+    "accent": "#566f61",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "shi_menghuang"
+    ]
+  },
+  "hangzhou_osmanthus": {
+    "label": "西山 · 满陇桂雨",
+    "description": "水滴和桂屑都往石坳里落。祝桂子在背风处摆了一只干匾。",
+    "background": "res://assets/art/hangzhou_west_ridges/osmanthus.webp",
+    "accent": "#566f61",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "zhu_guizi"
+    ]
+  },
+  "hangzhou_jade_emperor": {
+    "label": "南山 · 玉皇山顶",
+    "description": "峰顶可看钱塘江与湖山两个方向。松枝上系一段无字短布，半块石台挡着顶风。",
+    "background": "res://assets/art/hangzhou_west_ridges/jade_emperor.webp",
+    "accent": "#566f61",
+    "actors": [],
+    "present": [
+      "player_yanqiu"
+    ]
+  },
+  "hangzhou_liuhe": {
+    "label": "钱塘 · 六和塔江岸",
+    "description": "月轮山下可以听远潮贴岸。戚逐声在坡下接汛，向西可上虎跑山路。",
+    "background": "res://assets/art/hangzhou_west_ridges/liuhe.webp",
+    "accent": "#566f61",
+    "actors": [],
+    "present": [
+      "player_yanqiu",
+      "qi_zhusheng"
+    ]
+  },
+  "hangzhou_north_market": {
+    "label": "临安 · 北郭埠与北瓦",
+    "description": "沿运河石街，从北郭埠走到众安桥边的瓦舍。",
+    "background": "res://assets/art/hangzhou_west_ridges/north_market.webp",
+    "accent": "#496760",
+    "present": [
+      "player_yanqiu",
+      "beiwa_storyteller",
+      "he_wanchao",
+      "zhou_yansheng",
+      "qin_zhaodou",
+      "jian_liuniang",
+      "sun_yuzhi",
+      "pei_aqiao",
+      "lu_shengwen",
+      "mao_dunying",
+      "pan_shisui",
+      "lu_xiaoyao",
+      "ran_qingxin",
+      "xie_bukong",
+      "tang_xiucai"
+    ],
+    "actors": []
+  },
+  "hangzhou_lake_street": {
+    "label": "临安 · 涌金门到官巷口",
+    "description": "从西湖埠头穿过城门，顺着街声走到茶肆和隔壁纸铺。",
+    "background": "res://assets/art/hangzhou_lake_crossings/city_waterfront_clean.webp",
+    "accent": "#496760",
+    "present": [
+      "player_yanqiu",
+      "linan_tea_seller",
+      "linan_paper_seller",
+      "jian_qinglu",
+      "fan_yuanbo",
+      "pu_xiaoman",
+      "zou_tiexian",
+      "xinqiji",
+      "ye_yunzhi",
+      "yu_xiuhe",
+      "kong_eryue",
+      "luo_tingou",
+      "luoyou",
+      "gou_yaxing"
+    ],
+    "actors": []
+  },
+  "hangzhou_gushan": {
+    "label": "临安 · 孤山",
+    "description": "暮色贴着湖面。石岸一头可以望桥，一头有棵老梅。",
+    "background": "res://assets/art/hangzhou_gushan/autumn-dusk.webp",
+    "accent": "#496760",
+    "present": [
+      "player_yanqiu",
+      "jian_qinglu",
+      "jiangkui",
+      "sang_zhaomei",
+      "zhu_zhiqiu"
+    ],
+    "actors": []
+  },
+  "hangzhou_three_pools": {
+    "label": "西湖 · 三潭水标",
+    "description": "夜舟停在三道石标以外。裴照穗守着一盏小灯，邀人先认水界，再到船尾望月。",
+    "background": "res://assets/art/hangzhou_lake_crossings/three_pools.webp",
+    "accent": "#546c72",
+    "present": [
+      "player_yanqiu",
+      "pei_zhaosui"
+    ],
+    "actors": []
+  },
+  "hangzhou_ruan_islet": {
+    "label": "西湖 · 菱洲浅泊",
+    "description": "此处水浅多苇，小船系在作业木排边。邱莲雾用双柄竹耙找还能走船的细水。",
+    "background": "res://assets/art/hangzhou_lake_crossings/ruan_islet.webp",
+    "accent": "#546c72",
+    "present": [
+      "player_yanqiu",
+      "qiu_lianwu"
+    ],
+    "actors": []
+  },
+  "hangzhou_lake_pavilion": {
+    "label": "西湖 · 湖心歇泊",
+    "description": "湖心有简木歇棚和一段靠船石阶。吕停舟在测桩边收绳，石沿可向北岸辨方向。",
+    "background": "res://assets/art/hangzhou_lake_crossings/lake_pavilion.webp",
+    "accent": "#546c72",
+    "present": [
+      "player_yanqiu",
+      "lv_tingzhou"
+    ],
+    "actors": []
+  },
+  "hangzhou_huagang": {
+    "label": "临安 · 花港观鱼",
+    "description": "从月门沿石径走到水边，隔着枫影看鱼。",
+    "background": "res://assets/art/hangzhou_huagang/autumn-pool.webp",
+    "accent": "#496760",
+    "present": [
+      "player_yanqiu",
+      "zhangzi",
+      "li_liuhong",
+      "bai_xiaodou"
+    ],
+    "actors": []
+  },
+  "hangzhou_sudi": {
+    "label": "临安 · 苏堤",
+    "description": "从堤头走过柳荫，停在石岸隔湖望雷峰。",
+    "background": "res://assets/art/hangzhou_sudi/autumn-dike.webp",
+    "accent": "#496760",
+    "present": [
+      "player_yanqiu",
+      "wu_dengqiao",
+      "mo_qingyan",
+      "mo_fenglin",
+      "ren_qiumu"
+    ],
+    "actors": []
+  },
+  "hangzhou_sudi_chunxiao": {
+    "label": "临安 · 苏堤春晓",
+    "description": "从堤路转进碑亭。石阶下听得见湖水，亭旁有一方石凳。",
+    "background": "res://assets/art/hangzhou_sudi_chunxiao/spring-dawn.webp",
+    "accent": "#496760",
+    "present": [
+      "player_yanqiu",
+      "mo_qingyan",
+      "mo_fenglin"
+    ],
+    "actors": []
+  },
+  "hangzhou_linan": {
+    "label": "杭州 · 临安舆图",
+    "description": "从图钉或地名选去处，滚轮放大，拖动查看。",
+    "background": "res://assets/art/hangzhou_linan/geographic-atlas.webp",
+    "accent": "#496760",
+    "present": [
+      "player_yanqiu"
+    ],
+    "actors": []
+  }
+}

@@ -14,7 +14,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 
 EXPECTED_SOURCE_SHA256 = "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9"
-SOURCE_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf"
+SOURCE_URL = "Google Fonts: Noto Serif SC (source SHA256 recorded)"
 FAMILY_NAME = "Shu Hero Martial Serif"
 TOOL_VERSION = "1.0.1"
 

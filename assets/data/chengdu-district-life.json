@@ -1,0 +1,1869 @@
+{
+  "chengdu_southgate": {
+    "point": [
+      1074,
+      1173
+    ],
+    "label": "面摊 · 收碗",
+    "speaker": "opera_cook",
+    "question": "罗师傅把空碗推到你跟前。三只碗里，右边那只还横着一双筷子。先收哪些？",
+    "options": [
+      {
+        "id": "two",
+        "label": "收左边两只",
+        "text": "两只空碗叠在一起，清脆一响。右边那碗的客人转回来，把余下的一口汤喝完。"
+      },
+      {
+        "id": "three",
+        "label": "三只一起收",
+        "text": "筷子一滑，罗师傅用勺柄接住。客人笑着伸手：这一口汤我还留着呢。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      1096,
+      1158
+    ],
+    "effect": "bowls",
+    "cue": "bowls"
+  },
+  "chengdu_market": {
+    "point": [
+      500,
+      401
+    ],
+    "label": "小芙 · 压住花瓶",
+    "speaker": "opera_flower",
+    "question": "风打得朱篷直响。小芙要把花摆到街边。桌上一个粗陶瓶沉，一个细颈瓶轻，替她挑一个？",
+    "options": [
+      {
+        "id": "stone",
+        "label": "换沉一些的粗陶瓶",
+        "text": "风把纸包吹得翻了一角，粗陶瓶稳稳压住花枝。小芙索性把最好看的一束摆到了前头。"
+      },
+      {
+        "id": "neck",
+        "label": "用细颈瓶束紧花枝",
+        "text": "细颈把花收得齐齐的，瓶脚却打了个转。小芙拿一包干花抵住它，也多学了一招。"
+      }
+    ],
+    "art": "work/flower",
+    "body": [
+      520,
+      392
+    ],
+    "focus": [
+      477,
+      395
+    ],
+    "effect": "flowers",
+    "cue": ""
+  },
+  "chengdu_temple": {
+    "point": [
+      603,
+      401
+    ],
+    "label": "苏阿禾 · 分开两只药筛",
+    "speaker": "su_ahe",
+    "question": "两张纸签被风吹换了。阿禾指左筛：这一片背面细点多，还弯成瓣。右边是卷成筒的。你来放左边那张签？",
+    "options": [
+      {
+        "id": "peel",
+        "label": "把「陈皮」放左边",
+        "text": "阿禾翻出一块完整的三瓣皮，和左筛那几片对得上。她用木夹把陈皮签夹牢。"
+      },
+      {
+        "id": "bark",
+        "label": "把「桂皮」放左边",
+        "text": "阿禾把右筛的一卷展开给你看。纸签跟着对调，这回她在左筛边拴了一根线。"
+      }
+    ],
+    "art": "resident/su_ahe",
+    "body": [
+      618,
+      396
+    ],
+    "focus": [
+      584,
+      390
+    ],
+    "effect": "tags",
+    "cue": "paper"
+  },
+  "chengdu_inner": {
+    "point": [
+      555,
+      425
+    ],
+    "label": "程守安 · 接一声巡梆",
+    "speaker": "opera_guard",
+    "question": "城墙会把梆声送回来。程守安示范：笃、笃——咚。头两下贴着来，最后才落重音。你敲一遍？",
+    "options": [
+      {
+        "id": "echo",
+        "label": "两轻一重",
+        "text": "前两点短声贴着墙根走，末一下往高处响。远处也回了三声，程守安抬手打了个照面。"
+      },
+      {
+        "id": "turn",
+        "label": "一重两轻",
+        "text": "头一下先把城墙叫醒，后两声追着回音跑。程守安没忍住笑：这倒像有人踩空一阶。"
+      }
+    ],
+    "art": "painted/guard",
+    "body": [
+      569,
+      408
+    ],
+    "focus": [
+      564,
+      406
+    ],
+    "effect": "clapper",
+    "cue": "wood"
+  },
+  "chengdu_garden": {
+    "neighbor_prop": [
+      [
+        461,
+        278
+      ],
+      [
+        605,
+        333
+      ]
+    ],
+    "point": [
+      410,
+      363
+    ],
+    "label": "阿圆 · 放一只荷舟",
+    "speaker": "opera_child",
+    "question": "阿圆折了只纸船。风正把水纹往左边的荷叶推。要让船走进远一点的开阔水面，你从哪儿放？",
+    "options": [
+      {
+        "id": "far",
+        "label": "从外侧的水口放",
+        "text": "纸舟先向外轻轻一转，尾巴带着两痕水纹，穿出了浮叶。阿圆跟着岸边跑了两步。"
+      },
+      {
+        "id": "near",
+        "label": "从荷叶边的小水口放",
+        "text": "纸舟贴着一张圆叶打转。阿圆捏着衣角看了半晌：它倒先找着停船的地方了。"
+      }
+    ],
+    "art": "painted/child",
+    "body": [
+      423,
+      358
+    ],
+    "focus": [
+      354,
+      270
+    ],
+    "effect": "boat",
+    "cue": ""
+  },
+  "chengdu_lanes": {
+    "neighbor_prop": [
+      [
+        267,
+        329
+      ],
+      [
+        236,
+        304
+      ]
+    ],
+    "point": [
+      294,
+      362
+    ],
+    "label": "枇杷墙下 · 逗猫",
+    "speaker": "player_yanqiu",
+    "question": "墙根的橘猫眼睛半闭，尾尖搭在石边。砚秋缓下脚步，想试试它愿不愿靠近。",
+    "options": [
+      {
+        "id": "wait",
+        "label": "蹲下等它闻手",
+        "text": "它先用鼻尖碰了碰你的指节，接着整张脸蹭过去，装作是石板太窄。"
+      },
+      {
+        "id": "call",
+        "label": "在石边轻唤两声",
+        "text": "它只睁开一只眼，把尾尖从石边收进爪下。等你起身，才偷偷跟着闻了一下鞋尖。"
+      }
+    ],
+    "art": "cat",
+    "body": [
+      294,
+      362
+    ],
+    "focus": [
+      294,
+      362
+    ],
+    "effect": "cat",
+    "cue": ""
+  },
+  "chengdu_academy": {
+    "point": [
+      370,
+      392
+    ],
+    "label": "许文清 · 给半句对个下联",
+    "speaker": "opera_scholar",
+    "question": "书廊里捡来的半句是「风翻竹页」。许文清留下一截空纸，问你是想接廊外一道影，还是接墙外的一声钟？",
+    "options": [
+      {
+        "id": "shade",
+        "label": "添「影过石阶」",
+        "text": "纸上添的是廊前这一刻。许文清把墨未干的一端朝风，没让竹影抢先盖住它。"
+      },
+      {
+        "id": "bell",
+        "label": "添「钟落纸窗」",
+        "text": "许文清写着写着停了一下。远处钟声真落下来，他才替最后一字收了锋。"
+      }
+    ],
+    "art": "work/scholar",
+    "body": [
+      398,
+      375
+    ],
+    "focus": [
+      502,
+      255
+    ],
+    "effect": "ink",
+    "cue": "paper"
+  },
+  "chengdu_willow": {
+    "neighbor_prop": [
+      [
+        557,
+        364
+      ]
+    ],
+    "point": [
+      437,
+      358
+    ],
+    "label": "杜大川 · 搭手看缆绳",
+    "speaker": "opera_porter",
+    "question": "船离岸还差半尺。水正把船头推向石埠，绳已经绷着。杜大川把缆头递给你，想让船贴稳再搬筐。",
+    "options": [
+      {
+        "id": "loose",
+        "label": "送半尺绳，等船贴埠",
+        "text": "水托着船一点点靠来，绳腹松下来。船沿轻轻一触，杜大川便把头一筐稳稳递上岸。"
+      },
+      {
+        "id": "pull",
+        "label": "立刻收紧把船拉过来",
+        "text": "船头一横，水拍湿了半级石阶。杜大川先把你往后让一步，等船回正才继续搬。"
+      }
+    ],
+    "art": "work/porter",
+    "body": [
+      451,
+      356
+    ],
+    "focus": [
+      573,
+      244
+    ],
+    "effect": "rope",
+    "cue": "wood"
+  },
+  "chengdu_brocade": {
+    "point": [
+      339,
+      379
+    ],
+    "label": "林绣娘 · 试织一梭",
+    "speaker": "opera_silk",
+    "question": "林绣娘拨开半幅湿锦，把两色线绕到梭上。单试一梭，够看见暗底的纹，也够看见浅地上的颜色。你先试哪一面？",
+    "options": [
+      {
+        "id": "indigo",
+        "label": "靛底穿一线白",
+        "text": "白线从暗纬里跳出，像水上亮起来的一条细浪。绣娘把小样夹到背风架上，让它慢干。"
+      },
+      {
+        "id": "rouge",
+        "label": "素地穿一线朱",
+        "text": "细朱线在素底上拐出一个折角。绣娘把它和湿锦错开半掌，好留出一条风路。"
+      }
+    ],
+    "art": "work/silk",
+    "body": [
+      359,
+      365
+    ],
+    "focus": [
+      360,
+      382
+    ],
+    "effect": "cloth",
+    "cue": "paper"
+  },
+  "chengdu_yuju": {
+    "point": [
+      239,
+      344
+    ],
+    "label": "袁颤 · 给菊盆腾地方",
+    "speaker": "yuan_shan",
+    "question": "台阶旁这盆菊挡住了一侧，客人得侧着走。移到阶脚边，花头便挨着石栏。移到摊架旁，谁走过都能看见。你试挪哪边？",
+    "options": [
+      {
+        "id": "step",
+        "label": "挪到阶脚靠栏",
+        "text": "袁颤留出了阶中。他扫落叶时从花盆旁走过，盆口向着石栏，还挡住一点风。"
+      },
+      {
+        "id": "stall",
+        "label": "移到摊架外侧",
+        "text": "来选花的人沿边站，等着上阶的人从中间先过。袁颤把扫帚搁到另一头。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      293,
+      314
+    ],
+    "effect": "chrysanthemums",
+    "cue": ""
+  },
+  "chengdu_east_gate": {
+    "point": [
+      365,
+      350
+    ],
+    "label": "裴蔬 · 听门洞里的回声",
+    "speaker": "pei_shu",
+    "question": "有人在门洞里喊我取回空篓，听着像在两头同时喊。我敲一敲篓边，你站门洞当中，还是贴着墙听？",
+    "options": [
+      {
+        "id": "middle",
+        "label": "站门洞当中",
+        "text": "篓沿一响，回声把两头的响声接在一起。裴蔬改用两短一长，听清了才叫人进来。"
+      },
+      {
+        "id": "wall",
+        "label": "沿石壁侧耳听",
+        "text": "近墙先回一声，远处紧跟一下。裴蔬走到声音较小的那头，找到了她的空篓。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      286,
+      203
+    ],
+    "effect": "gate_trial",
+    "cue": "",
+    "trial_low": [
+      583,
+      297
+    ],
+    "trial_high": [
+      622,
+      237
+    ]
+  },
+  "chengdu_heji": {
+    "point": [
+      547,
+      385
+    ],
+    "label": "傅砚 · 把两江画在一纸上",
+    "speaker": "fu_yan",
+    "question": "我只带一小片纸。先画近岸这股，会看清绕石的回头水。先记洲外那股，能记住两个水口在哪里并到一起。你要我从哪道开始？",
+    "options": [
+      {
+        "id": "bank",
+        "label": "先画近岸回头水",
+        "text": "傅砚先留近岸的转折，再把笔换细，补上洲外水纹。他把近岸系船处标得最清楚。"
+      },
+      {
+        "id": "island",
+        "label": "先画绕洲的水纹",
+        "text": "傅砚先把洲外水纹引到亭前，留出来的空白正好放第二支。他把合流的地方在纸上多点了一下。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      560,
+      368
+    ],
+    "effect": "confluence",
+    "cue": "paper",
+    "pillar": [
+      611,
+      161
+    ],
+    "steps": [
+      158,
+      260
+    ]
+  },
+  "chengdu_west_gate": {
+    "point": [
+      235,
+      343
+    ],
+    "label": "秦芮 · 看两块晾牌",
+    "speaker": "qin_rui",
+    "question": "木牌两面都刷了漆。让它靠墙能避雨，要把湿面转出来，才晾得匀。你想先试哪面？",
+    "options": [
+      {
+        "id": "air",
+        "label": "湿面向外",
+        "text": "秦芮把湿面露出来，旧漆里最深的棕色先浮起。"
+      },
+      {
+        "id": "shelter",
+        "label": "移到檐下",
+        "text": "秦芮摘掉一片黏叶，把两块牌错开靠在檐下。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      295,
+      317
+    ],
+    "effect": "paper_study",
+    "cue": "",
+    "titles": [
+      "旧木纹",
+      "向外晾",
+      "檐下晾"
+    ]
+  },
+  "chengdu_qingyang": {
+    "point": [
+      288,
+      356
+    ],
+    "label": "荣标 · 用边纸试剪",
+    "speaker": "rong_biao",
+    "question": "我这把剪刚磨过。薄纸试得出缺口，叠起的布边试得出两刃咬不咬。你想先剪哪样？",
+    "options": [
+      {
+        "id": "thin",
+        "label": "试薄纸",
+        "text": "荣标沿纸的纹路剪了一刀。细边落在卷纸上，没拖出一丝毛。"
+      },
+      {
+        "id": "fold",
+        "label": "试叠起的布边",
+        "text": "厚边顺着剪脚落了下来。荣标把剪子交给晏疏影，再把两页干纸归拢。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      603,
+      303
+    ],
+    "effect": "paper_study",
+    "cue": "",
+    "titles": [
+      "待试剪",
+      "薄纸齐",
+      "折边齐"
+    ]
+  },
+  "chengdu_baihua": {
+    "point": [
+      563,
+      416
+    ],
+    "label": "卢小环 · 水声里试弦",
+    "speaker": "lu_xiaohuan",
+    "question": "近岸连着三处水声，刚好把低音遮住。把弦松一点，或往背风位移一移，都听得出分别。",
+    "options": [
+      {
+        "id": "ease",
+        "label": "把弦松一点",
+        "text": "弦音短了些，恰好落在两阵水声之间。卢小环把松过的一弦标好。"
+      },
+      {
+        "id": "move",
+        "label": "移到背风处",
+        "text": "她抱琴往架后侧走了半步，声音先绕过纸架，再和远水混在一起。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      143,
+      318
+    ],
+    "effect": "paper_study",
+    "cue": "",
+    "titles": [
+      "听溪声",
+      "松一线",
+      "背风听"
+    ]
+  },
+  "chengdu_wuhou": {
+    "point": [
+      303,
+      349
+    ],
+    "label": "郑满春 · 给翻阅的人让个位",
+    "speaker": "zheng_manchun",
+    "question": "祠前一张凳可坐。挪到柏下能让等纸的人歇脚，放廊边便于摊平书页。你帮我放哪边？",
+    "options": [
+      {
+        "id": "shade",
+        "label": "把长凳挪到柏下",
+        "text": "郑满春把凳脚绕开浅根，路过的人也能在阴处坐一坐。"
+      },
+      {
+        "id": "edge",
+        "label": "给廊边留张长凳",
+        "text": "来翻纸的人把小卷摊在膝上，走过廊下的人中间仍留着半丈。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      700,
+      306
+    ],
+    "effect": "paper_study",
+    "cue": "",
+    "titles": [
+      "祠前小案",
+      "柏下歇脚",
+      "廊边展页"
+    ]
+  },
+  "chengdu_wanli": {
+    "point": [
+      465,
+      427
+    ],
+    "label": "罗浅 · 桥风里看丝色",
+    "speaker": "luo_qian",
+    "question": "桥上灯会晃。你在背风处对着灯看青黄，还是先放低灯让它不乱摇？",
+    "options": [
+      {
+        "id": "shelter",
+        "label": "去栏的背风面",
+        "text": "灯罩只晃了一下，罗浅把两股丝分到灯影的两边。"
+      },
+      {
+        "id": "down",
+        "label": "降低灯罩",
+        "text": "灯影从纸上滑到桥边。罗浅从绳尖认出颜色浅的那一股。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      485,
+      351
+    ],
+    "effect": "beat_study",
+    "cue": "",
+    "titles": [
+      "桥边试灯",
+      "背风看丝",
+      "放低灯罩"
+    ]
+  },
+  "chengdu_fuchun": {
+    "point": [
+      279,
+      369
+    ],
+    "label": "蒋晚 · 给曲棚留过道",
+    "speaker": "jiang_wan",
+    "question": "来听曲的人挤在檐边。我的果盒可以挪到柱后，也可以用两只空筐把边界让出来。哪样好？",
+    "options": [
+      {
+        "id": "behind",
+        "label": "果盒挪到柱后",
+        "text": "蒋晚替抱孩子的人让出一段石路，果香从柱后散过来。"
+      },
+      {
+        "id": "baskets",
+        "label": "空筐摆在侧边",
+        "text": "两只筐摆开后，过路人往外绕，檐下听三声的人就站得下。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      595,
+      319
+    ],
+    "effect": "beat_study",
+    "cue": "",
+    "titles": [
+      "曲棚旁",
+      "果盒移开",
+      "两筐让道"
+    ]
+  },
+  "chengdu_tongjin": {
+    "point": [
+      249,
+      364
+    ],
+    "label": "陈露柏 · 看贴墙水路",
+    "speaker": "chen_lubo",
+    "question": "昨夜墙脚有水，泥在砖缝上留下了三小块。先从旧缝看，还是顺出水口回头找？",
+    "options": [
+      {
+        "id": "seam",
+        "label": "沿砖缝看看",
+        "text": "浅泥只在低的旧缝里。陈露柏挪走一片压住水路的落叶。"
+      },
+      {
+        "id": "drain",
+        "label": "站到出水口旁",
+        "text": "水口这边先洇湿，走向便有了。陈露柏把滑动的碎石靠回墙脚。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      594,
+      322
+    ],
+    "effect": "stone_study",
+    "cue": "",
+    "titles": [
+      "辨旧缝",
+      "循旧墙缝",
+      "看出水口"
+    ]
+  },
+  "chengdu_dongyu": {
+    "point": [
+      298,
+      365
+    ],
+    "label": "孙杼 · 给抄案垫一脚",
+    "speaker": "sun_wu",
+    "question": "抄字的人说案脚晃。把薄竹片垫在低的一脚，或把案挪半尺到平石上，你来试？",
+    "options": [
+      {
+        "id": "shim",
+        "label": "薄竹片垫脚",
+        "text": "孙杼把竹片推进去，留出半片可以拔。纸面不再跟手肘晃。"
+      },
+      {
+        "id": "move",
+        "label": "把案挪到平石",
+        "text": "两人抬离砖缝，放下时四脚一齐落地。秦小满把字纸重新摊开。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      573,
+      320
+    ],
+    "effect": "stone_study",
+    "cue": "",
+    "titles": [
+      "墙边抄案",
+      "案脚稳了",
+      "挪到平石"
+    ]
+  },
+  "chengdu_jingyin": {
+    "point": [
+      312,
+      337
+    ],
+    "label": "韦露澄 · 清看水的木筛",
+    "speaker": "wei_lucheng",
+    "question": "竹筛薄边挂住一片松皮。两条水纹都能看清，你把筛子往哪头挪？",
+    "options": [
+      {
+        "id": "first",
+        "label": "移到松阴下",
+        "text": "松皮贴在干边，园里的人仍能从砖沟看见水深。"
+      },
+      {
+        "id": "second",
+        "label": "架在低砖上",
+        "text": "薄木搭上旧砖，筛下的小涡沿着草根转。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      297,
+      315
+    ],
+    "effect": "rope",
+    "cue": "",
+    "outskirts_outcome": {
+      "point": [
+        384,
+        230
+      ],
+      "closed": "out_drain_closed",
+      "variant": "out_drain_marked",
+      "public_label": "砖旁白尺",
+      "private_label": "水线薄册"
+    }
+  },
+  "chengdu_northwall": {
+    "point": [
+      338,
+      340
+    ],
+    "label": "陶勘溪 · 看砖脚的尺线",
+    "speaker": "tao_kanxi",
+    "question": "木尺斜搭在散水砖边。陶勘溪请你选一侧读数。",
+    "options": [
+      {
+        "id": "first",
+        "label": "贴墙脚读刻线",
+        "text": "紧贴墙边的一道浅痕比想象中高，陶勘溪把它记作旧水位。"
+      },
+      {
+        "id": "second",
+        "label": "退到干边再读",
+        "text": "露在路上的半道尺影显得短，他顺势架稳了尺角。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      330,
+      309
+    ],
+    "effect": "tags",
+    "cue": ""
+  },
+  "chengdu_shengxian": {
+    "point": [
+      243,
+      331
+    ],
+    "label": "温南白 · 替过桥人压笺",
+    "speaker": "wen_nanbai",
+    "question": "写给远行人的小纸还没干，你会把它压在哪儿？",
+    "options": [
+      {
+        "id": "first",
+        "label": "压在柱角的木板下",
+        "text": "木板挡住横风。温南白说，等头一列字干了再翻面。"
+      },
+      {
+        "id": "second",
+        "label": "拿细绳轻轻系住",
+        "text": "纸角还在动，收进去便多了一道旅途的折痕。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      208,
+      298
+    ],
+    "effect": "tags",
+    "cue": ""
+  },
+  "chengdu_zhaojue": {
+    "point": [
+      493,
+      338
+    ],
+    "label": "释听宏 · 挑一根书签",
+    "speaker": "shi_tinghong",
+    "question": "两根木签同长，一根有旧划线，一根新削。听宏要留一根夹到接客的小薄册。",
+    "options": [
+      {
+        "id": "first",
+        "label": "用有划线的旧签",
+        "text": "旧签刚好露出一截，听宏摸标记就能翻到要接客的那页。"
+      },
+      {
+        "id": "second",
+        "label": "用新削的素签",
+        "text": "新签从纸缝里安稳滑进去，可以留给下一位初识字的学徒。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      501,
+      316
+    ],
+    "effect": "tags",
+    "cue": "",
+    "outskirts_outcome": {
+      "point": [
+        451,
+        287
+      ],
+      "closed": "out_letter_closed",
+      "variant": "out_letter_shared",
+      "public_label": "客笺分留",
+      "private_label": "整笺入册"
+    }
+  },
+  "chengdu_qingyang_palace": {
+    "point": [
+      501,
+      352
+    ],
+    "label": "乔晴芳 · 试檐下的纸风",
+    "speaker": "qiao_qingfang",
+    "question": "门前有风，异处的两条试风纸抖得不一样。帮乔晴芳选一处放便阅木笺。",
+    "options": [
+      {
+        "id": "first",
+        "label": "把木笺放在影壁后",
+        "text": "影壁后纸条只轻晃了一下，借笺人不用腾手按角。"
+      },
+      {
+        "id": "second",
+        "label": "放到开阔的大阶侧",
+        "text": "大阶侧容易看见。她加了一块压纸石，远来的人也不必去门内问。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      484,
+      322
+    ],
+    "effect": "clapper",
+    "cue": ""
+  },
+  "chengdu_huanhua": {
+    "point": [
+      332,
+      307
+    ],
+    "label": "任穗影 · 看晾布前的水脚",
+    "speaker": "ren_suiying",
+    "question": "同一块布在尖石两侧浸着。她想把污水拧走，留住没沾泥的白边。",
+    "options": [
+      {
+        "id": "first",
+        "label": "从绕石的浅边慢提",
+        "text": "布贴着一圈清水抬起来，一角只带出很细的沙。"
+      },
+      {
+        "id": "second",
+        "label": "从背水的草边提起",
+        "text": "草尖带来三片湿叶，她把布挪去平石重新抖过。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      314,
+      278
+    ],
+    "effect": "cloth",
+    "cue": ""
+  },
+  "chengdu_caotang": {
+    "point": [
+      523,
+      368
+    ],
+    "label": "毛隐 · 给抄书案拂席",
+    "speaker": "mao_yin",
+    "question": "案边草屑最多，毛隐给你两把长短不一的草刷。",
+    "options": [
+      {
+        "id": "first",
+        "label": "用短刷沿木纹扫",
+        "text": "短刷够得着桌沿边角，留下半寸新木光。"
+      },
+      {
+        "id": "second",
+        "label": "用长刷扫到竹帘旁",
+        "text": "长刷把茅屑扫到外边，毛隐腾出一块地方给来人摊纸。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      557,
+      344
+    ],
+    "effect": "ink",
+    "cue": "",
+    "outskirts_outcome": {
+      "point": [
+        319,
+        303
+      ],
+      "closed": "out_poem_closed",
+      "variant": "out_poem_copied",
+      "public_label": "抄两行诗",
+      "private_label": "留空记景"
+    }
+  },
+  "chengdu_jiangnan": {
+    "point": [
+      254,
+      415
+    ],
+    "label": "颜晚溪 · 给店前挪张凳",
+    "speaker": "yan_wanxi",
+    "question": "担货人经过凳背时得侧过肩。把凳放门内，还是留在外侧的矮墙下？",
+    "options": [
+      {
+        "id": "first",
+        "label": "收进铺门的空处",
+        "text": "凳脚全进门槛，廊下的人腾开了转身地。"
+      },
+      {
+        "id": "second",
+        "label": "挪到矮墙边",
+        "text": "原来排不开的客人能朝墙坐，街心路仍空着。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      277,
+      388
+    ],
+    "effect": "tags",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        383,
+        332
+      ],
+      "other_point": [
+        452,
+        366
+      ],
+      "closed": "banks_street_closed",
+      "variant": "banks_street_rail",
+      "public_label": "短栏留一尺",
+      "private_label": "各铺轮值",
+      "kind": "jiangnan"
+    }
+  },
+  "chengdu_kejia": {
+    "point": [
+      572,
+      376
+    ],
+    "label": "白书鱼 · 对两块拼砖",
+    "speaker": "bai_shuyu",
+    "question": "半砖的角还好，砖边有一面磨得平。你帮白书鱼给它找个位置。",
+    "options": [
+      {
+        "id": "first",
+        "label": "把直边朝外",
+        "text": "新铺的门脚边缘便于扫尘，他记下了平边的方向。"
+      },
+      {
+        "id": "second",
+        "label": "把磨角藏进里排",
+        "text": "门里看不出缺边，他把其余半砖同法收好。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      602,
+      346
+    ],
+    "effect": "tags",
+    "cue": ""
+  },
+  "chengdu_great_east_gate": {
+    "point": [
+      587,
+      313
+    ],
+    "label": "何巧姑 · 选听过门的水壶",
+    "speaker": "he_qiaogu",
+    "question": "壶口宽的洗起来快，小嘴壶好倒。何巧姑先摆哪一把？",
+    "options": [
+      {
+        "id": "first",
+        "label": "试宽口壶",
+        "text": "赶路人把碗贴到壶边，一口气洗净两只。"
+      },
+      {
+        "id": "second",
+        "label": "试小嘴壶",
+        "text": "她给站在风口的行人盛水，壶嘴贴住碗沿便没飞水。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      619,
+      294
+    ],
+    "effect": "rope",
+    "cue": ""
+  },
+  "chengdu_jinjiang_bridge": {
+    "point": [
+      506,
+      435
+    ],
+    "label": "聂芦琴 · 把浮子扎成一束",
+    "speaker": "nie_luqin",
+    "question": "一头有泥，一头晾得正干。她问你先收哪一束。",
+    "options": [
+      {
+        "id": "first",
+        "label": "把干的拿给船户",
+        "text": "草束能平放在舟板上，聂芦琴把湿的一束竖起来晒。"
+      },
+      {
+        "id": "second",
+        "label": "等湿的一束先滴干",
+        "text": "她腾出石桌，把来客往不滑的一边引。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      547,
+      407
+    ],
+    "effect": "rope",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        407,
+        343
+      ],
+      "other_point": [
+        510,
+        370
+      ],
+      "closed": "banks_rope_closed",
+      "variant": "banks_rope_knot",
+      "public_label": "手摸双结",
+      "private_label": "引桥绳图",
+      "kind": "jinjiang_bridge"
+    }
+  },
+  "chengdu_xue_river": {
+    "point": [
+      605,
+      350
+    ],
+    "label": "穆琼 · 试竹竿背风处",
+    "speaker": "mu_qiong",
+    "question": "竹竿挂了两枚轻纸签。她试着靠河背风，再把纸签移到柱里。",
+    "options": [
+      {
+        "id": "first",
+        "label": "留最稳的一枚",
+        "text": "纸签在檐柱里只动一个小角，墨迹晾得平整。"
+      },
+      {
+        "id": "second",
+        "label": "把露白的那枚卷起",
+        "text": "竹夹还能扣稳纸角，提着纸走也不会折。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      627,
+      318
+    ],
+    "effect": "ink",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        637,
+        279
+      ],
+      "other_point": [
+        575,
+        338
+      ],
+      "closed": "banks_paper_closed",
+      "variant": "banks_paper_pale",
+      "public_label": "细字淡笺",
+      "private_label": "浓淡对照",
+      "kind": "xue_river"
+    }
+  },
+  "chengdu_shiye": {
+    "point": [
+      513,
+      366
+    ],
+    "label": "宁白棠 · 选两只窑边水盏",
+    "speaker": "ning_baitang",
+    "question": "一只矮口，一只厚底，两只都可搁在给行人备水的平砖上。",
+    "options": [
+      {
+        "id": "first",
+        "label": "放矮口的盏",
+        "text": "她添了两碗凉水，把高盏备给路边的孩子。"
+      },
+      {
+        "id": "second",
+        "label": "放厚底的盏",
+        "text": "风吹到墙脚，重盏没有响。她给薄嘴的另找了个木槽。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      559,
+      336
+    ],
+    "effect": "ink",
+    "cue": ""
+  },
+  "chengdu_tongren": {
+    "point": [
+      515,
+      369
+    ],
+    "label": "程石七 · 拂两道石纹",
+    "speaker": "cheng_shiqi",
+    "question": "石莲边留着凿纹，贴地的一层还带石粉。她问先清哪一圈。",
+    "options": [
+      {
+        "id": "first",
+        "label": "先清花边",
+        "text": "扫过边角以后，花瓣的起止看得更真切。"
+      },
+      {
+        "id": "second",
+        "label": "先扫石脚",
+        "text": "灰尘随刷子退出一圈，来人能直接试比石座宽窄。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      542,
+      342
+    ],
+    "effect": "cloth",
+    "cue": ""
+  },
+  "chengdu_yongling": {
+    "point": [
+      586,
+      357
+    ],
+    "label": "晏庭远 · 给候曲人留座",
+    "speaker": "yan_tingyuan",
+    "question": "陵外小棚下有两块平石，一块对着路，一块朝树荫。你替来听曲的人留哪边？",
+    "options": [
+      {
+        "id": "first",
+        "label": "留树荫的那面",
+        "text": "风从背后过，坐的人不用把袖筒拢得太紧。"
+      },
+      {
+        "id": "second",
+        "label": "让座朝向小路",
+        "text": "过脚的人能先认见这里还有空位。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      626,
+      336
+    ],
+    "effect": "clapper",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        553,
+        294
+      ],
+      "other_point": [
+        597,
+        328
+      ],
+      "closed": "banks_music_closed",
+      "variant": "banks_music_both",
+      "public_label": "琵琶与排箫",
+      "private_label": "可取琵琶样",
+      "kind": "yongling"
+    }
+  },
+  "chengdu_north_gate": {
+    "point": [
+      637,
+      351
+    ],
+    "label": "邱细车 · 扎雨布",
+    "speaker": "qiu_xiche",
+    "question": "布一早就湿了。先在棚边抖水，还是用草绳提起一角继续走？",
+    "options": [
+      {
+        "id": "first",
+        "label": "在棚边抖掉积水",
+        "text": "布口滴了几下，扁担又能放平。"
+      },
+      {
+        "id": "second",
+        "label": "提一角让水顺绳走",
+        "text": "细车打个短结，雨水离开了箩口。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      658,
+      346
+    ],
+    "effect": "cloth",
+    "cue": ""
+  },
+  "chengdu_silk_market": {
+    "point": [
+      571,
+      431
+    ],
+    "label": "傅洗染 · 摆桑叶样",
+    "speaker": "fu_xiran",
+    "question": "摊上风硬，桑叶样放在篓外会卷。你想试大叶压小叶，还是把叶柄一头穿起来？",
+    "options": [
+      {
+        "id": "first",
+        "label": "把宽叶压在窄叶上",
+        "text": "洗染掀起宽叶给后来人看，细叶还平着。"
+      },
+      {
+        "id": "second",
+        "label": "松松穿起三片叶柄",
+        "text": "三片叶朝着一个方向摆开，一拉就能摘下来。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      594,
+      397
+    ],
+    "effect": "mulberry",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        572,
+        361
+      ],
+      "other_point": [
+        166,
+        359
+      ],
+      "closed": "north_trade_silk_closed",
+      "variant": "north_trade_silk_common",
+      "public_label": "凉席合验",
+      "private_label": "分户私签",
+      "kind": "silk_market"
+    }
+  },
+  "chengdu_paper_court": {
+    "point": [
+      623,
+      350
+    ],
+    "label": "伍素分 · 挪纸夹",
+    "speaker": "wu_sufen",
+    "question": "这一张纸边还潮。是把夹子挪到上边让它晾高一些，还是颠倒过来晾另一边？",
+    "options": [
+      {
+        "id": "first",
+        "label": "把竹夹挪高一寸",
+        "text": "原来被遮住的角见了光，纸面仍然平服。"
+      },
+      {
+        "id": "second",
+        "label": "转过纸背再晾",
+        "text": "贴近纸帘的一侧终于透风，素分在一旁等它平。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      591,
+      345
+    ],
+    "effect": "drying_paper",
+    "cue": ""
+  },
+  "chengdu_jiaozi_stall": {
+    "point": [
+      655,
+      399
+    ],
+    "label": "赖合生 · 分铁钱串",
+    "speaker": "lai_hesheng",
+    "question": "两种铁钱混在一根麻绳上，柜里要找好点的办法。你想先按大小分，还是先松开把穿法理顺？",
+    "options": [
+      {
+        "id": "first",
+        "label": "大钱小钱分开点",
+        "text": "合生折纸夹在两串之间，碰一下就知道分过。"
+      },
+      {
+        "id": "second",
+        "label": "松绳逐节重串",
+        "text": "松了结比想象中好数，他把短串端在掌心。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      627,
+      420
+    ],
+    "effect": "cash_strings",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        644,
+        343
+      ],
+      "other_point": [
+        484,
+        317
+      ],
+      "closed": "north_trade_cash_closed",
+      "variant": "north_trade_cash_public",
+      "public_label": "空联示意",
+      "private_label": "内柜装签",
+      "kind": "jiaozi_stall"
+    }
+  },
+  "chengdu_zuo_gate": {
+    "point": [
+      624,
+      404
+    ],
+    "label": "鲍七云 · 拢落地的竹篾",
+    "speaker": "bao_qiyun",
+    "question": "一夜潮气，架脚松下了两根篾。是绕一圈把脚边拢住，还是给篾头留一点空先通风？",
+    "options": [
+      {
+        "id": "first",
+        "label": "绕脚扎个短圈",
+        "text": "七云顺着篾纹把松头收在圈里。"
+      },
+      {
+        "id": "second",
+        "label": "摊开来透一阵风",
+        "text": "两根篾贴在架下，很快就吹干了。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      643,
+      314
+    ],
+    "effect": "rope",
+    "cue": ""
+  },
+  "chengdu_zuo_bridge": {
+    "point": [
+      584,
+      408
+    ],
+    "label": "何双栗 · 试一试松过的篓背带",
+    "speaker": "he_shuangli",
+    "question": "过桥快的人常赶在我后头。你替我把篓口朝上束住，还是先把旧肩带换边背？",
+    "options": [
+      {
+        "id": "first",
+        "label": "给篓口再束一扣",
+        "text": "松绳贴住篓沿，过桥时少一声磕碰。"
+      },
+      {
+        "id": "second",
+        "label": "把肩带换个方向",
+        "text": "她试着让了半步，篓角只往里偏。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      541,
+      353
+    ],
+    "effect": "rope",
+    "cue": ""
+  },
+  "chengdu_jiangdu_temple": {
+    "point": [
+      618,
+      394
+    ],
+    "label": "霍明妪 · 理清借瓢的水盆",
+    "speaker": "huo_mingyu",
+    "question": "这里接水的客多了。你把瓢柄转向外侧好拿，还是把空盆捎到檐下避尘？",
+    "options": [
+      {
+        "id": "first",
+        "label": "把两个瓢柄朝外",
+        "text": "来客沿柄就能摸到瓢，也留了放回原位的地方。"
+      },
+      {
+        "id": "second",
+        "label": "空盆抬到檐下",
+        "text": "明妪把水瓮边腾空了，等会儿才打下一瓢。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      630,
+      349
+    ],
+    "effect": "bowls",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        607,
+        327
+      ],
+      "other_point": [
+        475,
+        307
+      ],
+      "closed": "south_water_pool_closed",
+      "variant": "south_water_pool_public",
+      "public_label": "双格水尺",
+      "private_label": "夜巡水册",
+      "kind": "jiangdu_temple"
+    }
+  },
+  "chengdu_jiangdu_pool": {
+    "point": [
+      604,
+      423
+    ],
+    "label": "肖苇生 · 解开缠住的枯苇",
+    "speaker": "xiao_weisheng",
+    "question": "枯苇卡在栅棍缝。先拈水面浮着的一根，还是扶稳栅脚再解那团？",
+    "options": [
+      {
+        "id": "first",
+        "label": "先拈掉表面枯苇",
+        "text": "那根苇松开，水面出现一道短短的纹。"
+      },
+      {
+        "id": "second",
+        "label": "扶稳栅脚再掀下半截",
+        "text": "苇生接住枯根，把清出的开口留给水。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      554,
+      326
+    ],
+    "effect": "rope",
+    "cue": ""
+  },
+  "chengdu_fanghua": {
+    "point": [
+      427,
+      425
+    ],
+    "label": "蒋听墨 · 替初次搭船的人添一行字",
+    "speaker": "jiang_tingmo",
+    "question": "这条简上只有里数。你替他画靠岸的方向，还是多写几字让船家帮忙认？",
+    "options": [
+      {
+        "id": "first",
+        "label": "画靠岸小箭头",
+        "text": "他用笔尖画了一个回弯，顺水的那头没再认错。"
+      },
+      {
+        "id": "second",
+        "label": "补一句问船家的话",
+        "text": "听墨把这一句留到最后，刚好能随手折住。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      501,
+      391
+    ],
+    "effect": "ink",
+    "cue": ""
+  },
+  "chengdu_banqiao": {
+    "point": [
+      182,
+      435
+    ],
+    "label": "彭石缓 · 给湿绳留出一个干头",
+    "speaker": "peng_shiyuan",
+    "question": "缆刚收回来，船工要拿干头再系一次。你先把麻绳摊成长圈，还是把湿头翘到脚边石上？",
+    "options": [
+      {
+        "id": "first",
+        "label": "摊成长圈",
+        "text": "他用臂弯捋了一下，干的那段露在最里边。"
+      },
+      {
+        "id": "second",
+        "label": "湿头垫上小石",
+        "text": "水沿湿头滴下去，露出的干绳顺手就能拿。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      176,
+      363
+    ],
+    "effect": "rope",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        574,
+        343
+      ],
+      "other_point": [
+        497,
+        335
+      ],
+      "closed": "south_water_boat_closed",
+      "variant": "south_water_boat_post",
+      "public_label": "高桩双结",
+      "private_label": "回水靠岸灯",
+      "kind": "banqiao"
+    }
+  },
+  "chengdu_jiuli_dike": {
+    "point": [
+      581,
+      353
+    ],
+    "label": "柳守闸 · 给量水桩缠草带",
+    "speaker": "liu_shouzha",
+    "question": "湿桩的浅刻最容易忽略。草带绑在旧刻上面还是露出旧刻，让两处都能看见？",
+    "options": [
+      {
+        "id": "first",
+        "label": "往上多绕一道",
+        "text": "守闸把结顺着尺背压紧，手指留在上面找得到。"
+      },
+      {
+        "id": "second",
+        "label": "让旧刻露出来",
+        "text": "草带留在新线底下，旧水线还看得见。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      568,
+      303
+    ],
+    "effect": "rope",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        495,
+        315
+      ],
+      "other_point": [
+        628,
+        331
+      ],
+      "closed": "city_loops_dike_closed",
+      "variant": "city_loops_dike_rotation",
+      "public_label": "轮看木签",
+      "private_label": "共看青桩",
+      "kind": "jiuli_dike"
+    }
+  },
+  "chengdu_wansui_pool": {
+    "point": [
+      588,
+      341
+    ],
+    "label": "谭雨池 · 清网下的水草",
+    "speaker": "tan_yuchi",
+    "question": "几根水草挑起就断。用手一根根理开，还是把网先放到竹架上好腾出两只手？",
+    "options": [
+      {
+        "id": "first",
+        "label": "先松开靠着铅坠的草",
+        "text": "谭雨池提起网，草根还连在一起，没有碎进网眼。"
+      },
+      {
+        "id": "second",
+        "label": "先把网摊到竹架上",
+        "text": "竹架撑开了湿网，最深的草结能从背面解。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      572,
+      309
+    ],
+    "effect": "rope",
+    "cue": ""
+  },
+  "chengdu_wudan": {
+    "point": [
+      554,
+      392
+    ],
+    "label": "詹映镜 · 试排石镜抄记",
+    "speaker": "zhan_yingjing",
+    "question": "大家说的是同一块石头，走来的方向却不一样。你想分两栏记话，还是添一张指北小图？",
+    "options": [
+      {
+        "id": "first",
+        "label": "留两栏给两位来客",
+        "text": "映镜让每个人把自己走过的那段路先说完。"
+      },
+      {
+        "id": "second",
+        "label": "在背面画一张指北图",
+        "text": "纸背多了一道山脚折线，旧闻和实际脚路都有地方写。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      519,
+      321
+    ],
+    "effect": "paper_study",
+    "cue": ""
+  },
+  "chengdu_market_bridge": {
+    "point": [
+      605,
+      333
+    ],
+    "label": "郭振先 · 把空筐给过桥人挪一挪",
+    "speaker": "guo_zhenxian",
+    "question": "旧篮子立起来省地方，倒扣下去不淋湿。眼下桥脚有人背着长包要过，你怎样摆？",
+    "options": [
+      {
+        "id": "first",
+        "label": "靠墙竖放三个筐",
+        "text": "有背长包的人从桥脚过去，筐沿没刮住衣角。"
+      },
+      {
+        "id": "second",
+        "label": "倒扣在台脚下",
+        "text": "郭振先把脚凳搁在筐边，留下空的一侧让人通过。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      613,
+      299
+    ],
+    "effect": "cloth",
+    "cue": ""
+  },
+  "chengdu_qin_terrace": {
+    "point": [
+      621,
+      339
+    ],
+    "label": "白听索 · 试听旧弦的约略松紧",
+    "speaker": "bai_tingsuo",
+    "question": "湿气重，放这根弦的时候容易断头。先给弦让半扣，还是拿软布垫住琴柱再放？",
+    "options": [
+      {
+        "id": "first",
+        "label": "先让半扣",
+        "text": "听索一松手，弦在木上回弹半寸。"
+      },
+      {
+        "id": "second",
+        "label": "用软布先垫好",
+        "text": "旧弦头轻轻搭进软布，听索把手指抽出来。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      596,
+      309
+    ],
+    "effect": "rope",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        486,
+        304
+      ],
+      "other_point": [
+        291,
+        330
+      ],
+      "closed": "city_loops_qin_closed",
+      "variant": "city_loops_qin_public",
+      "public_label": "两行空谱",
+      "private_label": "学徒旧包",
+      "kind": "qin_terrace"
+    }
+  },
+  "chengdu_jade_creek": {
+    "point": [
+      665,
+      384
+    ],
+    "label": "廖飞砂 · 给一盘砂分粗细",
+    "speaker": "liao_feisha",
+    "question": "你若先挪细砂，粗粒容易掉回盘中。想请我捻一回，还是拿筛慢慢把它过一遍？",
+    "options": [
+      {
+        "id": "first",
+        "label": "让磨工拈两粒给你比",
+        "text": "两把砂的颜色很近，细的擦在指节上更短促。"
+      },
+      {
+        "id": "second",
+        "label": "拿细筛走一遍",
+        "text": "落下的砂顺着盆沿排成一条细线。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      640,
+      292
+    ],
+    "effect": "bowls",
+    "cue": ""
+  },
+  "chengdu_qianqiu_pool": {
+    "point": [
+      603,
+      338
+    ],
+    "label": "温溯环 · 给风向瓷签选一处",
+    "speaker": "wen_suhuan",
+    "question": "东边埂高，牌看得清但风大，不如一人站在芦苇后拿给客看。你挑哪里？",
+    "options": [
+      {
+        "id": "first",
+        "label": "用小石压在高埂",
+        "text": "温溯环把签的背面朝下，风掀石口也挪不动。"
+      },
+      {
+        "id": "second",
+        "label": "转入芦苇后挡风",
+        "text": "她示意来客低头看刚记的时辰和风向。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      569,
+      311
+    ],
+    "effect": "tags",
+    "cue": ""
+  },
+  "chengdu_yaolin": {
+    "point": [
+      614,
+      353
+    ],
+    "label": "范成大 · 用两笔分远枝近花",
+    "speaker": "fan_chengda",
+    "question": "画白枝太细，隔岸影子会散。你想用重墨落枝，还是一边空白专留给花苞？",
+    "options": [
+      {
+        "id": "first",
+        "label": "用重墨先把枝画清",
+        "text": "范成大在枝尖停笔，让背风处的一点白留下。"
+      },
+      {
+        "id": "second",
+        "label": "在枝旁留窄白给花苞",
+        "text": "梅影绕过了空处，往前看才看出叶下的圆点。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      557,
+      299
+    ],
+    "effect": "ink",
+    "cue": "",
+    "story_outcome": {
+      "point": [
+        551,
+        314
+      ],
+      "other_point": [
+        337,
+        313
+      ],
+      "closed": "city_loops_plum_closed",
+      "variant": "city_loops_plum_note",
+      "public_label": "两岸梅图",
+      "private_label": "庄中花信",
+      "kind": "yaolin"
+    }
+  },
+  "chengdu_haiyun": {
+    "point": [
+      321,
+      413
+    ],
+    "label": "蒲净如 · 沿池边拣两块干石",
+    "speaker": "pu_jingru",
+    "question": "初来的客想绕池看花。你看靠前这块石有湿苔，先在旁边放短竹，还是从后面指一条干石路？",
+    "options": [
+      {
+        "id": "first",
+        "label": "留根短竹指它有湿苔",
+        "text": "净如把短竹顺着干地放，让来客一眼认得。"
+      },
+      {
+        "id": "second",
+        "label": "领来客看干石路",
+        "text": "脚尖落在干台阶上，回望看见的是池前一枝花。"
+      }
+    ],
+    "art": "",
+    "body": [],
+    "focus": [
+      269,
+      307
+    ],
+    "effect": "tags",
+    "cue": ""
+  }
+}

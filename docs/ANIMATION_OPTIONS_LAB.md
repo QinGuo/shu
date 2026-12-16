@@ -35,8 +35,8 @@ Blender 输出目标为 `assets/art/animation_lab/model.glb` 和 `assets/art/ani
 ## 其他工具：零成本可行性与门槛
 
 - **Synfig**：软件免费开源，可制作骨骼动画并烘焙渲染，技术上能作为预渲染候选；本机未安装，也没有本实验演示。其文档所列 Lottie 导出尚不支持骨骼动画，因此不把它描述成已验证的 Godot 骨骼管线。[Synfig](https://www.synfig.org/)、[Lottie 导出限制](https://synfig.readthedocs.io/en/stable/export/export_for_web_lottie.html)
-- **DragonBones**：官网仍写有 DragonBones Pro 免费下载；官方 GitHub 有 MIT 许可的 Godot 4 扩展。但编辑器下载信息较旧，扩展是否兼容本项目锁定的 Godot 4.7.2 尚未验证；免费工具、运行时代码和样例素材的许可也应分别核对。[下载页](https://dragonbones.github.io/en/download.html)、[Godot 扩展](https://github.com/DragonBones/Godot-DragonBones)
-- **Spriter**：官方 Free 版页面列出的 Windows 版本为较早的 R11；本机没有已验证的 macOS 工具链。社区 SCML 导入器说明测试范围至 Godot 4.6，4.7.2 兼容性未验证，且有格式／插值限制。免费编辑器、MIT 导入器和示例素材是不同许可对象。[Free 下载页](https://brashmonkey.com/forum/index.php?/files/file/13-spriter-free-windows/)、[社区导入器](https://github.com/wojtossfm/godot_scml_importer)、[素材 EULA](https://brashmonkey.com/spriter-elua/)
+- **DragonBones**：官网仍写有 DragonBones Pro 免费下载；官方 远端仓库 有 MIT 许可的 Godot 4 扩展。但编辑器下载信息较旧，扩展是否兼容本项目锁定的 Godot 4.7.2 尚未验证；免费工具、运行时代码和样例素材的许可也应分别核对。下载页、Godot 扩展
+- **Spriter**：官方 Free 版页面列出的 Windows 版本为较早的 R11；本机没有已验证的 macOS 工具链。社区 SCML 导入器说明测试范围至 Godot 4.6，4.7.2 兼容性未验证，且有格式／插值限制。免费编辑器、MIT 导入器和示例素材是不同许可对象。[Free 下载页](https://brashmonkey.com/forum/index.php?/files/file/13-spriter-free-windows/)、社区导入器、[素材 EULA](https://brashmonkey.com/spriter-elua/)
 - **Spine**：官方试用版不能保存工程或导出动画；官方网页演示与导出样例可用于观察和评估运行时。试用许可不允许把 Spine Runtime 集成进本实验；若未来要制作可导出的 Spine 资源或集成运行时，须另行决定是否采购有效编辑器许可，并按官方许可约束集成与分发。[试用版](https://us.esotericsoftware.com/spine-download)、[演示](https://us.esotericsoftware.com/spine-demos)、[许可](https://us.esotericsoftware.com/spine-editor-license)
 - **Moho**：Pro 试用版不能导出动画到其他格式。免费源文件包面向 Moho Pro 14.4 持有人，因此不能作为当前零成本导入路径；公开电影样例只够观察外观。[试用版](https://moho.lostmarble.com/pages/try)、[源文件包条件](https://moho.lostmarble.com/products/moho-144-free-moho-source-files)、[影片样例](https://www.lostmarble.com/moviesamples.html)
 
@@ -44,7 +44,7 @@ Blender 输出目标为 `assets/art/animation_lab/model.glb` 和 `assets/art/ani
 
 ## 实际证据与交付
 
-基线 `ed6ece9e371ae3e2b3ffbb447f659513e4a3094b`，独立 worktree `animation-options-lab/shu`，分支 `codex/animation-options-lab`。原 M2 的 `8777` 试玩保留；实验已于 2026-10-08 发布到 [GitHub Pages](https://jggagi.github.io/shu/animation-lab/)，本机 [8778](http://127.0.0.1:8778/) 入口保留。源码 `f12e3027d010e1c278ab2b0f5b4f6d783998f0b4`，发布提交 `929eb2f49d5c83b7a3925d9b0c649322063ac21a`；Pages 部署成功，10 个公网文件哈希与验收包一致，真实公网播放和输入复核通过，控制台无警告／错误，旧 36 个发布文件保持不变。
+基线 `ed6ece9e371ae3e2b3ffbb447f659513e4a3094b`，独立 worktree `animation-options-lab/shu`，分支 `codex/animation-options-lab`。原 M2 的 `8777` 试玩保留；实验已于 2026-10-08 发布到 public playtest hosting，本机 [8778](http://127.0.0.1:8778/) 入口保留。源码 `f12e3027d010e1c278ab2b0f5b4f6d783998f0b4`，发布提交 `929eb2f49d5c83b7a3925d9b0c649322063ac21a`；Pages 部署成功，10 个公网文件哈希与验收包一致，真实公网播放和输入复核通过，控制台无警告／错误，旧 36 个发布文件保持不变。
 
 - Godot 4.7.2 Compatibility 真实原生渲染：1152×720 与 960×600，三段动作的 1.4 秒姿态，截图 `native-{thrust,cut,staff}.png` 与 `native-960-{thrust,cut,staff}.png`。
 - `tests/animation_lab_test.gd`：最终导出同一暂存工程 **2,365 检查／0 失败**，检查真实 Skeleton2D 蒙皮路径／权重与渲染接触点、真实 Skeleton3D 姿态、三个 GLB action、120 帧图集索引、同步 seek／暂停／逐帧／循环／速度／单看／背景。
@@ -69,7 +69,7 @@ Blender 输出目标为 `assets/art/animation_lab/model.glb` 和 `assets/art/ani
 
 ## 发布授权（客户端日期 2026-10-08）
 
-用户明确要求「推到 GitHub pages」。本轮将源码保存到 `codex/animation-options-lab`，将同一已验证 Web 导出部署到独立 `/animation-lab/`。远端 Pages 和 `gh-pages` 曾被移除；从历史最后发布快照恢复，旧根入口与 `/back-mountain/` 文件保持字节一致。发布时尚未选择最终动画路线，不合并源码 main；后续用户确认 A，以文末选择记录为准。公开构建绑定源码 SHA、运行文件哈希与 Godot 版本，带 Godot/OFL 许可和原创来源；实际部署结果记录在本地 release 收据与线上 `animation-lab/build-info.json`。
+用户明确要求「推到 public playtest hosting」。本轮将源码保存到 `codex/animation-options-lab`，将同一已验证 Web 导出部署到独立 `/animation-lab/`。远端 Pages 和 `playtest publishing branch` 曾被移除；从历史最后发布快照恢复，旧根入口与 `/back-mountain/` 文件保持字节一致。发布时尚未选择最终动画路线，不合并源码 main；后续用户确认 A，以文末选择记录为准。公开构建绑定源码 SHA、运行文件哈希与 Godot 版本，带 Godot/OFL 许可和原创来源；实际部署结果记录在本地 release 收据与线上 `animation-lab/build-info.json`。
 
 ## A 路线选择（客户端日期 2026-10-08，已确认）
 

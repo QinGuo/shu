@@ -1,0 +1,42 @@
+{
+  "stops": {
+    "rain_page_gate": [535, 365],
+    "rain_page_paper": [566, 381],
+    "rain_page_drying": [234, 382],
+    "rain_page_finish": [533, 362]
+  },
+  "residents": {
+    "chengdu_west_gate": {
+      "seed": 773, "depth": [492, 48, 936, 108],
+      "destinations": {"bricks": [[455, 344], [484, 363], [498, 396], [529, 417]], "signs": [[213, 335], [234, 357], [282, 369], [296, 412]]},
+      "people": [
+        {"id":"shao_li","atlas":"res://assets/art/chengdu_west_route/shao-li.png","home":[492,383],"facing":"left","areas":["bricks"],"speed":0.86,"height":1.06,"tint":"#fff0da","delay":0.8},
+        {"id":"qin_rui","atlas":"res://assets/art/chengdu_west_route/qin-rui.png","home":[253,377],"facing":"right","areas":["signs"],"speed":0.98,"height":0.93,"tint":"#edf0e4","delay":1.3}
+      ]
+    },
+    "chengdu_qingyang": {
+      "seed": 222, "depth": [520, 47, 943, 105],
+      "destinations": {"paper": [[479, 367], [503, 396], [529, 421], [572, 425]], "shears": [[230, 370], [270, 360], [306, 404], [332, 430]]},
+      "people": [
+        {"id":"yan_shuying","atlas":"res://assets/art/chengdu_west_route/yan-shuying.png","home":[515,385],"facing":"left","areas":["paper"],"speed":0.90,"height":0.99,"tint":"#f8ecda","delay":0.5},
+        {"id":"rong_biao","atlas":"res://assets/art/chengdu_west_route/rong-biao.png","home":[262,386],"facing":"right","areas":["shears"],"speed":1.04,"height":1.01,"tint":"#f4eed6","delay":1.4}
+      ]
+    },
+    "chengdu_baihua": {
+      "seed": 442, "depth": [570, 58, 953, 111],
+      "destinations": {"racks": [[156, 355], [186, 372], [211, 402], [255, 435]], "strings": [[481, 421], [508, 438], [551, 455], [580, 469]]},
+      "people": [
+        {"id":"zhi_ling","atlas":"res://assets/art/chengdu_west_route/zhi-ling.png","home":[206,385],"facing":"right","areas":["racks"],"speed":0.87,"height":0.94,"tint":"#eff0d9","delay":1.0},
+        {"id":"lu_xiaohuan","atlas":"res://assets/art/chengdu_west_route/lu-xiaohuan.png","home":[512,438],"facing":"left","areas":["strings"],"speed":0.93,"height":1.04,"tint":"#fbebda","delay":0.3}
+      ]
+    },
+    "chengdu_wuhou": {
+      "seed": 961, "depth": [547, 55, 928, 106],
+      "destinations": {"writing": [[456, 342], [479, 367], [510, 398], [557, 420]], "courtyard": [[244, 345], [272, 369], [307, 407], [332, 428]]},
+      "people": [
+        {"id":"liu_zhiheng","atlas":"res://assets/art/chengdu_first_street_walk/liu_zhiheng.png","baked_walk":true,"home":[476,381],"facing":"left","areas":["writing"],"speed":0.84,"height":1.06,"tint":"#f1e8d9","delay":0.7},
+        {"id":"zheng_manchun","atlas":"res://assets/art/chengdu_west_route/zheng-manchun.png","home":[281,381],"facing":"right","areas":["courtyard"],"speed":0.92,"height":0.99,"tint":"#eeefdc","delay":1.2}
+      ]
+    }
+  }
+}

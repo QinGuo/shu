@@ -4,7 +4,7 @@
   "scene_id": "tea.sword_terrace",
   "entry_title": "归剑问天",
   "source": {
-    "repository": "jggagi/shu",
+    "repository": "local project",
     "path": "story/sub/tea/README.md",
     "revision": "086e13eb11bd3710e2b7f8daa1c617c1d386be2c",
     "local_bytes_sha256": "20fc0889378091e70999bb0cee1ae99df28dad7da0469b9fa8ff76de20f2377c",

@@ -1,12 +1,12 @@
 # 新任务：Shu 接入 Chengping 城镇系统
 
-2026-10-24。用户已要求 P1a 收尾、推送 GitHub，并新开 chat 接入承平。本页保留开工时交接。P1b现已完成最小可玩适配并提供新入口18814，当前实施、验证、产物与限制见[P1b切片](P1B_TOWN_WALK_SLICE.md)；以下P1a基础与开工范围仍作为历史起点，不把早期P1a误说成系统已迁入。
+2026-10-24。用户已要求 P1a 收尾、推送 远端仓库，并新开 chat 接入承平。本页保留开工时交接。P1b现已完成最小可玩适配并提供新入口18814，当前实施、验证、产物与限制见[P1b切片](P1B_TOWN_WALK_SLICE.md)；以下P1a基础与开工范围仍作为历史起点，不把早期P1a误说成系统已迁入。
 
-后续追记：P1b及2D／3D混合场景已通过 [PR #13](https://github.com/jggagi/shu/pull/13) 合入 `main`，原功能分支已清理。后续从 Shu 主副本的当前 `main` 继续，见[X1开发入口](X1_LITE_DEVELOPMENT.md)；下文分支及未合并范围是开工时记录。
+后续追记：P1b及2D／3D混合场景已通过 PR #13 合入 `main`，原功能分支已清理。后续从 Shu 主副本的当前 `main` 继续，见[X1开发入口](X1_LITE_DEVELOPMENT.md)；下文分支及未合并范围是开工时记录。
 
 ## 工作位置与源码
 
-- 只在 X1 Lite / Fedora 原生 Linux 开发，实际用户 `x1-lite`；Shu 主副本 `/home/x1-lite/games/shu`，origin `https://github.com/jggagi/shu.git`，当前 `codex/x1-shu-integration-plan`。从包含本交接的 P1a 收尾提交继续；开始先核对实际 HEAD、远端、dirty 状态，不把 `origin/main` 的旧基线覆盖回来。
+- 只在 X1 Lite / Fedora 原生 Linux 开发，实际用户 `x1-lite`；Shu 主副本 `/home/x1-lite/games/shu`，origin ` `codex/x1-shu-integration-plan`。从包含本交接的 P1a 收尾提交继续；开始先核对实际 HEAD、远端、dirty 状态，不把 `main baseline` 的旧基线覆盖回来。
 - Chengping 是独立参考副本 `/home/x1-lite/games/chengping`，`codex/vertical-slice`，参考提交 `a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6`，`0.3.5-alpha`。只选择需要的模块适配到 Shu 并记录固定来源；不要整仓合并、目录覆盖或修改来源项目。
 - Mac mini 不继续 Shu 开发；已保存的 Mac 项目路径不作为新任务工作位置。Godot 固定 `/opt/agent-creator/godot/bin/godot`，`4.7.2.stable.official.ed1daf0bf`，GDScript / Compatibility。
 - 必读 Shu：`AGENTS.md` → `README.md` → `docs/SPEC.md` → `docs/DECISIONS.md` → `docs/DEVELOPMENT.md`，以及[整合规划](CHENGPING_INTEGRATION_PLAN.md)、[X1 环境](X1_LITE_DEVELOPMENT.md)、[P1a 切片](P1A_TOWN_RETURN_SLICE.md)。适配来源前读取 Chengping 的 AGENTS 和其五份启动／设计／状态／试玩／环境资料；其中旧 Windows／WSL 主开发位置不覆盖本次已确认的 X1 Shu 宿主。

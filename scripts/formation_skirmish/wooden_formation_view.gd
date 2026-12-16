@@ -430,7 +430,9 @@ func _refresh_deployment_details() -> void:
 		_route_assignment.visible = deploying and not expanded
 	if deploying:
 		var arena := _duel as Wooden
-		_details_button.tooltip_text = "起手 · %s\n%s" % [arena.form(arena.chosen).label, _deployment_hint(_selected)]
+		var cf := arena.form(arena.chosen)
+		var c_lbl := str(cf.get("label", "起手剑式")) if not cf.is_empty() else "起手剑式"
+		_details_button.tooltip_text = "起手 · %s\n%s" % [c_lbl, _deployment_hint(_selected)]
 	_hint.visible = not deploying or expanded or (_detail_previews_visible() \
 		and (_preview_beat >= 0 or _trace_active() or _reach_active() \
 			or (_entry_preview != null and _entry_preview.button_pressed)))
@@ -681,7 +683,7 @@ func _show_route_comparison(arena: Wooden, trace: Dictionary) -> void:
 			outcome = "第 %d 拍击中%s" % [hit.beat, hit.name]
 		elif health == 0:
 			outcome = "首击前退阵"
-		var route := "走南路" if index == 1 else "中路破栅"
+		var route := "走南路" if index == 1 else _barricade_route_label(arena)
 		var label := "砚秋 · " + route
 		if offer_arrival_roles:
 			label = "砚秋破栅 · 听岚走南路" if index == 0 else "听岚破栅 · 砚秋走南路"
@@ -753,13 +755,21 @@ func _start_label() -> String:
 
 func _battle_status() -> String:
 	var standing := _duel._remaining(1)
+	var has_wooden := false
+	for u_chk: Dictionary in _duel.units:
+		if int(u_chk.get("team", -1)) == 1 and not bool(u_chk.get("cargo", false)):
+			var un := str(u_chk.get("name", ""))
+			if "木人" in un or str(u_chk.get("kind", "")) == "wooden":
+				has_wooden = true
+				break
 	if staged_exchanges:
 		standing = 0
 		for index in _duel.units.size():
 			var unit: Dictionary = _duel.units[index]
 			if unit.team == 1 and not unit.get("cargo", false) and _field.display_health(index) > 0:
 				standing += 1
-	return "木人余 %d   ·   %s" % [standing, super._battle_status()]
+	var noun := "木人" if has_wooden else "敌阵"
+	return "%s余 %d   ·   %s" % [noun, standing, super._battle_status()]
 
 
 func _deployment_hint(_index: int) -> String:
@@ -787,7 +797,9 @@ func _deployment_hint(_index: int) -> String:
 
 
 func _opening_description(skill: Dictionary) -> String:
-	if skill.effect == "sweep":
+	if skill.is_empty():
+		return ""
+	if skill.get("effect", "") == "sweep":
 		if enable_opening_target:
 			return "横扫目标与两侧，最多击中三具。仍有两具可扫中时，再出手一次。"
 		return "朝木人较多的一侧横扫，最多击中三具。仍有两具可扫中时，再出手一次。"
@@ -1105,12 +1117,31 @@ func _swap_split_routes() -> void:
 	_choose_jiang_route(not (_duel as Wooden).is_south_route(0))
 
 
+func _barricade_route_label(arena: Wooden) -> String:
+	for u_var: Variant in arena.units:
+		if u_var is Dictionary:
+			var u := u_var as Dictionary
+			if bool(u.get("cargo", false)):
+				var bname := str(u.get("name", ""))
+				if "货箱" in bname or "木匣" in bname:
+					return "中路破箱"
+				if "石栏" in bname or "木栏" in bname:
+					return "中路破栏"
+				if "石台" in bname:
+					return "中路破台"
+				if "牌坊" in bname:
+					return "中路破坊"
+				break
+	return "中路破栅"
+
+
 func _update_routes() -> void:
 	var arena := _duel as Wooden
+	var mid_label := _barricade_route_label(arena)
 	for index in _routes.size():
 		var button := _routes[index]
 		button.disabled = _running or arena.tick > 0
-		button.text = "%s · %s" % [arena.units[index].short_name, "走南路" if arena.is_south_route(index) else "中路破栅"]
+		button.text = "%s · %s" % [arena.units[index].short_name, "走南路" if arena.is_south_route(index) else mid_label]
 	if _route_assignment != null:
 		_route_assignment.visible = not _running and arena.tick == 0
 		_route_assignment.text = "%s    %s" % [_routes[0].text, _routes[1].text]

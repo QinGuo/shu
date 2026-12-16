@@ -1,0 +1,146 @@
+{
+  "scene": {
+    "hangzhou_gem_hill": {
+      "label": "西湖 · 宝石流霞",
+      "description": "斜日照红山石。钟早霞把藤灯带上高处，先在两处山口试风，再往塔下送灯。",
+      "background": "res://assets/art/hangzhou_north_shore/gem_hill.webp",
+      "accent": "#5a6a5f",
+      "present": [
+        "player_yanqiu",
+        "zhong_zaoxia"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "gem_hill_to_beishan": {
+      "label": "沿石阶下到湖岸",
+      "description": "沿路到了北山湖岸。",
+      "result": "沿路到了北山湖岸。",
+      "scenes": [
+        "hangzhou_gem_hill"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_beishan",
+      "target_entry": "from_hill"
+    },
+    "gem_hill_to_bao_chu": {
+      "label": "沿山脊去保俶塔",
+      "description": "沿路到了保俶塔。",
+      "result": "沿路到了保俶塔。",
+      "scenes": [
+        "hangzhou_gem_hill"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_bao_chu",
+      "target_entry": "from_hill"
+    },
+    "gem_hill_shelter": {
+      "label": "去背风石龛试灯",
+      "description": "灯舌只轻轻弯动，靠岩石的一侧橘红而安稳。钟早霞把手放开，让砚秋看灯罩里的小影。",
+      "result": "灯舌只轻轻弯动，靠岩石的一侧橘红而安稳。钟早霞把手放开，让砚秋看灯罩里的小影。",
+      "scenes": [
+        "hangzhou_gem_hill"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "gem_hill_shelter_seen": false
+        }
+      },
+      "set_flags": {
+        "gem_hill_shelter_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "gem_hill_gap": {
+      "label": "到照见湖面的风口",
+      "description": "藤罩的一边受风发响，稍微退两阶便静下来。暮色中的赭石比湖光深，砚秋记下可以护灯的那段山路。",
+      "result": "藤罩的一边受风发响，稍微退两阶便静下来。暮色中的赭石比湖光深，砚秋记下可以护灯的那段山路。",
+      "scenes": [
+        "hangzhou_gem_hill"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "gem_hill_gap_seen": false,
+          "gem_hill_shelter_seen": true
+        }
+      },
+      "set_flags": {
+        "gem_hill_gap_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "gem_hill_to_yellow_dragon": {
+      "label": "过山径去黄龙洞",
+      "description": "沿路到了黄龙洞。",
+      "result": "沿路到了黄龙洞。",
+      "scenes": [
+        "hangzhou_gem_hill"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_yellow_dragon",
+      "target_entry": "from_gem"
+    }
+  },
+  "initial_flags": {
+    "gem_hill_shelter_seen": false,
+    "gem_hill_gap_seen": false
+  },
+  "characters": {
+    "zhong_zaoxia": {
+      "name": "钟早霞",
+      "role": "山脊送灯人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "zhong_zaoxia": {
+      "name": "钟早霞",
+      "role": "山脊送灯人",
+      "background": "从前挑药到山脚时见过夜路人领错村子，从此在石壁背风面留小灯。",
+      "opening_line": "光照自己脚下容易，照到别人的路还得走两步。"
+    }
+  }
+}

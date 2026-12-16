@@ -42,7 +42,7 @@ def main():
         raise SystemExit(f"Missing codepoints: {missing}")
     out = root / "assets/fonts/ShuBackMountainSerif.ttf"
     font.save(out)
-    record = {"Source":"https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+    record = {"Source":"Google Fonts: Noto Serif SC (source SHA256 recorded)",
               "SourceSHA256":SOURCE_SHA256, "Name":"Noto Serif SC",
               "License":"SIL Open Font License 1.1", "LicenseFile":"OFL-Serif.txt",
               "DerivedName":"Shu Back Mountain Serif", "Codepoints":len(chars),

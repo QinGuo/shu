@@ -130,7 +130,7 @@
 
 ## 源码归档授权（2026-10-05）
 
-用户在确认停止复杂光影投入后要求「推到 github」。本次将后山可玩切片、Lighting v1 实验及 D028 试玩结论、项目级 game-art 分工、选定素材／精确提示／来源和必要 QA 一并归档到既有 `jggagi/shu`。`.local/`、`.godot/`、`art/work/` 和 Python 缓存留在本机；不保存凭据。Git 提交与远端散列是源码交付证据，历史“未提交／推送”描述属于此前实现阶段。此次只更新源码，既有 gh-pages 未执行新的 Web 导出／部署。
+用户在确认停止复杂光影投入后要求「推到 远端仓库」。本次将后山可玩切片、Lighting v1 实验及 D028 试玩结论、项目级 game-art 分工、选定素材／精确提示／来源和必要 QA 一并归档到既有 `本地《蜀》项目`。`.local/`、`.godot/`、`art/work/` 和 Python 缓存留在本机；不保存凭据。Git 提交与远端散列是源码交付证据，历史“未提交／推送”描述属于此前实现阶段。此次只更新源码，既有 playtest publishing branch 未执行新的 Web 导出／部署。
 
 ## Back Mountain Clouds v1（2026-10-05）
 
@@ -174,7 +174,7 @@ Codex 已逐张查看 01～05：没有硬边或明显整张 PNG 平移感；中�
 
 ### Clouds v1 一键三连授权（2026-10-05）
 
-用户在认可流动增强版后要求「一键三连」，授权本切片源码提交／推送／PR 合并，以及既有 GitHub Pages 的独立后山试玩入口 `https://jggagi.github.io/shu/back-mountain/`。既有根路径 A/B 试玩与本机 tea C 并行修改保留。本次仅交付本 chat 的 Clouds v1 文件与必要说明，不将 tea C 纳入提交。
+用户在认可流动增强版后要求「一键三连」，授权本切片源码提交／推送／PR 合并，以及既有 public playtest hosting 的独立后山试玩入口 ` repository.io/shu/back-mountain/`。既有根路径 A/B 试玩与本机 tea C 并行修改保留。本次仅交付本 chat 的 Clouds v1 文件与必要说明，不将 tea C 纳入提交。
 
 发布 Web 从 canonical main 的合并提交 `git archive` 快照导出，临时仅覆盖快照的 `run/main_scene` 为 `res://scenes/demos/back_mountain_training.tscn`、`config/name` 为后山云实验、`config/version` 为 `0.1.0-back-mountain-clouds-v1`；正式工程入口及版本保持。声明的覆盖、引擎、提交和产物 SHA256 写入独立入口的 `build-info.json`。用匹配版本单线程 Web 模板，无新依赖。
 
@@ -449,16 +449,16 @@ task-start 哈希对照：DemoState、rules、公共 AmbientLifePresenter、Envi
 与前轮哈希对照，DemoState／rules、公共调度器、Environment 数据／presenter／adapter、原云 shader 和 scene marker 相同（preserved-from-v1-check.json）。SVG 历史与 raster/layout 的来源 SHA256 匹配；`git diff --check` 通过，未提交、推送或发布。Web／Windows、实体输入、声音与长期运行仍未验证。下一唯一验收点：这版橘猫是否既可爱，又像本来属于当前蜀山画面。
 
 
-### 水彩橘猫试玩认可与 GitHub 归档授权（2026-10-06）
+### 水彩橘猫试玩认可与 远端仓库 归档授权（2026-10-06）
 
-用户反馈「很好 我喜欢 保存到 github」，当前水彩橘猫美术验收通过，授权保存本轮可复现切片到 GitHub。上述待认可／未授权说明是历史阶段状态；本次归档包括猫所依赖的后山天气、太阳、生趣调度和原互动，保留并行《两盏茶》工作。使用独立功能分支，在线部署／合并未授权；本机截图和忽略目录继续留本机，不当作版本化产物。
+用户反馈「很好 我喜欢 保存到 远端仓库」，当前水彩橘猫美术验收通过，授权保存本轮可复现切片到 远端仓库。上述待认可／未授权说明是历史阶段状态；本次归档包括猫所依赖的后山天气、太阳、生趣调度和原互动，保留并行《两盏茶》工作。使用独立功能分支，在线部署／合并未授权；本机截图和忽略目录继续留本机，不当作版本化产物。
 
 
-归档前独立验证：以远端 main 的 e7fa420 为基础，仅带入上述后山文件与相关文档，核心 DemoState／主流程／tea 数据保留该基础版本。状态 14、后山修炼 153、调度 56、环境 93、生趣 99、橘猫 102，共 517 条检查通过；真实 Compatibility 渲染 65 条、八张截图通过并实际查看。两份后山测试将并行剧情新增字段改为“存在时填充并比较”，因此保留本机完整快照覆盖，也可在 GitHub 既有状态模型上独立运行。本机证据在 `.local/qa/back-mountain-orange-cat-v2/github-stage/`，图片与缓存不入库。
+归档前独立验证：以远端 main 的 e7fa420 为基础，仅带入上述后山文件与相关文档，核心 DemoState／主流程／tea 数据保留该基础版本。状态 14、后山修炼 153、调度 56、环境 93、生趣 99、橘猫 102，共 517 条检查通过；真实 Compatibility 渲染 65 条、八张截图通过并实际查看。两份后山测试将并行剧情新增字段改为“存在时填充并比较”，因此保留本机完整快照覆盖，也可在 远端仓库 既有状态模型上独立运行。本机证据在 `.local/qa/back-mountain-orange-cat-v2/远端仓库-stage/`，图片与缓存不入库。
 
 
 ### 归档追记与当前 PR 状态（2026-10-06）
 
-归档时已提交并推送 `ecf40067ee9a7b8a408befcb71e8bd1ea4c6cea7` 到 `codex/back-mountain-orange-cat-v2`，远端哈希核实相同；当时创建草稿 PR #3，48 个范围内文件。独立工作树未带入 DemoState、主流程、Tea 素材／数据／文档或入口配置改动，原 checkout 并行工作保留。本机交付收据 `.local/qa/back-mountain-orange-cat-v2/github-stage/delivery-receipt.json` 及 scoped-render 证据继续留本机，不提交或删除。
+归档时已提交并推送 `ecf40067ee9a7b8a408befcb71e8bd1ea4c6cea7` 到 `codex/back-mountain-orange-cat-v2`，远端哈希核实相同；当时创建草稿 PR #3，48 个范围内文件。独立工作树未带入 DemoState、主流程、Tea 素材／数据／文档或入口配置改动，原 checkout 并行工作保留。本机交付收据 `.local/qa/back-mountain-orange-cat-v2/远端仓库-stage/delivery-receipt.json` 及 scoped-render 证据继续留本机，不提交或删除。
 
-当前重新核对：[PR #3](https://github.com/jggagi/shu/pull/3) 已 MERGED，Tea PR #4 也已 MERGED，GitHub main 为 `89e4369`；不再描述为 OPEN/draft。上述记录保留归档历史，不据此推断在线试玩已更新。本轮只保存 scene-making skills 与文档，不新增部署或游戏验证。
+当前重新核对：PR #3 已 MERGED，Tea PR #4 也已 MERGED，远端仓库 main 为 `89e4369`；不再描述为 OPEN/draft。上述记录保留归档历史，不据此推断在线试玩已更新。本轮只保存 scene-making skills 与文档，不新增部署或游戏验证。

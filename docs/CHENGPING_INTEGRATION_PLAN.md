@@ -537,15 +537,15 @@ Chengping 文件链接固定到来源提交。只选择当前切片确需的规�
 
 | 能力 | Shu 现有接点 | Chengping 参考来源 | 首轮处理 |
 | --- | --- | --- | --- |
-| 城镇地点、人物与往返 | [场景数据](../games/shu_mentor_loop/scenes.json)、[行动数据](../games/shu_mentor_loop/activities.json)、[Session](../addons/cultivation_mode/session.gd) | [world_state.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/world/world_state.gd) | 先用少量地点、可见出口与热点形成往返；自由行走不作为第一片前置。 |
-| 城镇步行与点击互动 | 现有固定场景／热点视图，无自由探索角色控制 | [location_controller.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/world/location_controller.gd)、[navigation.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/world/navigation.gd) | P1 分成先往返、再适配一张可走城镇场景两片；点击人物／出口走近交互，障碍路径与逻辑位置一致。行走资源另核对，固定练剑图集不直接充当四向移动。 |
-| 对话、物件与阶段 | [事件数据](../games/shu_mentor_loop/events.json)、[quest_runtime](../addons/cultivation_mode/quest_runtime.gd) | [dialogue_manager.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/dialogue/dialogue_manager.gd)、[quest_manager.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/quest/quest_manager.gd) | 复用 Shu 的已登记行动与原子结算；出现真实表达缺口才扩展内容合同，不并置第二套剧情状态机。 |
-| 证据与江湖志 | 免费物件查看、旗标、札记；目前没有完整证据模型 | [evidence_manager.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/evidence/evidence_manager.gd)、[journal_model.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/evidence/journal_model.gd)、[journal_tests.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/tests/journal_tests.gd) | 设计证据来源、所见事实、人物说法、推断与尚未解决的问题；旧说法可以被新证据修正。现有札记不直接改名充当江湖志或普通任务列表。 |
-| 持久后果与人物回应 | Session 旗标、行动计数、完成回执 | [world_state.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/world/world_state.gd)、[observer_profile.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/observer/observer_profile.gd) | 先完成一项可观察后果并存档。隐藏观察仅在具体剧情确需时设计，不塞进默认可见属性表，也不自动移入 Chengping 的完整观察／档案叙事。 |
-| 空间队伍战斗 | 已有动作预检、表现繁忙门禁与唯一结算；尚无战斗 | [grid.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/combat/grid.gd)、[combat_controller.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/combat/combat_controller.gd)、[objectives.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/combat/objectives.gd)、[combat_tests.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/tests/combat_tests.gd) | 限定一张小场地与少量招式；移动、距离／阻挡、不同作用区域或位移至少形成可感知差别。暂不迁完整战斗 UI、资源包或全部武学。 |
-| 存读档 | [save_store.gd](../addons/cultivation_mode/save_store.gd)、Session 恢复校验 | [save_manager.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/core/save_manager.gd)仅作边界参考 | 以 Shu 当前存档为基础；不导入 Chengping 存档格式或其全局 [game_state.gd](https://github.com/jggagi/chengping/blob/a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6/src/core/game_state.gd)。 |
+| 城镇地点、人物与往返 | [场景数据](../games/shu_mentor_loop/scenes.json)、[行动数据](../games/shu_mentor_loop/activities.json)、[Session](../addons/cultivation_mode/session.gd) | world_state.gd | 先用少量地点、可见出口与热点形成往返；自由行走不作为第一片前置。 |
+| 城镇步行与点击互动 | 现有固定场景／热点视图，无自由探索角色控制 | location_controller.gd、navigation.gd | P1 分成先往返、再适配一张可走城镇场景两片；点击人物／出口走近交互，障碍路径与逻辑位置一致。行走资源另核对，固定练剑图集不直接充当四向移动。 |
+| 对话、物件与阶段 | [事件数据](../games/shu_mentor_loop/events.json)、[quest_runtime](../addons/cultivation_mode/quest_runtime.gd) | dialogue_manager.gd、quest_manager.gd | 复用 Shu 的已登记行动与原子结算；出现真实表达缺口才扩展内容合同，不并置第二套剧情状态机。 |
+| 证据与江湖志 | 免费物件查看、旗标、札记；目前没有完整证据模型 | evidence_manager.gd、journal_model.gd、journal_tests.gd | 设计证据来源、所见事实、人物说法、推断与尚未解决的问题；旧说法可以被新证据修正。现有札记不直接改名充当江湖志或普通任务列表。 |
+| 持久后果与人物回应 | Session 旗标、行动计数、完成回执 | world_state.gd、observer_profile.gd | 先完成一项可观察后果并存档。隐藏观察仅在具体剧情确需时设计，不塞进默认可见属性表，也不自动移入 Chengping 的完整观察／档案叙事。 |
+| 空间队伍战斗 | 已有动作预检、表现繁忙门禁与唯一结算；尚无战斗 | grid.gd、combat_controller.gd、objectives.gd、combat_tests.gd | 限定一张小场地与少量招式；移动、距离／阻挡、不同作用区域或位移至少形成可感知差别。暂不迁完整战斗 UI、资源包或全部武学。 |
+| 存读档 | [save_store.gd](../addons/cultivation_mode/save_store.gd)、Session 恢复校验 | save_manager.gd仅作边界参考 | 以 Shu 当前存档为基础；不导入 Chengping 存档格式或其全局 game_state.gd。 |
 
-原始主线稿仍归 `shu/trunk/`，新支线原稿归独立 `jggagi/sub`；运行包固定已选原稿版本、段落与来源哈希，不在运行时访问剧情仓库。遵循 [AGENTS](../AGENTS.md)，不迁移或改写历史原稿来配合新玩法。
+原始主线稿仍归 `shu/trunk/`，新支线原稿归独立 `独立支线归档位置`；运行包固定已选原稿版本、段落与来源哈希，不在运行时访问剧情仓库。遵循 [AGENTS](../AGENTS.md)，不迁移或改写历史原稿来配合新玩法。
 
 ## 4. 状态、内容与存档边界
 

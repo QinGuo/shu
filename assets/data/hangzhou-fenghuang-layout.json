@@ -1,0 +1,129 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      25,
+      795
+    ],
+    [
+      190,
+      768
+    ],
+    [
+      330,
+      775
+    ],
+    [
+      654,
+      762
+    ],
+    [
+      889,
+      771
+    ],
+    [
+      1105,
+      772
+    ],
+    [
+      1312,
+      750
+    ],
+    [
+      1427,
+      713
+    ],
+    [
+      1511,
+      741
+    ],
+    [
+      1511,
+      975
+    ],
+    [
+      25,
+      975
+    ]
+  ],
+  "spawn": [
+    620,
+    887
+  ],
+  "entries": {
+    "from_wansong": [
+      160,
+      863
+    ],
+    "from_hening": [
+      1367,
+      846
+    ],
+    "from_jade_emperor": [
+      338,
+      867
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "wansong",
+      "label": "回万松岭的石径",
+      "point": [
+        84,
+        855
+      ],
+      "activity": "fenghuang_to_wansong"
+    },
+    {
+      "id": "river",
+      "label": "松下望江的石沿",
+      "point": [
+        557,
+        805
+      ],
+      "activity": "fenghuang_river"
+    },
+    {
+      "id": "peg",
+      "label": "墙根方向的木桩",
+      "point": [
+        1092,
+        803
+      ],
+      "activity": "fenghuang_peg"
+    },
+    {
+      "id": "hening",
+      "label": "从外岭回和宁门",
+      "point": [
+        1444,
+        832
+      ],
+      "activity": "fenghuang_to_hening"
+    },
+    {
+      "id": "exit_jade_emperor",
+      "label": "沿西岭去玉皇山",
+      "point": [
+        300,
+        842
+      ],
+      "activity": "fenghuang_to_jade_emperor"
+    }
+  ],
+  "residents": {
+    "seed": 14136,
+    "depth": [
+      735,
+      86,
+      976,
+      135
+    ],
+    "destinations": {},
+    "people": []
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "ground": [
+    [
+      24,
+      807
+    ],
+    [
+      245,
+      776
+    ],
+    [
+      422,
+      765
+    ],
+    [
+      590,
+      768
+    ],
+    [
+      834,
+      773
+    ],
+    [
+      1037,
+      778
+    ],
+    [
+      1279,
+      783
+    ],
+    [
+      1510,
+      787
+    ],
+    [
+      1510,
+      974
+    ],
+    [
+      24,
+      974
+    ]
+  ],
+  "spawn": [
+    775,
+    876
+  ],
+  "entries": {
+    "from_duanqiao": [
+      1358,
+      887
+    ],
+    "from_gushan": [
+      171,
+      876
+    ]
+  },
+  "stops": [
+    {
+      "id": "west",
+      "label": "沿白堤去平湖秋月",
+      "point": [
+        87,
+        870
+      ],
+      "activity": "baidi_to_autumn_moon"
+    },
+    {
+      "id": "basket",
+      "label": "临水的裂柳篮",
+      "point": [
+        582,
+        810
+      ],
+      "activity": "baidi_observe"
+    },
+    {
+      "id": "weaver",
+      "label": "晒柳的石沿",
+      "point": [
+        853,
+        815
+      ],
+      "activity": "baidi_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "east",
+      "label": "沿堤向断桥",
+      "point": [
+        1446,
+        877
+      ],
+      "activity": "baidi_to_east"
+    }
+  ],
+  "size": [
+    1536,
+    1024
+  ],
+  "cell_size": 16,
+  "residents": {
+    "seed": 9805,
+    "depth": [
+      750,
+      88,
+      960,
+      134
+    ],
+    "destinations": {
+      "shore": [
+        [
+          622,
+          866
+        ],
+        [
+          1015,
+          860
+        ],
+        [
+          1165,
+          869
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "yao_diqing",
+        "atlas": "res://assets/art/hangzhou_duanqiao/yao-diqing.png",
+        "home": [
+          760,
+          862
+        ],
+        "facing": "down",
+        "areas": [
+          "shore"
+        ],
+        "speed": 0.87,
+        "height": 1.0,
+        "tint": "#fffaee",
+        "delay": 2.1
+      }
+    ]
+  }
+}

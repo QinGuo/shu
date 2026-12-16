@@ -1,0 +1,455 @@
+{
+  "scene": {
+    "hangzhou_deshou": {
+      "label": "临安 · 德寿宫外",
+      "description": "沿盐桥河走到宫墙外。雨停后，墙脚和河埠仍带着两道不齐的水痕。",
+      "background": "res://assets/art/hangzhou_south_city/deshou.webp",
+      "accent": "#596b67",
+      "present": [
+        "player_yanqiu",
+        "han_zhaobi",
+        "lv_yingchuan",
+        "lu_suyan"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "han_zhaobi": {
+      "name": "韩照壁",
+      "role": "园墙滴水匠",
+      "portrait": ""
+    },
+    "lu_suyan": {
+      "name": "鲁素盐",
+      "role": "河东淘釉师",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "deshou_observed": false,
+    "deshou_story_done": false,
+    "deshou_lv_steps_seen": false,
+    "deshou_lv_upper_seen": false,
+    "deshou_lv_done": false,
+    "deshou_lv_high": false
+  },
+  "activities": {
+    "deshou_to_west": {
+      "label": "沿河街回朝天门",
+      "description": "沿路到了朝天门。",
+      "result": "沿路到了朝天门。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_chaotian",
+      "target_entry": "from_east"
+    },
+    "deshou_observe": {
+      "label": "辨墙脚水线",
+      "description": "墙脚一高一低两道印。低线沿河平展，高线却从滴水沟折回阶下，雨水在两处汇过。",
+      "result": "墙脚一高一低两道印。低线沿河平展，高线却从滴水沟折回阶下，雨水在两处汇过。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "deshou_observed": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "deshou_talk": {
+      "label": "请教韩照壁",
+      "description": "韩照壁停下来交谈。",
+      "result": "韩照壁停下来交谈。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "deshou_observed": true,
+          "deshou_story_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "deshou_story"
+    },
+    "deshou_choose_split": {
+      "label": "两边同看，再分浅沟",
+      "description": "两户共同看过沟口，把滴水和涨水分开引走。韩照壁在墙脚留下各自复核的记号。",
+      "result": "两户共同看过沟口，把滴水和涨水分开引走。韩照壁在墙脚留下各自复核的记号。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "deshou_observed": true,
+          "deshou_story_done": false
+        }
+      },
+      "set_flags": {
+        "deshou_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "deshou_choose_wait_rain": {
+      "label": "暂截高线，雨后复核",
+      "description": "墙内高水先拦在浅石槽里，井阶仍干。园外两户约好下一场雨同来复看两道水印。",
+      "result": "墙内高水先拦在浅石槽里，井阶仍干。园外两户约好下一场雨同来复看两道水印。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "deshou_observed": true,
+          "deshou_story_done": false
+        }
+      },
+      "set_flags": {
+        "deshou_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "deshou_lv_talk": {
+      "label": "和吕映川商量",
+      "description": "渡牌翻面",
+      "result": "渡牌翻面",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "deshou_lv_upper_seen": true,
+          "deshou_lv_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "character": "lv_yingchuan",
+      "event": "deshou_lv_story"
+    },
+    "deshou_lv_choose_high": {
+      "label": "换到高阶，请韩照壁铺干路",
+      "description": "吕映川把渡牌转向上游，韩照壁沿石墙铺平软土。有人多走了一弯，次日高阶留下窄窄一条干脚印。",
+      "result": "吕映川把渡牌转向上游，韩照壁沿石墙铺平软土。有人多走了一弯，次日高阶留下窄窄一条干脚印。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "deshou_lv_upper_seen": true,
+          "deshou_lv_done": false
+        }
+      },
+      "set_flags": {
+        "deshou_lv_done": true,
+        "deshou_lv_high": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "deshou_lv_choose_wait": {
+      "label": "留旧岸分两趟，请余人等天亮",
+      "description": "吕映川把关步的时辰补到渡牌背面。能踏稳石阶的人分两趟过去，其余人次日先由早船接走。",
+      "result": "吕映川把关步的时辰补到渡牌背面。能踏稳石阶的人分两趟过去，其余人次日先由早船接走。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "deshou_lv_upper_seen": true,
+          "deshou_lv_done": false
+        }
+      },
+      "set_flags": {
+        "deshou_lv_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "deshou_lv_steps": {
+      "label": "到旧阶比没入水的黄线",
+      "description": "德寿宫外旧阶上的一条黄纹刚刚落进水里。韩照壁举着干纸往前比，站在背光处看不见第一道落脚线。",
+      "result": "德寿宫外旧阶上的一条黄纹刚刚落进水里。韩照壁举着干纸往前比，站在背光处看不见第一道落脚线。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "chaotian_lv_board_seen": true,
+          "deshou_lv_steps_seen": false
+        }
+      },
+      "set_flags": {
+        "deshou_lv_steps_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "deshou_lv_upper": {
+      "label": "查上游的干阶",
+      "description": "往石墙上游多走一段，高阶边石粉还是干的。墙后有一段能铺平的软土，老人过来要多绕一个弯。",
+      "result": "往石墙上游多走一段，高阶边石粉还是干的。墙后有一段能铺平的软土，老人过来要多绕一个弯。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "deshou_lv_steps_seen": true,
+          "deshou_lv_upper_seen": false
+        }
+      },
+      "set_flags": {
+        "deshou_lv_upper_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "deshou_lv_read_high": {
+      "label": "回看高阶方向的渡牌",
+      "description": "绕墙的细土已经踩出窄路，湿脚印都止在新踏板外头。高阶的渡牌还朝着上游。",
+      "result": "绕墙的细土已经踩出窄路，湿脚印都止在新踏板外头。高阶的渡牌还朝着上游。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "deshou_lv_done": true,
+          "deshou_lv_high": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "deshou_lv_read_wait": {
+      "label": "回看旧阶关步时辰",
+      "description": "渡牌背写着昨夜的关步时辰，下面画了先到早船的三家记号。吕映川把早渡写在最前面。",
+      "result": "渡牌背写着昨夜的关步时辰，下面画了先到早船的三家记号。吕映川把早渡写在最前面。",
+      "scenes": [
+        "hangzhou_deshou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "deshou_lv_done": true,
+          "deshou_lv_high": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    }
+  },
+  "events": {
+    "deshou_story": {
+      "title": "韩照壁 · 墙下两条水",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "han_zhaobi",
+          "text": "井街那户的门槛昨夜又湿了。今日园里报的是沟已疏通，你从河边看见几道水？",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "han_zhaobi",
+          "text": "唐海砺昨天把潮印捎来了，低的一道对得上河涨。高的一道顺园里那根沟来。如果直开到河，两户人家的井阶先要湿。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "han_zhaobi",
+          "text": "两边的水该分开。你愿先请两户来认各自的沟口，还是先截住上头那股水，等下一场雨再看？",
+          "options": [
+            {
+              "id": "split",
+              "label": "两边同看，再分浅沟",
+              "action": "deshou_choose_split",
+              "next": "split",
+              "conditions": {}
+            },
+            {
+              "id": "wait_rain",
+              "label": "暂截高线，雨后复核",
+              "action": "deshou_choose_wait_rain",
+              "next": "wait_rain",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再议",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "split": {
+          "type": "end",
+          "text": "韩照壁说：「今天都亲眼见了水往哪去。下回湿了哪一户，就请那户来认口。」"
+        },
+        "wait_rain": {
+          "type": "end",
+          "text": "韩照壁说：「今夜先不用垫门槛。等下回雨落够，我把你看见的水线也描上。」"
+        },
+        "leave": {
+          "type": "end",
+          "text": "也好。趁河色浅，再看一眼两道印。"
+        }
+      }
+    },
+    "deshou_lv_story": {
+      "title": "吕映川 · 渡牌翻面",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "lv_yingchuan",
+          "text": "你看我在船上很稳，可他们踩不上来时，手在我手里也能滑出去。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "lv_yingchuan",
+          "text": "上游高阶今天干，绕过去要多几步。守旧岸也能走两趟，但得把踏不稳的人留到明早。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "lv_yingchuan",
+          "text": "我们翻渡牌去高阶，还是留在旧岸分两趟，把关步时间写明？",
+          "options": [
+            {
+              "id": "high",
+              "label": "换到高阶，请韩照壁铺干路",
+              "action": "deshou_lv_choose_high",
+              "next": "high",
+              "conditions": {}
+            },
+            {
+              "id": "wait",
+              "label": "留旧岸分两趟，请余人等天亮",
+              "action": "deshou_lv_choose_wait",
+              "next": "wait",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "high": {
+          "type": "end",
+          "text": "明早也照这个方向走。我请第一位来的人把旧路口再遮一遮。"
+        },
+        "wait": {
+          "type": "end",
+          "text": "我记住了是哪几个人。早船先靠到他们那一边。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "我先用麻绳把渡牌系上。等你回来，我们再商量牌朝哪里。"
+        }
+      }
+    }
+  },
+  "resident_profiles": {
+    "han_zhaobi": {
+      "name": "韩照壁",
+      "role": "园墙滴水匠",
+      "background": "师父只教他修漂亮的瓦当，他先替墙外小户看漏雨，才发现水从来记不住墙是谁的。",
+      "opening_line": "墙里那滴水住不住得下，得问墙外收没收伞。"
+    },
+    "lv_yingchuan": {
+      "name": "吕映川",
+      "role": "盐桥河摆渡人",
+      "background": "守了十年短渡，能背过河的熟客，却很少进隔河的宫苑街。",
+      "opening_line": "船能到，人的脚未必够得到。"
+    },
+    "lu_suyan": {
+      "name": "鲁素盐",
+      "role": "河东淘釉师",
+      "background": "从渔家嫁到河东，做釉失败的坯都留下来给小孩当水尺。",
+      "opening_line": "烧出来的白在里头，挂上去的白一抹在手上。"
+    }
+  }
+}

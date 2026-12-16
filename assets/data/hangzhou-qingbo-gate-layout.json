@@ -1,0 +1,257 @@
+{
+  "ground": [
+    [
+      30,
+      792
+    ],
+    [
+      207,
+      746
+    ],
+    [
+      275,
+      699
+    ],
+    [
+      349,
+      685
+    ],
+    [
+      433,
+      704
+    ],
+    [
+      584,
+      755
+    ],
+    [
+      902,
+      746
+    ],
+    [
+      1147,
+      704
+    ],
+    [
+      1188,
+      636
+    ],
+    [
+      1323,
+      634
+    ],
+    [
+      1371,
+      735
+    ],
+    [
+      1500,
+      779
+    ],
+    [
+      1500,
+      976
+    ],
+    [
+      30,
+      976
+    ]
+  ],
+  "spawn": [
+    743,
+    848
+  ],
+  "entries": {
+    "from_yongjin": [
+      187,
+      839
+    ],
+    "from_willow": [
+      355,
+      746
+    ],
+    "from_fengshan": [
+      1275,
+      729
+    ],
+    "from_shrine": [
+      209,
+      886
+    ]
+  },
+  "stops": [
+    {
+      "id": "yongjin",
+      "label": "湖北岸路",
+      "point": [
+        77,
+        853
+      ],
+      "activity": "qingbo_gate_to_yongjin"
+    },
+    {
+      "id": "willow",
+      "label": "沿水的柳径",
+      "point": [
+        338,
+        720
+      ],
+      "activity": "qingbo_gate_to_willow"
+    },
+    {
+      "id": "gate",
+      "label": "城门内石巷",
+      "point": [
+        1285,
+        679
+      ],
+      "activity": "qingbo_gate_to_fengshan"
+    },
+    {
+      "id": "paper",
+      "label": "柴棚前的两封帖",
+      "point": [
+        723,
+        770
+      ],
+      "activity": "qingbo_gate_observe"
+    },
+    {
+      "id": "courier",
+      "label": "檐下等候处",
+      "point": [
+        939,
+        806
+      ],
+      "activity": "qingbo_gate_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "inner_door",
+      "label": "内巷潮木门",
+      "point": [
+        1190,
+        763
+      ],
+      "activity": "qingbo_gate_deliver_inner",
+      "hide_shortcut": true
+    },
+    {
+      "id": "shore_shed",
+      "label": "湖边柴棚",
+      "point": [
+        551,
+        789
+      ],
+      "activity": "qingbo_gate_deliver_shore",
+      "hide_shortcut": true
+    },
+    {
+      "id": "qian_shrine",
+      "label": "沿湖北行到表忠观",
+      "point": [
+        222,
+        849
+      ],
+      "activity": "qingbo_gate_to_qian_shrine"
+    },
+    {
+      "id": "gu_stamp",
+      "label": "秦霁云辨信角的案",
+      "point": [
+        778,
+        919
+      ],
+      "activity": "qingbo_gu_stamp",
+      "hide_shortcut": true
+    },
+    {
+      "id": "gu_handoff",
+      "label": "湖边的收帖棚",
+      "point": [
+        529,
+        876
+      ],
+      "activity": "qingbo_gu_handoff",
+      "hide_shortcut": true
+    }
+  ],
+  "size": [
+    1536,
+    1024
+  ],
+  "cell_size": 16,
+  "residents": {
+    "seed": 9811,
+    "depth": [
+      750,
+      88,
+      960,
+      134
+    ],
+    "destinations": {
+      "shore": [
+        [
+          644,
+          858
+        ],
+        [
+          1000,
+          843
+        ],
+        [
+          1178,
+          822
+        ]
+      ],
+      "wu_liansheng": [
+        [
+          1033,
+          840
+        ],
+        [
+          1184,
+          801
+        ],
+        [
+          1264,
+          833
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "qin_jiyun",
+        "atlas": "res://assets/art/hangzhou_east_shore/qin-jiyun.png",
+        "home": [
+          867,
+          856
+        ],
+        "facing": "down",
+        "areas": [
+          "shore"
+        ],
+        "speed": 0.87,
+        "height": 1.0,
+        "tint": "#fffaee",
+        "delay": 2.1
+      },
+      {
+        "id": "wu_liansheng",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/wu-liansheng.png",
+        "home": [
+          1128,
+          827
+        ],
+        "areas": [
+          "wu_liansheng"
+        ],
+        "height": 1.0,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.8699999999999999
+      }
+    ]
+  }
+}

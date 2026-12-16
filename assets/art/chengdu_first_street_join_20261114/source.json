@@ -1,0 +1,30 @@
+{
+  "author": "OpenAI built-in imagegen under user direction",
+  "provider": "codex-imagegen",
+  "model": null,
+  "purpose": "Local visible lane join repair after navigation calibration revealed truncated roof/paving collage",
+  "status": "implemented candidate; final composite/user review pending",
+  "prompt": "art/prompts/chengdu-first-street-navigation-20261114/join-repair.txt",
+  "references": [
+    "docs/concepts/chengdu-first-street-navigation-20261114/join-edit-target.png",
+    "assets/art/chengdu_first_street_20261114/north.png",
+    "assets/art/chengdu_southgate_walk_20261114/background.png"
+  ],
+  "reference_sha256": {
+    "docs/concepts/chengdu-first-street-navigation-20261114/join-edit-target.png": "cd8b694d111ed832994d03e61ab79a413b2ba68b657de4a26a9e17c888d9a9a9",
+    "assets/art/chengdu_first_street_20261114/north.png": "6bd0057c6d7bf76dc6e8de4e7b2ff6ec0538b211225c0b324951d6605fa6cb04",
+    "assets/art/chengdu_southgate_walk_20261114/background.png": "26bff2bbede856965324ba62dd9ca71f62979bbf8674aad5f05189dccf99d05c"
+  },
+  "output": "assets/art/chengdu_first_street_join_20261114/patch.png",
+  "sha256": "447ae75091d8d64a7c056c8fa9d3ef6f3cb7d9e6f87f715567af202ad3811392",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "world_origin": [
+    0,
+    600
+  ],
+  "usage": "Original generated game art from original project plates; current source license/provenance retained",
+  "mask_contract": "Only local seam bounds, feather24px, original tea furniture region excluded. Original north/south PNGs unchanged."
+}

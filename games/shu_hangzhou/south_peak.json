@@ -1,0 +1,111 @@
+{
+  "scene": {
+    "hangzhou_south_peak": {
+      "label": "西山 · 南高峰",
+      "description": "山脊上有两处可以驻足。先在石堆边认峰，再去孤松旁等云开。",
+      "background": "res://assets/art/hangzhou_west_ridges/south_peak.webp",
+      "accent": "#566f61",
+      "actors": [],
+      "present": [
+        "player_yanqiu"
+      ]
+    }
+  },
+  "activities": {
+    "south_peak_cairn": {
+      "label": "在垒石处寻北峰",
+      "description": "隔一条浅灰云带，北面的尖顶只露了一角。砚秋记下垒石上最长的一道裂缝。",
+      "result": "隔一条浅灰云带，北面的尖顶只露了一角。砚秋记下垒石上最长的一道裂缝。",
+      "scenes": [
+        "hangzhou_south_peak"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_peak_cairn_seen": false
+        }
+      },
+      "set_flags": {
+        "south_peak_cairn_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "south_peak_ridge": {
+      "label": "移到孤松外看湖",
+      "description": "云袖过近岭，湖面亮了片刻。砚秋隔着半山的松梢找回垒石指的那条山线。",
+      "result": "云袖过近岭，湖面亮了片刻。砚秋隔着半山的松梢找回垒石指的那条山线。",
+      "scenes": [
+        "hangzhou_south_peak"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_peak_cairn_seen": true,
+          "south_peak_ridge_seen": false
+        }
+      },
+      "set_flags": {
+        "south_peak_ridge_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "south_peak_to_feilai": {
+      "label": "沿山脊回飞来峰",
+      "description": "沿路到了飞来峰。",
+      "result": "沿路到了飞来峰。",
+      "scenes": [
+        "hangzhou_south_peak"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_feilai",
+      "target_entry": "from_south_peak"
+    },
+    "south_peak_to_longjing": {
+      "label": "下山去龙井",
+      "description": "沿路到了龙井问茶。",
+      "result": "沿路到了龙井问茶。",
+      "scenes": [
+        "hangzhou_south_peak"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_longjing",
+      "target_entry": "from_south_peak"
+    }
+  },
+  "initial_flags": {
+    "south_peak_cairn_seen": false,
+    "south_peak_ridge_seen": false
+  },
+  "characters": {},
+  "resident_profiles": {}
+}

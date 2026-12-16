@@ -1,0 +1,878 @@
+{
+  "scene": {
+    "hangzhou_lake_street": {
+      "label": "临安 · 涌金门到官巷口",
+      "description": "从西湖埠头穿过城门，顺着街声走到茶肆和隔壁纸铺。",
+      "background": "res://assets/art/hangzhou_lake_crossings/city_waterfront_clean.webp",
+      "accent": "#496760",
+      "present": [
+        "player_yanqiu",
+        "linan_tea_seller",
+        "linan_paper_seller",
+        "jian_qinglu",
+        "fan_yuanbo",
+        "pu_xiaoman",
+        "zou_tiexian",
+        "xinqiji",
+        "ye_yunzhi",
+        "yu_xiuhe",
+        "kong_eryue",
+        "luo_tingou",
+        "luoyou",
+        "gou_yaxing"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "linan_tea_seller": {
+      "name": "茶博士",
+      "role": "官巷口茶肆",
+      "portrait": ""
+    },
+    "linan_paper_seller": {
+      "name": "宋知书",
+      "role": "官巷口纸铺",
+      "portrait": ""
+    },
+    "jian_qinglu": {
+      "name": "简晴芦",
+      "role": "渡船船家",
+      "portrait": ""
+    },
+    "fan_yuanbo": {
+      "name": "樊远泊",
+      "role": "城门外鱼贩",
+      "portrait": ""
+    },
+    "pu_xiaoman": {
+      "name": "蒲筱满",
+      "role": "等船的篮编学徒",
+      "portrait": ""
+    },
+    "zou_tiexian": {
+      "name": "邹铁线",
+      "role": "绳结匠",
+      "portrait": ""
+    },
+    "xinqiji": {
+      "name": "辛弃疾",
+      "role": "稼轩、赴阙官员",
+      "portrait": ""
+    },
+    "ye_yunzhi": {
+      "name": "叶云枝",
+      "role": "卖花嫂",
+      "portrait": ""
+    },
+    "yu_xiuhe": {
+      "name": "俞修鹤",
+      "role": "旧书补页匠",
+      "portrait": ""
+    },
+    "kong_eryue": {
+      "name": "孔二月",
+      "role": "递水小贩",
+      "portrait": ""
+    },
+    "luo_tingou": {
+      "name": "罗听瓯",
+      "role": "茶博士",
+      "portrait": ""
+    },
+    "luoyou": {
+      "name": "陆游",
+      "role": "山阴诗人、修史官",
+      "portrait": ""
+    },
+    "gou_yaxing": {
+      "name": "苟牙行",
+      "role": "代写借条的先生",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "linan_tea_carried": false,
+    "linan_tea_delivered": false,
+    "linan_song_paper_seen": false,
+    "linan_song_story_done": false,
+    "linan_jian_mast_seen": false,
+    "linan_qinglu_box_seen": false,
+    "linan_qinglu_done": false,
+    "linan_qinglu_first": false
+  },
+  "activities": {
+    "linan_dock": {
+      "label": "看湖埠",
+      "description": "在石岸边停一停。",
+      "result": "橹从水里抬起，水珠落回湖面。船家把缆绳系在埠头，催岸上的客人慢一步。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "linan_tea_ask": {
+      "label": "和茶博士说话",
+      "description": "从茶肆柜前搭句话。",
+      "result": "茶博士把一壶热茶放到案边。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_tea_carried": false,
+          "linan_tea_delivered": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "linan_pass_tea"
+    },
+    "linan_take_flask": {
+      "label": "接过茶壶",
+      "description": "往隔壁纸铺走，顺便捎句话。",
+      "result": "你接过茶壶。茶博士请你告诉纸铺掌柜，留两张厚纸，晚些要包窗边那幅画。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_tea_carried": false,
+          "linan_tea_delivered": false
+        }
+      },
+      "set_flags": {
+        "linan_tea_carried": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "linan_tea_handoff": {
+      "label": "送茶捎话",
+      "description": "把壶交给掌柜，捎去厚纸的话。",
+      "result": "你把茶壶递给纸铺掌柜，捎了厚纸的话。掌柜把壶搁上案角，从纸堆底下抽出两张，留给隔壁茶肆。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_tea_carried": true,
+          "linan_tea_delivered": false
+        }
+      },
+      "set_flags": {
+        "linan_tea_carried": false,
+        "linan_tea_delivered": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "linan_open_ferry": {
+      "label": "问船路",
+      "description": "走到涌金门渡口，查看西湖能去的地方。",
+      "result": "船家把缆绳一收，让你在舆图上指去处。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_linan"
+    },
+    "linan_share_album": {
+      "label": "给掌柜看画",
+      "description": "把在孤山题的画拿给纸铺掌柜看。",
+      "result": "纸铺掌柜替砚秋压平卷角，说：「纸可以裁窄，湖面的留白可得留着。」说完把画卷还给你。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "gushan_album_ready": true,
+          "linan_tea_carried": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "linan_album_shared",
+      "bonuses": []
+    },
+    "linan_walk_to_beiwa": {
+      "label": "沿御街去北瓦",
+      "description": "从官巷口沿御街北行。",
+      "result": "你沿御街回到众安桥旁。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_north_market",
+      "target_entry": "south_gate"
+    },
+    "linan_walk_to_qiantang": {
+      "label": "沿湖去钱塘门",
+      "description": "循着湖岸小路来到钱塘门外。",
+      "result": "循着湖岸小路来到钱塘门外。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_qiantang_gate",
+      "target_entry": "lakeside"
+    },
+    "linan_walk_to_chaotian": {
+      "label": "沿御街去朝天门",
+      "description": "过了官巷口，朝天门的鼓楼出现在御街前头。",
+      "result": "过了官巷口，朝天门的鼓楼出现在御街前头。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_chaotian",
+      "target_entry": "from_north"
+    },
+    "linan_walk_to_qingbo": {
+      "label": "沿湖南下清波门",
+      "description": "沿路到了清波门。",
+      "result": "沿路到了清波门。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_qingbo_gate",
+      "target_entry": "from_yongjin"
+    },
+    "linan_song_paper": {
+      "label": "查看竹尺下的薄纸",
+      "description": "宋知书把带楔口的薄纸举到日头下。背面一道渡线从东埠斜向孤山，末笔在水中断了。纸铺客人已经付钱，纸工还等着结工钱。",
+      "result": "宋知书把带楔口的薄纸举到日头下。背面一道渡线从东埠斜向孤山，末笔在水中断了。纸铺客人已经付钱，纸工还等着结工钱。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_tea_delivered": true,
+          "linan_song_paper_seen": false
+        }
+      },
+      "set_flags": {
+        "linan_song_paper_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "linan_song_talk": {
+      "label": "找宋知书商量纸背渡线",
+      "description": "把两份渡线摆在宋知书的裁纸案上。",
+      "result": "宋知书记住了两处相同的渡桩。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_song_paper_seen": true,
+          "autumn_moon_compare_seen": true,
+          "linan_song_story_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "linan_song_story",
+      "character": "linan_paper_seller"
+    },
+    "linan_song_choose_copy": {
+      "label": "摹渡线，原纸交还纸工",
+      "description": "砚秋连旧水埠旁的断线也摹下。纸工领到工钱和原纸，严背文把摹本收进校本，等人再来问旧埠。",
+      "result": "砚秋连旧水埠旁的断线也摹下。纸工领到工钱和原纸，严背文把摹本收进校本，等人再来问旧埠。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_song_paper_seen": true,
+          "autumn_moon_compare_seen": true,
+          "linan_song_story_done": false
+        }
+      },
+      "set_flags": {
+        "linan_song_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "linan_song_choose_keep": {
+      "label": "原图留铺，给客人换新纸",
+      "description": "原图夹在铺中旧册，宋知书取同样厚薄的新纸给客人，货账上由他补了一笔。纸工当天也领到工钱。",
+      "result": "原图夹在铺中旧册，宋知书取同样厚薄的新纸给客人，货账上由他补了一笔。纸工当天也领到工钱。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_song_paper_seen": true,
+          "autumn_moon_compare_seen": true,
+          "linan_song_story_done": false
+        }
+      },
+      "set_flags": {
+        "linan_song_story_done": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "lake_street_to_hubin": {
+      "label": "沿北岸去湖滨",
+      "description": "沿路到了湖滨晴雨。",
+      "result": "沿路到了湖滨晴雨。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_hubin",
+      "target_entry": "from_yongjin"
+    },
+    "linan_jian_mast": {
+      "label": "在湖埠问简晴芦旧帆杆",
+      "description": "晴芦把旧杆举到肩前，一个人比出收帆的高度。杆身两道磨亮的指印还在，她只缺能松手自己拢住的小幅。",
+      "result": "晴芦把旧杆举到肩前，一个人比出收帆的高度。杆身两道磨亮的指印还在，她只缺能松手自己拢住的小幅。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_jian_threads_seen": true,
+          "linan_jian_mast_seen": false
+        }
+      },
+      "set_flags": {
+        "linan_jian_mast_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_jian_read_cut": {
+      "label": "去湖埠看小帆的收绳",
+      "description": "短绳绕在旧杆上，只留晴芦一掌长。她已试过近岸，叫柳娘下回教她换针。",
+      "result": "短绳绕在旧杆上，只留晴芦一掌长。她已试过近岸，叫柳娘下回教她换针。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_jian_done": true,
+          "north_jian_first": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "north_jian_read_join": {
+      "label": "去湖埠看两船的遮雨布",
+      "description": "两艘小船借一张新雨布搭过水里的空隙。靠岸后晴芦试过一个人把旧帆两段收起。",
+      "result": "两艘小船借一张新雨布搭过水里的空隙。靠岸后晴芦试过一个人把旧帆两段收起。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_jian_done": true,
+          "north_jian_first": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "linan_qinglu_box": {
+      "label": "和简晴芦查看檐下的药匣",
+      "description": "客人用衣襟裹住匣脚。晴芦望着湖心旗尾忽左忽右，说低阶这会儿接不上干船板。",
+      "result": "客人用衣襟裹住匣脚。晴芦望着湖心旗尾忽左忽右，说低阶这会儿接不上干船板。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_qinglu_box_seen": false
+        }
+      },
+      "set_flags": {
+        "linan_qinglu_box_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "linan_qinglu_talk": {
+      "label": "找简晴芦商量",
+      "description": "末一渡",
+      "result": "末一渡",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "gushan_qinglu_steps_seen": true,
+          "linan_qinglu_done": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "character": "jian_qinglu",
+      "event": "linan_qinglu_event"
+    },
+    "linan_qinglu_choose_sail": {
+      "label": "收帆去背风岸，陪客人步行",
+      "description": "晴芦先收松角，把药匣交砚秋抱稳，从背风一侧撑进孤山高阶。",
+      "result": "晴芦先收松角，把药匣交砚秋抱稳，从背风一侧撑进孤山高阶。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "gushan_qinglu_steps_seen": true,
+          "linan_qinglu_done": false
+        }
+      },
+      "set_flags": {
+        "linan_qinglu_done": true,
+        "linan_qinglu_first": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "linan_qinglu_choose_hold": {
+      "label": "借干布留药，请早船转送",
+      "description": "晴芦把药匣压在两块干木条上，请樊远泊明早转送。她在檐下同客人解释今晚的回风。",
+      "result": "晴芦把药匣压在两块干木条上，请樊远泊明早转送。她在檐下同客人解释今晚的回风。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "gushan_qinglu_steps_seen": true,
+          "linan_qinglu_done": false
+        }
+      },
+      "set_flags": {
+        "linan_qinglu_done": true,
+        "linan_qinglu_first": false
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "linan_qinglu_read_hold": {
+      "label": "回湖埠看隔夜药匣的收据",
+      "description": "檐下只剩两支垫匣木，早船的干交据挂旁边。晴芦把停渡缘由写给下一个客人看。",
+      "result": "檐下只剩两支垫匣木，早船的干交据挂旁边。晴芦把停渡缘由写给下一个客人看。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "linan_qinglu_done": true,
+          "linan_qinglu_first": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": []
+    },
+    "lake_street_to_lake_pavilion": {
+      "label": "在湖埠登舟去湖心",
+      "description": "船靠到湖心亭。",
+      "result": "船靠到湖心亭。",
+      "scenes": [
+        "hangzhou_lake_street"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_lake_pavilion",
+      "target_entry": "from_lake_street"
+    }
+  },
+  "events": {
+    "linan_pass_tea": {
+      "title": "隔壁的热茶",
+      "start": "choose",
+      "nodes": {
+        "choose": {
+          "type": "choice",
+          "speaker": "linan_tea_seller",
+          "text": "等这一炉水开了，我还得给客人点茶。劳驾把壶热茶捎给隔壁纸铺。再替我说一声，留两张厚纸，晚些我要包窗边那幅画。",
+          "options": [
+            {
+              "id": "carry",
+              "label": "接过茶壶",
+              "action": "linan_take_flask",
+              "next": "done",
+              "conditions": {}
+            },
+            {
+              "id": "later",
+              "label": "等会儿再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "done": {
+          "type": "end",
+          "text": "茶博士请你告诉纸铺掌柜，留两张厚纸，晚些要包窗边那幅画。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "茶博士把壶搁回柜上，拣起两只瓷盏。"
+        }
+      }
+    },
+    "linan_song_story": {
+      "title": "宋知书 · 纸背的渡口",
+      "start": "opening",
+      "nodes": {
+        "opening": {
+          "type": "say",
+          "speaker": "linan_paper_seller",
+          "text": "我靠卖纸营生。交纸的师傅没留名字，退来的几张薄纸都是他自己补钱。今日又有人买纸，我把这一张留到了现在。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "linan_paper_seller",
+          "text": "旧校本上的渡线比画页早。纸可以换一张，旧线少了一截，若另摹一张还得把缺口也摹进去。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "linan_paper_seller",
+          "text": "客人明早来取纸。要让旧线到校本里去，还是让原图留在这间铺里？",
+          "options": [
+            {
+              "id": "copy",
+              "label": "摹渡线，原纸交还纸工",
+              "action": "linan_song_choose_copy",
+              "next": "copy",
+              "conditions": {}
+            },
+            {
+              "id": "keep",
+              "label": "原图留铺，给客人换新纸",
+              "action": "linan_song_choose_keep",
+              "next": "keep",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "copy": {
+          "type": "end",
+          "text": "他两手接回纸，说下回渡湖会告诉徒弟，那截空白画的是冲掉的石埠。"
+        },
+        "keep": {
+          "type": "end",
+          "text": "宋知书把薄纸翻了个面。这下看纸背的人，即使买不起一刀纸，也能在这里坐一会儿。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "我把纸留在竹尺底下。客人还没来，有空你再回来。"
+        }
+      }
+    },
+    "linan_qinglu_event": {
+      "title": "简晴芦 · 末一渡",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "jian_qinglu",
+          "text": "客人怀里有一匣药，四角都怕沾水。码头边只是顶风，出了白堤那头，回风会把船扭过去。",
+          "next": "evidence"
+        },
+        "evidence": {
+          "type": "say",
+          "speaker": "jian_qinglu",
+          "text": "孤山低阶朝风，背石的高阶干着。靠那儿得多走一程，晚些请樊远泊转送，药匣仍可在棚里压干。",
+          "next": "decision"
+        },
+        "decision": {
+          "type": "choice",
+          "speaker": "jian_qinglu",
+          "text": "跟我收帆走背风短岸，还是把匣子用干布裹好留到明早？",
+          "options": [
+            {
+              "id": "sail",
+              "label": "收帆去背风岸，陪客人步行",
+              "action": "linan_qinglu_choose_sail",
+              "next": "sail",
+              "conditions": {}
+            },
+            {
+              "id": "hold",
+              "label": "借干布留药，请早船转送",
+              "action": "linan_qinglu_choose_hold",
+              "next": "hold",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "leave": {
+          "type": "end",
+          "text": "客人在檐下。等你看过背风的阶，我们再决定最后一船开不开。"
+        },
+        "sail": {
+          "type": "end",
+          "text": "船靠住后客人只需多走一段。晴芦拿出渡牌，预备在高阶添个小字。"
+        },
+        "hold": {
+          "type": "end",
+          "text": "客人先回了邻家。干匣留在棚里，翌日由樊远泊早船交运。"
+        }
+      }
+    }
+  },
+  "resident_profiles": {
+    "song_zhishu": {
+      "name": "宋知书",
+      "role": "纸铺掌柜",
+      "background": "年轻时在城外晒纸，至今看纸先举到有光的地方。最近在收一张留白好的湖景打算挂在门前。",
+      "opening_line": "空出来的地方，也有风要过。你这水面留得恰当。"
+    },
+    "jian_qinglu": {
+      "name": "简晴芦",
+      "role": "渡船船家",
+      "background": "练划时常让姐姐在岸上捡飘走的篙。现在想独自做完一季渡运，留给家里的每张船单都按方向折。",
+      "opening_line": "这边是孤山，那边是苏堤。你先看见哪一处柳色？"
+    },
+    "fan_yuanbo": {
+      "name": "樊远泊",
+      "role": "城门外鱼贩",
+      "background": "十年前病后不再独自下水，把自家舟位让给小女婿。现在卖鱼时先压平砧板，不愿把鱼摔死在石阶上。",
+      "opening_line": "这条青得太嫩。卖是能卖，明年到哪里再买一条呢？"
+    },
+    "pu_xiaoman": {
+      "name": "蒲筱满",
+      "role": "等船的篮编学徒",
+      "background": "第一次独自送篮，想给买主看自己编得多齐，装船前却找不到一只扣。她重新编一扣，比头一个更合用。",
+      "opening_line": "丢的那只我已经找着了。你试试新的，看值不值得把旧的收起来。"
+    },
+    "zou_tiexian": {
+      "name": "邹铁线",
+      "role": "绳结匠",
+      "background": "曾给大舟编缆，拇指伤后改教女儿编小绳。每次有人买新绳，他都拿一段旧绳教人摸出将断的地方。",
+      "opening_line": "缆断以前会发白。你把它翻过来，指尖比眼睛先知道。"
+    },
+    "xinqiji": {
+      "name": "辛弃疾",
+      "role": "稼轩、赴阙官员",
+      "background": "游戏写他过都途中向船家打听短程水路。",
+      "opening_line": "只看图上的远近，常把水上的风给忘了。船家怎么说？"
+    },
+    "ye_yunzhi": {
+      "name": "叶云枝",
+      "role": "卖花嫂",
+      "background": "幼时陪祖母走乡，如今按街坊窗户朝向配不同枝条。她正攒一把新剪送给常偷偷捡断枝的学徒。",
+      "opening_line": "西窗是晒花的厉害处，盆够深才留得住这枝。"
+    },
+    "yu_xiuhe": {
+      "name": "俞修鹤",
+      "role": "旧书补页匠",
+      "background": "是纸铺掌柜的老交情，腿伤后把整册装帧生意交给徒弟。自己仍肯做别人嫌麻烦的断页。",
+      "opening_line": "书翻过十回，补过的地方也该还能翻。平整些就好。"
+    },
+    "kong_eryue": {
+      "name": "孔二月",
+      "role": "递水小贩",
+      "background": "家中井浅，小时看母亲天亮前排队汲水。现在把水桶从巷头搬到茶铺，按熟人各留一碗。",
+      "opening_line": "左右本该一样沉。你看，是哪边先轻了？"
+    },
+    "luo_tingou": {
+      "name": "罗听瓯",
+      "role": "茶博士",
+      "background": "跟着姐姐学煎茶，年幼时只许洗杯。接手茶肆后给隔壁纸铺留了一只缺釉却顺手的杯。",
+      "opening_line": "隔壁掌柜用惯这杯，换个新的，他还要问我旧杯去哪儿了。"
+    },
+    "luoyou": {
+      "name": "陆游",
+      "role": "山阴诗人、修史官",
+      "background": "游戏写他在两份材料有出入时先留空，等可信来本。",
+      "opening_line": "我宁空着一行，也要弄清是谁把这几个字抄在这里。"
+    },
+    "gou_yaxing": {
+      "name": "苟牙行",
+      "role": "代写借条的先生",
+      "background": "幼年随母亲摆摊，见过条款不明让熟客反目。写借条时总读两遍，让借主与还物人各自确认。",
+      "opening_line": "借的时候糊涂，归还时便要吵。我再给你念一回。"
+    }
+  }
+}

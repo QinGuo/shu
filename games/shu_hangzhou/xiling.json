@@ -1,0 +1,132 @@
+{
+  "scene": {
+    "hangzhou_xiling": {
+      "label": "西湖 · 西泠桥",
+      "description": "西泠桥接孤山与北岸。两侧水口的浮叶走向不同，可上桥试着追看同一片叶。",
+      "background": "res://assets/art/hangzhou_north_shore/xiling.webp",
+      "accent": "#5a6a5f",
+      "present": [
+        "player_yanqiu"
+      ],
+      "actors": []
+    }
+  },
+  "activities": {
+    "xiling_to_gushan": {
+      "label": "下桥回孤山",
+      "description": "沿路到了孤山。",
+      "result": "沿路到了孤山。",
+      "scenes": [
+        "hangzhou_xiling"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_gushan",
+      "target_entry": "from_xiling"
+    },
+    "xiling_to_beishan": {
+      "label": "过桥去北山湖岸",
+      "description": "沿路到了北山湖岸。",
+      "result": "沿路到了北山湖岸。",
+      "scenes": [
+        "hangzhou_xiling"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_beishan",
+      "target_entry": "from_xiling"
+    },
+    "xiling_upstream": {
+      "label": "看浅水侧的浮叶",
+      "description": "叶贴住桥脚先打转。半湿的石带高过如今的水面，说明前一阵有水从外侧漫进来。",
+      "result": "叶贴住桥脚先打转。半湿的石带高过如今的水面，说明前一阵有水从外侧漫进来。",
+      "scenes": [
+        "hangzhou_xiling"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "xiling_upstream_seen": false
+        }
+      },
+      "set_flags": {
+        "xiling_upstream_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "xiling_downstream": {
+      "label": "看另一侧叶的去路",
+      "description": "绕到另一侧，先前那片叶背朝上漂出，后面两片又贴回石脚。砚秋把两边的水线与叶行记作西泠桥下的回水。",
+      "result": "绕到另一侧，先前那片叶背朝上漂出，后面两片又贴回石脚。砚秋把两边的水线与叶行记作西泠桥下的回水。",
+      "scenes": [
+        "hangzhou_xiling"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "xiling_downstream_seen": false,
+          "xiling_upstream_seen": true
+        }
+      },
+      "set_flags": {
+        "xiling_downstream_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "xiling_to_yue_tomb": {
+      "label": "沿西岸去栖霞岭",
+      "description": "沿路到了岳墓。",
+      "result": "沿路到了岳墓。",
+      "scenes": [
+        "hangzhou_xiling"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_yue_tomb",
+      "target_entry": "from_xiling"
+    }
+  },
+  "initial_flags": {
+    "xiling_upstream_seen": false,
+    "xiling_downstream_seen": false
+  },
+  "characters": {},
+  "resident_profiles": {}
+}

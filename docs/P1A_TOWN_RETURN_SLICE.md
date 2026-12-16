@@ -19,7 +19,7 @@
 
 ## 来源与隔离
 
-- 开始基线：`58f56af9b8c39799f1c94d6492d552efe5848cdd`，`codex/x1-shu-integration-plan`，工作区干净；当时 fetch 后 `origin/main` 仍为 `3916899`，沿用已包含该基线和 P0 的当前功能分支。初次试玩交付后，用户追加授权将本片收尾提交推送，并新开任务接入承平。
+- 开始基线：`58f56af9b8c39799f1c94d6492d552efe5848cdd`，`codex/x1-shu-integration-plan`，工作区干净；当时 fetch 后 `main baseline` 仍为 `3916899`，沿用已包含该基线和 P0 的当前功能分支。初次试玩交付后，用户追加授权将本片收尾提交推送，并新开任务接入承平。
 - 新包 [shu_town_return](../games/shu_town_return/game.json)，内容版本 `0.3.0`；[新目录](../games/town_return_catalog.json)同样运行原 `stream_study`。原 `shu_mentor_loop`／溪亭的 JSON 未修改，P0 可继续试玩。
 - 新入口 [cultivation_engine_v03_town.tscn](../scenes/demos/cultivation_engine_v03_town.tscn)；独立构建应用版本 `0.3.0-town-return`，custom user dir `shu-cultivation-engine-town-return`，存档子目录 `user://cultivation_engine_town_return`。不自动迁移 P0 存档。
 - [包来源清单](../games/shu_town_return/source.json)固定八份继承 JSON 的原 SHA256。规则、人物、事件、动作资源表 `motions` 和配音表逐字节复用；仅在新包适配场景和新增三个行动。师徒原稿仍是 `trunk/mentor-slow-half-step.json` 与 `trunk/mentor-practice-report.json`。
@@ -69,4 +69,4 @@
 
 Web 离线包 `/home/x1-lite/games/shu/.local/build/x1-p1a-20261024/shu-x1-p1a-web-20261024.zip`，88,267,458 字节，SHA256 `8af5d91484d5dc6752f72c41757e77a06b92d9d64e91ed2b1c98a0a859a8b036`；含预览元数据与 `PLAY.txt`，解包后仍需 HTTP 服务。产物检查只证明当前字节，不代替浏览器操作。试玩重点：时间代价是否直观、集镇与听雨廊切换是否清楚、城内保存后恢复是否仍在城里，以及返回后原听教／练剑／复命是否连续。
 
-本轮交付最小往返；用户随后明确要求 GitHub 收尾，并新开任务接入承平。下一任务按[P1b 交接](CHENGPING_P1B_HANDOFF.md)开始实际城镇行走／互动适配；城镇画景、行走角色与具体节奏继续通过小片试玩调整，不扩成调查或战斗。
+本轮交付最小往返；用户随后明确要求 远端仓库 收尾，并新开任务接入承平。下一任务按[P1b 交接](CHENGPING_P1B_HANDOFF.md)开始实际城镇行走／互动适配；城镇画景、行走角色与具体节奏继续通过小片试玩调整，不扩成调查或战斗。

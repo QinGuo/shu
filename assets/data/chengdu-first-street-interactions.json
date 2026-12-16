@@ -1,0 +1,51 @@
+{
+  "interactions": {
+    "street_cloth_worker": {
+      "label": "布庄伙计 · 交谈",
+      "position": [
+        500,
+        430
+      ],
+      "radius": 28,
+      "action": "talk_street_cloth_worker",
+      "repeat_action": "revisit_street_cloth_worker",
+      "seen_flag": "street_cloth_worker_met"
+    },
+    "street_herb_apprentice": {
+      "label": "药铺学徒 · 交谈",
+      "position": [
+        700,
+        606
+      ],
+      "radius": 28,
+      "action": "talk_street_herb_apprentice",
+      "repeat_action": "revisit_street_herb_apprentice",
+      "seen_flag": "street_herb_apprentice_met"
+    },
+    "street_book_seller": {
+      "label": "书铺先生 · 交谈",
+      "position": [
+        850,
+        700
+      ],
+      "radius": 28,
+      "action": "talk_street_book_seller",
+      "repeat_action": "revisit_street_book_seller",
+      "seen_flag": "street_book_seller_met"
+    }
+  },
+  "marker_offsets": {
+    "street_cloth_worker": [
+      -57,
+      -100
+    ],
+    "street_herb_apprentice": [
+      -57,
+      -100
+    ],
+    "street_book_seller": [
+      -57,
+      -100
+    ]
+  }
+}

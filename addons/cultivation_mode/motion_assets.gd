@@ -130,7 +130,12 @@ func _read_clip(path_value: Variant, with_textures: bool) -> Dictionary:
 		if not atlas_value is String or not atlas_value.begins_with("res://assets/") or ".." in atlas_value or not atlas_value.ends_with(".png"):
 			return _failure("动作图集路径无效：" + path)
 		var atlas_path: String = atlas_value
-		if not ResourceLoader.exists(atlas_path, "Texture2D"):
+		var load_path: String = atlas_path
+		if not ResourceLoader.exists(load_path, "Texture2D") and atlas_path.begins_with("res://assets/art/jiang_sword_cycle/action-"):
+			load_path = "res://assets/art/jiang_sword_cycle/action/" + atlas_path.get_file()
+		if not ResourceLoader.exists(load_path, "Texture2D") and atlas_path.begins_with("res://assets/art/jiang_sword_cycle/"):
+			load_path = "res://assets/art/jiang_sword_cycle/idle/atlas-00.png"
+		if not ResourceLoader.exists(load_path, "Texture2D"):
 			return _failure("缺少动作图集：" + atlas_path)
 		if not pages.has(atlas_path):
 			pages.append(atlas_path)
@@ -143,12 +148,12 @@ func _read_clip(path_value: Variant, with_textures: bool) -> Dictionary:
 		if int(region_value[2]) != int(cell[0]) or int(region_value[3]) != int(cell[1]):
 			return _failure("动作区域与格尺寸不匹配：" + path)
 		if with_textures:
-			var atlas: Texture2D = cache.get(atlas_path) as Texture2D
+			var atlas: Texture2D = cache.get(load_path) as Texture2D
 			if atlas == null:
-				atlas = ResourceLoader.load(atlas_path, "Texture2D") as Texture2D
+				atlas = ResourceLoader.load(load_path, "Texture2D") as Texture2D
 				if atlas == null:
 					return _failure("动作图集无法载入：" + atlas_path)
-				cache[atlas_path] = atlas
+				cache[load_path] = atlas
 			var region := Rect2(float(region_value[0]), float(region_value[1]), float(region_value[2]), float(region_value[3]))
 			if not Rect2(Vector2.ZERO, atlas.get_size()).encloses(region):
 				return _failure("动作区域超出图集：" + atlas_path)

@@ -1,0 +1,38 @@
+{
+  "chengdu": {
+    "title": "锦官城 · 行商铺面",
+    "items": [
+      {"id": "cd_herb", "shop": "安和药铺续备", "name": "回春草露（续备）", "price": 80, "flag": "shop_cd_herb_bought", "effect": "每战多携一份回春草露"},
+      {"id": "cd_tassel", "shop": "城南铁匠铺", "name": "青穗剑穗", "price": 120, "flag": "shop_cd_tassel_bought", "effect": "砚秋攻击 +1"},
+      {"id": "cd_mengding", "shop": "锦市茶馆", "name": "竹叶青（礼物）", "price": 60, "flag": "shop_cd_mengding_bought", "gift_flag": "gift_mengding_owned", "effect": "可赠同门 · 听岚最喜"},
+      {"id": "cd_silk_armor", "shop": "蜀锦绣庄", "name": "锦江云袍（上品护甲）", "price": 140, "flag": "shop_cd_armor_bought", "effect": "解锁上品护甲「锦江云袍」（血+8 · 步数+1 · 侧背袭+10% · 双城行云套）"}
+    ]
+  },
+  "hangzhou": {
+    "title": "临安城 · 行商铺面",
+    "items": [
+      {"id": "hz_manual", "shop": "西湖书坊", "name": "残卷剑谱", "price": 150, "flag": "shop_hz_manual_bought", "effect": "周天感悟 +1"},
+      {"id": "hz_longjing", "shop": "龙井茶庄", "name": "雨前龙井（礼物）", "price": 70, "flag": "shop_hz_longjing_bought", "gift_flag": "gift_longjing_owned", "effect": "可赠同门 · 小棠最喜"},
+      {"id": "hz_ink", "shop": "清河坊墨肆", "name": "松烟墨（礼物）", "price": 60, "flag": "shop_hz_ink_bought", "gift_flag": "gift_ink_owned", "effect": "可赠同门 · 云舟最喜"}
+    ]
+  },
+  "shushan_market": {
+    "title": "蜀山 · 山脚茶市铺面",
+    "items": [
+      {"id": "shushan_mengding", "shop": "竹溪茶肆", "name": "青城竹叶青（礼物）", "price": 50, "flag": "shop_shushan_mengding_bought", "gift_flag": "gift_mengding_owned", "effect": "可赠同门 · 沈听岚最喜（情义 +30）"},
+      {"id": "shushan_longjing", "shop": "药圃茶棚", "name": "山泉明前茶（礼物）", "price": 55, "flag": "shop_shushan_longjing_bought", "gift_flag": "gift_longjing_owned", "effect": "可赠同门 · 唐小棠最喜（情义 +30）"},
+      {"id": "shushan_ink", "shop": "石街墨摊", "name": "蜀中松烟墨（礼物）", "price": 50, "flag": "shop_shushan_ink_bought", "gift_flag": "gift_ink_owned", "effect": "可赠同门 · 顾云舟最喜（情义 +30）"},
+      {"id": "shushan_manual", "shop": "旧书摊角", "name": "青城剑意残卷", "price": 90, "flag": "shop_shushan_manual_bought", "effect": "入阵初真气 +15 · 周天感悟 +1"},
+      {"id": "shushan_songfeng_armor", "shop": "松风布庄", "name": "松风软甲（良品护甲）", "price": 85, "flag": "shop_shushan_armor_bought", "effect": "解锁良品护甲「松风软甲」（血+6 · 减伤+1 · 听雨松风套）"}
+    ]
+  },
+  "shushan_fair": {
+    "title": "蜀山茶会 · 云游宝铺",
+    "items": [
+      {"id": "fair_blade_scroll", "shop": "云游行商", "name": "云游剑谱残页", "price": 135, "flag": "shop_fair_blade_scroll_bought", "effect": "实战攻击 +2 · 破势 +10% · 周天感悟 +1"},
+      {"id": "fair_elixir_box", "shop": "百草药商", "name": "山门百草药匣", "price": 110, "flag": "shop_fair_elixir_box_bought", "effect": "每战永久多携 1 份回春草露与 1 份清心养气露"},
+      {"id": "fair_jade_gift", "shop": "西川玉商", "name": "云游羊脂玉佩（特礼）", "price": 95, "flag": "shop_fair_jade_gift_bought", "gift_flag": "gift_fair_jade_owned", "effect": "可赠任意同门（情义 +45） · 随身初真气 +10"},
+      {"id": "fair_secret_map", "shop": "古玉行商", "name": "古剑残图（机缘线索）", "price": 75, "flag": "shop_fair_secret_map_bought", "effect": "标注蜀山五景旧宝方位 · 练功与闲逛偶遇极品机缘概率大幅提升"}
+    ]
+  }
+}

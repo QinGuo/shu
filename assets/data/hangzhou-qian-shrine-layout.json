@@ -1,0 +1,148 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      804
+    ],
+    [
+      228,
+      792
+    ],
+    [
+      394,
+      788
+    ],
+    [
+      567,
+      785
+    ],
+    [
+      760,
+      776
+    ],
+    [
+      958,
+      777
+    ],
+    [
+      1105,
+      789
+    ],
+    [
+      1293,
+      796
+    ],
+    [
+      1503,
+      784
+    ],
+    [
+      1503,
+      970
+    ],
+    [
+      24,
+      970
+    ]
+  ],
+  "spawn": [
+    456,
+    877
+  ],
+  "entries": {
+    "from_qingbo": [
+      171,
+      882
+    ],
+    "from_wushan": [
+      1370,
+      884
+    ]
+  },
+  "cell_size": 16,
+  "stops": [
+    {
+      "id": "qingbo",
+      "label": "回清波门的湖岸",
+      "point": [
+        84,
+        871
+      ],
+      "activity": "qian_shrine_to_qingbo_gate"
+    },
+    {
+      "id": "brick",
+      "label": "岸沿的灰砖",
+      "point": [
+        357,
+        827
+      ],
+      "activity": "qian_shrine_brick"
+    },
+    {
+      "id": "ledge",
+      "label": "廊脚的量尺",
+      "point": [
+        1005,
+        829
+      ],
+      "activity": "qian_shrine_ledge"
+    },
+    {
+      "id": "hill",
+      "label": "上吴山的城坡",
+      "point": [
+        1442,
+        876
+      ],
+      "activity": "qian_shrine_to_wushan"
+    }
+  ],
+  "residents": {
+    "seed": 14132,
+    "depth": [
+      735,
+      86,
+      976,
+      135
+    ],
+    "destinations": {
+      "tang_haili": [
+        [
+          502,
+          866
+        ],
+        [
+          791,
+          875
+        ],
+        [
+          929,
+          868
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "tang_haili",
+        "atlas": "res://assets/art/hangzhou_south_banks/tang-haili.png",
+        "home": [
+          678,
+          857
+        ],
+        "facing": "down",
+        "areas": [
+          "tang_haili"
+        ],
+        "speed": 0.86,
+        "height": 1,
+        "tint": "#fff6e8",
+        "delay": 1.9
+      }
+    ]
+  }
+}

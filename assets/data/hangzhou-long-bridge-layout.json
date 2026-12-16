@@ -1,0 +1,191 @@
+{
+  "ground": [
+    [
+      25,
+      834
+    ],
+    [
+      343,
+      823
+    ],
+    [
+      427,
+      797
+    ],
+    [
+      594,
+      739
+    ],
+    [
+      757,
+      671
+    ],
+    [
+      936,
+      606
+    ],
+    [
+      1124,
+      568
+    ],
+    [
+      1290,
+      572
+    ],
+    [
+      1437,
+      586
+    ],
+    [
+      1437,
+      630
+    ],
+    [
+      1262,
+      615
+    ],
+    [
+      1122,
+      606
+    ],
+    [
+      968,
+      639
+    ],
+    [
+      818,
+      700
+    ],
+    [
+      704,
+      765
+    ],
+    [
+      666,
+      823
+    ],
+    [
+      1505,
+      838
+    ],
+    [
+      1505,
+      974
+    ],
+    [
+      25,
+      974
+    ]
+  ],
+  "spawn": [
+    332,
+    899
+  ],
+  "entries": {
+    "from_willow": [
+      166,
+      891
+    ],
+    "from_leifeng": [
+      1373,
+      918
+    ]
+  },
+  "stops": [
+    {
+      "id": "return",
+      "label": "回柳浪的岸路",
+      "point": [
+        77,
+        900
+      ],
+      "activity": "long_bridge_to_willow"
+    },
+    {
+      "id": "bridge",
+      "label": "桥面低处",
+      "point": [
+        812,
+        690
+      ],
+      "activity": "long_bridge_observe_bridge"
+    },
+    {
+      "id": "bank",
+      "label": "近岸入湖水口",
+      "point": [
+        1039,
+        849
+      ],
+      "activity": "long_bridge_observe_bank"
+    },
+    {
+      "id": "watcher",
+      "label": "看水人常站的岸阶",
+      "point": [
+        1212,
+        888
+      ],
+      "activity": "long_bridge_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "leifeng",
+      "label": "出长桥去雷峰",
+      "point": [
+        1444,
+        890
+      ],
+      "activity": "long_bridge_to_leifeng"
+    }
+  ],
+  "size": [
+    1536,
+    1024
+  ],
+  "cell_size": 8,
+  "residents": {
+    "seed": 9811,
+    "depth": [
+      750,
+      88,
+      960,
+      134
+    ],
+    "destinations": {
+      "shore": [
+        [
+          962,
+          916
+        ],
+        [
+          867,
+          900
+        ],
+        [
+          1341,
+          896
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "jiang_xiaozao",
+        "atlas": "res://assets/art/hangzhou_east_shore/jiang-xiaozao.png",
+        "home": [
+          1227,
+          913
+        ],
+        "facing": "down",
+        "areas": [
+          "shore"
+        ],
+        "speed": 0.87,
+        "height": 1.0,
+        "tint": "#fffaee",
+        "delay": 2.1
+      }
+    ]
+  },
+  "actor_radius": 5
+}

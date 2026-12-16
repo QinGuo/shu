@@ -6,7 +6,7 @@
 
 ## 来源与范围
 
-历史原稿 SHA256 20fc0889378091e70999bb0cee1ae99df28dad7da0469b9fa8ff76de20f2377c 保持。jggagi/sub HEAD 50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5 已实时核实；完整快照及 SHA256 见 tea-full-provenance.json。没有新剧情稿、原稿迁移或人物决定改写。game-cultivation-build 0.1.1；game-art 复用已有来源素材，程序茶面无新增 raster 来源。
+历史原稿 SHA256 20fc0889378091e70999bb0cee1ae99df28dad7da0469b9fa8ff76de20f2377c 保持。独立支线归档位置 HEAD 50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5 已实时核实；完整快照及 SHA256 见 tea-full-provenance.json。没有新剧情稿、原稿迁移或人物决定改写。game-cultivation-build 0.1.1；game-art 复用已有来源素材，程序茶面无新增 raster 来源。
 
 ## 分层证据
 

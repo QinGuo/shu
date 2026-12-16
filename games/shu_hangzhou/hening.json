@@ -1,0 +1,131 @@
+{
+  "scene": {
+    "hangzhou_hening": {
+      "label": "临安 · 和宁门外",
+      "description": "石阶循山脚上行。皇城门扇在墙内合着，井街灯照到行路人的脚边。",
+      "background": "res://assets/art/hangzhou_south_city/hening.webp",
+      "accent": "#50586a",
+      "present": [
+        "player_yanqiu",
+        "qiu_tingzhao",
+        "nie_yujie"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "qiu_tingzhao": {
+      "name": "邱听照",
+      "role": "宫墙外巡灯人",
+      "portrait": ""
+    },
+    "nie_yujie": {
+      "name": "聂余阶",
+      "role": "山脚石级修匠",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "hening_observed": false
+  },
+  "activities": {
+    "hening_to_north": {
+      "label": "原路回太庙",
+      "description": "沿路到了太庙东巷。",
+      "result": "沿路到了太庙东巷。",
+      "scenes": [
+        "hangzhou_hening"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_imperial_temple",
+      "target_entry": "from_south"
+    },
+    "hening_observe": {
+      "label": "看阶脚灯影",
+      "description": "墙外灯光照过两级石阶，最下一道石沿落在暗里。邱听照请砚秋从井街方向再看一眼，才决定把灯往下移半尺。",
+      "result": "墙外灯光照过两级石阶，最下一道石沿落在暗里。邱听照请砚秋从井街方向再看一眼，才决定把灯往下移半尺。",
+      "scenes": [
+        "hangzhou_hening"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "hening_observed": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "hening_to_fengshan": {
+      "label": "沿山脚去龙山河口",
+      "description": "沿路到了龙山河口。",
+      "result": "沿路到了龙山河口。",
+      "scenes": [
+        "hangzhou_hening"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_fengshan_gate",
+      "target_entry": "from_hening"
+    },
+    "hening_to_fenghuang": {
+      "label": "沿坡脚上凤凰山",
+      "description": "沿路到了凤凰山外岭。",
+      "result": "沿路到了凤凰山外岭。",
+      "scenes": [
+        "hangzhou_hening"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_fenghuang",
+      "target_entry": "from_hening"
+    }
+  },
+  "resident_profiles": {
+    "qiu_tingzhao": {
+      "name": "邱听照",
+      "role": "宫墙外巡灯人",
+      "background": "哥哥当年在山脚摔过一跤，他随后认了三条路，每条都能闭眼数完石阶。",
+      "opening_line": "先看脚下。灯光够亮，也照不到最下头那一级。"
+    },
+    "nie_yujie": {
+      "name": "聂余阶",
+      "role": "山脚石级修匠",
+      "background": "少年搬过最沉的阶石，如今靠手掌分辨哪些石级会在雨后松动。",
+      "opening_line": "给脚抬不起的人修，才知道哪里算陡。"
+    }
+  }
+}

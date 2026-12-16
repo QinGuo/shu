@@ -54,11 +54,16 @@ func configure(definition: Dictionary) -> Dictionary:
 
 
 func is_south_route(index: int) -> bool:
-	return _south_route[index]
+	return index >= 0 and index < _south_route.size() and _south_route[index]
+
+
+func _is_actor_south_route(actor: Dictionary) -> bool:
+	var uidx := units.find(actor)
+	return uidx >= 0 and uidx < _south_route.size() and _south_route[uidx]
 
 
 func set_south_route(index: int, via_south: bool) -> bool:
-	if tick != 0 or not outcome.is_empty() or index < 0 or index >= deploy_count:
+	if tick != 0 or not outcome.is_empty() or index < 0 or index >= mini(deploy_count, _south_route.size()):
 		return false
 	_south_route[index] = via_south
 	return true
@@ -422,7 +427,7 @@ func performed_form_text() -> String:
 
 
 func _heads_south(actor: Dictionary) -> bool:
-	return actor.team == 0 and _south_route[units.find(actor)] and actor.cell.x < gate.cell.x + 1
+	return actor.team == 0 and _is_actor_south_route(actor) and actor.cell.x < gate.cell.x + 1
 
 
 func _queued_form(actor: Dictionary, target: Vector2i) -> Dictionary:
@@ -464,7 +469,7 @@ func _nearest_enemy(actor: Dictionary) -> Dictionary:
 		return super._nearest_enemy(actor) if target.is_empty() and actor.get("advances", false) else target
 	if _heads_south(actor):
 		return super._nearest_enemy(actor)
-	if gate.hp > 0 and not _south_route[units.find(actor)]:
+	if gate.hp > 0 and not _is_actor_south_route(actor):
 		return gate
 	if actor.id == "jiang" and opening_hit.is_empty():
 		var order := opening_target_unit()

@@ -1,0 +1,124 @@
+{
+  "id": "silk",
+  "path": "res://assets/art/town_npc_work/silk.png",
+  "sha256": "55c745b04eff35be62555c440b359ddefd362c76bd8a4c7116ad1f42224c1a64",
+  "original": "assets/art/town_npc_work/originals/silk.png",
+  "original_sha256": "576dbbf6db4c352ccb05cbec76873dd97c8e4705b7aea30834a150c8653f1db3",
+  "cell_size": [
+    256,
+    384
+  ],
+  "foot_anchor": [
+    128,
+    368
+  ],
+  "facing": "down",
+  "actions": {
+    "work": [
+      0,
+      1
+    ],
+    "offer": [
+      2,
+      3
+    ]
+  },
+  "poses": [
+    {
+      "frame": 0,
+      "source_region": [
+        70,
+        85,
+        326,
+        871
+      ],
+      "source_foot": [
+        222.0,
+        956
+      ],
+      "packed_bounds": [
+        69,
+        29,
+        127,
+        339
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 1,
+      "source_region": [
+        582,
+        85,
+        319,
+        872
+      ],
+      "source_foot": [
+        729.0,
+        957
+      ],
+      "packed_bounds": [
+        71,
+        28,
+        124,
+        340
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 2,
+      "source_region": [
+        1037,
+        85,
+        352,
+        873
+      ],
+      "source_foot": [
+        1233.5,
+        958
+      ],
+      "packed_bounds": [
+        51,
+        28,
+        137,
+        340
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    },
+    {
+      "frame": 3,
+      "source_region": [
+        1617,
+        85,
+        307,
+        873
+      ],
+      "source_foot": [
+        1766.5,
+        958
+      ],
+      "packed_bounds": [
+        70,
+        28,
+        120,
+        340
+      ],
+      "packed_foot": [
+        128,
+        368
+      ]
+    }
+  ],
+  "uniform_scale": 0.38968481375358166,
+  "alpha_method": "4% exterior-connected neutral flood fill, 1px inward matte, Lanczos; no global color deletion",
+  "tool": "tools/package_town_npc_work.py",
+  "tool_sha256": "c6c085ba136c7c484de3293d7d38ee84fe2df1c0d5834e06ef2566192500505a"
+}

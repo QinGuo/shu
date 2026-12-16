@@ -1,0 +1,228 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      25,
+      859
+    ],
+    [
+      173,
+      805
+    ],
+    [
+      208,
+      739
+    ],
+    [
+      238,
+      673
+    ],
+    [
+      289,
+      630
+    ],
+    [
+      358,
+      655
+    ],
+    [
+      379,
+      713
+    ],
+    [
+      445,
+      769
+    ],
+    [
+      575,
+      790
+    ],
+    [
+      642,
+      785
+    ],
+    [
+      870,
+      786
+    ],
+    [
+      971,
+      796
+    ],
+    [
+      1267,
+      819
+    ],
+    [
+      1510,
+      833
+    ],
+    [
+      1510,
+      967
+    ],
+    [
+      25,
+      967
+    ]
+  ],
+  "spawn": [
+    614,
+    876
+  ],
+  "entries": {
+    "from_north": [
+      208,
+      817
+    ],
+    "from_south": [
+      1386,
+      871
+    ]
+  },
+  "stops": [
+    {
+      "id": "north",
+      "label": "回鼓楼的巷",
+      "point": [
+        237,
+        764
+      ],
+      "activity": "imperial_temple_to_north"
+    },
+    {
+      "id": "box",
+      "label": "借席木匣",
+      "point": [
+        705,
+        815
+      ],
+      "activity": "imperial_temple_observe"
+    },
+    {
+      "id": "ledger",
+      "label": "领册桌",
+      "point": [
+        842,
+        823
+      ],
+      "activity": "imperial_temple_talk",
+      "hide_shortcut": true
+    },
+    {
+      "id": "palace",
+      "label": "和宁门方向",
+      "point": [
+        1450,
+        882
+      ],
+      "activity": "imperial_temple_to_palace"
+    }
+  ],
+  "residents": {
+    "seed": 8234,
+    "depth": [
+      698,
+      79,
+      960,
+      137
+    ],
+    "destinations": {
+      "street": [
+        [
+          623,
+          816
+        ],
+        [
+          809,
+          828
+        ],
+        [
+          1000,
+          850
+        ]
+      ],
+      "wen_susong": [
+        [
+          442,
+          831
+        ],
+        [
+          607,
+          833
+        ],
+        [
+          651,
+          857
+        ]
+      ],
+      "ji_fengzi": [
+        [
+          995,
+          859
+        ],
+        [
+          1162,
+          852
+        ],
+        [
+          1275,
+          885
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "wei_huizhen",
+        "atlas": "res://assets/art/hangzhou_south_city/wei-huizhen.png",
+        "home": [
+          866,
+          808
+        ],
+        "facing": "down",
+        "areas": [
+          "street"
+        ],
+        "speed": 0.85,
+        "height": 1.0,
+        "tint": "#fff6e8",
+        "delay": 2.2
+      },
+      {
+        "id": "wen_susong",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/wen-susong.png",
+        "home": [
+          548,
+          824
+        ],
+        "areas": [
+          "wen_susong"
+        ],
+        "height": 1.1,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 1.8699999999999999
+      },
+      {
+        "id": "ji_fengzi",
+        "atlas": "res://assets/art/hangzhou_lake_crossings/ji-fengzi.png",
+        "home": [
+          1104,
+          858
+        ],
+        "areas": [
+          "ji_fengzi"
+        ],
+        "height": 0.86,
+        "speed": 0.95,
+        "tint": "#fff8ed",
+        "facing": "down",
+        "delay": 2.34
+      }
+    ]
+  }
+}

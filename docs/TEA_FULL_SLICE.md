@@ -2,7 +2,7 @@
 
 状态：完整支线功能已完成本机自动／原生／Web 验证；用户否定日记表现，当前按 [过去场景任务卡](TEA_MEMORY_SLICE.md) 修订，完整体验仍待认可；保留 C 验收结果。本轮不提交、推送或发布。
 
-来源：2026-10-05 核实 jggagi/sub HEAD 50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5，tea/full-chain.json。运行快照及 SHA256 在 assets/data/tea-full-source.json、tea-full-provenance.json；历史原稿不迁移、不改写。
+来源：2026-10-05 核实 独立支线归档位置 HEAD 50acc08b5cdd7d8a83525f1c0c1102ca9b7d6ca5，tea/full-chain.json。运行快照及 SHA256 在 assets/data/tea-full-source.json、tea-full-provenance.json；历史原稿不迁移、不改写。
 
 - 范围：保持 A/B/C，顺序开放 D 医案、E 旧物与信、F 今天刚认识、G 旧记、H 末页、I 公文与附记；归剑后返回原剑坪，原 ID 两杯重新调查，先添自己的一杯，停顿，再添另一杯，最终显示《两盏茶》。
 - 交互：物件 → 锚定文书／对白 → 翻页或当前物件行动；读完当前阶段才开放下一证据。翻页匹配当前宿主会话、物件和阅读实例；关闭、歇息、场景切换、重置均废止旧翻页。无底部确认和右侧任务菜单。

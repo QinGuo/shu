@@ -1,0 +1,140 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "ground": [
+    [
+      24,
+      754
+    ],
+    [
+      229,
+      747
+    ],
+    [
+      501,
+      738
+    ],
+    [
+      740,
+      728
+    ],
+    [
+      1042,
+      732
+    ],
+    [
+      1276,
+      728
+    ],
+    [
+      1508,
+      735
+    ],
+    [
+      1508,
+      978
+    ],
+    [
+      24,
+      978
+    ]
+  ],
+  "cell_size": 12,
+  "spawn": [
+    623,
+    861
+  ],
+  "entries": {
+    "from_longjing": [
+      1360,
+      861
+    ],
+    "from_yunqi": [
+      168,
+      856
+    ]
+  },
+  "stops": [
+    {
+      "id": "meijiawu_fire",
+      "label": "在焙棚看炭火退红",
+      "point": [
+        396,
+        807
+      ],
+      "activity": "meijiawu_fire"
+    },
+    {
+      "id": "meijiawu_tray",
+      "label": "到梅下帮放透风的竹匾",
+      "point": [
+        1082,
+        812
+      ],
+      "activity": "meijiawu_tray"
+    },
+    {
+      "id": "exit_longjing",
+      "label": "沿山路回龙井",
+      "point": [
+        1437,
+        856
+      ],
+      "activity": "meijiawu_to_longjing"
+    },
+    {
+      "id": "exit_yunqi",
+      "label": "从梅枝下去云栖",
+      "point": [
+        91,
+        852
+      ],
+      "activity": "meijiawu_to_yunqi"
+    }
+  ],
+  "residents": {
+    "seed": 6630,
+    "depth": [
+      724,
+      91,
+      975,
+      136
+    ],
+    "destinations": {
+      "shed": [
+        [
+          329,
+          842
+        ],
+        [
+          441,
+          846
+        ],
+        [
+          592,
+          869
+        ]
+      ]
+    },
+    "people": [
+      {
+        "id": "hao_qingbi",
+        "atlas": "res://assets/art/hangzhou_west_ridges/hao-qingbi.png",
+        "home": [
+          467,
+          844
+        ],
+        "facing": "down",
+        "areas": [
+          "shed"
+        ],
+        "speed": 0.73,
+        "height": 1.04,
+        "tint": "#fff5e5",
+        "delay": 1.2
+      }
+    ]
+  }
+}

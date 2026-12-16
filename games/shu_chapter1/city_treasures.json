@@ -1,0 +1,22 @@
+{
+  "chengdu": [
+    {"id": "cache_cd_01", "flag": "cache_cd_01", "scene": "chengdu_southgate", "anchor": "dock_keeper", "offset": [-60, 40], "label": "货栈角落的旧钱袋", "reward": {"silver": 40}},
+    {"id": "cache_cd_02", "flag": "cache_cd_02", "scene": "chengdu_market", "anchor": "district_look_market", "offset": [50, 30], "label": "市集石阶下的铜钱匣", "reward": {"silver": 30, "mood": 5}},
+    {"id": "cache_cd_03", "flag": "cache_cd_03", "scene": "chengdu_temple", "anchor": "district_look_temple", "offset": [-50, 30], "label": "古寺香炉旁的善缘钱", "reward": {"silver": 25, "mood": 10}},
+    {"id": "cache_cd_04", "flag": "cache_cd_04", "scene": "chengdu_garden", "anchor": "district_look_garden", "offset": [45, 35], "label": "花圃篱下的药囊", "reward": {"silver": 20, "mood": 8}},
+    {"id": "cache_cd_05", "flag": "cache_cd_05", "scene": "chengdu_willow", "anchor": "district_look_willow", "offset": [-45, 30], "label": "柳岸树洞里的钱串", "reward": {"silver": 35}},
+    {"id": "cache_cd_06", "flag": "cache_cd_06", "scene": "chengdu_wanli", "anchor": "district_look_wanli", "offset": [40, 40], "label": "万里桥洞的旧木匣", "reward": {"silver": 50}},
+    {"id": "cache_cd_07", "flag": "cache_cd_07", "scene": "chengdu_wuhou", "anchor": "district_look_wuhou", "offset": [-40, 35], "label": "武侯祠碑后的残笺", "reward": {"silver": 20, "mood": 10}},
+    {"id": "cache_cd_08", "flag": "cache_cd_08", "scene": "chengdu_caotang", "anchor": "district_look_caotang", "offset": [40, 30], "label": "草堂竹篱下的诗囊", "reward": {"silver": 25, "mood": 12}}
+  ],
+  "hangzhou": [
+    {"id": "cache_hz_01", "flag": "cache_hz_01", "scene": "hangzhou_lake_street", "anchor": "linan_open_ferry", "offset": [60, -10], "label": "渡口缆桩下的钱袋", "reward": {"silver": 40}},
+    {"id": "cache_hz_02", "flag": "cache_hz_02", "scene": "hangzhou_north_market", "anchor": "beiwa_bridge_look", "offset": [-50, -10], "label": "北瓦桥头的赏钱", "reward": {"silver": 35, "mood": 5}},
+    {"id": "cache_hz_03", "flag": "cache_hz_03", "scene": "hangzhou_gushan", "anchor": "gushan_watch_bridge", "offset": [60, -15], "label": "孤山梅下的旧匣", "reward": {"silver": 25, "mood": 10}},
+    {"id": "cache_hz_04", "flag": "cache_hz_04", "scene": "hangzhou_sudi", "anchor": "sudi_willow", "offset": [55, -10], "label": "苏堤柳根的钱串", "reward": {"silver": 30}},
+    {"id": "cache_hz_05", "flag": "cache_hz_05", "scene": "hangzhou_huagang", "anchor": "huagang_watch_fish", "offset": [-55, -10], "label": "花港观鱼石下的香囊", "reward": {"silver": 20, "mood": 12}},
+    {"id": "cache_hz_06", "flag": "cache_hz_06", "scene": "hangzhou_longjing", "anchor": "longjing_well", "offset": [55, -10], "label": "龙井井栏边的茶钱", "reward": {"silver": 30, "mood": 8}},
+    {"id": "cache_hz_07", "flag": "cache_hz_07", "scene": "hangzhou_leifeng", "anchor": "leifeng_board", "offset": [55, -10], "label": "雷峰塔下的残砖匣", "reward": {"silver": 45}},
+    {"id": "cache_hz_08", "flag": "cache_hz_08", "scene": "hangzhou_lingyin", "anchor": "lingyin_ribs", "offset": [55, -10], "label": "灵隐山道的善缘钱", "reward": {"silver": 25, "mood": 10}}
+  ]
+}

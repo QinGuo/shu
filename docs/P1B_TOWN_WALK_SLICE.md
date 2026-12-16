@@ -91,4 +91,4 @@ python3 tools/validate_town_walk_restart.py --stage /absolute/returned-stage --o
 
 本片交付后先根据你的试玩调整人物、构图和走路节奏，再决定后续片；没有开始调查案、战斗、合并main或公开部署。
 
-2026-10-24后续：用户已明确授权“保存到GitHub”，本片与后续混合场景一起在现有分支归档。主开发路径仍为`/home/x1-lite/games/shu`，见[GitHub归档与本地入口](X1_TOWN_INTEGRATION_GITHUB.md)。以上dirty stage及其验证记录保留原事实，不改写为提交后重新构建。
+2026-10-24后续：用户已明确授权“保存项目快照”，本片与后续混合场景一起在现有分支归档。主开发路径仍为`/home/x1-lite/games/shu`，见[源码归档与本地入口](X1_TOWN_INTEGRATION_HANDOFF.md)。以上dirty stage及其验证记录保留原事实，不改写为提交后重新构建。

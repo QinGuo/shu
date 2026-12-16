@@ -1,6 +1,6 @@
 extends RefCounted
 ## Derived from Shu's accepted ambush_rules.gd at 3676093. No UI, clock or disk access.
-## Selected references: jggagi/chengping a4a6c1c, src/combat/grid.gd
+## Selected reference: the adapted Chengping combat grid, src/combat/grid.gd
 ## (four-neighbour BFS) and combat_controller.gd (discrete rules/presentation events).
 ## Adapted under the user's two-project authorization; no GameState or assets copied.
 
