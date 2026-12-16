@@ -1,0 +1,17 @@
+# 5-Layer Game Verification Evidence Matrix
+
+This matrix grounds the `game-verification-layered` ladder in concrete `shu` practices and observed failures.
+
+| Layer | What it proves | What it CANNOT prove | Concrete `shu` techniques & observed catches |
+| --- | --- | --- | --- |
+| **L1: Static, Schema & Closure** | Valid JSON/graph structure, pinned provenance SHA256, bundled font `cmap` glyph coverage, clean export resource selection | Runtime behavior, frame rate, layout, or visual coherence | `validate_package.py --repo .`, `tools/rebuild_*_font.py` glyph coverage (`1116` codepoints in Dec builds), excluding `third_party/` & `assets/art/hero_martial` from formal `all_resources` exports |
+| **L2: Headless State & Deterministic Oracle** | Single state authority, atomic rejection on insufficient resources, idempotent operation IDs, movement determinism | Visual rendering, pixel alignment, shader output, or UI clipping | Combinatorial oracle (`6,950` byte-exact combat outcomes across 4 stages in `DEVELOPMENT.md`), multi-FPS walker check (`60/144/1000` FPS = `210` px/s in `CHENGPING_P1B_SOURCE_AUDIT.md`), slab thin-wall check (`15` checks) |
+| **L3: Multi-Viewport Native Render & Pixel Diff** | Real shader/light output, Static freeze invariance, coordinate unprojection accuracy, control visibility inside window bounds | Exported pack completeness, browser WebGL/IDBFS persistence, or player enjoyment | Dual window sizes (`1152×720` + `960×600`, plus `768×480` for `receipt-layout` overflow fix), toggle pixel-diff (`25,748` courtyard pixels brightening ≥16 levels when sun shadows off; `22,379` bamboo canopy pixels ≥8 levels), `0`-diff Static freeze across seek, max `0.000137` px HD2D unprojection error |
+| **L4: Exported Artifact, Cross-Process Persistence & Real Browser** | Production `.pck`/Web export completeness, HTTP byte parity, save/load across separate PIDs, real DOM/canvas size, browser refresh survival, WebGL console cleanliness | Physical device audio quality, Windows/Steam Deck hardware behavior, or producer taste | `P0` two-PID `writer` → `reader` save checks (`85` checks), `--main-pack` PCK external driver (`192` checks in `P1B_TOWN_HD2D_SLICE.md`), Chrome `960×600` & `1152×720` real clicks + refresh persistence + WebGL console check + gzip transfer timing (`97.25 MB → 64.72 MB`) |
+| **L5: Human Producer Playtest** | Subjective visual ROI, art style harmony, motion/voice naturalness, tactical clarity, and fun | Cross-platform regression coverage on untested devices | Caught `D028` Lighting v1 low ROI despite 266 passing checks; caught `Clouds v1` too-subtle motion; caught `D038` flat SVG cat clash; caught `D050` squashed incense burner; caught `D052` wrong petting hand pose; caught `D057` dusk polygon seam |
+
+## Log Hygiene Rules (Observed Incidents)
+
+- **Audio/Resource leak on exit**: `tests/cultivation_engine_voice_player_test.gd` passed all 28 assertions with exit `0` while leaking `AudioStreamPlaybackWAV` on Linux exit until a post-free cleanup wait was added (`X1_LITE_P0_VALIDATION.md`).
+- **Native crash disguised by green assertions**: Dialogic passed 27 GUI assertions per window before crashing with `signal 11` on exit (`DIALOGUE_TOOLS_LAB.md`).
+- **Import race crash**: Godot 4.7.2 `--editor --import` crashed in `WorkerThread 3` (`#111039`) on parallel TTF import until `editor/import/use_multiple_threads=false` and two-pass import checks were applied (`DIALOGUE_TOOLS_LAB.md`).

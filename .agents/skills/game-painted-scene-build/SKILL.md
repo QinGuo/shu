@@ -2,12 +2,17 @@
 name: game-painted-scene-build
 description: Design or revise fixed illustrated Godot scenes through painted composition, flexible depth layers, time and weather grading, and restrained environmental motion. Use for visual scene slices; habitat-driven animal moments belong to game-ambient-life-build.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
+  lifecycle: "Active"
+  scope: "Genre-specific"
+  last_validated: "2026-12-16"
 ---
 
 # Game Painted Scene Build
 
-Use this skill when the fixed illustrated scene is the main experience and the task is to make its composition or motion clearer, more atmospheric, or more pleasant to inhabit. Save visual judgment and a repeatable review process; this skill does not bundle runtime code, create an addon, or replace a game's scene and asset pipeline.
+## Purpose & Trigger
+
+Use this skill when a fixed illustrated scene is the main experience and the task is to make its composition, time/weather atmosphere, or environmental motion clearer and more pleasant to inhabit. Invoke for painted / 中国画 / 2D-2.5D scene slices; save visual judgment and a repeatable review process without bundling runtime code or creating an addon.
 
 It is for fixed painted / 中国画 / painterly scenes, not a general game-development, 3D environment, free-roaming map, combat or shader-library skill.
 
@@ -56,9 +61,29 @@ For the concrete bindings and a new-scene handoff, read only the relevant sectio
 
 Use the existing scene → composition → one to three high-value motions → small implementation slice → Static/Dynamic comparison → rendered-image review → user playtest sequence. Tune the first idea against actual screenshots before adding another effect. Do not generalize a scene-specific implementation until another real scene needs it.
 
-For review, render the real scene at useful window sizes and inspect the result: focal hierarchy, layer occlusion, silhouette, edge/alpha behavior, motion that reads as art rather than a translated transparent image, and UI/face readability. Compare Static and Dynamic at the same host state. Record compile/import checks, automated checks, actual render review, and user playtest separately. Only a user playtest establishes the user's visual acceptance.
+For review, render the real scene at useful window sizes via [game-verification-layered](../game-verification-layered/SKILL.md) and inspect the result: focal hierarchy, layer occlusion, silhouette, edge/alpha behavior, motion that reads as art rather than a translated transparent image, and UI/face readability. Compare Static and Dynamic at the same host state. Record compile/import checks, automated checks, actual render review, and user playtest separately. Only a user playtest establishes the user's visual acceptance.
 
 When new raster artwork is requested, follow the repository's [game-art workflow](../game-art/SKILL.md). Keep selected art, source records, and scene changes within the authorized slice.
+
+## Constraint tiers, failure patterns & lifecycle
+
+- **Mandatory (Intrinsic)**: Keep UI outside world lighting/grading; drive Static-freezable shaders from a controlled presentation `elapsed` clock rather than raw shader `TIME`; preserve the project's presentation split (e.g., `shu`'s 2D indoor cultivation vs. 3D martial/combat scenes per `2026-10-23` rule).
+- **Recommended (Intrinsic)**: Establish still composition and readability before motion; pick `1–3` high-value visible effects; inherit world/sky tint on weather/water shaders and feather interior mask edges (e.g., ~`40` logical px in `D057`) so twilight masks never leave bright seams.
+- **Optional**: Coordinated single-phase wind gusts across foliage/cloth/sound, residual post-rain drips, and local dusk lamp warmth masks.
+- **Temporary workaround (Capability-induced)**: Runtime crop + local restoration mask for stretched baked-in props (e.g., `D050` incense burner on `desk-v2.png`) when source art cannot yet be cleanly regenerated.
+
+### Failure patterns
+
+- **Low-ROI lighting stack (`D028`)**: DirectionalLight2D + occluders + soft shadows passed `266` checks but gave minimal visible gain over simple tinting/clouds.
+- **Imperceptible or flat-sliding motion**: Initial `Clouds v1` drift was invisible at play window; `Environment v1` clear/cloudy/rain looked too similar until contrast/rain width were widened (`v1.1`).
+- **Bright dusk mask seam (`D057`)**: Fixed-tint rain/water shaders over darkened dusk backdrops created visible polygon edges until tied to world/sky tint and feathered inward.
+- **Stretched prop & floating foreground (`D050` / `2026-10-23`)**: Non-uniform desk scaling squashed a baked incense burner; legless foreground desks placed above screen bottom looked floating until anchored to the lower frame edge.
+
+### Assumptions, references & review triggers
+
+- **Assumptions**: Target artwork supports clear layer separation and host exposes authoritative time/weather/Busy state.
+- **Additional case**: [Streamside Tea Pavilion v1.3 (waterfall & river ripples)](../../../docs/STREAM_TEAHOUSE_SLICE.md).
+- **Review triggers**: Re-evaluate if moving from fixed 2D painted backdrops to full 3D oblique scenes (`formation_skirmish`), or if future shader/art pipelines eliminate baked-in prop scaling issues.
 
 ## shu implementation references
 

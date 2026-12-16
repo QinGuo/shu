@@ -1,4 +1,6 @@
-# Cultivation-mode runtime contract — design only
+# Cultivation-mode runtime contract — Deprecated Proposal (Historical)
+
+> **Status: Deprecated proposal (`superseded by addons/cultivation_mode/README.md`)** — The `CultivationModeController` / `InteractionRunner` / `ActionGateway` GDScript signatures below were early design proposals and were **not** adopted verbatim. For active runtime calls, use `EngineSession` / `PackLoader` / `SaveStore` in [the actual runtime README](../../../../addons/cultivation_mode/README.md) and [current project binding](shu-binding.md).
 
 The following GDScript signatures describe the planned API. They are not drop-in classes or the implemented content-engine API. shu now has an independent `addons/cultivation_mode` runtime: see its [actual interface](../../../../addons/cultivation_mode/README.md) and [current project binding](shu-binding.md). Its ordinary events support say/choice/end; the cue/staged-quest signatures below remain proposals. Runtime code belongs in the host repository; this skill points to its versioned interface.
 

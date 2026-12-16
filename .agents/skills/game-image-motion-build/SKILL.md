@@ -2,12 +2,21 @@
 name: game-image-motion-build
 description: Produce or revise offline illustrated character-motion clips for fixed-scene Godot games using character references, 3D motion guides, generated sequences or fixed 3D models, transparent-frame packaging and scene-based review. Use for image-driven sword, staff, fist or narrative motion; excludes gameplay settlement, general video editing and standalone raster art generation.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
+  lifecycle: "Active (Route B) / Under Review (Route A)"
+  scope: "Genre-specific"
+  last_validated: "2026-12-16"
 ---
 
 # Game Image Motion Build
 
-Make a coherent illustrated action in its real scene. A generated image sequence and a fixed-model transparent render are separate production routes; use the approved route and reuse its valid inputs. Preserve the approved character, body scale, motion and source assets. This skill records production methods; it does not install a generator, bundle a runtime/addon, or imply batch-generation or exact 3D-to-image matching.
+## Purpose & Lifecycle Status
+
+Make a coherent illustrated martial or narrative action in its real fixed-camera scene:
+- **Route B (Fixed approved 3D model → native offline RGBA frames)**: `Active` — validated across 5 short sword combinations and formal `EngineSession` playback (`shu` `v0.2`), requiring zero video matting.
+- **Route A (3D motion guide + 2D reference → AI video generation → local ONNX alpha matting)**: `Under Review` *(Capability-induced complexity)* — useful for single-shot painterly exploration, but blocked for reliable multi-weapon scaling (staff generation failed twice, sword-tip cropping, manual per-shot matte cleanup).
+
+A generated image sequence and a fixed-model transparent render are separate production routes; use the approved route and reuse its valid inputs. Preserve the approved character, body scale, motion and source assets. This skill records production methods; it does not install a generator, bundle a runtime/addon, or imply batch-generation or exact 3D-to-image matching.
 
 Read repository instructions and required product documents first. Inspect the requested shot, actual tools, provenance and current changes. Use [the production method](../../../docs/IMAGE_MOTION_PRODUCTION_METHOD.md) as the tool/case index; read the selected source route and affected tool sections instead of loading unrelated historical processing detail. Copy the [shot brief](references/shot-brief-template.md) into the project's appropriate production area for each new move or meaningful variant; retain sources, versions and evidence.
 
@@ -16,6 +25,11 @@ Read repository instructions and required product documents first. Inspect the r
 - For an approved 3D character rendered into offline RGBA, read [stable-model motion](references/stable-model-motion.md). Keep identity, grip, camera and accepted look stable while authoring the motion; direct transparency need not go through video matting.
 - For generated image/video sequences, keep the source review and local-alpha workflow below. A precise motion guide does not guarantee faithful generated poses.
 - For formal gameplay integration, route to `game-cultivation-build` and its animated-activity reference. An isolated review controller and its pause/buttons are not the formal host.
+
+### Decision criteria: Offline 2D frames vs. real-time 3D
+
+- **Choose offline 2D RGBA frames (`Route B`)** when camera angle is fixed, roster size is small, and 2D/painted blending (`idle ↔ strike ↔ idle`) is paramount. Measure Web payload & RGBA memory carefully (e.g., `shu`'s 5 sword sets = ~`275 MiB` raw RGBA / ~`137 MiB` Web package).
+- **Switch to real-time 3D models** when combat requires dynamic grid movement, multi-angle/oblique framing, multi-unit choreography, or rapid routine expansion (as `shu` shifted in its `2026-11-30` hex auto-battler decision).
 
 ## Make one complete action
 
@@ -41,4 +55,22 @@ For the historical generated single-shot case and its remaining crop/blur/outro 
 
 The model-derived five-combination and formal-host cases are indexed in the stable-model reference. Their timing, anchors, page counts, costs and current acceptance are case facts, not defaults.
 
-Deliver the shot/artifact paths, reusable choices, per-shot adaptations, actual checks, user feedback and remaining scaling gates. Keep build, real rendering, browser play, user acceptance and Git/publication status distinct.
+Deliver the shot/artifact paths, reusable choices, per-shot adaptations, actual checks, user feedback and remaining scaling gates. Keep build, real rendering, browser play, user acceptance and Git/publication status distinct via [game-verification-layered](../game-verification-layered/SKILL.md) and assess new pipelines with [the evaluation case](references/evaluation-case.md).
+
+## Constraint tiers, failure patterns & review triggers
+
+- **Mandatory (Intrinsic)**: Keep character identity and motion input separately traceable; verify full weapon/cloth bounds before full render/generation; never auto-retry failed billable calls; inspect `all_resources` export selection so research clips never bloat formal builds.
+- **Recommended (Intrinsic)**: Prototype silhouette/greybox motion (`CMU` / Blender) before lookdev or generation; keep frame dimensions/anchors fixed per clip rather than tight-cropping per frame.
+- **Temporary workaround (Capability-induced)**: Local dual-model ONNX matte refinement (`Route A`) to scrub background halos without erasing thin swords or ribbons; manual CJK font subsetting for Web clip titles.
+
+### Failure patterns
+
+- **2D skeletal back-turn failure**: Rotating/skewing front-facing 2D bone layers broke anatomy on turns (`ANIMATION_OPTIONS_LAB.md` → `SWORD_MOCAP_STUDY.md`).
+- **Multi-hand weapon generation failures (`Route A`)**: Two-handed staff generation failed twice on Wanx (`HERO_MARTIAL_THREE_SLICE.md`); sword tips clipped frame edges when framed from idle stance.
+- **Global alpha threshold destruction**: Raising global alpha threshold to remove background halo erased thin sword blades (`v4` matte lesson).
+- **Pinning lowest pixel flattens jumps**: Grounding every frame's lowest pixel erased true vertical jumps and distorted crouches.
+
+### Assumptions & review triggers
+
+- **Assumptions**: Fixed camera framing and pre-authorized asset/compute budget.
+- **Review triggers**: Re-evaluate `Route A` (`Under Review`) if video-to-sprite generators achieve reliable native RGBA + multi-hand weapon coherence; retire offline frame atlases for combat if real-time 3D stylized shading satisfies producer visual taste.

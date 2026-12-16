@@ -2,10 +2,20 @@
 name: game-cultivation-build
 description: "Build and iterate fixed-scene cultivation/life-sim mode in an existing Godot GDScript game: time/energy, activities, growth, character events and side quests such as tea through staged fixed scenes, object inspection, documents and short memories. Use for cultivation-mode implementation and playtest feedback; not free-roaming exploration, combat, standalone story engines or game initialization."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
+  lifecycle: "Active"
+  scope: "Genre-specific"
+  last_validated: "2026-12-16"
 ---
 
 # Game Cultivation Build
+
+## Purpose & Scope
+
+Build and iterate fixed-background/panel cultivation modes (time/energy/growth loops, mentor dialogue, voiced episodes, object-centered side quests, and linked town/martial transitions) without duplicating gameplay state authority or detaching narrative from player choices.
+
+- **Applies to (`Genre-specific`)**: Fixed-scene martial/life-sim cultivation loops in Godot/GDScript (`EngineSession` or host-equivalent state).
+- **Excludes**: Free-roaming action RPGs, standalone visual-novel engines, and general slice/QA orchestration (delegate iteration governance to [game-slice-iteration](../game-slice-iteration/SKILL.md) and layered verification to [game-verification-layered](../game-verification-layered/SKILL.md)).
 
 For ordinary cultivation activities, build the loop: select activity → validate availability and prepare required presentation → perform with the host-defined settlement point → show actual time/energy/growth changes → return to the activity panel. Preserve the existing host transaction order; a visual sequence does not decide when to charge. Keep the interactive method: user direction → playable mode slice → user playtest decision → revision → next acceptance point.
 
@@ -59,11 +69,36 @@ Use only node types supported by the installed runtime and its declared contract
 
 Environment and Ambient Life are presentation observers. They may read authoritative time, weather and foreground/busy state; they must not independently modify energy, gameplay time, growth or quest progress. Cultivation host state remains the sole gameplay authority. The scene adapter maps presentation parameters to its nodes, materials, paths, contact anchors and hitboxes; neither a skill nor a presenter owns a second settlement path.
 
+## Dialogue & voice boundary
+
+- **Mandatory**: Character-authored lines (`say` / `choice`) may bind pre-generated offline `.wav` clips with subtitles always visible; task goals, option labels, cost tags, action receipts, and system messages stay text-only even when dialogue mentions mechanics or numbers (`R15`).
+- **Recommended**: Deduplicate playback by `(content_fingerprint, run_id, event_id, node_id)` so UI redraws or toggling voice ON never replay the active line; stop stale audio on cancel, settlement, pack switch, reset, load, or exit.
+- **Workaround / Unverified boundary**: Missing `.wav` files degrade gracefully to readable text; in `shu`, `player_yanqiu` v3 voice is locally confirmed (`cosyvoice-v3-flash` / `longanyang`), whereas `mentor_zhixian` v2 and X1 real-speaker listening (`auto_null`) remain unverified.
+
+## Constraint tiers, failure patterns & lifecycle
+
+- **Mandatory (Intrinsic)**: One authoritative `Session`/`Host` owns time, energy, growth, flags, and receipts; `Object → Action → Narrative` uses direct execution + passive journal (never extra confirmation dialogs for ordinary inspect/ask/repair); side quests remain branch-locked until explicit terminal completion; never execute script text from narrative JSON.
+- **Recommended (Intrinsic)**: Preview time/energy opportunity costs before action commitment when finite time is core gameplay; extend views via composition/data rather than stacking subclass chains (see [game-slice-iteration](../game-slice-iteration/SKILL.md)).
+- **Optional**: Deterministic replay/rehearsal links from action receipts back to training/combat encounters without charging a second time.
+- **Workaround (Capability-induced)**: Reject malformed/float-encoded integers at JSON restore boundaries (Godot JSON reads ints as floats); keep `validate_package.py` offline checks separated from Godot runtime verification.
+
+### Failure patterns
+
+- **Confirmation-modal friction** (`D023`): Multi-step view/repair/ask confirmation popups slowed investigation until replaced by direct `Object → Action → Narrative` with anchored popovers.
+- **Side-quest context leak**: Returning to the main activity panel on intermediate stage completion or Escape breaks narrative continuity.
+- **Double settlement & stale callbacks**: Missing `(run_id, operation_id)` guards allow animation retries or closed views to settle twice.
+- **View inheritance sprawl**: Extending `*_mode_view.gd` per slice in `addons/cultivation_mode/` created a depth-51 inheritance tower (`115` files); consolidate via composition and periodic playtest checkpoints.
+
+### Assumptions & review triggers
+
+- **Assumptions**: Host provides atomic transaction validation, finite-time rules, and isolated save checkpoints; narrative content is authored as acyclic `say`/`choice`/`end` data.
+- **Review triggers**: Upgrading `addons/cultivation_mode` past `say/choice/end` (e.g., full `cue` or multi-stage memory playback), retiring legacy `main.gd`/`DemoState`, or consolidating the Nov–Dec view inheritance chain.
+
 ## Verify, then present for playtest
 
-Run checks proportionate to the change. Observe activity → actual time/energy/growth result → another activity, character event → return, insufficient resources, cancellation/retry and reset. For a side quest, check that unfinished stages and even a completed nonterminal stage cannot return to the main panel; verify in-branch rest, explicit terminal return, stage gates, spoiler-free rereading and one-time milestone settlement. Test future terminal return with a clearly marked fixture when the actual ending is not implemented; never describe the fixture as playable completion. Check affected layout; record build, launch, automated checks, actual UI interaction and user approval separately.
+Run checks proportionate to the change via [game-verification-layered](../game-verification-layered/SKILL.md). Observe activity → actual time/energy/growth result → another activity, character event → return, insufficient resources, cancellation/retry and reset. For a side quest, check that unfinished stages and even a completed nonterminal stage cannot return to the main panel; verify in-branch rest, explicit terminal return, stage gates, spoiler-free rereading and one-time milestone settlement. Test future terminal return with a clearly marked fixture when the actual ending is not implemented; never describe the fixture as playable completion. Check affected layout; record build, launch, automated checks, actual UI interaction and user approval separately.
 
-For extraction, compare the existing playable loop before and after. For weather/presentation changes, check UI readability, scaling, pause/static mode and independence from game state. Record untested platforms accurately; producing a Web build does not verify Windows or Steam Deck.
+For extraction, compare the existing playable loop before and after. For weather/presentation changes, check UI readability, scaling, pause/static mode and independence from game state. Record untested platforms accurately; producing a Web build does not verify Windows or Steam Deck. Evaluate comparative changes using [the evaluation case](references/evaluation-case.md).
 
 Deliver a usable preview/build when authorized and available, with concise acceptance points. After feedback, update the current card and required decision/development records; add approved product changes to the spec. Keep unresolved proposals visible. Continue authorized revisions without asking for already-given permission.
 

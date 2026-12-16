@@ -51,6 +51,8 @@
 - Raster art production → `.agents/skills/game-art/SKILL.md`。
 - 离线原画驱动人物动作、透明帧、锚点与场景融合 → `.agents/skills/game-image-motion-build/SKILL.md`；行动结算仍走养成skill。
 - 养成行动、人物互动、物品叙事与支线 → `.agents/skills/game-cultivation-build/SKILL.md`。
+- 切片迭代节奏、单权威扩展、A/B 技术实验、跨项目选择性移植与防继承链膨胀 → `.agents/skills/game-slice-iteration/SKILL.md`。
+- 分层游戏验证（静态闭包／字库、无头规则、多视口渲染、Web／跨进程存档与人类试玩边界） → `.agents/skills/game-verification-layered/SKILL.md`。
 - 相关引用按当前任务读取，仍遵守本文件的四份必读资料。Skill 保存制作流程与验收方法，不代表 runtime/addon 已安装。
 - skill 未被当前 chat 自动发现时直接读取仓库文件，不因此安装全局 skill 或重新初始化。运行合同不代表对应 addon 已存在。
 - 后续工作先从 `docs/X1_LITE_DEVELOPMENT.md` 和 `docs/CHENGPING_INTEGRATION_PLAN.md` 定位当前基线；仅继续旧正式 Tea 时使用 `docs/TEA_HANDOFF.md`。保持历史原稿与新的支线归档规则，按当前授权和实际代码选择小型修订，不用历史阶段边界否定已实现的完整支线。

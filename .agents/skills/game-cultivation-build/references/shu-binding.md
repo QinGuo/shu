@@ -1,3 +1,16 @@
+# shu project binding — retrospective sync 2026-12-16
+
+## 2026-12-16 Retrospective Sync
+
+- **Canonical host & source**: X1 Lite / Fedora native Linux (`/home/x1-lite/games/shu`), `origin/main` (`13fb647`). Mac mini development is frozen.
+- **Engine runtime evolution (`addons/cultivation_mode/` v0.3.1+)**:
+  - **P0 (`shu_mentor_loop`)**: Voiced mentor-disciple cycle (`R15` Bailian TTS boundary, `voice_player.gd`), five-sword animation cycle, cross-day rest, and rotating 2-slot checkpoints (`P0` user-approved; X1 live audio output `auto_null` unverified).
+  - **P1b (`shu_town_walk` & HD2D)**: Walkable town contract (`files.walks`, `walks_contract.gd`, `town_navigation.gd`, `town_walker.gd`) + 3D/2D hybrid stage (`town_hd2d_stage.gd`) preserving 15-field `EngineSession` saves (`P1a` approved; `P1b`/HD2D visual polish pending playtest).
+  - **Nov–Dec Cultivation + Town + Hex Battle Slices (`v117–v274`)**: Integrated `scripts/formation_skirmish/` 3D oblique hex auto-battler, `trunk/` mainline dialogue scripts, and town errands into `EngineSession`. **Status: `Under Review` / `Candidate` (`264` slices pending user playtest approval; do not cite as approved)**.
+  - **Technical debt noted**: `addons/cultivation_mode/` contains `115` scripts with a depth-`51` `*_mode_view.gd` inheritance chain (`duel_rematch_mode_view.gd` → ... → `mode_view.gd`); consolidate into composed modules before adding further views.
+
+---
+
 # shu project binding — engine v0.2 update 2026-10-23
 
 This binding guides the cultivation-mode skill only and must be checked against current repository rules at execution time. Its scope is the fixed-background activity panel, time/energy/growth settlement, character interactions and side quests staged within fixed cultivation scenes.

@@ -2,12 +2,17 @@
 name: game-ambient-life-build
 description: Add or revise habitat-driven animal and small life moments in an existing Godot scene, using authored scene capabilities and observed environment or attention state. Use for ambient life presentation; weather and painted composition belong to game-painted-scene-build.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
+  lifecycle: "Active"
+  scope: "Genre-specific"
+  last_validated: "2026-12-16"
 ---
 
 # Game Ambient Life Build
 
-Use this skill to make an existing scene feel quietly inhabited by a small number of scene-appropriate lives. Success means the place feels alive on a second glance, not that it contains more animals. This skill preserves a process and judgment; it does not bundle runtime code, create an addon, or establish a generic animal framework.
+## Purpose & Scope
+
+Use this skill to make an existing scene feel quietly inhabited by a small number of scene-appropriate lives. Success means the place feels alive on a second glance, not that it contains more animals. This skill preserves a process and judgment (`Genre-specific` for fixed/semi-fixed illustrated scenes); it does not bundle runtime code, create an addon, or establish a generic animal/AI framework.
 
 The experience is “玩家偶尔发现世界自己在发生事情” in a fixed or semi-fixed scene, not animal AI or an ecology simulation. Birds, squirrels, cats, fish, chickens, butterflies and insects are possible life choices only when the actual scene supports them.
 
@@ -60,10 +65,29 @@ See the [Tingyu resident example](../game-painted-scene-build/references/tingyu-
 
 1. Reuse one suitable authored capability and one or two lives for the first slice.
 2. Connect the host's observed time/weather, Dynamic state, and foreground-busy signal to the existing presentation boundary. Keep opportunity config separate from scene paths and visual assets.
-3. Render controlled base, life-present, motion, adverse-weather, busy, and Static states. Inspect real screenshots for scale, anchors, occlusion, density, and foreground focus.
+3. Render controlled base, life-present, motion, adverse-weather, busy, and Static states via [game-verification-layered](../game-verification-layered/SKILL.md). Inspect real screenshots for scale, anchors, occlusion, density, and foreground focus.
 4. Keep deterministic state checks, actual rendered-image review, and user playtest as separate evidence. Automated success does not prove that the life feels natural or that the user likes its density.
 
 Record which states and screenshots were checked and what remains untested. Ask for user direction when the scene's desired life changes its meaning, gameplay role, or story; make ordinary reversible placement and timing choices within the authorized slice.
+
+## Constraint tiers, failure patterns & lifecycle
+
+- **Mandatory (Intrinsic)**: Host owns time, weather, and Busy state (ambient life never mutates gameplay); authorize species strictly from real scene habitat capabilities; use seeded deterministic schedules (never per-frame `randf()`); disable hotspots when hidden or Static and clear custom cursors on scene exit.
+- **Recommended (Intrinsic)**: Suppress new attention-grabbing arrivals when host is Busy; preserve resident travel phase across pauses instead of snapping back to start; tune encounter density as scene-specific data.
+- **Optional**: Brief non-rewarding petting responses and custom contact-aligned hover cursors.
+
+### Failure patterns
+
+- **Style mismatch (`D038`)**: Technically clean flat SVG cat clashed with watercolor painted scene until replaced with scene-calibrated watercolor poses.
+- **Self-salience deadlock**: Feeding a moving resident's own salience back into the gate that blocks its own next movement stalls the encounter.
+- **Misplaced scale/landing (`D042`)**: Placing a cat off-surface or overscaled in Tingyu Corridor broke spatial plausibility until rescaled onto clear tabletop anchors.
+- **Misread cursor gesture (`D052`)**: An open raised-hand icon read as "stop" instead of petting until replaced with a palm-down curved-finger hand anchored at the fingertip `(8, 24)`.
+- **Frozen hotspot swallowing input**: Leaving hotspots active while hidden/Static blocks underlying UI or clicks empty space.
+
+### Assumptions & review triggers
+
+- **Assumptions**: Scene offers identifiable static/layered habitat anchors and exposes a foreground Busy signal.
+- **Review triggers**: Re-evaluate if moving into free-roaming 3D towns where ambient residents need dynamic navmesh avoidance rather than fixed paths/markers.
 
 ## shu implementation references
 
