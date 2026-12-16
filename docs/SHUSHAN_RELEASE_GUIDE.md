@@ -54,3 +54,26 @@
 5. **【WebGL 交付与兼容】按需四包加载 & 旧档兼容验证**
    - 升级 Service Worker 缓存版本（`shu-ch1-web-v2` / `index.js?v=release1`）及城市分包流标签（`cities9`），`index.pck` 保持轻量按需分包结构（`<= 36.0 MB`）。
    - 补强旧版局部存档 JSON 的向后兼容读取校验，并在无头 E2E 全量测试及桌面/移动端 Chrome CDP 真机验证下通过验收。详细开发沉淀见 [阶段沉淀总结与工程规范](SHUSHAN_MILESTONE_SUMMARY.md)。
+
+---
+
+## 四、itch.io Web + PWA 上架与小红书引流实操清单
+
+1. **一键打包干净上传包（剔除本地 `.gz` 并生成封面 & 图标）**
+   ```bash
+   python3 tools/build_chapter1_web.py
+   ```
+   - 产出目录：`.local/build/chapter1-web/itch/`
+     - `shu-itch-web.zip`：可直接网页上传或 `butler push` 至 itch.io 的纯 Web+PWA 包（已自动剔除 `.gz`，含 `index.html`、`manifest.webmanifest`、`sw.js`、`icon-192.png`、`icon-512.png`、`apple-touch-icon.png`、`og-cover.jpg` 及 4 个按需 `.pck`）。
+     - `itch_cover_630x500.png`：标准 `630×500` itch 商店封面图。
+     - `itch_store_description.html` & `xiaohongshu_launch_copy.md`：中英双语商店简介模板与小红书 3 组冷启动发帖文案。
+   - 若本机已安装 itch `butler`，可直接推送：`butler push .local/build/chapter1-web/itch/shu-itch-web.zip <你的itch用户名>/shu-sword-scroll:html5`
+2. **itch.io 后台必选 Embed 配置**
+   - `Kind of project`：**HTML**
+   - `Embed in page`：`1280 × 720`
+   - 勾选：**Mobile friendly**、**Automatically start on page load**、**Enable fullscreen button**、Orientation 选 **Landscape**
+   - **SharedArrayBuffer support**：保持**不勾选**（已用单线程 GL Compatibility 导出，完美兼容 iOS Safari 与移动端 WebView）
+3. **手机端 PWA 类 App 全屏 & 跨源存档防丢**
+   - 内置小红书 / 微信 WebView 识别浮层与竖屏「横屏全屏 / 添加桌面图标」提示，支持 Safari / Chrome「添加到主屏幕」以独立全屏模式启动。
+   - `SaveStore` 与「行旅存档簿」开启 Web `localStorage` 双重镜像备份 + `SHU1:` 便携存档码，规避跨源 iframe 下 Safari 清理 IndexedDB 导致的丢档风险。
+   - 正式版封面默认隐藏调试入口；**连续点击封面左上角「蜀山」朱印 5 次**（或 URL 携带 `?dev=1`）即可解锁「彩蛋·世纪公园」与「调试模式」，兼顾正式版纯净感与小红书彩蛋互动传播。

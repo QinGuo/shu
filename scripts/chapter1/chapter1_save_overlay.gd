@@ -31,7 +31,7 @@ var save_slots_dir: String = "user://shu_chapter1_slots"
 
 var _session: RefCounted
 var _pack: Dictionary = {}
-var _feedback_text: String = "可将当前正篇进度存入任一卷宗，或生成「SHU1:」存档码跨设备接续。"
+var _feedback_text: String = "可将当前正篇进度存入任一卷宗（已开启浏览器双重防丢备份），或生成「SHU1:」存档码跨设备接续。"
 
 var _slots_vbox: VBoxContainer
 var _code_input: LineEdit
@@ -67,14 +67,41 @@ func _slot_path(slot_idx: int) -> String:
 	return "%s/slot_%d.json" % [save_slots_dir, slot_idx]
 
 
+func _web_slot_key(slot_idx: int) -> String:
+	return "shu_ch1_slot_%d" % slot_idx
+
+
+func _web_slot_set(slot_idx: int, raw: String) -> bool:
+	if not OS.has_feature("web"):
+		return false
+	return bool(JavaScriptBridge.eval("try{window.localStorage.setItem(%s,%s);true;}catch(e){false;}" % [JSON.stringify(_web_slot_key(slot_idx)), JSON.stringify(raw)], true))
+
+
+func _web_slot_get(slot_idx: int) -> String:
+	if not OS.has_feature("web"):
+		return ""
+	return str(JavaScriptBridge.eval("try{window.localStorage.getItem(%s)||'';}catch(e){'';}" % JSON.stringify(_web_slot_key(slot_idx)), true))
+
+
+func _web_slot_remove(slot_idx: int) -> void:
+	if not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval("try{window.localStorage.removeItem(%s);}catch(e){}" % JSON.stringify(_web_slot_key(slot_idx)), true)
+
+
 func read_slot(slot_idx: int) -> Dictionary:
 	var p := _slot_path(slot_idx)
-	if not FileAccess.file_exists(p):
-		return {}
-	var txt := FileAccess.get_file_as_string(p)
-	var parsed: Variant = JSON.parse_string(txt)
-	if parsed is Dictionary:
-		return parsed as Dictionary
+	if FileAccess.file_exists(p):
+		var txt := FileAccess.get_file_as_string(p)
+		var parsed: Variant = JSON.parse_string(txt)
+		if parsed is Dictionary:
+			return parsed as Dictionary
+	if OS.has_feature("web"):
+		var ls_txt := _web_slot_get(slot_idx)
+		if not ls_txt.is_empty():
+			var ls_parsed: Variant = JSON.parse_string(ls_txt)
+			if ls_parsed is Dictionary:
+				return ls_parsed as Dictionary
 	return {}
 
 
@@ -111,11 +138,14 @@ func write_slot(slot_idx: int, snapshot: Dictionary) -> Dictionary:
 		"companion_name": str(prof.get("companion_unit_name", "沈听岚")),
 		"snapshot": snapshot.duplicate(true),
 	}
+	var raw_rec := JSON.stringify(rec)
+	var ls_ok := _web_slot_set(slot_idx, raw_rec)
 	var f := FileAccess.open(_slot_path(slot_idx), FileAccess.WRITE)
-	if f == null:
+	if f != null:
+		f.store_string(raw_rec)
+		f.close()
+	elif not ls_ok:
 		return {"ok": false, "message": "无法写入本机存档文件。"}
-	f.store_string(JSON.stringify(rec))
-	f.close()
 	return {"ok": true, "message": "已将当前进度存入【%s】！" % SLOT_TITLES[slot_idx - 1]}
 
 
@@ -123,6 +153,7 @@ func clear_slot(slot_idx: int) -> void:
 	var p := _slot_path(slot_idx)
 	if FileAccess.file_exists(p):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+	_web_slot_remove(slot_idx)
 
 
 static func encode_save_code(snapshot: Dictionary) -> String:

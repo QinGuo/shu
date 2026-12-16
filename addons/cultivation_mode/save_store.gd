@@ -38,20 +38,27 @@ func save_session(session: RefCounted) -> Dictionary:
 	if OS.has_feature("web"):
 		# Web MEMFS->IDBFS sync runs asynchronously on FileAccess.close(); creating and
 		# immediately renaming a transient .pending file causes ENOENT during IDBFS.reconcile().
-		# Rotating between two checkpoint slots already keeps the newest valid checkpoint intact.
+		# Mirror to localStorage as well so cross-origin iframes (itch.io) / Safari ITP retain saves.
+		var ls_key := _web_ls_key(pack)
+		var ls_ok := _web_ls_set(ls_key, bytes)
+		var web_written := false
 		var web_file: FileAccess = FileAccess.open(target, FileAccess.WRITE)
-		if web_file == null:
-			return _fail("存档无法写入；原存档保留。")
-		web_file.store_string(bytes)
-		web_file.flush()
-		var web_written: bool = web_file.get_error() == OK and web_file.get_position() == bytes.to_utf8_buffer().size()
-		web_file.close()
+		if web_file != null:
+			web_file.store_string(bytes)
+			web_file.flush()
+			web_written = web_file.get_error() == OK and web_file.get_position() == bytes.to_utf8_buffer().size()
+			web_file.close()
+		if web_written:
+			var web_final: Dictionary = _read(target)
+			if web_final.ok and web_final.generation == generation and _matches(web_final, pack):
+				return {"ok": true, "generation": generation, "message": "已保存至本机 · 第 " + str(generation) + " 次存档", "persistent": OS.is_userfs_persistent() or ls_ok}
+		if ls_ok:
+			var ls_final := parse_envelope_raw(_web_ls_get(ls_key), true)
+			if ls_final.ok and int(ls_final.generation) == generation and _matches(ls_final, pack):
+				return {"ok": true, "generation": generation, "message": "已保存至浏览器 · 第 " + str(generation) + " 次存档", "persistent": true}
 		if not web_written:
 			return _fail("写入未完成；原存档保留。")
-		var web_final: Dictionary = _read(target)
-		if not web_final.ok or web_final.generation != generation or not _matches(web_final, pack):
-			return _fail("存档发布校验失败；可尝试恢复前一存档。")
-		return {"ok": true, "generation": generation, "message": "已保存至本机 · 第 " + str(generation) + " 次存档", "persistent": OS.is_userfs_persistent()}
+		return _fail("存档发布校验失败；可尝试恢复前一存档。")
 	var pending: String = target + ".pending"
 	var file: FileAccess = FileAccess.open(pending, FileAccess.WRITE)
 	if file == null:
@@ -133,7 +140,24 @@ func _scan(pack: Dictionary) -> Array[Dictionary]:
 	var results: Array[Dictionary] = []
 	for index: int in range(2):
 		results.append(_read(_slot_path(pack, index)))
+	if OS.has_feature("web"):
+		var ls_raw := _web_ls_get(_web_ls_key(pack))
+		if not ls_raw.is_empty():
+			results.append(parse_envelope_raw(ls_raw, true))
 	return results
+
+func _web_ls_key(pack: Dictionary) -> String:
+	return "shu_save_chk_" + str(pack.get("id", "default"))
+
+func _web_ls_set(key: String, val: String) -> bool:
+	if not OS.has_feature("web"):
+		return false
+	return bool(JavaScriptBridge.eval("try{window.localStorage.setItem(%s,%s);true;}catch(e){false;}" % [JSON.stringify(key), JSON.stringify(val)], true))
+
+func _web_ls_get(key: String) -> String:
+	if not OS.has_feature("web"):
+		return ""
+	return str(JavaScriptBridge.eval("try{window.localStorage.getItem(%s)||'';}catch(e){'';}" % JSON.stringify(key), true))
 
 func _slot_path(pack: Dictionary, index: int) -> String:
 	return base_dir.path_join(str(pack.id)).path_join("checkpoint_" + str(index) + ".json")
@@ -146,6 +170,12 @@ func _read(path: String) -> Dictionary:
 	if file == null or file.get_length() > MAX_BYTES:
 		return bad
 	var raw: String = file.get_as_text()
+	return parse_envelope_raw(raw, true)
+
+func parse_envelope_raw(raw: String, exists_flag: bool = true) -> Dictionary:
+	var bad: Dictionary = {"ok": false, "exists": exists_flag, "generation": -1}
+	if raw.is_empty() or raw.to_utf8_buffer().size() > MAX_BYTES:
+		return bad
 	var parsed: JSON = JSON.new()
 	if parsed.parse(raw) != OK or not parsed.data is Dictionary:
 		return bad

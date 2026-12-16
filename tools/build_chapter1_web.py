@@ -9,12 +9,14 @@
 
 import argparse
 import hashlib
+import html as html_lib
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -345,6 +347,240 @@ def populate_sub_stage(all_stage: Path, sub_stage: Path, files: set[str], projec
                         link_or_copy(imp_bin, sub_stage / m)
 
 
+def _make_left_parchment_scrim(width: int, height: int, opaque_frac: float = 0.28, fade_frac: float = 0.62):
+    from PIL import Image
+
+    row = Image.new("RGBA", (width, 1), (0, 0, 0, 0))
+    px = row.load()
+    for x in range(width):
+        t = x / max(1, width - 1)
+        if t <= opaque_frac:
+            a = 215
+        elif t >= fade_frac:
+            a = 0
+        else:
+            u = (t - opaque_frac) / max(1e-6, fade_frac - opaque_frac)
+            a = int(215 * (1.0 - u) * (1.0 - u))
+        px[x, 0] = (245, 237, 222, a)
+    return row.resize((width, height), Image.Resampling.NEAREST)
+
+
+def generate_pwa_and_itch_visuals(web_dir: Path, itch_dir: Path) -> None:
+    from PIL import Image
+
+    itch_dir.mkdir(parents=True, exist_ok=True)
+    ui_dir = ROOT / "assets/art/xiake_ui"
+    bg = Image.open(ui_dir / "title_bg_mountains.webp").convert("RGBA")
+    fg = Image.open(ui_dir / "title_fg_veranda.webp").convert("RGBA")
+    hero = Image.open(ui_dir / "title_hero_jiang.webp").convert("RGBA")
+    logo = Image.open(ui_dir / "title_logo_calligraphy.webp").convert("RGBA")
+
+    scene = Image.alpha_composite(bg, fg)
+    scene = Image.alpha_composite(scene, hero)
+
+    # 1. PWA App Icons (512x512, 192x192, 180x180 apple-touch-icon)
+    icon_base = scene.crop((820, 220, 1680, 1080)).resize((512, 512), Image.Resampling.LANCZOS)
+    top_wash = Image.new("RGBA", (512, 180), (245, 237, 222, 0))
+    tw_px = top_wash.load()
+    for y in range(180):
+        a = int(195 * max(0.0, 1.0 - (y / 180.0) ** 1.35))
+        for x in range(512):
+            tw_px[x, y] = (245, 237, 222, a)
+    icon_base.alpha_composite(top_wash, (0, 0))
+    icon_logo = logo.resize((420, int(round(420 * logo.height / logo.width))), Image.Resampling.LANCZOS)
+    icon_base.alpha_composite(icon_logo, (46, 26))
+    icon_rgb = icon_base.convert("RGB")
+    icon_rgb.save(web_dir / "icon-512.png", format="PNG", optimize=True)
+    icon_rgb.resize((192, 192), Image.Resampling.LANCZOS).save(web_dir / "icon-192.png", format="PNG", optimize=True)
+    icon_rgb.resize((180, 180), Image.Resampling.LANCZOS).save(web_dir / "apple-touch-icon.png", format="PNG", optimize=True)
+
+    # 2. Social OpenGraph Cover (1200x630)
+    og_base = scene.resize((1200, 675), Image.Resampling.LANCZOS).crop((0, 22, 1200, 652))
+    og_base = Image.alpha_composite(og_base, _make_left_parchment_scrim(1200, 630, 0.24, 0.56))
+    og_logo = logo.resize((460, int(round(460 * logo.height / logo.width))), Image.Resampling.LANCZOS)
+    og_base.alpha_composite(og_logo, (48, 220))
+    og_base.convert("RGB").save(web_dir / "og-cover.jpg", format="JPEG", quality=88, optimize=True)
+
+    # 3. itch.io Storefront Cover (exact 630x500)
+    itch_cov = scene.crop((400, 0, 1761, 1080)).resize((630, 500), Image.Resampling.LANCZOS)
+    itch_cov = Image.alpha_composite(itch_cov, _make_left_parchment_scrim(630, 500, 0.26, 0.62))
+    itch_logo = logo.resize((300, int(round(300 * logo.height / logo.width))), Image.Resampling.LANCZOS)
+    itch_cov.alpha_composite(itch_logo, (26, 36))
+    itch_cov.convert("RGB").save(itch_dir / "itch_cover_630x500.png", format="PNG", optimize=True)
+
+
+def package_itch_release(web_dir: Path, itch_dir: Path) -> tuple[Path, int]:
+    itch_dir.mkdir(parents=True, exist_ok=True)
+    zip_path = itch_dir / "shu-itch-web.zip"
+    if zip_path.exists():
+        zip_path.unlink()
+
+    deflate_exts = {".wasm", ".js", ".html", ".webmanifest", ".svg", ".txt", ".json"}
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        for f in sorted(web_dir.iterdir()):
+            if not f.is_file() or f.name.endswith(".gz"):
+                continue
+            comp = zipfile.ZIP_DEFLATED if f.suffix.lower() in deflate_exts else zipfile.ZIP_STORED
+            zf.write(f, arcname=f.name, compress_type=comp, compresslevel=6 if comp == zipfile.ZIP_DEFLATED else None)
+
+    (itch_dir / "itch_store_description.html").write_text(
+        """<h2>蜀 · 蜀山剑心录｜宋画水墨养成 × 3D 立体战棋</h2>
+<p><strong>一柄青锋入山门，半卷宋画见江湖。</strong> 网页即点即玩，免安装免登录；手机浏览器可添加到主屏幕享全屏类 App 体验。</p>
+<ul>
+  <li><strong>双城四卷按需轻装</strong>：首包约 44 MB 秒开山门，赴成都锦里 / 杭州西湖再动态载入长卷。</li>
+  <li><strong>11 大宋韵 3D 立体棋盘</strong>：湿石雷雨击退、侧击背袭增益、同门二阶觉醒合击。</li>
+  <li><strong>群像悬念长卷</strong>：林楚汐（听雨阁油纸伞）、祝红缨（赤卫军双刃枪）、莫笑生（青城变脸四相）、萧止戈（天衡重剑）。</li>
+  <li><strong>跨端续玩</strong>：内置浏览器双重防丢存档与 <code>SHU1:</code> 便携存档码，手机与电脑无缝接续。</li>
+</ul>
+<p><em>Tips：点击游戏封面左上「蜀山」朱印 5 次，可开启隐藏现代彩蛋「世纪公园」20 人漫游对战广场。</em></p>
+<hr>
+<h3>Shu: Scroll of Sword &amp; Heart (Web Playable Demo)</h3>
+<p>A Song-dynasty ink-wash cultivation &amp; 3D HD-2D hex-tactical Wuxia RPG playable directly in desktop &amp; mobile browsers (PWA fullscreen supported, no SharedArrayBuffer required).</p>
+""",
+        encoding="utf-8",
+    )
+
+    (itch_dir / "xiaohongshu_launch_copy.md").write_text(
+        """# 《蜀 · 蜀山剑心录》小红书冷启动发帖模板包
+
+## 一、主页置顶 & 评论区导流话术
+- 主页简介：`独立武侠试玩《蜀·蜀山剑心录》👉 [你的 itch.io / 短链]`
+- 评论区安全提示：`点开若在小红书内置窗口卡顿/不能全屏，点右上「···」→「在 Safari / 系统浏览器打开」，还能「添加到主屏幕」像 App 一样全屏玩！`
+
+---
+
+## 二、爆款帖子 1（美学 + 技术差异化：宋画走进 3D 战棋）
+**标题**：做了一幅“能走进去打架的宋画”，手机点开网页就能玩！
+**正文**：
+花几个月给《蜀山剑心录》打磨了一套“宋代青绿山水长卷 × 3D 立体六角战棋”：
+✅ 手机/电脑网页直玩，免下载免版号（Safari 可直接添加到桌面当 App 全屏）
+✅ 杭州西湖湿石雨夜、成都锦里古桥、蜀山松崖云海等 11 座立体棋盘
+✅ 侧击背袭、雷雨踩水震退、双女主同门合击一气呵成
+试玩还带了「SHU1: 存档码」，手机摸鱼打完随时切回电脑续档！
+#独立游戏 #国风游戏 #武侠游戏 #网页游戏 #战棋游戏 #蜀山剑心录
+
+---
+
+## 三、爆款帖子 2（双女主 & 反派群像悬念卡）
+**标题**：表面只是书肆抄书女和客栈老板娘？剥开底色全员高能！
+**正文**：
+在《蜀山剑心录》杭州与成都双城线里，四位关键人物都藏着“市井表象 → 江湖宿命”的反转：
+🌸 林楚汐：西湖断桥边怯生生的抄书女，油纸伞骨竟刻着前朝「天心剑谱」
+🔥 祝红缨：锦里灌辣酒的女掌柜，腰间一块青铜令统领古蜀赤卫遗孤
+🎭 莫笑生：疯癫游走双城的杂剧戏子，青城变脸白/赤/墨/破四相逼问少年剑心
+⚖️ 萧止戈：磨平重剑双刃的天衡尊者，背负骂名只为终结乱世刀兵
+#人物设定 #古风群像 #国风悬疑 #独立游戏开发 #蜀山剑心录
+
+---
+
+## 四、爆款帖子 3（彩蛋互动帖：拉高评论/收藏率）
+**标题**：千万别在封面连点左上角“蜀山”红印 5 次……我人直接穿到现代了！
+**正文**：
+正式版把开发调试台收起来了，但我们把彩蛋暗号留在了封面左上角——
+只要连续点击「蜀山」朱砂小印章 **5 次**，右下角就会亮出隐藏按钮 **「彩蛋·世纪公园」**！
+20 位宋代侠客与反派全员穿越到现代世纪公园音乐广场散步斗嘴、随时点人单挑试招！
+你点出来之后最先找谁单挑？评论区告诉我 👇
+#游戏彩蛋 #独立游戏 #蜀山剑心录 #武侠
+""",
+        encoding="utf-8",
+    )
+
+    kit_dir = web_dir / "itch-kit"
+    if kit_dir.exists():
+        shutil.rmtree(kit_dir)
+    kit_dir.mkdir(parents=True, exist_ok=True)
+    for asset_name in ("shu-itch-web.zip", "itch_cover_630x500.png", "itch_store_description.html", "xiaohongshu_launch_copy.md"):
+        src_a = itch_dir / asset_name
+        if src_a.is_file():
+            link_or_copy(src_a, kit_dir / asset_name)
+    store_html_raw = (itch_dir / "itch_store_description.html").read_text(encoding="utf-8")
+    xhs_md_raw = (itch_dir / "xiaohongshu_launch_copy.md").read_text(encoding="utf-8")
+    zip_mb = zip_path.stat().st_size / 1e6
+    (kit_dir / "index.html").write_text(
+        f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《蜀 · 蜀山剑心录》itch.io 上架与小红书发布工作台</title>
+<style>
+  body {{ margin: 0; padding: 24px; background: #1d1914; color: #2b231b; font-family: "Noto Serif SC", "Songti SC", system-ui, sans-serif; }}
+  .wrap {{ max-width: 960px; margin: 0 auto; background: #f8f1e1; border: 2px solid #b88e42; border-radius: 12px; padding: 26px 28px; box-shadow: 0 18px 46px rgba(0,0,0,0.45); }}
+  h1 {{ margin: 0 0 6px; font-size: 26px; color: #231c15; }}
+  .sub {{ font-size: 14px; color: #5b4d3b; margin-bottom: 18px; }}
+  .grid {{ display: grid; grid-template-columns: 315px 1fr; gap: 20px; align-items: start; margin-bottom: 20px; }}
+  @media (max-width: 760px) {{ .grid {{ grid-template-columns: 1fr; }} }}
+  .cover {{ width: 100%; border-radius: 8px; border: 1px solid #a98643; display: block; }}
+  .card {{ background: #efe4cc; border: 1px solid #c3ab7b; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }}
+  .btns {{ display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }}
+  a.btn, button.btn {{ display: inline-block; padding: 9px 15px; background: #7a271d; color: #fff6e0; border: 1px solid #d6b162; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; }}
+  a.btn.sec, button.btn.sec {{ background: #255849; }}
+  ul {{ margin: 8px 0 0 18px; padding: 0; line-height: 1.65; font-size: 14px; }}
+  textarea {{ width: 100%; min-height: 150px; box-sizing: border-box; padding: 10px; border-radius: 6px; border: 1px solid #b89d68; background: #fbf6eb; color: #2b231b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; }}
+  code {{ background: rgba(138,108,56,0.16); padding: 1px 5px; border-radius: 4px; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>《蜀 · 蜀山剑心录》itch.io 上架与小红书首发工作台</h1>
+  <div class="sub">Mac Mini 本地直取包 · 已剔除本地缓存文件，通过 4 阶段全量验证与跨源 iframe 实测</div>
+  <div class="grid">
+    <div>
+      <img class="cover" src="itch_cover_630x500.png" alt="itch.io Cover 630x500">
+      <div class="btns">
+        <a class="btn" href="shu-itch-web.zip" download>下载上传包 shu-itch-web.zip ({zip_mb:.2f} MB)</a>
+        <a class="btn sec" href="itch_cover_630x500.png" download>下载商店封面 (630×500)</a>
+        <a class="btn sec" href="../" target="_blank">打开试玩页</a>
+      </div>
+    </div>
+    <div class="card">
+      <strong>itch.io 后台必选 Embed 与设置项（照抄勾选即可）：</strong>
+      <ul>
+        <li><strong>Kind of project</strong>：<code>HTML</code></li>
+        <li><strong>Embed options</strong>：勾选 <code>This file will be played in the browser</code></li>
+        <li><strong>Viewport dimensions</strong>：<code>1280 × 720</code></li>
+        <li><strong>Mobile options</strong>：勾选 <code>Mobile friendly</code>、<code>Automatically start on page load</code>、<code>Enable fullscreen button</code>；Orientation 选 <code>Landscape</code></li>
+        <li><strong>SharedArrayBuffer support</strong>：<strong>保持不勾选（OFF）</strong>（已用单线程导出，兼容 iOS Safari / 小红书外链）</li>
+        <li><strong>命令行一键直推（X1 Lite）</strong>：<code>./tools/push_itch.sh &lt;你的itch用户名&gt;/shu-sword-scroll</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>1. itch.io 商店中英简介 HTML（可直接切换源码视图粘贴）</strong>
+      <button type="button" class="btn sec" onclick="copyText('storeHtml', this)">复制商店 HTML</button>
+    </div>
+    <textarea id="storeHtml" readonly>{html_lib.escape(store_html_raw)}</textarea>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>2. 小红书冷启动 3 组首发文案 &amp; 主页引导话术</strong>
+      <button type="button" class="btn sec" onclick="copyText('xhsCopy', this)">复制小红书文案</button>
+    </div>
+    <textarea id="xhsCopy" readonly>{html_lib.escape(xhs_md_raw)}</textarea>
+  </div>
+</div>
+<script>
+function copyText(id, btn) {{
+  var el = document.getElementById(id);
+  el.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {{
+    navigator.clipboard.writeText(el.value).then(function() {{ btn.textContent = '已复制 ✓'; }});
+  }} else {{
+    document.execCommand('copy');
+    btn.textContent = '已复制 ✓';
+  }}
+}}
+</script>
+</body>
+</html>
+""",
+        encoding="utf-8",
+    )
+
+    return zip_path, zip_path.stat().st_size
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / ".local" / "build" / "chapter1-web")
@@ -476,7 +712,7 @@ def main() -> None:
     project_godot = """config_version=5
 
 [application]
-config/name="蜀山行记 · 蜀山三日"
+config/name="蜀 · 蜀山剑心录"
 config/version="0.5.0-chapter1"
 run/main_scene="res://scenes/chapter1.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
@@ -548,7 +784,7 @@ progressive_web_app/enabled=false
     sub_project_godot = """config_version=5
 
 [application]
-config/name="蜀山行记 · 双城分包"
+config/name="蜀山剑心录 · 双城分包"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 """
     populate_sub_stage(stage_dir, stage_core, core_files, project_godot, export_presets, True)
@@ -595,6 +831,9 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
     index_html_path = web_dir / "index.html"
     if index_html_path.is_file():
         html_src = index_html_path.read_text(encoding="utf-8")
+        html_src = re.sub(r"<html([^>]*)>", lambda m: m.group(0) if "lang=" in m.group(1) else f'<html lang="zh-CN"{m.group(1)}>', html_src, count=1)
+        html_src = re.sub(r"<title>.*?</title>", "<title>蜀 · 蜀山剑心录 — 宋风水墨武侠 × 3D 立体战棋</title>", html_src, count=1, flags=re.DOTALL)
+        html_src = html_src.replace('"ensureCrossOriginIsolationHeaders":true', '"ensureCrossOriginIsolationHeaders":false')
         old_check = "const missing = Engine.getMissingFeatures({\n\t\tthreads: GODOT_THREADS_ENABLED,\n\t});"
         new_check = (
             "const missing = Engine.getMissingFeatures({\n\t\tthreads: GODOT_THREADS_ENABLED,\n\t})"
@@ -603,6 +842,27 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
         if old_check in html_src:
             html_src = html_src.replace(old_check, new_check, 1)
         fast_stream_js = """const engine = new Engine(GODOT_CONFIG);
+window.__shuDeferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(ev) {
+	ev.preventDefault();
+	window.__shuDeferredPrompt = ev;
+});
+window.__shuToggleFullscreen = function() {
+	var doc = document;
+	var el = doc.documentElement;
+	var fsEl = doc.fullscreenElement || doc.webkitFullscreenElement;
+	if (!fsEl) {
+		var p = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null);
+		Promise.resolve(p).then(function() {
+			if (screen.orientation && screen.orientation.lock) {
+				screen.orientation.lock('landscape').catch(function(){});
+			}
+		}).catch(function(){});
+	} else {
+		if (doc.exitFullscreen) doc.exitFullscreen().catch(function(){});
+		else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+	}
+};
 window.__shuFetchPack = function(url, vfsPath) {
 	const state = { done: false, ok: false, loaded: 0, total: 0, error: '' };
 	window.__shuPackState = state;
@@ -647,7 +907,19 @@ window.__shuFetchPack = function(url, vfsPath) {
             count=1,
         )
         if '#mobile-orient-tip' not in html_src and '</head>' in html_src:
-            mobile_touch_css = """\t<link rel="manifest" href="manifest.webmanifest">
+            mobile_touch_css = """\t<meta name="theme-color" content="#171512">
+\t<meta name="apple-mobile-web-app-capable" content="yes">
+\t<meta name="mobile-web-app-capable" content="yes">
+\t<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+\t<meta name="apple-mobile-web-app-title" content="蜀山剑心录">
+\t<meta name="description" content="宋画水墨武侠养成 × 3D 立体六角战棋，网页即点即玩，支持添加手机主屏幕全屏畅玩。">
+\t<meta property="og:title" content="蜀 · 蜀山剑心录">
+\t<meta property="og:description" content="宋画水墨武侠养成 × 3D 立体六角战棋 · 蜀山四季与成都临安双城江湖">
+\t<meta property="og:image" content="og-cover.jpg">
+\t<meta name="twitter:card" content="summary_large_image">
+\t<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+\t<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+\t<link rel="manifest" href="manifest.webmanifest">
 \t<style>
 \t\thtml, body, #canvas {
 \t\t\ttouch-action: none;
@@ -725,38 +997,91 @@ window.__shuFetchPack = function(url, vfsPath) {
 \t\t\tcolor: #6b5842;
 \t\t\tpadding-top: 8px;
 \t\t\tborder-top: 1px dashed rgba(138, 108, 56, 0.45);
+\t\t\tline-height: 1.5;
 \t\t}
-\t\t#mobile-orient-tip {
+\t\t#shu-webview-banner {
 \t\t\tdisplay: none;
 \t\t\tposition: fixed;
-\t\t\tleft: 12px;
-\t\t\tright: 12px;
-\t\t\tbottom: max(12px, env(safe-area-inset-bottom));
-\t\t\tz-index: 9999;
+\t\t\ttop: max(8px, env(safe-area-inset-top));
+\t\t\tleft: 10px;
+\t\t\tright: 10px;
+\t\t\tz-index: 10001;
 \t\t\talign-items: center;
 \t\t\tjustify-content: space-between;
-\t\t\tgap: 10px;
-\t\t\tpadding: 9px 14px;
-\t\t\tbackground: rgba(17, 26, 22, 0.92);
-\t\t\tborder: 1px solid #d6b162;
+\t\t\tgap: 8px;
+\t\t\tpadding: 9px 12px;
+\t\t\tbackground: rgba(122, 39, 29, 0.95);
+\t\t\tborder: 1px solid #e3c278;
 \t\t\tborder-radius: 8px;
-\t\t\tcolor: #f4ead3;
-\t\t\tfont-size: 13px;
-\t\t\tbox-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+\t\t\tcolor: #fff6e2;
+\t\t\tfont-size: 12px;
+\t\t\tline-height: 1.4;
+\t\t\tbox-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
 \t\t}
-\t\t#mobile-orient-tip button {
+\t\t#shu-webview-banner.shu-wv-active {
+\t\t\tdisplay: flex;
+\t\t\tflex-wrap: wrap;
+\t\t}
+\t\t.shu-bar-actions {
+\t\t\tdisplay: flex;
+\t\t\tgap: 6px;
+\t\t\tflex-shrink: 0;
+\t\t}
+\t\t.shu-bar-btn {
 \t\t\tbackground: #2d6355;
 \t\t\tcolor: #fff6de;
 \t\t\tborder: 1px solid #d6b162;
 \t\t\tborder-radius: 5px;
-\t\t\tpadding: 4px 10px;
+\t\t\tpadding: 5px 9px;
 \t\t\tfont-size: 12px;
 \t\t\tcursor: pointer;
 \t\t\twhite-space: nowrap;
 \t\t}
-\t\t@media (max-width: 760px) and (orientation: portrait) {
+\t\t.shu-bar-btn.alt {
+\t\t\tbackground: rgba(25, 22, 18, 0.65);
+\t\t}
+\t\t#mobile-orient-tip {
+\t\t\tdisplay: none;
+\t\t\tposition: fixed;
+\t\t\tleft: 10px;
+\t\t\tright: 10px;
+\t\t\tbottom: max(10px, env(safe-area-inset-bottom));
+\t\t\tz-index: 9999;
+\t\t\talign-items: center;
+\t\t\tjustify-content: space-between;
+\t\t\tgap: 8px;
+\t\t\tpadding: 9px 12px;
+\t\t\tbackground: rgba(17, 26, 22, 0.94);
+\t\t\tborder: 1px solid #d6b162;
+\t\t\tborder-radius: 8px;
+\t\t\tcolor: #f4ead3;
+\t\t\tfont-size: 12px;
+\t\t\tbox-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+\t\t}
+\t\t#shu-pwa-guide {
+\t\t\tdisplay: none;
+\t\t\tposition: fixed;
+\t\t\tleft: 50%;
+\t\t\tbottom: 68px;
+\t\t\ttransform: translateX(-50%);
+\t\t\twidth: min(360px, calc(100vw - 24px));
+\t\t\tz-index: 10002;
+\t\t\tpadding: 12px 14px;
+\t\t\tbackground: #f8f0df;
+\t\t\tborder: 2px solid #b88e42;
+\t\t\tborder-radius: 9px;
+\t\t\tcolor: #2b231b;
+\t\t\tfont-size: 12px;
+\t\t\tline-height: 1.5;
+\t\t\tbox-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+\t\t}
+\t\t#shu-pwa-guide.open {
+\t\t\tdisplay: block;
+\t\t}
+\t\t@media (max-width: 900px) and (orientation: portrait) {
 \t\t\t#mobile-orient-tip.shu-tip-active {
 \t\t\t\tdisplay: flex;
+\t\t\t\tflex-wrap: wrap;
 \t\t\t}
 \t\t}
 \t</style>
@@ -790,29 +1115,76 @@ window.__shuFetchPack = function(url, vfsPath) {
 					if (p >= 90) stageTxt = '剑心已备 · 即将启卷';
 					else if (p >= 60) stageTxt = '凝气开卷入画';
 					else if (p >= 25) stageTxt = '铺展蜀山青绿';
-					if (pct) pct.textContent = stageTxt + ' ' + p + '%';
+					var mbGot = (current / 1048576).toFixed(1);
+					var mbTot = (total / 1048576).toFixed(1);
+					if (pct) pct.textContent = stageTxt + ' · ' + mbGot + ' / ' + mbTot + ' MB (' + p + '%)';
 				}"""
         if old_progress in html_src:
             html_src = html_src.replace(old_progress, new_progress, 1)
         if 'id="mobile-orient-tip"' not in html_src and '</body>' in html_src:
-            orient_tip_html = """<div id="mobile-orient-tip" class="shu-tip-active" role="status">
-\t<span>横屏游玩视野更佳 · 战场支持双指缩放与单指拖移</span>
-\t<button type="button" id="mobile-orient-dismiss">知道了</button>
+            orient_tip_html = """<div id="shu-webview-banner" role="alert">
+\t<span>应用内预览全屏受限：点右上角「···」选「在浏览器 / Safari 打开」，享横屏全屏、桌面图标与防丢档</span>
+\t<div class="shu-bar-actions">
+\t\t<button type="button" class="shu-bar-btn" id="shu-wv-copy">复制链接</button>
+\t\t<button type="button" class="shu-bar-btn alt" id="shu-wv-close">继续试玩</button>
+\t</div>
+</div>
+<div id="shu-pwa-guide" role="dialog">
+\t<div><strong>添加到手机主屏幕（类 App 全屏体验）</strong><br>iPhone Safari：点底部「分享」按钮 →「添加到主屏幕」<br>安卓 Chrome / Edge：点右上角菜单 →「安装应用 / 添加到主屏幕」</div>
+\t<div style="text-align:right;margin-top:8px;"><button type="button" class="shu-bar-btn" id="shu-pwa-close">明白了</button></div>
+</div>
+<div id="mobile-orient-tip" class="shu-tip-active" role="status">
+\t<span>横屏视野更佳 · 支持双指缩放与单指拖移</span>
+\t<div class="shu-bar-actions">
+\t\t<button type="button" class="shu-bar-btn" id="mobile-orient-fs">横屏全屏</button>
+\t\t<button type="button" class="shu-bar-btn alt" id="mobile-orient-pwa">桌面图标</button>
+\t\t<button type="button" class="shu-bar-btn alt" id="mobile-orient-dismiss">知道了</button>
+\t</div>
 </div>
 <script>
 (function(){
+\tvar wv = document.getElementById('shu-webview-banner');
+\tvar isInApp = /MicroMessenger|xhsdiscover|Xiaohongshu|RNXHS|Weibo|QQ\\//i.test(navigator.userAgent || '') || /[?&]wv=1/.test(location.search);
+\tif (wv && isInApp) wv.classList.add('shu-wv-active');
+\tvar wvCopy = document.getElementById('shu-wv-copy');
+\tif (wvCopy) wvCopy.addEventListener('click', function(){
+\t\tvar cleanUrl = location.href.replace(/([?&])wv=1(&|$)/, '$1').replace(/[?&]$/, '');
+\t\tif (navigator.clipboard && navigator.clipboard.writeText) {
+\t\t\tnavigator.clipboard.writeText(cleanUrl).then(function(){ wvCopy.textContent = '已复制'; }).catch(function(){ wvCopy.textContent = '请长按地址栏'; });
+\t\t} else { wvCopy.textContent = '请长按地址栏'; }
+\t});
+\tvar wvClose = document.getElementById('shu-wv-close');
+\tif (wvClose && wv) wvClose.addEventListener('click', function(){ wv.classList.remove('shu-wv-active'); });
+
 \tvar tip = document.getElementById('mobile-orient-tip');
 \tvar btn = document.getElementById('mobile-orient-dismiss');
+\tvar fsBtn = document.getElementById('mobile-orient-fs');
+\tvar pwaBtn = document.getElementById('mobile-orient-pwa');
+\tvar pwaGuide = document.getElementById('shu-pwa-guide');
+\tvar pwaClose = document.getElementById('shu-pwa-close');
 \ttry { if (sessionStorage.getItem('shu_orient_tip_off') === '1' && tip) tip.classList.remove('shu-tip-active'); } catch(e) {}
 \tif (btn && tip) btn.addEventListener('click', function(){
 \t\ttip.classList.remove('shu-tip-active');
 \t\ttry { sessionStorage.setItem('shu_orient_tip_off', '1'); } catch(e) {}
 \t});
+\tif (fsBtn) fsBtn.addEventListener('click', function(){
+\t\tif (window.__shuToggleFullscreen) window.__shuToggleFullscreen();
+\t});
+\tif (pwaBtn) pwaBtn.addEventListener('click', function(){
+\t\tif (window.__shuDeferredPrompt) {
+\t\t\twindow.__shuDeferredPrompt.prompt();
+\t\t\twindow.__shuDeferredPrompt = null;
+\t\t} else if (pwaGuide) {
+\t\t\tpwaGuide.classList.toggle('open');
+\t\t}
+\t});
+\tif (pwaClose && pwaGuide) pwaClose.addEventListener('click', function(){ pwaGuide.classList.remove('open'); });
 \tvar tips = [
 \t\t'蜀山剑诀：战棋侧击与背袭皆可大幅增益，湿石雷雨时震退尤胜。',
-\t\t'江湖夜雨：在「闲逛」中切换昼夜与点触檐灯古碑，同门会有不同回应。',
-\t\t'神兵秘录：双城行商与奇遇所获古玉宝剑，可于剑心台装配共鸣。',
-\t\t'轻盈帧率：手机端可在「设置」选择均衡或省电画质，切换顺滑自如。'
+\t\t'西湖烟雨：孤山旧书肆抄书女「林楚汐」，伞骨竟刻天心古剑纹。',
+\t\t'锦里灯火：客栈掌柜「祝红缨」泼辣豪爽，腰悬古蜀玄铁赤卫令。',
+\t\t'双城棋局：残戏客莫笑生与天衡尊者萧止戈，各执一端逼问少年剑心。',
+\t\t'类 App 畅玩：手机点右上「全屏畅玩」或添加到主屏幕，尽享整屏宋画山河。'
 \t];
 \tvar tipIdx = 0;
 \tvar tipEl = document.getElementById('shu-load-tip');
@@ -830,16 +1202,25 @@ window.__shuFetchPack = function(url, vfsPath) {
             html_src = html_src.replace("</body>", orient_tip_html, 1)
         index_html_path.write_text(html_src, encoding="utf-8")
 
+    generate_pwa_and_itch_visuals(web_dir, out_dir / "itch")
+
     manifest_path = web_dir / "manifest.webmanifest"
     manifest_path.write_text(
         json.dumps(
             {
-                "name": "蜀山剑心录",
+                "name": "蜀 · 蜀山剑心录",
                 "short_name": "蜀山剑心录",
+                "description": "宋风水墨武侠养成 × 3D 立体六角战棋，网页即点即玩，支持添加手机主屏幕全屏畅玩。",
                 "display": "standalone",
-                "background_color": "#111a16",
-                "theme_color": "#111a16",
+                "orientation": "landscape",
+                "background_color": "#171512",
+                "theme_color": "#171512",
+                "scope": "./",
                 "start_url": "./index.html",
+                "icons": [
+                    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+                    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+                ],
             },
             ensure_ascii=False,
             indent=2,
@@ -851,8 +1232,11 @@ window.__shuFetchPack = function(url, vfsPath) {
     sw_path = web_dir / "sw.js"
     sw_path.write_text(
         f"""const CACHE_NAME = 'shu-ch1-web-{pck_hash}';
-self.addEventListener('install', () => {{
-\tself.skipWaiting();
+const SHELL_URLS = ['./index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png'];
+self.addEventListener('install', (event) => {{
+\tevent.waitUntil(
+\t\tcaches.open(CACHE_NAME).then((c) => c.addAll(SHELL_URLS)).catch(() => {{}}).then(() => self.skipWaiting())
+\t);
 }});
 self.addEventListener('activate', (event) => {{
 \tevent.waitUntil(
@@ -866,6 +1250,8 @@ self.addEventListener('fetch', (event) => {{
 \tif (req.method !== 'GET') return;
 \tconst url = new URL(req.url);
 \tif (url.origin !== location.origin) return;
+\t// Skip giant on-demand city packs in SW CacheStorage to avoid iOS Safari 50MB quota eviction.
+\tif (/(chengdu|hangzhou)\\.pck$/i.test(url.pathname)) return;
 \tif (url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {{
 \t\tevent.respondWith(
 \t\t\tfetch(req).then((resp) => {{
@@ -878,7 +1264,7 @@ self.addEventListener('fetch', (event) => {{
 \t\t);
 \t\treturn;
 \t}}
-\tif (/\\.(wasm|pck|js|png|webp|svg|webmanifest)$/.test(url.pathname)) {{
+\tif (/\\.(wasm|pck|js|png|jpg|webp|svg|webmanifest)$/.test(url.pathname)) {{
 \t\tevent.respondWith(
 \t\t\tfetch(req).then((resp) => {{
 \t\t\t\tif (resp && resp.ok && resp.type === 'basic') {{
@@ -913,6 +1299,8 @@ self.addEventListener('fetch', (event) => {{
         check=True,
     )
 
+    itch_zip_path, itch_zip_bytes = package_itch_release(web_dir, out_dir / "itch")
+
     raw_total = 0
     gz_total = 0
     for name in ("index.wasm", "index.pck", "index.js"):
@@ -927,6 +1315,7 @@ self.addEventListener('fetch', (event) => {{
     sw_pck_bytes = (web_dir / "sword_arts.pck").stat().st_size
     print(f"TOTAL Web startup: raw={raw_total/1e6:.2f} MB, gzip={gz_total/1e6:.2f} MB")
     print(f"ON-DEMAND sub-packs: chengdu.pck={cd_pck_bytes/1e6:.2f} MB, hangzhou.pck={hz_pck_bytes/1e6:.2f} MB, sword_arts.pck={sw_pck_bytes/1e6:.2f} MB")
+    print(f"ITCH.IO clean ZIP: {itch_zip_path} ({itch_zip_bytes/1e6:.2f} MB)")
 
     receipt = {
         "entry": "res://scenes/chapter1.tscn",
@@ -936,6 +1325,8 @@ self.addEventListener('fetch', (event) => {{
         "hangzhou_files": len(hz_files),
         "webp_pngs": webp_compressed,
         "web_dir": str(web_dir),
+        "itch_zip": str(itch_zip_path),
+        "itch_zip_bytes": itch_zip_bytes,
         "startup_raw_bytes": raw_total,
         "startup_gzip_bytes": gz_total,
         "chengdu_pck_bytes": cd_pck_bytes,

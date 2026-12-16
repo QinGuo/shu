@@ -7869,6 +7869,7 @@ func _test_century_park_hub_e2e(packed_scene: PackedScene) -> void:
 	await _test_all3_stroll_month_avatars_acoustics_and_closure_epilogues_e2e()
 	await _test_chengdu_hero_clarity_and_proportions_e2e()
 	await _test_option_c_combat_juice_autopilot_and_tactics_e2e()
+	await _test_itch_web_pwa_release_and_save_dual_backup_e2e()
 
 
 func _test_cities_boss_duet_e2e() -> void:
@@ -11351,4 +11352,43 @@ func _test_option_c_combat_juice_autopilot_and_tactics_e2e() -> void:
 	var cd_debris_ok := deb_cd != null and str(deb_cd.get_meta("debris_style", "")) == "cargo_crates"
 	_check(cd_debris_ok, "Chengdu Wanli builds cargo_crates spilled silk & plank gate debris")
 	view_c.queue_free()
+	await process_frame
+
+
+func _test_itch_web_pwa_release_and_save_dual_backup_e2e() -> void:
+	var packed: PackedScene = load("res://scenes/chapter1.tscn")
+	var view_i := packed.instantiate()
+	root.add_child(view_i)
+	await process_frame
+	await process_frame
+
+	var rel := view_i.find_child("XiakeReleaseTitleScreen", true, false) as Control
+	var seal_btn := rel.find_child("ReleaseShushanSealBtn", true, false) as Button if rel != null else null
+	var fs_btn := rel.find_child("ReleaseFullscreenBtn", true, false) as Button if rel != null else null
+	var park_btn := rel.find_child("EnterCenturyParkButton", true, false) as Button if rel != null else null
+	var dbg_btn := rel.find_child("EnterDebugHomeButton", true, false) as Button if rel != null else null
+
+	_check(seal_btn != null and fs_btn != null and park_btn != null and dbg_btn != null,
+		"Release cover mounts ReleaseShushanSealBtn, ReleaseFullscreenBtn, EnterCenturyParkButton & EnterDebugHomeButton")
+	_check(park_btn != null and dbg_btn != null and not park_btn.visible and not dbg_btn.visible,
+		"Public release cover hides Century Park & Debug Mode entries prior to 5-tap seal Easter egg")
+
+	if seal_btn != null:
+		for _t in range(5):
+			seal_btn.pressed.emit()
+		await process_frame
+	_check(park_btn != null and dbg_btn != null and park_btn.visible and dbg_btn.visible,
+		"Tapping ReleaseShushanSealBtn 5 times unlocks Century Park & Debug Mode entries cleanly")
+
+	var StoreScript: GDScript = load("res://addons/cultivation_mode/save_store.gd")
+	var store: RefCounted = StoreScript.new()
+	var payload := JSON.stringify({"game_id": "shu_test", "content_version": "1.0", "content_fingerprint": "fp", "state": {"day": 1}})
+	var valid_env := JSON.stringify({"format": 1, "generation": 7, "payload_json": payload, "checksum": payload.sha256_text()})
+	var bad_env := JSON.stringify({"format": 1, "generation": 7, "payload_json": payload, "checksum": "00000000"})
+	var ok_res := store.call("parse_envelope_raw", valid_env, true) as Dictionary
+	var bad_res := store.call("parse_envelope_raw", bad_env, true) as Dictionary
+	_check(bool(ok_res.get("ok", false)) and int(ok_res.get("generation", 0)) == 7 and not bool(bad_res.get("ok", false)),
+		"SaveStore.parse_envelope_raw validates intact checksum envelopes and rejects tampered payloads")
+
+	view_i.queue_free()
 	await process_frame

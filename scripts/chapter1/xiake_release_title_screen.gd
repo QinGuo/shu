@@ -57,6 +57,11 @@ var _speed_buttons: Array[Dictionary] = []
 var _menu_column: Control
 var _bg_far_rect: TextureRect
 var _parallax_t: float = 0.0
+var _seal_taps: int = 0
+var _dev_unlocked: bool = false
+var _park_btn: Button
+var _dbg_btn: Button
+var _ver_lbl: Label
 
 
 static func _load_art_tex(path: String) -> Texture2D:
@@ -203,6 +208,11 @@ func setup(ctx: Dictionary) -> void:
 	_live_surface = null
 	_bg_far_rect = null
 	_parallax_t = 0.0
+	_seal_taps = 0
+	_dev_unlocked = _detect_initial_dev_unlock()
+	_park_btn = null
+	_dbg_btn = null
+	_ver_lbl = null
 	_compendium_drawer = null
 	_onboarding_modal = null
 	_mode_cards.clear()
@@ -320,10 +330,19 @@ func setup(ctx: Dictionary) -> void:
 	eyebrow_row.add_theme_constant_override("separation", 8)
 	eyebrow_row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	menu_col.add_child(eyebrow_row)
-	var seal := PanelContainer.new()
-	seal.add_theme_stylebox_override("panel", _panel_style(Color("#8c2d20"), Color("#c9a25e"), 3, 1, 7, 2))
-	seal.add_child(_lbl("蜀山", 13, Color("#fff7e4")))
-	eyebrow_row.add_child(seal)
+	var seal_btn := Button.new()
+	seal_btn.name = "ReleaseShushanSealBtn"
+	seal_btn.text = "蜀山"
+	seal_btn.focus_mode = Control.FOCUS_NONE
+	seal_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	seal_btn.add_theme_font_size_override("font_size", 13)
+	seal_btn.add_theme_stylebox_override("normal", _panel_style(Color("#8c2d20"), Color("#c9a25e"), 3, 1, 7, 2))
+	seal_btn.add_theme_stylebox_override("hover", _panel_style(Color("#a13526"), GOLD_BRIGHT, 3, 1, 7, 2))
+	seal_btn.add_theme_stylebox_override("pressed", _panel_style(Color("#722318"), GOLD_BRIGHT, 3, 1, 7, 2))
+	for cname: String in ["font_color", "font_hover_color", "font_pressed_color"]:
+		seal_btn.add_theme_color_override(cname, Color("#fff7e4"))
+	seal_btn.pressed.connect(_on_shushan_seal_tapped)
+	eyebrow_row.add_child(seal_btn)
 	eyebrow_row.add_child(_lbl("宋风水墨武侠 · 立体六角战棋", 14, SUMI_INK))
 
 	var logo_tex := _load_art_tex(TITLE_LOGO_CALLIGRAPHY_PATH)
@@ -427,14 +446,14 @@ func setup(ctx: Dictionary) -> void:
 	set_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	menu_stack.add_child(set_btn)
 
-	# 4. Top-Right Quiet Utility Pills (Music + Guide)
+	# 4. Top-Right Quiet Utility Pills (Fullscreen + Music + Guide)
 	var top_bar := HBoxContainer.new()
 	top_bar.name = "ReleaseTopUtilityRow"
 	top_bar.anchor_left = 1.0
 	top_bar.anchor_right = 1.0
 	top_bar.anchor_top = 0.0
 	top_bar.anchor_bottom = 0.0
-	top_bar.offset_left = -286.0
+	top_bar.offset_left = -388.0
 	top_bar.offset_right = -24.0
 	top_bar.offset_top = 20.0
 	top_bar.offset_bottom = 56.0
@@ -443,11 +462,12 @@ func setup(ctx: Dictionary) -> void:
 	top_bar.z_index = 12
 	add_child(top_bar)
 
+	top_bar.add_child(_scroll_btn("全屏畅玩", "ReleaseFullscreenBtn", _on_toggle_fullscreen, false, 13, 34, true))
 	var music_txt := str(ctx.get("music_label", "清音：开"))
 	top_bar.add_child(_scroll_btn(music_txt, "ReleaseMusicToggleBtn", func() -> void: _invoke("on_toggle_music"), false, 13, 34, true))
 	top_bar.add_child(_scroll_btn("新手指南", "ReleaseGuideBtn", func() -> void: _invoke("on_open_guide"), false, 13, 34, true))
 
-	# 5. Bottom Peripheral Chrome: Warm Ink Version Left + Discreet Debug Mode Entry Right
+	# 5. Bottom Peripheral Chrome: Warm Ink Version Left + Secret-Unlocked Park/Debug Right
 	var ver_lbl := _lbl("蜀 · 蜀山剑心录  发行版", 12, Color("#2a2219"))
 	ver_lbl.add_theme_color_override("font_outline_color", Color(0.96, 0.93, 0.86, 0.78))
 	ver_lbl.add_theme_constant_override("outline_size", 3)
@@ -457,22 +477,25 @@ func setup(ctx: Dictionary) -> void:
 	ver_lbl.anchor_bottom = 1.0
 	ver_lbl.offset_top = -36.0
 	ver_lbl.offset_bottom = -14.0
-	ver_lbl.offset_right = 260.0
+	ver_lbl.offset_right = 460.0
 	ver_lbl.z_index = 12
 	add_child(ver_lbl)
+	_ver_lbl = ver_lbl
 
-	var park_btn := _scroll_btn("世纪公园", "EnterCenturyParkButton", func() -> void: _invoke("on_enter_century_park"), false, 12, 30, true)
+	var park_btn := _scroll_btn("彩蛋·世纪公园", "EnterCenturyParkButton", func() -> void: _invoke("on_enter_century_park"), false, 12, 30, true)
 	park_btn.anchor_left = 1.0
 	park_btn.anchor_right = 1.0
 	park_btn.anchor_top = 1.0
 	park_btn.anchor_bottom = 1.0
-	park_btn.offset_left = -212.0
+	park_btn.offset_left = -228.0
 	park_btn.offset_right = -116.0
 	park_btn.offset_top = -44.0
 	park_btn.offset_bottom = -14.0
 	park_btn.tooltip_text = "现代世纪公园彩蛋与全员 20 角色交谈开战调试广场"
+	park_btn.visible = _dev_unlocked
 	park_btn.z_index = 12
 	add_child(park_btn)
+	_park_btn = park_btn
 
 	var dbg_btn := _scroll_btn("调试模式", "EnterDebugHomeButton", func() -> void: _invoke("on_enter_debug"), false, 12, 30, true)
 	dbg_btn.anchor_left = 1.0
@@ -484,8 +507,10 @@ func setup(ctx: Dictionary) -> void:
 	dbg_btn.offset_top = -44.0
 	dbg_btn.offset_bottom = -14.0
 	dbg_btn.tooltip_text = "切换至完整调试工作台（含全模块直达、十景演武、单关试炼与快速切片）"
+	dbg_btn.visible = _dev_unlocked
 	dbg_btn.z_index = 12
 	add_child(dbg_btn)
+	_dbg_btn = dbg_btn
 
 	# 6. Build Onboarding Modal (hidden until user clicks "初入蜀山 · 新启江湖")
 	_build_onboarding_modal()
@@ -515,6 +540,45 @@ func _play_soft_entrance() -> void:
 		_menu_column.modulate.a = 0.0
 		var tw := create_tween()
 		tw.tween_property(_menu_column, "modulate:a", 1.0, 0.28).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+func _detect_initial_dev_unlock() -> bool:
+	if bool(_ctx.get("dev_unlocked", false)):
+		return true
+	if OS.has_feature("web"):
+		return bool(JavaScriptBridge.eval("try{/[?&](dev|debug)=1/.test(location.search)||sessionStorage.getItem('shu_dev_unlocked')==='1'}catch(e){false}", true))
+	return false
+
+
+func _on_shushan_seal_tapped() -> void:
+	_seal_taps += 1
+	if _seal_taps >= 5 and not _dev_unlocked:
+		unlock_secret_entries()
+
+
+func unlock_secret_entries() -> void:
+	_dev_unlocked = true
+	if is_instance_valid(_park_btn):
+		_park_btn.visible = true
+	if is_instance_valid(_dbg_btn):
+		_dbg_btn.visible = true
+	if is_instance_valid(_ver_lbl):
+		_ver_lbl.text = "蜀 · 蜀山剑心录  发行版  ◆ 秘印已启：右下角已现世纪公园彩蛋"
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("try{sessionStorage.setItem('shu_dev_unlocked','1');}catch(e){}", true)
+
+
+func _on_toggle_fullscreen() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("if(window.__shuToggleFullscreen){window.__shuToggleFullscreen();}", true)
+		return
+	if DisplayServer.get_name() == "headless":
+		return
+	var cur := DisplayServer.window_get_mode()
+	if cur == DisplayServer.WINDOW_MODE_FULLSCREEN or cur == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 
 func _toggle_compendium() -> void:
