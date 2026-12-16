@@ -27,7 +27,7 @@
 
 ## 环境与素材
 
-- X1 Lite / Fedora 原生 Linux 是后续主要编辑、运行、调试与试玩环境，主工作副本 `/home/x1-lite/games/shu`，用户 `x1-lite`，使用 Bash。**任何来自 X1 Lite 的项目统一推送至 `https://github.com/QinGuo`**（本仓库 `origin` 已切换为 `https://github.com/QinGuo/shu.git`，不再推送至旧 `jggagi` 远端）。`origin/main` 是唯一源码基准，主副本收尾保持在与远端一致的 `main`。开始工作先核对 cwd、whoami、分支与工作区；需要功能分支时从最新远端 `main` 建立短期 `codex/` 分支，获授权合并后删除，不保留长期功能线。`gh-pages` 只承载既有公开试玩产物，不作为开发源码。操作与实测环境见 [X1 开发入口](docs/X1_LITE_DEVELOPMENT.md)。
+- X1 Lite / Fedora 原生 Linux 是后续主要编辑、运行、调试与试玩环境，唯一权威主工作副本（Canonical Path）为 `/home/x1-lite/Work/agy/games/shu`，用户 `x1-lite`，使用 Bash。**任何来自 X1 Lite 的项目统一推送至 `https://github.com/QinGuo`**（本仓库 `origin` 已切换为 `https://github.com/QinGuo/shu.git`，不再推送至旧 `jggagi` 远端）。`origin/main` 是唯一源码基准，主副本收尾保持在与远端一致的 `main`。开始工作先核对 cwd、whoami、分支与工作区；需要功能分支时从最新远端 `main` 建立短期 `codex/` 分支，获授权合并后删除，不保留长期功能线。`gh-pages` 只承载既有公开试玩产物，不作为开发源码。操作与实测环境见 [X1 开发入口](docs/X1_LITE_DEVELOPMENT.md)。
 - Mac mini 停止后续《蜀》开发，保留既有 checkout、制作源工程、素材、QA 与存档；历史 Mac 的绝对路径、`agent-dev`／APFS 规则不用于 X1。Windows 是继续保留的目标平台，实际测试结果单独记录，旧 Windows 主项目路径仅作历史来源。
 - 其他机器使用本地独立 checkout，不共享工作树、.git、依赖、缓存或产物；仅通过 Git 交换提交，首次克隆使用 git clone --no-local。不复制目录同步。X1 是原生 Linux，不能沿用 WSL／/mnt 构建身份，也不能把 X1 结果等同于 Windows／Steam Deck 结果。
 - 必需素材随项目管理或有可复现获取步骤；记录来源、版本、作者、许可与 SHA256，不依赖本机 library。对白与美术原创，参考作品的文本／图像不直接导入。
@@ -52,7 +52,7 @@
 - 离线原画驱动人物动作、透明帧、锚点与场景融合 → `.agents/skills/game-image-motion-build/SKILL.md`；行动结算仍走养成skill。
 - 养成行动、人物互动、物品叙事与支线 → `.agents/skills/game-cultivation-build/SKILL.md`。
 - 切片迭代节奏、单权威扩展、A/B 技术实验、跨项目选择性移植与防继承链膨胀 → `.agents/skills/game-slice-iteration/SKILL.md`。
-- 分层游戏验证（静态闭包／字库、无头规则、多视口渲染、Web／跨进程存档与人类试玩边界） → `.agents/skills/game-verification-layered/SKILL.md`。
+- 分层游戏验证（静态闭包／字库、无头规则、多视口渲染、Web／跨进程存档、录屏验收与逐视频确认及人类试玩边界） → `.agents/skills/game-verification-layered/SKILL.md`。
 - 相关引用按当前任务读取，仍遵守本文件的四份必读资料。Skill 保存制作流程与验收方法，不代表 runtime/addon 已安装。
 - skill 未被当前 chat 自动发现时直接读取仓库文件，不因此安装全局 skill 或重新初始化。运行合同不代表对应 addon 已存在。
 - 后续工作先从 `docs/X1_LITE_DEVELOPMENT.md` 和 `docs/CHENGPING_INTEGRATION_PLAN.md` 定位当前基线；仅继续旧正式 Tea 时使用 `docs/TEA_HANDOFF.md`。保持历史原稿与新的支线归档规则，按当前授权和实际代码选择小型修订，不用历史阶段边界否定已实现的完整支线。

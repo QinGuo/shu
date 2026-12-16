@@ -10,7 +10,7 @@
 - **蜀山养成＋城镇游玩**：《蜀》为主项目及状态宿主，《承平》提供城镇探索、人物互动、调查、任务／世界后果和空间战斗的适配来源。此决定不把承平司阴谋或《承平》整条现有主线自动确立为《蜀》主线；原创剧情位置仍按具体内容决定。
 - **有限时间是玩法**：行动安排有机会成本，允许错过事件和形成不同经历。阅读对白、查看证据和玩家思考不按现实停留时间扣费；明确行动的时间消耗由统一规则结算。完整历法、触发窗口和数值继续通过切片确定。
 - **战斗方向（2026-11-30 用户确认）**：采用类自走棋做法，玩家在交战前布阵，开战后队员自动走位与出招。表现采用斜俯视的 3D 战场和人物，地面铺六角格，结合 2D 立绘、界面与手绘远景。先在后山演阵检验站位如何改变接敌与结果，再决定正式战斗的武学、养成收益与结算衔接。已有手动切片继续作为对照。见[战斗方向决定](DECISIONS.md#2026-11-30--六角自走战斗方向)。
-- **X1 Lite 主开发**：后续在 X1 / Fedora 原生 Linux 的 `/home/x1-lite/games/shu` 开发，Mac mini 停止后续功能开发并保留制作资料。Godot 4.7.2 / GDScript / Compatibility、Web 优先与后续 Windows／Steam 目标保持；各设备实际验收分别记录。[本机开发入口](X1_LITE_DEVELOPMENT.md)替代旧 Windows 主开发说明。
+- **X1 Lite 主开发**：后续在 X1 / Fedora 原生 Linux 的 `/home/x1-lite/Work/agy/games/shu` 开发（原 `/home/x1-lite/games/shu` 已于 2026-12-16 合并清理），Mac mini 停止后续功能开发并保留制作资料。Godot 4.7.2 / GDScript / Compatibility、Web 优先与后续 Windows／Steam 目标保持；各设备实际验收分别记录。[本机开发入口](X1_LITE_DEVELOPMENT.md)替代旧 Windows 主开发说明。
 
 已存在的内容驱动养成内核 `addons/cultivation_mode` / `EngineSession` 是整合起点；新内核已有双包、五剑、有声师徒、跨日及独立存档。具体状态以 [API](../addons/cultivation_mode/README.md)与[整合切片](CULTIVATION_ENGINE_MENTOR_LOOP.md)为准，不能因旧文档而重建已有能力。
 

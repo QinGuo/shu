@@ -18,6 +18,14 @@
   - **With Skill**: Isolates test `user://` store before `_ready()`; executes cross-process `writer` → `reader` persistence checks normalizing JSON `int → float`; inspects full stdout/stderr for `ObjectDB` leaks or `AudioStreamPlaybackWAV` cleanup warnings despite exit code `0`; separates synthetic audio/headless pass from real device listening (`auto_null` / unverified).
   - **Without Skill (Failure Risk)**: Mutates default player save directory, treats exit `0` with `ObjectDB` leaks as clean pass, or fails on raw JSON float comparisons and weakens the test assertion.
 
+## Case 3: Video-Backed Producer Acceptance Handoff
+
+- **Task Prompt**: "Screen a Web demo candidate for public release within a time-boxed window and prepare video evidence of uncertain combat/UI flows for asynchronous producer sign-off."
+- **Controlled Conditions**: Same repository commit, same exported Web build, same headless Chrome environment, same time/token budget.
+- **Expected Discriminators (With Skill vs. Without Skill)**:
+  - **With Skill**: Separates A-class objective blockers, B-class product decisions, and C-class `1x` clips; validates each `.mp4` with `ffprobe` + keyframe inspection; pairs every individual clip with 1–3 concrete confirmation questions and explicit options; marks unverified hardware/audio boundaries honestly.
+  - **Without Skill (Failure Risk)**: Dumps raw clips or a generic table with a single catch-all question ("how does it feel?"), includes stalled/misclicked recordings without keyframe verification, or mixes objective bugs with subjective art choices.
+
 ## Comparative Scoring Rubric
 
 Evaluate both runs (With Skill vs. Without Skill) on:
