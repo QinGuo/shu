@@ -5,7 +5,7 @@
 ## 开发位置与源码基准
 
 - 主开发机：X1 Lite，Fedora 44 KDE 原生 Linux，实际用户 `x1-lite`，当前执行 shell 为 Bash；未发现 PowerShell。
-- 《蜀》主工作副本：`/home/x1-lite/games/shu`，origin 为 `https://github.com/jggagi/shu.git`。
+- 《蜀》主工作副本：`/home/x1-lite/games/shu`，`origin` 为 `https://github.com/QinGuo/shu.git`（任何来自 X1 Lite 的项目统一推送至 `https://github.com/QinGuo`，旧 `jggagi/shu` 远端已弃用）。
 - 本次全历史 clone 的初始基线：`main` / `391689938173e3dc9d8d59fd6d4531a13a5c7e16`，已含 Mac 快照 `bf2afa5` 和原远端 `7ef9ec1`。初始工作区干净；原文档及城镇分支 `codex/x1-shu-integration-plan` 已通过 PR #13 合并并删除，此处仅保留来源快照。
 - 《承平》独立参考副本：`/home/x1-lite/games/chengping`，`codex/vertical-slice` / `a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6`，版本 `0.3.5-alpha`；本轮 fetch 后与同名远端分支一致，工作区干净。
 - `origin/main` 是唯一源码基准，主工作副本当前使用 `main` 并跟踪 `origin/main`。后续需要临时功能分支时从最新远端 `main` 建立 `codex/` 分支，获授权合并后删除并回到 `main`；上面的 SHA 是来源快照，不是要求永久停留的版本。已有修改或分叉先审阅，不能强制重置。`gh-pages` 只保留既有公开试玩产物，不能作为开发起点。
