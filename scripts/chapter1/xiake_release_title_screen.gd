@@ -89,6 +89,15 @@ func _process(delta: float) -> void:
 	_bg_far_rect.offset_bottom = dy
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if is_instance_valid(_onboarding_modal) and _onboarding_modal.visible and event is InputEventKey and event.pressed and not event.echo:
+		if (event as InputEventKey).keycode == KEY_ESCAPE:
+			_close_onboarding_modal()
+			accept_event()
+
+
 func get_live_surface() -> Control:
 	return _live_surface
 
@@ -753,7 +762,7 @@ func _build_onboarding_modal() -> void:
 	q_tag.add_theme_stylebox_override("panel", _panel_style(VERMILION, GOLD_BRIGHT, 1, 5, 8, 2))
 	q_tag.add_child(_lbl("操作速览", 12, CREAM_INK))
 	q_row.add_child(q_tag)
-	var q_desc := _lbl("移动: WASD / 轻点地面行进　·　招式: 1–6 / 底部圆盘　·　行囊经脉: K　·　倍速: X (0.5x–3x)　·　视角: 右键转动 / Q E", 12, Color("#3e3124"), true)
+	var q_desc := _lbl("移动: WASD/点地  ·  招式: 1-6/圆盘  ·  行囊: K  ·  倍速: X (0.5x-3x)  ·  视角: 右键/QE", 12, Color("#3e3124"), true)
 	q_desc.name = "OnboardingQuickControlsLabel"
 	q_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	q_row.add_child(q_desc)

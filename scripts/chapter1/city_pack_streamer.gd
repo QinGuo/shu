@@ -204,10 +204,21 @@ func _begin_stream(city_id: String, user_path: String, on_ready: Callable, on_ca
 	vb.add_child(sub)
 
 	_bar = ProgressBar.new()
-	_bar.custom_minimum_size.y = 22
+	_bar.custom_minimum_size.y = 18
 	_bar.min_value = 0.0
 	_bar.max_value = 100.0
 	_bar.value = 0.0
+	_bar.show_percentage = false
+	var bar_bg := StyleBoxFlat.new()
+	bar_bg.bg_color = Color("#dfd2b5")
+	bar_bg.border_color = Color("#a98643")
+	bar_bg.set_border_width_all(1)
+	bar_bg.set_corner_radius_all(5)
+	_bar.add_theme_stylebox_override("background", bar_bg)
+	var bar_fill := StyleBoxFlat.new()
+	bar_fill.bg_color = JADE
+	bar_fill.set_corner_radius_all(4)
+	_bar.add_theme_stylebox_override("fill", bar_fill)
 	vb.add_child(_bar)
 
 	_status_lbl = Label.new()

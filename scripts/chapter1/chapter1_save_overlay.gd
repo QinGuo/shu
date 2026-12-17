@@ -316,6 +316,14 @@ func _rebuild_ui() -> void:
 	exp_btn.pressed.connect(_on_export_code_pressed)
 	crow.add_child(exp_btn)
 
+	var paste_btn := Button.new()
+	paste_btn.name = "PasteImportCodeButton"
+	paste_btn.text = "粘贴导入"
+	paste_btn.custom_minimum_size = Vector2(96.0, 34.0)
+	_style_btn(paste_btn, true)
+	paste_btn.pressed.connect(_on_paste_import_pressed)
+	crow.add_child(paste_btn)
+
 	var imp_btn := Button.new()
 	imp_btn.name = "ImportCodeButton"
 	imp_btn.text = "导入存档码"
@@ -474,6 +482,33 @@ func _on_export_code_pressed() -> void:
 	_feedback_text = "已生成当前行旅存档码（长 %d 字符），并已写入系统剪贴板。" % code.length()
 	_feedback_lbl.text = _feedback_text
 	_feedback_lbl.add_theme_color_override("font_color", JADE)
+
+
+func _process(_delta: float) -> void:
+	if not visible or not OS.has_feature("web") or not is_inside_tree():
+		return
+	var pending := str(JavaScriptBridge.eval("window.__shuPendingImportCode || ''", true)).strip_edges()
+	if pending.is_empty():
+		return
+	JavaScriptBridge.eval("window.__shuPendingImportCode = '';", true)
+	if is_instance_valid(_code_input):
+		_code_input.text = pending
+	_on_import_code_pressed()
+
+
+func _on_paste_import_pressed() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("if(window.__shuOpenSaveCodeModal){window.__shuOpenSaveCodeModal();}", true)
+		return
+	var clip := DisplayServer.clipboard_get().strip_edges() if DisplayServer.get_name() != "headless" else ""
+	if clip.is_empty():
+		_feedback_text = "剪贴板暂无可导入的存档码，请先复制 SHU1: 存档码。"
+		_feedback_lbl.text = _feedback_text
+		_feedback_lbl.add_theme_color_override("font_color", CRIMSON)
+		return
+	if is_instance_valid(_code_input):
+		_code_input.text = clip
+	_on_import_code_pressed()
 
 
 func _on_import_code_pressed() -> void:

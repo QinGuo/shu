@@ -51,7 +51,7 @@ func _sync_responsive_size() -> void:
 		vp = size if (size.x > 0.0 and size.y > 0.0) else Vector2(1440.0, 900.0)
 	_win.custom_minimum_size = Vector2(
 		minf(980.0, maxf(320.0, vp.x - 16.0)),
-		minf(680.0, maxf(340.0, vp.y - 16.0))
+		minf(780.0, maxf(340.0, vp.y - 24.0))
 	)
 
 
@@ -123,7 +123,7 @@ func _rebuild() -> void:
 	_sync_responsive_size()
 
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 10)
+	root.add_theme_constant_override("separation", 8)
 	_win.add_child(root)
 
 	var spec := Director.resolve_spec(_cfg)

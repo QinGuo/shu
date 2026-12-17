@@ -13,14 +13,25 @@ signal open_daily_trial_requested()
 signal open_world_map_requested()
 signal journey_action_requested(action_id: String)
 signal ensemble_story_requested(scene_id: String)
+signal open_westlake_ten_views_requested()
+signal open_hangzhou_quests_requested(initial_tab: String)
+signal hangzhou_main_act_requested(act_id: String)
+signal westlake_story_requested(view_id: String, backdrop_path: String)
+signal westlake_battle_requested(view_id: String)
 
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
+const WestLakeTenViews := preload("res://scripts/chapter1/westlake_ten_views_director.gd")
 
 var entered_from_campaign: bool = false
 var _exiting: bool = false
 var _journey_banner: PanelContainer
 var _night_ensemble_prompt: PanelContainer
 var _night_prompt_dismissed: bool = false
+var _westlake_spot_banner: PanelContainer
+var _ten_views_btn: Button
+var _atlas_ten_view_box: PanelContainer
+var _main_quest_bar: PanelContainer
+var _hangzhou_quest_summary: Dictionary = {}
 
 
 func _init() -> void:
@@ -41,6 +52,10 @@ func _render() -> void:
 		for n: Node in get_tree().get_nodes_in_group("shu_city_player_actor"):
 			if is_ancestor_of(n) and n.has_method("apply_city_lighting_profile"):
 				n.call("apply_city_lighting_profile", "hangzhou", phase)
+		_refresh_westlake_header_btn()
+		_refresh_westlake_spot_banner()
+		_refresh_hangzhou_main_quest_bar()
+		_refresh_atlas_ten_view_box()
 		_refresh_night_ensemble_prompt()
 
 
@@ -106,6 +121,20 @@ func _build_header() -> PanelContainer:
 				row.add_child(battle_btn)
 				row.move_child(battle_btn, insert_at)
 				insert_at += 1
+
+			if row.find_child("HangzhouWestLakeTenViewsButton", true, false) == null:
+				var sum_w := _quest_summary()
+				var tv_btn := _make_button("★ 杭州志 %d/5 · 十景%d/10" % [int(sum_w.get("main_cleared", 0)), int(sum_w.get("both_done", 0))], "HangzhouWestLakeTenViewsButton", func() -> void:
+					open_hangzhou_quests_requested.emit("main")
+				, _input_busy or _is_performing())
+				tv_btn.tooltip_text = "打开「临安杭州总志」：五幕主线剧情与决战、十一卷红颜支线、西湖十景"
+				tv_btn.add_theme_color_override("font_color", Color("#7d2e20"))
+				_ten_views_btn = tv_btn
+				row.add_child(tv_btn)
+				row.move_child(tv_btn, insert_at)
+				insert_at += 1
+			else:
+				_ten_views_btn = row.find_child("HangzhouWestLakeTenViewsButton", true, false) as Button
 
 			if row.find_child("HangzhouBuildButton", true, false) == null:
 				var build_btn := _make_button("剑心[K]", "HangzhouBuildButton", func() -> void:
@@ -302,3 +331,268 @@ func _refresh_night_ensemble_prompt() -> void:
 		p.theme = _theme_resource
 	add_child(p)
 	_night_ensemble_prompt = p
+
+
+func resolve_scene_backdrop(scene_id: String) -> String:
+	var pack := _current_pack()
+	var scenes_v: Variant = pack.get("scenes") if pack != null else null
+	if scenes_v is Dictionary:
+		var sc: Variant = (scenes_v as Dictionary).get(scene_id, null)
+		if sc is Dictionary:
+			return str((sc as Dictionary).get("background", ""))
+		elif sc != null and sc is Object:
+			var bg: Variant = (sc as Object).get("background")
+			return "" if bg == null else str(bg)
+	return ""
+
+
+func visit_westlake_view(view_id: String) -> void:
+	var item := WestLakeTenViews.view_by_id(view_id)
+	if item.is_empty() or _session == null:
+		return
+	var target_scene := str(item.get("scene_id", ""))
+	var visit_act := str(item.get("visit_action", ""))
+	if _session.current_scene_id() == target_scene:
+		_render()
+		return
+	if _session.current_scene_id() != "hangzhou_linan":
+		_session.call("select_action", "hangzhou_return_map", "")
+	if not visit_act.is_empty():
+		_run_action(visit_act)
+	else:
+		_render()
+
+
+func set_hangzhou_quest_summary(summary: Dictionary) -> void:
+	_hangzhou_quest_summary = summary.duplicate(true)
+	if is_inside_tree() and not _exiting:
+		_refresh_westlake_header_btn()
+		_refresh_hangzhou_main_quest_bar()
+
+
+func _quest_summary() -> Dictionary:
+	return _hangzhou_quest_summary if not _hangzhou_quest_summary.is_empty() else WestLakeTenViews.hangzhou_quest_summary()
+
+
+func _refresh_westlake_header_btn() -> void:
+	if is_instance_valid(_ten_views_btn):
+		var sum := _quest_summary()
+		_ten_views_btn.text = "★ 杭州志 %d/5 · 十景%d/10" % [int(sum.get("main_cleared", 0)), int(sum.get("both_done", 0))]
+
+
+func _refresh_hangzhou_main_quest_bar() -> void:
+	if is_instance_valid(_main_quest_bar):
+		if _main_quest_bar.get_parent() != null:
+			_main_quest_bar.get_parent().remove_child(_main_quest_bar)
+		_main_quest_bar.queue_free()
+		_main_quest_bar = null
+	if _exiting or _session == null:
+		return
+	var sum := _quest_summary()
+	var m_done := int(sum.get("main_cleared", 0))
+	var m_tot := int(sum.get("main_total", WestLakeTenViews.HANGZHOU_MAIN_ACTS.size()))
+	var s_done := int(sum.get("side_cleared", 0))
+	var s_tot := int(sum.get("side_total", WestLakeTenViews.HANGZHOU_SIDE_QUESTS.size()))
+	var next_id := str(sum.get("next_main_act_id", ""))
+
+	var p := PanelContainer.new()
+	p.name = "HangzhouMainQuestBar"
+	p.anchor_left = 0.0
+	p.anchor_right = 0.0
+	p.anchor_top = 0.0
+	p.anchor_bottom = 0.0
+	p.offset_left = 18
+	p.offset_right = 640
+	p.offset_top = 110
+	p.offset_bottom = 160
+	p.z_index = 42
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.97, 0.94, 0.86, 0.94)
+	st.border_color = Color("#8c2d23") if next_id != "" else Color("#2d6355")
+	st.set_border_width_all(2)
+	st.set_corner_radius_all(8)
+	st.set_content_margin_all(8)
+	p.add_theme_stylebox_override("panel", st)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	p.add_child(row)
+
+	var info_l := Label.new()
+	if next_id != "":
+		var act := WestLakeTenViews.main_act_by_id(next_id)
+		info_l.text = "★ 杭州主线 %d/%d · 下一步：%s" % [m_done, m_tot, str(act.get("title", next_id))]
+	else:
+		info_l.text = "★ 杭州主线 %d/%d 已圆满 · 支线 %d/%d · 十景 %d/10" % [m_done, m_tot, s_done, s_tot, int(sum.get("both_done", 0))]
+	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info_l.add_theme_font_size_override("font_size", 13)
+	info_l.add_theme_color_override("font_color", Color("#2a2016"))
+	row.add_child(info_l)
+
+	if next_id != "":
+		var adv_btn := _make_button("推进此幕", "MainQuestAdvanceBtn", func() -> void:
+			hangzhou_main_act_requested.emit(next_id)
+		, false)
+		adv_btn.add_theme_color_override("font_color", Color("#8c2d23"))
+		row.add_child(adv_btn)
+
+	var all_btn := _make_button("主/支线总志", "MainQuestChronicleBtn", func() -> void:
+		open_hangzhou_quests_requested.emit("main" if next_id != "" else "side")
+	, false)
+	all_btn.add_theme_color_override("font_color", Color("#1e5b47"))
+	row.add_child(all_btn)
+
+	if _theme_resource != null:
+		p.theme = _theme_resource
+	add_child(p)
+	_main_quest_bar = p
+
+
+func _refresh_westlake_spot_banner() -> void:
+	if is_instance_valid(_westlake_spot_banner):
+		if _westlake_spot_banner.get_parent() != null:
+			_westlake_spot_banner.get_parent().remove_child(_westlake_spot_banner)
+		_westlake_spot_banner.queue_free()
+		_westlake_spot_banner = null
+	if _exiting or _session == null:
+		return
+	var cur_sid := str(_session.current_scene_id())
+	var view := WestLakeTenViews.view_for_hangzhou_scene(cur_sid)
+	if view.is_empty():
+		return
+	var vid := str(view.get("id", ""))
+	var vname := str(view.get("name", ""))
+	var sum := WestLakeTenViews.completion_summary()
+	var s_done := bool((sum.get("stories", {}) as Dictionary).get(vid, false))
+	var b_done := bool((sum.get("battles", {}) as Dictionary).get(vid, false))
+	var backdrop := resolve_scene_backdrop(cur_sid)
+
+	var p := PanelContainer.new()
+	p.name = "HangzhouWestLakeSpotBanner"
+	p.anchor_left = 0.0
+	p.anchor_right = 0.0
+	p.anchor_top = 1.0
+	p.anchor_bottom = 1.0
+	p.offset_left = 16
+	p.offset_right = 560
+	p.offset_top = -108
+	p.offset_bottom = -48
+	p.z_index = 42
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.96, 0.92, 0.82, 0.94)
+	st.border_color = Color("#b8893a")
+	st.set_border_width_all(2)
+	st.set_corner_radius_all(8)
+	st.set_content_margin_all(8)
+	p.add_theme_stylebox_override("panel", st)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	p.add_child(row)
+
+	var info_l := Label.new()
+	info_l.text = "◆ 西湖十景 · %s（剧情%s · 试剑%s）" % [vname, "✓" if s_done else "未阅", "✓" if b_done else "未破"]
+	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info_l.add_theme_font_size_override("font_size", 13)
+	info_l.add_theme_color_override("font_color", Color("#2a2016"))
+	row.add_child(info_l)
+
+	var s_btn := _make_button("★ 本景剧情", "WestLakeSpotStoryBtn", func() -> void:
+		westlake_story_requested.emit(vid, backdrop)
+	, false)
+	s_btn.add_theme_color_override("font_color", Color("#1e5b47"))
+	row.add_child(s_btn)
+
+	var b_btn := _make_button("⚔ 本景试剑", "WestLakeSpotBattleBtn", func() -> void:
+		westlake_battle_requested.emit(vid)
+	, false)
+	b_btn.add_theme_color_override("font_color", Color("#8a281d"))
+	row.add_child(b_btn)
+
+	if _theme_resource != null:
+		p.theme = _theme_resource
+	add_child(p)
+	_westlake_spot_banner = p
+
+
+func _select_place(id: String) -> void:
+	super._select_place(id)
+	_refresh_atlas_ten_view_box()
+
+
+func _refresh_atlas_ten_view_box() -> void:
+	if is_instance_valid(_atlas_ten_view_box):
+		if _atlas_ten_view_box.get_parent() != null:
+			_atlas_ten_view_box.get_parent().remove_child(_atlas_ten_view_box)
+		_atlas_ten_view_box.queue_free()
+		_atlas_ten_view_box = null
+	if _exiting or not is_instance_valid(_departure) or _departure.get_parent() == null:
+		return
+	if not _places.has(_selected_place):
+		return
+	var place: Dictionary = _places[_selected_place] as Dictionary
+	var sc_id := str(place.get("scene", ""))
+	var wl := WestLakeTenViews.view_for_hangzhou_scene(sc_id)
+	if wl.is_empty():
+		return
+	var vid := str(wl.get("id", ""))
+	var vname := str(wl.get("name", ""))
+	var comp_n := str(wl.get("companion_name", "林楚汐"))
+	var opp := str(wl.get("opponent_summary", ""))
+	var sum := WestLakeTenViews.completion_summary()
+	var s_done := bool((sum.get("stories", {}) as Dictionary).get(vid, false))
+	var b_done := bool((sum.get("battles", {}) as Dictionary).get(vid, false))
+	var backdrop := resolve_scene_backdrop(sc_id)
+
+	var box := PanelContainer.new()
+	box.name = "HangzhouAtlasTenViewBox"
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.95, 0.91, 0.81, 0.96)
+	st.border_color = Color("#b8893a")
+	st.set_border_width_all(1)
+	st.set_corner_radius_all(6)
+	st.set_content_margin_all(8)
+	box.add_theme_stylebox_override("panel", st)
+
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 5)
+	box.add_child(col)
+
+	var t_lbl := Label.new()
+	t_lbl.text = "◆ 西湖十景 · %s（剧情%s · 试剑%s）" % [vname, "✓" if s_done else "未阅", "✓" if b_done else "未破"]
+	t_lbl.add_theme_font_size_override("font_size", 13)
+	t_lbl.add_theme_color_override("font_color", Color("#7d2e20"))
+	t_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(t_lbl)
+
+	var sub_lbl := Label.new()
+	sub_lbl.text = "同行：%s · %s" % [comp_n, opp]
+	sub_lbl.add_theme_font_size_override("font_size", 12)
+	sub_lbl.add_theme_color_override("font_color", Color("#4e4236"))
+	sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(sub_lbl)
+
+	var btn_row := HBoxContainer.new()
+	btn_row.add_theme_constant_override("separation", 6)
+	col.add_child(btn_row)
+
+	var s_btn := _make_button("★ 本景剧情", "HangzhouAtlasTenViewStoryBtn", func() -> void:
+		westlake_story_requested.emit(vid, backdrop)
+	, false)
+	s_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s_btn.add_theme_color_override("font_color", Color("#1e5b47"))
+	btn_row.add_child(s_btn)
+
+	var b_btn := _make_button("⚔ 本景试剑", "HangzhouAtlasTenViewBattleBtn", func() -> void:
+		westlake_battle_requested.emit(vid)
+	, false)
+	b_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b_btn.add_theme_color_override("font_color", Color("#8a281d"))
+	btn_row.add_child(b_btn)
+
+	if _theme_resource != null:
+		box.theme = _theme_resource
+	var parent_box := _departure.get_parent()
+	parent_box.add_child(box)
+	parent_box.move_child(box, _departure.get_index() + 1)
+	_atlas_ten_view_box = box

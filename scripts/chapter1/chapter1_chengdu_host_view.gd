@@ -13,8 +13,13 @@ signal open_daily_trial_requested()
 signal open_world_map_requested()
 signal journey_action_requested(action_id: String)
 signal ensemble_story_requested(scene_id: String)
+signal open_chengdu_quests_requested(initial_tab: String)
+signal chengdu_main_act_requested(act_id: String)
+signal bashu_story_requested(view_id: String, backdrop_path: String)
+signal bashu_battle_requested(view_id: String)
 
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
+const ChengduBashuViews := preload("res://scripts/chapter1/chengdu_bashu_views_director.gd")
 
 const Book := preload("res://addons/cultivation_mode/shu_book_paper.gd")
 const CityView := preload("res://addons/cultivation_mode/shu_release_city_view.gd")
@@ -37,6 +42,10 @@ var _exiting: bool = false
 var _journey_banner: PanelContainer
 var _night_ensemble_prompt: PanelContainer
 var _night_prompt_dismissed: bool = false
+var _chronicle_btn: Button
+var _main_quest_bar: PanelContainer
+var _bashu_spot_banner: PanelContainer
+var _chengdu_quest_summary: Dictionary = {}
 
 
 func _init() -> void:
@@ -136,6 +145,9 @@ func _render() -> void:
 			if is_instance_valid(_city_view):
 				_city_view.show_session()
 				_inject_chengdu_hud_buttons()
+				_refresh_chengdu_header_btn()
+				_refresh_chengdu_main_quest_bar()
+				_refresh_bashu_spot_banner()
 				return
 			if is_instance_valid(_town_walker):
 				_town_walker.active = false
@@ -152,6 +164,9 @@ func _render() -> void:
 			_city_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			add_child(_city_view)
 			_inject_chengdu_hud_buttons()
+			_refresh_chengdu_header_btn()
+			_refresh_chengdu_main_quest_bar()
+			_refresh_bashu_spot_banner()
 			return
 	if is_instance_valid(_city_view):
 		_city_view.hide()
@@ -166,6 +181,9 @@ func _render() -> void:
 		for n: Node in get_tree().get_nodes_in_group("shu_city_player_actor"):
 			if is_ancestor_of(n) and n.has_method("apply_city_lighting_profile"):
 				n.call("apply_city_lighting_profile", "chengdu", phase)
+		_refresh_chengdu_header_btn()
+		_refresh_chengdu_main_quest_bar()
+		_refresh_bashu_spot_banner()
 	if _chengdu_sound != null:
 		_chengdu_sound.sync_state(_snapshot() if _view_mode == "game" else {}, not _confirmation.is_empty(), false)
 
@@ -198,6 +216,17 @@ func _inject_chengdu_hud_buttons() -> void:
 	battle_btn.add_theme_color_override("font_color", Color("#74281f"))
 	tools.add_child(battle_btn)
 	tools.move_child(battle_btn, insert_at)
+	insert_at += 1
+
+	var sum_c := _quest_summary()
+	var chron_btn: Button = _city_view.call("_make_button", "★ 成都志 %d/5·%d/10" % [int(sum_c.get("main_cleared", 0)), int(sum_c.get("both_done", 0))], "ChengduChronicleButton", func() -> void:
+		open_chengdu_quests_requested.emit("main")
+	, false) as Button
+	chron_btn.tooltip_text = "打开「锦官成都总志」：五幕主线剧情与决战、十一卷红颜支线、巴蜀风物十景"
+	chron_btn.add_theme_color_override("font_color", Color("#7d2e20"))
+	_chronicle_btn = chron_btn
+	tools.add_child(chron_btn)
+	tools.move_child(chron_btn, insert_at)
 	insert_at += 1
 
 	var build_btn: Button = _city_view.call("_make_button", "剑心[K]", "ChengduBuildButton", func() -> void:
@@ -479,3 +508,176 @@ func _refresh_night_ensemble_prompt() -> void:
 		p.theme = _theme_resource
 	add_child(p)
 	_night_ensemble_prompt = p
+
+
+func set_chengdu_quest_summary(summary: Dictionary) -> void:
+	_chengdu_quest_summary = summary.duplicate(true)
+	if is_inside_tree() and not _exiting:
+		_refresh_chengdu_header_btn()
+		_refresh_chengdu_main_quest_bar()
+		_refresh_bashu_spot_banner()
+
+
+func _quest_summary() -> Dictionary:
+	return _chengdu_quest_summary if not _chengdu_quest_summary.is_empty() else ChengduBashuViews.chengdu_quest_summary()
+
+
+func resolve_scene_backdrop(scene_id: String) -> String:
+	if scene_id.is_empty():
+		return ""
+	var d_info: Variant = Districts.layout().get("districts", {}).get(scene_id, {})
+	if d_info is Dictionary and not str((d_info as Dictionary).get("background", "")).is_empty():
+		return str((d_info as Dictionary).get("background", ""))
+	return ""
+
+
+func visit_bashu_view(view_id: String) -> void:
+	var item := ChengduBashuViews.view_by_id(view_id)
+	var cs := _session as ChengduSession
+	if item.is_empty() or cs == null:
+		return
+	var target_scene := str(item.get("scene_id", ""))
+	var res := cs.jump_to_district(target_scene)
+	if bool(res.get("ok", false)):
+		_render()
+
+
+func _refresh_chengdu_header_btn() -> void:
+	if is_instance_valid(_chronicle_btn):
+		var sum := _quest_summary()
+		_chronicle_btn.text = "★ 成都志 %d/5·%d/10" % [int(sum.get("main_cleared", 0)), int(sum.get("both_done", 0))]
+
+
+func _refresh_chengdu_main_quest_bar() -> void:
+	if is_instance_valid(_main_quest_bar):
+		if _main_quest_bar.get_parent() != null:
+			_main_quest_bar.get_parent().remove_child(_main_quest_bar)
+		_main_quest_bar.queue_free()
+		_main_quest_bar = null
+	if _exiting or _session == null:
+		return
+	var sum := _quest_summary()
+	var m_done := int(sum.get("main_cleared", 0))
+	var m_tot := int(sum.get("main_total", ChengduBashuViews.CHENGDU_MAIN_ACTS.size()))
+	var s_done := int(sum.get("side_cleared", 0))
+	var s_tot := int(sum.get("side_total", ChengduBashuViews.CHENGDU_SIDE_QUESTS.size()))
+	var next_id := str(sum.get("next_main_act_id", ""))
+
+	var p := PanelContainer.new()
+	p.name = "ChengduMainQuestBar"
+	p.anchor_left = 0.0
+	p.anchor_right = 0.0
+	p.anchor_top = 0.0
+	p.anchor_bottom = 0.0
+	p.offset_left = 18
+	p.offset_right = 630
+	p.offset_top = 118
+	p.offset_bottom = 166
+	p.z_index = 42
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.97, 0.94, 0.86, 0.94)
+	st.border_color = Color("#8c2d23") if next_id != "" else Color("#2d6355")
+	st.set_border_width_all(2)
+	st.set_corner_radius_all(8)
+	st.set_content_margin_all(8)
+	p.add_theme_stylebox_override("panel", st)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	p.add_child(row)
+
+	var info_l := Label.new()
+	if next_id != "":
+		var act := ChengduBashuViews.main_act_by_id(next_id)
+		info_l.text = "★ 成都主线 %d/%d · 下一步：%s" % [m_done, m_tot, str(act.get("title", next_id))]
+	else:
+		info_l.text = "★ 成都主线 %d/%d 已圆满 · 支线 %d/%d · 巴蜀风物 %d/10" % [m_done, m_tot, s_done, s_tot, int(sum.get("both_done", 0))]
+	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info_l.add_theme_font_size_override("font_size", 13)
+	info_l.add_theme_color_override("font_color", Color("#2a2016"))
+	row.add_child(info_l)
+
+	if next_id != "":
+		var adv_btn := _make_button("推进此幕", "MainQuestAdvanceBtn", func() -> void:
+			chengdu_main_act_requested.emit(next_id)
+		, false)
+		adv_btn.add_theme_color_override("font_color", Color("#8c2d23"))
+		row.add_child(adv_btn)
+
+	var all_btn := _make_button("主/支线总志", "MainQuestChronicleBtn", func() -> void:
+		open_chengdu_quests_requested.emit("main" if next_id != "" else "side")
+	, false)
+	all_btn.add_theme_color_override("font_color", Color("#1e5b47"))
+	row.add_child(all_btn)
+
+	if _theme_resource != null:
+		p.theme = _theme_resource
+	add_child(p)
+	_main_quest_bar = p
+
+
+func _refresh_bashu_spot_banner() -> void:
+	if is_instance_valid(_bashu_spot_banner):
+		if _bashu_spot_banner.get_parent() != null:
+			_bashu_spot_banner.get_parent().remove_child(_bashu_spot_banner)
+		_bashu_spot_banner.queue_free()
+		_bashu_spot_banner = null
+	if _exiting or _session == null:
+		return
+	var cur_sid := str(_snapshot().get("scene", ""))
+	var view := ChengduBashuViews.view_for_chengdu_scene(cur_sid)
+	if view.is_empty():
+		return
+	var vid := str(view.get("id", ""))
+	var vname := str(view.get("name", ""))
+	var sum := _quest_summary()
+	var s_done := bool((sum.get("stories", {}) as Dictionary).get(vid, false))
+	var b_done := bool((sum.get("battles", {}) as Dictionary).get(vid, false))
+	var backdrop := resolve_scene_backdrop(cur_sid)
+
+	var p := PanelContainer.new()
+	p.name = "ChengduBashuSpotBanner"
+	p.anchor_left = 0.0
+	p.anchor_right = 0.0
+	p.anchor_top = 0.0
+	p.anchor_bottom = 0.0
+	p.offset_left = 18
+	p.offset_right = 590
+	p.offset_top = 172
+	p.offset_bottom = 220
+	p.z_index = 42
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.96, 0.92, 0.82, 0.94)
+	st.border_color = Color("#b8893a")
+	st.set_border_width_all(2)
+	st.set_corner_radius_all(8)
+	st.set_content_margin_all(8)
+	p.add_theme_stylebox_override("panel", st)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	p.add_child(row)
+
+	var info_l := Label.new()
+	info_l.text = "◆ 巴蜀风物 · %s（剧情%s · 试剑%s）" % [vname, "✓" if s_done else "未阅", "✓" if b_done else "未破"]
+	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info_l.add_theme_font_size_override("font_size", 13)
+	info_l.add_theme_color_override("font_color", Color("#2a2016"))
+	row.add_child(info_l)
+
+	var s_btn := _make_button("★ 本景剧情", "BashuSpotStoryBtn", func() -> void:
+		bashu_story_requested.emit(vid, backdrop)
+	, false)
+	s_btn.add_theme_color_override("font_color", Color("#1e5b47"))
+	row.add_child(s_btn)
+
+	var b_btn := _make_button("⚔ 本景试剑", "BashuSpotBattleBtn", func() -> void:
+		bashu_battle_requested.emit(vid)
+	, false)
+	b_btn.add_theme_color_override("font_color", Color("#8a281d"))
+	row.add_child(b_btn)
+
+	if _theme_resource != null:
+		p.theme = _theme_resource
+	add_child(p)
+	_bashu_spot_banner = p

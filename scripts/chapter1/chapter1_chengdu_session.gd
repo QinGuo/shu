@@ -282,3 +282,19 @@ func _add_legacy_footpoints(positions: Dictionary, districts: Array) -> void:
 	for district: String in districts:
 		if not positions.has(district) and pack.walks.scenes.has(district):
 			positions[district] = pack.walks.scenes[district].spawn.duplicate()
+
+
+func jump_to_district(scene_id: String) -> Dictionary:
+	if not Districts.contains(scene_id):
+		return _failure("未知坊市。", "unknown_scene")
+	state["scene"] = scene_id
+	state["phase"] = PHASE_READY
+	var exploration: Dictionary = state.get("exploration", {})
+	var positions: Dictionary = exploration.get("positions", {})
+	if not positions.has(scene_id):
+		if pack.has("walks") and pack.walks.scenes.has(scene_id):
+			positions[scene_id] = pack.walks.scenes[scene_id].spawn.duplicate()
+		else:
+			positions[scene_id] = [400, 340]
+	state["revision"] = int(state.get("revision", 0)) + 1
+	return {"ok": true, "scene": scene_id}

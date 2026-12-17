@@ -71,6 +71,11 @@ const CityExplorationMilestones := preload("res://scripts/chapter1/city_explorat
 const TeaWalkStage := preload("res://scripts/chapter1/tea_walk_stage.gd")
 const CenturyParkStage := preload("res://scripts/chapter1/century_park_stage.gd")
 const XiakeSongGrandMapOverlay := preload("res://scripts/chapter1/xiake_song_grand_map_overlay.gd")
+const BattleEntryTransition := preload("res://scripts/chapter1/battle_entry_transition_overlay.gd")
+const WestLakeTenViewsDirector := preload("res://scripts/chapter1/westlake_ten_views_director.gd")
+const WestLakeTenViewsOverlay := preload("res://scripts/chapter1/westlake_ten_views_overlay.gd")
+const ChengduBashuViewsDirector := preload("res://scripts/chapter1/chengdu_bashu_views_director.gd")
+const ChengduChronicleOverlay := preload("res://scripts/chapter1/chengdu_chronicle_overlay.gd")
 
 const V274_TRUE_FLAGS := [
 	"animate_wheeled_charge", "articulated_bandit_attacks", "bridge_aftermath", "bridge_arrival_orders",
@@ -160,6 +165,17 @@ var _slice_finale_overlay: PanelContainer
 var _story_theatre_overlay: Chapter1StoryTheatreOverlay
 var _ink_curtain: PanelContainer
 var _ink_curtain_tween: Tween
+var _battle_entry_overlay: Control
+var _westlake_ten_views_overlay: WestLakeTenViewsOverlay
+var _pending_westlake_backdrop: String = ""
+var _pending_hangzhou_post_story_id: String = ""
+var _chengdu_chronicle_overlay: ChengduChronicleOverlay
+var _open_chengdu_overlay_after_city_load: bool = false
+var _pending_bashu_backdrop: String = ""
+var _pending_chengdu_post_story_id: String = ""
+var _open_city_overlay_tab_after_load: String = "views"
+var _viewed_theatre_ids: Dictionary = {}
+var _open_westlake_overlay_after_city_load: bool = false
 var _home_guide_overlay: Chapter1HomeGuideOverlay
 var _ten_stages_overlay: PanelContainer
 var _month_event_overlay: XiakeMonthEventOverlay
@@ -432,7 +448,7 @@ func _render() -> void:
 
 
 func _raise_active_overlays() -> void:
-	for ov: Variant in [_century_park_stage, _summary_overlay, _ch2_overlay, _tower_overlay, _puzzle_overlay, _daily_trial_overlay, _sandbox_arena_overlay, _ch3_overlay, _achievements_overlay, _settings_overlay, _ending_gallery_overlay, _stroll_overlay, _minigame_overlay, _build_overlay, _codex_overlay, _song_grand_map_overlay, _cast_dossier_overlay, _save_overlay, _slice_finale_overlay, _battle_report_overlay, _month_graduation_overlay, _legacy_hall_overlay, _month_almanac_overlay, _month_drill_overlay, _month_event_overlay, _story_theatre_overlay, _home_guide_overlay]:
+	for ov: Variant in [_century_park_stage, _summary_overlay, _ch2_overlay, _tower_overlay, _puzzle_overlay, _daily_trial_overlay, _sandbox_arena_overlay, _ch3_overlay, _achievements_overlay, _settings_overlay, _ending_gallery_overlay, _stroll_overlay, _minigame_overlay, _build_overlay, _codex_overlay, _song_grand_map_overlay, _cast_dossier_overlay, _save_overlay, _westlake_ten_views_overlay, _chengdu_chronicle_overlay, _slice_finale_overlay, _battle_report_overlay, _month_graduation_overlay, _legacy_hall_overlay, _month_almanac_overlay, _month_drill_overlay, _month_event_overlay, _story_theatre_overlay, _home_guide_overlay]:
 		if ov is Control and is_instance_valid(ov) and (ov as Control).get_parent() == self:
 			move_child(ov as Control, -1)
 
@@ -515,10 +531,11 @@ func _build_header() -> PanelContainer:
 			htitle_lib.add_theme_font_size_override("font_size", 24)
 		var sub_badge := Label.new()
 		sub_badge.name = "LibraryHeaderSubtitle"
-		sub_badge.text = "完整江湖版 · 蜀山拜师 × 成都杭州双城 × 3D 战棋"
-		sub_badge.add_theme_font_size_override("font_size", 14)
+		sub_badge.text = "完整江湖 · 蜀山×双城×战棋"
+		sub_badge.add_theme_font_size_override("font_size", 13)
 		sub_badge.add_theme_color_override("font_color", Color("#336255"))
 		sub_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		top_row.add_theme_constant_override("separation", 5)
 		top_row.add_child(sub_badge)
 		var eq_hdr_t := ShushanAchievementsDirector.equipped_title_label()
 		if not eq_hdr_t.is_empty():
@@ -547,14 +564,14 @@ func _build_header() -> PanelContainer:
 		if _music_director != null:
 			var m_lib_btn := _make_button(_music_director.music_button_label(), "LibraryMusicToggle", _on_toggle_music, lib_locked)
 			m_lib_btn.focus_mode = Control.FOCUS_ALL
-			m_lib_btn.custom_minimum_size.y = 34
-			m_lib_btn.add_theme_font_size_override("font_size", 14)
+			m_lib_btn.custom_minimum_size.y = 32
+			m_lib_btn.add_theme_font_size_override("font_size", 13)
 			top_row.add_child(m_lib_btn)
 
 		var g_lib_btn := _make_button("新手引导[H]", "OpenHomeGuideHeaderButton", func() -> void: _open_home_guide(0), lib_locked)
 		g_lib_btn.focus_mode = Control.FOCUS_ALL
-		g_lib_btn.custom_minimum_size.y = 34
-		g_lib_btn.add_theme_font_size_override("font_size", 14)
+		g_lib_btn.custom_minimum_size.y = 32
+		g_lib_btn.add_theme_font_size_override("font_size", 13)
 		g_lib_btn.add_theme_stylebox_override("normal", _panel_style(Color("#255849"), Color("#d8b666"), 5, 1, 6))
 		g_lib_btn.add_theme_stylebox_override("hover", _panel_style(Color("#31705d"), Color("#ffe596"), 5, 1, 6))
 		for gcn: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -563,33 +580,33 @@ func _build_header() -> PanelContainer:
 
 		var b_lib_btn := _make_button("剑心配装[K]", "LibraryBuildHeaderButton", func() -> void: _open_build_overlay(true), lib_locked)
 		b_lib_btn.focus_mode = Control.FOCUS_ALL
-		b_lib_btn.custom_minimum_size.y = 34
-		b_lib_btn.add_theme_font_size_override("font_size", 14)
+		b_lib_btn.custom_minimum_size.y = 32
+		b_lib_btn.add_theme_font_size_override("font_size", 13)
 		top_row.add_child(b_lib_btn)
 
 		var c_lib_btn := _make_button("风物志[J]", "OpenCodexHeaderButton", _open_codex_overlay, lib_locked)
 		c_lib_btn.focus_mode = Control.FOCUS_ALL
-		c_lib_btn.custom_minimum_size.y = 34
-		c_lib_btn.add_theme_font_size_override("font_size", 14)
+		c_lib_btn.custom_minimum_size.y = 32
+		c_lib_btn.add_theme_font_size_override("font_size", 13)
 		top_row.add_child(c_lib_btn)
 
 		var cast_lib_btn := _make_button("人物志[P]", "OpenCastDossierButton", func() -> void: _open_cast_dossier_overlay(), lib_locked)
 		cast_lib_btn.focus_mode = Control.FOCUS_ALL
-		cast_lib_btn.custom_minimum_size.y = 34
-		cast_lib_btn.add_theme_font_size_override("font_size", 14)
+		cast_lib_btn.custom_minimum_size.y = 32
+		cast_lib_btn.add_theme_font_size_override("font_size", 13)
 		top_row.add_child(cast_lib_btn)
 
 		var map_lib_btn := _make_button("山河舆图", "OpenSongGrandMapHeaderButton", func() -> void: _open_song_grand_map_overlay(), lib_locked)
 		map_lib_btn.focus_mode = Control.FOCUS_ALL
-		map_lib_btn.custom_minimum_size.y = 34
-		map_lib_btn.add_theme_font_size_override("font_size", 14)
+		map_lib_btn.custom_minimum_size.y = 32
+		map_lib_btn.add_theme_font_size_override("font_size", 13)
 		map_lib_btn.tooltip_text = "展开手绘×写实宋代山河大地图，总览蜀山、成都、三峡与临安并一键启程"
 		top_row.add_child(map_lib_btn)
 
 		var park_lib_btn := _make_button("世纪公园", "OpenCenturyParkHeaderButton", _open_century_park, lib_locked)
 		park_lib_btn.focus_mode = Control.FOCUS_ALL
-		park_lib_btn.custom_minimum_size.y = 34
-		park_lib_btn.add_theme_font_size_override("font_size", 14)
+		park_lib_btn.custom_minimum_size.y = 32
+		park_lib_btn.add_theme_font_size_override("font_size", 13)
 		park_lib_btn.add_theme_stylebox_override("normal", _panel_style(Color("#1f5a47"), Color("#d8b666"), 5, 1, 7))
 		park_lib_btn.add_theme_stylebox_override("hover", _panel_style(Color("#277059"), Color("#ffe596"), 5, 1, 7))
 		for pcn: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -598,27 +615,27 @@ func _build_header() -> PanelContainer:
 
 		var s_lib_btn := _make_button("存档簿[F5]", "OpenSaveBookHeaderButton", _open_save_overlay, lib_locked)
 		s_lib_btn.focus_mode = Control.FOCUS_ALL
-		s_lib_btn.custom_minimum_size.y = 34
-		s_lib_btn.add_theme_font_size_override("font_size", 14)
+		s_lib_btn.custom_minimum_size.y = 32
+		s_lib_btn.add_theme_font_size_override("font_size", 13)
 		top_row.add_child(s_lib_btn)
 
 		var ach_lib_btn := _make_button("功业碑", "OpenAchievementsHeaderButton", _open_achievements_overlay, lib_locked)
 		ach_lib_btn.focus_mode = Control.FOCUS_ALL
-		ach_lib_btn.custom_minimum_size.y = 34
-		ach_lib_btn.add_theme_font_size_override("font_size", 14)
+		ach_lib_btn.custom_minimum_size.y = 32
+		ach_lib_btn.add_theme_font_size_override("font_size", 13)
 		top_row.add_child(ach_lib_btn)
 
 		var set_lib_btn := _make_button("设置", "OpenSettingsHeaderButton", _open_settings_overlay, lib_locked)
 		set_lib_btn.focus_mode = Control.FOCUS_ALL
-		set_lib_btn.custom_minimum_size.y = 34
-		set_lib_btn.add_theme_font_size_override("font_size", 14)
+		set_lib_btn.custom_minimum_size.y = 32
+		set_lib_btn.add_theme_font_size_override("font_size", 13)
 		top_row.add_child(set_lib_btn)
 
 		if _catalog.size() > 1:
 			var cat_btn := _make_button("旧版篇章", "LibraryCatalogHeaderButton", _open_chapter_catalog.bind(true), lib_locked)
 			cat_btn.focus_mode = Control.FOCUS_ALL
-			cat_btn.custom_minimum_size.y = 34
-			cat_btn.add_theme_font_size_override("font_size", 14)
+			cat_btn.custom_minimum_size.y = 32
+			cat_btn.add_theme_font_size_override("font_size", 13)
 			top_row.add_child(cat_btn)
 		return header
 
@@ -1859,6 +1876,29 @@ func _play_ink_transition(title_text: String = "", fast_exit: bool = false) -> v
 	)
 
 
+func _play_battle_entry_transition(view: Control, board: RefCounted) -> void:
+	if not is_instance_valid(view) or not is_inside_tree():
+		return
+	if not is_instance_valid(_battle_entry_overlay):
+		_battle_entry_overlay = BattleEntryTransition.new()
+		_battle_entry_overlay.name = "BattleEntryTransitionOverlay"
+		if _theme_resource != null:
+			_battle_entry_overlay.theme = _theme_resource
+		add_child(_battle_entry_overlay)
+	elif _theme_resource != null and _battle_entry_overlay.theme == null:
+		_battle_entry_overlay.theme = _theme_resource
+	_raise_active_overlays()
+	var spec: Dictionary = BattleEntryTransition.build_entry_spec(view, board)
+	_battle_entry_overlay.call("present_battle_entry", spec)
+	call_deferred("_refresh_battle_entry_title", view)
+
+
+func _refresh_battle_entry_title(view: Control) -> void:
+	if is_instance_valid(_battle_entry_overlay) and is_instance_valid(view) and _formation == view:
+		if _battle_entry_overlay.has_method("refresh_title_if_set"):
+			_battle_entry_overlay.call("refresh_title_if_set", view)
+
+
 func _open_hd2d_showcase_demo() -> void:
 	if _view_mode != "library" or _show_all_chapters or is_instance_valid(_formation) or _input_busy or not _confirmation.is_empty():
 		return
@@ -2378,6 +2418,8 @@ func _build_battle_settings_drawer(view: Control, header: Node, leave_btn: Butto
 
 
 func _close_formation() -> void:
+	if is_instance_valid(_battle_entry_overlay) and _battle_entry_overlay.has_method("dismiss_immediately"):
+		_battle_entry_overlay.call("dismiss_immediately")
 	super._close_formation()
 	if is_instance_valid(_active_city_host):
 		if is_instance_valid(_screen):
@@ -2421,7 +2463,6 @@ func _open_wentian_boss_view(board: WoodenSession.WoodenFormation, formal: bool)
 		view._title_label.text = "问天剑坛 · 守坛剑灵试炼"
 	_sync_music_suite()
 	_fade_in_control(view, 0.22)
-	_play_ink_transition("问天剑坛 · 守坛试炼")
 
 
 func _open_courtyard_human_view(board: WoodenSession.WoodenFormation, formal: bool, start_showcase := false) -> void:
@@ -2443,7 +2484,6 @@ func _open_courtyard_human_view(board: WoodenSession.WoodenFormation, formal: bo
 	add_child(view)
 	_decorate_courtyard_human_view(view, board, start_showcase)
 	_fade_in_control(view, 0.22)
-	_play_ink_transition(str(board.title) if not str(board.title).is_empty() else "松院试锋 · 入阵")
 
 
 func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.WoodenFormation, start_showcase := false) -> void:
@@ -2982,6 +3022,9 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 			view._court_line.hide()
 		stage.call_deferred("set_auto_showcase", true)
 
+	if not start_showcase and view.name != "ScenicBattleStageView":
+		_play_battle_entry_transition(view, board)
+
 
 func _on_wentian_boss_closed(view: WoodenView, board: WoodenSession.WoodenFormation) -> void:
 	if _formation != view:
@@ -3201,6 +3244,14 @@ func _on_ch2_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 					c_flags["companion_hongying"] = true
 			if _store != null and bool(_session.call("can_save")):
 				_store.call("save_session", _session)
+		if stop_id == "ch2_hangzhou_chuxi_duet":
+			WestLakeTenViewsDirector.record_main_act_battle("hz_main_2")
+		elif stop_id == "ch2_hangzhou_pavilion":
+			WestLakeTenViewsDirector.record_main_act_battle("hz_main_4")
+		elif stop_id == "ch2_chengdu_hongying_duet":
+			ChengduBashuViewsDirector.record_main_act_battle("cd_main_2")
+		elif stop_id == "ch2_chengdu_arena":
+			ChengduBashuViewsDirector.record_main_act_battle("cd_main_4")
 		if stop_id == "ch2_tianheng_summit":
 			var sb_f := Chapter1BuildSystem.get_sandbox_flags() as Dictionary
 			sb_f["ch2_tianheng_summit_won"] = true
@@ -3210,6 +3261,8 @@ func _on_ch2_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 	if is_instance_valid(_active_city_host):
 		_active_city_host.show()
 		_sync_city_journey_banner()
+		_sync_hangzhou_quest_ui()
+		_sync_chengdu_quest_ui()
 	if is_instance_valid(_ch2_overlay):
 		_ch2_overlay.show()
 		var st := _snapshot() if not free_p else {}
@@ -3222,6 +3275,18 @@ func _on_ch2_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 	_render()
 	_raise_active_overlays()
 	_sync_music_suite()
+	var pending_post := _pending_hangzhou_post_story_id
+	_pending_hangzhou_post_story_id = ""
+	if won and not pending_post.is_empty():
+		_open_story_theatre(pending_post, func() -> void:
+			_sync_hangzhou_quest_ui()
+		)
+	var pending_cd_post := _pending_chengdu_post_story_id
+	_pending_chengdu_post_story_id = ""
+	if won and not pending_cd_post.is_empty():
+		_open_story_theatre(pending_cd_post, func() -> void:
+			_sync_chengdu_quest_ui()
+		)
 	var ch1_after := _session as Chapter1Session
 	if won and stop_id == "ch2_tianheng_summit":
 		if ch1_after != null and not free_p and ch1_after.is_journey_mode():
@@ -4402,6 +4467,12 @@ func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) ->
 	if _view_mode == "game" and _session != null:
 		var snap := _snapshot()
 		st_flags = (snap.get("flags", {}) as Dictionary).duplicate()
+	if not _pending_westlake_backdrop.is_empty():
+		st_flags["_westlake_backdrop_override"] = _pending_westlake_backdrop
+		_pending_westlake_backdrop = ""
+	if not _pending_bashu_backdrop.is_empty():
+		st_flags["_bashu_backdrop_override"] = _pending_bashu_backdrop
+		_pending_bashu_backdrop = ""
 	ov.open_scene(scene_id, _theme_resource, st_flags)
 	_raise_active_overlays()
 	_sync_music_suite()
@@ -4448,6 +4519,19 @@ func _close_home_guide() -> void:
 
 func _on_story_theatre_completed(scene_id: String, choice_idx: int, on_done_cb: Callable) -> void:
 	_close_story_theatre()
+	_viewed_theatre_ids[scene_id] = true
+	for act_hz: Dictionary in WestLakeTenViewsDirector.HANGZHOU_MAIN_ACTS:
+		if str(act_hz.get("story_scene_id", "")) == scene_id or str(act_hz.get("post_story_id", "")) == scene_id:
+			WestLakeTenViewsDirector.record_main_act_story(str(act_hz.get("id", "")))
+	for sq_hz: Dictionary in WestLakeTenViewsDirector.HANGZHOU_SIDE_QUESTS:
+		if str(sq_hz.get("story_id", "")) == scene_id:
+			WestLakeTenViewsDirector.record_side_done(str(sq_hz.get("id", "")))
+	for act_cd: Dictionary in ChengduBashuViewsDirector.CHENGDU_MAIN_ACTS:
+		if str(act_cd.get("story_scene_id", "")) == scene_id or str(act_cd.get("post_story_id", "")) == scene_id:
+			ChengduBashuViewsDirector.record_main_act_story(str(act_cd.get("id", "")))
+	for sq_cd: Dictionary in ChengduBashuViewsDirector.CHENGDU_SIDE_QUESTS:
+		if str(sq_cd.get("story_id", "")) == scene_id:
+			ChengduBashuViewsDirector.record_side_done(str(sq_cd.get("id", "")))
 	var ch1 := _session as Chapter1Session
 	if ch1 != null:
 		var res := Chapter1FullJourneyDirector.apply_story_choice(scene_id, choice_idx, ch1.state)
@@ -4456,6 +4540,8 @@ func _on_story_theatre_completed(scene_id: String, choice_idx: int, on_done_cb: 
 		_set_status(str(res.get("message", "")), not bool(res.get("ok", false)))
 	_render()
 	_sync_city_journey_banner()
+	_sync_hangzhou_quest_ui()
+	_sync_chengdu_quest_ui()
 	if on_done_cb.is_valid():
 		on_done_cb.call()
 
@@ -4493,6 +4579,9 @@ func _apply_compact_landscape_scale() -> void:
 	if compact:
 		var aspect_w := int(round(float(COMPACT_LANDSCAPE_SIZE.y) * css.x / maxf(css.y, 1.0)))
 		want_size = Vector2i(maxi(COMPACT_LANDSCAPE_SIZE.x, aspect_w), COMPACT_LANDSCAPE_SIZE.y)
+	elif css.y >= 560.0 and css.x > css.y * 1.62:
+		var wide_w := clampi(int(round(float(DESKTOP_DESIGN_SIZE.y) * css.x / maxf(css.y, 1.0))), DESKTOP_DESIGN_SIZE.x, 1760)
+		want_size = Vector2i(wide_w, DESKTOP_DESIGN_SIZE.y)
 	var want_aspect := Window.CONTENT_SCALE_ASPECT_KEEP
 	if win.content_scale_size != want_size:
 		win.content_scale_size = want_size
@@ -5054,6 +5143,7 @@ func _build_game_view() -> Control:
 			"open_shushan_shop": func() -> void: _open_shop_overlay("shushan_market"),
 			"open_fair_shop": func() -> void: _open_shop_overlay("shushan_fair"),
 			"open_city": func(city_id: String) -> void: _open_city_host(city_id, true),
+			"open_city_chronicle": func(city_id: String, tab: String = "main") -> void: _open_city_with_chronicle(city_id, true, tab),
 			"toggle_slow_roam": func() -> void:
 				if _session != null:
 					var st_sr: Dictionary = _session.get("state") as Dictionary
@@ -5720,6 +5810,8 @@ func _on_month_event_resolved(res: Dictionary) -> void:
 			_open_shop_overlay(farg if not farg.is_empty() else "shushan_market")
 		"open_city":
 			_open_city_host(farg if not farg.is_empty() else "chengdu", true)
+		"open_city_chronicle":
+			_open_city_with_chronicle(farg if not farg.is_empty() else "chengdu", true, "main")
 		"open_wentian":
 			var ch1_w := _session as Chapter1Session
 			if ch1_w != null:
@@ -5826,6 +5918,22 @@ func _open_stroll_encounter(preferred_comp := "", force_free := false, scene_id 
 		if not is_free and _store != null and _session != null and bool(_session.call("can_save")):
 			_store.call("save_session", _session)
 		_set_status(str(res.get("message", "")), not bool(res.get("ok", false)))
+		var sum_check := _hangzhou_quest_summary()
+		for sq_hz: Dictionary in WestLakeTenViewsDirector.HANGZHOU_SIDE_QUESTS:
+			if str(sq_hz.get("enc_id", "")) == eid:
+				var sq_id := str(sq_hz.get("id", ""))
+				var sq_st: Dictionary = (sum_check.get("side_quests", {}) as Dictionary).get(sq_id, {})
+				if bool(sq_st.get("done", false)) or (bool(res.get("ok", false)) and str(sq_hz.get("flag", "")) == ""):
+					WestLakeTenViewsDirector.record_side_done(sq_id)
+		_sync_hangzhou_quest_ui()
+		var sum_cd := _chengdu_quest_summary()
+		for sq_cd: Dictionary in ChengduBashuViewsDirector.CHENGDU_SIDE_QUESTS:
+			if str(sq_cd.get("enc_id", "")) == eid:
+				var sq_id_cd := str(sq_cd.get("id", ""))
+				var sq_st_cd: Dictionary = (sum_cd.get("side_quests", {}) as Dictionary).get(sq_id_cd, {})
+				if bool(sq_st_cd.get("done", false)) or (bool(res.get("ok", false)) and str(sq_cd.get("flag", "")) == ""):
+					ChengduBashuViewsDirector.record_side_done(sq_id_cd)
+		_sync_chengdu_quest_ui()
 		if not is_free:
 			_sync_and_announce_martial_unlocks()
 		if not is_instance_valid(_active_city_host):
@@ -6249,7 +6357,6 @@ func _launch_song_map_scenic_battle(landmark_id: String, battle_title: String, c
 		view._title_label.text = battle_title
 	_sync_music_suite()
 	_fade_in_control(view, 0.22)
-	_play_ink_transition(battle_title)
 	call_deferred("_auto_start_puzzle_manual_mode", view)
 
 
@@ -6284,6 +6391,9 @@ func _on_song_map_scenic_battle_closed(view: WoodenView, board: WoodenSession.Wo
 
 func _on_song_map_travel_requested(action_id: String) -> void:
 	_close_song_grand_map_overlay()
+	_open_westlake_overlay_after_city_load = (action_id == "open_westlake_ten_views")
+	_open_chengdu_overlay_after_city_load = (action_id == "open_chengdu_chronicle")
+	_open_city_overlay_tab_after_load = "views"
 	var in_campaign := (_session != null and _view_mode == "game")
 	match action_id:
 		"enter_shushan", "start_year":
@@ -6309,6 +6419,22 @@ func _on_song_map_travel_requested(action_id: String) -> void:
 			_song_map_return_landmark = "hangzhou"
 			if not is_instance_valid(_active_city_host):
 				_open_city_host("hangzhou", in_campaign)
+		"open_westlake_ten_views":
+			_prepare_for_song_map_travel("hangzhou")
+			_song_map_return_landmark = "hangzhou"
+			if is_instance_valid(_active_city_host) and _active_city_id == "hangzhou":
+				_open_westlake_ten_views_overlay()
+			else:
+				_open_westlake_overlay_after_city_load = true
+				_open_city_host("hangzhou", in_campaign)
+		"open_chengdu_chronicle":
+			_prepare_for_song_map_travel("chengdu")
+			_song_map_return_landmark = "chengdu"
+			if is_instance_valid(_active_city_host) and _active_city_id == "chengdu":
+				_open_chengdu_chronicle_overlay()
+			else:
+				_open_chengdu_overlay_after_city_load = true
+				_open_city_host("chengdu", in_campaign)
 		"battle_chengdu":
 			_prepare_for_song_map_travel("")
 			_song_map_return_landmark = "chengdu"
@@ -6471,6 +6597,28 @@ func _mount_loaded_city_host(city_id: String, from_campaign: bool) -> void:
 					host.call("_refresh_night_ensemble_prompt")
 			)
 		)
+	if host.has_signal("open_westlake_ten_views_requested"):
+		host.connect("open_westlake_ten_views_requested", _open_westlake_ten_views_overlay)
+	if host.has_signal("open_hangzhou_quests_requested"):
+		host.connect("open_hangzhou_quests_requested", _open_westlake_ten_views_overlay)
+	if host.has_signal("hangzhou_main_act_requested"):
+		host.connect("hangzhou_main_act_requested", func(aid: String) -> void:
+			_run_hangzhou_main_act(aid, false)
+		)
+	if host.has_signal("westlake_story_requested"):
+		host.connect("westlake_story_requested", _open_westlake_view_story)
+	if host.has_signal("westlake_battle_requested"):
+		host.connect("westlake_battle_requested", _launch_westlake_view_battle)
+	if host.has_signal("open_chengdu_quests_requested"):
+		host.connect("open_chengdu_quests_requested", _open_chengdu_chronicle_overlay)
+	if host.has_signal("chengdu_main_act_requested"):
+		host.connect("chengdu_main_act_requested", func(aid: String) -> void:
+			_run_chengdu_main_act(aid, false)
+		)
+	if host.has_signal("bashu_story_requested"):
+		host.connect("bashu_story_requested", _open_bashu_view_story)
+	if host.has_signal("bashu_battle_requested"):
+		host.connect("bashu_battle_requested", _launch_bashu_view_battle)
 	_active_city_host = host
 	if is_instance_valid(_screen):
 		_screen.hide()
@@ -6480,8 +6628,20 @@ func _mount_loaded_city_host(city_id: String, from_campaign: bool) -> void:
 	_install_city_companion_follower(host, city_id, from_campaign)
 	_mount_city_companion_banner(host, city_id, from_campaign)
 	_sync_city_journey_banner()
+	_sync_hangzhou_quest_ui()
+	_sync_chengdu_quest_ui()
 	_sync_music_suite()
 	_play_ink_transition("锦官行旅 · 成都城" if city_id == "chengdu" else "临安行旅 · 杭州城")
+	if city_id == "hangzhou" and _open_westlake_overlay_after_city_load:
+		_open_westlake_overlay_after_city_load = false
+		var open_tab_hz := _open_city_overlay_tab_after_load
+		_open_city_overlay_tab_after_load = "views"
+		call_deferred("_open_westlake_ten_views_overlay", open_tab_hz)
+	elif city_id == "chengdu" and _open_chengdu_overlay_after_city_load:
+		_open_chengdu_overlay_after_city_load = false
+		var open_tab_cd := _open_city_overlay_tab_after_load
+		_open_city_overlay_tab_after_load = "views"
+		call_deferred("_open_chengdu_chronicle_overlay", open_tab_cd)
 
 
 ## Hangzhou → Lin Chuxi, Chengdu → Zhu Hongying stroll beside Jiang with the shared 6-frame sheet
@@ -6593,6 +6753,7 @@ func _on_city_host_exit_requested(summary: Dictionary, city_id: String) -> void:
 
 
 func _close_city_host(city_id: String = "", summary: Dictionary = {}) -> void:
+	_close_westlake_ten_views_overlay()
 	if is_instance_valid(_active_city_host):
 		_active_city_host.hide()
 		_active_city_host.queue_free()
@@ -6670,7 +6831,6 @@ func _open_shushan_spar_battle(spar_id: String, force_free := false) -> void:
 		view._title_label.text = spar_title
 	_sync_music_suite()
 	_fade_in_control(view, 0.22)
-	_play_ink_transition(str(spec.get("title", "蜀山切磋")))
 
 
 func _on_shushan_spar_closed(view: WoodenView, board: WoodenSession.WoodenFormation, spar_id: String, is_free: bool) -> void:
@@ -6790,7 +6950,6 @@ func _open_city_battle_trial(city_id: String) -> void:
 		stg.call("set_courtyard_weather", "night_rain" if city_id == "chengdu" else "sunset_glow")
 	_sync_music_suite()
 	_fade_in_control(view, 0.22)
-	_play_ink_transition(city_title)
 
 
 func _on_city_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormation, city_id: String) -> void:
@@ -6810,12 +6969,497 @@ func _on_city_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormati
 			else:
 				sb["hangzhou_trial_won"] = true
 			_reward_battle_win(true, 60)
+		if city_id == "hangzhou":
+			WestLakeTenViewsDirector.record_main_act_battle("hz_main_1")
+		elif city_id == "chengdu":
+			ChengduBashuViewsDirector.record_main_act_battle("cd_main_1")
 	_close_formation()
 	_sync_city_journey_banner()
+	_sync_hangzhou_quest_ui()
+	_sync_chengdu_quest_ui()
 	if not _song_map_return_landmark.is_empty() and not is_instance_valid(_active_city_host):
 		var ret_duel_lm := _song_map_return_landmark
 		_song_map_return_landmark = ""
 		call_deferred("_open_song_grand_map_overlay", ret_duel_lm)
+
+
+func _hangzhou_quest_summary() -> Dictionary:
+	var is_free := (not _city_from_campaign) or (_session == null)
+	var flags: Dictionary = Chapter1BuildSystem.get_sandbox_flags().duplicate()
+	if not is_free and _session is Chapter1Session:
+		var st_c: Dictionary = (_session as Chapter1Session).state
+		var sf: Dictionary = st_c.get("flags", {}) if st_c.get("flags") is Dictionary else {}
+		for k: Variant in sf.keys():
+			if bool(sf[k]):
+				flags[str(k)] = true
+	return WestLakeTenViewsDirector.hangzhou_quest_summary(flags, Chapter2Director.load_progress(), _viewed_theatre_ids, {})
+
+
+func _sync_hangzhou_quest_ui() -> void:
+	if is_instance_valid(_active_city_host) and _active_city_id == "hangzhou" and _active_city_host.has_method("set_hangzhou_quest_summary"):
+		_active_city_host.call("set_hangzhou_quest_summary", _hangzhou_quest_summary())
+
+
+func _open_westlake_ten_views_overlay(initial_tab: String = "views") -> void:
+	if is_instance_valid(_formation):
+		return
+	if is_instance_valid(_westlake_ten_views_overlay):
+		_close_westlake_ten_views_overlay()
+		return
+	_westlake_ten_views_overlay = WestLakeTenViewsOverlay.new()
+	add_child(_westlake_ten_views_overlay)
+	var can_visit := is_instance_valid(_active_city_host) and _active_city_id == "hangzhou"
+	_westlake_ten_views_overlay.present(_hangzhou_quest_summary(), _theme_resource, can_visit, initial_tab)
+	_westlake_ten_views_overlay.closed.connect(_close_westlake_ten_views_overlay)
+	_westlake_ten_views_overlay.visit_requested.connect(func(vid: String) -> void:
+		_close_westlake_ten_views_overlay()
+		if is_instance_valid(_active_city_host) and _active_city_host.has_method("visit_westlake_view"):
+			_active_city_host.call("visit_westlake_view", vid)
+	)
+	_westlake_ten_views_overlay.story_requested.connect(func(vid: String) -> void:
+		_open_westlake_view_story(vid, "")
+	)
+	_westlake_ten_views_overlay.battle_requested.connect(func(vid: String) -> void:
+		_launch_westlake_view_battle(vid)
+	)
+	_westlake_ten_views_overlay.main_act_story_requested.connect(func(aid: String) -> void:
+		_run_hangzhou_main_act(aid, false)
+	)
+	_westlake_ten_views_overlay.main_act_battle_requested.connect(func(aid: String) -> void:
+		_run_hangzhou_main_act(aid, true)
+	)
+	_westlake_ten_views_overlay.side_encounter_requested.connect(func(sq_id: String, enc_id: String, scene_id: String, comp_id: String) -> void:
+		_run_hangzhou_side_encounter(sq_id, enc_id, scene_id, comp_id)
+	)
+	_westlake_ten_views_overlay.side_story_requested.connect(func(sq_id: String, story_id: String) -> void:
+		_run_hangzhou_side_story(sq_id, story_id)
+	)
+	_raise_active_overlays()
+
+
+func _run_hangzhou_main_act(act_id: String, battle_only := false) -> void:
+	var act := WestLakeTenViewsDirector.main_act_by_id(act_id)
+	if act.is_empty():
+		return
+	_close_westlake_ten_views_overlay()
+	var b_kind := str(act.get("battle_kind", "story_only"))
+	var launch_battle := func() -> void:
+		_ch2_from_campaign = _city_from_campaign and (_session != null)
+		if b_kind == "city_hangzhou":
+			_open_city_battle_trial("hangzhou")
+		elif b_kind == "ch2_stop":
+			_pending_hangzhou_post_story_id = str(act.get("post_story_id", ""))
+			_launch_ch2_battle(str(act.get("ch2_stop_id", "")), "")
+		elif b_kind == "westlake_view":
+			_launch_westlake_view_battle(str(act.get("view_id", "")))
+	if battle_only and b_kind != "story_only":
+		launch_battle.call()
+		return
+	var story_id := str(act.get("story_scene_id", ""))
+	if story_id.is_empty():
+		launch_battle.call()
+		return
+	if b_kind == "westlake_view":
+		_open_westlake_view_story(str(act.get("view_id", "")), "")
+		return
+	_open_story_theatre(story_id, func() -> void:
+		WestLakeTenViewsDirector.record_main_act_story(act_id)
+		if b_kind == "story_only":
+			WestLakeTenViewsDirector.record_main_act_battle(act_id)
+			var is_free := (not _city_from_campaign) or (_session == null)
+			var st_m: Dictionary = {} if is_free or _session == null else (_session.get("state") as Dictionary)
+			Chapter1BuildSystem.add_stat(st_m, "silver", 120, is_free or st_m.is_empty())
+			Chapter1BuildSystem.add_stat(st_m, "reputation", 30, is_free or st_m.is_empty())
+			_set_status("★ 杭州城五幕主线终章「%s」圆满！获赏 120 钱文、声望 +30！" % str(act.get("title", "")), false)
+			_sync_hangzhou_quest_ui()
+		else:
+			launch_battle.call()
+	)
+
+
+func _run_hangzhou_side_encounter(sq_id: String, enc_id: String, scene_id: String, comp_id: String) -> void:
+	_close_westlake_ten_views_overlay()
+	var is_free := (not _city_from_campaign) or (_session == null)
+	_open_stroll_encounter(comp_id, is_free, scene_id, enc_id)
+	var _unused := sq_id
+
+
+func _run_hangzhou_side_story(sq_id: String, story_id: String) -> void:
+	_close_westlake_ten_views_overlay()
+	_open_story_theatre(story_id, func() -> void:
+		WestLakeTenViewsDirector.record_side_done(sq_id)
+		var is_free := (not _city_from_campaign) or (_session == null)
+		var st_s: Dictionary = {} if is_free or _session == null else (_session.get("state") as Dictionary)
+		Chapter1BuildSystem.add_stat(st_s, "mood", 8, is_free or st_s.is_empty())
+		Chapter1BuildSystem.add_stat(st_s, "silver", 30, is_free or st_s.is_empty())
+		_set_status("★ 完成杭州支线「%s」：心境 +8、赏银 +30！" % str(WestLakeTenViewsDirector.side_quest_by_id(sq_id).get("title", "")), false)
+		_sync_hangzhou_quest_ui()
+	)
+
+
+func _close_westlake_ten_views_overlay() -> void:
+	if is_instance_valid(_westlake_ten_views_overlay):
+		_westlake_ten_views_overlay.queue_free()
+		_westlake_ten_views_overlay = null
+
+
+func _open_westlake_view_story(view_id: String, backdrop_path: String = "") -> void:
+	var item := WestLakeTenViewsDirector.view_by_id(view_id)
+	if item.is_empty():
+		return
+	_close_westlake_ten_views_overlay()
+	var bd := backdrop_path.strip_edges()
+	if bd.is_empty() and is_instance_valid(_active_city_host) and _active_city_host.has_method("resolve_scene_backdrop"):
+		bd = str(_active_city_host.call("resolve_scene_backdrop", str(item.get("scene_id", ""))))
+	_pending_westlake_backdrop = bd
+	var story_sid := str(item.get("story_scene_id", ""))
+	_open_story_theatre(story_sid, func() -> void:
+		var rec := WestLakeTenViewsDirector.record_story_done(view_id)
+		var is_free := (not _city_from_campaign) or (_session == null)
+		var st_reward: Dictionary = {} if is_free or _session == null else (_session.get("state") as Dictionary)
+		var flags_r: Dictionary = Chapter1BuildSystem.get_sandbox_flags() if is_free or st_reward.is_empty() else (st_reward.get("flags", {}) as Dictionary)
+		if bool(rec.get("first_time", false)):
+			var comp := str(item.get("companion_id", "chuxi"))
+			Chapter1BuildSystem.add_stat(st_reward, Chapter1BuildSystem.companion_affinity_key(comp), 5, is_free or st_reward.is_empty())
+			Chapter1BuildSystem.add_stat(st_reward, "silver", 25, is_free or st_reward.is_empty())
+			var msg := "★ 阅览西湖十景「%s」剧情，获赏 25 钱文、%s情义 +5！" % [str(item.get("name", "")), str(item.get("companion_name", "林楚汐"))]
+			if bool(rec.get("grand_unlocked", false)):
+				Chapter1BuildSystem.add_stat(st_reward, "silver", 300, is_free or st_reward.is_empty())
+				msg = "★ 遍游西湖十景、阅战皆全！解锁称号「十景听雨客」与 300 钱文赏银！"
+			elif not is_free and _store != null and _session != null and bool(_session.call("can_save")):
+				_store.call("save_session", _session)
+			_set_status(msg, false)
+		if is_instance_valid(_active_city_host) and _active_city_host.has_method("_render"):
+			_active_city_host.call("_render")
+		var _unused := flags_r
+		_launch_westlake_view_battle(view_id)
+	)
+
+
+func _launch_westlake_view_battle(view_id: String) -> void:
+	if is_instance_valid(_formation):
+		return
+	var item := WestLakeTenViewsDirector.view_by_id(view_id)
+	if item.is_empty():
+		return
+	_close_westlake_ten_views_overlay()
+	var pack := _current_pack() if (_city_from_campaign and _session != null) else _featured_pack()
+	if pack.is_empty():
+		return
+	var is_free := (not _city_from_campaign) or (_session == null)
+	var st := _snapshot() if (not is_free and _session != null) else {}
+	var board := WestLakeTenViewsDirector.make_battle_board(pack, view_id, st, is_free)
+	if board == null:
+		_set_status("无法开启西湖十景试剑战局。", true)
+		return
+	var scenic_id := str(item.get("stage_id", "stage_hangzhou_westlake"))
+	var battle_title := str(item.get("battle_title", str(item.get("name", "")) + " · 西湖试剑"))
+	_last_battle_launch = {"kind": "westlake_view", "view_id": view_id, "is_free": is_free}
+	_human_duel_formal = not is_free
+	var view := WoodenView.new()
+	view.name = "WestLakeTenViewsBattle_" + view_id
+	_configure_wooden_view(view)
+	_configure_formation_presentation(view)
+	_apply_scenic_stage_to_view(view, scenic_id)
+	view.courtyard_hour = str(item.get("hour", "辰时"))
+	view.setup(board)
+	view.closed.connect(_on_westlake_view_battle_closed.bind(view, board, view_id))
+	_formation = view
+	if is_instance_valid(_active_city_host):
+		_active_city_host.hide()
+	if is_instance_valid(_screen):
+		_screen.hide()
+	add_child(view)
+	view.set_meta("battle_title_prefix", battle_title)
+	view.set_meta("scenic_stage_id", scenic_id)
+	view.set_meta("music_suite", str(item.get("music_suite", "hangzhou_westlake_rain")))
+	if view._title_label != null:
+		view._title_label.text = battle_title
+	var stg := view._field as CourtyardHumanStage
+	if stg != null and stg.has_method("set_courtyard_weather"):
+		stg.call("set_courtyard_weather", str(item.get("weather", "sunset_glow")))
+	_decorate_courtyard_human_view(view, board, false)
+	_sync_music_suite()
+	_fade_in_control(view, 0.22)
+	call_deferred("_auto_start_puzzle_manual_mode", view)
+
+
+func _on_westlake_view_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormation, view_id: String) -> void:
+	if _formation != view:
+		return
+	var is_free := (not _city_from_campaign) or (_session == null)
+	if str(board.outcome) in ["胜", "victory"]:
+		var item := WestLakeTenViewsDirector.view_by_id(view_id)
+		var rec := WestLakeTenViewsDirector.record_battle_win(view_id)
+		var st_win: Dictionary = {} if is_free or _session == null else (_session.get("state") as Dictionary)
+		var sum_w := rec.get("summary", {}) as Dictionary
+		if bool(rec.get("first_time", false)):
+			_reward_battle_win(is_free, 60)
+			Chapter1BuildSystem.add_stat(st_win, "sword", 2, is_free or st_win.is_empty())
+			var msg := "★ 首破西湖十景「%s」试剑（%d/10），获赏 60 钱文、剑术 +2！" % [str(item.get("name", "")), int(sum_w.get("battles_done", 0))]
+			if bool(rec.get("grand_unlocked", false)):
+				Chapter1BuildSystem.add_stat(st_win, "silver", 300, is_free or st_win.is_empty())
+				msg = "★ 遍游西湖十景、阅战皆全！解锁称号「十景听雨客」与 300 钱文赏银！"
+			_set_status(msg, false)
+		else:
+			_reward_battle_win(is_free, 20)
+			_set_status("再胜西湖十景「%s」试剑（20 钱文）！" % str(item.get("name", "")), false)
+		if not is_free and _store != null and _session != null and bool(_session.call("can_save")):
+			_store.call("save_session", _session)
+		if view_id == "three_pools":
+			WestLakeTenViewsDirector.record_main_act_battle("hz_main_3")
+	_close_formation()
+	if is_instance_valid(_active_city_host):
+		_active_city_host.show()
+		if _active_city_host.has_method("_render"):
+			_active_city_host.call("_render")
+	_sync_hangzhou_quest_ui()
+
+
+func _chengdu_quest_summary() -> Dictionary:
+	var is_free := (not _city_from_campaign) or (_session == null)
+	var flags: Dictionary = Chapter1BuildSystem.get_sandbox_flags().duplicate()
+	if not is_free and _session is Chapter1Session:
+		var st_c: Dictionary = (_session as Chapter1Session).state
+		var sf: Dictionary = st_c.get("flags", {}) if st_c.get("flags") is Dictionary else {}
+		for k: Variant in sf.keys():
+			if bool(sf[k]):
+				flags[str(k)] = true
+	return ChengduBashuViewsDirector.chengdu_quest_summary(flags, Chapter2Director.load_progress(), _viewed_theatre_ids, {})
+
+
+func _sync_chengdu_quest_ui() -> void:
+	if is_instance_valid(_active_city_host) and _active_city_id == "chengdu" and _active_city_host.has_method("set_chengdu_quest_summary"):
+		_active_city_host.call("set_chengdu_quest_summary", _chengdu_quest_summary())
+
+
+func _open_city_with_chronicle(city_id: String, from_campaign: bool, initial_tab: String = "main") -> void:
+	var target := "hangzhou" if city_id == "hangzhou" else "chengdu"
+	if target == "hangzhou":
+		if is_instance_valid(_active_city_host) and _active_city_id == "hangzhou":
+			_open_westlake_ten_views_overlay(initial_tab)
+		else:
+			_open_westlake_overlay_after_city_load = true
+			_open_city_overlay_tab_after_load = initial_tab
+			_open_city_host("hangzhou", from_campaign)
+	else:
+		if is_instance_valid(_active_city_host) and _active_city_id == "chengdu":
+			_open_chengdu_chronicle_overlay(initial_tab)
+		else:
+			_open_chengdu_overlay_after_city_load = true
+			_open_city_overlay_tab_after_load = initial_tab
+			_open_city_host("chengdu", from_campaign)
+
+
+func _open_chengdu_chronicle_overlay(initial_tab: String = "views") -> void:
+	if is_instance_valid(_formation):
+		return
+	if is_instance_valid(_chengdu_chronicle_overlay):
+		_close_chengdu_chronicle_overlay()
+		return
+	_chengdu_chronicle_overlay = ChengduChronicleOverlay.new()
+	add_child(_chengdu_chronicle_overlay)
+	var can_visit := is_instance_valid(_active_city_host) and _active_city_id == "chengdu"
+	_chengdu_chronicle_overlay.present(_chengdu_quest_summary(), _theme_resource, can_visit, initial_tab)
+	_chengdu_chronicle_overlay.closed.connect(_close_chengdu_chronicle_overlay)
+	_chengdu_chronicle_overlay.visit_requested.connect(func(vid: String) -> void:
+		_close_chengdu_chronicle_overlay()
+		if is_instance_valid(_active_city_host) and _active_city_host.has_method("visit_bashu_view"):
+			_active_city_host.call("visit_bashu_view", vid)
+	)
+	_chengdu_chronicle_overlay.story_requested.connect(func(vid: String) -> void:
+		_open_bashu_view_story(vid, "")
+	)
+	_chengdu_chronicle_overlay.battle_requested.connect(func(vid: String) -> void:
+		_launch_bashu_view_battle(vid)
+	)
+	_chengdu_chronicle_overlay.main_act_story_requested.connect(func(aid: String) -> void:
+		_run_chengdu_main_act(aid, false)
+	)
+	_chengdu_chronicle_overlay.main_act_battle_requested.connect(func(aid: String) -> void:
+		_run_chengdu_main_act(aid, true)
+	)
+	_chengdu_chronicle_overlay.side_encounter_requested.connect(func(sq_id: String, enc_id: String, scene_id: String, comp_id: String) -> void:
+		_run_chengdu_side_encounter(sq_id, enc_id, scene_id, comp_id)
+	)
+	_chengdu_chronicle_overlay.side_story_requested.connect(func(sq_id: String, story_id: String) -> void:
+		_run_chengdu_side_story(sq_id, story_id)
+	)
+	_raise_active_overlays()
+
+
+func _close_chengdu_chronicle_overlay() -> void:
+	if is_instance_valid(_chengdu_chronicle_overlay):
+		_chengdu_chronicle_overlay.queue_free()
+		_chengdu_chronicle_overlay = null
+
+
+func _run_chengdu_main_act(act_id: String, battle_only := false) -> void:
+	var act := ChengduBashuViewsDirector.main_act_by_id(act_id)
+	if act.is_empty():
+		return
+	_close_chengdu_chronicle_overlay()
+	var b_kind := str(act.get("battle_kind", "story_only"))
+	var launch_battle := func() -> void:
+		_ch2_from_campaign = _city_from_campaign and (_session != null)
+		if b_kind == "city_chengdu":
+			_open_city_battle_trial("chengdu")
+		elif b_kind == "ch2_stop":
+			_pending_chengdu_post_story_id = str(act.get("post_story_id", ""))
+			_launch_ch2_battle(str(act.get("ch2_stop_id", "")), "")
+		elif b_kind == "bashu_view":
+			_launch_bashu_view_battle(str(act.get("view_id", "")))
+	if battle_only and b_kind != "story_only":
+		launch_battle.call()
+		return
+	var story_id := str(act.get("story_scene_id", ""))
+	if story_id.is_empty():
+		launch_battle.call()
+		return
+	if b_kind == "bashu_view":
+		_open_bashu_view_story(str(act.get("view_id", "")), "")
+		return
+	_open_story_theatre(story_id, func() -> void:
+		ChengduBashuViewsDirector.record_main_act_story(act_id)
+		if b_kind == "story_only":
+			ChengduBashuViewsDirector.record_main_act_battle(act_id)
+			var is_free := (not _city_from_campaign) or (_session == null)
+			var st_m: Dictionary = {} if is_free or _session == null else (_session.get("state") as Dictionary)
+			Chapter1BuildSystem.add_stat(st_m, "silver", 120, is_free or st_m.is_empty())
+			Chapter1BuildSystem.add_stat(st_m, "reputation", 30, is_free or st_m.is_empty())
+			_set_status("★ 成都五幕主线终章「%s」圆满！获赏 120 钱文、声望 +30！" % str(act.get("title", "")), false)
+			_sync_chengdu_quest_ui()
+		else:
+			launch_battle.call()
+	)
+
+
+func _run_chengdu_side_encounter(sq_id: String, enc_id: String, scene_id: String, comp_id: String) -> void:
+	_close_chengdu_chronicle_overlay()
+	var is_free := (not _city_from_campaign) or (_session == null)
+	_open_stroll_encounter(comp_id, is_free, scene_id, enc_id)
+	var _unused := sq_id
+
+
+func _run_chengdu_side_story(sq_id: String, story_id: String) -> void:
+	_close_chengdu_chronicle_overlay()
+	_open_story_theatre(story_id, func() -> void:
+		ChengduBashuViewsDirector.record_side_done(sq_id)
+		var is_free := (not _city_from_campaign) or (_session == null)
+		var st_s: Dictionary = {} if is_free or _session == null else (_session.get("state") as Dictionary)
+		Chapter1BuildSystem.add_stat(st_s, "mood", 8, is_free or st_s.is_empty())
+		Chapter1BuildSystem.add_stat(st_s, "silver", 30, is_free or st_s.is_empty())
+		_set_status("★ 完成成都支线「%s」：心境 +8、赏银 +30！" % str(ChengduBashuViewsDirector.side_quest_by_id(sq_id).get("title", "")), false)
+		_sync_chengdu_quest_ui()
+	)
+
+
+func _open_bashu_view_story(view_id: String, backdrop_path: String = "") -> void:
+	var item := ChengduBashuViewsDirector.view_by_id(view_id)
+	if item.is_empty():
+		return
+	_close_chengdu_chronicle_overlay()
+	var bd := backdrop_path.strip_edges()
+	if bd.is_empty() and is_instance_valid(_active_city_host) and _active_city_host.has_method("resolve_scene_backdrop"):
+		bd = str(_active_city_host.call("resolve_scene_backdrop", str(item.get("scene_id", ""))))
+	_pending_bashu_backdrop = bd
+	var story_sid := str(item.get("story_scene_id", ""))
+	_open_story_theatre(story_sid, func() -> void:
+		var rec := ChengduBashuViewsDirector.record_story_done(view_id)
+		var is_free := (not _city_from_campaign) or (_session == null)
+		var st_reward: Dictionary = {} if is_free or _session == null else (_session.get("state") as Dictionary)
+		if bool(rec.get("first_time", false)):
+			var comp := str(item.get("companion_id", "hongying"))
+			Chapter1BuildSystem.add_stat(st_reward, Chapter1BuildSystem.companion_affinity_key(comp), 5, is_free or st_reward.is_empty())
+			Chapter1BuildSystem.add_stat(st_reward, "silver", 25, is_free or st_reward.is_empty())
+			var msg := "★ 阅览巴蜀十景「%s」剧情，获赏 25 钱文、%s情义 +5！" % [str(item.get("name", "")), str(item.get("companion_name", "祝红缨"))]
+			if bool(rec.get("grand_unlocked", false)):
+				Chapter1BuildSystem.add_stat(st_reward, "silver", 300, is_free or st_reward.is_empty())
+				msg = "★ 遍游巴蜀十景、阅战皆全！解锁称号「锦官寻芳客」与 300 钱文赏银！"
+			elif not is_free and _store != null and _session != null and bool(_session.call("can_save")):
+				_store.call("save_session", _session)
+			_set_status(msg, false)
+		_sync_chengdu_quest_ui()
+		_launch_bashu_view_battle(view_id)
+	)
+
+
+func _launch_bashu_view_battle(view_id: String) -> void:
+	if is_instance_valid(_formation):
+		return
+	var item := ChengduBashuViewsDirector.view_by_id(view_id)
+	if item.is_empty():
+		return
+	_close_chengdu_chronicle_overlay()
+	var pack := _current_pack() if (_city_from_campaign and _session != null) else _featured_pack()
+	if pack.is_empty():
+		return
+	var is_free := (not _city_from_campaign) or (_session == null)
+	var st: Dictionary = {} if is_free else _snapshot()
+	var board := ChengduBashuViewsDirector.make_battle_board(pack, view_id, st, is_free)
+	if board == null:
+		return
+	_last_battle_launch = {"kind": "bashu_view", "view_id": view_id, "is_free": is_free}
+	_human_duel_formal = not is_free
+	var view := WoodenView.new()
+	view.name = "BashuViewBattle"
+	_configure_wooden_view(view)
+	_configure_formation_presentation(view)
+	var scenic_id := str(item.get("stage_id", "stage_chengdu_wanli"))
+	_apply_scenic_stage_to_view(view, scenic_id)
+	view.courtyard_hour = str(item.get("hour", "申时"))
+	view.setup(board)
+	view.closed.connect(_on_bashu_view_battle_closed.bind(view, board, view_id))
+	_formation = view
+	if is_instance_valid(_active_city_host):
+		_active_city_host.hide()
+	if is_instance_valid(_screen):
+		_screen.hide()
+	add_child(view)
+	_decorate_courtyard_human_view(view, board, false)
+	var b_title := str(item.get("battle_title", str(item.get("name", "")) + " · 巴蜀试剑"))
+	view.set_meta("battle_title_prefix", b_title)
+	view.set_meta("music_suite", str(item.get("music_suite", "chengdu_jinjiang_breeze")))
+	if view._title_label != null:
+		view._title_label.text = b_title
+	var stg := view._field as CourtyardHumanStage
+	if stg != null and stg.has_method("set_courtyard_weather"):
+		stg.call("set_courtyard_weather", str(item.get("weather", "clear")))
+	_sync_music_suite()
+	_fade_in_control(view, 0.22)
+	call_deferred("_auto_start_puzzle_manual_mode", view)
+
+
+func _on_bashu_view_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormation, view_id: String) -> void:
+	if _formation != view:
+		return
+	var is_free := (not _city_from_campaign) or (_session == null)
+	if str(board.outcome) in ["胜", "victory"]:
+		var item := ChengduBashuViewsDirector.view_by_id(view_id)
+		var rec := ChengduBashuViewsDirector.record_battle_win(view_id)
+		var st_win: Dictionary = {} if is_free or _session == null else (_session.get("state") as Dictionary)
+		var sum_w := rec.get("summary", {}) as Dictionary
+		if bool(rec.get("first_time", false)):
+			_reward_battle_win(is_free, 60)
+			Chapter1BuildSystem.add_stat(st_win, "sword", 2, is_free or st_win.is_empty())
+			var msg := "★ 首破巴蜀十景「%s」试剑（%d/10），获赏 60 钱文、剑术 +2！" % [str(item.get("name", "")), int(sum_w.get("battles_done", 0))]
+			if bool(rec.get("grand_unlocked", false)):
+				Chapter1BuildSystem.add_stat(st_win, "silver", 300, is_free or st_win.is_empty())
+				msg = "★ 遍游巴蜀十景、阅战皆全！解锁称号「锦官寻芳客」与 300 钱文赏银！"
+			_set_status(msg, false)
+		else:
+			_reward_battle_win(is_free, 20)
+			_set_status("再胜巴蜀十景「%s」试剑（20 钱文）！" % str(item.get("name", "")), false)
+		if not is_free and _store != null and _session != null and bool(_session.call("can_save")):
+			_store.call("save_session", _session)
+		if view_id == "wuhou_shrine":
+			ChengduBashuViewsDirector.record_main_act_battle("cd_main_3")
+	_close_formation()
+	if is_instance_valid(_active_city_host):
+		_active_city_host.show()
+		if _active_city_host.has_method("_render"):
+			_active_city_host.call("_render")
+	_sync_chengdu_quest_ui()
 
 
 func _apply_scenic_stage_to_view(view: WoodenView, scenic_id: String) -> void:

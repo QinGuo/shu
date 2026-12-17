@@ -16,6 +16,8 @@ const SeasonalWeather := preload("res://scripts/chapter1/xiake_seasonal_weather.
 const ScenicLivingLayer := preload("res://scripts/chapter1/xiake_scenic_living_layer.gd")
 const ScenicWalkerCls := preload("res://scripts/chapter1/xiake_scenic_walker_layer.gd")
 const VisualWidgets := preload("res://scripts/chapter1/wuxia_visual_widgets.gd")
+const WestLakeTenViewsScript := preload("res://scripts/chapter1/westlake_ten_views_director.gd")
+const ChengduBashuViewsScript := preload("res://scripts/chapter1/chengdu_bashu_views_director.gd")
 
 const TEX_JIANG_STAND := preload("res://assets/art/chapter1_cast/jiang_standing.webp")
 const TEX_XIAOTANG := preload("res://assets/art/chapter1_cast/disciple_xiaotang.webp")
@@ -384,8 +386,8 @@ func setup(params: Dictionary) -> void:
 			hint_card.anchor_left = 0.5
 			hint_card.anchor_right = 0.5
 			hint_card.anchor_top = 0.0
-			hint_card.offset_left = -310.0
-			hint_card.offset_right = 140.0
+			hint_card.offset_left = -190.0
+			hint_card.offset_right = 210.0
 			hint_card.offset_top = 18.0
 			hint_card.offset_bottom = 50.0
 			hint_card.add_theme_stylebox_override("panel", _pill_style(Color(0.969, 0.941, 0.878, 0.92), Color("#c8933d")))
@@ -1609,7 +1611,7 @@ func _build_action_popovers(params: Dictionary) -> void:
 	_popover_panel = PanelContainer.new()
 	_popover_panel.name = "XiakeActionPopover"
 	_popover_panel.visible = false
-	_popover_panel.z_index = 28
+	_popover_panel.z_index = 60
 	_popover_panel.anchor_left = 0.5
 	_popover_panel.anchor_right = 0.5
 	_popover_panel.anchor_top = 1.0
@@ -2478,6 +2480,80 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 	open_disp.add_theme_color_override("font_color", Color("#fff8e4"))
 	open_disp.pressed.connect(func() -> void: _open_popover("dispatch"))
 	hdr_j.add_child(open_disp)
+	cbox.add_child(HSeparator.new())
+	cbox.add_child(_lbl("◆ 双城行旅追踪（2D 成都城 · 杭州城）", 15, Color("#245261")))
+	var city_box := VBoxContainer.new()
+	city_box.name = "DualCityQuestBox"
+	city_box.add_theme_constant_override("separation", 5)
+	cbox.add_child(city_box)
+	var cd_shop_cnt := (1 if bool(fl.get("shop_cd_herb_bought", false)) else 0) + (1 if bool(fl.get("shop_cd_tassel_bought", false)) else 0) + (1 if bool(fl.get("shop_cd_mengding_bought", false)) else 0)
+	var hz_shop_cnt := (1 if bool(fl.get("shop_hz_manual_bought", false)) else 0) + (1 if bool(fl.get("shop_hz_longjing_bought", false)) else 0) + (1 if bool(fl.get("shop_hz_ink_bought", false)) else 0)
+	var cd_sum := ChengduBashuViewsScript.chengdu_quest_summary(fl, {}, {}, {})
+	var hz_sum := WestLakeTenViewsScript.hangzhou_quest_summary(fl, {}, {}, {})
+	for dc: Array in [
+		[
+			"chengdu", "锦官成都城（五幕主线 · 巴蜀十景）", "启程成都",
+			"主线 %d/5 · 支线 %d/11 · 十景 %d/10 · 铺面 %d/3" % [
+				int(cd_sum.get("main_cleared", 0)),
+				int(cd_sum.get("side_cleared", 0)),
+				int(cd_sum.get("both_done", 0)),
+				cd_shop_cnt,
+			],
+			bool(fl.get("chengdu_escort_won", false)),
+			"成都总志",
+		],
+		[
+			"hangzhou", "临安杭州城（五幕主线 · 西湖十景）", "启程杭州",
+			"主线 %d/5 · 支线 %d/11 · 十景 %d/10 · 铺面 %d/3" % [
+				int(hz_sum.get("main_cleared", 0)),
+				int(hz_sum.get("side_cleared", 0)),
+				int(hz_sum.get("both_done", 0)),
+				hz_shop_cnt,
+			],
+			bool(fl.get("hangzhou_trial_won", false)),
+			"杭州总志",
+		],
+	]:
+		var dc_id := str(dc[0])
+		var dc_won := bool(dc[4])
+		var dc_card := PanelContainer.new()
+		dc_card.name = "DualCityCard_" + dc_id
+		dc_card.mouse_filter = Control.MOUSE_FILTER_PASS
+		dc_card.add_theme_stylebox_override("panel", _card_btn_style(true, dc_won))
+		city_box.add_child(dc_card)
+		var drow := HBoxContainer.new()
+		drow.add_theme_constant_override("separation", 6)
+		dc_card.add_child(drow)
+		var dinfo := VBoxContainer.new()
+		dinfo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		dinfo.add_theme_constant_override("separation", 1)
+		drow.add_child(dinfo)
+		dinfo.add_child(_lbl(str(dc[1]), 12, JADE if dc_won else INK))
+		dinfo.add_child(_lbl(str(dc[3]), 11, MUTED_INK))
+		var cbtn := Button.new()
+		cbtn.name = "DualCityChronicleBtn_" + dc_id
+		cbtn.disabled = locked_all
+		cbtn.text = str(dc[5])
+		cbtn.custom_minimum_size = Vector2(72, 32)
+		cbtn.add_theme_font_size_override("font_size", 11)
+		cbtn.add_theme_stylebox_override("normal", _pill_style(Color("#7c271c"), GOLD))
+		cbtn.add_theme_stylebox_override("hover", _pill_style(Color("#993426"), GOLD_BRIGHT))
+		cbtn.add_theme_color_override("font_color", Color("#fff8e4"))
+		cbtn.pressed.connect(func() -> void: _invoke_cb("open_city_chronicle", [dc_id, "main"]))
+		drow.add_child(cbtn)
+		var dbtn := Button.new()
+		dbtn.name = "DualCityGoBtn_" + dc_id
+		dbtn.disabled = locked_all
+		dbtn.text = str(dc[2])
+		dbtn.custom_minimum_size = Vector2(74, 32)
+		dbtn.add_theme_font_size_override("font_size", 11)
+		dbtn.add_theme_stylebox_override("normal", _pill_style(Color("#245261"), GOLD))
+		dbtn.add_theme_stylebox_override("hover", _pill_style(Color("#306b7e"), GOLD_BRIGHT))
+		dbtn.add_theme_color_override("font_color", Color("#fff8e4"))
+		dbtn.pressed.connect(func() -> void: _invoke_cb("open_city", [dc_id]))
+		drow.add_child(dbtn)
+
+	cbox.add_child(HSeparator.new())
 	var sq_box := VBoxContainer.new()
 	sq_box.name = "SideQuestLogBox"
 	sq_box.add_theme_constant_override("separation", 6)
@@ -2488,6 +2564,7 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 		var act := bool(qp["active"])
 		var card := PanelContainer.new()
 		card.name = "SideQuestCard_" + qid
+		card.mouse_filter = Control.MOUSE_FILTER_PASS
 		card.add_theme_stylebox_override("panel", _card_btn_style(true, done or act))
 		sq_box.add_child(card)
 		var row := HBoxContainer.new()
@@ -2516,63 +2593,6 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 			row.add_child(go_b)
 
 	cbox.add_child(HSeparator.new())
-	cbox.add_child(_lbl("◆ 双城行旅追踪（2D 成都城 · 杭州城）", 15, Color("#245261")))
-	var city_box := VBoxContainer.new()
-	city_box.name = "DualCityQuestBox"
-	city_box.add_theme_constant_override("separation", 5)
-	cbox.add_child(city_box)
-	var cd_shop_cnt := (1 if bool(fl.get("shop_cd_herb_bought", false)) else 0) + (1 if bool(fl.get("shop_cd_tassel_bought", false)) else 0) + (1 if bool(fl.get("shop_cd_mengding_bought", false)) else 0)
-	var hz_shop_cnt := (1 if bool(fl.get("shop_hz_manual_bought", false)) else 0) + (1 if bool(fl.get("shop_hz_longjing_bought", false)) else 0) + (1 if bool(fl.get("shop_hz_ink_bought", false)) else 0)
-	for dc: Array in [
-		[
-			"chengdu", "锦官成都城（54坊水岸 · 24故事）", "启程成都",
-			"踏访%s · 见闻%s · 万里桥战%s · 铺面%d/3" % [
-				"✓" if bool(fl.get("chengdu_visited", false)) else "·",
-				"✓" if bool(fl.get("chengdu_chronicled", false)) else "·",
-				"✓" if bool(fl.get("chengdu_escort_won", false)) else "·",
-				cd_shop_cnt,
-			],
-			bool(fl.get("chengdu_escort_won", false)),
-		],
-		[
-			"hangzhou", "临安杭州城（54西湖南山 · 20故事）", "启程杭州",
-			"踏访%s · 见闻%s · 断桥试剑%s · 铺面%d/3" % [
-				"✓" if bool(fl.get("hangzhou_visited", false)) else "·",
-				"✓" if bool(fl.get("hangzhou_chronicled", false)) else "·",
-				"✓" if bool(fl.get("hangzhou_trial_won", false)) else "·",
-				hz_shop_cnt,
-			],
-			bool(fl.get("hangzhou_trial_won", false)),
-		],
-	]:
-		var dc_id := str(dc[0])
-		var dc_won := bool(dc[4])
-		var dc_card := PanelContainer.new()
-		dc_card.name = "DualCityCard_" + dc_id
-		dc_card.add_theme_stylebox_override("panel", _card_btn_style(true, dc_won))
-		city_box.add_child(dc_card)
-		var drow := HBoxContainer.new()
-		drow.add_theme_constant_override("separation", 8)
-		dc_card.add_child(drow)
-		var dinfo := VBoxContainer.new()
-		dinfo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		dinfo.add_theme_constant_override("separation", 1)
-		drow.add_child(dinfo)
-		dinfo.add_child(_lbl(str(dc[1]), 12, JADE if dc_won else INK))
-		dinfo.add_child(_lbl(str(dc[3]), 11, MUTED_INK))
-		var dbtn := Button.new()
-		dbtn.name = "DualCityGoBtn_" + dc_id
-		dbtn.disabled = locked_all
-		dbtn.text = str(dc[2])
-		dbtn.custom_minimum_size = Vector2(88, 32)
-		dbtn.add_theme_font_size_override("font_size", 12)
-		dbtn.add_theme_stylebox_override("normal", _pill_style(Color("#245261"), GOLD))
-		dbtn.add_theme_stylebox_override("hover", _pill_style(Color("#306b7e"), GOLD_BRIGHT))
-		dbtn.add_theme_color_override("font_color", Color("#fff8e4"))
-		dbtn.pressed.connect(func() -> void: _invoke_cb("open_city", [dc_id]))
-		drow.add_child(dbtn)
-
-	cbox.add_child(HSeparator.new())
 	cbox.add_child(_lbl("◆ 同门情义阶梯（40 / 60 / 80 三阶 · 赴约解锁被动与合击）", 15, JADE))
 	var bond_box := VBoxContainer.new()
 	bond_box.name = "CompanionBondBox"
@@ -2584,6 +2604,7 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 		var b_done := bool(bp["completed"])
 		var card := PanelContainer.new()
 		card.name = "CompanionBondCard_" + cid
+		card.mouse_filter = Control.MOUSE_FILTER_PASS
 		card.add_theme_stylebox_override("panel", _card_btn_style(true, ready or b_done))
 		bond_box.add_child(card)
 		var brow := HBoxContainer.new()
@@ -3306,7 +3327,7 @@ func _build_desk_prop_hotspots() -> void:
 	_desk_toast.name = "DeskPropToast"
 	_desk_toast.visible = false
 	_desk_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_desk_toast.z_index = 32
+	_desk_toast.z_index = 65
 	_desk_toast.anchor_left = 0.5
 	_desk_toast.anchor_right = 0.5
 	_desk_toast.anchor_top = 1.0

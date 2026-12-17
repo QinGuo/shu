@@ -289,6 +289,7 @@ var _puzzle_banner_lbl: Label
 var _coach_banner: PanelContainer
 var _coach_banner_lbl: Label
 var _coach_dismiss_btn: Button
+var _coach_wanted: bool = false
 var _dual_boss_bar: PanelContainer
 var _dual_boss_lbl: Label
 var _break_stamp: PanelContainer
@@ -732,7 +733,7 @@ func _build() -> void:
 	_portrait_card.anchor_bottom = 1.0
 	_portrait_card.offset_left = 12
 	_portrait_card.offset_top = -128
-	_portrait_card.offset_right = 318
+	_portrait_card.offset_right = 352
 	_portrait_card.offset_bottom = -12
 	add_child(_portrait_card)
 	var pc_row := HBoxContainer.new()
@@ -777,9 +778,9 @@ func _build() -> void:
 	pc_row.add_child(pc_v)
 	var name_row := HBoxContainer.new()
 	name_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	name_row.add_theme_constant_override("separation", 6)
+	name_row.add_theme_constant_override("separation", 4)
 	pc_v.add_child(name_row)
-	_name_lbl = _label("", 14, SUMI_INK)
+	_name_lbl = _label("", 13, SUMI_INK)
 	_name_lbl.name = "HeroNameLabel"
 	_name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_name_lbl.clip_text = true
@@ -787,6 +788,7 @@ func _build() -> void:
 	_hero_mood_badge = PanelContainer.new()
 	_hero_mood_badge.name = "HeroMoodBadge"
 	_hero_mood_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hero_mood_badge.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_hero_mood_badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_hero_mood_badge.add_theme_stylebox_override("panel", _mist_style(Color(0.89, 0.96, 0.92, 0.90), BRD_JADE, 6, 1, 6.0, 6.0, 2.0, 2.0))
 	_hero_mood_lbl = _label("微笑·从容", 10, INK_JADE)
@@ -1201,20 +1203,21 @@ func _build() -> void:
 	b_col.add_child(_banter_body_lbl)
 	add_child(_banter_bubble)
 
-	# Mid-screen companion combo cut-in banner
+	# Mid-top companion combo cut-in banner (floating above central fighters)
 	_cutin_panel = PanelContainer.new()
 	_cutin_panel.name = "ComboCutinOverlay"
 	_cutin_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_cutin_panel.visible = false
+	_cutin_panel.z_index = 41
 	_cutin_panel.anchor_left = 0.5
 	_cutin_panel.anchor_right = 0.5
-	_cutin_panel.anchor_top = 0.5
-	_cutin_panel.anchor_bottom = 0.5
+	_cutin_panel.anchor_top = 0.0
+	_cutin_panel.anchor_bottom = 0.0
 	_cutin_panel.offset_left = -280
 	_cutin_panel.offset_right = 280
-	_cutin_panel.offset_top = -54
-	_cutin_panel.offset_bottom = 54
-	_cutin_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.16, 0.08, 0.14, 0.94), Color("#ffe48a"), 12, 2, 10))
+	_cutin_panel.offset_top = 136
+	_cutin_panel.offset_bottom = 232
+	_cutin_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.16, 0.08, 0.14, 0.88), Color("#ffe48a"), 12, 2, 10))
 	var cut_row := HBoxContainer.new()
 	cut_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cut_row.add_theme_constant_override("separation", 12)
@@ -1286,21 +1289,21 @@ func _build() -> void:
 	stxt.add_child(_skill_banner_title)
 	add_child(_skill_banner)
 
-	# Full-width Song-Ink Water-Wash Scroll Cut-in Overlay (Tianshu Arts & Boss/Rival Awakening)
+	# Upper-sky Song-Ink Water-Wash Scroll Cut-in Overlay (above central fighters)
 	_dramatic_panel = PanelContainer.new()
 	_dramatic_panel.name = "DramaticCutinOverlay"
 	_dramatic_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_dramatic_panel.visible = false
 	_dramatic_panel.z_index = 40
-	_dramatic_panel.anchor_left = 0.0
-	_dramatic_panel.anchor_right = 1.0
-	_dramatic_panel.anchor_top = 0.5
-	_dramatic_panel.anchor_bottom = 0.5
+	_dramatic_panel.anchor_left = 0.16
+	_dramatic_panel.anchor_right = 0.84
+	_dramatic_panel.anchor_top = 0.0
+	_dramatic_panel.anchor_bottom = 0.0
 	_dramatic_panel.offset_left = 0
 	_dramatic_panel.offset_right = 0
-	_dramatic_panel.offset_top = -108
-	_dramatic_panel.offset_bottom = 108
-	_dramatic_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.05, 0.07, 0.08, 0.90), Color("#d8b668"), 0, 2, 0))
+	_dramatic_panel.offset_top = 136
+	_dramatic_panel.offset_bottom = 240
+	_dramatic_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.05, 0.07, 0.08, 0.84), Color("#d8b668"), 12, 2, 0))
 	var dram_v := VBoxContainer.new()
 	dram_v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dram_v.add_theme_constant_override("separation", 0)
@@ -1308,7 +1311,7 @@ func _build() -> void:
 
 	_dramatic_top_rule = ColorRect.new()
 	_dramatic_top_rule.name = "CutinTopRule"
-	_dramatic_top_rule.custom_minimum_size = Vector2(0, 3)
+	_dramatic_top_rule.custom_minimum_size = Vector2(0, 2)
 	_dramatic_top_rule.color = Color("#ffe38a")
 	_dramatic_top_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dram_v.add_child(_dramatic_top_rule)
@@ -1316,21 +1319,21 @@ func _build() -> void:
 	var dram_mid_margin := MarginContainer.new()
 	dram_mid_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dram_mid_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	dram_mid_margin.add_theme_constant_override("margin_left", 42)
-	dram_mid_margin.add_theme_constant_override("margin_right", 42)
-	dram_mid_margin.add_theme_constant_override("margin_top", 6)
-	dram_mid_margin.add_theme_constant_override("margin_bottom", 6)
+	dram_mid_margin.add_theme_constant_override("margin_left", 20)
+	dram_mid_margin.add_theme_constant_override("margin_right", 20)
+	dram_mid_margin.add_theme_constant_override("margin_top", 4)
+	dram_mid_margin.add_theme_constant_override("margin_bottom", 4)
 	dram_v.add_child(dram_mid_margin)
 
 	var dram_row := HBoxContainer.new()
 	dram_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dram_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	dram_row.add_theme_constant_override("separation", 22)
+	dram_row.add_theme_constant_override("separation", 14)
 	dram_mid_margin.add_child(dram_row)
 
 	_dramatic_left_rect = TextureRect.new()
 	_dramatic_left_rect.name = "CutinLeftPortrait"
-	_dramatic_left_rect.custom_minimum_size = Vector2(158, 196)
+	_dramatic_left_rect.custom_minimum_size = Vector2(84, 92)
 	_dramatic_left_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_dramatic_left_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_dramatic_left_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1339,11 +1342,11 @@ func _build() -> void:
 	_dramatic_seal_box = PanelContainer.new()
 	_dramatic_seal_box.name = "CutinSealFrame"
 	_dramatic_seal_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_dramatic_seal_box.custom_minimum_size = Vector2(68, 68)
+	_dramatic_seal_box.custom_minimum_size = Vector2(46, 46)
 	_dramatic_seal_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_dramatic_seal_box.rotation_degrees = -6.0
-	_dramatic_seal_box.add_theme_stylebox_override("panel", _panel_style(Color("#9e241b"), Color("#ffe18c"), 8, 2, 8))
-	_dramatic_seal_lbl = _label("天书", 24, Color("#fff5d6"))
+	_dramatic_seal_box.add_theme_stylebox_override("panel", _panel_style(Color("#9e241b"), Color("#ffe18c"), 8, 2, 6))
+	_dramatic_seal_lbl = _label("天书", 17, Color("#fff5d6"))
 	_dramatic_seal_lbl.name = "CutinSealLabel"
 	_dramatic_seal_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_dramatic_seal_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -1354,15 +1357,15 @@ func _build() -> void:
 	dram_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dram_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dram_col.alignment = BoxContainer.ALIGNMENT_CENTER
-	dram_col.add_theme_constant_override("separation", 6)
+	dram_col.add_theme_constant_override("separation", 2)
 	dram_row.add_child(dram_col)
 
-	_dramatic_eyebrow_lbl = _label("【天书绝学 · 蜀山真诀】", 14, Color("#d4ccb8"))
+	_dramatic_eyebrow_lbl = _label("【天书绝学 · 蜀山真诀】", 12, Color("#d4ccb8"))
 	_dramatic_eyebrow_lbl.name = "CutinEyebrowLabel"
 	_dramatic_eyebrow_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dram_col.add_child(_dramatic_eyebrow_lbl)
 
-	_dramatic_title_lbl = _label("", 34, Color("#fff2bd"))
+	_dramatic_title_lbl = _label("", 25, Color("#fff2bd"))
 	_dramatic_title_lbl.name = "CutinTitleLabel"
 	_dramatic_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_dramatic_title_lbl.add_theme_color_override("font_shadow_color", Color(0.02, 0.02, 0.02, 0.90))
@@ -1372,13 +1375,13 @@ func _build() -> void:
 
 	_dramatic_brush_rule = ColorRect.new()
 	_dramatic_brush_rule.name = "CutinBrushRule"
-	_dramatic_brush_rule.custom_minimum_size = Vector2(360, 2)
+	_dramatic_brush_rule.custom_minimum_size = Vector2(240, 2)
 	_dramatic_brush_rule.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_dramatic_brush_rule.color = Color("#ffe38a")
 	_dramatic_brush_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dram_col.add_child(_dramatic_brush_rule)
 
-	_dramatic_sub_lbl = _label("", 15, Color("#ebe3cf"))
+	_dramatic_sub_lbl = _label("", 13, Color("#ebe3cf"))
 	_dramatic_sub_lbl.name = "CutinSubLabel"
 	_dramatic_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_dramatic_sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1386,7 +1389,7 @@ func _build() -> void:
 
 	_dramatic_right_rect = TextureRect.new()
 	_dramatic_right_rect.name = "CutinRightPortrait"
-	_dramatic_right_rect.custom_minimum_size = Vector2(158, 196)
+	_dramatic_right_rect.custom_minimum_size = Vector2(84, 92)
 	_dramatic_right_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_dramatic_right_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_dramatic_right_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1394,7 +1397,7 @@ func _build() -> void:
 
 	_dramatic_bot_rule = ColorRect.new()
 	_dramatic_bot_rule.name = "CutinBottomRule"
-	_dramatic_bot_rule.custom_minimum_size = Vector2(0, 3)
+	_dramatic_bot_rule.custom_minimum_size = Vector2(0, 2)
 	_dramatic_bot_rule.color = Color("#ffe38a")
 	_dramatic_bot_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dram_v.add_child(_dramatic_bot_rule)
@@ -1664,23 +1667,32 @@ func _apply_responsive_hud() -> void:
 		if controller != null and is_instance_valid(controller):
 			refresh()
 	if is_instance_valid(_dramatic_panel):
-		_dramatic_panel.offset_top = -68 if portrait else (-78 if narrow else -108)
-		_dramatic_panel.offset_bottom = 68 if portrait else (78 if narrow else 108)
-		var p_sz := Vector2(76, 102) if portrait else (Vector2(104, 138) if narrow else Vector2(158, 196))
+		_dramatic_panel.anchor_left = 0.03 if portrait else (0.07 if narrow else 0.16)
+		_dramatic_panel.anchor_right = 0.97 if portrait else (0.93 if narrow else 0.84)
+		_dramatic_panel.offset_top = 124 if portrait else (98 if narrow else 136)
+		_dramatic_panel.offset_bottom = 212 if portrait else (186 if narrow else 240)
+		var p_sz := Vector2(58, 66) if portrait else (Vector2(66, 74) if narrow else Vector2(84, 92))
 		if is_instance_valid(_dramatic_left_rect):
 			_dramatic_left_rect.custom_minimum_size = p_sz
 		if is_instance_valid(_dramatic_right_rect):
 			_dramatic_right_rect.custom_minimum_size = p_sz
 		if is_instance_valid(_dramatic_seal_box):
-			_dramatic_seal_box.custom_minimum_size = Vector2(42, 42) if portrait else (Vector2(50, 50) if narrow else Vector2(68, 68))
+			_dramatic_seal_box.custom_minimum_size = Vector2(34, 34) if portrait else (Vector2(38, 38) if narrow else Vector2(46, 46))
 		if is_instance_valid(_dramatic_seal_lbl):
-			_dramatic_seal_lbl.add_theme_font_size_override("font_size", 15 if portrait else (18 if narrow else 24))
+			_dramatic_seal_lbl.add_theme_font_size_override("font_size", 13 if portrait else (14 if narrow else 17))
+		if is_instance_valid(_dramatic_eyebrow_lbl):
+			_dramatic_eyebrow_lbl.add_theme_font_size_override("font_size", 10 if portrait else (10 if narrow else 12))
 		if is_instance_valid(_dramatic_title_lbl):
-			_dramatic_title_lbl.add_theme_font_size_override("font_size", 20 if portrait else (24 if narrow else 34))
+			_dramatic_title_lbl.add_theme_font_size_override("font_size", 17 if portrait else (19 if narrow else 25))
 		if is_instance_valid(_dramatic_sub_lbl):
-			_dramatic_sub_lbl.add_theme_font_size_override("font_size", 11 if portrait else (12 if narrow else 15))
+			_dramatic_sub_lbl.add_theme_font_size_override("font_size", 10 if portrait else (11 if narrow else 13))
 		if is_instance_valid(_dramatic_brush_rule):
-			_dramatic_brush_rule.custom_minimum_size = Vector2(160, 2) if portrait else (Vector2(220, 2) if narrow else Vector2(360, 2))
+			_dramatic_brush_rule.custom_minimum_size = Vector2(110, 2) if portrait else (Vector2(160, 2) if narrow else Vector2(240, 2))
+	if is_instance_valid(_cutin_panel):
+		_cutin_panel.offset_left = -180 if portrait else -280
+		_cutin_panel.offset_right = 180 if portrait else 280
+		_cutin_panel.offset_top = 124 if portrait else (98 if narrow else 136)
+		_cutin_panel.offset_bottom = 212 if portrait else (186 if narrow else 232)
 
 
 func show_turn_banner(title: String, is_enemy := false) -> void:
@@ -1765,6 +1777,11 @@ func show_combo_cutin(ally_id: String, title: String, subtitle: String) -> void:
 	else:
 		_cutin_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.14, 0.09, 0.16, 0.95), Color("#b892ff"), 12, 2, 10))
 	_cutin_panel.visible = true
+	if is_instance_valid(_skill_banner):
+		if _skill_banner_tween != null and _skill_banner_tween.is_valid():
+			_skill_banner_tween.kill()
+		_skill_banner.visible = false
+	_sync_coach_banner_visibility()
 	_cutin_panel.modulate = Color(1, 1, 1, 1)
 	if not is_inside_tree():
 		return
@@ -1780,6 +1797,7 @@ func show_combo_cutin(ally_id: String, title: String, subtitle: String) -> void:
 	_cutin_tween.tween_callback(func() -> void:
 		if is_instance_valid(_cutin_panel):
 			_cutin_panel.visible = false
+			_sync_coach_banner_visibility()
 	)
 
 
@@ -1800,13 +1818,13 @@ func show_dramatic_cutin(mode: String, actor_id: String, title: String, subtitle
 	var is_style_sig := mode == "style_sig"
 	var is_ult_art := mode == "ultimate_art"
 	var bg_col := Color(0.96, 0.93, 0.86, 0.95) if is_ult_art else (Color(0.16, 0.04, 0.05, 0.94) if is_dual_boss else (Color(0.14, 0.04, 0.05, 0.93) if is_enemy_cutin else (Color(str(_last_snapshot.get("style_banner_bg", "#163b2f"))).darkened(0.20) if is_style_sig else Color(0.04, 0.11, 0.09, 0.93))))
-	bg_col.a = 0.95 if is_ult_art else 0.94
+	bg_col.a = 0.94 if is_ult_art else 0.92
 	var border_col := Color("#b8893a") if is_ult_art else ((Color("#ffcf6b") if is_dual_boss else (Color("#ff6e54") if is_boss else Color("#ff8e58"))) if is_enemy_cutin else (Color(str(_last_snapshot.get("style_accent_hex", "#ffe27a"))) if is_style_sig else Color("#ffe27a")))
 	var seal_bg := Color("#9a2e22") if is_ult_art else ((Color("#8a1812") if is_boss else Color("#9e381c")) if is_enemy_cutin else (Color(str(_last_snapshot.get("style_banner_bg", "#163b2f"))) if is_style_sig else Color("#a6291f")))
 	var title_col := Color("#231b14") if is_ult_art else (Color("#ffe6b8") if is_dual_boss else (Color("#ffd6c8") if is_enemy_cutin else Color("#fff4c4")))
 	var eyebrow_txt := "【同行绝学 · 水墨齐鸣】" if is_ult_art else ("【中原终战 · 双宗师合阵】" if is_dual_boss else ("【首领觉醒 · 二阶真章】" if is_boss else ("【强敌绝招 · 剑招来袭】" if is_rival else ("【流派绝招 · 剑路真意】" if is_style_sig else ("【双剑合璧 · 情义连携】" if mode == "combo_super" else "【天书绝学 · 蜀山真诀】")))))
 
-	_dramatic_panel.add_theme_stylebox_override("panel", _panel_style(bg_col, border_col, 0, 2, 0))
+	_dramatic_panel.add_theme_stylebox_override("panel", _panel_style(bg_col, border_col, 12, 2, 0))
 	if is_instance_valid(_dramatic_top_rule):
 		_dramatic_top_rule.color = border_col
 	if is_instance_valid(_dramatic_bot_rule):
@@ -1849,6 +1867,11 @@ func show_dramatic_cutin(mode: String, actor_id: String, title: String, subtitle
 			_dramatic_right_rect.texture = tex if is_enemy_cutin else null
 
 	_dramatic_panel.visible = true
+	if is_instance_valid(_skill_banner):
+		if _skill_banner_tween != null and _skill_banner_tween.is_valid():
+			_skill_banner_tween.kill()
+		_skill_banner.visible = false
+	_sync_coach_banner_visibility()
 	_dramatic_panel.modulate = Color(1, 1, 1, 1)
 	if is_instance_valid(_dramatic_seal_box):
 		_dramatic_seal_box.scale = Vector2.ONE
@@ -1860,10 +1883,10 @@ func show_dramatic_cutin(mode: String, actor_id: String, title: String, subtitle
 	if _dramatic_tween != null and _dramatic_tween.is_valid():
 		_dramatic_tween.kill()
 
-	_dramatic_panel.modulate = Color(1, 1, 1, 0.0)
+	_dramatic_panel.modulate = Color(1, 1, 1, 0.78)
 	_dramatic_tween = create_tween()
 	_dramatic_tween.set_parallel(true)
-	_dramatic_tween.tween_property(_dramatic_panel, "modulate:a", 1.0, 0.14).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_dramatic_tween.tween_property(_dramatic_panel, "modulate:a", 1.0, 0.07).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if is_instance_valid(_dramatic_seal_box):
 		_dramatic_seal_box.pivot_offset = _dramatic_seal_box.size * 0.5
 		_dramatic_seal_box.scale = Vector2(1.85, 1.85)
@@ -1882,12 +1905,27 @@ func show_dramatic_cutin(mode: String, actor_id: String, title: String, subtitle
 		if is_instance_valid(active_port) and active_port.visible:
 			active_port.modulate.a = 0.0
 			_dramatic_tween.tween_property(active_port, "modulate:a", 1.0, 0.18).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	_dramatic_tween.chain().tween_interval(1.45 if is_dual_boss else 1.15)
-	_dramatic_tween.chain().tween_property(_dramatic_panel, "modulate:a", 0.0, 0.34).set_trans(Tween.TRANS_SINE)
+	_dramatic_tween.chain().tween_interval(1.10 if is_dual_boss else 0.85)
+	_dramatic_tween.chain().tween_property(_dramatic_panel, "modulate:a", 0.0, 0.24).set_trans(Tween.TRANS_SINE)
 	_dramatic_tween.tween_callback(func() -> void:
 		if is_instance_valid(_dramatic_panel):
 			_dramatic_panel.visible = false
+			_sync_coach_banner_visibility()
 	)
+
+
+func _is_top_banner_busy() -> bool:
+	return (
+		(is_instance_valid(_skill_banner) and _skill_banner.visible)
+		or (is_instance_valid(_dramatic_panel) and _dramatic_panel.visible)
+		or (is_instance_valid(_cutin_panel) and _cutin_panel.visible)
+		or (is_instance_valid(_banter_bubble) and _banter_bubble.visible)
+	)
+
+
+func _sync_coach_banner_visibility() -> void:
+	if is_instance_valid(_coach_banner):
+		_coach_banner.visible = _coach_wanted and not _is_top_banner_busy()
 
 
 func show_battle_banter_bubble(speaker_id: String, speaker_name: String, text: String, mood_hint: String = "") -> void:
@@ -1929,6 +1967,7 @@ func show_battle_banter_bubble(speaker_id: String, speaker_name: String, text: S
 		_banter_body_lbl.text = text
 	trigger_combat_mood(speaker_id, speaker_name, false, banter_mood, "阵前交锋", 1.95)
 	_banter_bubble.visible = true
+	_sync_coach_banner_visibility()
 	_banter_bubble.modulate = Color(1, 1, 1, 1)
 	if not is_inside_tree():
 		return
@@ -1942,6 +1981,7 @@ func show_battle_banter_bubble(speaker_id: String, speaker_name: String, text: S
 	_banter_tween.tween_callback(func() -> void:
 		if is_instance_valid(_banter_bubble):
 			_banter_bubble.visible = false
+			_sync_coach_banner_visibility()
 	)
 
 
@@ -1983,6 +2023,8 @@ func show_break_stamp(kind: String, target_name: String, detail: String, target_
 func show_skill_calligraphy(actor_name: String, skill_label: String, is_hero := true, actor_id: String = "") -> void:
 	if not is_instance_valid(_skill_banner):
 		return
+	if (is_instance_valid(_dramatic_panel) and _dramatic_panel.visible) or (is_instance_valid(_cutin_panel) and _cutin_panel.visible):
+		return
 	var s_seal := str(_last_snapshot.get("style_seal_text", "剑"))
 	_skill_banner_seal.text = (s_seal.substr(0, 1) if (is_hero and not s_seal.is_empty()) else ("剑" if is_hero else "敌"))
 	if is_instance_valid(_skill_banner_portrait):
@@ -1998,6 +2040,7 @@ func show_skill_calligraphy(actor_name: String, skill_label: String, is_hero := 
 		_mist_style(XUAN_MIST_POPOVER if is_hero else ROSE_MIST, BRD_JADE if is_hero else BRD_ROSE, 10, 1, 10.0, 10.0, 6.0, 6.0)
 	)
 	_skill_banner.visible = true
+	_sync_coach_banner_visibility()
 	_skill_banner.modulate = Color(1, 1, 1, 1)
 	if not is_inside_tree():
 		return
@@ -2009,6 +2052,7 @@ func show_skill_calligraphy(actor_name: String, skill_label: String, is_hero := 
 	_skill_banner_tween.tween_callback(func() -> void:
 		if is_instance_valid(_skill_banner):
 			_skill_banner.visible = false
+			_sync_coach_banner_visibility()
 	)
 
 
@@ -2024,7 +2068,10 @@ func _diamond_button(txt: String, node_name: String, cb: Callable) -> Button:
 	return b
 
 
-func _resolve_unit_id(id: String, unit_name: String = "") -> String:
+static var _static_portrait_cache: Dictionary = {}
+
+
+static func _resolve_unit_id(id: String, unit_name: String = "") -> String:
 	var lookup := id.strip_edges()
 	if not PORTRAITS.has(lookup) and lookup.begins_with("ch2_"):
 		var trimmed := lookup.trim_prefix("ch2_")
@@ -2096,7 +2143,7 @@ func _portrait_tex(u: Dictionary, state_mood: String = "smile") -> Texture2D:
 	return _texture_for(r_id, resolved_mood, uname)
 
 
-func _texture_for(id: String, mood: String = "smile", unit_name: String = "") -> Texture2D:
+static func resolve_portrait_texture(id: String, mood: String = "smile", unit_name: String = "") -> Texture2D:
 	var lookup := _resolve_unit_id(id, unit_name)
 	var bust_cid := ""
 	if lookup == "jiang":
@@ -2147,13 +2194,17 @@ func _texture_for(id: String, mood: String = "smile", unit_name: String = "") ->
 		path = str(PORTRAITS.get(lookup, PORTRAITS["jiang"] if lookup == "" else ""))
 	if path.is_empty():
 		return null
-	if _tex_cache.has(path):
-		return _tex_cache[path]
+	if _static_portrait_cache.has(path):
+		return _static_portrait_cache[path]
 	var tex: Texture2D = null
 	if ResourceLoader.exists(path):
 		tex = load(path) as Texture2D
-	_tex_cache[path] = tex
+	_static_portrait_cache[path] = tex
 	return tex
+
+
+func _texture_for(id: String, mood: String = "smile", unit_name: String = "") -> Texture2D:
+	return resolve_portrait_texture(id, mood, unit_name)
 
 
 func _active_mood_override(unit_id: String, unit_name: String = "") -> Dictionary:
@@ -2682,7 +2733,8 @@ func refresh() -> void:
 		var c_step := int(st.get("first_battle_coach_step", 4))
 		var c_done := bool(st.get("first_battle_coach_done", false)) or SettingsStore.is_first_battle_coach_done()
 		var show_coach := active and not _settlement_visible and not c_done and c_step >= 1 and c_step <= 3 and not (is_instance_valid(_puzzle_banner) and _puzzle_banner.visible)
-		_coach_banner.visible = show_coach
+		_coach_wanted = show_coach
+		_sync_coach_banner_visibility()
 		if show_coach:
 			var sub_top_c := (is_instance_valid(_dual_boss_bar) and _dual_boss_bar.visible)
 			_coach_banner.offset_top = 152 if sub_top_c else 118

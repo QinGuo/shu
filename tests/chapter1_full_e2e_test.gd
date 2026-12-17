@@ -11390,5 +11390,301 @@ func _test_itch_web_pwa_release_and_save_dual_backup_e2e() -> void:
 	_check(bool(ok_res.get("ok", false)) and int(ok_res.get("generation", 0)) == 7 and not bool(bad_res.get("ok", false)),
 		"SaveStore.parse_envelope_raw validates intact checksum envelopes and rejects tampered payloads")
 
+	# Verify Round 2 Bucket A fixes: PasteImportCodeButton & ReleaseOnboardingModal Escape close
+	var new_j_btn := rel.find_child("ReleaseNewJourneyBtn", true, false) as Button if rel != null else null
+	var ob_modal := rel.find_child("ReleaseOnboardingModal", true, false) as Control if rel != null else null
+	if new_j_btn != null and ob_modal != null:
+		new_j_btn.pressed.emit()
+		await process_frame
+		var opened_ok := ob_modal.visible
+		var esc_ev := InputEventKey.new()
+		esc_ev.keycode = KEY_ESCAPE
+		esc_ev.pressed = true
+		rel.call("_unhandled_input", esc_ev)
+		await process_frame
+		_check(opened_ok and not ob_modal.visible,
+			"ReleaseOnboardingModal opens cleanly and closes on KEY_ESCAPE")
+
+	var SaveOverlayScript: GDScript = load("res://scripts/chapter1/chapter1_save_overlay.gd")
+	var save_ov: Control = SaveOverlayScript.new()
+	root.add_child(save_ov)
+	save_ov.call("open_with_context", null, {}, "user://shu_e2e_paste_check")
+	await process_frame
+	var paste_btn := save_ov.find_child("PasteImportCodeButton", true, false) as Button
+	_check(paste_btn != null, "Chapter1SaveOverlay mounts PasteImportCodeButton for Web/mobile SHU1: import")
+	save_ov.queue_free()
+
+	# Verify Round 3 Option 1 (Scheme C): BattleEntryTransitionOverlay tiering + portrait resolution + dismiss
+	var EntryCls: GDScript = load("res://scripts/chapter1/battle_entry_transition_overlay.gd") as GDScript
+	var HudStaticCls: GDScript = load("res://scripts/chapter1/wuxia_battle_hud.gd") as GDScript
+	var SDirTestCls: GDScript = load("res://scripts/chapter1/shushan_sandbox_arena_director.gd") as GDScript
+	var test_pack: Dictionary = view_i.call("_featured_pack") as Dictionary
+	var boss_board: RefCounted = SDirTestCls.call("make_sandbox_board", test_pack, {
+		"stage_id": "stage_hangzhou_westlake",
+		"companion_id": "chuxi",
+		"squad_id": "squad_moxiaosheng",
+	}, {}, true) as RefCounted
+	var reg_board: RefCounted = SDirTestCls.call("make_sandbox_board", test_pack, {
+		"stage_id": "stage_pine_cliff",
+		"companion_id": "tinglan",
+		"squad_id": "squad_cangxuan_guard",
+	}, {}, true) as RefCounted
+	var mock_view := Control.new()
+	mock_view.set_meta("scenic_stage_id", "stage_hangzhou_westlake")
+	mock_view.set_meta("battle_title_prefix", "自由演武 · 西湖断桥·烟柳荷塘")
+	var boss_spec := EntryCls.call("build_entry_spec", mock_view, boss_board) as Dictionary
+	mock_view.set_meta("scenic_stage_id", "stage_pine_cliff")
+	mock_view.set_meta("battle_title_prefix", "自由演武 · 后山松崖")
+	var reg_spec := EntryCls.call("build_entry_spec", mock_view, reg_board) as Dictionary
+	mock_view.queue_free()
+
+	var entry_ov := EntryCls.new() as Control
+	root.add_child(entry_ov)
+	entry_ov.call("present_battle_entry", boss_spec)
+	await process_frame
+	var boss_lyr := entry_ov.find_child("BossDuelLayer", true, false) as Control
+	var plaque_lyr := entry_ov.find_child("InkPlaqueLayer", true, false) as Control
+	var boss_vis_ok := entry_ov.visible and boss_lyr != null and boss_lyr.visible and plaque_lyr != null and not plaque_lyr.visible
+	entry_ov.call("present_battle_entry", reg_spec)
+	await process_frame
+	var reg_vis_ok := entry_ov.visible and plaque_lyr != null and plaque_lyr.visible and boss_lyr != null and not boss_lyr.visible
+	entry_ov.call("dismiss_immediately")
+	await process_frame
+	var chuxi_tex: Variant = HudStaticCls.call("resolve_portrait_texture", "chuxi", "fierce", "林楚汐")
+	var mo_tex: Variant = HudStaticCls.call("resolve_portrait_texture", "boss_moxiaosheng", "fierce", "莫笑生")
+	_check(
+		str(boss_spec.get("tier", "")) == "boss_duel"
+		and not (boss_spec.get("boss_enemies", []) as Array).is_empty()
+		and not (boss_spec.get("terrain_line", "") as String).is_empty()
+		and str(reg_spec.get("tier", "")) == "ink_plaque"
+		and boss_vis_ok and reg_vis_ok
+		and chuxi_tex != null and mo_tex != null,
+		"BattleEntryTransitionOverlay resolves boss_duel vs ink_plaque tiers, portraits, terrain hint, and renders cleanly"
+	)
+	entry_ov.queue_free()
+
+	# Verify Round 4: West Lake Ten Views (all 10 views have distinct story + battle board + Scheme C tier + overlay)
+	var WLDirCls: GDScript = load("res://scripts/chapter1/westlake_ten_views_director.gd") as GDScript
+	var WLOvCls: GDScript = load("res://scripts/chapter1/westlake_ten_views_overlay.gd") as GDScript
+	var JDirWlCls: GDScript = load("res://scripts/chapter1/chapter1_full_journey_director.gd") as GDScript
+	var wl_views: Array = WLDirCls.call("all_views") as Array
+	var wl_all_valid := wl_views.size() == 10
+	var wl_mock_v := Control.new()
+	for witem_v: Variant in wl_views:
+		var wi := witem_v as Dictionary
+		var wid := str(wi.get("id", ""))
+		var wsid := str(wi.get("scene_id", ""))
+		var w_story_sid := str(wi.get("story_scene_id", ""))
+		var look_w: Dictionary = WLDirCls.call("view_for_hangzhou_scene", wsid) as Dictionary
+		var st_def: Dictionary = JDirWlCls.call("get_story_scene", w_story_sid, {"_westlake_backdrop_override": "res://assets/art/stroll_scenes/stroll_bamboo_pavilion.webp"}) as Dictionary
+		var st_beats: Array = st_def.get("beats", []) as Array
+		var st_choices: Array = st_def.get("choices", []) as Array
+		var wb: RefCounted = WLDirCls.call("make_battle_board", test_pack, wid, {}, true) as RefCounted
+		wl_mock_v.set_meta("scenic_stage_id", str(wi.get("stage_id", "")))
+		wl_mock_v.set_meta("battle_title_prefix", str(wi.get("battle_title", "")))
+		var w_espec := EntryCls.call("build_entry_spec", wl_mock_v, wb) as Dictionary
+		var exp_tier := str(wi.get("tier", "ink_plaque"))
+		if str(look_w.get("id", "")) != wid or st_beats.size() < 4 or st_choices.size() < 2 or wb == null or str(w_espec.get("tier", "")) != exp_tier:
+			wl_all_valid = false
+	wl_mock_v.queue_free()
+
+	var wl_tmp := "user://e2e_westlake_ten_views_" + str(Time.get_ticks_usec()) + ".json"
+	for witem_p: Variant in wl_views:
+		var wid_p := str((witem_p as Dictionary).get("id", ""))
+		WLDirCls.call("record_story_done", wid_p, wl_tmp)
+		WLDirCls.call("record_battle_win", wid_p, wl_tmp)
+	var wl_sum := WLDirCls.call("completion_summary", wl_tmp) as Dictionary
+	var wl_ov := WLOvCls.new() as Control
+	root.add_child(wl_ov)
+	wl_ov.call("present", wl_sum, null, true)
+	await process_frame
+	var wl_cards_ok := (
+		wl_ov.find_child("WestLakeViewCard_sudi_chunxiao", true, false) != null
+		and wl_ov.find_child("WestLakeViewCard_three_pools", true, false) != null
+		and wl_ov.find_child("WestLakeTenViewsTitleBadge", true, false) != null
+		and (wl_ov.find_child("WestLakeTenViewsTitleBadge", true, false) as Control).visible
+	)
+	_check(
+		wl_all_valid
+		and int(wl_sum.get("stories_done", 0)) == 10
+		and int(wl_sum.get("battles_done", 0)) == 10
+		and bool(wl_sum.get("all_cleared", false))
+		and wl_cards_ok,
+		"WestLakeTenViewsDirector & Overlay validate all 10 views (story, battle board, Scheme C tier, 10/10 completion title)"
+	)
+
+	var hz_main_acts: Array = WLDirCls.call("all_main_acts") as Array
+	var hz_side_qs: Array = WLDirCls.call("all_side_quests") as Array
+	var hz_quests_valid := hz_main_acts.size() == 5 and hz_side_qs.size() == 11
+	var wl_q_tmp := "user://e2e_hangzhou_quests_" + str(Time.get_ticks_usec()) + ".json"
+	for mitem: Variant in hz_main_acts:
+		var m := mitem as Dictionary
+		var aid := str(m.get("id", ""))
+		var st_m := JDirWlCls.call("get_story_scene", str(m.get("story_scene_id", "")), {"_westlake_backdrop_override": "res://assets/art/stroll_scenes/stroll_bamboo_pavilion.webp"}) as Dictionary
+		if st_m.is_empty() or (st_m.get("beats", []) as Array).is_empty():
+			hz_quests_valid = false
+		var post_m := str(m.get("post_story_id", ""))
+		if post_m != "":
+			var pst := JDirWlCls.call("get_story_scene", post_m, {}) as Dictionary
+			if pst.is_empty() or (pst.get("beats", []) as Array).is_empty():
+				hz_quests_valid = false
+		WLDirCls.call("record_main_act_story", aid, wl_q_tmp)
+		WLDirCls.call("record_main_act_battle", aid, wl_q_tmp)
+	for sitem: Variant in hz_side_qs:
+		var sq := sitem as Dictionary
+		var sid := str(sq.get("id", ""))
+		if str(sq.get("kind", "")) == "story":
+			var ss := JDirWlCls.call("get_story_scene", str(sq.get("story_id", "")), {}) as Dictionary
+			if ss.is_empty() or (ss.get("beats", []) as Array).is_empty():
+				hz_quests_valid = false
+		WLDirCls.call("record_side_done", sid, wl_q_tmp)
+	var hz_sum := WLDirCls.call("hangzhou_quest_summary", {}, {}, {}, {}, wl_tmp, wl_q_tmp) as Dictionary
+	wl_ov.call("present", hz_sum, null, true, "main")
+	await process_frame
+	var main_tab_ok := wl_ov.find_child("HangzhouMainActCard_hz_main_1", true, false) != null and wl_ov.find_child("HangzhouMainActCard_hz_main_5", true, false) != null
+	wl_ov.call("_switch_tab", "side")
+	await process_frame
+	var side_tab_ok := wl_ov.find_child("HangzhouSideCard_side_hz_plum", true, false) != null and wl_ov.find_child("HangzhouSideCard_side_ens_umbrella", true, false) != null
+	_check(
+		hz_quests_valid
+		and int(hz_sum.get("main_cleared", 0)) == 5
+		and int(hz_sum.get("side_cleared", 0)) == 11
+		and bool(hz_sum.get("all_hangzhou_done", false))
+		and main_tab_ok
+		and side_tab_ok,
+		"Hangzhou Chronicle unifies 5 main acts, 11 side quests, and 10 West Lake views across all 3 tabs"
+	)
+	wl_ov.queue_free()
+
+	# Verify Round 5: Chengdu Chronicle (10 Bashu views, 5 main acts, 11 side quests, 3-tab overlay)
+	var CDDirCls: GDScript = load("res://scripts/chapter1/chengdu_bashu_views_director.gd") as GDScript
+	var CDOvCls: GDScript = load("res://scripts/chapter1/chengdu_chronicle_overlay.gd") as GDScript
+	var cd_views: Array = CDDirCls.call("all_views") as Array
+	var cd_all_valid := cd_views.size() == 10
+	var cd_mock_v := Control.new()
+	for citem_v: Variant in cd_views:
+		var ci := citem_v as Dictionary
+		var cid := str(ci.get("id", ""))
+		var csid := str(ci.get("scene_id", ""))
+		var c_story_sid := str(ci.get("story_scene_id", ""))
+		var look_c: Dictionary = CDDirCls.call("view_for_chengdu_scene", csid) as Dictionary
+		var st_def_c: Dictionary = JDirWlCls.call("get_story_scene", c_story_sid, {"_bashu_backdrop_override": "res://assets/art/stroll_scenes/stroll_bamboo_pavilion.webp"}) as Dictionary
+		var st_beats_c: Array = st_def_c.get("beats", []) as Array
+		var st_choices_c: Array = st_def_c.get("choices", []) as Array
+		var cb: RefCounted = CDDirCls.call("make_battle_board", test_pack, cid, {}, true) as RefCounted
+		cd_mock_v.set_meta("scenic_stage_id", str(ci.get("stage_id", "")))
+		cd_mock_v.set_meta("battle_title_prefix", str(ci.get("battle_title", "")))
+		var c_espec := EntryCls.call("build_entry_spec", cd_mock_v, cb) as Dictionary
+		var exp_tier_c := str(ci.get("tier", "ink_plaque"))
+		if str(look_c.get("id", "")) != cid or st_beats_c.size() < 4 or st_choices_c.size() < 2 or cb == null or str(c_espec.get("tier", "")) != exp_tier_c:
+			cd_all_valid = false
+	cd_mock_v.queue_free()
+
+	var cd_v_tmp := "user://e2e_chengdu_bashu_views_" + str(Time.get_ticks_usec()) + ".json"
+	for citem_p: Variant in cd_views:
+		var cid_p := str((citem_p as Dictionary).get("id", ""))
+		CDDirCls.call("record_story_done", cid_p, cd_v_tmp)
+		CDDirCls.call("record_battle_win", cid_p, cd_v_tmp)
+	var cd_v_sum := CDDirCls.call("completion_summary", cd_v_tmp) as Dictionary
+	var cd_ov := CDOvCls.new() as Control
+	root.add_child(cd_ov)
+	cd_ov.call("present", cd_v_sum, null, true, "views")
+	await process_frame
+	var cd_cards_ok := (
+		cd_ov.find_child("BashuViewCard_wanli_bridge", true, false) != null
+		and cd_ov.find_child("BashuViewCard_xue_tao_river", true, false) != null
+		and cd_ov.find_child("ChengduBashuTitleBadge", true, false) != null
+		and (cd_ov.find_child("ChengduBashuTitleBadge", true, false) as Control).visible
+	)
+	_check(
+		cd_all_valid
+		and int(cd_v_sum.get("stories_done", 0)) == 10
+		and int(cd_v_sum.get("battles_done", 0)) == 10
+		and bool(cd_v_sum.get("all_cleared", false))
+		and cd_cards_ok,
+		"ChengduBashuViewsDirector & Overlay validate all 10 Bashu views (story, battle board, Scheme C tier, 10/10 completion title)"
+	)
+
+	var cd_main_acts: Array = CDDirCls.call("all_main_acts") as Array
+	var cd_side_qs: Array = CDDirCls.call("all_side_quests") as Array
+	var cd_quests_valid := cd_main_acts.size() == 5 and cd_side_qs.size() == 11
+	var cd_q_tmp := "user://e2e_chengdu_quests_" + str(Time.get_ticks_usec()) + ".json"
+	for mitem_c: Variant in cd_main_acts:
+		var mc := mitem_c as Dictionary
+		var aid_c := str(mc.get("id", ""))
+		var st_mc := JDirWlCls.call("get_story_scene", str(mc.get("story_scene_id", "")), {"_bashu_backdrop_override": "res://assets/art/stroll_scenes/stroll_bamboo_pavilion.webp"}) as Dictionary
+		if st_mc.is_empty() or (st_mc.get("beats", []) as Array).is_empty():
+			cd_quests_valid = false
+		var post_mc := str(mc.get("post_story_id", ""))
+		if post_mc != "":
+			var pst_c := JDirWlCls.call("get_story_scene", post_mc, {}) as Dictionary
+			if pst_c.is_empty() or (pst_c.get("beats", []) as Array).is_empty():
+				cd_quests_valid = false
+		CDDirCls.call("record_main_act_story", aid_c, cd_q_tmp)
+		CDDirCls.call("record_main_act_battle", aid_c, cd_q_tmp)
+	for sitem_c: Variant in cd_side_qs:
+		var sqc := sitem_c as Dictionary
+		var sid_c := str(sqc.get("id", ""))
+		if str(sqc.get("kind", "")) == "story":
+			var ssc := JDirWlCls.call("get_story_scene", str(sqc.get("story_id", "")), {}) as Dictionary
+			if ssc.is_empty() or (ssc.get("beats", []) as Array).is_empty():
+				cd_quests_valid = false
+		CDDirCls.call("record_side_done", sid_c, cd_q_tmp)
+	var cd_sum := CDDirCls.call("chengdu_quest_summary", {}, {}, {}, {}, cd_v_tmp, cd_q_tmp) as Dictionary
+	cd_ov.call("present", cd_sum, null, true, "main")
+	await process_frame
+	var cd_main_tab_ok := cd_ov.find_child("ChengduMainActCard_cd_main_1", true, false) != null and cd_ov.find_child("ChengduMainActCard_cd_main_5", true, false) != null
+	cd_ov.call("_switch_tab", "side")
+	await process_frame
+	var cd_side_tab_ok := cd_ov.find_child("ChengduSideCard_side_cd_bridge", true, false) != null and cd_ov.find_child("ChengduSideCard_side_ens_jinjiang_herb", true, false) != null
+	_check(
+		cd_quests_valid
+		and int(cd_sum.get("main_cleared", 0)) == 5
+		and int(cd_sum.get("side_cleared", 0)) == 11
+		and bool(cd_sum.get("all_chengdu_done", false))
+		and cd_main_tab_ok
+		and cd_side_tab_ok,
+		"Chengdu Chronicle unifies 5 main acts, 11 side quests, and 10 Bashu views across all 3 tabs"
+	)
+	cd_ov.queue_free()
+
+	# Verify Round 6: Shushan cultivation story triggers & DualCityQuestBox link to Chengdu/Hangzhou chronicles
+	var MDirR6Cls: GDScript = load("res://scripts/chapter1/xiake_month_director.gd") as GDScript
+	var ev_y6 := MDirR6Cls.call("build_event_spec", "year_ev_06", {"flags": {"year_mode": true}, "mode": "year", "turn": 6}) as Dictionary
+	var ev_y10 := MDirR6Cls.call("build_event_spec", "year_ev_10", {"flags": {"year_mode": true}, "mode": "year", "turn": 10}) as Dictionary
+	var ev_mc := MDirR6Cls.call("build_event_spec", "month_ev_cities", {"flags": {"month_mode": true}, "mode": "month", "turn": 7}) as Dictionary
+	var y6_ch := (ev_y6.get("choices", []) as Array)[0] as Dictionary if not (ev_y6.get("choices", []) as Array).is_empty() else {}
+	var y10_ch := (ev_y10.get("choices", []) as Array)[0] as Dictionary if not (ev_y10.get("choices", []) as Array).is_empty() else {}
+	var mc_ch0 := (ev_mc.get("choices", []) as Array)[0] as Dictionary if (ev_mc.get("choices", []) as Array).size() >= 2 else {}
+	var mc_ch1 := (ev_mc.get("choices", []) as Array)[1] as Dictionary if (ev_mc.get("choices", []) as Array).size() >= 2 else {}
+	var StageR6Cls: GDScript = load("res://scripts/chapter1/xiake_cultivation_stage.gd") as GDScript
+	var st_r6 := StageR6Cls.new() as Control
+	root.add_child(st_r6)
+	st_r6.call("setup", {
+		"state": {"phase": "ready", "scene": "tingyu_corridor", "slot": 0, "stats": {"energy": 80, "mood": 70}, "flags": {}},
+		"pack": test_pack,
+		"actions": [],
+		"scene_surface": view_i.find_child("SceneSurface", true, false),
+		"callbacks": {},
+	})
+	await process_frame
+	var dc_cd_btn := st_r6.find_child("DualCityChronicleBtn_chengdu", true, false) as Button
+	var dc_hz_btn := st_r6.find_child("DualCityChronicleBtn_hangzhou", true, false) as Button
+	_check(
+		str(y6_ch.get("follow_up", "")) == "open_city_chronicle"
+		and str(y6_ch.get("follow_arg", "")) == "chengdu"
+		and str(y10_ch.get("follow_up", "")) == "open_city_chronicle"
+		and str(y10_ch.get("follow_arg", "")) == "hangzhou"
+		and str(mc_ch0.get("follow_up", "")) == "open_city_chronicle"
+		and str(mc_ch0.get("follow_arg", "")) == "chengdu"
+		and str(mc_ch1.get("follow_up", "")) == "open_city_chronicle"
+		and str(mc_ch1.get("follow_arg", "")) == "hangzhou"
+		and dc_cd_btn != null
+		and dc_hz_btn != null,
+		"Cultivation triggers year_ev_06, year_ev_10, month_ev_cities & DualCityQuestBox link to dual-city chronicles"
+	)
+	st_r6.queue_free()
+	await process_frame
+
 	view_i.queue_free()
 	await process_frame

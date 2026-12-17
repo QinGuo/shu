@@ -6,6 +6,8 @@ class_name Chapter1FullJourneyDirector
 ## 串联为可从零完整通关的一体化武侠主线，并保持现有自由模式与四幕切片完全兼容。
 
 const BuildSystem := preload("res://scripts/chapter1/chapter1_build_system.gd")
+const WestLakeTenViews := preload("res://scripts/chapter1/westlake_ten_views_director.gd")
+const ChengduBashuViews := preload("res://scripts/chapter1/chengdu_bashu_views_director.gd")
 
 const CHAPTERS: Array[Dictionary] = [
 	{"id": "ch1_init", "num": "一", "title": "蜀山拜师", "short": "山门入道 · 师父授剑"},
@@ -2708,6 +2710,10 @@ const STORY_SCENES: Dictionary = {
 
 
 static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Dictionary:
+	if scene_id.begins_with("story_westlake_"):
+		return WestLakeTenViews.get_story_scene(scene_id, str(flags.get("_westlake_backdrop_override", "")), flags)
+	if scene_id.begins_with("story_bashu_"):
+		return ChengduBashuViews.get_story_scene(scene_id, str(flags.get("_bashu_backdrop_override", "")), flags)
 	var d: Dictionary = (STORY_SCENES.get(scene_id, {}) as Dictionary).duplicate(true)
 	if d.is_empty():
 		return d

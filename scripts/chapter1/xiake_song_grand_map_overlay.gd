@@ -72,8 +72,8 @@ const LANDMARKS: Array[Dictionary] = [
 		],
 		"map_enter_label": "▶ 进入成都城",
 		"map_alt_label": "万里桥试剑",
-		"primary": {"id": "city_chengdu", "label": "★ 入城 · 漫游成都五十四坊"},
-		"secondary": {"id": "battle_chengdu", "label": "万里桥 3D 护船试锋"},
+		"primary": {"id": "city_chengdu", "label": "★ 入城 · 漫游成都五十四坊与巴蜀风物"},
+		"secondary": {"id": "open_chengdu_chronicle", "label": "★ 成都总志 · 巴蜀风物（十景剧情×试剑）"},
 	},
 	{
 		"id": "qingcheng",
@@ -192,8 +192,8 @@ const LANDMARKS: Array[Dictionary] = [
 		],
 		"map_enter_label": "▶ 进入杭州城",
 		"map_alt_label": "断桥烟雨战",
-		"primary": {"id": "city_hangzhou", "label": "★ 入城 · 漫游杭州五十四景"},
-		"secondary": {"id": "battle_hangzhou", "label": "西湖断桥 3D 烟雨试剑"},
+		"primary": {"id": "city_hangzhou", "label": "★ 入城 · 漫游杭州城与西湖十景"},
+		"secondary": {"id": "open_westlake_ten_views", "label": "★ 西湖十景 · 游剑志（十景剧情×试剑）"},
 	},
 	{
 		"id": "tianheng_summit",

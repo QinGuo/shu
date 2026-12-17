@@ -843,6 +843,22 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
             html_src = html_src.replace(old_check, new_check, 1)
         fast_stream_js = """const engine = new Engine(GODOT_CONFIG);
 window.__shuDeferredPrompt = null;
+window.__shuPendingImportCode = '';
+window.__shuOpenSaveCodeModal = function() {
+	var modal = document.getElementById('shu-savecode-modal');
+	var ta = document.getElementById('shu-savecode-ta');
+	if (!modal || !ta) return;
+	ta.value = '';
+	modal.classList.add('open');
+	setTimeout(function(){ try { ta.focus(); } catch(e){} }, 30);
+	if (navigator.clipboard && navigator.clipboard.readText) {
+		navigator.clipboard.readText().then(function(txt) {
+			if (txt && txt.trim().indexOf('SHU1:') === 0 && !ta.value) {
+				ta.value = txt.trim();
+			}
+		}).catch(function(){});
+	}
+};
 window.addEventListener('beforeinstallprompt', function(ev) {
 	ev.preventDefault();
 	window.__shuDeferredPrompt = ev;
@@ -1078,6 +1094,44 @@ window.__shuFetchPack = function(url, vfsPath) {
 \t\t#shu-pwa-guide.open {
 \t\t\tdisplay: block;
 \t\t}
+\t\t#shu-savecode-modal {
+\t\t\tdisplay: none;
+\t\t\tposition: fixed;
+\t\t\tinset: 0;
+\t\t\tz-index: 10005;
+\t\t\tbackground: rgba(18, 16, 13, 0.72);
+\t\t\talign-items: center;
+\t\t\tjustify-content: center;
+\t\t\tpadding: 16px;
+\t\t}
+\t\t#shu-savecode-modal.open {
+\t\t\tdisplay: flex;
+\t\t}
+\t\t#shu-savecode-card {
+\t\t\twidth: min(480px, 100%);
+\t\t\tbackground: #f8f0df;
+\t\t\tborder: 2px solid #b88e42;
+\t\t\tborder-radius: 10px;
+\t\t\tpadding: 14px 16px;
+\t\t\tcolor: #2b231b;
+\t\t\tfont-size: 13px;
+\t\t\tbox-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+\t\t}
+\t\t#shu-savecode-ta {
+\t\t\twidth: 100%;
+\t\t\tbox-sizing: border-box;
+\t\t\tmargin: 10px 0;
+\t\t\tpadding: 8px 10px;
+\t\t\tborder: 1px solid #a98643;
+\t\t\tborder-radius: 6px;
+\t\t\tbackground: #fffaf0;
+\t\t\tcolor: #2b231b;
+\t\t\tfont-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+\t\t\tfont-size: 12px;
+\t\t\tresize: vertical;
+\t\t\t-webkit-user-select: text;
+\t\t\tuser-select: text;
+\t\t}
 \t\t@media (max-width: 900px) and (orientation: portrait) {
 \t\t\t#mobile-orient-tip.shu-tip-active {
 \t\t\t\tdisplay: flex;
@@ -1133,6 +1187,16 @@ window.__shuFetchPack = function(url, vfsPath) {
 \t<div><strong>添加到手机主屏幕（类 App 全屏体验）</strong><br>iPhone Safari：点底部「分享」按钮 →「添加到主屏幕」<br>安卓 Chrome / Edge：点右上角菜单 →「安装应用 / 添加到主屏幕」</div>
 \t<div style="text-align:right;margin-top:8px;"><button type="button" class="shu-bar-btn" id="shu-pwa-close">明白了</button></div>
 </div>
+<div id="shu-savecode-modal" role="dialog" aria-modal="true">
+\t<div id="shu-savecode-card">
+\t\t<div><strong>粘贴便携存档码（SHU1:）</strong></div>
+\t\t<textarea id="shu-savecode-ta" rows="5" placeholder="在此长按或按 Ctrl+V 粘贴 SHU1: 开头存档码…"></textarea>
+\t\t<div style="display:flex;justify-content:flex-end;gap:8px;">
+\t\t\t<button type="button" class="shu-bar-btn alt" id="shu-savecode-cancel">取消</button>
+\t\t\t<button type="button" class="shu-bar-btn" id="shu-savecode-ok">确认导入</button>
+\t\t</div>
+\t</div>
+</div>
 <div id="mobile-orient-tip" class="shu-tip-active" role="status">
 \t<span>横屏视野更佳 · 支持双指缩放与单指拖移</span>
 \t<div class="shu-bar-actions">
@@ -1171,14 +1235,33 @@ window.__shuFetchPack = function(url, vfsPath) {
 \t\tif (window.__shuToggleFullscreen) window.__shuToggleFullscreen();
 \t});
 \tif (pwaBtn) pwaBtn.addEventListener('click', function(){
-\t\tif (window.__shuDeferredPrompt) {
-\t\t\twindow.__shuDeferredPrompt.prompt();
+\t\tvar p = window.__shuDeferredPrompt;
+\t\tif (p) {
 \t\t\twindow.__shuDeferredPrompt = null;
+\t\t\ttry {
+\t\t\t\tvar res = p.prompt();
+\t\t\t\tif (res && typeof res.catch === 'function') {
+\t\t\t\t\tres.catch(function(){ if (pwaGuide) pwaGuide.classList.add('open'); });
+\t\t\t\t}
+\t\t\t} catch(e) {
+\t\t\t\tif (pwaGuide) pwaGuide.classList.add('open');
+\t\t\t}
 \t\t} else if (pwaGuide) {
 \t\t\tpwaGuide.classList.toggle('open');
 \t\t}
 \t});
 \tif (pwaClose && pwaGuide) pwaClose.addEventListener('click', function(){ pwaGuide.classList.remove('open'); });
+\tvar scModal = document.getElementById('shu-savecode-modal');
+\tvar scTa = document.getElementById('shu-savecode-ta');
+\tvar scOk = document.getElementById('shu-savecode-ok');
+\tvar scCancel = document.getElementById('shu-savecode-cancel');
+\tif (scOk && scModal && scTa) scOk.addEventListener('click', function(){
+\t\twindow.__shuPendingImportCode = (scTa.value || '').trim();
+\t\tscModal.classList.remove('open');
+\t});
+\tif (scCancel && scModal) scCancel.addEventListener('click', function(){
+\t\tscModal.classList.remove('open');
+\t});
 \tvar tips = [
 \t\t'蜀山剑诀：战棋侧击与背袭皆可大幅增益，湿石雷雨时震退尤胜。',
 \t\t'西湖烟雨：孤山旧书肆抄书女「林楚汐」，伞骨竟刻天心古剑纹。',

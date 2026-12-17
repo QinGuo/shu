@@ -1,0 +1,1714 @@
+extends RefCounted
+class_name ChengduBashuViewsDirector
+
+## 锦官成都总志：五幕主线剧情与决战 · 十一卷支线奇遇与红颜 · 巴蜀风物十景（景景有剧、景景有战）
+## 所有成都坊市实景图于运行时从 chengdu.pck 宿主按 scene_id 动态解析，不在核心包写入 chengdu 资源字面量。
+
+const ShushanSandboxArenaDirector := preload("res://scripts/chapter1/shushan_sandbox_arena_director.gd")
+const CourtyardHumanRules := preload("res://scripts/chapter1/courtyard_human_rules.gd")
+
+const PROGRESS_PATH := "user://shu_chengdu_bashu_views.json"
+const CHENGDU_QUEST_PATH := "user://shu_chengdu_quests.json"
+const FALLBACK_BACKDROP := "res://assets/art/stroll_scenes/stroll_bamboo_pavilion.webp"
+const ALL_CLEARED_TITLE := "锦官寻芳客"
+
+const BASHU_TEN_VIEWS: Array[Dictionary] = [
+	{
+		"id": "wanli_bridge",
+		"order": 1,
+		"numeral": "一",
+		"name": "万里桥烟波",
+		"subtitle": "锦江晚渡 · 护船起剑",
+		"scene_id": "chengdu_wanli",
+		"alias_scenes": [],
+		"story_scene_id": "story_bashu_wanli_bridge",
+		"battle_title": "万里桥烟波 · 护舟试剑",
+		"stage_id": "stage_chengdu_wanli",
+		"hour": "申时",
+		"weather": "clear",
+		"music_suite": "chengdu_jinjiang_breeze",
+		"companion_id": "hongying",
+		"companion_name": "祝红缨",
+		"tier": "ink_plaque",
+		"opponent_summary": "锦江浪客 × 暗哨弓手",
+		"open_log": "【巴蜀十景 · 万里桥烟波】偕祝红缨立定万里桥石栏，截住借货船混入城内的江畔伏兵！",
+		"enemies": [
+			{
+				"id": "blade_disciple",
+				"name": "锦江浪客",
+				"short_name": "浪客",
+				"team": "enemy",
+				"pos": [4, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 22,
+				"max_hp": 22,
+				"charging": false,
+				"attack": {"label": "急流快斩", "effect": "strike", "range": 1, "damage": 4},
+			},
+			{
+				"id": "jinjiang_archer",
+				"name": "暗哨弓手",
+				"short_name": "弓手",
+				"team": "enemy",
+				"pos": [5, 3],
+				"facing": Vector2i(-1, 0),
+				"hp": 18,
+				"max_hp": 18,
+				"charging": false,
+				"attack": {"label": "桥栏点射", "effect": "strike", "range": 2, "damage": 3},
+			},
+		],
+		"story": {
+			"chapter": "巴蜀十景 · 其一",
+			"title": "万里桥烟波 · 护舟起剑",
+			"allow_skip": true,
+			"beats": [
+				{
+					"kind": "narration",
+					"speaker": "【旁白】",
+					"npc_id": "hongying",
+					"hero_expr": "neutral",
+					"npc_expr": "happy",
+					"npc_emote": "none",
+					"text": "万里桥石栏外锦江水声正急，醉仙居夜货才刚靠岸，桥头暗影里却陡然晃动数道刀光。",
+				},
+				{
+					"speaker": "祝红缨",
+					"npc_id": "hongying",
+					"hero_expr": "thoughtful",
+					"npc_expr": "happy",
+					"npc_emote": "sparkle",
+					"text": "祝红缨顺手拎起双刀笑出声来：「哟，水路货刚卸船就有人眼红？砚秋弟，咱俩在桥头替老船工清清场！」",
+				},
+				{
+					"speaker": "江砚秋",
+					"npc_id": "hongying",
+					"hero_expr": "happy",
+					"npc_expr": "happy",
+					"npc_emote": "none",
+					"text": "江砚秋按住剑柄望定桥中石栏：「借桥身窄道卡住左右两翼，莫教弓手站稳高处放冷箭！」",
+				},
+				{
+					"speaker": "祝红缨",
+					"npc_id": "hongying",
+					"hero_expr": "serious",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "红绸缠上刀柄一抖：「说得好——蜀山剑配上我这对双刃，今夜正好叫他们瞧瞧万里桥的规矩！」",
+				},
+			],
+			"choices": [
+				{
+					"label": "先抢万里桥中段石栏，借双人合击截断来路",
+					"react_beats": [
+						{
+							"speaker": "祝红缨",
+							"npc_id": "hongying",
+							"hero_expr": "serious",
+							"npc_expr": "happy",
+							"npc_emote": "sparkle",
+							"text": "祝红缨大笑应声：「够痛快！左侧交给我，右侧剑眼归你！」",
+						},
+					],
+				},
+				{
+					"label": "沉心聚气循桥阶斜切，直扑后排暗哨弓手",
+					"react_beats": [
+						{
+							"speaker": "江砚秋",
+							"npc_id": "hongying",
+							"hero_expr": "serious",
+							"npc_expr": "serious",
+							"npc_emote": "none",
+							"text": "江风阵阵作响，青锋出鞘划破江雾，两人一齐跃入战阵！",
+						},
+					],
+				},
+			],
+		},
+	},
+	{
+		"id": "brocade_guild",
+		"order": 2,
+		"numeral": "二",
+		"name": "蜀锦织坊云霞",
+		"subtitle": "染架穿林 · 护梭保丝",
+		"scene_id": "chengdu_brocade",
+		"alias_scenes": [],
+		"story_scene_id": "story_bashu_brocade_guild",
+		"battle_title": "蜀锦织坊 · 染巷交锋",
+		"stage_id": "stage_chengdu_wanli",
+		"hour": "巳时",
+		"weather": "clear",
+		"music_suite": "chengdu_jinjiang_breeze",
+		"companion_id": "tinglan",
+		"companion_name": "沈听岚",
+		"tier": "ink_plaque",
+		"opponent_summary": "盐帮游侠 × 巷战快刀手",
+		"open_log": "【巴蜀十景 · 蜀锦织坊云霞】携手沈听岚护住染坊天蚕金丝，在朱锦垂幕间迎战盐帮劫丝之徒！",
+		"enemies": [
+			{
+				"id": "shushan_rival",
+				"name": "盐帮游侠",
+				"short_name": "盐帮",
+				"team": "enemy",
+				"pos": [4, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 23,
+				"max_hp": 23,
+				"charging": false,
+				"attack": {"label": "巷弄短刃", "effect": "strike", "range": 1, "damage": 4},
+			},
+			{
+				"id": "blade_disciple",
+				"name": "快刀帮众",
+				"short_name": "快刀",
+				"team": "enemy",
+				"pos": [5, 1],
+				"facing": Vector2i(-1, 0),
+				"hp": 19,
+				"max_hp": 19,
+				"charging": false,
+				"attack": {"label": "斜掠分纱", "effect": "strike", "range": 1, "damage": 3},
+			},
+		],
+		"story": {
+			"chapter": "巴蜀十景 · 其二",
+			"title": "蜀锦织坊云霞 · 染巷保丝",
+			"allow_skip": true,
+			"beats": [
+				{
+					"kind": "narration",
+					"speaker": "【旁白】",
+					"npc_id": "tinglan",
+					"hero_expr": "neutral",
+					"npc_expr": "neutral",
+					"npc_emote": "none",
+					"text": "城外织锦坊染架长影重重，几匹刚染就的朱锦还滴着清露，墙外却翻进数名蒙面劫丝客。",
+				},
+				{
+					"speaker": "沈听岚",
+					"npc_id": "tinglan",
+					"hero_expr": "thoughtful",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "沈听岚指尖轻拂一匹云锦低声道：「这一槽天蚕丝供着北边将士冬甲里衬，决不能落到盐帮黑市手里。」",
+				},
+				{
+					"speaker": "江砚秋",
+					"npc_id": "tinglan",
+					"hero_expr": "happy",
+					"npc_expr": "happy",
+					"npc_emote": "sparkle",
+					"text": "「染架刚好把院落隔成几条窄道，师姐只需守稳前架，我绕过去封死他们退路。」",
+				},
+				{
+					"speaker": "沈听岚",
+					"npc_id": "tinglan",
+					"hero_expr": "serious",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "寒霜剑意掠过垂锦而不损丝微：「动手吧，莫惊坏了院中老织机。」",
+				},
+			],
+			"choices": [
+				{
+					"label": "依染架掩护步步紧逼，以寒霜剑气封位",
+					"react_beats": [
+						{
+							"speaker": "沈听岚",
+							"npc_id": "tinglan",
+							"hero_expr": "serious",
+							"npc_expr": "happy",
+							"npc_emote": "sparkle",
+							"text": "沈听岚清目微正：「稳妥！我替你护住侧翼，一鼓作气拿下！」",
+						},
+					],
+				},
+				{
+					"label": "凌空踏架掠过纱帘，先手取回丝箱",
+					"react_beats": [
+						{
+							"speaker": "江砚秋",
+							"npc_id": "tinglan",
+							"hero_expr": "serious",
+							"npc_expr": "serious",
+							"npc_emote": "none",
+							"text": "青衣掠过染帘，风带朱锦翻飞，正与敌阵撞个正着！",
+						},
+					],
+				},
+			],
+		},
+	},
+	{
+		"id": "wuhou_shrine",
+		"order": 3,
+		"numeral": "三",
+		"name": "武侯祠古柏",
+		"subtitle": "柏影石阶 · 刀剑论道",
+		"scene_id": "chengdu_wuhou",
+		"alias_scenes": [],
+		"story_scene_id": "story_bashu_wuhou_shrine",
+		"battle_title": "武侯祠古柏 · 西川论刀",
+		"stage_id": "stage_qingcheng_gate",
+		"hour": "申时",
+		"weather": "clear",
+		"music_suite": "boss_storm_duel",
+		"companion_id": "hongying",
+		"companion_name": "祝红缨",
+		"tier": "boss_duel",
+		"opponent_summary": "西川刀主 · 陆沉舟 × 刀馆门徒",
+		"open_log": "【巴蜀十景 · 武侯祠古柏】苍苍古柏影下，西川刀主陆沉舟横刀邀试蜀山剑骨分量！",
+		"enemies": [
+			{
+				"id": "lu_chenzhou",
+				"name": "陆沉舟",
+				"short_name": "陆沉舟",
+				"team": "enemy",
+				"pos": [4, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 36,
+				"max_hp": 36,
+				"is_boss": true,
+				"charging": false,
+				"attack": {"label": "西川断潮刀", "effect": "heavy", "range": 1, "damage": 6},
+			},
+			{
+				"id": "blade_disciple",
+				"name": "刀馆门徒",
+				"short_name": "刀徒",
+				"team": "enemy",
+				"pos": [5, 1],
+				"facing": Vector2i(-1, 0),
+				"hp": 20,
+				"max_hp": 20,
+				"charging": false,
+				"attack": {"label": "平劈护阵", "effect": "strike", "range": 1, "damage": 4},
+			},
+		],
+		"story": {
+			"chapter": "巴蜀十景 · 其三",
+			"title": "武侯祠古柏 · 西川论刀",
+			"allow_skip": true,
+			"beats": [
+				{
+					"kind": "narration",
+					"speaker": "【旁白】",
+					"npc_id": "hongying",
+					"hero_expr": "neutral",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "武侯祠外古柏参天，柏影压在石阶上。石案旁那名身披玄色披风的刀客缓缓起身，正是西川刀主陆沉舟。",
+				},
+				{
+					"speaker": "祝红缨",
+					"npc_id": "hongying",
+					"hero_expr": "thoughtful",
+					"npc_expr": "serious",
+					"npc_emote": "sparkle",
+					"text": "祝红缨低声叮嘱：「陆沉舟这人外冷心直，刀势大开大合从不玩虚招，待会儿留心他蓄力那一记重劈。」",
+				},
+				{
+					"speaker": "江砚秋",
+					"npc_id": "hongying",
+					"hero_expr": "serious",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "江砚秋抱拳回礼：「久仰西川刀主大名，今日能在此与前辈论剑印心，正合我意！」",
+				},
+				{
+					"speaker": "祝红缨",
+					"npc_id": "hongying",
+					"hero_expr": "happy",
+					"npc_expr": "happy",
+					"npc_emote": "none",
+					"text": "「既在武侯古柏前动武，咱们就用最堂皇的阵法接他三刀！」",
+				},
+			],
+			"choices": [
+				{
+					"label": "以蜀山守势先化重刀初锋，再图反破",
+					"react_beats": [
+						{
+							"speaker": "祝红缨",
+							"npc_id": "hongying",
+							"hero_expr": "serious",
+							"npc_expr": "happy",
+							"npc_emote": "sparkle",
+							"text": "红缨扬刀护定前阶：「稳住呼吸，他蓄刀时便是破绽！」",
+						},
+					],
+				},
+				{
+					"label": "双锋抢先压步合击，以快制沉",
+					"react_beats": [
+						{
+							"speaker": "江砚秋",
+							"npc_id": "hongying",
+							"hero_expr": "serious",
+							"npc_expr": "serious",
+							"npc_emote": "none",
+							"text": "柏影微晃，清锋与红缨双刃一齐迎上西川沉刀！",
+						},
+					],
+				},
+			],
+		},
+	},
+	{
+		"id": "dufu_caotang",
+		"order": 4,
+		"numeral": "四",
+		"name": "杜甫草堂修竹",
+		"subtitle": "茅檐竹影 · 守诗试剑",
+		"scene_id": "chengdu_caotang",
+		"alias_scenes": [],
+		"story_scene_id": "story_bashu_dufu_caotang",
+		"battle_title": "杜甫草堂 · 竹径比剑",
+		"stage_id": "stage_bamboo_pavilion",
+		"hour": "卯时",
+		"weather": "clear",
+		"music_suite": "chengdu_jinjiang_breeze",
+		"companion_id": "yunzhou",
+		"companion_name": "顾云舟",
+		"tier": "ink_plaque",
+		"opponent_summary": "青衣剑生 × 访客试剑者",
+		"open_log": "【巴蜀十景 · 杜甫草堂修竹】与顾云舟于草堂竹篱外清谈诗韵，却遇几名闻名前来切磋的蜀中剑生！",
+		"enemies": [
+			{
+				"id": "jiangnan_duelist",
+				"name": "青衣剑生",
+				"short_name": "剑生",
+				"team": "enemy",
+				"pos": [4, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 22,
+				"max_hp": 22,
+				"charging": false,
+				"attack": {"label": "竹韵刺剑", "effect": "strike", "range": 1, "damage": 4},
+			},
+			{
+				"id": "shushan_rival",
+				"name": "蜀中游士",
+				"short_name": "游士",
+				"team": "enemy",
+				"pos": [5, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 20,
+				"max_hp": 20,
+				"charging": false,
+				"attack": {"label": "清风掠步", "effect": "strike", "range": 1, "damage": 3},
+			},
+		],
+		"story": {
+			"chapter": "巴蜀十景 · 其四",
+			"title": "杜甫草堂修竹 · 竹影切磋",
+			"allow_skip": true,
+			"beats": [
+				{
+					"kind": "narration",
+					"speaker": "【旁白】",
+					"npc_id": "yunzhou",
+					"hero_expr": "neutral",
+					"npc_expr": "happy",
+					"npc_emote": "none",
+					"text": "晨光斜落草堂茅檐，修竹清风吹拂石案，两卷诗抄压着石镇纸，院外走来两名束冠青年剑生。",
+				},
+				{
+					"speaker": "顾云舟",
+					"npc_id": "yunzhou",
+					"hero_expr": "happy",
+					"npc_expr": "happy",
+					"npc_emote": "sparkle",
+					"text": "顾云舟摇折扇笑道：「听闻蜀山少侠游历锦官，蜀中书院剑生特来草堂前以剑代笔讨教十招，莫扫了人家雅兴。」",
+				},
+				{
+					"speaker": "江砚秋",
+					"npc_id": "yunzhou",
+					"hero_expr": "thoughtful",
+					"npc_expr": "happy",
+					"npc_emote": "none",
+					"text": "「既是在草堂清幽之地交手，须得点到为止、竹叶不落才见真功力。」",
+				},
+				{
+					"speaker": "顾云舟",
+					"npc_id": "yunzhou",
+					"hero_expr": "serious",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "「正合此意——点破对方架势却不伤茅檐一竹一木，看招！」",
+				},
+			],
+			"choices": [
+				{
+					"label": "以点破破招应手试剑，令竹叶安然不惊",
+					"react_beats": [
+						{
+							"speaker": "顾云舟",
+							"npc_id": "yunzhou",
+							"hero_expr": "happy",
+							"npc_expr": "happy",
+							"npc_emote": "sparkle",
+							"text": "云舟含笑收扇：「好定力！此招清雅，正是草堂风骨！」",
+						},
+					],
+				},
+				{
+					"label": "沿竹影滑步换位，与云舟形成左右夹击",
+					"react_beats": [
+						{
+							"speaker": "江砚秋",
+							"npc_id": "yunzhou",
+							"hero_expr": "serious",
+							"npc_expr": "serious",
+							"npc_emote": "none",
+							"text": "两人步法合拍，竹风起处剑光如水般涌开！",
+						},
+					],
+				},
+			],
+		},
+	},
+	{
+		"id": "qingyang_palace",
+		"order": 5,
+		"numeral": "五",
+		"name": "青羊宫道阶",
+		"subtitle": "道观清阶 · 青城剑影",
+		"scene_id": "chengdu_qingyang_palace",
+		"alias_scenes": ["chengdu_qingyang"],
+		"story_scene_id": "story_bashu_qingyang_palace",
+		"battle_title": "青羊宫道阶 · 青城剑阵",
+		"stage_id": "stage_wentian_altar",
+		"hour": "申时",
+		"weather": "clear",
+		"music_suite": "cangyuan_altar_duel",
+		"companion_id": "tinglan",
+		"companion_name": "沈听岚",
+		"tier": "boss_duel",
+		"opponent_summary": "青城玄霄 × 道门试剑客",
+		"open_log": "【巴蜀十景 · 青羊宫道阶】道观青阶之上，青城高手玄霄奉旧令前来试探蜀山剑心真意！",
+		"enemies": [
+			{
+				"id": "boss_xuanxiao",
+				"name": "玄霄",
+				"short_name": "玄霄",
+				"team": "enemy",
+				"pos": [4, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 34,
+				"max_hp": 34,
+				"is_boss": true,
+				"charging": false,
+				"attack": {"label": "青城清规剑", "effect": "heavy", "range": 1, "damage": 5},
+			},
+			{
+				"id": "shushan_rival",
+				"name": "道阶门人",
+				"short_name": "门人",
+				"team": "enemy",
+				"pos": [5, 3],
+				"facing": Vector2i(-1, 0),
+				"hp": 20,
+				"max_hp": 20,
+				"charging": false,
+				"attack": {"label": "归元刺", "effect": "strike", "range": 1, "damage": 3},
+			},
+		],
+		"story": {
+			"chapter": "巴蜀十景 · 其五",
+			"title": "青羊宫道阶 · 青城清规",
+			"allow_skip": true,
+			"beats": [
+				{
+					"kind": "narration",
+					"speaker": "【旁白】",
+					"npc_id": "tinglan",
+					"hero_expr": "neutral",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "青羊宫石阶转过背风回廊，香火轻绕之中，玄霄正负手立于八卦石台前端详道碑。",
+				},
+				{
+					"speaker": "沈听岚",
+					"npc_id": "tinglan",
+					"hero_expr": "thoughtful",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "沈听岚轻声道：「玄霄师兄昔年与大师父有过一诺，今日他在此拦阶，多半是为勘验蜀山后辈剑心是否纯正。」",
+				},
+				{
+					"speaker": "江砚秋",
+					"npc_id": "tinglan",
+					"hero_expr": "serious",
+					"npc_expr": "serious",
+					"npc_emote": "sparkle",
+					"text": "「既非恶意拼杀，便以清心正剑堂堂正正应他这一场！」",
+				},
+				{
+					"speaker": "沈听岚",
+					"npc_id": "tinglan",
+					"hero_expr": "serious",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "长剑微微一吟：「石阶转角正好藏蓄力剑意，莫大意。」",
+				},
+			],
+			"choices": [
+				{
+					"label": "抢占道坛中位，以沉稳剑意化解玄霄重压",
+					"react_beats": [
+						{
+							"speaker": "沈听岚",
+							"npc_id": "tinglan",
+							"hero_expr": "serious",
+							"npc_expr": "happy",
+							"npc_emote": "sparkle",
+							"text": "沈听岚点首示意：「好！双剑同心，请玄霄前辈指教！」",
+						},
+					],
+				},
+				{
+					"label": "顺风廊侧身切入，先清其道阶旁翼",
+					"react_beats": [
+						{
+							"speaker": "江砚秋",
+							"npc_id": "tinglan",
+							"hero_expr": "serious",
+							"npc_expr": "serious",
+							"npc_emote": "none",
+							"text": "长袖微动，双剑寒芒破开道观清烟！",
+						},
+					],
+				},
+			],
+		},
+	},
+	{
+		"id": "huanhua_creek",
+		"order": 6,
+		"numeral": "六",
+		"name": "浣花溪清汀",
+		"subtitle": "浅水松针 · 药草护溪",
+		"scene_id": "chengdu_huanhua",
+		"alias_scenes": ["chengdu_baihua"],
+		"story_scene_id": "story_bashu_huanhua_creek",
+		"battle_title": "浣花溪清汀 · 溪汀护草",
+		"stage_id": "stage_herb_valley",
+		"hour": "辰时",
+		"weather": "clear",
+		"music_suite": "chengdu_jinjiang_breeze",
+		"companion_id": "xiaotang",
+		"companion_name": "唐小棠",
+		"tier": "ink_plaque",
+		"opponent_summary": "溪畔劫药徒 × 暗桩弓手",
+		"open_log": "【巴蜀十景 · 浣花溪清汀】偕唐小棠沿溪汀采收晨露药草，惊动潜伏芦苇里的夜间劫药徒！",
+		"enemies": [
+			{
+				"id": "jinjiang_archer",
+				"name": "芦苇暗弓",
+				"short_name": "暗弓",
+				"team": "enemy",
+				"pos": [5, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 19,
+				"max_hp": 19,
+				"charging": false,
+				"attack": {"label": "芦影毒箭", "effect": "strike", "range": 2, "damage": 4},
+			},
+			{
+				"id": "ch2_altar_guard",
+				"name": "劫药铁卫",
+				"short_name": "劫卫",
+				"team": "enemy",
+				"pos": [4, 1],
+				"facing": Vector2i(-1, 0),
+				"hp": 22,
+				"max_hp": 22,
+				"charging": false,
+				"attack": {"label": "重木短刃", "effect": "strike", "range": 1, "damage": 4},
+			},
+		],
+		"story": {
+			"chapter": "巴蜀十景 · 其六",
+			"title": "浣花溪清汀 · 溪畔采灵",
+			"allow_skip": true,
+			"beats": [
+				{
+					"kind": "narration",
+					"speaker": "【旁白】",
+					"npc_id": "xiaotang",
+					"hero_expr": "neutral",
+					"npc_expr": "happy",
+					"npc_emote": "none",
+					"text": "浣花溪浅水推着松针绕石而过，汀岸新长几丛七叶清心草，水草背后却暗伏了劫药之人。",
+				},
+				{
+					"speaker": "唐小棠",
+					"npc_id": "xiaotang",
+					"hero_expr": "surprised",
+					"npc_expr": "angry",
+					"npc_emote": "exclaim",
+					"text": "唐小棠皱起鼻尖哼了一声：「连药王谷刚种出的新草也想连根拔走？师兄，咱们教教他们先来后到！」",
+				},
+				{
+					"speaker": "江砚秋",
+					"npc_id": "xiaotang",
+					"hero_expr": "happy",
+					"npc_expr": "happy",
+					"npc_emote": "sparkle",
+					"text": "「溪水浅而芦苇密，小棠只需用暗器压住弓手，近战交给我打发。」",
+				},
+				{
+					"speaker": "唐小棠",
+					"npc_id": "xiaotang",
+					"hero_expr": "serious",
+					"npc_expr": "happy",
+					"npc_emote": "none",
+					"text": "三枚银杏针夹入指缝：「遵命！一个都不放走！」",
+				},
+			],
+			"choices": [
+				{
+					"label": "踏浅水越溪近身，护下药汀再合击弓手",
+					"react_beats": [
+						{
+							"speaker": "唐小棠",
+							"npc_id": "xiaotang",
+							"hero_expr": "happy",
+							"npc_expr": "happy",
+							"npc_emote": "sparkle",
+							"text": "小棠笑眯眯地补了一手银针：「师兄好身手，看我截断那贼人后退草路！」",
+						},
+					],
+				},
+				{
+					"label": "由小棠暗器先行打乱站位，借石径切入",
+					"react_beats": [
+						{
+							"speaker": "江砚秋",
+							"npc_id": "xiaotang",
+							"hero_expr": "serious",
+							"npc_expr": "serious",
+							"npc_emote": "none",
+							"text": "寒针与青锋前后交响，水花溅起时已踏入阵中！",
+						},
+					],
+				},
+			],
+		},
+	},
+	{
+		"id": "qin_terrace",
+		"order": 7,
+		"numeral": "七",
+		"name": "琴台旧巷弦音",
+		"subtitle": "檐下抚琴 · 音律试锋",
+		"scene_id": "chengdu_qin_terrace",
+		"alias_scenes": [],
+		"story_scene_id": "story_bashu_qin_terrace",
+		"battle_title": "琴台旧巷 · 弦歌试剑",
+		"stage_id": "stage_tingyu_rain",
+		"hour": "酉时",
+		"weather": "rain",
+		"music_suite": "chengdu_jinjiang_breeze",
+		"companion_id": "chuxi",
+		"companion_name": "林楚汐",
+		"tier": "ink_plaque",
+		"opponent_summary": "抚琴刺客 × 青衣剑客",
+		"open_log": "【巴蜀十景 · 琴台旧巷弦音】陪林楚汐在琴台旧巷避雨听琴，檐下乐师拨弦之间忽然藏针发难！",
+		"enemies": [
+			{
+				"id": "xihu_flute_scholar",
+				"name": "琴台乐师",
+				"short_name": "乐师",
+				"team": "enemy",
+				"pos": [4, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 21,
+				"max_hp": 21,
+				"charging": false,
+				"attack": {"label": "弦风暗波", "effect": "strike", "range": 2, "damage": 4},
+			},
+			{
+				"id": "jiangnan_duelist",
+				"name": "檐影剑客",
+				"short_name": "剑客",
+				"team": "enemy",
+				"pos": [5, 1],
+				"facing": Vector2i(-1, 0),
+				"hp": 20,
+				"max_hp": 20,
+				"charging": false,
+				"attack": {"label": "巷角快刺", "effect": "strike", "range": 1, "damage": 4},
+			},
+		],
+		"story": {
+			"chapter": "巴蜀十景 · 其七",
+			"title": "琴台旧巷弦音 · 雨夜听弦",
+			"allow_skip": true,
+			"beats": [
+				{
+					"kind": "narration",
+					"speaker": "【旁白】",
+					"npc_id": "chuxi",
+					"hero_expr": "neutral",
+					"npc_expr": "shy",
+					"npc_emote": "music",
+					"text": "雨滴敲在琴台旧巷瓦檐，琴案上本是一曲安神凤求凰，拨至第三段宫商处弦音却忽然转急。",
+				},
+				{
+					"speaker": "林楚汐",
+					"npc_id": "chuxi",
+					"hero_expr": "surprised",
+					"npc_expr": "serious",
+					"npc_emote": "sparkle",
+					"text": "林楚汐指尖微顿，反手撑起清澜青伞护在你身前：「……砚秋留心！有人借琴弦震动藏了内家劲气！」",
+				},
+				{
+					"speaker": "江砚秋",
+					"npc_id": "chuxi",
+					"hero_expr": "serious",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "「难怪古巷静得反常！伞开三寸，跟我从左檐破阵！」",
+				},
+				{
+					"speaker": "林楚汐",
+					"npc_id": "chuxi",
+					"hero_expr": "happy",
+					"npc_expr": "happy",
+					"npc_emote": "heart",
+					"text": "伞面水珠震落如珠帘：「……我在临安听惯西湖雨，到了成都，有你陪着听弦便不怕。」",
+				},
+			],
+			"choices": [
+				{
+					"label": "随楚汐伞影破开弦音气墙，近身断曲",
+					"react_beats": [
+						{
+							"speaker": "林楚汐",
+							"npc_id": "chuxi",
+							"hero_expr": "serious",
+							"npc_expr": "happy",
+							"npc_emote": "sparkle",
+							"text": "清澜出鞘半寸映出一道水蓝弧光，双身影同步跃进琴院！",
+						},
+					],
+				},
+				{
+					"label": "听声辨位先行点破暗伏剑客",
+					"react_beats": [
+						{
+							"speaker": "江砚秋",
+							"npc_id": "chuxi",
+							"hero_expr": "serious",
+							"npc_expr": "serious",
+							"npc_emote": "none",
+							"text": "雨水随剑势劈开两半，直指檐影里潜藏的身影！",
+						},
+					],
+				},
+			],
+		},
+	},
+	{
+		"id": "jiaozi_stall",
+		"order": 8,
+		"numeral": "八",
+		"name": "交子坊市千灯",
+		"subtitle": "百货商街 · 市井安坊",
+		"scene_id": "chengdu_jiaozi_stall",
+		"alias_scenes": ["chengdu_market"],
+		"story_scene_id": "story_bashu_jiaozi_stall",
+		"battle_title": "交子坊市 · 安坊捉贼",
+		"stage_id": "stage_market_street",
+		"hour": "酉时",
+		"weather": "clear",
+		"music_suite": "chengdu_jinjiang_breeze",
+		"companion_id": "xiaotang",
+		"companion_name": "唐小棠",
+		"tier": "ink_plaque",
+		"opponent_summary": "市井泼皮 × 黑市强人",
+		"open_log": "【巴蜀十景 · 交子坊市千灯】锦官千灯夜市热闹，交子铺前有人公然行劫商客账匣！",
+		"enemies": [
+			{
+				"id": "ch2_altar_guard",
+				"name": "劫匣恶徒",
+				"short_name": "恶徒",
+				"team": "enemy",
+				"pos": [4, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 22,
+				"max_hp": 22,
+				"charging": false,
+				"attack": {"label": "铜锤横扫", "effect": "strike", "range": 1, "damage": 4},
+			},
+			{
+				"id": "blade_disciple",
+				"name": "巷尾放风",
+				"short_name": "放风",
+				"team": "enemy",
+				"pos": [5, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 19,
+				"max_hp": 19,
+				"charging": false,
+				"attack": {"label": "短刀刺腰", "effect": "strike", "range": 1, "damage": 3},
+			},
+		],
+		"story": {
+			"chapter": "巴蜀十景 · 其八",
+			"title": "交子坊市千灯 · 捉拿贼人",
+			"allow_skip": true,
+			"beats": [
+				{
+					"kind": "narration",
+					"speaker": "【旁白】",
+					"npc_id": "xiaotang",
+					"hero_expr": "neutral",
+					"npc_expr": "happy",
+					"npc_emote": "sparkle",
+					"text": "北门交子坊市灯火通明，刚还热闹买卖的街角忽响起铜锣惊呼，两名壮汉抱起茶商钱匣便往巷尾急走！",
+				},
+				{
+					"speaker": "唐小棠",
+					"npc_id": "xiaotang",
+					"hero_expr": "surprised",
+					"npc_expr": "angry",
+					"npc_emote": "exclaim",
+					"text": "唐小棠把冰糖果子往袖里一收，甩手就是两枚透骨小钉拦住巷口：「光天化日抢交子？问过我唐家机关没有！」",
+				},
+				{
+					"speaker": "江砚秋",
+					"npc_id": "xiaotang",
+					"hero_expr": "happy",
+					"npc_expr": "happy",
+					"npc_emote": "none",
+					"text": "「街上百姓多，记住别挥大范围剑气惊动摊贩，贴身三招拿下便好！」",
+				},
+				{
+					"speaker": "唐小棠",
+					"npc_id": "xiaotang",
+					"hero_expr": "serious",
+					"npc_expr": "happy",
+					"npc_emote": "none",
+					"text": "「看谁先把钱匣追回来，慢一步的人待会儿请喝桂花甜酒！」",
+				},
+			],
+			"choices": [
+				{
+					"label": "抢步挡住主街出口，配合暗器合围",
+					"react_beats": [
+						{
+							"speaker": "唐小棠",
+							"npc_id": "xiaotang",
+							"hero_expr": "happy",
+							"npc_expr": "happy",
+							"npc_emote": "sparkle",
+							"text": "小棠雀跃拍手：「正该如此，甜酒赢定了！」",
+						},
+					],
+				},
+				{
+					"label": "飞身绕入窄巷端尾，断其退路",
+					"react_beats": [
+						{
+							"speaker": "江砚秋",
+							"npc_id": "xiaotang",
+							"hero_expr": "serious",
+							"npc_expr": "serious",
+							"npc_emote": "none",
+							"text": "青衣穿灯海而过，未落片叶便封住了贼人前方！",
+						},
+					],
+				},
+			],
+		},
+	},
+	{
+		"id": "zhaojue_temple",
+		"order": 9,
+		"numeral": "九",
+		"name": "昭觉寺松风",
+		"subtitle": "古寺青松 · 重剑逢敌",
+		"scene_id": "chengdu_zhaojue",
+		"alias_scenes": [],
+		"story_scene_id": "story_bashu_zhaojue_temple",
+		"battle_title": "昭觉寺松风 · 古寺遇锋",
+		"stage_id": "stage_pine_cliff",
+		"hour": "申时",
+		"weather": "clear",
+		"music_suite": "boss_storm_duel",
+		"companion_id": "yunzhou",
+		"companion_name": "顾云舟",
+		"tier": "boss_duel",
+		"opponent_summary": "天衡萧止戈 × 禅林护卫",
+		"open_log": "【巴蜀十景 · 昭觉寺松风】北郊古寺松阴下，萧止戈独自候石沉思，竟允诺以八分力演练重剑破法！",
+		"enemies": [
+			{
+				"id": "boss_xiaozhige",
+				"name": "萧止戈",
+				"short_name": "萧止戈",
+				"team": "enemy",
+				"pos": [4, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 36,
+				"max_hp": 36,
+				"is_boss": true,
+				"charging": false,
+				"attack": {"label": "玄铁重崩", "effect": "heavy", "range": 1, "damage": 6},
+			},
+			{
+				"id": "ch2_altar_guard",
+				"name": "天衡护卫",
+				"short_name": "护卫",
+				"team": "enemy",
+				"pos": [5, 3],
+				"facing": Vector2i(-1, 0),
+				"hp": 20,
+				"max_hp": 20,
+				"charging": false,
+				"attack": {"label": "玄盾撞", "effect": "strike", "range": 1, "damage": 4},
+			},
+		],
+		"story": {
+			"chapter": "巴蜀十景 · 其九",
+			"title": "昭觉寺松风 · 玄铁论禅",
+			"allow_skip": true,
+			"beats": [
+				{
+					"kind": "narration",
+					"speaker": "【旁白】",
+					"npc_id": "yunzhou",
+					"hero_expr": "neutral",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "昭觉寺山门外松影满阶，那柄百斤玄铁重剑斜倚候客石旁，萧止戈正听禅钟散后风声。",
+				},
+				{
+					"speaker": "顾云舟",
+					"npc_id": "yunzhou",
+					"hero_expr": "serious",
+					"npc_expr": "serious",
+					"npc_emote": "sparkle",
+					"text": "顾云舟压低折扇轻道：「此人虽属天衡，平生最重家国军信与实剑交手，从不背地算计人。」",
+				},
+				{
+					"speaker": "江砚秋",
+					"npc_id": "yunzhou",
+					"hero_expr": "serious",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "「正好借寺外宽松坪，试一试蜀山轻剑能否绕过这百斤玄铁重剑！」",
+				},
+				{
+					"speaker": "顾云舟",
+					"npc_id": "yunzhou",
+					"hero_expr": "happy",
+					"npc_expr": "happy",
+					"npc_emote": "none",
+					"text": "「且记住：切莫硬架他正前那格蓄力重崩，多用侧移破绽！」",
+				},
+			],
+			"choices": [
+				{
+					"label": "以游走破绽为主，绕避正面玄铁重压",
+					"react_beats": [
+						{
+							"speaker": "顾云舟",
+							"npc_id": "yunzhou",
+							"hero_expr": "serious",
+							"npc_expr": "happy",
+							"npc_emote": "sparkle",
+							"text": "云舟展开折扇轻笑：「以灵制重，正合松风步理！」",
+						},
+					],
+				},
+				{
+					"label": "双人轮番稳阵换招，先清其随行护卫",
+					"react_beats": [
+						{
+							"speaker": "江砚秋",
+							"npc_id": "yunzhou",
+							"hero_expr": "serious",
+							"npc_expr": "serious",
+							"npc_emote": "none",
+							"text": "松针被重剑掀起的罡风震落数片，这一战一触即发！",
+						},
+					],
+				},
+			],
+		},
+	},
+	{
+		"id": "xue_tao_river",
+		"order": 10,
+		"numeral": "十",
+		"name": "薛涛竹汀红笺",
+		"subtitle": "长竹晾笺 · 锦江压轴",
+		"scene_id": "chengdu_xue_river",
+		"alias_scenes": [],
+		"story_scene_id": "story_bashu_xue_tao_river",
+		"battle_title": "薛涛竹汀 · 残戏压轴战",
+		"stage_id": "stage_chengdu_wanli",
+		"hour": "酉时",
+		"weather": "rain",
+		"music_suite": "boss_storm_duel",
+		"companion_id": "hongying",
+		"companion_name": "祝红缨",
+		"tier": "boss_duel",
+		"opponent_summary": "残戏客 · 莫笑生 × 竹林暗哨",
+		"open_log": "【巴蜀十景 · 薛涛竹汀红笺】长竹倒映锦江下游，残戏客莫笑生持红笺白面拦岸压轴现身！",
+		"enemies": [
+			{
+				"id": "boss_moxiaosheng",
+				"name": "莫笑生",
+				"short_name": "莫笑生",
+				"team": "enemy",
+				"pos": [4, 2],
+				"facing": Vector2i(-1, 0),
+				"hp": 36,
+				"max_hp": 36,
+				"is_boss": true,
+				"charging": false,
+				"attack": {"label": "红笺傀丝", "effect": "heavy", "range": 1, "damage": 6},
+			},
+			{
+				"id": "jinjiang_archer",
+				"name": "竹汀弦哨",
+				"short_name": "弦哨",
+				"team": "enemy",
+				"pos": [5, 1],
+				"facing": Vector2i(-1, 0),
+				"hp": 20,
+				"max_hp": 20,
+				"charging": false,
+				"attack": {"label": "隔竹寒弦", "effect": "strike", "range": 2, "damage": 4},
+			},
+		],
+		"story": {
+			"chapter": "巴蜀十景 · 其十",
+			"title": "薛涛竹汀红笺 · 锦江收官",
+			"allow_skip": true,
+			"beats": [
+				{
+					"kind": "narration",
+					"speaker": "【旁白】",
+					"npc_id": "hongying",
+					"hero_expr": "neutral",
+					"npc_expr": "serious",
+					"npc_emote": "none",
+					"text": "锦江下游竹汀晾满红浅诗笺，晚风拂过纸影摇晃。戏服紫绯的莫笑生正摘下一张松花笺折成纸人笑道：",
+				},
+				{
+					"speaker": "祝红缨",
+					"npc_id": "hongying",
+					"hero_expr": "serious",
+					"npc_expr": "angry",
+					"npc_emote": "exclaim",
+					"text": "祝红缨双刃出鞘直指汀头：「莫笑生！上回万里桥账本的事还没算完，你还敢晃到锦江下游来！」",
+				},
+				{
+					"speaker": "江砚秋",
+					"npc_id": "hongying",
+					"hero_expr": "serious",
+					"npc_expr": "serious",
+					"npc_emote": "sparkle",
+					"text": "「红缨放心，他最怕的便是连续合击破他假面——稳稳收住这一场压轴试剑！」",
+				},
+				{
+					"speaker": "祝红缨",
+					"npc_id": "hongying",
+					"hero_expr": "happy",
+					"npc_expr": "happy",
+					"npc_emote": "heart",
+					"text": "「好！打完这局咱们回醉仙居开坛十年陈！」",
+				},
+			],
+			"choices": [
+				{
+					"label": "贴竹汀近身合击，连环破开莫笑生假面",
+					"react_beats": [
+						{
+							"speaker": "祝红缨",
+							"npc_id": "hongying",
+							"hero_expr": "serious",
+							"npc_expr": "happy",
+							"npc_emote": "sparkle",
+							"text": "双刃绯影卷起落笺，一齐直扑残戏客！",
+						},
+					],
+				},
+				{
+					"label": "先清后排弦哨，再与红缨围杀主将",
+					"react_beats": [
+						{
+							"speaker": "江砚秋",
+							"npc_id": "hongying",
+							"hero_expr": "serious",
+							"npc_expr": "serious",
+							"npc_emote": "none",
+							"text": "江风阵阵，红笺散落满汀，压轴一战正式开锣！",
+						},
+					],
+				},
+			],
+		},
+	},
+]
+
+const CHENGDU_MAIN_ACTS: Array[Dictionary] = [
+	{
+		"id": "cd_main_1",
+		"order": 1,
+		"title": "第一幕 · 初入锦官万里桥",
+		"subtitle": "初下蜀山 · 护船试锋定川西",
+		"place": "成都 · 南门万里桥",
+		"story_scene_id": "story_arrive_chengdu",
+		"flag": "ch1_chengdu_arrived",
+		"battle_kind": "city_chengdu",
+		"battle_label": "万里桥 · 护船试锋战",
+		"summary": "初入西南第一都会锦官城，护住万里桥夜泊货舟并击退江畔暗桩。",
+		"reward": "立稳成都五十四坊 · 声望 +25",
+	},
+	{
+		"id": "cd_main_2",
+		"order": 2,
+		"title": "第二幕 · 烈火红缨双刃破阵",
+		"subtitle": "锦里夜战 · 并肩携手破强敌",
+		"place": "成都 · 锦里醉仙居",
+		"story_scene_id": "story_ch2_hongying_duet_pre",
+		"post_story_id": "story_ch2_hongying_duet_post",
+		"ch2_stop_id": "ch2_chengdu_hongying_duet",
+		"battle_kind": "ch2_stop",
+		"battle_label": "锦里夜战 · 红缨合战",
+		"summary": "助祝红缨撕破围攻醉仙居的鹰犬刀阵，初探赤卫玄铁令之秘。",
+		"reward": "祝红缨并肩入队 · 红缨好感 +25",
+	},
+	{
+		"id": "cd_main_3",
+		"order": 3,
+		"title": "第三幕 · 武侯古柏论刀试锋",
+		"subtitle": "柏影石阶 · 领教西川刀主",
+		"place": "成都 · 武侯祠古柏",
+		"story_scene_id": "story_bashu_wuhou_shrine",
+		"view_id": "wuhou_shrine",
+		"battle_kind": "bashu_view",
+		"battle_label": "武侯祠 · 西川论刀战",
+		"summary": "于武侯祠参拜古柏之下正面迎战西川刀主陆沉舟，印证蜀山剑骨。",
+		"reward": "巴蜀风物进度推进 · 剑术与定力长进",
+	},
+	{
+		"id": "cd_main_4",
+		"order": 4,
+		"title": "第四幕 · 锦官试台主线决战",
+		"subtitle": "巴蜀定鼎 · 正面荡清西川风波",
+		"place": "成都 · 锦官城试场",
+		"story_scene_id": "story_ch2_chengdu_pre",
+		"post_story_id": "story_ch2_chengdu_post",
+		"ch2_stop_id": "ch2_chengdu_arena",
+		"battle_kind": "ch2_stop",
+		"battle_label": "锦官试台 · 主线决战",
+		"summary": "与同门诸侠会师锦官试台正面对决强敌，彻底平清西川棋局暗线。",
+		"reward": "平定锦官城 · 声望 +60",
+	},
+	{
+		"id": "cd_main_5",
+		"order": 5,
+		"title": "第五幕 · 蜀南赤卫烈火同归",
+		"subtitle": "终章尾声 · 长明九灯护山河",
+		"place": "成都 · 醉仙居密堂",
+		"story_scene_id": "story_epilogue_hongying_redguard",
+		"battle_kind": "story_only",
+		"battle_label": "",
+		"summary": "与祝红缨同点赤卫九灯，铭记古蜀边军忠义誓言并携手看遍蜀川烟霞。",
+		"reward": "巴蜀主线圆满 · 获得称号「锦官定鼎客」",
+	},
+]
+
+const CHENGDU_SIDE_QUESTS: Array[Dictionary] = [
+	{
+		"id": "side_cd_bridge",
+		"category": "奇遇",
+		"title": "万里桥夜话 · 断流名剑",
+		"place": "万里桥畔",
+		"companion": "余观涛",
+		"companion_id": "guantao",
+		"kind": "encounter",
+		"enc_id": "city_story_cd_bridge",
+		"scene_id": "city_chengdu_bridge",
+		"flag": "city_story_cd_bridge_done",
+		"summary": "同余观涛看透锦江三转水线，劈浪赢取前辈名剑「锦江断流剑」。",
+	},
+	{
+		"id": "side_cd_brocade",
+		"category": "奇遇",
+		"title": "蜀锦古织坊 · 云织宝袍",
+		"place": "锦官织坊",
+		"companion": "沈听岚",
+		"companion_id": "tinglan",
+		"kind": "encounter",
+		"enc_id": "city_story_cd_brocade",
+		"scene_id": "city_chengdu_brocade",
+		"flag": "city_story_cd_brocade_done",
+		"summary": "与沈听岚以稳固内息助老绣师收梭，受赠名器「蜀锦云织袍」。",
+	},
+	{
+		"id": "side_hongying_1",
+		"category": "红颜",
+		"title": "祝红缨 · 初识 · 痛饮狂歌",
+		"place": "锦里醉仙居",
+		"companion": "祝红缨",
+		"companion_id": "hongying",
+		"kind": "encounter",
+		"enc_id": "heroine_hongying_1",
+		"scene_id": "city_chengdu_bridge",
+		"flag": "heroine_hongying_1_done",
+		"summary": "醉仙居辣酒火锅结缘，看破她腰间青铜令背后的江湖敬畏。",
+	},
+	{
+		"id": "side_hongying_2",
+		"category": "红颜",
+		"title": "祝红缨 · 渐知 · 烈火微寒",
+		"place": "月夜断石桥",
+		"companion": "祝红缨",
+		"companion_id": "hongying",
+		"kind": "encounter",
+		"enc_id": "heroine_hongying_2",
+		"scene_id": "city_chengdu_brocade",
+		"flag": "heroine_hongying_2_done",
+		"summary": "石桥银杏树下撞破她独裹重伤，受托信物「赤卫玄铁令」。",
+	},
+	{
+		"id": "side_hongying_3",
+		"category": "红颜",
+		"title": "祝红缨 · 相恋 · 同生共死",
+		"place": "银杏血战",
+		"companion": "祝红缨",
+		"companion_id": "hongying",
+		"kind": "encounter",
+		"enc_id": "heroine_hongying_3",
+		"scene_id": "city_chengdu_bridge",
+		"flag": "heroine_hongying_3_done",
+		"summary": "漫天金杏叶中双剑双刀撕开重围，获赠定情名刃「双股斩风短刀」。",
+	},
+	{
+		"id": "side_hongying_4",
+		"category": "红颜",
+		"title": "祝红缨 · 终局 · 烈火见真金",
+		"place": "蜀南赤卫密堂",
+		"companion": "祝红缨",
+		"companion_id": "hongying",
+		"kind": "encounter",
+		"enc_id": "heroine_hongying_4",
+		"scene_id": "city_chengdu_brocade",
+		"flag": "heroine_hongying_4_done",
+		"summary": "点亮醉仙居密室九盏铜灯，揭晓赤卫统领遗孤身世并许白首重约。",
+	},
+	{
+		"id": "side_cd_forge",
+		"category": "风物",
+		"title": "风物志 · 锦城百炼试剑坊",
+		"place": "南门铁坊",
+		"companion": "陆沉舟",
+		"companion_id": "lu_chenzhou",
+		"kind": "story",
+		"story_id": "story_city_chengdu_forge",
+		"flag": "",
+		"summary": "观摩蜀地铁铺炼火打铁之道，体悟西川重刀与蜀山青锋同源之理。",
+	},
+	{
+		"id": "side_cd_storyteller",
+		"category": "市井",
+		"title": "市井奇谈 · 锦里说书夜话",
+		"place": "锦里茶坊",
+		"companion": "沈听岚",
+		"companion_id": "tinglan",
+		"kind": "story",
+		"story_id": "story_city_chengdu_storyteller",
+		"flag": "",
+		"summary": "在锦官茶坊听老说书人拆解巴蜀江湖掌故，暗记几处城外古迹暗记。",
+	},
+	{
+		"id": "side_ens_wanli",
+		"category": "群像",
+		"title": "群像剧 · 万里桥典鞘换酒",
+		"place": "醉仙居雪夜",
+		"companion": "同门群侠",
+		"companion_id": "hongying",
+		"kind": "story",
+		"story_id": "story_ensemble_wanli_scabbard",
+		"flag": "",
+		"summary": "醉仙居老灶围炉夜话，典鞘换酒间同门各自吐露少年入蜀初心。",
+	},
+	{
+		"id": "side_ens_qingcheng",
+		"category": "群像",
+		"title": "群像剧 · 青城残火夜",
+		"place": "城西旧院",
+		"companion": "同门群侠",
+		"companion_id": "tinglan",
+		"kind": "story",
+		"story_id": "story_ensemble_qingcheng_embers",
+		"flag": "",
+		"summary": "雨夜翻看青城与蜀山往年卷宗，解开几桩尘封已久的巴蜀门派误会。",
+	},
+	{
+		"id": "side_ens_jinjiang_herb",
+		"category": "群像",
+		"title": "群像剧 · 锦江采药夜谈",
+		"place": "锦江百草滩",
+		"companion": "同门群侠",
+		"companion_id": "xiaotang",
+		"kind": "story",
+		"story_id": "story_ensemble_jinjiang_herb_night",
+		"flag": "",
+		"summary": "夜访锦江百草坪煎药守炉，众人分工采药备战，默契渐成。",
+	},
+]
+
+
+static func all_views() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for item: Dictionary in BASHU_TEN_VIEWS:
+		out.append(item.duplicate(true))
+	return out
+
+
+static func view_by_id(view_id: String) -> Dictionary:
+	for item: Dictionary in BASHU_TEN_VIEWS:
+		if str(item.get("id", "")) == view_id:
+			return item.duplicate(true)
+	return {}
+
+
+static func view_for_story_scene(story_scene_id: String) -> Dictionary:
+	for item: Dictionary in BASHU_TEN_VIEWS:
+		if str(item.get("story_scene_id", "")) == story_scene_id:
+			return item.duplicate(true)
+	return {}
+
+
+static func view_for_chengdu_scene(scene_id: String) -> Dictionary:
+	if scene_id.is_empty():
+		return {}
+	for item: Dictionary in BASHU_TEN_VIEWS:
+		if str(item.get("scene_id", "")) == scene_id:
+			return item.duplicate(true)
+		var aliases: Array = item.get("alias_scenes", []) as Array
+		if scene_id in aliases:
+			return item.duplicate(true)
+	return {}
+
+
+static func get_story_scene(story_scene_id: String, backdrop_override: String = "", _flags: Dictionary = {}) -> Dictionary:
+	var item := view_for_story_scene(story_scene_id)
+	if item.is_empty():
+		return {}
+	var story := (item.get("story", {}) as Dictionary).duplicate(true)
+	var bd := backdrop_override.strip_edges()
+	if bd.is_empty():
+		bd = FALLBACK_BACKDROP
+	story["backdrop"] = bd
+	story["finish_label"] = "★ 拔剑入阵 · %s ▶" % str(item.get("battle_title", item.get("name", "巴蜀试剑")))
+	return story
+
+
+static func make_battle_board(chapter: Dictionary, view_id: String, state: Dictionary = {}, free_practice := true) -> CourtyardHumanRules:
+	var item := view_by_id(view_id)
+	if item.is_empty():
+		return null
+	var spec := {
+		"board_id": "bashu_" + view_id,
+		"stage_id": str(item.get("stage_id", "stage_chengdu_wanli")),
+		"stage_name": str(item.get("name", "巴蜀风物")),
+		"hour": str(item.get("hour", "申时")),
+		"companion_id": str(item.get("companion_id", "hongying")),
+		"companion_name": str(item.get("companion_name", "祝红缨")),
+		"squad_id": "bashu_" + view_id,
+		"title": str(item.get("battle_title", str(item.get("name", "")) + " · 巴蜀试剑")),
+		"round_limit": 6 if str(item.get("tier", "")) == "boss_duel" else 5,
+		"start_qi": 85,
+		"hero_pos": [1, 2],
+		"hero_hp": 40,
+		"hero_max_hp": 40,
+		"ally_pos": [1, 1],
+		"ally_hp": 28,
+		"ally_max_hp": 28,
+		"obstacles": [[2, 0], [3, 4]],
+		"enemies": (item.get("enemies", []) as Array).duplicate(true),
+		"open_log": str(item.get("open_log", "")),
+	}
+	var board := ShushanSandboxArenaDirector._build_configured_board(chapter, spec, state, free_practice)
+	if board != null:
+		board.set_meta("bashu_view_id", view_id)
+		board.set_meta("scenic_stage_id", str(item.get("stage_id", "stage_chengdu_wanli")))
+	return board
+
+
+static func load_progress(path: String = PROGRESS_PATH) -> Dictionary:
+	var data := {"stories": {}, "battles": {}, "grand_reward_claimed": false}
+	if FileAccess.file_exists(path):
+		var f := FileAccess.open(path, FileAccess.READ)
+		if f != null:
+			var parsed = JSON.parse_string(f.get_as_text())
+			f.close()
+			if parsed is Dictionary:
+				if parsed.get("stories") is Dictionary:
+					data["stories"] = (parsed.get("stories") as Dictionary).duplicate()
+				if parsed.get("battles") is Dictionary:
+					data["battles"] = (parsed.get("battles") as Dictionary).duplicate()
+				data["grand_reward_claimed"] = bool(parsed.get("grand_reward_claimed", false))
+	return data
+
+
+static func save_progress(data: Dictionary, path: String = PROGRESS_PATH) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(data, "\t"))
+		f.close()
+
+
+static func record_story_done(view_id: String, path: String = PROGRESS_PATH) -> Dictionary:
+	if view_by_id(view_id).is_empty():
+		return {"first_time": false, "grand_unlocked": false, "summary": completion_summary(path)}
+	var data := load_progress(path)
+	var stories: Dictionary = data.get("stories", {})
+	var first_time := not bool(stories.get(view_id, false))
+	stories[view_id] = true
+	data["stories"] = stories
+	var prev_grand := bool(data.get("grand_reward_claimed", false))
+	var summary := _summarize(data)
+	var grand_unlocked := false
+	if bool(summary.get("all_cleared", false)) and not prev_grand:
+		data["grand_reward_claimed"] = true
+		grand_unlocked = true
+	save_progress(data, path)
+	return {
+		"first_time": first_time,
+		"grand_unlocked": grand_unlocked,
+		"summary": _summarize(data),
+	}
+
+
+static func record_battle_win(view_id: String, path: String = PROGRESS_PATH) -> Dictionary:
+	if view_by_id(view_id).is_empty():
+		return {"first_time": false, "grand_unlocked": false, "summary": completion_summary(path)}
+	var data := load_progress(path)
+	var battles: Dictionary = data.get("battles", {})
+	var first_time := not bool(battles.get(view_id, false))
+	battles[view_id] = true
+	data["battles"] = battles
+	var prev_grand := bool(data.get("grand_reward_claimed", false))
+	var summary := _summarize(data)
+	var grand_unlocked := false
+	if bool(summary.get("all_cleared", false)) and not prev_grand:
+		data["grand_reward_claimed"] = true
+		grand_unlocked = true
+	save_progress(data, path)
+	return {
+		"first_time": first_time,
+		"grand_unlocked": grand_unlocked,
+		"summary": _summarize(data),
+	}
+
+
+static func _summarize(data: Dictionary) -> Dictionary:
+	var stories: Dictionary = data.get("stories", {}) as Dictionary
+	var battles: Dictionary = data.get("battles", {}) as Dictionary
+	var s_cnt := 0
+	var b_cnt := 0
+	var both_cnt := 0
+	for item: Dictionary in BASHU_TEN_VIEWS:
+		var vid := str(item.get("id", ""))
+		var sd := bool(stories.get(vid, false))
+		var bd := bool(battles.get(vid, false))
+		if sd:
+			s_cnt += 1
+		if bd:
+			b_cnt += 1
+		if sd and bd:
+			both_cnt += 1
+	return {
+		"stories_done": s_cnt,
+		"battles_done": b_cnt,
+		"both_done": both_cnt,
+		"total": BASHU_TEN_VIEWS.size(),
+		"all_cleared": s_cnt == BASHU_TEN_VIEWS.size() and b_cnt == BASHU_TEN_VIEWS.size(),
+		"title": ALL_CLEARED_TITLE,
+		"stories": stories,
+		"battles": battles,
+	}
+
+
+static func completion_summary(path: String = PROGRESS_PATH) -> Dictionary:
+	return _summarize(load_progress(path))
+
+
+static func all_main_acts() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for act in CHENGDU_MAIN_ACTS:
+		out.append(act.duplicate(true))
+	return out
+
+
+static func main_act_by_id(act_id: String) -> Dictionary:
+	for act in CHENGDU_MAIN_ACTS:
+		if str(act.get("id", "")) == act_id:
+			return act.duplicate(true)
+	return {}
+
+
+static func all_side_quests() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for sq in CHENGDU_SIDE_QUESTS:
+		out.append(sq.duplicate(true))
+	return out
+
+
+static func side_quest_by_id(sq_id: String) -> Dictionary:
+	for sq in CHENGDU_SIDE_QUESTS:
+		if str(sq.get("id", "")) == sq_id:
+			return sq.duplicate(true)
+	return {}
+
+
+static func load_chengdu_quest_data(path: String = CHENGDU_QUEST_PATH) -> Dictionary:
+	var data: Dictionary = {"main_stories": {}, "main_battles": {}, "side_done": {}, "main_reward_claimed": false}
+	if not FileAccess.file_exists(path):
+		return data
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return data
+	var parsed = JSON.parse_string(f.get_as_text())
+	f.close()
+	if parsed is Dictionary:
+		for k in ["main_stories", "main_battles", "side_done"]:
+			if parsed.get(k) is Dictionary:
+				data[k] = (parsed.get(k) as Dictionary).duplicate()
+		data["main_reward_claimed"] = bool(parsed.get("main_reward_claimed", false))
+	return data
+
+
+static func save_chengdu_quest_data(data: Dictionary, path: String = CHENGDU_QUEST_PATH) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(data, "\t"))
+		f.close()
+
+
+static func record_main_act_story(act_id: String, path: String = CHENGDU_QUEST_PATH) -> Dictionary:
+	var act := main_act_by_id(act_id)
+	if act.is_empty():
+		return load_chengdu_quest_data(path)
+	var data := load_chengdu_quest_data(path)
+	var stories: Dictionary = data.get("main_stories", {})
+	stories[act_id] = true
+	data["main_stories"] = stories
+	save_chengdu_quest_data(data, path)
+	return data
+
+
+static func record_main_act_battle(act_id: String, path: String = CHENGDU_QUEST_PATH) -> Dictionary:
+	var act := main_act_by_id(act_id)
+	if act.is_empty():
+		return load_chengdu_quest_data(path)
+	var data := load_chengdu_quest_data(path)
+	var battles: Dictionary = data.get("main_battles", {})
+	battles[act_id] = true
+	data["main_battles"] = battles
+	save_chengdu_quest_data(data, path)
+	return data
+
+
+static func record_side_done(sq_id: String, path: String = CHENGDU_QUEST_PATH) -> Dictionary:
+	var sq := side_quest_by_id(sq_id)
+	if sq.is_empty():
+		return load_chengdu_quest_data(path)
+	var data := load_chengdu_quest_data(path)
+	var done: Dictionary = data.get("side_done", {})
+	done[sq_id] = true
+	data["side_done"] = done
+	save_chengdu_quest_data(data, path)
+	return data
+
+
+static func chengdu_quest_summary(
+	state_flags: Dictionary = {},
+	ch2_progress: Dictionary = {},
+	viewed_theatre: Dictionary = {},
+	city_battles_won: Dictionary = {},
+	views_path: String = PROGRESS_PATH,
+	quests_path: String = CHENGDU_QUEST_PATH
+) -> Dictionary:
+	var views_sum := completion_summary(views_path)
+	var qdata := load_chengdu_quest_data(quests_path)
+	var m_stories: Dictionary = qdata.get("main_stories", {})
+	var m_battles: Dictionary = qdata.get("main_battles", {})
+	var s_done: Dictionary = qdata.get("side_done", {})
+	var ch2_cleared: Dictionary = ch2_progress.get("cleared_stops", {}) if ch2_progress.get("cleared_stops") is Dictionary else {}
+	var bs_stories: Dictionary = views_sum.get("stories", {}) if views_sum.get("stories") is Dictionary else {}
+	var bs_battles: Dictionary = views_sum.get("battles", {}) if views_sum.get("battles") is Dictionary else {}
+
+	var main_states := {}
+	var main_cleared := 0
+	var next_main_act_id := ""
+	for act in CHENGDU_MAIN_ACTS:
+		var aid := str(act.get("id", ""))
+		var story_id := str(act.get("story_scene_id", ""))
+		var post_id := str(act.get("post_story_id", ""))
+		var s_ok := bool(m_stories.get(aid, false)) or bool(viewed_theatre.get(story_id, false)) or (post_id != "" and bool(viewed_theatre.get(post_id, false)))
+		var b_kind := str(act.get("battle_kind", "story_only"))
+		var b_ok := bool(m_battles.get(aid, false))
+		if b_kind == "city_chengdu":
+			b_ok = b_ok or bool(state_flags.get("chengdu_escort_won", false)) or bool(city_battles_won.get("chengdu", false))
+		elif b_kind == "ch2_stop":
+			var stop_id := str(act.get("ch2_stop_id", ""))
+			b_ok = b_ok or bool(ch2_cleared.get(stop_id, false))
+		elif b_kind == "bashu_view":
+			var vid := str(act.get("view_id", ""))
+			b_ok = b_ok or bool(bs_battles.get(vid, false))
+			s_ok = s_ok or bool(bs_stories.get(vid, false))
+		elif b_kind == "story_only":
+			b_ok = s_ok
+		var fkey := str(act.get("flag", ""))
+		if fkey != "" and bool(state_flags.get(fkey, false)) and not s_ok:
+			s_ok = true
+		var done := s_ok and b_ok
+		if done:
+			main_cleared += 1
+		elif next_main_act_id == "":
+			next_main_act_id = aid
+		main_states[aid] = {
+			"story_done": s_ok,
+			"battle_done": b_ok,
+			"done": done,
+		}
+
+	var side_states := {}
+	var side_cleared := 0
+	for sq in CHENGDU_SIDE_QUESTS:
+		var sid := str(sq.get("id", ""))
+		var ok := bool(s_done.get(sid, false))
+		var fkey := str(sq.get("flag", ""))
+		if fkey != "":
+			ok = ok or bool(state_flags.get(fkey, false))
+		var st_id := str(sq.get("story_id", ""))
+		if st_id != "":
+			ok = ok or bool(viewed_theatre.get(st_id, false))
+		if ok:
+			side_cleared += 1
+		side_states[sid] = {"done": ok}
+
+	var merged := views_sum.duplicate(true)
+	merged["main_acts"] = main_states
+	merged["main_cleared"] = main_cleared
+	merged["main_total"] = CHENGDU_MAIN_ACTS.size()
+	merged["next_main_act_id"] = next_main_act_id
+	merged["side_quests"] = side_states
+	merged["side_cleared"] = side_cleared
+	merged["side_total"] = CHENGDU_SIDE_QUESTS.size()
+	merged["all_chengdu_done"] = (main_cleared >= CHENGDU_MAIN_ACTS.size()) and (side_cleared >= CHENGDU_SIDE_QUESTS.size()) and bool(views_sum.get("all_cleared", false))
+	return merged
