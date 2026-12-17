@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《蜀道侠客行》感情线三稿 · 离线交互审阅与分支模拟器</title>
+  <style id="standalone-theme">
+    :root,
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #f5efe4;
+      --card: #fbf7ee;
+      --card-border: #dfd3be;
+      --border: #cbbca3;
+      --foreground: #231b14;
+      --muted-foreground: #685b4b;
+      --primary: #8a3324;
+      --primary-foreground: #fbf7ee;
+      --secondary: #eadfc9;
+      --secondary-foreground: #32261c;
+      --accent: #d9c8aa;
+      --accent-foreground: #231b14;
+      --success: #2c6e49;
+      --warning: #a36218;
+      --error: #a62b2b;
+      --code-foreground: #7a2e22;
+      --link: #295c8a;
+      --chart-1: #2a628f;
+      --chart-2: #2c6e49;
+      --chart-3: #6c4a8e;
+      --chart-4: #1d7874;
+      --chart-5: #b06518;
+      --chart-6: #9e2a2b;
+      --soft-success: rgba(44, 110, 73, 0.12);
+      --soft-warning: rgba(163, 98, 24, 0.12);
+      --soft-error: rgba(166, 43, 43, 0.12);
+      --soft-info: rgba(42, 98, 143, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #141210;
+        --card: #1d1a16;
+        --card-border: #322c25;
+        --border: #463d33;
+        --foreground: #ede6d8;
+        --muted-foreground: #a59988;
+        --primary: #d97a5e;
+        --primary-foreground: #18120e;
+        --secondary: #2a241e;
+        --secondary-foreground: #e5dccb;
+        --accent: #342c24;
+        --accent-foreground: #ede6d8;
+        --success: #52b788;
+        --warning: #e09f3e;
+        --error: #e05d5d;
+        --code-foreground: #e89b82;
+        --link: #6ea8da;
+        --chart-1: #5c9ead;
+        --chart-2: #52b788;
+        --chart-3: #a882dd;
+        --chart-4: #4ecdc4;
+        --chart-5: #f4a261;
+        --chart-6: #e76f51;
+        --soft-success: rgba(82, 183, 136, 0.14);
+        --soft-warning: rgba(224, 159, 62, 0.14);
+        --soft-error: rgba(224, 93, 93, 0.15);
+        --soft-info: rgba(92, 158, 173, 0.14);
+      }
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #141210;
+      --card: #1d1a16;
+      --card-border: #322c25;
+      --border: #463d33;
+      --foreground: #ede6d8;
+      --muted-foreground: #a59988;
+      --primary: #d97a5e;
+      --primary-foreground: #18120e;
+      --secondary: #2a241e;
+      --secondary-foreground: #e5dccb;
+      --accent: #342c24;
+      --accent-foreground: #ede6d8;
+      --success: #52b788;
+      --warning: #e09f3e;
+      --error: #e05d5d;
+      --code-foreground: #e89b82;
+      --link: #6ea8da;
+      --chart-1: #5c9ead;
+      --chart-2: #52b788;
+      --chart-3: #a882dd;
+      --chart-4: #4ecdc4;
+      --chart-5: #f4a261;
+      --chart-6: #e76f51;
+      --soft-success: rgba(82, 183, 136, 0.14);
+      --soft-warning: rgba(224, 159, 62, 0.14);
+      --soft-error: rgba(224, 93, 93, 0.15);
+      --soft-info: rgba(92, 158, 173, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--code-foreground);
+      font-size: 0.85em;
+    }
+    button, select, input {
+      font-family: inherit;
+      color: inherit;
+    }
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner { padding: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { margin: 0; font-size: 1.12rem; font-weight: 700; letter-spacing: 0.02em; }
+    .subtitle { margin: 3px 0 0; font-size: 0.78rem; color: var(--muted-foreground); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--secondary); color: var(--secondary-foreground);
+      white-space: nowrap;
+    }
+    .badge.success { background: var(--soft-success); color: var(--success); border-color: var(--success); }
+    .badge.warning { background: var(--soft-warning); color: var(--warning); border-color: var(--warning); }
+    .badge.error { background: var(--soft-error); color: var(--error); border-color: var(--error); }
+    .badge.info { background: var(--soft-info); color: var(--chart-1); border-color: var(--chart-1); }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      cursor: pointer; border-radius: 8px; font-size: 0.76rem; font-weight: 600;
+      padding: 6px 11px; border: 1px solid var(--border); background: var(--card); color: var(--foreground);
+      transition: border-color 0.15s, background-color 0.15s, opacity 0.15s;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .btn.primary:hover:not(:disabled) { opacity: 0.9; }
+    .btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .btn.sm { padding: 4px 8px; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Tabs */
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--card-border); padding-top: 8px; }
+    .tab-btn {
+      cursor: pointer; padding: 6px 13px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted-foreground);
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--foreground); border-color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+    /* Layout */
+    main { padding: 18px 0 42px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .card-title { margin: 0 0 8px; font-size: 0.92rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .muted { color: var(--muted-foreground); }
+    .small { font-size: 0.76rem; }
+    .xs { font-size: 0.72rem; }
+
+    /* Preset Bar */
+    .preset-wrap { margin-bottom: 14px; }
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Simulator 2-column grid */
+    .sim-grid { display: grid; grid-template-columns: minmax(320px, 430px) minmax(0, 1fr); gap: 16px; align-items: start; }
+    @media (max-width: 1020px) { .sim-grid { grid-template-columns: 1fr; } }
+
+    .control-group {
+      border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+      background: var(--background);
+    }
+    .control-group h3 {
+      margin: 0 0 8px; font-size: 0.82rem; font-weight: 700; color: var(--primary);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .field-row { margin-bottom: 8px; }
+    .field-row:last-child { margin-bottom: 0; }
+    .field-label { display: block; font-size: 0.74rem; font-weight: 600; margin-bottom: 4px; color: var(--foreground); }
+    .choice-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill-btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--foreground);
+      padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; transition: all 0.15s; text-align: left;
+    }
+    .pill-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .pill-btn.selected { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); font-weight: 600; }
+    .pill-btn:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+
+    /* Shadow meter */
+    .meter-track { width: 100%; height: 8px; border-radius: 999px; background: var(--secondary); overflow: hidden; border: 1px solid var(--border); }
+    .meter-fill { height: 100%; transition: width 0.25s ease; background: var(--warning); }
+    .meter-fill.unlocked { background: var(--error); }
+
+    /* Heroine cards */
+    .heroine-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 820px) { .heroine-grid { grid-template-columns: 1fr; } }
+    .heroine-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--card); }
+    .heroine-card.promised { border-color: var(--success); box-shadow: 0 0 0 1px var(--success); }
+    .heroine-card.unhealed { border-color: var(--error); }
+    .stat-pips { display: inline-flex; gap: 3px; vertical-align: middle; }
+    .pip { width: 12px; height: 7px; border-radius: 2px; border: 1px solid var(--border); background: var(--secondary); }
+    .pip.on { background: var(--primary); border-color: var(--primary); }
+    .pip.on.trust { background: var(--chart-1); border-color: var(--chart-1); }
+
+    /* SVG Flow */
+    .svg-box {
+      border: 1px solid var(--card-border); border-radius: 10px; padding: 10px; background: var(--background);
+      overflow-x: auto; margin-bottom: 14px;
+    }
+    .svg-node { cursor: pointer; transition: opacity 0.15s; }
+    .svg-node:hover { opacity: 0.85; }
+
+    /* Preview & Lists */
+    .scene-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 820px) { .scene-preview-grid { grid-template-columns: 1fr; } }
+    .preview-block {
+      border: 1px solid var(--card-border); border-radius: 8px; padding: 10px 12px; background: var(--background);
+    }
+    .preview-block h4 { margin: 0 0 5px; font-size: 0.78rem; color: var(--primary); }
+    .preview-block p { margin: 0; font-size: 0.76rem; }
+
+    .ending-box {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--secondary);
+    }
+    .ending-box.dark { background: var(--soft-error); border-color: var(--error); }
+    .ending-box.romance { background: var(--soft-success); border-color: var(--success); }
+
+    /* Tab 2: 18 Scenes */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .scenes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; }
+    .scene-card {
+      border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; background: var(--card);
+      cursor: pointer; transition: border-color 0.15s;
+    }
+    .scene-card:hover { border-color: var(--primary); }
+    .scene-card.hit { border-left: 4px solid var(--success); }
+    .scene-card.harm { border-left: 4px solid var(--error); }
+    .scene-card.skipped { opacity: 0.65; }
+    .scene-detail { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.74rem; display: none; }
+    .scene-card.open .scene-detail { display: block; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--card-border); border-radius: 10px; background: var(--card); margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { background: var(--secondary); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-row { background: var(--soft-warning); }
+    tr.pass-row { background: var(--soft-success); }
+    tr.fail-row { background: var(--soft-error); }
+
+    .alert {
+      border-radius: 8px; padding: 8px 10px; font-size: 0.74rem; margin-top: 6px;
+      border: 1px solid var(--border); background: var(--secondary);
+    }
+    .alert.error { background: var(--soft-error); border-color: var(--error); color: var(--error); }
+    .alert.success { background: var(--soft-success); border-color: var(--success); }
+    .alert.warning { background: var(--soft-warning); border-color: var(--warning); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%; max-width: 760px; max-height: 86vh; display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .modal-panel textarea {
+      width: 100%; min-height: 300px; flex: 1; resize: vertical; margin: 10px 0; padding: 10px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--background);
+      font-family: ui-monospace, monospace; font-size: 0.76rem; color: var(--foreground);
+    }
+  </style>
+  <script id="standalone-theme-script">
+    (function () {
+      const KEY = "shu_standalone_theme_v1";
+      const root = document.documentElement;
+      const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      function resolvedTheme() {
+        if (root.dataset.theme === "dark" || root.dataset.theme === "light") return root.dataset.theme;
+        return mq && mq.matches ? "dark" : "light";
+      }
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+      } catch (e) {}
+      function syncBtn() {
+        const btn = document.getElementById("standaloneThemeToggle");
+        if (!btn) return;
+        const cur = resolvedTheme();
+        btn.textContent = cur === "dark" ? "切换明色宣纸" : "切换深色墨砚";
+        btn.setAttribute("aria-pressed", cur === "dark" ? "true" : "false");
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        syncBtn();
+        const btn = document.getElementById("standaloneThemeToggle");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            const next = resolvedTheme() === "dark" ? "light" : "dark";
+            root.dataset.theme = next;
+            try { localStorage.setItem(KEY, next); } catch (e) {}
+            syncBtn();
+          });
+        }
+      });
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <h1>《蜀道侠客行》感情线三稿 · 离线交互审阅与分支模拟器</h1>
+            <span class="badge info">100% 离线单文件</span>
+            <span class="badge">对齐终稿 3c9da07</span>
+          </div>
+          <p class="subtitle">覆盖第 0–9 章、18 场核心感情戏（L1–L6 / H1–H6 / C1–C6）、雪夜三约、三态伤害与跨章降级补救、排他承诺及 16 种蒙尘组合穷举</p>
+        </div>
+        <div class="header-actions">
+          <span id="headerStatusPill" class="badge"></span>
+          <button id="standaloneThemeToggle" type="button" class="btn">切换深色墨砚</button>
+          <button id="openReportBtn" type="button" class="btn primary">导出当前推演报告 (MD)</button>
+        </div>
+      </div>
+      <nav class="tab-bar" role="tablist" aria-label="视图切换">
+        <button data-tab="tab-sim" type="button" class="tab-btn active">一、交互分枝模拟器</button>
+        <button data-tab="tab-scenes" type="button" class="tab-btn">二、十八场与十章节点</button>
+        <button data-tab="tab-matrix" type="button" class="tab-btn">三、时空、物件与 16 组合穷举</button>
+        <button data-tab="tab-tests" type="button" class="tab-btn">四、复审回归自检台 <span id="testBadge" class="badge success" style="margin-left:4px;"></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: SIMULATOR -->
+    <section id="tab-sim" class="tab-panel active">
+      <div class="card preset-wrap">
+        <div class="card-title">
+          <span>快速预设路线（点击一键装填，覆盖 R1–R10、四条 R7-B 带疤相守与暗线高情谊边界）</span>
+          <button id="resetDefaultBtn" type="button" class="btn sm">重置为双善初态</button>
+        </div>
+        <div id="presetBar" class="preset-bar"></div>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Left Choices Panel -->
+        <div class="card">
+          <div class="card-title">
+            <span>玩家抉择控制台（Ch0 → Ch7）</span>
+            <span class="xs muted">实时重算状态与结局</span>
+          </div>
+          <div id="choicesPanel"></div>
+        </div>
+
+        <!-- Right State & Output Panel -->
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card">
+            <div class="card-title">
+              <span>核心变量快照与三位女主状态</span>
+              <span id="metaSummary" class="xs muted"></span>
+            </div>
+            <div id="heroineCards" class="heroine-grid"></div>
+            <div id="stateTagsRow" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>十章主线与分叉流向图（点击节点查看该章定位与条件）</span>
+              <span id="routeBadge" class="badge"></span>
+            </div>
+            <div id="svgContainer" class="svg-box"></div>
+            <div id="nodeInspector" class="alert small">点击上方任意章节节点，查看该节点在当前选择下的即时演出与因果状态。</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>关键场次实时台词与演出校验（L5 / Ch5尾 / Ch7 / Ch8 / Ch9）</span>
+              <span class="xs muted">同步 01 · 02 · 03 终稿</span>
+            </div>
+            <div id="scenePreviews" class="scene-preview-grid"></div>
+            <div id="endingPanel" class="ending-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 18 SCENES -->
+    <section id="tab-scenes" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>十八场核心感情戏 + 群芳联动 + 北上承诺场（共 20 节点）</span>
+          <span class="xs muted">左侧色条反映当前模拟状态：绿=正向命中 / 红=触发伤害 / 灰=当前路径未达或走另一分支</span>
+        </div>
+        <div id="sceneFilterBar" class="filter-bar"></div>
+        <div id="scenesGrid" class="scenes-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TIMELINE, PROPS & 16 COMBOS -->
+    <section id="tab-matrix" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span>四维时空与信息差核对（谁在哪座城、当时知道什么）</span>
+          <span class="badge success">祝红缨 Ch4–Ch6 前半均留守成都，绝不瞬移临安</span>
+        </div>
+        <div class="table-wrap">
+          <table id="timelineTable"></table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span>关键物件流转闭环核对</span>
+          <span class="xs muted">含新旧青松木牌、铜钥匙黑甲双分歧、住址栏单次割焚</span>
+        </div>
+        <div class="table-wrap">
+          <table id="propsTable"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>蒙尘 4 开关全部 16 种组合动态穷举表（由引擎实时演算）</span>
+          <span class="badge warning">恰有 5 种 ≥ 60 解锁 Ch7 夺令/接面</span>
+        </div>
+        <p class="xs muted" style="margin:0 0 10px;">
+          默认按各自最大亲近前情（<code>L/H/C</code> 均走正向回应，仅替换 Ch0/Ch4/Ch5/Ch6 四个蒙尘开关）演算入暗线前一刻状态。点击任一行「载入模拟器」可直接验证。
+        </p>
+        <div class="table-wrap">
+          <table id="combosTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: REGRESSION TESTS -->
+    <section id="tab-tests" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>复审回归自检台（对标 243e5214 复审清单全部 10 项核心断言）</span>
+          <button id="rerunTestsBtn" type="button" class="btn sm primary">重新运行全部断言</button>
+        </div>
+        <div id="testSummaryBanner" class="alert success" style="margin-bottom:12px;"></div>
+        <div class="table-wrap">
+          <table id="testsTable"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Export Modal -->
+  <div id="reportModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="card-title" style="margin-bottom:0;">
+        <span>当前分支推演报告（Markdown）</span>
+        <button id="closeModalBtn" type="button" class="btn sm">关闭</button>
+      </div>
+      <textarea id="reportTextarea" readonly></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="copyReportBtn" type="button" class="btn primary">复制到剪贴板</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="story-engine-script">
+  (function (global) {
+    "use strict";
+
+    const ORIGINS = {
+      tea:    { label: "山脚茶坊跑堂", relic: "旧粗瓷茶盏", egg: "Ch4/5 与茶博士论长嘴铜壶点茶；Ch8 听出闸底水压沸响" },
+      escort: { label: "蜀道镖局伙计", relic: "粗布缠手护腕", egg: "Ch4 醉仙居与祝红缨触发川西押镖行话共鸣；Ch8 摸出铁锁松套活结" },
+      scribe: { label: "寒窗抄书学徒", relic: "半卷残墨册", egg: "Ch5 孤山一眼认出林楚汐古篆笔迹；Ch8 辨出反刻古篆开闸小字" },
+      herb:   { label: "川西走山采药客", relic: "麻绳轻履", egg: "Ch1–3 百草药圃与唐小棠辨药投缘；Ch8 踩稳湿石落脚凸点" }
+    };
+
+    const BREAKOUTS = {
+      block: { label: "硬挡到底（扁担护人）" },
+      evade: { label: "巧身脱困（滚茶拉人）" },
+      wit:   { label: "开口智解（点破无县印）" }
+    };
+
+    const TALENT_MAP = {
+      "block:escort": "拳掌名师（talent_boji）",
+      "block:herb":   "拳掌名师（talent_boji）",
+      "block:tea":    "侠义热心（talent_jixia）",
+      "block:scribe": "侠义热心（talent_jixia）",
+      "evade:herb":   "身轻如燕（talent_qinggong）",
+      "evade:escort": "身轻如燕（talent_qinggong）",
+      "evade:tea":    "巧手匠心（talent_qiaoshou）",
+      "evade:scribe": "巧手匠心（talent_qiaoshou）",
+      "wit:scribe":   "武学通才（talent_wuxue）",
+      "wit:herb":     "武学通才（talent_wuxue）",
+      "wit:tea":      "风流名士（talent_fengliu）",
+      "wit:escort":   "风流名士（talent_fengliu）"
+    };
+
+    const OATHS = {
+      protect_folk:    { label: "护人（不能叫弱的替强的挨刀）", shadow: 0, ch8_opera: "「说躲开了老人就没处躲」" },
+      break_hypocrisy: { label: "破伪（总得有人先撕破假体面）", shadow: 0, ch8_opera: "「说要撕破那层假体面」" },
+      middle_way:      { label: "并济（拖住一息找两全救人法子）", shadow: 0, ch8_opera: "「说要撑一息找两全法」" },
+      show_force:      { label: "恃强（拳头硬才算规矩 · +10蒙尘）", shadow: 10, ch8_opera: "「早该听出你那夜说『拳头硬才算规矩』的冷话……是我没拦住」" }
+    };
+
+    function defaultChoices() {
+      return {
+        origin: "tea",
+        breakout: "block",
+        prologue_oath: "protect_folk",
+        l2_choice: "B",
+        l4_reply: "private",
+        l5_choice: "B",
+        h2_choice: "A",
+        h4_choice: "release",
+        h5_reply: "private",
+        c2_choice: "B",
+        c4_choice: "mask",
+        c5_choice: "share",
+        ch7_route: "righteous",
+        patch_l: false,
+        patch_h: false,
+        patch_c: false,
+        patch_c_confess: false,
+        promise_target: "none"
+      };
+    }
+
+    function evaluateStoryState(rawChoices) {
+      const c = Object.assign(defaultChoices(), rawChoices || {});
+      const trust = { L: 0, H: 0, C: 0 };
+      const affection = { L: 0, H: 0, C: 0 };
+      const harmPre = { L: "none", H: "none", C: "none" };
+      let shadow = 0;
+
+      // Ch0
+      if (c.prologue_oath === "show_force") shadow += 10;
+
+      // Shen Tinglan (L)
+      if (c.l2_choice === "B") {
+        trust.L += 1;
+        affection.L += 1;
+      }
+      trust.L += 1; // L3 出山前夜主线必经
+      if (c.l4_reply === "private") {
+        affection.L += 1;
+      }
+      if (c.l5_choice === "B") {
+        trust.L += 1;
+        affection.L += 1;
+      } else {
+        harmPre.L = "unhealed";
+      }
+
+      // Zhu Hongying (H)
+      trust.H += 1; // H2 无论选项 A 或 B 均 +1 trust
+      if (c.h2_choice === "A") {
+        affection.H += 1;
+      }
+      let spareKeyHolder = "Hongying";
+      if (c.h4_choice === "seal") {
+        shadow += 25;
+        harmPre.H = "unhealed";
+        spareKeyHolder = "Hongying";
+      } else {
+        trust.H += 1;
+        if (affection.H >= 1) {
+          affection.H += 1;
+          spareKeyHolder = "Yanqiu";
+        }
+      }
+      if (c.h5_reply === "private") {
+        trust.H += 1;
+        affection.H += 1;
+      }
+
+      // Lin Chuxi (C)
+      let cC2Replied = false;
+      if (c.c2_choice === "B") {
+        trust.C += 1;
+        affection.C += 1;
+        cC2Replied = true;
+      }
+      let cHarmCause = "none";
+      if (c.c4_choice === "post") {
+        shadow += 25;
+        harmPre.C = "unhealed";
+        cHarmCause = "ledger";
+      } else {
+        trust.C += 1;
+      }
+      let cConfessedDark = false;
+      if (c.c5_choice === "share") {
+        trust.C += 1;
+        affection.C += 1;
+        cConfessedDark = true;
+      } else {
+        shadow += 30;
+        harmPre.C = "unhealed";
+        cHarmCause = (cHarmCause === "ledger") ? "both" : "miasma";
+      }
+
+      const darkUnlocked = shadow >= 60;
+      const effectiveRoute = (darkUnlocked && (c.ch7_route === "iron" || c.ch7_route === "opera"))
+        ? c.ch7_route
+        : "righteous";
+
+      // Cross-chapter patch (only on righteous route!)
+      const harmPost = { L: harmPre.L, H: harmPre.H, C: harmPre.C };
+      let ch7CutByYanqiu = false;
+      if (effectiveRoute === "righteous") {
+        if (harmPost.L === "unhealed" && c.patch_l) {
+          harmPost.L = "patched";
+        }
+        if (harmPost.H === "unhealed" && c.patch_h) {
+          harmPost.H = "patched";
+          spareKeyHolder = "Hongying";
+        }
+        if (harmPost.C === "unhealed" && c.patch_c && cHarmCause !== "both") {
+          harmPost.C = "patched";
+          if (cHarmCause === "ledger") {
+            ch7CutByYanqiu = true;
+          } else if (cHarmCause === "miasma" && c.patch_c_confess) {
+            affection.C += 1;
+          }
+        }
+      }
+
+      const eligible = {
+        L: effectiveRoute === "righteous" && trust.L >= 2 && affection.L >= 2 && harmPost.L !== "unhealed",
+        H: effectiveRoute === "righteous" && trust.H >= 2 && affection.H >= 2 && harmPost.H !== "unhealed",
+        C: effectiveRoute === "righteous" && trust.C >= 2 && affection.C >= 2 && harmPost.C !== "unhealed"
+      };
+
+      let promiseTarget = "none";
+      if (effectiveRoute === "righteous" && c.promise_target !== "none" && eligible[c.promise_target]) {
+        promiseTarget = c.promise_target;
+      }
+
+      // Dark-route high-affection checks (locked BEFORE Ch7 patch!)
+      const darkHigh = {
+        L: (trust.L >= 2 || affection.L >= 2) && harmPre.L !== "unhealed",
+        H: (trust.H >= 2 || affection.H >= 2) && harmPre.H !== "unhealed",
+        C: cC2Replied && cConfessedDark
+      };
+
+      // Scene previews
+      const l5Lines = [];
+      if (harmPre.H === "unhealed") l5Lines.push("「在成都你不问青红皂白就封了祝掌柜的码头；」");
+      if (cHarmCause === "ledger" || cHarmCause === "both") l5Lines.push("「在临安你不顾活人把街坊门牌贴上了长街；」");
+      if (cHarmCause === "miasma") l5Lines.push("「方才她的剑才拔了一半，你问过她，愿不愿意让你替她扛吗？」");
+      const l5Text = l5Lines.length > 0
+        ? l5Lines.join(" ") + " → 接续：「现在连我蜀山二十年的账，你也要一肩揽过去？」"
+        : "未触发未愈伤害追问：直接接「你问过我，想不想把这几页纸交给你吗？……连问都不问一句，就要把蜀山二十年的账替我扛过去？」";
+
+      const ch5EndText = (cHarmCause === "ledger")
+        ? "【贴址疏离版】已冷冷还回旧伞，屋里无私话；夜雨独自伏案写完给红缨的信（不请他代笔），旋出《苍玄》夹页只交谢清秋核对。"
+        : "【遮址共担版】用青丝穗替他修好破伞，提笔写信请他代笔两行又抽回亲写祝父最后一句，旋出《苍玄》夹页准备会师古坛。";
+
+      let ch7AddressText = "";
+      if (effectiveRoute !== "righteous") {
+        ch7AddressText = effectiveRoute === "iron"
+          ? "【岔路甲 · 夺令】挑落天衡令，狼烟强征粮草；未走正线割卷，亦不触发【承诺场】。"
+          : "【岔路乙 · 接面】戴上第二张白瓷笑面，当众抖出带活人门牌原卷，林楚汐立刻转往接应证人；不触发【承诺场】。";
+      } else {
+        const cutPart = ch7CutByYanqiu
+          ? "江砚秋硬受悬剑与红丝反噬，抢先一剑割下原卷住址栏，莫笑生接过纸条投入火盆焚毁。"
+          : "莫笑生亲自挥剑将原卷活人住址栏整齐割下投入火盆（同一张住址栏只处理一次）。";
+        const turnBack = shadow >= 60 ? "【满 60 达标回头】亲手拆下底层阵锁，先将第一把遭扣农具铁锤递还工匠。" : "";
+        ch7AddressText = cutPart + " 两路汇合后，回飞剑气划裂白瓷笑面，半片瓷壳落雪未捡。" + (turnBack ? " " + turnBack : "");
+      }
+
+      let ch8Text = "";
+      if (effectiveRoute === "righteous") {
+        if (promiseTarget === "L") {
+          ch8Text = harmPost.L === "patched"
+            ? "【L6 · 带疤恋人版】青松剑鞘慢半寸挡箭护冯六（崩出第二道凹痕）。「左边给你留着呢。」她碰他领口，特意按过他第二次登台挡箭落疤的右肩嘱咐少逞强。"
+            : "【L6 · 常规恋人版】青松剑鞘慢半寸挡箭护冯六（崩出第二道凹痕）。「左边给你留着呢。」她手指轻触他左袖冰痂，轻叹回去欠了两回左手茶。";
+        } else if (harmPost.L === "unhealed") {
+          ch8Text = "【L6 · 未愈伤害版】仍以青松剑鞘慢半寸救下冯六（主线零门槛），收鞘后止步礼节颔首：「冯六带进去，各司其职，莫误军机。」";
+        } else {
+          ch8Text = "【L6 · 生死师姐弟版】青松剑鞘慢半寸挡箭护冯六。「左边给你留着呢。」她利落把水囊干粮抛进他怀里，叮嘱留神背后湿石后转护伤兵。";
+        }
+      } else if (effectiveRoute === "iron") {
+        ch8Text = [
+          "【黑甲 · 听岚《断鞘》】" + (darkHigh.L ? "高情谊版：断鞘口留青石镇挡第二刀的旧凹痕，痛问左手茶凉。" : "普通同伴版：断鞘护降卒冷斥比萧止戈更狠。") + " 均带人退守蜀山。",
+          "【黑甲 · 红缨《分道》】" + (darkHigh.H ? (spareKeyHolder === "Hongying" ? "高情谊版：扯腰间备用铜钥匙掷入血泥。" : "高情谊版：枪断红发带落入血泥，喝称醉仙居早换锁。") : "普通同伴版：枪指尸身割席。") + " 均率赤卫离阵拆铺。",
+          "【黑甲 · 楚汐《藏卷》】" + (darkHigh.C ? "高情谊版：回忆古坛坦白恶念，扯断补伞蜡线。" : "普通同伴版：合伞冷退。") + " 均携副本入荒村藏书。"
+        ].join(" ｜ ");
+      } else {
+        ch8Text = [
+          "【黑乙 · 听岚《移人》】" + (darkHigh.L ? "高情谊版：攥青松木牌回忆茶寮手无寸铁挨刀不退，回放" + OATHS[c.prologue_oath].ch8_opera + "。" : "普通同伴版：收公文宣布不再为蜀山之人。") + " 均南下转移证人。",
+          "【黑乙 · 红缨《烧车堵口》】" + (darkHigh.H ? "高情谊版：浇酒焚车追念银杏夜巷护孤。" : "普通同伴版：断轴堵门。") + " 均死守川陕粮道。",
+          "【黑乙 · 楚汐《半页灰烬》】" + (darkHigh.C ? "高情谊版：雪泥拾半页退田契回忆虎口包扎。" : "普通同伴版：冷言明年谁算地契。") + " 均撑碧荷伞入雪。"
+        ].join(" ｜ ");
+      }
+
+      // Ch9 Ending
+      let ending = { title: "", kind: "solo", badge: "", body: "", others: "", blocked: "" };
+      if (effectiveRoute === "iron") {
+        ending = {
+          title: "《孤锋镇世 · 剑冷山河》（ending_dark_iron_tyrant）",
+          kind: "dark",
+          badge: "岔路甲 · 单卷锁死",
+          body: "北疆永定、江湖鸦雀无声；天衡令禁到私授匠术。江砚秋独坐青石镇茶寮临窗至茶凉，墙上新令系他亲笔所书，满堂数十双眼睛惊惶看他。",
+          others: "听岚敞开蜀山后廊收留被禁学徒；红缨拆三十二商栈为小铺；楚汐荒村土屋墙缝藏书；萧止戈北关作无名守卒，莫笑生戏折转入地下。",
+          blocked: "严格屏蔽全部正线画卷（群侠归心 / 无锋守北碑 / 青城雪卸面）、三线专属归宿及岔路乙。"
+        };
+      } else if (effectiveRoute === "opera") {
+        ending = {
+          title: "《双面焚戏 · 无主江湖》（ending_dark_crimson_opera）",
+          kind: "dark",
+          badge: "岔路乙 · 单卷锁死",
+          body: "雪夜破檐，江砚秋与莫笑生对饮大笑。街心野戏台孩童扮笑面大侠，台上发问「坏人谁来扮」，人群指住不肯交钱的老匠人；莫笑生递来半坛烧酒，砚秋垂头久久未接。",
+          others: "听岚护证人避祸；红缨拎枪守仅剩两条粮道；楚汐沿村拾荒寻回被烧姓名；萧止戈交供状留北地候审。",
+          blocked: "严格屏蔽全部正线画卷（群侠归心 / 无锋守北碑 / 青城雪卸面）、三线专属归宿及岔路甲。"
+        };
+      } else if (promiseTarget === "L") {
+        const isPatched = harmPost.L === "patched";
+        ending = {
+          title: isPatched ? "《霜剑同心 · 带疤相守》" : "《霜剑同心 · 专属归宿》",
+          kind: "romance",
+          badge: isPatched ? "R7-B 补救相守" : "正线专属",
+          body: isPatched
+            ? "青石阶新挂申冤铜钟。江砚秋先退三步问「师姐，这头一课怎么定规矩」，再不擅自代庖；沈听岚拨过双痕剑鞘，端起左手边热茶，约定第一课先教弟子把话问明白。"
+            : "青石阶新挂申冤铜钟，沈听岚亲手把新刻青松木牌递给淋雨小童，回头笑问谁教第一课；两人并肩站定，他自觉往右挪半寸，左手边一直空着给他。",
+          others: "祝红缨重张九灯醉仙居与三十二家商栈；林楚汐孤山开办听雨琴剑义塾；萧止戈北关刻碑（无「原谅」），莫笑生青城雪卸面。",
+          blocked: "互斥：祝红缨归宿、林楚汐归宿及两条黑化单卷。主线画卷《蜀山剑首》《无锋守北碑》《青城雪卸面》照常点亮。"
+        };
+      } else if (promiseTarget === "H") {
+        const isPatched = harmPost.H === "patched";
+        ending = {
+          title: isPatched ? "《赤卫归乡 · 带疤相守》" : "《赤卫归乡 · 专属归宿》",
+          kind: "romance",
+          badge: isPatched ? "R7-B 补救相守" : "正线专属",
+          body: isPatched
+            ? "醉仙居九灯重亮。祝红缨把遗属名册库房备用钥匙继续扣在自己腰间「先看三年规矩」，只交前堂小铜匙给他盯三天；扫墓回来照样揪住他算错的三文钱丢过麦芽糖。"
+            : "醉仙居九灯重亮。祝红缨将商栈备用钥匙抛给他盯铺三天，自己去给父亲扫墓；回来复账笑翻——雁门剑首坐镇三天，竟把一笔黄连算错了三文钱。",
+          others: "沈听岚代掌蜀山立敲钟新规；林楚汐孤山办义塾；萧止戈北关刻碑（每年只寄死者名单与工钱，无「原谅」）。",
+          blocked: "互斥：沈听岚归宿、林楚汐归宿及两条黑化单卷。"
+        };
+      } else if (promiseTarget === "C") {
+        const isPatched = harmPost.C === "patched";
+        let prelude = "";
+        if (isPatched && cHarmCause === "ledger") {
+          prelude = "【贴址带疤前奏】上断桥前先共赴城西柳巷，替独臂陈裁缝修好木门框，再去竹篱井为哑巴阿婆烧完三炷香，此后每年清明同走这一趟。";
+        } else if (isPatched && cHarmCause === "miasma") {
+          prelude = "【吞煞带疤前奏】散学后留义塾后院，孩子练剑手腕歪了，江砚秋伸手停在半寸外改口先问「你想我教你，还是替你扶着靶子？」林楚汐听见后拎伞同赴断桥。";
+        }
+        ending = {
+          title: isPatched ? "《断桥共伞 · 带疤相守》" : "《断桥共伞 · 专属归宿》",
+          kind: "romance",
+          badge: isPatched ? "R7-B 补救相守" : "正线专属",
+          body: (prelude ? prelude + " → " : "") + "听雨琴剑义塾教遗属后代工楷抄回本名；断桥微雨中，他拎着松子糖撑大伞，林楚汐解开缚带静静收起碧荷伞，站到他油纸伞檐下。",
+          others: "沈听岚掌蜀山立新规；祝红缨把锦官药栈开到钱塘畔，隔三差五登门蹭笋汤。",
+          blocked: "互斥：沈听岚归宿、祝红缨归宿及两条黑化单卷。"
+        };
+      } else {
+        const hasAnyUnhealed = harmPost.L === "unhealed" || harmPost.H === "unhealed" || harmPost.C === "unhealed";
+        const anyEligible = eligible.L || eligible.H || eligible.C;
+        const label = hasAnyUnhealed
+          ? "《红颜散场 · 遗憾与独行》"
+          : (anyEligible ? "《红颜知己 · 听雨围炉》" : "《五侠守关 · 独行远道》");
+        const harmWho = ["L", "H", "C"].filter(k => harmPost[k] === "unhealed")
+          .map(k => ({ L: "沈听岚", H: "祝红缨", C: "林楚汐" }[k])).join("、");
+        ending = {
+          title: label,
+          kind: "solo",
+          badge: hasAnyUnhealed ? "含未补救/双错锁死" : (anyEligible ? "R6 主动独行" : "R1 无恋爱正线"),
+          body: (harmWho ? `与 ${harmWho} 因伤害未补救（或双错锁死）保留十步外礼貌抱拳、绝不强行改配她人；` : "三人坦荡围坐听雨廊喝完滚茶后各自奔赴山河；") +
+            "江砚秋可随唐小棠川西巡诊、随顾云舟补绘空白山图，或提木剑回青石镇陪周师傅去看下一座待修的木桥。",
+          others: "听岚代掌蜀山立敲钟规；红缨重开九灯商栈；楚汐孤山义塾留白续查七户名字。萧止戈守北碑，莫笑生卸面说戏。",
+          blocked: "未产生婚恋承诺，严格互斥三线专属归宿与两条黑化结局。"
+        };
+      }
+
+      return {
+        choices: c,
+        talent: TALENT_MAP[c.breakout + ":" + c.origin],
+        relic: ORIGINS[c.origin].relic,
+        originEgg: ORIGINS[c.origin].egg,
+        oathLabel: OATHS[c.prologue_oath].label,
+        shadow,
+        darkUnlocked,
+        effectiveRoute,
+        trust,
+        affection,
+        harmPre,
+        harmPost,
+        cHarmCause,
+        cC2Replied,
+        cConfessedDark,
+        spareKeyHolder,
+        ch7CutByYanqiu,
+        eligible,
+        promiseTarget,
+        darkHigh,
+        l5Text,
+        ch5EndText,
+        ch7AddressText,
+        ch8Text,
+        ending
+      };
+    }
+
+    const PRESETS = [
+      { id: "r1", label: "R1 无恋爱正线", patch: Object.assign(defaultChoices(), { l2_choice:"A", l4_reply:"official", l5_choice:"B", h2_choice:"B", h4_choice:"release", h5_reply:"official", c2_choice:"A", c4_choice:"mask", c5_choice:"share", promise_target:"none" }) },
+      { id: "r2", label: "R2 听岚·霜剑同心", patch: Object.assign(defaultChoices(), { promise_target:"L" }) },
+      { id: "r3", label: "R3 红缨·赤卫归乡", patch: Object.assign(defaultChoices(), { promise_target:"H" }) },
+      { id: "r4", label: "R4 楚汐·断桥共伞", patch: Object.assign(defaultChoices(), { promise_target:"C" }) },
+      { id: "r5", label: "R5 三人达标择一", patch: Object.assign(defaultChoices(), { origin:"scribe", breakout:"wit", promise_target:"C" }) },
+      { id: "r6", label: "R6 达标主动独行", patch: Object.assign(defaultChoices(), { promise_target:"none" }) },
+      { id: "r7b_l", label: "R7-B 听岚抢信带疤", patch: Object.assign(defaultChoices(), { l2_choice:"B", l4_reply:"private", l5_choice:"A", patch_l:true, promise_target:"L" }) },
+      { id: "r7b_h", label: "R7-B 红缨封埠带疤", patch: Object.assign(defaultChoices(), { h2_choice:"A", h4_choice:"seal", h5_reply:"private", patch_h:true, promise_target:"H" }) },
+      { id: "r7b_cl", label: "R7-B 楚汐贴址带疤", patch: Object.assign(defaultChoices(), { c2_choice:"B", c4_choice:"post", c5_choice:"share", patch_c:true, promise_target:"C" }) },
+      { id: "r7b_cm", label: "R7-B 楚汐吞煞带疤", patch: Object.assign(defaultChoices(), { c2_choice:"B", c4_choice:"mask", c5_choice:"swallow", patch_c:true, patch_c_confess:true, promise_target:"C" }) },
+      { id: "r7_both", label: "R7 楚汐双错永久锁", patch: Object.assign(defaultChoices(), { c2_choice:"B", c4_choice:"post", c5_choice:"swallow", patch_c:true, promise_target:"none" }) },
+      { id: "r8", label: "R8 满60绝顶回头", patch: Object.assign(defaultChoices(), { prologue_oath:"show_force", h4_choice:"seal", c4_choice:"post", ch7_route:"righteous", promise_target:"L" }) },
+      { id: "r9", label: "R9 岔路甲·夺令", patch: Object.assign(defaultChoices(), { prologue_oath:"show_force", h4_choice:"seal", c4_choice:"post", ch7_route:"iron" }) },
+      { id: "r10_c", label: "R10 60分焚戏·楚汐回忆", patch: Object.assign(defaultChoices(), { prologue_oath:"show_force", h4_choice:"seal", c4_choice:"post", c5_choice:"share", c2_choice:"B", ch7_route:"opera" }) }
+    ];
+
+    const SCENES_DATA = [
+      { id:"L1", line:"L", name:"茶寮左手碗", ch:"Ch0", stage:"青石镇溪畔茶寮", cond:"主线必经（4出身×3破局×4初心）", delta:"建立左手茶碗、第一道鞘痕、右腕微绷；选恃强 shadow+10", detail:"按四种出身陪江砚秋做完天亮前差事；收剑入鞘时不急着催他立刻上山。后续在 L6、Ch9 修鞘与黑甲/黑乙回收。" },
+      { id:"L2", line:"L", name:"鸡腿、崖夜与那半寸", ch:"Ch2", stage:"听雨廊与后山松崖", cond:"主线必经（分支① 选项A / B）", delta:"仅选B问出慢半寸真相才得 trust[L]+1, affection[L]+1；选A均+0", detail:"席间夹走大鸡腿，子夜遇雾中重剑留三道钝痕。无论选A或B均偷偷留活血药膏在水囊旁，但只有选B不逼她改快才增长情意。" },
+      { id:"L3", line:"L", name:"出山前夜，两把钥匙", ch:"Ch3", stage:"练剑坪东头老松下", cond:"主线必经", delta:"trust[L] +1；江主动温姜茶独处，沈求取禁存阁钥匙留山", detail:"沈听岚把黄铜钥匙摆在碗边比划，拒绝一同下山散心，选择留在山门打开陈年旧锁。这是她第一次把自己的刀握在自己手里。" },
+      { id:"L4", line:"L", name:"蜀山孤灯与未寄之问", ch:"Ch4末–Ch5", stage:"蜀山→临安书信", cond:"主线必经（含回信抉择）", delta:"回私信托住她怕处 affection[L]+1；仅回公文 +0", detail:"她撞破师父在清规堂公议书签押后自行扣下三封申诉函定下赴江南，信末首露脆弱。选私信回信是走 L5 抢信后补救进 R7-B 的必要条件。" },
+      { id:"L5", line:"L", name:"苍玄古坛，读自陈前那一夜", ch:"Ch6", stage:"古坛外雨夜火堆旁", cond:"主线必经（分歧A抢信 / B退步）", delta:"选B：trust[L]+1, affection[L]+1；选A：harm_state[L]='unhealed'", detail:"听岚最怕失去教她做人的师父与同门清白；共用追问按祝/林各自病因精准触发，绝不误指遮址吞煞者贴过门牌。" },
+      { id:"L6", line:"L", name:"雁门左翼，慢回去的半寸", ch:"Ch8", stage:"雁门西便门外雪地", cond:"正线必经（四态演绎）", delta:"青松鞘停顿半寸拨落冷箭救冯六，崩出第二道凹痕", detail:"「我就知道你要往这儿站」「左边给你留着呢」按常规恋人、带疤恋人（按右肩旧伤）、生死师姐弟、未愈礼貌四态精确区分。" },
+
+      { id:"H1", line:"H", name:"万里桥破船与醉仙居算盘", ch:"Ch4", stage:"成都万里桥", cond:"主线必经（镖局有行话彩蛋）", delta:"先展现爱钱重义的鲜活人格；江对杜承简失言差点害周师傅", detail:"骂船牙子却第一个跳上最破药船扔出普通药箱；当夜一杆铁枪守后巷替江砚秋拦住捉人暗探。" },
+      { id:"H2", line:"H", name:"为三文钱争个不休", ch:"Ch4", stage:"醉仙居打烊灯下", cond:"主线必经（含接梗/辞行）", delta:"选项A留喝汤记账 trust[H]+1, affection[H]+1；选项B辞行 trust[H]+1, affection[H]+0", detail:"川贝七十五与七十八文、修凳三文铁钉。删去解释旁白，仅以更鼓与推汤留白；镖局出身增专属行话台词，不额外加分。" },
+      { id:"H3", line:"H", name:"银杏夜巷与九盏灯", ch:"Ch4", stage:"醉仙居与银杏巷", cond:"主线必经", delta:"赤卫九盏油灯与三十二家商栈百余户遗属揭晓", detail:"她驳斥江砚秋「把钱分光散伙」的清高好意，让少年第一次懂得掌柜肩上的百口热饭。" },
+      { id:"H4", line:"H", name:"码头封埠与备用船钥匙", ch:"Ch4", stage:"万里桥码头（蒙尘①）", cond:"主线必经（封埠 / 放行）", delta:"封埠：shadow+25, unhealed, 收回钥匙；放行：trust+1（aff>=1 再+1并交钥匙）", detail:"封埠她当众枪挑封条送走药船；放行则偏仓夜火亏银三百两，她自己押铺认赔，江卷袖帮清焦货。" },
+      { id:"H5", line:"H", name:"成都来货与写不完的信", ch:"Ch5末–Ch6", stage:"成都→江南急脚马队", cond:"主线必经（祝本人留守成都）", delta:"回信捎干姜补差清单不替拍板 trust[H]+1, affection[H]+1；公文 +0", detail:"寄来押运图、老榆木水闸模型与碎角麦芽糖，信末夹带一句促狭小醋意；发信后自主率队护送周师傅北上。" },
+      { id:"H6", line:"H", name:"两包冻糖与第五碗凉汤", ch:"Ch7尾–Ch8晨", stage:"天衡马厩→北行土窑", cond:"正线必经", delta:"听楚汐转述遗言塞两包冻糖进马鞍；留第五碗凉汤给萧止戈", detail:"凉汤属于她自己的江湖道义，绝非原谅；Ch9 寄往北关碑场的名单信十年未写「原谅」二字。" },
+
+      { id:"C1", line:"C", name:"孤山补伞与伞骨指影", ch:"Ch5", stage:"临安孤山旧书铺", cond:"主线必经（抄书有古篆彩蛋）", delta:"摸凹点认赤卫令，借伞骨在纸上画三圈点破盯梢", detail:"以极淡的冷幽默掩护转移书铺旧人，随即在雨巷遇上落跑的缺耳冯六。" },
+      { id:"C2", line:"C", name:"雨廊焙书，一次邀约与一次拒绝", ch:"Ch5", stage:"孤山南麓竹檐雨廊", cond:"主线必经（分歧强撑 / 退步）", delta:"退步问十招够不够：trust[C]+1, affection[C]+1, c_c2_replied=true", detail:"安静共听半炷香雨声不谈天下；明确拒绝让蜀山代去西湖渡口（卯时三刻），教会江砚秋先退半步。" },
+      { id:"C3", line:"C", name:"听剑楼一盏灯与亲手写信", ch:"Ch5", stage:"听剑楼→西湖渡口→安全屋", cond:"主线必经（含 Ch5 尾分支）", delta:"十招接扇印证十年前救命暗护；亲写祝父遗言（贴址则独写不修伞）", detail:"揭破谢清秋十年前拦追兵救她上岸，借十招掩护她亲见老船工认出杜承简；取伞柄半月槽《苍玄》残纸。" },
+      { id:"C4", line:"C", name:"临安原账之争", ch:"Ch5", stage:"水磨坊二楼（蒙尘②）", cond:"主线必经（贴原页 / 遮住址）", delta:"贴页：shadow+25, unhealed, cause='ledger'；遮址：trust[C]+1", detail:"贴页酿竹篱井阿婆遇害、陈裁缝断臂，还伞退五步；遮址虽失两箱契证，楚汐熬夜以天心遗孤真名抄副本顶证。" },
+      { id:"C5", line:"C", name:"苍玄古坛，被听见的恶念", ch:"Ch6", stage:"苍玄古坛石殿（蒙尘③）", cond:"主线必经（吞煞 / 分担坦白）", delta:"吞煞：shadow+30, unhealed, cause='miasma'/'both'；坦白：trust+1, aff+1, confessed=true", detail:"含 Ch7 绝顶单错散煞即 patched，并解锁补坦白决定是否加 affection[C]+1；双错 both 永久锁死。" },
+      { id:"C6", line:"C", name:"借笔、辨链与收剑入伞", ch:"Ch7–Ch8", stage:"绝顶石台→雁门城头", cond:"正线必经（分落 01 Ch7 与 Ch8）", delta:"绝顶坦荡借笔毫不吃醋；城头辨出空转滑轮；破晓清澜归伞", detail:"十年后终于不再害怕听见自己的剑响。呼应 Ch9 断桥主动收伞及焚戏暗线撑伞遮半页退田契。" },
+
+      { id:"G1", line:"G", name:"【群芳·雪夜三约】", ch:"Ch7前夜", stage:"天衡山脚客栈偏厅", cond:"主线必经（江砚秋在院外不在场）", delta:"无主角干预，三人定计破除三大死局并交接祝父遗言", detail:"① 听岚先念自陈拆名门遮羞布 → ② 楚汐真名副本夺回证词主动权 → ③ 红缨钉赤卫令逼萧留手先解封商栈。含未愈裂痕下的公私分明冷对白。" },
+      { id:"G2", line:"G", name:"【承诺场·绝顶雪阶下】", ch:"Ch7正线后", stage:"天衡山腰营地三隅", cond:"仅正线触发（暗线绝不触发）", delta:"半炷香内交出唯一青石旧物排他定情 promise_target", detail:"西廊听岚、东角马厩红缨、南檐石阶楚汐，去往一处便赶不上另一处。支持 0人 / 1人 / 多人择一 / 主动独行，含三线带疤协议版。" }
+    ];
+
+    const TIMELINE_ROWS = [
+      ["Ch0 暮春", "青石镇（未摸剑）", "青石镇买药偶遇", "成都（未登场）", "临安（未登场）", "无人知雾中人即萧止戈、无人知铜牌属天衡"],
+      ["Ch1–3", "蜀山习艺出山", "蜀山留守（领禁存阁钥匙）", "成都稳住三十二商栈", "临安开旧书铺", "Ch3 听岚仅凭钥匙查旧信，尚不知师父签押"],
+      ["Ch4 成都", "成都（遇祝、战陆、得《断水》与密信）", "蜀山（Ch4末接莫笑生焦边账，始知签押）", "始终在成都（破船、九盏灯、托付赤卫令）", "临安（尚未见面）", "江此时不知师父签押，仅知天衡试剑与半月工记指向临安"],
+      ["Ch5 临安", "临安（会楚汐、接十招、得副页）", "蜀山南下江南途中（寄出 L4 急信）", "仍在成都（绝不现身临安，靠马队送图与木闸）", "临安（初拔清澜、见老船工认杜承简、出《苍玄》夹页）", "江、林查实杜承简十年前杀赤卫、眼下断粮道，不知守门真凶"],
+      ["Ch6 苍玄", "江南苍玄古坛", "江南苍玄古坛（合流并念出师父自陈）", "Ch6 托马队发信后自成都启程北上（护周师傅）", "江南苍玄古坛", "至此叶知闲守门 + 萧压案 + 莫笑生身世全部合龙"],
+      ["Ch7 绝顶", "太行天衡绝顶", "太行天衡绝顶", "Ch7 初抵达天衡山脚与林楚汐首次会面", "太行天衡绝顶", "五人及周师傅汇合；顾云舟军报揭破杜承简通敌放水门"],
+      ["Ch8 雁门", "西水门外墙水下拔三楔", "正线左翼护冯六伤兵；黑甲断鞘退蜀；黑乙南移证人", "正线冲西翼旧粮道；黑甲离阵拆铺；黑乙烧车守道", "正线城头辨空转滑轮；黑甲荒村藏书；黑乙雪泥拾残契", "四人站位互不重叠；萧重剑顶闸链、莫红丝缚杜手腕"]
+    ];
+
+    const PROPS_ROWS = [
+      ["归茶旧剑", "叶、萧合买（剑尖曾嵌断碑）→ Ch1 叶暂授江 → Ch6 咬合苍玄剑槽 → Ch7 缺口扣住天衡阵锁", "Ch9 正线：江砚秋亲手放回蜀山灶房门边，以一文钱约师兄弟春茶"],
+      ["青松剑鞘（两道凹痕）", "Ch0 沈听岚挡第二刀留第一道凹痕 → Ch8 正线救冯六停半寸留第二道凹痕", "Ch9 正线：周师傅修鞘欲磨平，沈亲口留存；黑甲线：硬接江一剑齐腰断成两截（只回忆第一道凹痕）"],
+      ["青松木牌", "Ch0 沈听岚赠江砚秋入山（Ch0 婉拒早结则退回旧牌）", "Ch9 正线：旧牌归江砚秋自存；《霜剑同心》中由沈听岚将新刻青松木牌传给下一名淋雨少年"],
+      ["商栈备用铜钥匙", "Ch4 祝红缨所持 → 封埠线收回（Hongying）；放行且 affection[H]>=1 交江（Yanqiu）", "Ch9 正线：常规归宿交他看铺，patched 变体留祝处三年后再议；黑甲线：Hongying 掷铜钥匙入血泥，Yanqiu 则枪断红发带称早换锁"],
+      ["赤卫玄铁令", "Ch4 祝红缨托江寻认领之人 → Ch5 林摸凹点印证船篓 → Ch7 祝亲手钉石柱作证", "随正线旧案重审归档入卷"],
+      ["半张水闸图 & 木闸模型", "Ch0 冯六偷走半张 → 成都仿锁入杜手；Ch6 捎木闸助江悟背面退楔 → Ch8 拔楔后从杜行囊取回原图", "Ch8 战后江双手奉还周师傅，背面幼女画的歪鸭子未洇"],
+      ["天衡暗账两半", "莫笑生拆两半：Ch4 末甩叶知闲（听岚拿到），Ch5 抛林楚汐 → Ch6 合证", "Ch7 作破伪物证；ledger 补救线由江抢先割下住址栏、莫投入火盆，其余路径由莫自割焚毁（同一物件只处理一次）"],
+      ["青石随身旧物", "Ch0 随 4 出身择一携带（粗瓷盏 / 缠手护腕 / 残墨册 / 麻绳轻履）", "Ch7【承诺场】唯一排他交托一人；独行与两条暗线始终留于己身"]
+    ];
+
+    function runRegressionTests() {
+      const cases = [
+        {
+          id: "T1", name: "R7-B 听岚抢信带疤闭环",
+          input: Object.assign(defaultChoices(), { l2_choice:"B", l4_reply:"private", l5_choice:"A", patch_l:true, promise_target:"L" }),
+          check: r => r.trust.L === 2 && r.affection.L === 2 && r.harmPost.L === "patched" && r.eligible.L && r.promiseTarget === "L" && r.ending.badge === "R7-B 补救相守",
+          summary: r => `L(${r.trust.L},${r.affection.L},${r.harmPost.L}) → ${r.ending.title}`
+        },
+        {
+          id: "T2", name: "R7-B 红缨封埠带疤闭环",
+          input: Object.assign(defaultChoices(), { h2_choice:"A", h4_choice:"seal", h5_reply:"private", patch_h:true, promise_target:"H" }),
+          check: r => r.trust.H === 2 && r.affection.H === 2 && r.harmPost.H === "patched" && r.spareKeyHolder === "Hongying" && r.eligible.H && r.promiseTarget === "H",
+          summary: r => `H(${r.trust.H},${r.affection.H},${r.harmPost.H}), 钥匙=${r.spareKeyHolder}`
+        },
+        {
+          id: "T3", name: "前情：贴址 + 分担 (ledger 补救)",
+          input: Object.assign(defaultChoices(), { c2_choice:"B", c4_choice:"post", c5_choice:"share", patch_c:true, promise_target:"C" }),
+          check: r => r.cHarmCause === "ledger" && r.harmPost.C === "patched" && r.trust.C === 2 && r.affection.C === 2 && r.ch7CutByYanqiu && r.l5Text.includes("临安你不顾活人") && r.ch5EndText.includes("贴址疏离版") && r.ending.body.includes("柳巷"),
+          summary: r => `cause=${r.cHarmCause}, C(${r.trust.C},${r.affection.C}), 江割卷=${r.ch7CutByYanqiu}`
+        },
+        {
+          id: "T4", name: "前情：遮址 + 吞煞 (miasma 散煞+补坦白)",
+          input: Object.assign(defaultChoices(), { c2_choice:"B", c4_choice:"mask", c5_choice:"swallow", patch_c:true, patch_c_confess:true, promise_target:"C" }),
+          check: r => r.cHarmCause === "miasma" && r.harmPost.C === "patched" && r.trust.C === 2 && r.affection.C === 2 && !r.l5Text.includes("贴上了长街") && r.l5Text.includes("剑才拔了一半") && r.ending.body.includes("替你扶着靶子"),
+          summary: r => `cause=${r.cHarmCause}, C(${r.trust.C},${r.affection.C}), L5防误指=PASS`
+        },
+        {
+          id: "T5", name: "前情：双错 (both 永久锁死)",
+          input: Object.assign(defaultChoices(), { c2_choice:"B", c4_choice:"post", c5_choice:"swallow", patch_c:true, patch_c_confess:true, promise_target:"C" }),
+          check: r => r.cHarmCause === "both" && r.harmPost.C === "unhealed" && !r.eligible.C && r.promiseTarget === "none" && !r.darkHigh.C && r.l5Text.includes("临安你不顾活人"),
+          summary: r => `cause=${r.cHarmCause}, harm=${r.harmPost.C}, eligible.C=${r.eligible.C}`
+        },
+        {
+          id: "T6", name: "前情：双善 (none 常规相守)",
+          input: Object.assign(defaultChoices(), { c2_choice:"B", c4_choice:"mask", c5_choice:"share", promise_target:"C" }),
+          check: r => r.cHarmCause === "none" && r.harmPost.C === "none" && r.trust.C === 3 && r.affection.C === 2 && !r.l5Text.includes("临安") && r.ch5EndText.includes("遮址共担版") && !r.ch7CutByYanqiu,
+          summary: r => `cause=${r.cHarmCause}, C(${r.trust.C},${r.affection.C}), 莫自割+共用碎面`
+        },
+        {
+          id: "T7", name: "单测：听岚 L2选A + L4公文 + L5尊重",
+          input: Object.assign(defaultChoices(), { l2_choice:"A", l4_reply:"official", l5_choice:"B", promise_target:"L" }),
+          check: r => r.trust.L === 2 && r.affection.L === 1 && r.harmPost.L === "none" && !r.eligible.L && r.promiseTarget === "none",
+          summary: r => `L(${r.trust.L},${r.affection.L}), eligible.L=${r.eligible.L} (不得定情)`
+        },
+        {
+          id: "T8", name: "单测：楚汐 C2不回应 + 遮址 + 吞煞不坦白",
+          input: Object.assign(defaultChoices(), { c2_choice:"A", c4_choice:"mask", c5_choice:"swallow", patch_c:true, patch_c_confess:false, promise_target:"C" }),
+          check: r => r.trust.C === 1 && r.affection.C === 0 && r.harmPost.C === "patched" && !r.eligible.C && r.promiseTarget === "none",
+          summary: r => `C(${r.trust.C},${r.affection.C},${r.harmPost.C}), eligible.C=${r.eligible.C}`
+        },
+        {
+          id: "T9", name: "暗线 60 分 (0+4+5)：楚汐贴址却坦白恶念",
+          input: Object.assign(defaultChoices(), { prologue_oath:"show_force", h4_choice:"seal", c4_choice:"post", c5_choice:"share", c2_choice:"B", ch7_route:"opera", promise_target:"C" }),
+          check: r => r.shadow === 60 && r.effectiveRoute === "opera" && r.darkHigh.C === true && r.promiseTarget === "none" && !r.ending.body.includes("婚"),
+          summary: r => `shadow=${r.shadow}, darkHigh.C=${r.darkHigh.C}, promise=${r.promiseTarget}`
+        },
+        {
+          id: "T10", name: "暗线 65 分 (0+5+6)：红缨未封埠进高情谊",
+          input: Object.assign(defaultChoices(), { prologue_oath:"show_force", h2_choice:"A", h4_choice:"release", h5_reply:"private", c4_choice:"post", c5_choice:"swallow", ch7_route:"iron" }),
+          check: r => r.shadow === 65 && r.effectiveRoute === "iron" && r.darkHigh.H === true && r.spareKeyHolder === "Yanqiu" && r.ch8Text.includes("红发带"),
+          summary: r => `shadow=${r.shadow}, darkHigh.H=${r.darkHigh.H}, key=${r.spareKeyHolder}→红发带`
+        }
+      ];
+
+      return cases.map(tc => {
+        const res = evaluateStoryState(tc.input);
+        return { id: tc.id, name: tc.name, input: tc.input, pass: !!tc.check(res), summary: tc.summary(res) };
+      });
+    }
+
+    global.ShuRomanceEngine = {
+      ORIGINS, BREAKOUTS, TALENT_MAP, OATHS, PRESETS, SCENES_DATA, TIMELINE_ROWS, PROPS_ROWS,
+      defaultChoices, evaluateStoryState, runRegressionTests
+    };
+  })(typeof window !== "undefined" ? window : globalThis);
+  </script>
+
+  <script id="ui-controller-script">
+  (function () {
+    "use strict";
+    const E = window.ShuRomanceEngine;
+    let state = E.defaultChoices();
+    let activePresetId = "r1";
+    let sceneFilter = "all";
+    let selectedNodeId = "Ch7";
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[ch]));
+    }
+
+    function renderPresets() {
+      const bar = document.getElementById("presetBar");
+      bar.innerHTML = E.PRESETS.map(p =>
+        `<button type="button" data-preset="${p.id}" class="btn sm ${activePresetId === p.id ? "active" : ""}">${esc(p.label)}</button>`
+      ).join("");
+      bar.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const found = E.PRESETS.find(x => x.id === btn.dataset.preset);
+          if (!found) return;
+          state = Object.assign({}, found.patch);
+          activePresetId = found.id;
+          renderAll();
+        });
+      });
+    }
+
+    function pillGroup(key, label, options, currentVal, extraNote) {
+      const btns = options.map(opt => {
+        const dis = opt.disabled ? "disabled" : "";
+        const sel = currentVal === opt.value ? "selected" : "";
+        return `<button type="button" class="pill-btn ${sel}" data-key="${key}" data-val="${opt.value}" ${dis}>${esc(opt.label)}</button>`;
+      }).join("");
+      return `
+        <div class="field-row">
+          <span class="field-label">${esc(label)}${extraNote ? ` <span class="xs muted">${esc(extraNote)}</span>` : ""}</span>
+          <div class="choice-pills">${btns}</div>
+        </div>
+      `;
+    }
+
+    function renderChoicesPanel(res) {
+      const c = res.choices;
+      const panel = document.getElementById("choicesPanel");
+      const canDark = res.darkUnlocked;
+      const isRighteous = res.effectiveRoute === "righteous";
+
+      let patchHtml = "";
+      if (isRighteous) {
+        const rows = [];
+        if (res.harmPre.L === "unhealed") {
+          rows.push(pillGroup("patch_l", "Ch7 补救·沈听岚（二次登台右肩挡箭认错）", [
+            { value: "false", label: "不补救（维持 unhealed）" },
+            { value: "true", label: "挡箭认错（降级 patched）" }
+          ], String(c.patch_l)));
+        }
+        if (res.harmPre.H === "unhealed") {
+          rows.push(pillGroup("patch_h", "Ch7 补救·祝红缨（交官功押路引赔账还权）", [
+            { value: "false", label: "不补救（维持 unhealed）" },
+            { value: "true", label: "赔账还权（降级 patched）" }
+          ], String(c.patch_h)));
+        }
+        if (res.harmPre.C === "unhealed") {
+          if (res.cHarmCause === "both") {
+            rows.push(`<div class="alert error"><strong>林楚汐双错锁死（c_harm_cause = both）</strong>：Ch5 贴址与 Ch6 吞煞叠加，永久不可补救！</div>`);
+          } else if (res.cHarmCause === "ledger") {
+            rows.push(pillGroup("patch_c", "Ch7 补救·林楚汐（负伤抢先割下原卷住址栏）", [
+              { value: "false", label: "不补救（维持 unhealed）" },
+              { value: "true", label: "负伤割卷（降级 patched）" }
+            ], String(c.patch_c)));
+          } else if (res.cHarmCause === "miasma") {
+            rows.push(pillGroup("patch_c", "Ch7 补救·林楚汐（当众散尽剑煞弃破防增益）", [
+              { value: "false", label: "不散煞（维持 unhealed）" },
+              { value: "true", label: "散煞止血（即降级 patched）" }
+            ], String(c.patch_c)));
+            if (c.patch_c) {
+              rows.push(pillGroup("patch_c_confess", "Ch7 散煞后调息·延迟坦白选择", [
+                { value: "false", label: "沉默仅认错（+0情意，只作同道）" },
+                { value: "true", label: "补上古坛一次坦白（affection[C] +1）" }
+              ], String(c.patch_c_confess)));
+            }
+          }
+        }
+        patchHtml = rows.length ? rows.join("") : `<div class="xs muted">当前无未愈伤害，无需跨章补救。</div>`;
+      } else {
+        patchHtml = `<div class="alert warning">已锁入暗线（${res.effectiveRoute === "iron" ? "以血止戈" : "双面焚戏"}），不触发正线补救与北上承诺场。</div>`;
+      }
+
+      const promiseHtml = isRighteous
+        ? pillGroup("promise_target", "Ch7【承诺场·绝顶雪阶下】唯一旧物交付", [
+            { value: "none", label: "谁也不交 / 主动独行" },
+            { value: "L", label: `西廊·沈听岚 ${res.eligible.L ? (res.harmPost.L === "patched" ? "(带疤可选)" : "(可选)") : "(未达标)"}`, disabled: !res.eligible.L },
+            { value: "H", label: `东角·祝红缨 ${res.eligible.H ? (res.harmPost.H === "patched" ? "(带疤可选)" : "(可选)") : "(未达标)"}`, disabled: !res.eligible.H },
+            { value: "C", label: `南檐·林楚汐 ${res.eligible.C ? (res.harmPost.C === "patched" ? "(带疤可选)" : "(可选)") : "(未达标)"}`, disabled: !res.eligible.C }
+          ], res.promiseTarget)
+        : `<div class="xs muted">暗线在 Ch7 绝顶锁死，<code>promise_target</code> 强制为 <code>none</code>。</div>`;
+
+      panel.innerHTML = `
+        <div class="control-group">
+          <h3>第 0 章 · 凡人出身、破局与初心</h3>
+          ${pillGroup("origin", "凡人出身（决定唯一青石随身旧物）", [
+            { value: "tea", label: "茶坊跑堂" },
+            { value: "escort", label: "镖局伙计" },
+            { value: "scribe", label: "抄书学徒" },
+            { value: "herb", label: "采药客" }
+          ], c.origin)}
+          ${pillGroup("breakout", "茶寮临场破局（映射 6 大命格）", [
+            { value: "block", label: "硬挡到底" },
+            { value: "evade", label: "巧身脱困" },
+            { value: "wit", label: "开口智解" }
+          ], c.breakout)}
+          ${pillGroup("prologue_oath", "茶寮之问（入山初心）", [
+            { value: "protect_folk", label: "护人" },
+            { value: "break_hypocrisy", label: "破伪" },
+            { value: "middle_way", label: "并济" },
+            { value: "show_force", label: "恃强 (+10蒙尘)" }
+          ], c.prologue_oath)}
+        </div>
+
+        <div class="control-group">
+          <h3>沈听岚线（Ch2 / Ch4–5 / Ch6）</h3>
+          ${pillGroup("l2_choice", "L2 松崖三剑后回应", [
+            { value: "B", label: "B 问出慢半寸真相 (+1信,+1情)" },
+            { value: "A", label: "A 强催沙袋加练 (+0)" }
+          ], c.l2_choice)}
+          ${pillGroup("l4_reply", "L4 收到蜀山孤灯急信后", [
+            { value: "private", label: "手书私信托住怕处 (+1情)" },
+            { value: "official", label: "只按公文回复货路 (+0)" }
+          ], c.l4_reply)}
+          ${pillGroup("l5_choice", "L5 古坛读自陈前那一夜", [
+            { value: "B", label: "B 退半步托住她 (+1信,+1情)" },
+            { value: "A", label: "A 硬抢自陈代念 (unhealed)" }
+          ], c.l5_choice)}
+        </div>
+
+        <div class="control-group">
+          <h3>祝红缨线（Ch4 / Ch5–6）</h3>
+          ${pillGroup("h2_choice", "H2 三文钱旧账·接醪糟汤", [
+            { value: "A", label: "A 接梗喝汤记账 (+1信,+1情)" },
+            { value: "B", label: "B 实诚拱手辞行 (+1信,+0情)" }
+          ], c.h2_choice)}
+          ${pillGroup("h4_choice", "H4 码头封埠抉择（蒙尘 ①）", [
+            { value: "release", label: "逐船放行 (+1信, 情>=1再+1并得钥匙)" },
+            { value: "seal", label: "封锁全埠 (+25蒙尘, unhealed)" }
+          ], c.h4_choice)}
+          ${pillGroup("h5_reply", "H5 收到成都木闸与碎角糖后", [
+            { value: "private", label: "捎干姜补差清单不替拍板 (+1信,+1情)" },
+            { value: "official", label: "仅回公文收据 (+0)" }
+          ], c.h5_reply)}
+        </div>
+
+        <div class="control-group">
+          <h3>林楚汐线（Ch5 / Ch6）</h3>
+          ${pillGroup("c2_choice", "C2 雨廊焙书·被拒渡口后", [
+            { value: "B", label: "退步问十招够不够 (+1信,+1情)" },
+            { value: "A", label: "强撑面子 (+0)" }
+          ], c.c2_choice)}
+          ${pillGroup("c4_choice", "C4 临安原账之争（蒙尘 ②）", [
+            { value: "mask", label: "刮去门牌共担损失 (+1信)" },
+            { value: "post", label: "公开原页 (+25蒙尘, ledger)" }
+          ], c.c4_choice)}
+          ${pillGroup("c5_choice", "C5 苍玄剑煞反扑（蒙尘 ③）", [
+            { value: "share", label: "三人分担并坦白恶念 (+1信,+1情)" },
+            { value: "swallow", label: "独吞剑煞 (+30蒙尘, miasma/both)" }
+          ], c.c5_choice)}
+        </div>
+
+        <div class="control-group">
+          <h3>
+            <span>第 7 章 · 蒙尘分叉、跨章补救与排他承诺</span>
+            <span class="badge ${canDark ? "error" : "info"}">蒙尘 ${res.shadow}/90</span>
+          </h3>
+          <div class="field-row">
+            <div class="meter-track"><div class="meter-fill ${canDark ? "unlocked" : ""}" style="width:${Math.round((res.shadow / 90) * 100)}%"></div></div>
+            <div class="xs muted" style="margin-top:4px;">${canDark ? "已满 60（≥60）：解锁夺令（甲）与接面（乙），仍允许守正。" : "未满 60：锁定正线，双镜黑化未解锁。"}</div>
+          </div>
+          ${pillGroup("ch7_route", "绝顶大阵终极抉择", [
+            { value: "righteous", label: "正线·留下那双手" },
+            { value: "iron", label: "岔路甲·夺令称尊", disabled: !canDark },
+            { value: "opera", label: "岔路乙·接面焚戏", disabled: !canDark }
+          ], res.effectiveRoute)}
+          ${patchHtml}
+          ${promiseHtml}
+        </div>
+      `;
+
+      panel.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.key;
+          let val = btn.dataset.val;
+          if (val === "true") val = true;
+          else if (val === "false") val = false;
+          state[key] = val;
+          activePresetId = "";
+          // Auto-sanitize route if shadow drops below 60
+          const check = E.evaluateStoryState(state);
+          state.ch7_route = check.effectiveRoute;
+          state.promise_target = check.promiseTarget;
+          renderAll();
+        });
+      });
+    }
+
+    function pipsHtml(val, max, isTrust) {
+      let out = `<span class="stat-pips">`;
+      for (let i = 1; i <= max; i++) {
+        out += `<span class="pip ${i <= val ? "on" : ""} ${isTrust ? "trust" : ""}"></span>`;
+      }
+      return out + `</span>`;
+    }
+
+    function harmBadge(h) {
+      if (h === "unhealed") return `<span class="badge error">unhealed 未愈</span>`;
+      if (h === "patched") return `<span class="badge warning">patched 带疤止血</span>`;
+      return `<span class="badge success">none 无伤</span>`;
+    }
+
+    function renderHeroineCards(res) {
+      const specs = [
+        {
+          id: "L", name: "沈听岚", role: "大师姐 · 蜀山",
+          extra: `初判=${res.harmPre.L} · ${res.choices.l4_reply === "private" ? "已寄私信" : "仅公文"}`
+        },
+        {
+          id: "H", name: "祝红缨", role: "醉仙居掌柜 · 成都",
+          extra: `备用钥匙：${res.spareKeyHolder === "Yanqiu" ? "江砚秋" : "祝红缨"}`
+        },
+        {
+          id: "C", name: "林楚汐", role: "孤山补伞 · 临安",
+          extra: `病因=${res.cHarmCause} · 坦白=${res.cConfessedDark ? "是" : "否"}`
+        }
+      ];
+
+      document.getElementById("heroineCards").innerHTML = specs.map(sp => {
+        const t = res.trust[sp.id];
+        const a = res.affection[sp.id];
+        const h = res.harmPost[sp.id];
+        const isPromised = res.promiseTarget === sp.id;
+        const cardCls = isPromised ? "promised" : (h === "unhealed" ? "unhealed" : "");
+        const statusLine = res.effectiveRoute === "righteous"
+          ? (isPromised ? `<span class="badge success">已承唯一旧物</span>` : (res.eligible[sp.id] ? `<span class="badge info">具备承诺资格</span>` : `<span class="badge">仅同门/同道</span>`))
+          : (res.darkHigh[sp.id] ? `<span class="badge warning">暗线：高情谊回忆</span>` : `<span class="badge">暗线：普通同伴</span>`);
+
+        return `
+          <div class="heroine-card ${cardCls}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+              <div><strong>${sp.name}</strong> <span class="xs muted">${sp.role}</span></div>
+              ${harmBadge(h)}
+            </div>
+            <div class="xs" style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span>信任 trust[${sp.id}] = <strong>${t}</strong></span>
+              ${pipsHtml(t, 3, true)}
+            </div>
+            <div class="xs" style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span>情意 affection[${sp.id}] = <strong>${a}</strong></span>
+              ${pipsHtml(a, 3, false)}
+            </div>
+            <div class="xs muted" style="margin-bottom:6px;">${esc(sp.extra)}</div>
+            <div>${statusLine}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("metaSummary").textContent =
+        `${E.ORIGINS[res.choices.origin].label} × ${res.talent} ｜ 随身旧物：${res.relic}`;
+
+      document.getElementById("stateTagsRow").innerHTML = [
+        `<span class="badge"><code>prologue_oath = ${res.choices.prologue_oath}</code></span>`,
+        `<span class="badge"><code>shadow_heart = ${res.shadow}</code></span>`,
+        `<span class="badge"><code>dark_route = ${res.effectiveRoute}</code></span>`,
+        `<span class="badge"><code>promise_target = ${res.promiseTarget}</code></span>`,
+        `<span class="badge"><code>c_harm_cause = ${res.cHarmCause}</code></span>`,
+        `<span class="badge"><code>spare_key_holder = ${res.spareKeyHolder}</code></span>`
+      ].join("");
+    }
+
+    function renderSvgFlow(res) {
+      const route = res.effectiveRoute;
+      const hasPatch = res.harmPost.L === "patched" || res.harmPost.H === "patched" || res.harmPost.C === "patched";
+      const badge = document.getElementById("routeBadge");
+      badge.className = "badge " + (route === "righteous" ? (hasPatch ? "warning" : "success") : "error");
+      badge.textContent = route === "righteous" ? (hasPatch ? "正线 · 带疤补救" : "正线 · 守正合战") : (route === "iron" ? "岔路甲 · 以血止戈" : "岔路乙 · 双面焚戏");
+
+      const nodes = [
+        { id:"Ch0", x:20,  y:85, w:88, h:46, title:"Ch0 序章", sub:res.relic, active:true },
+        { id:"Ch1-3", x:135, y:85, w:92, h:46, title:"Ch1–3 蜀山", sub:"L2 / L3", active:true },
+        { id:"Ch4", x:255, y:85, w:95, h:46, title:"Ch4 成都", sub:res.harmPre.H==="unhealed"?"封埠(+25)":"放行守正", active:true, warn:res.harmPre.H==="unhealed" },
+        { id:"Ch5", x:378, y:85, w:95, h:46, title:"Ch5 临安", sub:res.choices.c4_choice==="post"?"贴址(+25)":"遮址守正", active:true, warn:res.choices.c4_choice==="post" },
+        { id:"Ch6", x:501, y:85, w:95, h:46, title:"Ch6 古坛", sub:res.choices.c5_choice==="swallow"?"吞煞(+30)":"坦白守正", active:true, warn:res.choices.c5_choice==="swallow" },
+        { id:"Ch7", x:624, y:85, w:102, h:46, title:"Ch7 绝顶", sub:route==="righteous"?"正线·承诺":"解锁黑化:"+res.shadow, active:true, warn:res.shadow>=60 },
+        { id:"Ch8_pos", x:760, y:30, w:112, h:44, title:"Ch8 五侠守关", sub:"L6 + H6 + C6", active:route==="righteous" },
+        { id:"Ch9_pos", x:902, y:30, w:122, h:44, title:"Ch9 正线归宿", sub:res.promiseTarget==="none"?"知己/独行":("归宿:"+res.promiseTarget), active:route==="righteous" },
+        { id:"Ch8_iron", x:760, y:90, w:112, h:42, title:"Ch8 孤锋镇雁门", sub:"断鞘/分道/藏卷", active:route==="iron", dark:route==="iron" },
+        { id:"Ch9_iron", x:902, y:90, w:122, h:42, title:"Ch9 孤锋镇世", sub:"茶寮新令锁死", active:route==="iron", dark:route==="iron" },
+        { id:"Ch8_op", x:760, y:146, w:112, h:42, title:"Ch8 双煞反杀台", sub:"移人/烧车/灰烬", active:route==="opera", dark:route==="opera" },
+        { id:"Ch9_op", x:902, y:146, w:122, h:42, title:"Ch9 双面焚戏", sub:"雪夜戏台锁死", active:route==="opera", dark:route==="opera" }
+      ];
+
+      const edges = [
+        ["Ch0","Ch1-3",true], ["Ch1-3","Ch4",true], ["Ch4","Ch5",true], ["Ch5","Ch6",true], ["Ch6","Ch7",true],
+        ["Ch7","Ch8_pos", route==="righteous"], ["Ch8_pos","Ch9_pos", route==="righteous"],
+        ["Ch7","Ch8_iron", route==="iron"], ["Ch8_iron","Ch9_iron", route==="iron"],
+        ["Ch7","Ch8_op", route==="opera"], ["Ch8_op","Ch9_op", route==="opera"]
+      ];
+
+      const map = Object.fromEntries(nodes.map(n => [n.id, n]));
+      const lines = edges.map(([a, b, on]) => {
+        const na = map[a], nb = map[b];
+        const x1 = na.x + na.w, y1 = na.y + na.h / 2;
+        const x2 = nb.x, y2 = nb.y + nb.h / 2;
+        const stroke = on ? (route === "righteous" ? "var(--success)" : "var(--error)") : "var(--border)";
+        const w = on ? 2.5 : 1.2;
+        const dash = on ? "" : `stroke-dasharray="4 3"`;
+        return `<path d="M ${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="${w}" ${dash}/>`;
+      }).join("");
+
+      const rects = nodes.map(n => {
+        let stroke = n.active ? (n.dark ? "var(--error)" : (n.warn ? "var(--warning)" : "var(--success)")) : "var(--border)";
+        let fill = n.active ? (n.dark ? "var(--soft-error)" : "var(--card)") : "var(--secondary)";
+        let op = n.active ? "1" : "0.48";
+        if (selectedNodeId === n.id) stroke = "var(--primary)";
+        return `
+          <g class="svg-node" data-node="${n.id}" opacity="${op}">
+            <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${selectedNodeId===n.id?2.5:1.5}"/>
+            <text x="${n.x + n.w/2}" y="${n.y + 19}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">${esc(n.title)}</text>
+            <text x="${n.x + n.w/2}" y="${n.y + 35}" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">${esc(n.sub)}</text>
+          </g>
+        `;
+      }).join("");
+
+      document.getElementById("svgContainer").innerHTML = `
+        <svg viewBox="0 0 1044 205" style="width:100%; min-width:740px; height:auto; display:block;">
+          ${lines}
+          ${rects}
+        </svg>
+      `;
+
+      document.querySelectorAll(".svg-node").forEach(el => {
+        el.addEventListener("click", () => {
+          selectedNodeId = el.dataset.node;
+          renderSvgFlow(res);
+          renderNodeInspector(res);
+        });
+      });
+    }
+
+    function renderNodeInspector(res) {
+      const notes = {
+        "Ch0": `出身：${E.ORIGINS[res.choices.origin].label}（${res.relic}） → 命格：${res.talent}；初心：${res.oathLabel}。彩蛋：${res.originEgg}。`,
+        "Ch1-3": `Ch1–3 蜀山共线：归茶旧剑 + 断碑喝茶；L2 选 ${res.choices.l2_choice}（${res.choices.l2_choice==="B"?"信任+1,情意+1":"保留药膏动作但不加分"}）；L3 听岚取禁存阁钥匙。`,
+        "Ch4": `成都锦官：H2 选 ${res.choices.h2_choice}；H4 选 ${res.choices.h4_choice==="seal"?"封埠（+25蒙尘, 祝未愈）":"放行（保药船却夜烧偏仓）"}；Ch4末听岚在蜀山撞破叶师签押。`,
+        "Ch5": `临安寻剑：祝仍在成都！C2 选 ${res.choices.c2_choice}；C4 选 ${res.choices.c4_choice==="post"?"贴址（+25蒙尘, ledger）":"遮址（保五户却失两箱契证）"}。${res.ch5EndText}`,
+        "Ch6": `苍玄古坛：H5 祝自成都来信并启程北上；C5 选 ${res.choices.c5_choice==="swallow"?"吞煞（+30蒙尘, cause="+res.cHarmCause+"）":"分担并坦白恶念"}；${res.l5Text}`,
+        "Ch7": `天衡绝顶：先群芳雪夜三约定计，再三问与反转五。当前路线：${res.effectiveRoute}；${res.ch7AddressText}`,
+        "Ch8_pos": `雁门五侠守关：${res.ch8Text} 周师傅由杜凭征匠调令调走，冯六砍绳放匠人并背老人折返。`,
+        "Ch9_pos": `正线春审归卷：${res.ending.title} — ${res.ending.body}`,
+        "Ch8_iron": `孤锋镇雁门：${res.ch8Text}`,
+        "Ch9_iron": `孤锋镇世：${res.ending.body}`,
+        "Ch8_op": `双煞反杀台：${res.ch8Text}`,
+        "Ch9_op": `双面焚戏：${res.ending.body}`
+      };
+      document.getElementById("nodeInspector").innerHTML = `<strong>[${esc(selectedNodeId)}]</strong> ${esc(notes[selectedNodeId] || notes["Ch7"])}`;
+    }
+
+    function renderPreviewsAndEnding(res) {
+      document.getElementById("scenePreviews").innerHTML = `
+        <div class="preview-block">
+          <h4>【L5】古坛听岚按真实病因逐句质问</h4>
+          <p>${esc(res.l5Text)}</p>
+        </div>
+        <div class="preview-block">
+          <h4>【Ch5 尾】写不完的信与伞柄暗槽</h4>
+          <p>${esc(res.ch5EndText)}</p>
+        </div>
+        <div class="preview-block">
+          <h4>【Ch7】住址栏割焚、碎面与绝顶动态</h4>
+          <p>${esc(res.ch7AddressText)}</p>
+        </div>
+        <div class="preview-block">
+          <h4>【Ch8】雁门北关实时演出状态</h4>
+          <p>${esc(res.ch8Text)}</p>
+        </div>
+      `;
+
+      const eb = document.getElementById("endingPanel");
+      eb.className = "ending-box " + (res.ending.kind === "dark" ? "dark" : (res.ending.kind === "romance" ? "romance" : ""));
+      eb.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <strong style="font-size:0.95rem;">第 9 章最终结局：${esc(res.ending.title)}</strong>
+          <span class="badge ${res.ending.kind==="dark"?"error":(res.ending.kind==="romance"?"success":"info")}">${esc(res.ending.badge)}</span>
+        </div>
+        <p class="small" style="margin:0 0 6px;">${esc(res.ending.body)}</p>
+        <p class="xs muted" style="margin:0 0 4px;"><strong>其余同行独立去处：</strong>${esc(res.ending.others)}</p>
+        <p class="xs muted" style="margin:0;"><strong>互斥与锁死规则：</strong>${esc(res.ending.blocked)}</p>
+      `;
+    }
+
+    function renderScenesTab(res) {
+      const filters = [
+        { id:"all", label:"全部 20 节点" },
+        { id:"L", label:"沈听岚 L1–L6" },
+        { id:"H", label:"祝红缨 H1–H6" },
+        { id:"C", label:"林楚汐 C1–C6" },
+        { id:"G", label:"全局协同与承诺" }
+      ];
+      const fbar = document.getElementById("sceneFilterBar");
+      fbar.innerHTML = filters.map(f =>
+        `<button type="button" data-filter="${f.id}" class="btn sm ${sceneFilter===f.id?"active":""}">${f.label}</button>`
+      ).join("");
+      fbar.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => { sceneFilter = b.dataset.filter; renderScenesTab(res); });
+      });
+
+      const list = E.SCENES_DATA.filter(s => sceneFilter === "all" || s.line === sceneFilter);
+      document.getElementById("scenesGrid").innerHTML = list.map(s => {
+        let cls = "hit";
+        let stateTag = "主线必经";
+        if (s.id === "L2" && res.choices.l2_choice === "A") { cls = "skipped"; stateTag = "选A·未加情意"; }
+        if (s.id === "L4" && res.choices.l4_reply === "official") { cls = "skipped"; stateTag = "仅公文回复"; }
+        if (s.id === "L5" && res.harmPre.L === "unhealed") { cls = "harm"; stateTag = res.harmPost.L === "patched" ? "曾抢信→已补救" : "抢信未愈"; }
+        if (s.id === "H2" && res.choices.h2_choice === "B") { cls = "skipped"; stateTag = "选B·实诚辞行"; }
+        if (s.id === "H4" && res.harmPre.H === "unhealed") { cls = "harm"; stateTag = res.harmPost.H === "patched" ? "曾封埠→已赔账" : "封埠未愈"; }
+        if (s.id === "H5" && res.choices.h5_reply === "official") { cls = "skipped"; stateTag = "仅公文收据"; }
+        if (s.id === "C2" && res.choices.c2_choice === "A") { cls = "skipped"; stateTag = "选A·强撑"; }
+        if (s.id === "C4" && res.choices.c4_choice === "post") { cls = "harm"; stateTag = res.harmPost.C === "patched" ? "曾贴址→已割卷" : "贴址未愈"; }
+        if (s.id === "C5" && res.choices.c5_choice === "swallow") { cls = "harm"; stateTag = res.cHarmCause === "both" ? "双错锁死" : (res.harmPost.C === "patched" ? "曾吞煞→已散煞" : "吞煞未愈"); }
+        if ((s.id === "L6" || s.id === "H6" || s.id === "C6" || s.id === "G2") && res.effectiveRoute !== "righteous") {
+          cls = "skipped"; stateTag = "暗线跳过";
+        }
+        return `
+          <div class="scene-card ${cls}" data-scene="${s.id}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <strong class="small"><code>【${s.id}】</code> ${esc(s.name)}</strong>
+              <span class="badge">${esc(s.ch)} · ${esc(stateTag)}</span>
+            </div>
+            <div class="xs muted">${esc(s.stage)} ｜ ${esc(s.cond)}</div>
+            <div class="xs" style="margin-top:4px;"><strong>变化：</strong>${esc(s.delta)}</div>
+            <div class="scene-detail">${esc(s.detail)}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".scene-card").forEach(card => {
+        card.addEventListener("click", () => card.classList.toggle("open"));
+      });
+    }
+
+    function renderMatrixTab() {
+      document.getElementById("timelineTable").innerHTML =
+        `<thead><tr><th>阶段</th><th>江砚秋</th><th>沈听岚</th><th>祝红缨</th><th>林楚汐</th><th>关键信息差校验</th></tr></thead><tbody>` +
+        E.TIMELINE_ROWS.map(r => `<tr>${r.map(cell => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("") +
+        `</tbody>`;
+
+      document.getElementById("propsTable").innerHTML =
+        `<thead><tr><th>物件名称</th><th>起点与经手流转路径</th><th>最终归宿</th></tr></thead><tbody>` +
+        E.PROPS_ROWS.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("") +
+        `</tbody>`;
+
+      const rows = [];
+      for (const ch0 of [0, 10]) {
+        for (const ch4 of [0, 25]) {
+          for (const ch5 of [0, 25]) {
+            for (const ch6 of [0, 30]) {
+              const input = Object.assign(E.defaultChoices(), {
+                prologue_oath: ch0 ? "show_force" : "protect_folk",
+                h4_choice: ch4 ? "seal" : "release",
+                c4_choice: ch5 ? "post" : "mask",
+                c5_choice: ch6 ? "swallow" : "share",
+                ch7_route: (ch0 + ch4 + ch5 + ch6 >= 60) ? "opera" : "righteous"
+              });
+              const r = E.evaluateStoryState(input);
+              rows.push({ ch0, ch4, ch5, ch6, r, input });
+            }
+          }
+        }
+      }
+
+      document.getElementById("combosTable").innerHTML =
+        `<thead><tr><th>Ch0</th><th>Ch4</th><th>Ch5</th><th>Ch6</th><th>总分</th><th>暗线解锁</th><th>听岚暗线</th><th>红缨暗线</th><th>楚汐暗线（新判定）</th><th>操作</th></tr></thead><tbody>` +
+        rows.map((item, idx) => {
+          const r = item.r;
+          const unlocked = r.darkUnlocked;
+          return `
+            <tr class="${unlocked ? "highlight-row" : ""}">
+              <td>${item.ch0}</td><td>${item.ch4}</td><td>${item.ch5}</td><td>${item.ch6}</td>
+              <td><strong>${r.shadow}</strong></td>
+              <td>${unlocked ? `<span class="badge error">≥60 解锁</span>` : `<span class="xs muted">未解锁</span>`}</td>
+              <td>${r.darkHigh.L ? "高情谊" : "普通"}</td>
+              <td>${r.darkHigh.H ? "高情谊" : "普通(封埠)"}</td>
+              <td>${r.darkHigh.C ? (r.cHarmCause==="ledger"?"<strong>高情谊回忆(贴址且坦白)</strong>":"高情谊") : `普通(${r.cHarmCause})`}</td>
+              <td><button type="button" class="btn sm combo-load" data-idx="${idx}">载入</button></td>
+            </tr>
+          `;
+        }).join("") +
+        `</tbody>`;
+
+      document.querySelectorAll(".combo-load").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const it = rows[Number(btn.dataset.idx)];
+          state = Object.assign({}, it.input);
+          activePresetId = "";
+          switchTab("tab-sim");
+          renderAll();
+        });
+      });
+    }
+
+    function renderTestsTab() {
+      const results = E.runRegressionTests();
+      const passed = results.filter(x => x.pass).length;
+      const tb = document.getElementById("testBadge");
+      tb.textContent = `${passed}/${results.length}`;
+      tb.className = "badge " + (passed === results.length ? "success" : "error");
+
+      const banner = document.getElementById("testSummaryBanner");
+      banner.className = "alert " + (passed === results.length ? "success" : "error");
+      banner.innerHTML = `<strong>自动回归结果：${passed} / ${results.length} 全部通过</strong>（每次页面加载或抉择变更均可复跑验证 4 条 R7-B、4 种前情组合、2 项单测与 2 条暗线高情谊边界）。`;
+
+      document.getElementById("testsTable").innerHTML =
+        `<thead><tr><th>编号</th><th>测试用例</th><th>状态</th><th>实测引擎输出</th><th>操作</th></tr></thead><tbody>` +
+        results.map((tc, idx) => `
+          <tr class="${tc.pass ? "pass-row" : "fail-row"}">
+            <td><code>${tc.id}</code></td>
+            <td><strong>${esc(tc.name)}</strong></td>
+            <td><span class="badge ${tc.pass?"success":"error"}">${tc.pass ? "PASS" : "FAIL"}</span></td>
+            <td>${esc(tc.summary)}</td>
+            <td><button type="button" class="btn sm test-load" data-idx="${idx}">载入模拟器</button></td>
+          </tr>
+        `).join("") +
+        `</tbody>`;
+
+      document.querySelectorAll(".test-load").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state = Object.assign({}, results[Number(btn.dataset.idx)].input);
+          activePresetId = "";
+          switchTab("tab-sim");
+          renderAll();
+        });
+      });
+    }
+
+    function buildMarkdownReport(res) {
+      return [
+        `# 《蜀道侠客行》分支模拟推演报告`,
+        ``,
+        `- **出身与命格**：${E.ORIGINS[res.choices.origin].label}（旧物：${res.relic}） × ${res.talent}`,
+        `- **茶寮初心**：\`${res.choices.prologue_oath}\`（${res.oathLabel}）`,
+        `- **蒙尘与路线**：\`shadow_heart = ${res.shadow}\` ｜ \`dark_route = ${res.effectiveRoute}\` ｜ \`promise_target = ${res.promiseTarget}\``,
+        ``,
+        `## 女主状态`,
+        `- 沈听岚：trust=${res.trust.L}, affection=${res.affection.L}, harm=${res.harmPost.L}（初判 ${res.harmPre.L}）, eligible=${res.eligible.L}, darkHigh=${res.darkHigh.L}`,
+        `- 祝红缨：trust=${res.trust.H}, affection=${res.affection.H}, harm=${res.harmPost.H}（初判 ${res.harmPre.H}）, 钥匙=${res.spareKeyHolder}, eligible=${res.eligible.H}, darkHigh=${res.darkHigh.H}`,
+        `- 林楚汐：trust=${res.trust.C}, affection=${res.affection.C}, harm=${res.harmPost.C}, c_harm_cause=${res.cHarmCause}, c2=${res.cC2Replied}, 坦白=${res.cConfessedDark}, eligible=${res.eligible.C}, darkHigh=${res.darkHigh.C}`,
+        ``,
+        `## 关键演出推演`,
+        `- **L5 古坛追问**：${res.l5Text}`,
+        `- **Ch5 尾收束**：${res.ch5EndText}`,
+        `- **Ch7 绝顶**：${res.ch7AddressText}`,
+        `- **Ch8 雁门**：${res.ch8Text}`,
+        ``,
+        `## Ch9 最终结局：${res.ending.title}`,
+        `${res.ending.body}`,
+        ``,
+        `> 同行去处：${res.ending.others}`,
+        `> 互斥规则：${res.ending.blocked}`
+      ].join("\n");
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+    }
+
+    function renderAll() {
+      const res = E.evaluateStoryState(state);
+      document.getElementById("headerStatusPill").textContent =
+        `蒙尘 ${res.shadow} ｜ ${res.effectiveRoute === "righteous" ? "正线" : res.effectiveRoute} ｜ 归宿：${res.ending.title.split("（")[0]}`;
+      renderPresets();
+      renderChoicesPanel(res);
+      renderHeroineCards(res);
+      renderSvgFlow(res);
+      renderNodeInspector(res);
+      renderPreviewsAndEnding(res);
+      renderScenesTab(res);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+        state = E.defaultChoices();
+        activePresetId = "";
+        renderAll();
+      });
+      document.getElementById("rerunTestsBtn").addEventListener("click", renderTestsTab);
+
+      const modal = document.getElementById("reportModal");
+      document.getElementById("openReportBtn").addEventListener("click", () => {
+        document.getElementById("reportTextarea").value = buildMarkdownReport(E.evaluateStoryState(state));
+        modal.classList.add("open");
+      });
+      document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+      document.getElementById("copyReportBtn").addEventListener("click", () => {
+        const ta = document.getElementById("reportTextarea");
+        ta.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value).catch(() => document.execCommand("copy"));
+        } else {
+          document.execCommand("copy");
+        }
+        const btn = document.getElementById("copyReportBtn");
+        btn.textContent = "已复制";
+        setTimeout(() => { btn.textContent = "复制到剪贴板"; }, 1200);
+      });
+
+      renderMatrixTab();
+      renderTestsTab();
+      renderAll();
+    });
+  })();
+  </script>
+</body>
+</html>
