@@ -248,6 +248,14 @@ const ENDING_DEFS: Array[Dictionary] = [
 		"epilogue": "归正守关的萧止戈与卸面助阵的莫笑生终随你共退塞外强敌——这人间满是裂痕，正有侠骨一寸寸替苍生守定。",
 	},
 	{
+		"id": "ending_dual_city_chronicle",
+		"title": "双城剑志 · 锦官临安",
+		"seal": "双城",
+		"req_desc": "成都与杭州主线各胜 ≥3 幕或双城二十景合破 ≥8 景",
+		"poem": "「锦江灯影连西子，双城剑名入蜀山。」",
+		"epilogue": "从万里桥头火舟夜战到西湖三潭明月镜阵，蜀山剑心不再独悬山顶，而是映进了人间万里烟火。",
+	},
+	{
 		"id": "ending_depart_shu",
 		"title": "青衫出蜀 · 初入江湖",
 		"seal": "出蜀",
@@ -376,6 +384,14 @@ static func evaluate_endings(state: Dictionary, free_practice: bool) -> Dictiona
 
 	var sb_flags := BuildSystem.get_sandbox_flags()
 	var ng_leg := NgPlus.load_legacy()
+	var cd_cls := load("res://scripts/chapter1/chengdu_bashu_views_director.gd") as GDScript
+	var hz_cls := load("res://scripts/chapter1/westlake_ten_views_director.gd") as GDScript
+	var cd_sum: Dictionary = cd_cls.call("chengdu_quest_summary", flags) as Dictionary if cd_cls != null else {}
+	var hz_sum: Dictionary = hz_cls.call("hangzhou_quest_summary", flags) as Dictionary if hz_cls != null else {}
+	var cd_main := int(cd_sum.get("main_cleared", 0))
+	var hz_main := int(hz_sum.get("main_cleared", 0))
+	var cd_views := int(cd_sum.get("both_done", 0))
+	var hz_views := int(hz_sum.get("both_done", 0))
 	var unlocked_map := {
 		"ending_wentian_heir": bool(flags.get("wentian_boss_won", false)) or bool(flags.get("wentian_sword_inherited", false)),
 		"ending_shushan_chief": bool(flags.get("tourney_round_3_won", false)),
@@ -386,9 +402,10 @@ static func evaluate_endings(state: Dictionary, free_practice: bool) -> Dictiona
 		"ending_six_arts": arts_won >= 3 or (arts_won >= 2 and workshop_cnt >= 1),
 		"ending_ngplus_saint": bool(flags.get("spar_ngplus_sword_saint_won", false)) or bool(sb_flags.get("spar_ngplus_sword_saint_won", false)) or (bool(flags.get("ngplus_inherited", false)) and bool(ng_leg.get("ch3_champion", false))),
 		"ending_tianheng_mirror": bool(flags.get("ch2_tianheng_summit_won", false)) or (bool(flags.get("villain_moxiaosheng_4_done", false)) and bool(flags.get("villain_xiaozhige_4_done", false))),
-		"ending_chuxi_umbrella": bool(flags.get("heroine_chuxi_4_done", false)) or aff_c >= 70,
-		"ending_hongying_blade": bool(flags.get("heroine_hongying_4_done", false)) or aff_h >= 70,
+		"ending_chuxi_umbrella": bool(flags.get("heroine_chuxi_4_done", false)) or aff_c >= 70 or hz_main >= 3,
+		"ending_hongying_blade": bool(flags.get("heroine_hongying_4_done", false)) or aff_h >= 70 or cd_main >= 3,
 		"ending_north_pass_guardians": bool(flags.get("ch3_north_pass_won", false)),
+		"ending_dual_city_chronicle": (cd_main >= 3 and hz_main >= 3) or (cd_views + hz_views >= 8),
 		"ending_depart_shu": true,
 	}
 

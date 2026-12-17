@@ -11683,8 +11683,94 @@ func _test_itch_web_pwa_release_and_save_dual_backup_e2e() -> void:
 		and dc_hz_btn != null,
 		"Cultivation triggers year_ev_06, year_ev_10, month_ev_cities & DualCityQuestBox link to dual-city chronicles"
 	)
+	var novice_b := st_r6.find_child("NoviceStepGuideBanner", true, false) as Control
+	_check(novice_b != null, "Cultivation Day 1 / early turn mounts NoviceStepGuideBanner")
 	st_r6.queue_free()
 	await process_frame
+
+	# Verify Round 7 Pillar 1: Unified dual-city save slots & SHU1: v2 bundle + legacy backward compatibility
+	var w_views_p := "user://shu_e2e_r7_wl_v.json"
+	var w_quests_p := "user://shu_e2e_r7_wl_q.json"
+	var c_views_p := "user://shu_e2e_r7_cd_v.json"
+	var c_quests_p := "user://shu_e2e_r7_cd_q.json"
+	WLDirCls.call("record_battle_win", "sudi_chunxiao", w_views_p)
+	WLDirCls.call("record_main_act_story", "hz_main_1", w_quests_p)
+	WLDirCls.call("record_main_act_battle", "hz_main_1", w_quests_p)
+	CDDirCls.call("record_battle_win", "wanli_bridge", c_views_p)
+	CDDirCls.call("record_main_act_story", "cd_main_1", c_quests_p)
+	CDDirCls.call("record_main_act_battle", "cd_main_1", c_quests_p)
+	var wl_bun := WLDirCls.call("export_bundle", w_views_p, w_quests_p) as Dictionary
+	var cd_bun := CDDirCls.call("export_bundle", c_views_p, c_quests_p) as Dictionary
+	var dummy_snap := {"scene": "tingyu_corridor", "day": 1, "slot": 0, "stats": {"energy": 80}, "flags": {}}
+	var code_v2 := Chapter1SaveOverlay.encode_save_code(dummy_snap, {"hangzhou": wl_bun, "chengdu": cd_bun})
+	var dec_v2 := Chapter1SaveOverlay.decode_save_code(code_v2, {})
+	WLDirCls.call("reset_progress", w_views_p, w_quests_p)
+	CDDirCls.call("reset_progress", c_views_p, c_quests_p)
+	var after_reset_wl := WLDirCls.call("completion_summary", w_views_p) as Dictionary
+	var chron_dec: Dictionary = dec_v2.get("chronicles", {}) as Dictionary
+	WLDirCls.call("import_bundle", chron_dec.get("hangzhou", {}), w_views_p, w_quests_p)
+	CDDirCls.call("import_bundle", chron_dec.get("chengdu", {}), c_views_p, c_quests_p)
+	var after_imp_wl := WLDirCls.call("hangzhou_quest_summary", {}, {}, {}, {}, w_views_p, w_quests_p) as Dictionary
+	var after_imp_cd := CDDirCls.call("chengdu_quest_summary", {}, {}, {}, {}, c_views_p, c_quests_p) as Dictionary
+	var leg_raw := JSON.stringify(dummy_snap).to_utf8_buffer()
+	var leg_comp := leg_raw.compress(FileAccess.COMPRESSION_DEFLATE)
+	var leg_hdr := PackedByteArray()
+	leg_hdr.resize(4)
+	leg_hdr.encode_u32(0, leg_raw.size())
+	var leg_b64 := Marshalls.raw_to_base64(leg_hdr + leg_comp)
+	var leg_code := "SHU1:%s:%s" % [leg_b64.sha256_text().substr(0, 8), leg_b64]
+	var leg_dec := Chapter1SaveOverlay.decode_save_code(leg_code, {})
+	_check(
+		bool(dec_v2.get("ok", false))
+		and int(after_reset_wl.get("battles_done", -1)) == 0
+		and int(after_imp_wl.get("main_cleared", 0)) == 1
+		and int(after_imp_cd.get("main_cleared", 0)) == 1
+		and bool(leg_dec.get("ok", false)),
+		"Round 7 Pillar 1: SHU1 v2 bundles round-trip dual-city chronicles & remain legacy compatible"
+	)
+	for tmp_p: String in [w_views_p, w_quests_p, c_views_p, c_quests_p]:
+		var abs_p := ProjectSettings.globalize_path(tmp_p)
+		if FileAccess.file_exists(abs_p):
+			DirAccess.remove_absolute(abs_p)
+
+	# Verify Round 7 Pillar 2: All 20 views have unique terrain_mechanic + scenic_terrain_override meta & build/ending loop
+	var wl_mech_titles: Dictionary = {}
+	var cd_mech_titles: Dictionary = {}
+	for wv: Dictionary in (WLDirCls.get("TEN_VIEWS") as Array):
+		var tm := WLDirCls.call("terrain_mechanic_for_view", str(wv["id"])) as Dictionary
+		if not str(tm.get("title", "")).is_empty():
+			wl_mech_titles[str(tm["title"])] = true
+	for cv: Dictionary in (CDDirCls.get("BASHU_TEN_VIEWS") as Array):
+		var tm2 := CDDirCls.call("terrain_mechanic_for_view", str(cv["id"])) as Dictionary
+		if not str(tm2.get("title", "")).is_empty():
+			cd_mech_titles[str(tm2["title"])] = true
+	var bd_wl := WLDirCls.call("make_battle_board", test_pack, "duanqiao", {}, true) as RefCounted
+	var bd_cd := CDDirCls.call("make_battle_board", test_pack, "wuhou_shrine", {}, true) as RefCounted
+	var prev_dc_bundle := Chapter1SaveOverlay.export_dual_city_bundle()
+	Chapter1SaveOverlay.reset_dual_city_progress()
+	for idx_act: int in range(1, 4):
+		CDDirCls.call("record_main_act_story", "cd_main_%d" % idx_act)
+		CDDirCls.call("record_main_act_battle", "cd_main_%d" % idx_act)
+		WLDirCls.call("record_main_act_story", "hz_main_%d" % idx_act)
+		WLDirCls.call("record_main_act_battle", "hz_main_%d" % idx_act)
+	var end_gal_cls: GDScript = load("res://scripts/chapter1/xiake_ending_gallery.gd") as GDScript
+	var end_eval := end_gal_cls.call("evaluate_endings", {"stats": {}, "flags": {}}, false) as Dictionary
+	var dc_prof := Chapter1BuildSystem.compute_combat_profile({"stats": {}, "flags": {}}, false)
+	Chapter1SaveOverlay.apply_dual_city_bundle(prev_dc_bundle)
+	var found_dc_ending := false
+	for er: Dictionary in (end_eval.get("endings", []) as Array):
+		if str(er.get("id", "")) == "ending_dual_city_chronicle" and bool(er.get("unlocked", false)):
+			found_dc_ending = true
+			break
+	_check(
+		wl_mech_titles.size() == 10
+		and cd_mech_titles.size() == 10
+		and bd_wl != null and bd_wl.has_meta("scenic_terrain_override")
+		and bd_cd != null and bd_cd.has_meta("scenic_terrain_override")
+		and not (dc_prof.get("dual_city_bonuses", []) as Array).is_empty()
+		and found_dc_ending,
+		"Round 7 Pillar 2: All 20 dual-city views supply bespoke terrain mechanics & feed BuildSystem + EndingGallery"
+	)
 
 	view_i.queue_free()
 	await process_frame

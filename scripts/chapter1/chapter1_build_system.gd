@@ -3443,6 +3443,40 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 	if has_hangzhou_relic:
 		bonus_start_qi += 15
 		bonus_meditate_heal += 4
+
+	var dual_city_bonuses: Array[String] = []
+	if not free_practice and ResourceLoader.exists("res://scripts/chapter1/chengdu_bashu_views_director.gd") and ResourceLoader.exists("res://scripts/chapter1/westlake_ten_views_director.gd"):
+		var cd_cls := load("res://scripts/chapter1/chengdu_bashu_views_director.gd") as GDScript
+		var hz_cls := load("res://scripts/chapter1/westlake_ten_views_director.gd") as GDScript
+		var cd_sum: Dictionary = cd_cls.call("chengdu_quest_summary", flags) as Dictionary if cd_cls != null else {}
+		var hz_sum: Dictionary = hz_cls.call("hangzhou_quest_summary", flags) as Dictionary if hz_cls != null else {}
+		var cd_main := int(cd_sum.get("main_cleared", 0))
+		var cd_v := int(cd_sum.get("both_done", 0))
+		var hz_main := int(hz_sum.get("main_cleared", 0))
+		var hz_v := int(hz_sum.get("both_done", 0))
+		if cd_main > 0:
+			bonus_power += mini(3, cd_main)
+			dual_city_bonuses.append("锦官试剑 +%d攻" % mini(3, cd_main))
+		if cd_v >= 3:
+			bonus_hp += 6
+			extra_shield_shatter += 1
+			dual_city_bonuses.append("巴蜀风物 +6血·破盾+1")
+		if cd_main >= 5:
+			bonus_hp += 8
+			bonus_power += 2
+			dual_city_bonuses.append("锦官五幕贯通 +8血+2攻")
+		if hz_main > 0:
+			var hz_qi := mini(9, hz_main * 3)
+			bonus_turn_qi += hz_qi
+			dual_city_bonuses.append("临安悟剑 +%d回气" % hz_qi)
+		if hz_v >= 3:
+			bonus_start_qi += 15
+			bonus_meditate_heal += 2
+			dual_city_bonuses.append("西湖十景 +15初气+2调息")
+		if hz_main >= 5:
+			bonus_turn_qi += 8
+			damage_reduction += 1
+			dual_city_bonuses.append("西湖五幕贯通 +8回气·减伤1")
 	var has_cross_city_seal := bool(flags.get("cross_city_seal_earned", false))
 	if has_cross_city_seal:
 		bonus_power += 2
@@ -3975,6 +4009,7 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 		"style_heavy_flaw": style_heavy_flaw,
 		"month_relic_chengdu": has_chengdu_relic,
 		"month_relic_hangzhou": has_hangzhou_relic,
+		"dual_city_bonuses": dual_city_bonuses,
 		"cross_city_seal_earned": has_cross_city_seal,
 		"master_mode": bool(flags.get("month_master_mode", false)),
 		"legacy_inherited": bool(flags.get("month_legacy_inherited", false)),

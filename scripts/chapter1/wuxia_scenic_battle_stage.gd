@@ -771,6 +771,10 @@ static func terrain_spec(stage_id: String) -> Dictionary:
 
 
 func get_terrain_spec() -> Dictionary:
+	if _battle != null and _battle.has_meta("scenic_terrain_override"):
+		var ov: Variant = _battle.get_meta("scenic_terrain_override")
+		if ov is Dictionary and not (ov as Dictionary).is_empty():
+			return (ov as Dictionary).duplicate(true)
 	return terrain_spec(_resolve_scenic_stage_id())
 
 
@@ -1426,7 +1430,9 @@ func _apply_weather_info(info: Dictionary) -> void:
 
 
 func _apply_terrain_visuals(stage_id: String) -> void:
-	var tspec := terrain_spec(stage_id)
+	var tspec := get_terrain_spec()
+	if tspec.is_empty():
+		tspec = terrain_spec(stage_id)
 	var col := Color(str(tspec.get("color", "#7ef2d4")))
 	var valid_cells: Array[Vector2i] = []
 	for c_var: Variant in (tspec.get("cells", []) as Array):

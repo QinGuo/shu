@@ -46,6 +46,18 @@ var _chronicle_btn: Button
 var _main_quest_bar: PanelContainer
 var _bashu_spot_banner: PanelContainer
 var _chengdu_quest_summary: Dictionary = {}
+var _more_tools_btn: Button
+var _more_tools_popover: PanelContainer
+var _more_tools_box: VBoxContainer
+
+const CHENGDU_SECONDARY_TOOLS := [
+	"ChengduBuildButton",
+	"ChengduShopButton",
+	"ChengduStoryEncounterButton",
+	"ChengduEnsembleStoryButton",
+	"ChengduEnsembleEmbersButton",
+	"ChengduDailyBoardButton",
+]
 
 
 func _init() -> void:
@@ -95,6 +107,8 @@ func _ready() -> void:
 	add_child(_chengdu_sound)
 	super._ready()
 	theme = _theme_resource
+	if get_viewport() != null and not get_viewport().size_changed.is_connected(_sync_responsive_city_chrome):
+		get_viewport().size_changed.connect(_sync_responsive_city_chrome)
 	if not _catalog.is_empty() and bool(_catalog[0].get("ok", false)):
 		var mode := "continue" if bool(_store.call("has_save", _catalog[0].pack)) else "new"
 		_perform_launch(0, mode)
@@ -295,7 +309,91 @@ func _inject_chengdu_hud_buttons() -> void:
 	exit_btn.tooltip_text = "保存成都行旅进度并" + exit_lbl
 	tools.add_child(exit_btn)
 	tools.move_child(exit_btn, insert_at)
+	insert_at += 1
+
+	var more_btn: Button = _city_view.call("_make_button", "更多 ▾", "ChengduMoreToolsButton", func() -> void:
+		if is_instance_valid(_more_tools_popover):
+			_more_tools_popover.visible = not _more_tools_popover.visible
+	, false) as Button
+	more_btn.visible = false
+	more_btn.add_theme_color_override("font_color", Color("#2b4b63"))
+	_more_tools_btn = more_btn
+	tools.add_child(more_btn)
+	tools.move_child(more_btn, insert_at)
+
+	if not is_instance_valid(_more_tools_popover):
+		var pop := PanelContainer.new()
+		pop.name = "ChengduMoreToolsPopover"
+		pop.visible = false
+		pop.anchor_left = 1.0
+		pop.anchor_right = 1.0
+		pop.anchor_top = 0.0
+		pop.anchor_bottom = 0.0
+		pop.offset_left = -216
+		pop.offset_right = -12
+		pop.offset_top = 56
+		pop.offset_bottom = 340
+		pop.z_index = 65
+		var pst := StyleBoxFlat.new()
+		pst.bg_color = Color(0.97, 0.94, 0.86, 0.96)
+		pst.border_color = Color("#b8893a")
+		pst.set_border_width_all(2)
+		pst.set_corner_radius_all(8)
+		pst.set_content_margin_all(8)
+		pop.add_theme_stylebox_override("panel", pst)
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 6)
+		pop.add_child(box)
+		if _theme_resource != null:
+			pop.theme = _theme_resource
+		add_child(pop)
+		_more_tools_popover = pop
+		_more_tools_box = box
+
 	_city_view.call_deferred("_layout_chrome")
+	_sync_responsive_city_chrome()
+
+
+func _sync_responsive_city_chrome() -> void:
+	if _exiting or not is_inside_tree() or get_viewport() == null:
+		return
+	var vp := get_viewport().get_visible_rect().size
+	if vp.x <= 0.0:
+		return
+	var compact := vp.x < 1040.0
+	if is_instance_valid(_city_view):
+		var tools := _city_view.get("_hud_tools") as HBoxContainer
+		if tools != null and is_instance_valid(_more_tools_box) and is_instance_valid(_more_tools_btn):
+			_more_tools_btn.visible = compact
+			if compact:
+				for bname: String in CHENGDU_SECONDARY_TOOLS:
+					var b := tools.get_node_or_null(bname) as Button
+					if b != null:
+						tools.remove_child(b)
+						b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+						_more_tools_box.add_child(b)
+			else:
+				if is_instance_valid(_more_tools_popover):
+					_more_tools_popover.visible = false
+				var map_b := tools.get_node_or_null("ChengduWorldMapButton")
+				var ins := map_b.get_index() if map_b != null else tools.get_child_count()
+				for bname: String in CHENGDU_SECONDARY_TOOLS:
+					var b := _more_tools_box.get_node_or_null(bname) as Button
+					if b != null:
+						_more_tools_box.remove_child(b)
+						b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+						tools.add_child(b)
+						tools.move_child(b, ins)
+						ins += 1
+			_city_view.call_deferred("_layout_chrome")
+
+	var narrow := vp.x < 720.0
+	if is_instance_valid(_main_quest_bar):
+		_main_quest_bar.offset_left = 12 if narrow else 18
+		_main_quest_bar.offset_right = 12 + minf(612.0, vp.x - 24.0) if narrow else minf(630.0, vp.x - 24.0)
+	if is_instance_valid(_bashu_spot_banner):
+		_bashu_spot_banner.offset_left = 12 if narrow else 18
+		_bashu_spot_banner.offset_right = 12 + minf(572.0, vp.x - 24.0) if narrow else minf(590.0, vp.x - 24.0)
 
 
 func _layout_dye_court_stage() -> void:
@@ -593,7 +691,8 @@ func _refresh_chengdu_main_quest_bar() -> void:
 	else:
 		info_l.text = "★ 成都主线 %d/%d 已圆满 · 支线 %d/%d · 巴蜀风物 %d/10" % [m_done, m_tot, s_done, s_tot, int(sum.get("both_done", 0))]
 	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info_l.add_theme_font_size_override("font_size", 13)
+	info_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info_l.add_theme_font_size_override("font_size", 12 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 13)
 	info_l.add_theme_color_override("font_color", Color("#2a2016"))
 	row.add_child(info_l)
 
@@ -614,6 +713,7 @@ func _refresh_chengdu_main_quest_bar() -> void:
 		p.theme = _theme_resource
 	add_child(p)
 	_main_quest_bar = p
+	_sync_responsive_city_chrome()
 
 
 func _refresh_bashu_spot_banner() -> void:
@@ -661,7 +761,8 @@ func _refresh_bashu_spot_banner() -> void:
 	var info_l := Label.new()
 	info_l.text = "◆ 巴蜀风物 · %s（剧情%s · 试剑%s）" % [vname, "✓" if s_done else "未阅", "✓" if b_done else "未破"]
 	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info_l.add_theme_font_size_override("font_size", 13)
+	info_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info_l.add_theme_font_size_override("font_size", 12 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 13)
 	info_l.add_theme_color_override("font_color", Color("#2a2016"))
 	row.add_child(info_l)
 
@@ -681,3 +782,4 @@ func _refresh_bashu_spot_banner() -> void:
 		p.theme = _theme_resource
 	add_child(p)
 	_bashu_spot_banner = p
+	_sync_responsive_city_chrome()

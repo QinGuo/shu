@@ -1416,6 +1416,137 @@ static func get_story_scene(story_scene_id: String, backdrop_override: String = 
 	return story
 
 
+static func terrain_mechanic_for_view(view_id: String) -> Dictionary:
+	match view_id:
+		"wanli_bridge":
+			return {
+				"id": "cd_wanli_fireboat",
+				"title": "锦江火舟",
+				"short_rule": "震退入江触发逼水+6伤 / 桥心+2首击",
+				"color": "#ff9b6e",
+				"cells": [Vector2i(2, 2), Vector2i(3, 2)],
+				"edge_push_dmg": 6,
+				"flat_atk_bonus": 2,
+			}
+		"brocade_guild":
+			return {
+				"id": "cd_brocade_ward",
+				"title": "织锦护罡",
+				"short_rule": "云锦阵眼格获护体并回气+12",
+				"color": "#f6a6c4",
+				"cells": [Vector2i(2, 1), Vector2i(3, 3)],
+				"turn_ward": true,
+				"turn_qi": 12,
+			}
+		"wuhou_shrine":
+			return {
+				"id": "cd_wuhou_eight",
+				"title": "武侯八阵",
+				"short_rule": "古柏八阵格攻击+25%、护体且破绽",
+				"color": "#ffd25a",
+				"cells": [Vector2i(2, 1), Vector2i(2, 3), Vector2i(3, 2)],
+				"atk_bonus_pct": 0.25,
+				"turn_ward": true,
+				"inflict_flaw": true,
+			}
+		"dufu_caotang":
+			return {
+				"id": "cd_caotang_bamboo",
+				"title": "草堂竹韵",
+				"short_rule": "修竹棋眼格回血+3并回气+10",
+				"color": "#86eba4",
+				"cells": [Vector2i(1, 2), Vector2i(4, 2)],
+				"turn_heal": 3,
+				"turn_qi": 10,
+			}
+		"qingyang_palace":
+			return {
+				"id": "cd_qingyang_cauldron",
+				"title": "道鼎清气",
+				"short_rule": "道台八卦格回气+18且攻击+15%",
+				"color": "#7ee8ff",
+				"cells": [Vector2i(2, 2), Vector2i(3, 1)],
+				"turn_qi": 18,
+				"atk_bonus_pct": 0.15,
+			}
+		"huanhua_creek":
+			return {
+				"id": "cd_huanhua_mist",
+				"title": "浣花湿石",
+				"short_rule": "溪石泉眼格清异常、回血+3、震退+1",
+				"color": "#6ff2c4",
+				"cells": [Vector2i(1, 3), Vector2i(3, 1)],
+				"turn_heal": 3,
+				"cleanse": true,
+				"wet_push_extra": 1,
+			}
+		"qin_terrace":
+			return {
+				"id": "cd_qin_echo",
+				"title": "琴台弦音",
+				"short_rule": "焦尾琴台格侧背袭+25%且移步+1",
+				"color": "#9ed0ff",
+				"cells": [Vector2i(2, 0), Vector2i(3, 4)],
+				"flank_bonus_pct": 0.25,
+				"move_bonus": 1,
+			}
+		"jiaozi_stall":
+			return {
+				"id": "cd_jiaozi_lantern",
+				"title": "灯市巧步",
+				"short_rule": "千灯长街格移步+1且侧背袭+20%",
+				"color": "#ffbe68",
+				"cells": [Vector2i(1, 1), Vector2i(4, 3)],
+				"move_bonus": 1,
+				"flank_bonus_pct": 0.20,
+			}
+		"zhaojue_temple":
+			return {
+				"id": "cd_zhaojue_zen",
+				"title": "禅院明心",
+				"short_rule": "古松钟台格全队+20%攻并护体",
+				"color": "#6de8c8",
+				"cells": [Vector2i(2, 2), Vector2i(3, 3)],
+				"team_drum_atk_pct": 0.20,
+				"turn_ward": true,
+			}
+		"xue_tao_river":
+			return {
+				"id": "cd_xuetao_paper",
+				"title": "望江剑风",
+				"short_rule": "诗汀江栏格攻击+20% / 逼水+5伤",
+				"color": "#f4c266",
+				"cells": [Vector2i(1, 2), Vector2i(4, 2)],
+				"atk_bonus_pct": 0.20,
+				"edge_push_dmg": 5,
+			}
+		_:
+			return {
+				"id": "cd_default_river",
+				"title": "锦官江涛",
+				"short_rule": "临江护栏震退逼水+5伤",
+				"color": "#64d2ff",
+				"cells": [Vector2i(2, 2), Vector2i(3, 2)],
+				"edge_push_dmg": 5,
+			}
+
+
+static func obstacles_for_view(view_id: String) -> Array:
+	match view_id:
+		"wanli_bridge", "xue_tao_river":
+			return [[2, 0], [3, 4]]
+		"brocade_guild", "jiaozi_stall":
+			return [[1, 4], [4, 0]]
+		"wuhou_shrine", "qingyang_palace":
+			return [[1, 0], [4, 4]]
+		"dufu_caotang", "zhaojue_temple":
+			return [[2, 4], [3, 0]]
+		"huanhua_creek", "qin_terrace":
+			return [[2, 1], [3, 3]]
+		_:
+			return [[2, 0], [3, 4]]
+
+
 static func make_battle_board(chapter: Dictionary, view_id: String, state: Dictionary = {}, free_practice := true) -> CourtyardHumanRules:
 	var item := view_by_id(view_id)
 	if item.is_empty():
@@ -1437,7 +1568,7 @@ static func make_battle_board(chapter: Dictionary, view_id: String, state: Dicti
 		"ally_pos": [1, 1],
 		"ally_hp": 28,
 		"ally_max_hp": 28,
-		"obstacles": [[2, 0], [3, 4]],
+		"obstacles": obstacles_for_view(view_id),
 		"enemies": (item.get("enemies", []) as Array).duplicate(true),
 		"open_log": str(item.get("open_log", "")),
 	}
@@ -1445,30 +1576,49 @@ static func make_battle_board(chapter: Dictionary, view_id: String, state: Dicti
 	if board != null:
 		board.set_meta("bashu_view_id", view_id)
 		board.set_meta("scenic_stage_id", str(item.get("stage_id", "stage_chengdu_wanli")))
+		board.set_meta("scenic_terrain_override", terrain_mechanic_for_view(view_id))
 	return board
+
+
+static func _web_kv_get(key: String) -> String:
+	if not OS.has_feature("web"):
+		return ""
+	return str(JavaScriptBridge.eval("try{window.localStorage.getItem(%s)||'';}catch(e){'';}" % JSON.stringify(key), true))
+
+
+static func _web_kv_set(key: String, raw: String) -> void:
+	if not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval("try{window.localStorage.setItem(%s,%s);}catch(e){}" % [JSON.stringify(key), JSON.stringify(raw)], true)
 
 
 static func load_progress(path: String = PROGRESS_PATH) -> Dictionary:
 	var data := {"stories": {}, "battles": {}, "grand_reward_claimed": false}
+	var raw_txt := ""
 	if FileAccess.file_exists(path):
-		var f := FileAccess.open(path, FileAccess.READ)
-		if f != null:
-			var parsed = JSON.parse_string(f.get_as_text())
-			f.close()
-			if parsed is Dictionary:
-				if parsed.get("stories") is Dictionary:
-					data["stories"] = (parsed.get("stories") as Dictionary).duplicate()
-				if parsed.get("battles") is Dictionary:
-					data["battles"] = (parsed.get("battles") as Dictionary).duplicate()
-				data["grand_reward_claimed"] = bool(parsed.get("grand_reward_claimed", false))
+		raw_txt = FileAccess.get_file_as_string(path)
+	elif path == PROGRESS_PATH:
+		raw_txt = _web_kv_get("shu_cd_views_v1")
+	if not raw_txt.is_empty():
+		var parsed: Variant = JSON.parse_string(raw_txt)
+		if parsed is Dictionary:
+			var p := parsed as Dictionary
+			if p.get("stories") is Dictionary:
+				data["stories"] = (p.get("stories") as Dictionary).duplicate(true)
+			if p.get("battles") is Dictionary:
+				data["battles"] = (p.get("battles") as Dictionary).duplicate(true)
+			data["grand_reward_claimed"] = bool(p.get("grand_reward_claimed", false))
 	return data
 
 
 static func save_progress(data: Dictionary, path: String = PROGRESS_PATH) -> void:
+	var raw_txt := JSON.stringify(data, "\t")
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify(data, "\t"))
+		f.store_string(raw_txt)
 		f.close()
+	if path == PROGRESS_PATH:
+		_web_kv_set("shu_cd_views_v1", raw_txt)
 
 
 static func record_story_done(view_id: String, path: String = PROGRESS_PATH) -> Dictionary:
@@ -1577,13 +1727,14 @@ static func side_quest_by_id(sq_id: String) -> Dictionary:
 
 static func load_chengdu_quest_data(path: String = CHENGDU_QUEST_PATH) -> Dictionary:
 	var data: Dictionary = {"main_stories": {}, "main_battles": {}, "side_done": {}, "main_reward_claimed": false}
-	if not FileAccess.file_exists(path):
+	var raw_txt := ""
+	if FileAccess.file_exists(path):
+		raw_txt = FileAccess.get_file_as_string(path)
+	elif path == CHENGDU_QUEST_PATH:
+		raw_txt = _web_kv_get("shu_cd_quests_v1")
+	if raw_txt.is_empty():
 		return data
-	var f := FileAccess.open(path, FileAccess.READ)
-	if f == null:
-		return data
-	var parsed = JSON.parse_string(f.get_as_text())
-	f.close()
+	var parsed: Variant = JSON.parse_string(raw_txt)
 	if parsed is Dictionary:
 		for k in ["main_stories", "main_battles", "side_done"]:
 			if parsed.get(k) is Dictionary:
@@ -1593,10 +1744,42 @@ static func load_chengdu_quest_data(path: String = CHENGDU_QUEST_PATH) -> Dictio
 
 
 static func save_chengdu_quest_data(data: Dictionary, path: String = CHENGDU_QUEST_PATH) -> void:
+	var raw_txt := JSON.stringify(data, "\t")
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify(data, "\t"))
+		f.store_string(raw_txt)
 		f.close()
+	if path == CHENGDU_QUEST_PATH:
+		_web_kv_set("shu_cd_quests_v1", raw_txt)
+
+
+static func export_bundle(views_path: String = PROGRESS_PATH, quests_path: String = CHENGDU_QUEST_PATH) -> Dictionary:
+	return {
+		"views": load_progress(views_path),
+		"quests": load_chengdu_quest_data(quests_path),
+	}
+
+
+static func import_bundle(bundle: Dictionary, views_path: String = PROGRESS_PATH, quests_path: String = CHENGDU_QUEST_PATH) -> void:
+	var raw_v: Dictionary = bundle.get("views", {}) as Dictionary if bundle.get("views") is Dictionary else {}
+	var v_clean := {
+		"stories": (raw_v.get("stories", {}) as Dictionary).duplicate(true) if raw_v.get("stories") is Dictionary else {},
+		"battles": (raw_v.get("battles", {}) as Dictionary).duplicate(true) if raw_v.get("battles") is Dictionary else {},
+		"grand_reward_claimed": bool(raw_v.get("grand_reward_claimed", false)),
+	}
+	save_progress(v_clean, views_path)
+	var raw_q: Dictionary = bundle.get("quests", {}) as Dictionary if bundle.get("quests") is Dictionary else {}
+	var q_clean := {
+		"main_stories": (raw_q.get("main_stories", {}) as Dictionary).duplicate(true) if raw_q.get("main_stories") is Dictionary else {},
+		"main_battles": (raw_q.get("main_battles", {}) as Dictionary).duplicate(true) if raw_q.get("main_battles") is Dictionary else {},
+		"side_done": (raw_q.get("side_done", {}) as Dictionary).duplicate(true) if raw_q.get("side_done") is Dictionary else {},
+		"main_reward_claimed": bool(raw_q.get("main_reward_claimed", false)),
+	}
+	save_chengdu_quest_data(q_clean, quests_path)
+
+
+static func reset_progress(views_path: String = PROGRESS_PATH, quests_path: String = CHENGDU_QUEST_PATH) -> void:
+	import_bundle({}, views_path, quests_path)
 
 
 static func record_main_act_story(act_id: String, path: String = CHENGDU_QUEST_PATH) -> Dictionary:

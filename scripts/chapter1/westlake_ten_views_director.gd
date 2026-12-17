@@ -1278,6 +1278,139 @@ static func get_story_scene(story_scene_id: String, backdrop_override: String = 
 	return story
 
 
+static func terrain_mechanic_for_view(view_id: String) -> Dictionary:
+	match view_id:
+		"sudi_chunxiao":
+			return {
+				"id": "wl_sudi_dew",
+				"title": "堤碑晨露",
+				"short_rule": "碑亭晓风格攻击+20%并回气+10",
+				"color": "#7ef2d4",
+				"cells": [Vector2i(2, 1), Vector2i(3, 2)],
+				"atk_bonus_pct": 0.20,
+				"turn_qi": 10,
+			}
+		"lotus_yard":
+			return {
+				"id": "wl_lotus_wave",
+				"title": "风荷叠浪",
+				"short_rule": "荷叶步格移步+1 / 逼水入湖+5伤",
+				"color": "#f6a6c4",
+				"cells": [Vector2i(1, 2), Vector2i(4, 2)],
+				"move_bonus": 1,
+				"edge_push_dmg": 5,
+			}
+		"autumn_moon":
+			return {
+				"id": "wl_autumn_mirror",
+				"title": "平湖明镜",
+				"short_rule": "月台镜心格侧背袭+25%并破绽",
+				"color": "#ffe28a",
+				"cells": [Vector2i(2, 2), Vector2i(3, 1)],
+				"flank_bonus_pct": 0.25,
+				"inflict_flaw": true,
+			}
+		"duanqiao":
+			return {
+				"id": "wl_duanqiao_snow",
+				"title": "残雪断桥",
+				"short_rule": "桥脊寒石格震退+1格且逼水+6伤",
+				"color": "#9ee2ff",
+				"cells": [Vector2i(2, 0), Vector2i(2, 4), Vector2i(3, 2)],
+				"wet_push_extra": 1,
+				"edge_push_dmg": 6,
+			}
+		"willow_orioles":
+			return {
+				"id": "wl_willow_stride",
+				"title": "柳影穿步",
+				"short_rule": "翠柳阵格移步+1且首击+2伤",
+				"color": "#86eba4",
+				"cells": [Vector2i(1, 1), Vector2i(4, 3)],
+				"move_bonus": 1,
+				"flat_atk_bonus": 2,
+			}
+		"huagang":
+			return {
+				"id": "wl_huagang_spring",
+				"title": "花港灵泉",
+				"short_rule": "灵池格回血+4、清异常并回气+8",
+				"color": "#6ff2c4",
+				"cells": [Vector2i(1, 3), Vector2i(3, 1)],
+				"turn_heal": 4,
+				"cleanse": true,
+				"turn_qi": 8,
+			}
+		"leifeng":
+			return {
+				"id": "wl_leifeng_sunset",
+				"title": "雷峰夕照",
+				"short_rule": "古塔赤霞格全队攻击+25%并护体",
+				"color": "#ff9b6e",
+				"cells": [Vector2i(2, 1), Vector2i(3, 3)],
+				"team_drum_atk_pct": 0.25,
+				"turn_ward": true,
+			}
+		"twin_peaks":
+			return {
+				"id": "wl_twin_peaks",
+				"title": "双峰云势",
+				"short_rule": "峰脊云眼格攻击+25%且破绽",
+				"color": "#9ed0ff",
+				"cells": [Vector2i(1, 0), Vector2i(4, 4)],
+				"atk_bonus_pct": 0.25,
+				"inflict_flaw": true,
+			}
+		"nanping_bell":
+			return {
+				"id": "wl_nanping_bell",
+				"title": "晚钟震鼓",
+				"short_rule": "古钟铜台格护体、全队+20%攻、回气+12",
+				"color": "#ffd25a",
+				"cells": [Vector2i(2, 2), Vector2i(3, 2)],
+				"turn_ward": true,
+				"team_drum_atk_pct": 0.20,
+				"turn_qi": 12,
+			}
+		"three_pools":
+			return {
+				"id": "wl_three_pools",
+				"title": "三潭镜阵",
+				"short_rule": "三塔阵眼格攻击+25%·回气+15·护体",
+				"color": "#ffd66b",
+				"cells": [Vector2i(1, 1), Vector2i(2, 3), Vector2i(4, 1)],
+				"atk_bonus_pct": 0.25,
+				"turn_qi": 15,
+				"turn_ward": true,
+			}
+		_:
+			return {
+				"id": "wl_default_lake",
+				"title": "西湖烟水",
+				"short_rule": "湖心荷风回气+12 / 逼水+4伤",
+				"color": "#7ef2d4",
+				"cells": [Vector2i(2, 2), Vector2i(3, 2)],
+				"turn_qi": 12,
+				"edge_push_dmg": 4,
+			}
+
+
+static func obstacles_for_view(view_id: String) -> Array:
+	match view_id:
+		"sudi_chunxiao", "willow_orioles":
+			return [[2, 0], [3, 4]]
+		"lotus_yard", "huagang":
+			return [[1, 0], [4, 4]]
+		"autumn_moon", "three_pools":
+			return [[2, 1], [3, 3]]
+		"duanqiao", "twin_peaks":
+			return [[1, 4], [4, 0]]
+		"leifeng", "nanping_bell":
+			return [[2, 4], [3, 0]]
+		_:
+			return [[2, 0], [3, 4]]
+
+
 static func make_battle_board(chapter: Dictionary, view_id: String, state: Dictionary = {}, free_practice := true) -> CourtyardHumanRules:
 	var item := view_by_id(view_id)
 	if item.is_empty():
@@ -1299,7 +1432,7 @@ static func make_battle_board(chapter: Dictionary, view_id: String, state: Dicti
 		"ally_pos": [1, 1],
 		"ally_hp": 28,
 		"ally_max_hp": 28,
-		"obstacles": [[2, 0], [3, 4]],
+		"obstacles": obstacles_for_view(view_id),
 		"enemies": (item.get("enemies", []) as Array).duplicate(true),
 		"open_log": str(item.get("open_log", "")),
 	}
@@ -1307,13 +1440,31 @@ static func make_battle_board(chapter: Dictionary, view_id: String, state: Dicti
 	if board != null:
 		board.set_meta("westlake_view_id", view_id)
 		board.set_meta("scenic_stage_id", str(item.get("stage_id", "stage_hangzhou_westlake")))
+		board.set_meta("scenic_terrain_override", terrain_mechanic_for_view(view_id))
 	return board
+
+
+static func _web_kv_get(key: String) -> String:
+	if not OS.has_feature("web"):
+		return ""
+	return str(JavaScriptBridge.eval("try{window.localStorage.getItem(%s)||'';}catch(e){'';}" % JSON.stringify(key), true))
+
+
+static func _web_kv_set(key: String, raw: String) -> void:
+	if not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval("try{window.localStorage.setItem(%s,%s);}catch(e){}" % [JSON.stringify(key), JSON.stringify(raw)], true)
 
 
 static func load_progress(path: String = PROGRESS_PATH) -> Dictionary:
 	var data := {"stories": {}, "battles": {}, "grand_reward_claimed": false}
+	var raw_txt := ""
 	if FileAccess.file_exists(path):
-		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		raw_txt = FileAccess.get_file_as_string(path)
+	elif path == PROGRESS_PATH:
+		raw_txt = _web_kv_get("shu_wl_views_v1")
+	if not raw_txt.is_empty():
+		var parsed: Variant = JSON.parse_string(raw_txt)
 		if parsed is Dictionary:
 			var p := parsed as Dictionary
 			if p.get("stories") is Dictionary:
@@ -1325,9 +1476,13 @@ static func load_progress(path: String = PROGRESS_PATH) -> Dictionary:
 
 
 static func save_progress(data: Dictionary, path: String = PROGRESS_PATH) -> void:
+	var raw_txt := JSON.stringify(data)
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify(data))
+		f.store_string(raw_txt)
+		f.close()
+	if path == PROGRESS_PATH:
+		_web_kv_set("shu_wl_views_v1", raw_txt)
 
 
 static func record_story_done(view_id: String, path: String = PROGRESS_PATH) -> Dictionary:
@@ -1651,13 +1806,14 @@ static func side_quest_by_id(sq_id: String) -> Dictionary:
 
 static func load_hangzhou_quest_data(path: String = HANGZHOU_QUEST_PATH) -> Dictionary:
 	var data: Dictionary = {"main_stories": {}, "main_battles": {}, "side_done": {}, "main_reward_claimed": false}
-	if not FileAccess.file_exists(path):
+	var raw_txt := ""
+	if FileAccess.file_exists(path):
+		raw_txt = FileAccess.get_file_as_string(path)
+	elif path == HANGZHOU_QUEST_PATH:
+		raw_txt = _web_kv_get("shu_wl_quests_v1")
+	if raw_txt.is_empty():
 		return data
-	var f := FileAccess.open(path, FileAccess.READ)
-	if f == null:
-		return data
-	var parsed = JSON.parse_string(f.get_as_text())
-	f.close()
+	var parsed: Variant = JSON.parse_string(raw_txt)
 	if parsed is Dictionary:
 		for k in ["main_stories", "main_battles", "side_done"]:
 			if parsed.get(k) is Dictionary:
@@ -1667,10 +1823,42 @@ static func load_hangzhou_quest_data(path: String = HANGZHOU_QUEST_PATH) -> Dict
 
 
 static func save_hangzhou_quest_data(data: Dictionary, path: String = HANGZHOU_QUEST_PATH) -> void:
+	var raw_txt := JSON.stringify(data, "\t")
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify(data, "\t"))
+		f.store_string(raw_txt)
 		f.close()
+	if path == HANGZHOU_QUEST_PATH:
+		_web_kv_set("shu_wl_quests_v1", raw_txt)
+
+
+static func export_bundle(views_path: String = PROGRESS_PATH, quests_path: String = HANGZHOU_QUEST_PATH) -> Dictionary:
+	return {
+		"views": load_progress(views_path),
+		"quests": load_hangzhou_quest_data(quests_path),
+	}
+
+
+static func import_bundle(bundle: Dictionary, views_path: String = PROGRESS_PATH, quests_path: String = HANGZHOU_QUEST_PATH) -> void:
+	var raw_v: Dictionary = bundle.get("views", {}) as Dictionary if bundle.get("views") is Dictionary else {}
+	var v_clean := {
+		"stories": (raw_v.get("stories", {}) as Dictionary).duplicate(true) if raw_v.get("stories") is Dictionary else {},
+		"battles": (raw_v.get("battles", {}) as Dictionary).duplicate(true) if raw_v.get("battles") is Dictionary else {},
+		"grand_reward_claimed": bool(raw_v.get("grand_reward_claimed", false)),
+	}
+	save_progress(v_clean, views_path)
+	var raw_q: Dictionary = bundle.get("quests", {}) as Dictionary if bundle.get("quests") is Dictionary else {}
+	var q_clean := {
+		"main_stories": (raw_q.get("main_stories", {}) as Dictionary).duplicate(true) if raw_q.get("main_stories") is Dictionary else {},
+		"main_battles": (raw_q.get("main_battles", {}) as Dictionary).duplicate(true) if raw_q.get("main_battles") is Dictionary else {},
+		"side_done": (raw_q.get("side_done", {}) as Dictionary).duplicate(true) if raw_q.get("side_done") is Dictionary else {},
+		"main_reward_claimed": bool(raw_q.get("main_reward_claimed", false)),
+	}
+	save_hangzhou_quest_data(q_clean, quests_path)
+
+
+static func reset_progress(views_path: String = PROGRESS_PATH, quests_path: String = HANGZHOU_QUEST_PATH) -> void:
+	import_bundle({}, views_path, quests_path)
 
 
 static func record_main_act_story(act_id: String, path: String = HANGZHOU_QUEST_PATH) -> Dictionary:

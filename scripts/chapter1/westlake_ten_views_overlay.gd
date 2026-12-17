@@ -26,6 +26,8 @@ const INDIGO := Color("#2c4a6b")
 
 var _scrim: ColorRect
 var _win: PanelContainer
+var _title_lbl: Label
+var _close_btn: Button
 var _subtitle: Label
 var _progress_lbl: Label
 var _title_badge: PanelContainer
@@ -37,6 +39,7 @@ var _theme_res: Theme
 var _summary: Dictionary = {}
 var _can_visit := true
 var _active_tab := "views"
+var _last_narrow := false
 
 
 func _init() -> void:
@@ -107,16 +110,20 @@ func _build() -> void:
 	root.add_theme_constant_override("separation", 10)
 	_win.add_child(root)
 
+	var narrow := get_viewport().get_visible_rect().size.x < 680.0 if get_viewport() != null else false
+	_last_narrow = narrow
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 10)
+	head.add_theme_constant_override("separation", 6 if narrow else 10)
 	root.add_child(head)
 
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", 2)
 	head.add_child(titles)
-	titles.add_child(_lbl("临安杭州总志 · 主线 / 支线 / 西湖十景", 21, INK))
-	_subtitle = _lbl("五幕江南主线、十一卷市井红颜支线与西湖十景实战画卷皆可于此直达。", 13, MUTED, true)
+	_title_lbl = _lbl("临安杭州总志" if narrow else "临安杭州总志 · 主线 / 支线 / 西湖十景", 16 if narrow else 21, INK)
+	_title_lbl.clip_text = narrow
+	titles.add_child(_title_lbl)
+	_subtitle = _lbl("五幕江南主线、十一卷市井红颜支线与西湖十景实战画卷皆可于此直达。", 11 if narrow else 13, MUTED, true)
 	titles.add_child(_subtitle)
 
 	_title_badge = PanelContainer.new()
@@ -126,23 +133,25 @@ func _build() -> void:
 	_title_badge.add_child(_lbl("称号：十景听雨客", 13, CRIMSON))
 	head.add_child(_title_badge)
 
-	_progress_lbl = _lbl("主线 0/5 · 支线 0/11 · 十景 0/10", 14, JADE)
+	_progress_lbl = _lbl("主线 0/5 · 支线 0/11 · 十景 0/10", 12 if narrow else 14, JADE)
+	_progress_lbl.visible = not narrow
 	head.add_child(_progress_lbl)
 
-	var close_btn := _btn("关闭 (Esc)", "WestLakeCloseBtn", Color("#ebe0cb"), GOLD.darkened(0.15), INK, func() -> void:
+	_close_btn = _btn("合上" if narrow else "关闭 (Esc)", "WestLakeCloseBtn", Color("#ebe0cb"), GOLD.darkened(0.15), INK, func() -> void:
 		closed.emit()
 		queue_free()
 	)
-	head.add_child(close_btn)
+	_close_btn.custom_minimum_size.y = 38 if narrow else 34
+	head.add_child(_close_btn)
 
 	_tab_row = HBoxContainer.new()
 	_tab_row.name = "HangzhouChronicleTabRow"
-	_tab_row.add_theme_constant_override("separation", 8)
+	_tab_row.add_theme_constant_override("separation", 5 if narrow else 8)
 	root.add_child(_tab_row)
 	for tab_spec: Array in [
-		["main", "TabBtn_main", "主线剧情与决战"],
-		["views", "TabBtn_views", "西湖十景志"],
-		["side", "TabBtn_side", "支线奇遇与红颜"],
+		["main", "TabBtn_main", "主线" if narrow else "主线剧情与决战"],
+		["views", "TabBtn_views", "西湖十景" if narrow else "西湖十景志"],
+		["side", "TabBtn_side", "支线红颜" if narrow else "支线奇遇与红颜"],
 	]:
 		var tid := str(tab_spec[0])
 		var bname := str(tab_spec[1])
@@ -150,6 +159,9 @@ func _build() -> void:
 		var tb := _btn(label_txt, bname, CARD, GOLD.darkened(0.2), INK, func() -> void:
 			_switch_tab(tid)
 		)
+		tb.custom_minimum_size.y = 38 if narrow else 34
+		if narrow:
+			tb.add_theme_font_size_override("font_size", 12)
 		_tab_row.add_child(tb)
 		_tab_btns[tid] = tb
 
@@ -169,20 +181,38 @@ func _build() -> void:
 
 
 func _sync_responsive_size() -> void:
-	if _win == null:
+	if _win == null or get_viewport() == null:
 		return
 	var vp := get_viewport().get_visible_rect().size
-	var w := clampf(vp.x - 72.0, 620.0, 1080.0)
-	var h := clampf(vp.y - 68.0, 440.0, 720.0)
+	var narrow := vp.x < 680.0
+	var w := minf(1080.0, maxf(300.0, vp.x - (16.0 if narrow else 72.0)))
+	var h := minf(720.0, maxf(300.0, vp.y - (16.0 if vp.y < 520.0 else 68.0)))
+	_win.custom_minimum_size = Vector2.ZERO
+	_win.add_theme_stylebox_override("panel", _box(PAPER, GOLD, 12, 2, 10 if narrow else 18, 10 if narrow else 16))
 	_win.offset_left = -w * 0.5
 	_win.offset_top = -h * 0.5
 	_win.offset_right = w * 0.5
 	_win.offset_bottom = h * 0.5
+	if is_instance_valid(_title_lbl):
+		_title_lbl.text = "临安杭州总志" if narrow else "临安杭州总志 · 主线 / 支线 / 西湖十景"
+		_title_lbl.add_theme_font_size_override("font_size", 16 if narrow else 21)
+		_title_lbl.clip_text = narrow
+	if is_instance_valid(_progress_lbl):
+		_progress_lbl.visible = not narrow
+	if is_instance_valid(_close_btn):
+		_close_btn.text = "合上" if narrow else "关闭 (Esc)"
+		_close_btn.custom_minimum_size.y = 38 if narrow else 34
+	if is_instance_valid(_subtitle):
+		_subtitle.add_theme_font_size_override("font_size", 11 if narrow else 13)
 	if _grid != null:
 		if _active_tab == "main":
 			_grid.columns = 1
 		else:
 			_grid.columns = 1 if w < 740.0 else 2
+	if narrow != _last_narrow:
+		_last_narrow = narrow
+		if not _summary.is_empty():
+			_render_active_tab()
 
 
 func present(progress_summary: Dictionary = {}, theme_res: Theme = null, can_visit := true, initial_tab := "views") -> void:
@@ -218,10 +248,11 @@ func _render_active_tab() -> void:
 	_title_badge.visible = all_ok
 	_progress_lbl.text = "主线 %d/%d · 支线 %d/%d · 十景战 %d/%d" % [m_done, m_tot, s_done, s_tot, v_battles, v_tot]
 
+	var narrow_tabs := get_viewport().get_visible_rect().size.x < 680.0 if get_viewport() != null else false
 	var tab_labels := {
-		"main": "主线剧情与决战 (%d/%d)" % [m_done, m_tot],
-		"views": "西湖十景志 (剧 %d/%d · 战 %d/%d)" % [v_stories, v_tot, v_battles, v_tot],
-		"side": "支线奇遇与红颜 (%d/%d)" % [s_done, s_tot],
+		"main": ("主线 (%d/%d)" if narrow_tabs else "主线剧情与决战 (%d/%d)") % [m_done, m_tot],
+		"views": ("十景 (%d/%d)" if narrow_tabs else "西湖十景志 (剧 %d/%d · 战 %d/%d)") % ([v_battles, v_tot] if narrow_tabs else [v_stories, v_tot, v_battles, v_tot]),
+		"side": ("支线 (%d/%d)" if narrow_tabs else "支线奇遇与红颜 (%d/%d)") % [s_done, s_tot],
 	}
 	for tid: String in _tab_btns.keys():
 		var tb := _tab_btns[tid] as Button
@@ -232,9 +263,10 @@ func _render_active_tab() -> void:
 		var bg := CRIMSON if active else CARD
 		var border := GOLD if active else GOLD.darkened(0.2)
 		var fg := PAPER if active else INK
+		tb.add_theme_font_size_override("font_size", 11 if narrow_tabs else 13)
 		tb.add_theme_color_override("font_color", fg)
-		tb.add_theme_stylebox_override("normal", _box(bg, border, 6, 1, 12, 6))
-		tb.add_theme_stylebox_override("hover", _box(bg.lightened(0.08), border, 6, 1, 12, 6))
+		tb.add_theme_stylebox_override("normal", _box(bg, border, 6, 1, 8 if narrow_tabs else 12, 4 if narrow_tabs else 6))
+		tb.add_theme_stylebox_override("hover", _box(bg.lightened(0.08), border, 6, 1, 8 if narrow_tabs else 12, 4 if narrow_tabs else 6))
 
 	_sync_responsive_size()
 	if _active_tab == "main":
@@ -271,18 +303,19 @@ func _populate_main_acts() -> void:
 		v.add_theme_constant_override("separation", 5)
 		card.add_child(v)
 
-		var top := HBoxContainer.new()
-		top.add_theme_constant_override("separation", 8)
+		var narrow_card := get_viewport().get_visible_rect().size.x < 680.0 if get_viewport() != null else false
+		var top: Control = VBoxContainer.new() if narrow_card else HBoxContainer.new()
+		top.add_theme_constant_override("separation", 3 if narrow_card else 8)
 		v.add_child(top)
-		var t_lbl := _lbl(str(act.get("title", aid)), 16, INK)
+		var t_lbl := _lbl(str(act.get("title", aid)), 15 if narrow_card else 16, INK, narrow_card)
 		t_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		top.add_child(t_lbl)
 		var status_txt := "已圆满" if done else ("当前建议推进" if is_next else "待开启")
 		var status_col := JADE if done else (CRIMSON if is_next else MUTED)
-		top.add_child(_lbl("%s · %s" % [str(act.get("place", "")), status_txt], 12, status_col))
+		top.add_child(_lbl("%s · %s" % [str(act.get("place", "")), status_txt], 11 if narrow_card else 12, status_col, narrow_card))
 
-		v.add_child(_lbl("%s — %s" % [str(act.get("subtitle", "")), str(act.get("summary", ""))], 13, MUTED, true))
-		v.add_child(_lbl("奖赏与节点：%s" % str(act.get("reward", "")), 12, INDIGO, true))
+		v.add_child(_lbl("%s — %s" % [str(act.get("subtitle", "")), str(act.get("summary", ""))], 12 if narrow_card else 13, MUTED, true))
+		v.add_child(_lbl("奖赏与节点：%s" % str(act.get("reward", "")), 11 if narrow_card else 12, INDIGO, true))
 
 		var b_kind := str(act.get("battle_kind", "story_only"))
 		var row := HBoxContainer.new()
@@ -303,7 +336,7 @@ func _populate_main_acts() -> void:
 		row.add_child(s_btn)
 
 		if b_kind != "story_only":
-			var b_lbl_txt := ("再战 · " if b_ok else "直入战局 · ") + str(act.get("battle_label", "决战"))
+			var b_lbl_txt := ("再战" if b_ok else "直入战局") if narrow_card else (("再战 · " if b_ok else "直入战局 · ") + str(act.get("battle_label", "决战")))
 			var b_btn := _btn(
 				b_lbl_txt,
 				"MainBattle_" + aid,
@@ -436,7 +469,7 @@ func _populate_side_quests() -> void:
 		row.add_child(go_btn)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if visible and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
 			get_viewport().set_input_as_handled()

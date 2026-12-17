@@ -10,6 +10,8 @@ signal closed()
 
 const Chapter1SessionScript := preload("res://scripts/chapter1/chapter1_session.gd")
 const MonthDirector := preload("res://scripts/chapter1/xiake_month_director.gd")
+const WestLakeTenViewsDirector := preload("res://scripts/chapter1/westlake_ten_views_director.gd")
+const ChengduBashuViewsDirector := preload("res://scripts/chapter1/chengdu_bashu_views_director.gd")
 
 const INK := Color("#1e2521")
 const MUTED := Color("#546058")
@@ -36,6 +38,47 @@ var _feedback_text: String = "可将当前正篇进度存入任一卷宗（已�
 var _slots_vbox: VBoxContainer
 var _code_input: LineEdit
 var _feedback_lbl: Label
+var _card_panel: PanelContainer
+var last_restored_chronicles: Dictionary = {}
+var has_restored_chronicles: bool = false
+
+
+static func export_dual_city_bundle() -> Dictionary:
+	return {
+		"hangzhou": WestLakeTenViewsDirector.export_bundle(),
+		"chengdu": ChengduBashuViewsDirector.export_bundle(),
+	}
+
+
+static func apply_dual_city_bundle(bundle: Dictionary) -> void:
+	var hz: Dictionary = bundle.get("hangzhou", {}) as Dictionary if bundle.get("hangzhou") is Dictionary else {}
+	var cd: Dictionary = bundle.get("chengdu", {}) as Dictionary if bundle.get("chengdu") is Dictionary else {}
+	WestLakeTenViewsDirector.import_bundle(hz)
+	ChengduBashuViewsDirector.import_bundle(cd)
+
+
+static func reset_dual_city_progress() -> void:
+	WestLakeTenViewsDirector.reset_progress()
+	ChengduBashuViewsDirector.reset_progress()
+
+
+static func _chronicle_counts_from_bundle(bundle: Dictionary) -> Dictionary:
+	var cd: Dictionary = bundle.get("chengdu", {}) as Dictionary if bundle.get("chengdu") is Dictionary else {}
+	var cd_q: Dictionary = cd.get("quests", {}) as Dictionary if cd.get("quests") is Dictionary else {}
+	var cd_v: Dictionary = cd.get("views", {}) as Dictionary if cd.get("views") is Dictionary else {}
+	var cd_mb: Dictionary = cd_q.get("main_battles", {}) as Dictionary if cd_q.get("main_battles") is Dictionary else {}
+	var cd_vb: Dictionary = cd_v.get("battles", {}) as Dictionary if cd_v.get("battles") is Dictionary else {}
+	var hz: Dictionary = bundle.get("hangzhou", {}) as Dictionary if bundle.get("hangzhou") is Dictionary else {}
+	var hz_q: Dictionary = hz.get("quests", {}) as Dictionary if hz.get("quests") is Dictionary else {}
+	var hz_v: Dictionary = hz.get("views", {}) as Dictionary if hz.get("views") is Dictionary else {}
+	var hz_mb: Dictionary = hz_q.get("main_battles", {}) as Dictionary if hz_q.get("main_battles") is Dictionary else {}
+	var hz_vb: Dictionary = hz_v.get("battles", {}) as Dictionary if hz_v.get("battles") is Dictionary else {}
+	return {
+		"cd_main": cd_mb.size(),
+		"cd_views": cd_vb.size(),
+		"hz_main": hz_mb.size(),
+		"hz_views": hz_vb.size(),
+	}
 
 
 func _init() -> void:
@@ -56,7 +99,21 @@ func open_with_context(session_ref: RefCounted, pack_dict: Dictionary, slots_dir
 	if theme_res != null:
 		theme = theme_res
 	_ensure_slots_dir()
+	if is_inside_tree() and get_viewport() != null and not get_viewport().size_changed.is_connected(_sync_card_size):
+		get_viewport().size_changed.connect(_sync_card_size)
 	_rebuild_ui()
+
+
+func _sync_card_size() -> void:
+	if not is_instance_valid(_card_panel) or not is_inside_tree() or get_viewport() == null:
+		return
+	var vp := get_viewport().get_visible_rect().size
+	if vp.x <= 0.0 or vp.y <= 0.0:
+		return
+	_card_panel.custom_minimum_size = Vector2(
+		minf(960.0, maxf(320.0, vp.x - 18.0)),
+		minf(650.0, maxf(320.0, vp.y - 18.0))
+	)
 
 
 func _ensure_slots_dir() -> void:
@@ -115,13 +172,15 @@ static func _season_name_for_turn(turn_n: int) -> String:
 	return "冬·霜雪"
 
 
-func write_slot(slot_idx: int, snapshot: Dictionary) -> Dictionary:
+func write_slot(slot_idx: int, snapshot: Dictionary, chronicles_override: Dictionary = {}) -> Dictionary:
 	if snapshot.is_empty() or not snapshot.has("scene"):
 		return {"ok": false, "message": "当前尚无已开启的正篇进度可存入；请先开始《蜀山剑心录》或正篇。"}
 	_ensure_slots_dir()
 	var prof := Chapter1BuildSystem.compute_combat_profile(snapshot, false)
 	var is_yr := MonthDirector.is_year_mode(snapshot)
 	var yr_turn := MonthDirector.current_turn(snapshot)
+	var chron_bundle: Dictionary = chronicles_override.duplicate(true) if not chronicles_override.is_empty() else export_dual_city_bundle()
+	var c_cnt := _chronicle_counts_from_bundle(chron_bundle)
 	var rec := {
 		"slot": slot_idx,
 		"saved_at": Time.get_datetime_string_from_system(false, true),
@@ -135,7 +194,12 @@ func write_slot(slot_idx: int, snapshot: Dictionary) -> Dictionary:
 		"style_name": str(prof.get("style_name", "松风正剑")),
 		"year_bonds": MonthDirector.completed_year_bond_count(snapshot),
 		"sword_name": str(prof.get("sword_name", "青松木剑")),
-		"companion_name": str(prof.get("companion_unit_name", "沈听岚")),
+		"companion_name": str(prof.get("companion_name", prof.get("companion_unit_name", "沈听岚"))),
+		"cd_main": int(c_cnt.get("cd_main", 0)),
+		"cd_views": int(c_cnt.get("cd_views", 0)),
+		"hz_main": int(c_cnt.get("hz_main", 0)),
+		"hz_views": int(c_cnt.get("hz_views", 0)),
+		"chronicles": chron_bundle,
 		"snapshot": snapshot.duplicate(true),
 	}
 	var raw_rec := JSON.stringify(rec)
@@ -156,10 +220,16 @@ func clear_slot(slot_idx: int) -> void:
 	_web_slot_remove(slot_idx)
 
 
-static func encode_save_code(snapshot: Dictionary) -> String:
+static func encode_save_code(snapshot: Dictionary, chronicles_override: Dictionary = {}) -> String:
 	if snapshot.is_empty():
 		return ""
-	var raw_json := JSON.stringify(snapshot).to_utf8_buffer()
+	var chron_bundle: Dictionary = chronicles_override.duplicate(true) if not chronicles_override.is_empty() else export_dual_city_bundle()
+	var envelope := {
+		"__shu_bundle_v2": true,
+		"snapshot": snapshot,
+		"chronicles": chron_bundle,
+	}
+	var raw_json := JSON.stringify(envelope).to_utf8_buffer()
 	var comp := raw_json.compress(FileAccess.COMPRESSION_DEFLATE)
 	var header := PackedByteArray()
 	header.resize(4)
@@ -194,7 +264,13 @@ static func decode_save_code(raw_code: String, pack_dict: Dictionary) -> Diction
 	var parsed: Variant = JSON.parse_string(raw_bytes.get_string_from_utf8())
 	if not (parsed is Dictionary):
 		return {"ok": false, "message": "存档码内容不是有效的行旅快照。"}
-	var snap: Dictionary = parsed as Dictionary
+	var pdict: Dictionary = parsed as Dictionary
+	var snap: Dictionary = pdict
+	var chron: Dictionary = {}
+	if bool(pdict.get("__shu_bundle_v2", false)) and pdict.get("snapshot") is Dictionary:
+		snap = pdict.get("snapshot") as Dictionary
+		if pdict.get("chronicles") is Dictionary:
+			chron = pdict.get("chronicles") as Dictionary
 	if not pack_dict.is_empty():
 		var verifier := Chapter1SessionScript.new()
 		var cfg: Dictionary = verifier.configure(pack_dict)
@@ -203,7 +279,7 @@ static func decode_save_code(raw_code: String, pack_dict: Dictionary) -> Diction
 		var r_res: Dictionary = verifier.restore(snap)
 		if not bool(r_res.get("ok", false)):
 			return {"ok": false, "message": "存档未通过规则校验：" + str(r_res.get("reason", "状态不匹配"))}
-	return {"ok": true, "snapshot": snap}
+	return {"ok": true, "snapshot": snap, "chronicles": chron}
 
 
 func _can_save_active() -> bool:
@@ -227,46 +303,61 @@ func _rebuild_ui() -> void:
 
 	var card := PanelContainer.new()
 	card.name = "SaveBookCard"
-	card.custom_minimum_size = Vector2(960.0, 650.0)
-	var card_style := WuxiaUiPolish.scroll_panel_style(PAPER, Color(0.66, 0.63, 0.52, 0.72), 12, 1, 22, true)
+	_card_panel = card
+	var vp_init := get_viewport().get_visible_rect().size if (is_inside_tree() and get_viewport() != null) else Vector2(1280.0, 720.0)
+	var is_mobile_narrow := vp_init.x < 680.0
+	var card_style := WuxiaUiPolish.scroll_panel_style(PAPER, Color(0.66, 0.63, 0.52, 0.72), 12, 1, 14 if is_mobile_narrow else 22, true)
 	card.add_theme_stylebox_override("panel", card_style)
 	center.add_child(card)
+	_sync_card_size()
 
-	var root_vbox := VBoxContainer.new()
-	root_vbox.add_theme_constant_override("separation", 12)
-	card.add_child(root_vbox)
+	var outer_vbox := VBoxContainer.new()
+	outer_vbox.add_theme_constant_override("separation", 10 if is_mobile_narrow else 12)
+	card.add_child(outer_vbox)
 
 	# Header Row
 	var header := HBoxContainer.new()
-	header.add_theme_constant_override("separation", 12)
-	root_vbox.add_child(header)
+	header.add_theme_constant_override("separation", 8 if is_mobile_narrow else 12)
+	outer_vbox.add_child(header)
 
 	var title := Label.new()
 	title.text = "行旅存档簿 · 三卷与存档码"
-	title.add_theme_font_size_override("font_size", 26)
+	title.add_theme_font_size_override("font_size", 20 if is_mobile_narrow else 26)
 	title.add_theme_color_override("font_color", INK)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL if is_mobile_narrow else Control.SIZE_SHRINK_BEGIN
 	header.add_child(title)
 
-	var sub := Label.new()
-	sub.text = "支持多卷本机存读及「SHU1:」存档码跨设备接续"
-	sub.add_theme_font_size_override("font_size", 14)
-	sub.add_theme_color_override("font_color", MUTED)
-	sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	header.add_child(sub)
-
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(spacer)
+	if not is_mobile_narrow:
+		var sub := Label.new()
+		sub.text = "支持多卷本机存读及「SHU1:」存档码跨设备接续"
+		sub.add_theme_font_size_override("font_size", 14)
+		sub.add_theme_color_override("font_color", MUTED)
+		sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		header.add_child(sub)
+		var spacer := Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		header.add_child(spacer)
 
 	var close_btn := Button.new()
 	close_btn.name = "CloseSaveOverlayButton"
 	close_btn.text = "合上 [Esc]"
-	close_btn.custom_minimum_size = Vector2(106.0, 34.0)
+	close_btn.custom_minimum_size = Vector2(92.0 if is_mobile_narrow else 106.0, 38.0 if is_mobile_narrow else 34.0)
 	_style_btn(close_btn, false)
 	close_btn.pressed.connect(func() -> void: closed.emit())
 	header.add_child(close_btn)
 
-	root_vbox.add_child(HSeparator.new())
+	outer_vbox.add_child(HSeparator.new())
+
+	var body_scroll := ScrollContainer.new()
+	body_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	outer_vbox.add_child(body_scroll)
+
+	var root_vbox := VBoxContainer.new()
+	root_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root_vbox.add_theme_constant_override("separation", 10 if is_mobile_narrow else 12)
+	body_scroll.add_child(root_vbox)
 
 	_slots_vbox = VBoxContainer.new()
 	_slots_vbox.add_theme_constant_override("separation", 10)
@@ -296,41 +387,46 @@ func _rebuild_ui() -> void:
 	ctitle.add_theme_color_override("font_color", INK)
 	cv.add_child(ctitle)
 
-	var crow := HBoxContainer.new()
+	var crow: Control = VBoxContainer.new() if is_mobile_narrow else HBoxContainer.new()
 	crow.add_theme_constant_override("separation", 8)
 	cv.add_child(crow)
 
 	_code_input = LineEdit.new()
 	_code_input.name = "SaveCodeLineEdit"
-	_code_input.placeholder_text = "点此粘贴 SHU1: 开头存档码，或点击右侧按钮生成当前存档码…"
+	_code_input.placeholder_text = "点此粘贴 SHU1: 开头存档码，或生成当前存档码…"
 	_code_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_code_input.custom_minimum_size.y = 34
+	_code_input.custom_minimum_size.y = 38 if is_mobile_narrow else 34
 	crow.add_child(_code_input)
+
+	var btn_box: Container = HBoxContainer.new() if is_mobile_narrow else (crow as Container)
+	if is_mobile_narrow:
+		(btn_box as HBoxContainer).add_theme_constant_override("separation", 6)
+		crow.add_child(btn_box)
 
 	var exp_btn := Button.new()
 	exp_btn.name = "ExportCurrentCodeButton"
 	exp_btn.text = "生成并复制"
 	exp_btn.disabled = not _can_save_active()
-	exp_btn.custom_minimum_size = Vector2(116.0, 34.0)
+	exp_btn.custom_minimum_size = Vector2(104.0 if is_mobile_narrow else 116.0, 38.0 if is_mobile_narrow else 34.0)
 	_style_btn(exp_btn, true)
 	exp_btn.pressed.connect(_on_export_code_pressed)
-	crow.add_child(exp_btn)
+	btn_box.add_child(exp_btn)
 
 	var paste_btn := Button.new()
 	paste_btn.name = "PasteImportCodeButton"
 	paste_btn.text = "粘贴导入"
-	paste_btn.custom_minimum_size = Vector2(96.0, 34.0)
+	paste_btn.custom_minimum_size = Vector2(88.0 if is_mobile_narrow else 96.0, 38.0 if is_mobile_narrow else 34.0)
 	_style_btn(paste_btn, true)
 	paste_btn.pressed.connect(_on_paste_import_pressed)
-	crow.add_child(paste_btn)
+	btn_box.add_child(paste_btn)
 
 	var imp_btn := Button.new()
 	imp_btn.name = "ImportCodeButton"
 	imp_btn.text = "导入存档码"
-	imp_btn.custom_minimum_size = Vector2(116.0, 34.0)
+	imp_btn.custom_minimum_size = Vector2(96.0 if is_mobile_narrow else 116.0, 38.0 if is_mobile_narrow else 34.0)
 	_style_btn(imp_btn, false)
 	imp_btn.pressed.connect(_on_import_code_pressed)
-	crow.add_child(imp_btn)
+	btn_box.add_child(imp_btn)
 
 	_feedback_lbl = Label.new()
 	_feedback_lbl.name = "SaveOverlayFeedback"
@@ -345,6 +441,8 @@ func _populate_slots() -> void:
 	for ch: Node in _slots_vbox.get_children():
 		ch.queue_free()
 
+	var vp_s := get_viewport().get_visible_rect().size if (is_inside_tree() and get_viewport() != null) else Vector2(1280.0, 720.0)
+	var is_mobile_narrow := vp_s.x < 680.0
 	var can_save := _can_save_active()
 	for i in range(1, 4):
 		var rec := read_slot(i)
@@ -357,12 +455,12 @@ func _populate_slots() -> void:
 		st.border_color = JADE if has_data else BORDER
 		st.set_border_width_all(2 if is_yr_slot else 1)
 		st.set_corner_radius_all(6)
-		st.set_content_margin_all(12)
+		st.set_content_margin_all(10 if is_mobile_narrow else 12)
 		row_panel.add_theme_stylebox_override("panel", st)
 		_slots_vbox.add_child(row_panel)
 
-		var hbox := HBoxContainer.new()
-		hbox.add_theme_constant_override("separation", 12)
+		var hbox: Control = VBoxContainer.new() if is_mobile_narrow else HBoxContainer.new()
+		hbox.add_theme_constant_override("separation", 8 if is_mobile_narrow else 12)
 		row_panel.add_child(hbox)
 
 		var info_v := VBoxContainer.new()
@@ -376,30 +474,35 @@ func _populate_slots() -> void:
 		t_lbl.add_theme_color_override("font_color", INK)
 		info_v.add_child(t_lbl)
 
+		var cd_m := int(rec.get("cd_main", 0))
+		var hz_m := int(rec.get("hz_main", 0))
+		var city_tag := (" · 成都%d/5 杭州%d/5" % [cd_m, hz_m]) if (cd_m > 0 or hz_m > 0) else ""
 		var d_lbl := Label.new()
 		if is_yr_slot:
 			var y_turn := int(rec.get("year_turn", MonthDirector.current_turn(snap_d)))
 			var s_name := str(rec.get("season_name", _season_name_for_turn(y_turn)))
 			var st_name := str(rec.get("style_name", "松风正剑"))
 			var y_bonds := int(rec.get("year_bonds", MonthDirector.completed_year_bond_count(snap_d)))
-			d_lbl.text = "【蜀山一年 · 第 %d/12 月 · %s】 剑路「%s」· 四季情义 %d 幕 · 执剑「%s」· 同门「%s」 ｜ 存录：%s" % [
+			d_lbl.text = "【蜀山一年 · 第 %d/12 月 · %s】 剑路「%s」· 四季情义 %d 幕 · 执剑「%s」· 同门「%s」%s ｜ 存录：%s" % [
 				y_turn,
 				s_name,
 				st_name,
 				y_bonds,
 				str(rec.get("sword_name", "青松木剑")),
 				str(rec.get("companion_name", "沈听岚")),
+				city_tag,
 				str(rec.get("saved_at", "")),
 			]
 			d_lbl.add_theme_color_override("font_color", JADE)
 		elif has_data:
 			var tag := "【剑心录切片】" if bool(rec.get("slice_mode", false)) else "【正篇三日】"
-			d_lbl.text = "%s 第 %d 日 · %s ｜ 执剑「%s」· 同门「%s」 ｜ 存录：%s" % [
+			d_lbl.text = "%s 第 %d 日 · %s ｜ 执剑「%s」· 同门「%s」%s ｜ 存录：%s" % [
 				tag,
 				int(rec.get("day", 1)),
 				_scene_label(str(rec.get("scene", ""))),
 				str(rec.get("sword_name", "青松木剑")),
 				str(rec.get("companion_name", "沈听岚")),
+				city_tag,
 				str(rec.get("saved_at", "")),
 			]
 			d_lbl.add_theme_color_override("font_color", Color("#3a4b43"))
@@ -410,32 +513,37 @@ func _populate_slots() -> void:
 		d_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		info_v.add_child(d_lbl)
 
+		var act_row: Container = HBoxContainer.new() if is_mobile_narrow else (hbox as Container)
+		if is_mobile_narrow:
+			(act_row as HBoxContainer).add_theme_constant_override("separation", 8)
+			hbox.add_child(act_row)
+
 		var save_b := Button.new()
 		save_b.name = "SaveSlotBtn_%d" % i
 		save_b.text = "存入"
 		save_b.disabled = not can_save
-		save_b.custom_minimum_size = Vector2(78.0, 34.0)
+		save_b.custom_minimum_size = Vector2(78.0, 38.0 if is_mobile_narrow else 34.0)
 		_style_btn(save_b, can_save)
 		save_b.pressed.connect(_on_save_slot.bind(i))
-		hbox.add_child(save_b)
+		act_row.add_child(save_b)
 
 		var load_b := Button.new()
 		load_b.name = "LoadSlotBtn_%d" % i
 		load_b.text = "读取"
 		load_b.disabled = not has_data
-		load_b.custom_minimum_size = Vector2(78.0, 34.0)
+		load_b.custom_minimum_size = Vector2(78.0, 38.0 if is_mobile_narrow else 34.0)
 		_style_btn(load_b, has_data)
 		load_b.pressed.connect(_on_load_slot.bind(i))
-		hbox.add_child(load_b)
+		act_row.add_child(load_b)
 
 		var clr_b := Button.new()
 		clr_b.name = "ClearSlotBtn_%d" % i
 		clr_b.text = "清空"
 		clr_b.disabled = not has_data
-		clr_b.custom_minimum_size = Vector2(72.0, 34.0)
+		clr_b.custom_minimum_size = Vector2(72.0, 38.0 if is_mobile_narrow else 34.0)
 		_style_btn(clr_b, false)
 		clr_b.pressed.connect(_on_clear_slot.bind(i))
-		hbox.add_child(clr_b)
+		act_row.add_child(clr_b)
 
 
 func _on_save_slot(slot_idx: int) -> void:
@@ -460,6 +568,8 @@ func _on_load_slot(slot_idx: int) -> void:
 		_feedback_lbl.text = str(v_chk.get("message", "读取失败"))
 		_feedback_lbl.add_theme_color_override("font_color", CRIMSON)
 		return
+	last_restored_chronicles = (rec.get("chronicles", {}) as Dictionary).duplicate(true) if rec.get("chronicles") is Dictionary else {}
+	has_restored_chronicles = true
 	snapshot_restored.emit(snap, SLOT_TITLES[slot_idx - 1])
 
 
@@ -518,6 +628,8 @@ func _on_import_code_pressed() -> void:
 		_feedback_lbl.text = _feedback_text
 		_feedback_lbl.add_theme_color_override("font_color", CRIMSON)
 		return
+	last_restored_chronicles = (res.get("chronicles", {}) as Dictionary).duplicate(true) if res.get("chronicles") is Dictionary else {}
+	has_restored_chronicles = true
 	snapshot_restored.emit(res["snapshot"] as Dictionary, "存档码导入")
 
 

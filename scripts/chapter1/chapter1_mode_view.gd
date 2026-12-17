@@ -168,6 +168,7 @@ var _ink_curtain_tween: Tween
 var _battle_entry_overlay: Control
 var _westlake_ten_views_overlay: WestLakeTenViewsOverlay
 var _pending_westlake_backdrop: String = ""
+var _restoring_save_snapshot: bool = false
 var _pending_hangzhou_post_story_id: String = ""
 var _chengdu_chronicle_overlay: ChengduChronicleOverlay
 var _open_chengdu_overlay_after_city_load: bool = false
@@ -4372,6 +4373,8 @@ func _request_month_cultivation_start() -> void:
 
 
 func _perform_launch(index: int, mode: String) -> void:
+	if not _restoring_save_snapshot and mode in ["new", "year", "month", "journey", "slice"]:
+		Chapter1SaveOverlay.reset_dual_city_progress()
 	if mode == "journey":
 		var force_ngp := _pending_ngplus_journey
 		_pending_ngplus_journey = false
@@ -6194,7 +6197,13 @@ func _close_save_overlay() -> void:
 
 
 func _on_save_snapshot_restored(snapshot: Dictionary, label: String) -> void:
+	var chron_bundle: Dictionary = {}
+	var has_chron := false
+	if is_instance_valid(_save_overlay):
+		has_chron = _save_overlay.has_restored_chronicles
+		chron_bundle = _save_overlay.last_restored_chronicles.duplicate(true)
 	_close_save_overlay()
+	_restoring_save_snapshot = true
 	if _session == null or _view_mode != "game":
 		var feat_idx := 0
 		for idx in _catalog.size():
@@ -6203,12 +6212,16 @@ func _on_save_snapshot_restored(snapshot: Dictionary, label: String) -> void:
 				break
 		_perform_launch(feat_idx, "new")
 	if _session == null:
+		_restoring_save_snapshot = false
 		_set_status("无法初始化主线会话以恢复存档。", true)
 		return
 	var r_res: Dictionary = _session.call("restore", snapshot)
+	_restoring_save_snapshot = false
 	if not bool(r_res.get("ok", false)):
 		_set_status("读取存档失败：" + str(r_res.get("reason", "状态不匹配")), true)
 		return
+	if has_chron:
+		Chapter1SaveOverlay.apply_dual_city_bundle(chron_bundle)
 	_view_mode = "game"
 	_confirmation.clear()
 	_saved_revision = int(_snapshot().get("revision", 0))

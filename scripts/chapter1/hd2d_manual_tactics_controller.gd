@@ -356,6 +356,10 @@ func _tactical_grid() -> Node:
 
 
 func _active_terrain_spec() -> Dictionary:
+	if _battle != null and _battle.has_meta("scenic_terrain_override"):
+		var ov: Variant = _battle.get_meta("scenic_terrain_override")
+		if ov is Dictionary and not (ov as Dictionary).is_empty():
+			return ov as Dictionary
 	if is_instance_valid(_stage) and _stage.has_method("get_terrain_spec"):
 		var d: Variant = _stage.call("get_terrain_spec")
 		if d is Dictionary:

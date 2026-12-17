@@ -227,6 +227,7 @@ var _scenic_exit_btn: Button
 var _desk_toast: PanelContainer
 var _desk_toast_lbl: Label
 var _is_compact_layout: bool = false
+var _novice_guide_dismissed: bool = false
 
 
 func _init() -> void:
@@ -378,27 +379,56 @@ func setup(params: Dictionary) -> void:
 		)
 		add_child(_scenic_walker)
 
-		if int(_state.get("day", 1)) == 1 and open_popover_id.is_empty() and pend_ser.is_empty():
-			var hint_card := PanelContainer.new()
-			hint_card.name = "Day1WalkMicroHint"
-			hint_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			hint_card.z_index = 27
-			hint_card.anchor_left = 0.5
-			hint_card.anchor_right = 0.5
-			hint_card.anchor_top = 0.0
-			hint_card.offset_left = -190.0
-			hint_card.offset_right = 210.0
-			hint_card.offset_top = 18.0
-			hint_card.offset_bottom = 50.0
-			hint_card.add_theme_stylebox_override("panel", _pill_style(Color(0.969, 0.941, 0.878, 0.92), Color("#c8933d")))
-			var h_lbl := Label.new()
-			h_lbl.text = "点击地面 / WASD 漫步 · E 交谈 · 底部习剑"
-			h_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			h_lbl.add_theme_font_size_override("font_size", 12)
-			h_lbl.add_theme_color_override("font_color", Color("#2a221b"))
-			hint_card.add_child(h_lbl)
-			add_child(hint_card)
-			_day1_micro_hint = hint_card
+	var is_early_month := MonthDirector.is_month_mode(_state) and MonthDirector.current_turn(_state) <= 2
+	if phase == "ready" and confirmation.is_empty() and (int(_state.get("day", 1)) == 1 or is_early_month) and not _novice_guide_dismissed and open_popover_id.is_empty() and pend_ser.is_empty():
+		var hint_card := PanelContainer.new()
+		hint_card.name = "Day1WalkMicroHint"
+		hint_card.mouse_filter = Control.MOUSE_FILTER_PASS
+		hint_card.z_index = 27
+		hint_card.anchor_left = 0.5
+		hint_card.anchor_right = 0.5
+		hint_card.anchor_top = 0.0
+		hint_card.offset_left = -225.0
+		hint_card.offset_right = 225.0
+		hint_card.offset_top = 18.0
+		hint_card.offset_bottom = 52.0
+		hint_card.add_theme_stylebox_override("panel", _pill_style(Color(0.969, 0.941, 0.878, 0.94), Color("#c8933d")))
+		var h_row := HBoxContainer.new()
+		h_row.name = "NoviceStepGuideBanner"
+		h_row.add_theme_constant_override("separation", 6)
+		hint_card.add_child(h_row)
+		var h_lbl := Label.new()
+		h_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var st_g := _stats()
+		var fl_g := _flags()
+		var guide_msg := "点击地面 / WASD 漫步 · E 交谈 · 底部习剑"
+		if is_early_month:
+			if int(st_g.get("sword", 0)) < 2 and int(st_g.get("cultivation", 0)) < 2:
+				guide_msg = "第1步 · 点底部【习武】练一式剑法，或点左侧【推进下月】"
+			elif not bool(fl_g.get("tourney_round_1_won", false)):
+				guide_msg = "第2步 · 剑意初成！去【习武】开启首场试锋小比"
+			else:
+				guide_msg = "第3步 · 点右上【支线录】直达双城总志，或推进至六月下山"
+		h_lbl.text = guide_msg
+		h_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		h_lbl.add_theme_font_size_override("font_size", 12)
+		h_lbl.add_theme_color_override("font_color", Color("#2a221b"))
+		h_row.add_child(h_lbl)
+		var dis_b := Button.new()
+		dis_b.name = "NoviceGuideDismissBtn"
+		dis_b.text = "收起"
+		dis_b.custom_minimum_size = Vector2(44, 24)
+		dis_b.add_theme_font_size_override("font_size", 11)
+		dis_b.add_theme_stylebox_override("normal", _pill_style(Color("#ebe0cb"), GOLD))
+		dis_b.add_theme_color_override("font_color", INK)
+		dis_b.pressed.connect(func() -> void:
+			_novice_guide_dismissed = true
+			if is_instance_valid(_day1_micro_hint):
+				_day1_micro_hint.visible = false
+		)
+		h_row.add_child(dis_b)
+		add_child(hint_card)
+		_day1_micro_hint = hint_card
 
 	if phase == "ready" and confirmation.is_empty() and not pend_ser.is_empty():
 		var sb_ban := Button.new()
@@ -438,41 +468,55 @@ func _apply_responsive_layout() -> void:
 	if vp.x <= 0.0:
 		return
 	var compact := vp.x < 1200.0
+	var narrow := vp.x < 680.0
 	_is_compact_layout = compact
-	var scale_f := clampf(vp.x / 1240.0, 0.78, 0.90) if compact else 1.0
+	var scale_f := 1.0
+	if vp.x < 960.0:
+		scale_f = clampf(vp.x / 1120.0, 0.38, 0.86)
+	elif compact:
+		scale_f = clampf(vp.x / 1240.0, 0.78, 0.90)
 
 	if is_instance_valid(_top_left_hud):
 		_top_left_hud.pivot_offset = Vector2.ZERO
 		_top_left_hud.scale = Vector2(scale_f, scale_f)
-		_top_left_hud.offset_left = 10.0 if compact else 20.0
-		_top_left_hud.offset_top = 10.0 if compact else 18.0
+		_top_left_hud.offset_left = 6.0 if narrow else (10.0 if compact else 20.0)
+		_top_left_hud.offset_top = 8.0 if narrow else (10.0 if compact else 18.0)
 
 	if is_instance_valid(_top_right_hud):
 		_top_right_hud.pivot_offset = Vector2(662.0, 0.0)
 		_top_right_hud.scale = Vector2(scale_f, scale_f)
-		_top_right_hud.offset_right = -10.0 if compact else -18.0
-		_top_right_hud.offset_top = 10.0 if compact else 18.0
+		_top_right_hud.offset_right = -6.0 if narrow else (-10.0 if compact else -18.0)
+		_top_right_hud.offset_top = 8.0 if narrow else (10.0 if compact else 18.0)
+
+	if is_instance_valid(_day1_micro_hint):
+		var hw := minf(225.0, (vp.x - 16.0) * 0.5)
+		_day1_micro_hint.offset_left = -hw
+		_day1_micro_hint.offset_right = hw
+		var top_y := 88.0 if vp.x < 960.0 else 18.0
+		_day1_micro_hint.offset_top = top_y
+		_day1_micro_hint.offset_bottom = top_y + 34.0
 
 	if is_instance_valid(_bottom_scroll_inner):
-		var ml := 48 if compact else 64
+		var ml := 6 if narrow else (48 if compact else 64)
 		_bottom_scroll_inner.add_theme_constant_override("margin_left", ml)
 		_bottom_scroll_inner.add_theme_constant_override("margin_right", ml)
 
 	if is_instance_valid(_bottom_cmd_row):
 		if _bottom_cmd_row is HBoxContainer:
-			(_bottom_cmd_row as HBoxContainer).add_theme_constant_override("separation", 4 if compact else 12)
+			(_bottom_cmd_row as HBoxContainer).add_theme_constant_override("separation", 2 if narrow else (4 if compact else 12))
 		for ch: Node in _bottom_cmd_row.get_children():
 			if ch is _CommandIconTile:
 				var tile := ch as _CommandIconTile
-				tile.left_gap = (8.0 if compact else 18.0) if tile.tile_id == "stroll" else 0.0
-				tile.custom_minimum_size = Vector2((78.0 if compact else 96.0) + tile.left_gap, 94.0)
+				tile.left_gap = (2.0 if narrow else (8.0 if compact else 18.0)) if tile.tile_id == "stroll" else 0.0
+				var tw := 43.0 if narrow else (78.0 if compact else 96.0)
+				tile.custom_minimum_size = Vector2(tw + tile.left_gap, 86.0 if narrow else 94.0)
 
 	if is_instance_valid(_bottom_sub_row):
-		_bottom_sub_row.add_theme_constant_override("separation", 4 if compact else 12)
+		_bottom_sub_row.add_theme_constant_override("separation", 2 if narrow else (4 if compact else 12))
 		for sch: Node in _bottom_sub_row.get_children():
 			if sch is Button:
 				var sb := sch as Button
-				sb.custom_minimum_size.x = (80.0 if sb.name == "SubScrollBackBtn" else 76.0) if compact else (96.0 if sb.name == "SubScrollBackBtn" else 92.0)
+				sb.custom_minimum_size.x = (60.0 if narrow else (80.0 if compact else 96.0)) if sb.name == "SubScrollBackBtn" else (56.0 if narrow else (76.0 if compact else 92.0))
 
 	if is_instance_valid(_popover_panel) and _popover_panel.visible and not open_popover_id.is_empty():
 		_resize_popover_for(open_popover_id, _popover_panel.get_meta("vis_cnt", 4))
@@ -911,6 +955,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 	for dp: Dictionary in StrollEncountersScript.get_dispatch_progress(state_hud, false):
 		if bool(dp.get("completed", false)):
 			done_d += 1
+	var step1_dim := MonthDirector.is_month_mode(_state) and MonthDirector.current_turn(_state) <= 1 and int(_stats().get("sword", 0)) < 2 and int(_stats().get("cultivation", 0)) < 2
 	for q_item: Array in [
 		["五景闲逛", "HudQuickStrollButton", "stroll"],
 		["支线录 %d/8" % done_q, "HudQuickQuestsButton", "journal"],
@@ -922,6 +967,8 @@ func _build_top_right_hud(params: Dictionary) -> void:
 		qb.focus_mode = Control.FOCUS_ALL
 		qb.add_theme_font_size_override("font_size", 12)
 		_apply_bamboo_btn(qb, false)
+		if step1_dim and str(q_item[1]) == "HudQuickStrollButton":
+			qb.modulate.a = 0.72
 		var target_tab := str(q_item[2])
 		qb.pressed.connect(func() -> void: _open_popover(target_tab))
 		_header_top_row.add_child(qb)
@@ -940,6 +987,8 @@ func _build_top_right_hud(params: Dictionary) -> void:
 		btn.focus_mode = Control.FOCUS_ALL
 		btn.add_theme_font_size_override("font_size", 13)
 		_apply_bamboo_btn(btn, str(item[1]) == "Chapter1BuildButton" and avail_pts > 0)
+		if step1_dim and str(item[1]) == "OpenCodexHeaderButton":
+			btn.modulate.a = 0.72
 		var cb_k := str(item[2])
 		btn.pressed.connect(func() -> void: _invoke_cb(cb_k))
 		_header_top_row.add_child(btn)
@@ -2481,7 +2530,11 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 	open_disp.pressed.connect(func() -> void: _open_popover("dispatch"))
 	hdr_j.add_child(open_disp)
 	cbox.add_child(HSeparator.new())
-	cbox.add_child(_lbl("◆ 双城行旅追踪（2D 成都城 · 杭州城）", 15, Color("#245261")))
+	var dc_bonuses := _profile.get("dual_city_bonuses", []) as Array
+	var dc_title := "◆ 双城行旅追踪（2D 成都城 · 杭州城）"
+	if not dc_bonuses.is_empty():
+		dc_title += " ｜ 实战加成：" + " / ".join(dc_bonuses)
+	cbox.add_child(_lbl(dc_title, 15, Color("#245261"), true))
 	var city_box := VBoxContainer.new()
 	city_box.name = "DualCityQuestBox"
 	city_box.add_theme_constant_override("separation", 5)
