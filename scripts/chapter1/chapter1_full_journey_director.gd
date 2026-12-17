@@ -8,6 +8,7 @@ class_name Chapter1FullJourneyDirector
 const BuildSystem := preload("res://scripts/chapter1/chapter1_build_system.gd")
 const WestLakeTenViews := preload("res://scripts/chapter1/westlake_ten_views_director.gd")
 const ChengduBashuViews := preload("res://scripts/chapter1/chengdu_bashu_views_director.gd")
+const RomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
 
 const CHAPTERS: Array[Dictionary] = [
 	{"id": "ch1_init", "num": "一", "title": "蜀山拜师", "short": "山门入道 · 师父授剑"},
@@ -62,25 +63,80 @@ const STORY_SCENES: Dictionary = {
 		],
 		"choices": [
 			{
-				"label": "立志专攻沉劲重剑，一剑破万阵（剑术 +3 · 钱文 +60 · 命格「拳掌名师」）",
+				"label": "蜀道镖局出身 · 硬挡立誓「护人」，专攻沉劲重剑（剑术 +3 · 钱文 +60 · 命格「拳掌名师」）",
 				"talent": "talent_boji",
 				"stats": {"sword": 3, "silver": 60, "mood": 12},
-				"flags": {"journey_initiated": true, "mentor_lesson_heard": true},
-				"finish_msg": "拜入蜀山门墙！习得「拳掌名师」，剑术 +3、钱文 +60、回春草露 +1。",
+				"flags": {
+					"journey_initiated": true,
+					"mentor_lesson_heard": true,
+					"rm_active": true,
+					"rm_origin_escort": true,
+					"rm_origin_scribe": false,
+					"rm_origin_herb": false,
+					"rm_break_evade": false,
+					"rm_break_wit": false,
+					"rm_oath_hypocrisy": false,
+					"rm_oath_middle": false,
+					"rm_oath_force": false,
+				},
+				"finish_msg": "拜入蜀山门墙！习得「拳掌名师」（随身旧物：粗布缠手护腕），剑术 +3、钱文 +60、回春草露 +1。",
 			},
 			{
-				"label": "愿守同门护阵情义，稳步护周全（修为 +3 · 全同门情义 +10 · 命格「侠义热心」）",
+				"label": "山脚茶坊出身 · 硬挡立誓「护人」，愿守同门护阵情义（修为 +3 · 同门情义 +10 · 命格「侠义热心」）",
 				"talent": "talent_jixia",
 				"stats": {"cultivation": 3, "affinity_tinglan": 10, "affinity_xiaotang": 10, "affinity_yunzhou": 10, "silver": 60, "mood": 12},
-				"flags": {"journey_initiated": true, "mentor_lesson_heard": true},
-				"finish_msg": "拜入蜀山门墙！习得「侠义热心」，修为 +3、同门情义 +10、钱文 +60。",
+				"flags": {
+					"journey_initiated": true,
+					"mentor_lesson_heard": true,
+					"rm_active": true,
+					"rm_origin_escort": false,
+					"rm_origin_scribe": false,
+					"rm_origin_herb": false,
+					"rm_break_evade": false,
+					"rm_break_wit": false,
+					"rm_oath_hypocrisy": false,
+					"rm_oath_middle": false,
+					"rm_oath_force": false,
+				},
+				"finish_msg": "拜入蜀山门墙！习得「侠义热心」（随身旧物：旧粗瓷茶盏），修为 +3、同门情义 +10、钱文 +60。",
 			},
 			{
-				"label": "愿游九州博学通脉，遍览天下剑谱（感悟 +3 · 钱文 +100 · 命格「武学通才」）",
+				"label": "寒窗抄书出身 · 巧解立誓「破伪」，愿游九州博学通脉（感悟 +3 · 钱文 +100 · 命格「武学通才」）",
 				"talent": "talent_wuxue",
 				"stats": {"understanding": 3, "silver": 100, "mood": 12},
-				"flags": {"journey_initiated": true, "mentor_lesson_heard": true},
-				"finish_msg": "拜入蜀山门墙！习得「武学通才」，感悟 +3、钱文 +100、回春草露 +1。",
+				"flags": {
+					"journey_initiated": true,
+					"mentor_lesson_heard": true,
+					"rm_active": true,
+					"rm_origin_escort": false,
+					"rm_origin_scribe": true,
+					"rm_origin_herb": false,
+					"rm_break_evade": false,
+					"rm_break_wit": true,
+					"rm_oath_hypocrisy": true,
+					"rm_oath_middle": false,
+					"rm_oath_force": false,
+				},
+				"finish_msg": "拜入蜀山门墙！习得「武学通才」（随身旧物：半卷残墨册），感悟 +3、钱文 +100、回春草露 +1。",
+			},
+			{
+				"label": "川西采药客出身 · 巧身立誓「争强」，只信手快胜弱（剑术 +2 · 修为 +1 · 蒙尘 +10 · 命格「身轻如燕」）",
+				"talent": "talent_qinggong",
+				"stats": {"sword": 2, "cultivation": 1, "silver": 60, "mood": 12},
+				"flags": {
+					"journey_initiated": true,
+					"mentor_lesson_heard": true,
+					"rm_active": true,
+					"rm_origin_escort": false,
+					"rm_origin_scribe": false,
+					"rm_origin_herb": true,
+					"rm_break_evade": true,
+					"rm_break_wit": false,
+					"rm_oath_hypocrisy": false,
+					"rm_oath_middle": false,
+					"rm_oath_force": true,
+				},
+				"finish_msg": "拜入蜀山门墙！习得「身轻如燕」（随身旧物：麻绳轻履 · 蒙尘 +10），剑术 +2、修为 +1、钱文 +60。",
 			},
 		],
 	},
@@ -108,10 +164,20 @@ const STORY_SCENES: Dictionary = {
 				"text": "叶知闲望向山顶古坛：「问天剑灵护体剑罡厚重，记得善用「破绽」重招与坛边剑石破阵！按 [K] 整备妥当后便登坛吧。」",
 			},
 		],
-		"finish_label": "继续整备 · 准备登问天剑坛 ▶",
-		"finish_stats": {"understanding": 1, "silver": 60, "mood": 10},
-		"finish_flags": {},
-		"finish_msg": "松院试锋传闻传遍山门！感悟 +1 · 钱文 +60，问天剑坛试炼已开。",
+		"choices": [
+			{
+				"label": "问明听岚慢半寸真相、不催她改快（听岚情义 +6 · 感悟 +1 · 钱文 +60）",
+				"stats": {"affinity_tinglan": 6, "understanding": 1, "silver": 60, "mood": 10},
+				"flags": {"rm_active": true, "rm_l2_a": false},
+				"finish_msg": "问明「慢半寸」缘由，与听岚更增信任；感悟 +1 · 钱文 +60，问天剑坛试炼已开。",
+			},
+			{
+				"label": "顺手递药却未多问、只催她加紧练势（剑术 +1 · 感悟 +1 · 钱文 +60）",
+				"stats": {"sword": 1, "understanding": 1, "silver": 60, "mood": 10},
+				"flags": {"rm_active": true, "rm_l2_a": true},
+				"finish_msg": "松院试锋传闻传遍山门！剑术 +1 · 感悟 +1 · 钱文 +60，问天剑坛试炼已开。",
+			},
+		],
 	},
 	"story_depart_shushan": {
 		"chapter": "第三章 · 问天出山",
@@ -333,7 +399,20 @@ const STORY_SCENES: Dictionary = {
 				"text": "江砚秋按剑缓步登桥：「既赴锦官比武台，便请前辈与神射手指教——渡口之疑与台上一战，晚辈一并接着！」",
 			},
 		],
-		"finish_label": "★ 拔剑登台 · 迎战陆沉舟 ▶",
+		"choices": [
+			{
+				"label": "★ 放行药船、替祝红缨担下偏仓夜查，再战陆沉舟（红缨情义 +8 · 心情 +6） ▶",
+				"stats": {"affinity_hongying": 8, "mood": 6},
+				"flags": {"rm_active": true, "rm_h4_seal": false},
+				"finish_msg": "放行药船并接过偏仓夜账，随即拔剑迎战陆沉舟！",
+			},
+			{
+				"label": "冷心落锁、强封万里桥码头再登比武台（剑术 +2 · 蒙尘 +25 · 红缨裂痕）",
+				"stats": {"sword": 2},
+				"flags": {"rm_active": true, "rm_h4_seal": true},
+				"finish_msg": "强封万里桥码头（蒙尘 +25），带冷锋登上锦官比武台！",
+			},
+		],
 	},
 	"story_ch2_chengdu_post": {
 		"chapter": "第四章 · 锦官胜出",
@@ -374,7 +453,20 @@ const STORY_SCENES: Dictionary = {
 				"text": "接过刀谱与赏格钱文收入行囊，万里桥夜灯映照水面——下一站，东行临安杭州西湖！",
 			},
 		],
-		"finish_label": "收剑记名 · 返回江湖舆图 ▶",
+		"choices": [
+			{
+				"label": "留醉仙居喝汤对账，并回听岚一封私信报平安（红缨 +6 · 听岚 +6） ▶",
+				"stats": {"affinity_hongying": 6, "affinity_tinglan": 6},
+				"flags": {"rm_active": true, "rm_h2_b": false, "rm_l4_official": false},
+				"finish_msg": "饮完暖汤又寄出私信，收剑记名返回江湖舆图！",
+			},
+			{
+				"label": "抱拳辞行早赴东路，仅按公文例式回函蜀山（感悟 +1）",
+				"stats": {"understanding": 1},
+				"flags": {"rm_active": true, "rm_h2_b": true, "rm_l4_official": true},
+				"finish_msg": "只复公文即刻启程，返回江湖舆图。",
+			},
+		],
 	},
 	"story_ch2_hangzhou_pre": {
 		"chapter": "第五章 · 临安听剑楼",
@@ -424,7 +516,20 @@ const STORY_SCENES: Dictionary = {
 				"text": "江砚秋目视白石桥栏与荷风石格，稳稳踏前一步：「借湖风试我蜀山剑意，请楼主先行出招！」",
 			},
 		],
-		"finish_label": "★ 执剑过桥 · 赴十招之约 ▶",
+		"choices": [
+			{
+				"label": "★ 退半步问楚汐十招够不够，并回红缨私信补齐干姜单（楚汐 +8 · 红缨 +6） ▶",
+				"stats": {"affinity_chuxi": 8, "affinity_hongying": 6},
+				"flags": {"rm_active": true, "rm_c2_a": false, "rm_h5_official": false},
+				"finish_msg": "既护楚汐分寸又答红缨私信，执剑过桥赴十招之约！",
+			},
+			{
+				"label": "强撑代楚汐出头，对红缨仅复一纸公文（剑术 +1）",
+				"stats": {"sword": 1},
+				"flags": {"rm_active": true, "rm_c2_a": true, "rm_h5_official": true},
+				"finish_msg": "孤身抢步过桥赴十招之约！",
+			},
+		],
 	},
 	"story_ch2_hangzhou_post": {
 		"chapter": "第五章 · 临安捷报",
@@ -465,7 +570,20 @@ const STORY_SCENES: Dictionary = {
 				"text": "川蜀与江南两关已破，古剑归茶在鞘中清鸣——前方便是终战之地，苍玄古剑坛！",
 			},
 		],
-		"finish_label": "收扇辞别 · 返回江湖舆图 ▶",
+		"choices": [
+			{
+				"label": "遮去街坊活人门牌、宁舍两箱旧契保住无辜（楚汐 +8 · 心情 +6） ▶",
+				"stats": {"affinity_chuxi": 8, "mood": 6},
+				"flags": {"rm_active": true, "rm_c4_post": false},
+				"finish_msg": "护住长街无辜街坊，抄完真名副本辞别临安！",
+			},
+			{
+				"label": "原页直贴长街逼出幕后主使（感悟 +2 · 蒙尘 +25 · 楚汐贴址裂痕）",
+				"stats": {"understanding": 2},
+				"flags": {"rm_active": true, "rm_c4_post": true},
+				"finish_msg": "原页直贴长街（蒙尘 +25 · 楚汐疏离退五步），返回江湖舆图。",
+			},
+		],
 	},
 	"story_ch2_altar_pre": {
 		"chapter": "第六章 · 苍玄终战",
@@ -507,7 +625,20 @@ const STORY_SCENES: Dictionary = {
 				"text": "江砚秋横剑守定中线：「同行诸位护好阵脚，先破护体剑罡，今日必让蜀山之名名动江南！」",
 			},
 		],
-		"finish_label": "★ 剑石破罡 · 决战苍玄坛 ▶",
+		"choices": [
+			{
+				"label": "★ 向楚汐明言心中恶念、不独饮石坛寒煞（楚汐 +8 · 心情 +6） ▶",
+				"stats": {"affinity_chuxi": 8, "mood": 6},
+				"flags": {"rm_active": true, "rm_c5_swallow": false},
+				"finish_msg": "两人分担古坛真相，齐步共破苍玄剑罡！",
+			},
+			{
+				"label": "独自饮下古坛寒煞独担恶名（修为 +2 · 蒙尘 +30 · 楚汐饮煞裂痕）",
+				"stats": {"cultivation": 2},
+				"flags": {"rm_active": true, "rm_c5_swallow": true},
+				"finish_msg": "独饮石坛寒煞（蒙尘 +30），提剑直破苍玄古坛！",
+			},
+		],
 	},
 	"story_ch2_altar_post": {
 		"chapter": "第六章 · 剑道大成",
@@ -548,7 +679,20 @@ const STORY_SCENES: Dictionary = {
 				"text": "收剑回望万里云海——三关已过、名招全成，这一页少年出蜀江湖已圆满定格！",
 			},
 		],
-		"finish_label": "证道出蜀 · 返回江湖舆图 ▶",
+		"choices": [
+			{
+				"label": "退后半步让听岚亲手拆阅师父自陈（听岚 +8 · 心情 +6） ▶",
+				"stats": {"affinity_tinglan": 8, "mood": 6},
+				"flags": {"rm_active": true, "rm_l5_a": false},
+				"finish_msg": "先退半步尊重听岚本心，三关已过，前往天衡绝顶！",
+			},
+			{
+				"label": "抢先取信欲替她一肩担过蜀山旧账（剑术 +1 · 听岚裂痕未愈）",
+				"stats": {"sword": 1},
+				"flags": {"rm_active": true, "rm_l5_a": true},
+				"finish_msg": "先手抢信惹听岚冷眼退步（可在第七章正线补救），返回江湖舆图。",
+			},
+		],
 	},
 	"story_bond_tinglan_oath": {
 		"chapter": "同门情义 · 霜剑同心",
@@ -1382,7 +1526,7 @@ const STORY_SCENES: Dictionary = {
 			{
 				"label": "以「护人心意」回应：人间满是裂痕，剑正为替身后者挡风雨（战前气血 +6 · 减伤 +1 · 全员情义 +10）",
 				"stats": {"mood": 15, "affinity_chuxi": 10, "affinity_hongying": 10, "affinity_tinglan": 10},
-				"flags": {"jianxin_choice_shield": true, "sword_heart_stance": "protect_folk", "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
+				"flags": {"jianxin_choice_shield": true, "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
 				"react_beats": [
 					{
 						"speaker": "林楚汐 · 祝红缨",
@@ -1407,7 +1551,7 @@ const STORY_SCENES: Dictionary = {
 			{
 				"label": "以「破伪担当」回应：既敢背负血债，何必以绝世死局躲避活着担责（战前攻击 +2 · 剑术 +2）",
 				"stats": {"sword": 2, "mood": 15},
-				"flags": {"jianxin_choice_blade": true, "sword_heart_stance": "break_hypocrisy", "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
+				"flags": {"jianxin_choice_blade": true, "rm_oath_hypocrisy": true, "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
 				"react_beats": [
 					{
 						"speaker": "莫笑生（残戏客）",
@@ -1432,7 +1576,7 @@ const STORY_SCENES: Dictionary = {
 			{
 				"label": "以「并济中道」回应：绝不取无序乱世，亦不取无骨死水（攻击 +1 · 初真气 +20 · 理解 +2）",
 				"stats": {"understanding": 2, "cultivation": 2, "mood": 15},
-				"flags": {"jianxin_choice_balance": true, "sword_heart_stance": "middle_way", "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
+				"flags": {"jianxin_choice_balance": true, "rm_oath_middle": true, "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
 				"react_beats": [
 					{
 						"speaker": "萧止戈",
@@ -2706,6 +2850,83 @@ const STORY_SCENES: Dictionary = {
 		],
 		"finish_label": "★ 收束 · 收录《无锋守北碑》 ▶",
 	},
+	"story_ch7_three_heroines_eve": {
+		"chapter": "第七章前夜 · 群芳雪夜三约",
+		"title": "群芳 · 雪夜三约（天衡山脚客栈偏室）",
+		"backdrop": "res://assets/art/battle_plates/plate_tianheng_summit.webp",
+		"cg_path": "res://assets/art/ending_cgs/cg_story_villains_showdown.webp",
+		"allow_skip": true,
+		"beats": [
+			{
+				"kind": "narration",
+				"speaker": "旁白（风雪偏室）",
+				"npc_id": "tinglan",
+				"hero_expr": "thoughtful",
+				"npc_expr": "serious",
+				"npc_emote": "none",
+				"text": "天衡山脚客栈偏室，火盆劈爆作响。江砚秋此时正留于院外整备行囊，并不在场；屋内油灯下，沈听岚、祝红缨与林楚汐三人首次齐坐定计。",
+			},
+			{
+				"speaker": "沈听岚",
+				"npc_id": "tinglan",
+				"hero_expr": "serious",
+				"npc_expr": "determined",
+				"npc_emote": "qi",
+				"text": "「上台之后，若仍按旧例等名门先开口，莫笑生只会借着这层假体面反咬一口。」听岚先将抄正的师父自陈帖推到桌心，「第一手，便由我先念出这封自陈，先拆掉名门遮挡。」",
+			},
+			{
+				"speaker": "林楚汐",
+				"npc_id": "chuxi",
+				"hero_expr": "serious",
+				"npc_expr": "determined",
+				"npc_emote": "sparkle",
+				"text": "「第二手，名册与证词不能再交到旁人手里。」楚汐摊开那叠写着天心遗孤真名的证词副本，「即便暗账被撕或被毁，这份亲笔名录足以当场抢回作证的主动。」",
+			},
+			{
+				"speaker": "祝红缨",
+				"npc_id": "hongying",
+				"hero_expr": "serious",
+				"npc_expr": "determined",
+				"npc_emote": "qi",
+				"fx": "sword_draw",
+				"text": "「第三手最简明——」红缨一声清响将赤卫玄铁令拍上桌沿，又低声把先父遗言托付清楚：「明日登台我先钉令逼萧止戈解封商栈与工匠铁器；若他不肯收手，赤卫三十二间商栈便从今夜起停调北军军草！」",
+			},
+			{
+				"speaker": "沈听岚 · 祝红缨 · 林楚汐",
+				"npc_id": "chuxi",
+				"hero_expr": "determined",
+				"npc_expr": "happy",
+				"npc_emote": "sparkle",
+				"text": "「私怨归私怨，山河大局无门槛。」三盏热茶碰响半声，雪夜之外马鸣隐隐传来，天衡绝顶已在眼前。",
+			},
+		],
+		"finish_flags": {"rm_three_eve_done": true},
+		"finish_msg": "【群芳·雪夜三约】三计已定，主线同盟稳固，准备共赴天衡绝顶！",
+		"finish_label": "★ 三计已定 · 共赴天衡绝顶 ▶",
+	},
+	"story_ch7_post_resolution": {
+		"chapter": "第七章终局 · 绝顶心境选定",
+		"title": "雪停云散 · 前路与前过",
+		"backdrop": "res://assets/art/battle_plates/plate_tianheng_summit.webp",
+		"allow_skip": false,
+		"beats": [
+			{
+				"speaker": "江砚秋",
+				"npc_id": "tinglan",
+				"hero_expr": "thoughtful",
+				"npc_expr": "serious",
+				"npc_emote": "none",
+				"text": "天衡双煞剑势已止，雪阶风止。可这一路走来所落下的心尘与旧伤，此刻就横在众人眼前。",
+			},
+		],
+		"choices": [
+			{
+				"label": "★ 守正前行 · 前往【承诺场·绝顶雪阶下】 ▶",
+				"flags": {"rm_active": true, "rm_dark_iron": false, "rm_dark_opera": false},
+				"finish_msg": "心归正道，踏向绝顶雪阶【承诺场】！",
+			},
+		],
+	},
 }
 
 
@@ -2719,6 +2940,13 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 		return d
 	if scene_id == "story_ch3_north_pass_pre":
 		var stance := str(flags.get("sword_heart_stance", ""))
+		if stance.is_empty():
+			if bool(flags.get("jianxin_choice_blade", false)) or bool(flags.get("rm_oath_hypocrisy", false)):
+				stance = "break_hypocrisy"
+			elif bool(flags.get("jianxin_choice_balance", false)) or bool(flags.get("rm_oath_middle", false)):
+				stance = "middle_way"
+			elif bool(flags.get("jianxin_choice_shield", false)):
+				stance = "protect_folk"
 		var beats: Array = (d.get("beats", []) as Array).duplicate(true)
 		var echo_line := ""
 		if stance == "protect_folk":
@@ -2732,6 +2960,102 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 			last_b["text"] = echo_line
 			beats[beats.size() - 1] = last_b
 			d["beats"] = beats
+	elif scene_id == "story_ch7_three_heroines_eve":
+		var rs_eve: RefCounted = RomanceStateCls.from_flags(flags)
+		var ev_eve: Dictionary = rs_eve.call("evaluate") as Dictionary
+		var hpre: Dictionary = ev_eve.get("harm_pre", {}) as Dictionary
+		var cool_notes: Array[String] = []
+		if str(hpre.get("H", "none")) == "unhealed":
+			cool_notes.append("红缨冷声补了一句：「成都封埠这笔账单我只当军机公事记着，明日破关之后别来讨热脸。」")
+		if str(hpre.get("C", "none")) == "unhealed":
+			cool_notes.append("楚汐合拢书卷退坐灯影后：「长街与古坛旧事此刻不提；只论名册与证人，按公礼办便是。」")
+		if str(hpre.get("L", "none")) == "unhealed":
+			cool_notes.append("听岚收指压住自陈纸角，语气微冷：「自陈我自己会上前念完，不劳旁人抢在半途代为拆封。」")
+		if not cool_notes.is_empty():
+			var b_eve: Array = (d.get("beats", []) as Array).duplicate(true)
+			b_eve.append({
+				"speaker": "偏室余响（未愈裂痕 · 公私分明）",
+				"npc_id": "tinglan",
+				"hero_expr": "serious",
+				"npc_expr": "serious",
+				"npc_emote": "drop",
+				"text": "\n".join(cool_notes),
+			})
+			d["beats"] = b_eve
+	elif scene_id == "story_ch7_post_resolution":
+		var rs_res: RefCounted = RomanceStateCls.from_flags(flags)
+		var ev_res: Dictionary = rs_res.call("evaluate") as Dictionary
+		var sh := int(ev_res.get("shadow_heart", 0))
+		var hpre_r: Dictionary = ev_res.get("harm_pre", {}) as Dictionary
+		var c_cause := str(ev_res.get("c_harm_cause", "none"))
+		var has_fixable_harm := (
+			str(hpre_r.get("L", "none")) == "unhealed"
+			or str(hpre_r.get("H", "none")) == "unhealed"
+			or (str(hpre_r.get("C", "none")) == "unhealed" and c_cause != "both")
+		)
+		var beats_r: Array = (d.get("beats", []) as Array).duplicate(true)
+		var summary_txt := "当前蒙尘：%d（暗线解锁门坎：60）。" % sh
+		if has_fixable_harm:
+			summary_txt += " 尚有前过裂痕可于此刻公开补救。"
+		elif c_cause == "both":
+			summary_txt += " 林楚汐贴址与饮煞双错并生，已成不可挽回之伤。"
+		beats_r[0] = {
+			"speaker": "江砚秋（天衡绝顶）",
+			"npc_id": "tinglan",
+			"hero_expr": "thoughtful",
+			"npc_expr": "serious",
+			"npc_emote": "none",
+			"text": summary_txt,
+		}
+		d["beats"] = beats_r
+		var ch_list: Array = []
+		if has_fixable_harm:
+			var patch_flags := {
+				"rm_active": true,
+				"rm_dark_iron": false,
+				"rm_dark_opera": false,
+				"rm_patch_l": str(hpre_r.get("L", "none")) == "unhealed",
+				"rm_patch_h": str(hpre_r.get("H", "none")) == "unhealed",
+				"rm_patch_c": str(hpre_r.get("C", "none")) == "unhealed" and c_cause != "both",
+				"rm_patch_c_confess": c_cause == "miasma",
+			}
+			ch_list.append({
+				"label": "★ 守正回头并当众补救前过（带疤重圆 · 入【承诺场】） ▶",
+				"flags": patch_flags,
+				"finish_msg": "当众扛下旧债并弥补可救裂痕，踏雪走向【承诺场】！",
+			})
+		ch_list.append({
+			"label": ("悬崖勒马 · 守正拆锁还锤（%s入【承诺场】）" % ("保留原伤 · " if has_fixable_harm else "")) if sh >= 60 else "踏正道前往【承诺场·绝顶雪阶下】",
+			"flags": {"rm_active": true, "rm_dark_iron": false, "rm_dark_opera": false},
+			"finish_msg": "稳住剑心正道，前往【承诺场·绝顶雪阶下】！",
+		})
+		if sh >= 60:
+			ch_list.append({
+				"label": "【岔路甲 · 抢令】挑落天衡令强征军草（进黑甲单卷 · 不进承诺场）",
+				"flags": {"rm_active": true, "rm_dark_iron": true, "rm_dark_opera": false, "rm_ch7_committed": true},
+				"finish_msg": "走入【岔路甲 · 孤锋镇世】单卷线！",
+			})
+			ch_list.append({
+				"label": "【岔路二 · 接面】戴上第二张笑面抖出原卷（进黑二单卷 · 不进承诺场）",
+				"flags": {"rm_active": true, "rm_dark_iron": false, "rm_dark_opera": true, "rm_ch7_committed": true},
+				"finish_msg": "走入【岔路二 · 双面火戏】单卷线！",
+			})
+		d["choices"] = ch_list
+	elif scene_id == "story_ch2_altar_post" and RomanceStateCls.has_explicit_romance_state({"flags": flags}):
+		var rs_l5: RefCounted = RomanceStateCls.from_flags(flags)
+		var ev_l5: Dictionary = rs_l5.call("evaluate") as Dictionary
+		var l5_q := str(ev_l5.get("l5_text", ""))
+		if not l5_q.is_empty():
+			var beats_l5: Array = (d.get("beats", []) as Array).duplicate(true)
+			beats_l5.append({
+				"speaker": "沈听岚（古坛火堆旁追问）",
+				"npc_id": "tinglan",
+				"hero_expr": "serious",
+				"npc_expr": "serious",
+				"npc_emote": "drop",
+				"text": l5_q,
+			})
+			d["beats"] = beats_l5
 	return d
 
 
@@ -2911,10 +3235,10 @@ static func compute_status(state: Dictionary) -> Dictionary:
 
 
 static func apply_story_choice(scene_id: String, choice_idx: int, state: Dictionary) -> Dictionary:
-	var def := get_story_scene(scene_id)
+	var flags: Dictionary = state.get("flags", {}) as Dictionary
+	var def := get_story_scene(scene_id, flags)
 	if def.is_empty():
 		return {"ok": false, "message": "未找到剧情章节。"}
-	var flags: Dictionary = state.get("flags", {}) as Dictionary
 	var choices: Array = def.get("choices", []) as Array
 	var msg := ""
 	if not choices.is_empty():
@@ -2924,21 +3248,35 @@ static func apply_story_choice(scene_id: String, choice_idx: int, state: Diction
 		if not tal.is_empty():
 			BuildSystem.select_talent(flags, tal)
 		var st_gains: Dictionary = ch.get("stats", {}) as Dictionary
-		for sk: Variant in st_gains.keys():
-			BuildSystem.add_stat(state, str(sk), int(st_gains[sk]), state.is_empty())
+		_apply_story_stat_gains(state, st_gains)
 		var f_sets: Dictionary = ch.get("flags", {}) as Dictionary
 		for fk: Variant in f_sets.keys():
-			flags[str(fk)] = f_sets[fk]
+			var k_str := str(fk)
+			if k_str == "sword_heart_stance":
+				continue
+			flags[k_str] = f_sets[fk]
 		msg = str(ch.get("finish_msg", "已立定志向！"))
 	else:
 		var st_g2: Dictionary = def.get("finish_stats", {}) as Dictionary
-		for sk2: Variant in st_g2.keys():
-			BuildSystem.add_stat(state, str(sk2), int(st_g2[sk2]), state.is_empty())
+		_apply_story_stat_gains(state, st_g2)
 		var f_s2: Dictionary = def.get("finish_flags", {}) as Dictionary
 		for fk2: Variant in f_s2.keys():
-			flags[str(fk2)] = f_s2[fk2]
+			var k2_str := str(fk2)
+			if k2_str == "sword_heart_stance":
+				continue
+			flags[k2_str] = f_s2[fk2]
 		msg = str(def.get("finish_msg", "剧情推进完成！"))
 	return {"ok": true, "message": msg}
+
+
+static func _apply_story_stat_gains(state: Dictionary, st_gains: Dictionary) -> void:
+	var has_session_stats: bool = not state.is_empty() and (state.get("stats") is Dictionary) and (state["stats"] as Dictionary).has("energy")
+	var st_dict: Dictionary = state.get("stats", {}) as Dictionary
+	for sk: Variant in st_gains.keys():
+		var k_s := str(sk)
+		if has_session_stats and (k_s == "affinity_hongying" or k_s == "affinity_chuxi") and not st_dict.has(k_s):
+			continue
+		BuildSystem.add_stat(state, k_s, int(st_gains[sk]), state.is_empty())
 
 
 static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_story: Callable, on_action: Callable) -> PanelContainer:

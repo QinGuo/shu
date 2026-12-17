@@ -7,11 +7,13 @@ class_name XiakeEndingGallery
 
 signal closed
 signal ensemble_replay_requested(scene_id: String)
+signal promise_camp_preview_requested()
 
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
 const BuildSystem := preload("res://scripts/chapter1/chapter1_build_system.gd")
 const Ch2Dir := preload("res://scripts/chapter1/chapter2_director.gd")
 const Ch3Dir := preload("res://scripts/chapter1/chapter3_assembly_director.gd")
+const RomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
 
 const ENSEMBLE_SEALS: Array[Dictionary] = [
 	{"id": "three_blades", "seal": "松崖释剑", "scene_id": "story_ensemble_three_blades_night"},
@@ -22,6 +24,7 @@ const ENSEMBLE_SEALS: Array[Dictionary] = [
 ]
 
 const CLOSURE_EPILOGUES: Array[Dictionary] = [
+	{"id": "ch7_three_eve", "label": "群芳雪夜三约", "scene_id": "story_ch7_three_heroines_eve"},
 	{"id": "pre_tianheng_eve", "label": "天衡灯前拭剑", "scene_id": "story_pre_tianheng_eve"},
 	{"id": "chuxi_umbrella", "label": "共执青荷伞", "scene_id": "story_epilogue_chuxi_umbrella"},
 	{"id": "hongying_redguard", "label": "赤卫归乡簿", "scene_id": "story_epilogue_hongying_redguard"},
@@ -256,6 +259,38 @@ const ENDING_DEFS: Array[Dictionary] = [
 		"epilogue": "从万里桥头火舟夜战到西湖三潭明月镜阵，蜀山剑心不再独悬山顶，而是映进了人间万里烟火。",
 	},
 	{
+		"id": "ending_confidants_hearth",
+		"title": "红颜知己 · 听雨围炉",
+		"seal": "知己",
+		"req_desc": "第七章正线【承诺场】收回随身旧物、不立专约，诸位红颜皆为生平知己",
+		"poem": "「三人围炉喝滚茶，各自长剑赴山河。」",
+		"epilogue": "雪阶钟响后收回青石旧物，听岚掌蜀山、红缨守商栈、楚汐立义塾；十年后重逢听雨廊，仍是笑饮热茶的生死同道。",
+	},
+	{
+		"id": "ending_parted_solitude",
+		"title": "红颜散场 · 未尽独行",
+		"seal": "独行",
+		"req_desc": "前尘尚留未愈伤害或双错锁死，于第七章绝顶保持礼敬而别、独行远道",
+		"poem": "「十步之外抱拳礼，雪满青衫独自归。」",
+		"epilogue": "未补全的裂痕从不强作圆全，各自退居山河一角守住本分；江砚秋收好木剑独赴川西与北关余事。",
+	},
+	{
+		"id": "ending_dark_iron_tyrant",
+		"title": "孤锋镇世 · 剑冷山河",
+		"seal": "黑甲",
+		"req_desc": "蒙尘满 60 后于天衡绝顶选【岔路甲 · 抢令】（单卷锁死正线画卷）",
+		"poem": "「北边无声天衡寒，茶坊独坐旧剑冷。」",
+		"epilogue": "以铁令统合江湖却失尽旧友温度；青石镇窗边新令亲手写就，茶水渐冷而满堂失声。",
+	},
+	{
+		"id": "ending_dark_crimson_opera",
+		"title": "双面火戏 · 无主江湖",
+		"seal": "黑二",
+		"req_desc": "蒙尘满 60 后于天衡绝顶选【岔路二 · 接面】（单卷锁死正线画卷）",
+		"poem": "「雪夜破檐演白瓷，半坛烧酒未曾接。」",
+		"epilogue": "以碎面拆尽假规矩却陷无序夜雪；莫笑生对饮大笑，野台孩童学着指认台下人。",
+	},
+	{
 		"id": "ending_depart_shu",
 		"title": "青衫出蜀 · 初入江湖",
 		"seal": "出蜀",
@@ -313,9 +348,9 @@ var _cg_main_tween: Tween
 ## Maps every ending id in ENDING_DEFS to one of the four Song-watercolor ending CG scenes.
 static func cg_path_for(ending_id: String) -> String:
 	match ending_id:
-		"ending_north_pass_guardians":
+		"ending_north_pass_guardians", "ending_confidants_hearth", "ending_parted_solitude":
 			return CG_NORTH_PASS_SNOW
-		"ending_tianheng_mirror":
+		"ending_tianheng_mirror", "ending_dark_iron_tyrant", "ending_dark_crimson_opera":
 			return CG_VILLAINS_SHOWDOWN
 		"ending_chuxi_umbrella":
 			return CG_CHUXI_QINGLAN
@@ -406,8 +441,54 @@ static func evaluate_endings(state: Dictionary, free_practice: bool) -> Dictiona
 		"ending_hongying_blade": bool(flags.get("heroine_hongying_4_done", false)) or aff_h >= 70 or cd_main >= 3,
 		"ending_north_pass_guardians": bool(flags.get("ch3_north_pass_won", false)),
 		"ending_dual_city_chronicle": (cd_main >= 3 and hz_main >= 3) or (cd_views + hz_views >= 8),
+		"ending_confidants_hearth": false,
+		"ending_parted_solitude": false,
+		"ending_dark_iron_tyrant": false,
+		"ending_dark_crimson_opera": false,
 		"ending_depart_shu": true,
 	}
+
+	var rm_overrides := {}
+	var force_primary_id := ""
+	if RomanceStateCls.has_explicit_romance_state(state):
+		var rs: RefCounted = (
+			RomanceStateCls.from_dict(state["romance"] as Dictionary)
+			if state.get("romance") is Dictionary
+			else RomanceStateCls.from_flags(flags)
+		)
+		var rev: Dictionary = rs.call("evaluate") as Dictionary
+		var eff_route := str(rev.get("effective_route", "righteous"))
+		var p_target := str(rev.get("promise_target", "none"))
+		var ch7_done := bool(rev.get("ch7_committed", false)) or p_target != "none" or state.has("romance")
+		var rev_end: Dictionary = rev.get("ending", {}) as Dictionary
+		var rev_end_id := str(rev_end.get("id", ""))
+		if eff_route == "iron" or eff_route == "opera":
+			for bid: Variant in (rev_end.get("blocked_ids", []) as Array):
+				unlocked_map[str(bid)] = false
+				rm_overrides[str(bid)] = {"req_desc": "已进入暗线单卷结局，本正线画卷闭锁"}
+			unlocked_map[rev_end_id] = true
+			rm_overrides[rev_end_id] = {
+				"title": str(rev_end.get("short_title", rev_end.get("title", ""))),
+				"epilogue": "%s\n%s\n%s" % [str(rev_end.get("body", "")), str(rev_end.get("others", "")), str(rev_end.get("blocked", ""))],
+			}
+			force_primary_id = rev_end_id
+		elif ch7_done:
+			unlocked_map["ending_tinglan_bond"] = p_target == "L"
+			unlocked_map["ending_hongying_blade"] = p_target == "H"
+			unlocked_map["ending_chuxi_umbrella"] = p_target == "C"
+			unlocked_map["ending_confidants_hearth"] = rev_end_id == "ending_confidants_hearth"
+			unlocked_map["ending_parted_solitude"] = rev_end_id == "ending_parted_solitude"
+			if rev_end_id != "" and unlocked_map.has(rev_end_id):
+				rm_overrides[rev_end_id] = {
+					"title": str(rev_end.get("short_title", rev_end.get("title", ""))),
+					"epilogue": "%s\n%s\n%s" % [str(rev_end.get("body", "")), str(rev_end.get("others", "")), str(rev_end.get("blocked", ""))],
+				}
+				if p_target != "none":
+					force_primary_id = rev_end_id
+			for bid2: Variant in (rev_end.get("blocked_ids", []) as Array):
+				var b_str := str(bid2)
+				unlocked_map[b_str] = false
+				rm_overrides[b_str] = {"req_desc": "与已定之约不并立（一轮仅可专心许约一人或独行）"}
 
 	var rows: Array[Dictionary] = []
 	var primary: Dictionary = {}
@@ -415,12 +496,16 @@ static func evaluate_endings(state: Dictionary, free_practice: bool) -> Dictiona
 	for d: Dictionary in ENDING_DEFS:
 		var eid := str(d["id"])
 		var on := bool(unlocked_map.get(eid, false))
+		var copy := d.duplicate(true)
+		if rm_overrides.has(eid):
+			var ovd: Dictionary = rm_overrides[eid] as Dictionary
+			for ok_k: Variant in ovd.keys():
+				copy[ok_k] = ovd[ok_k]
+		copy["unlocked"] = on
 		if on:
 			unlocked_cnt += 1
-			if primary.is_empty():
-				primary = d.duplicate(true)
-		var copy := d.duplicate(true)
-		copy["unlocked"] = on
+			if eid == force_primary_id or (force_primary_id.is_empty() and primary.is_empty()):
+				primary = copy.duplicate(true)
 		rows.append(copy)
 	if primary.is_empty():
 		primary = rows[rows.size() - 1].duplicate(true)
@@ -650,6 +735,13 @@ func _build_ui() -> void:
 	_tab_cg_btn.custom_minimum_size = Vector2(138, 36)
 	_tab_cg_btn.pressed.connect(func() -> void: _switch_tab("cgs"))
 	top_bar.add_child(_tab_cg_btn)
+
+	var camp_btn := Button.new()
+	camp_btn.name = "PreviewPromiseCampBtn"
+	camp_btn.text = "第七章承诺场"
+	camp_btn.custom_minimum_size = Vector2(138, 36)
+	camp_btn.pressed.connect(func() -> void: promise_camp_preview_requested.emit())
+	top_bar.add_child(camp_btn)
 
 	var close_btn := Button.new()
 	close_btn.name = "CloseEndingGalleryButton"

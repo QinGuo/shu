@@ -12,6 +12,7 @@ const CourtyardHumanRules := preload("res://scripts/chapter1/courtyard_human_rul
 const WentianBossRules := preload("res://scripts/chapter1/wentian_boss_rules.gd")
 const Chapter1BuildSystem := preload("res://scripts/chapter1/chapter1_build_system.gd")
 const Chapter1SliceDirector := preload("res://scripts/chapter1/chapter1_slice_director.gd")
+const ShuRomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
 const COURTYARD_HUMAN_PASS := "courtyard_human_pass"
 const COURTYARD_HUMAN_CLOSE := "courtyard_human_close"
 const WENTIAN_BOSS_START := "begin_wentian_boss_trial"
@@ -104,14 +105,39 @@ func restore(candidate: Dictionary) -> Dictionary:
 		var migrated: Dictionary = candidate.duplicate(true)
 		if migrated.get("stats") is Dictionary:
 			var st: Dictionary = migrated["stats"] as Dictionary
+			var valid_stat_ids := {}
 			for raw_rule: Variant in _array_or_empty(_dict_or_empty(pack.get("rules", {})).get("stats", [])):
 				if raw_rule is Dictionary:
 					var r: Dictionary = raw_rule as Dictionary
 					var sid := str(r.get("id", ""))
-					if not sid.is_empty() and not st.has(sid):
-						st[sid] = int(r.get("initial", 0))
+					if not sid.is_empty():
+						valid_stat_ids[sid] = true
+						if not st.has(sid):
+							st[sid] = int(r.get("initial", 0))
+			for extra_sk: String in ["affinity_hongying", "affinity_chuxi"]:
+				if not valid_stat_ids.has(extra_sk) and st.has(extra_sk):
+					st.erase(extra_sk)
 		if migrated.get("flags") is Dictionary:
 			var fl: Dictionary = migrated["flags"] as Dictionary
+			if fl.has("sword_heart_stance"):
+				var leg_stance := str(fl.get("sword_heart_stance", ""))
+				if leg_stance == "break_hypocrisy":
+					fl["jianxin_choice_blade"] = true
+					fl["rm_oath_hypocrisy"] = true
+				elif leg_stance == "middle_way":
+					fl["jianxin_choice_balance"] = true
+					fl["rm_oath_middle"] = true
+				elif leg_stance == "show_force":
+					fl["rm_oath_force"] = true
+				elif leg_stance == "protect_folk":
+					fl["jianxin_choice_shield"] = true
+				fl.erase("sword_heart_stance")
+			if migrated.get("romance") is Dictionary:
+				var legacy_rm: Variant = ShuRomanceStateCls.from_dict(migrated["romance"] as Dictionary)
+				legacy_rm.write_to_flags(fl, true)
+				migrated.erase("romance")
+			elif migrated.has("romance"):
+				migrated.erase("romance")
 			var init_f: Dictionary = _dict_or_empty(pack.get("initial_flags", {}))
 			for fk: Variant in init_f.keys():
 				if not fl.has(fk):
@@ -1417,3 +1443,23 @@ func three_day_summary() -> Dictionary:
 		"town_outcomes": town_outcomes,
 		"morning_lesson": "定桩" if int(counts.get(ROOTED, 0)) > 0 else ("活步" if int(counts.get(STRIDE, 0)) > 0 else "未学"),
 	}
+
+
+func get_romance_state() -> RefCounted:
+	## Decode current 10-chapter romance state from validated engine boolean flags.
+	return ShuRomanceStateCls.from_flags(_dict_or_empty(state.get("flags", {})))
+
+
+func evaluate_romance() -> Dictionary:
+	return get_romance_state().evaluate()
+
+
+func apply_romance_choices(patch: Dictionary, mark_committed: bool = false) -> Dictionary:
+	## Apply romance/dark-route choices, evaluate invariants, and persist into state flags.
+	var flags: Dictionary = state.get("flags", {}) as Dictionary
+	var rs: Variant = ShuRomanceStateCls.from_flags(flags)
+	rs.apply_choices(patch)
+	if mark_committed:
+		rs.ch7_committed = true
+	rs.write_to_flags(flags, true)
+	return rs.evaluate()

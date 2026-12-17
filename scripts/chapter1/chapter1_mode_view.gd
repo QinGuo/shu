@@ -76,6 +76,8 @@ const WestLakeTenViewsDirector := preload("res://scripts/chapter1/westlake_ten_v
 const WestLakeTenViewsOverlay := preload("res://scripts/chapter1/westlake_ten_views_overlay.gd")
 const ChengduBashuViewsDirector := preload("res://scripts/chapter1/chengdu_bashu_views_director.gd")
 const ChengduChronicleOverlay := preload("res://scripts/chapter1/chengdu_chronicle_overlay.gd")
+const ShuRomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
+const TianhengPromiseCampStage := preload("res://scripts/chapter1/tianheng_promise_camp_stage.gd")
 
 const V274_TRUE_FLAGS := [
 	"animate_wheeled_charge", "articulated_bandit_attacks", "bridge_aftermath", "bridge_arrival_orders",
@@ -163,6 +165,7 @@ var _century_park_state: Dictionary = {}
 var _shanxia_journal_open: bool = false
 var _slice_finale_overlay: PanelContainer
 var _story_theatre_overlay: Chapter1StoryTheatreOverlay
+var _promise_camp_stage: Control
 var _ink_curtain: PanelContainer
 var _ink_curtain_tween: Tween
 var _battle_entry_overlay: Control
@@ -449,7 +452,7 @@ func _render() -> void:
 
 
 func _raise_active_overlays() -> void:
-	for ov: Variant in [_century_park_stage, _summary_overlay, _ch2_overlay, _tower_overlay, _puzzle_overlay, _daily_trial_overlay, _sandbox_arena_overlay, _ch3_overlay, _achievements_overlay, _settings_overlay, _ending_gallery_overlay, _stroll_overlay, _minigame_overlay, _build_overlay, _codex_overlay, _song_grand_map_overlay, _cast_dossier_overlay, _save_overlay, _westlake_ten_views_overlay, _chengdu_chronicle_overlay, _slice_finale_overlay, _battle_report_overlay, _month_graduation_overlay, _legacy_hall_overlay, _month_almanac_overlay, _month_drill_overlay, _month_event_overlay, _story_theatre_overlay, _home_guide_overlay]:
+	for ov: Variant in [_century_park_stage, _summary_overlay, _ch2_overlay, _tower_overlay, _puzzle_overlay, _daily_trial_overlay, _sandbox_arena_overlay, _ch3_overlay, _achievements_overlay, _settings_overlay, _ending_gallery_overlay, _stroll_overlay, _minigame_overlay, _build_overlay, _codex_overlay, _song_grand_map_overlay, _cast_dossier_overlay, _save_overlay, _westlake_ten_views_overlay, _chengdu_chronicle_overlay, _slice_finale_overlay, _battle_report_overlay, _month_graduation_overlay, _legacy_hall_overlay, _month_almanac_overlay, _month_drill_overlay, _month_event_overlay, _story_theatre_overlay, _promise_camp_stage, _home_guide_overlay]:
 		if ov is Control and is_instance_valid(ov) and (ov as Control).get_parent() == self:
 			move_child(ov as Control, -1)
 
@@ -3290,10 +3293,9 @@ func _on_ch2_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 		)
 	var ch1_after := _session as Chapter1Session
 	if won and stop_id == "ch2_tianheng_summit":
-		if ch1_after != null and not free_p and ch1_after.is_journey_mode():
-			_open_story_theatre("story_tianheng_summit_post")
-		else:
-			_open_story_theatre("story_tianheng_summit_post")
+		_open_story_theatre("story_tianheng_summit_post", func() -> void:
+			_on_ch7_tianheng_summit_resolved(free_p)
+		)
 	elif won and not free_p and stop_id == "ch2_ancient_altar" and ch1_after != null and ch1_after.is_journey_mode():
 		Chapter1NgPlus.record_clear(ch1_after.three_day_summary(), ch1_after.state.get("flags", {}) as Dictionary, legacy_path)
 		if not bool((ch1_after.state.get("flags", {}) as Dictionary).get("journey_completed", false)):
@@ -5414,6 +5416,10 @@ func _open_ending_gallery(free_p := false, start_tab: String = "banter") -> void
 		_close_ending_gallery()
 		_open_story_theatre(scene_id)
 	)
+	ov.promise_camp_preview_requested.connect(func() -> void:
+		_close_ending_gallery()
+		_open_tianheng_promise_camp(true)
+	)
 	CityPackStreamer.ensure_sword_arts_loaded(ov, func() -> void:
 		if is_instance_valid(ov):
 			ov.call("_refresh_endings_panel")
@@ -5428,6 +5434,69 @@ func _close_ending_gallery() -> void:
 		_ending_gallery_overlay = null
 	if _store != null and _session != null and bool(_session.call("can_save")):
 		_store.call("save_session", _session)
+
+
+func _on_ch7_tianheng_summit_resolved(sandbox_mode: bool = false) -> void:
+	var ch1 := _session as Chapter1Session
+	var cur_flags: Dictionary = (ch1.state.get("flags", {}) as Dictionary) if ch1 != null else {}
+	var rs: RefCounted = ShuRomanceStateCls.from_flags(cur_flags)
+	var ev: Dictionary = rs.call("evaluate") as Dictionary
+	var hpre: Dictionary = ev.get("harm_pre", {}) as Dictionary
+	var c_cause := str(ev.get("c_harm_cause", "none"))
+	var has_fixable := (
+		str(hpre.get("L", "none")) == "unhealed"
+		or str(hpre.get("H", "none")) == "unhealed"
+		or (str(hpre.get("C", "none")) == "unhealed" and c_cause != "both")
+	)
+	if bool(ev.get("dark_unlocked", false)) or has_fixable:
+		_open_story_theatre("story_ch7_post_resolution", func() -> void:
+			var f2: Dictionary = (ch1.state.get("flags", {}) as Dictionary) if ch1 != null else {}
+			var ev2: Dictionary = (ShuRomanceStateCls.from_flags(f2) as RefCounted).call("evaluate") as Dictionary
+			if str(ev2.get("effective_route", "righteous")) != "righteous":
+				var end_t := str((ev2.get("ending", {}) as Dictionary).get("short_title", "暗线单卷"))
+				_set_status("天衡既决 · 已走入「%s」（暗线不可进【承诺场】）" % end_t, false)
+				return
+			_open_tianheng_promise_camp(sandbox_mode)
+		)
+	else:
+		_open_tianheng_promise_camp(sandbox_mode)
+
+
+func _open_tianheng_promise_camp(sandbox_mode: bool = false) -> void:
+	if is_instance_valid(_promise_camp_stage):
+		_promise_camp_stage.queue_free()
+		_promise_camp_stage = null
+	var stage: Control = TianhengPromiseCampStage.new()
+	if _theme_resource != null:
+		stage.theme = _theme_resource
+	add_child(stage)
+	_promise_camp_stage = stage
+	var ch1 := _session as Chapter1Session
+	var src_flags: Dictionary = (ch1.state.get("flags", {}) as Dictionary) if (ch1 != null and not sandbox_mode) else {}
+	stage.call("present", src_flags, sandbox_mode, _theme_resource)
+	stage.connect("preview_closed", func() -> void:
+		if is_instance_valid(_promise_camp_stage):
+			_promise_camp_stage.queue_free()
+			_promise_camp_stage = null
+	)
+	stage.connect("promise_completed", func(result: Dictionary) -> void:
+		if is_instance_valid(_promise_camp_stage):
+			_promise_camp_stage.queue_free()
+			_promise_camp_stage = null
+		var ch1_now := _session as Chapter1Session
+		if ch1_now != null and not sandbox_mode:
+			var ev_done: Dictionary = ch1_now.apply_romance_choices(result, true)
+			if _store != null and bool(ch1_now.call("can_save")):
+				_store.call("save_session", ch1_now)
+			var end_s := str((ev_done.get("ending", {}) as Dictionary).get("short_title", "独行北上"))
+			_set_status("第七章【承诺场·绝顶雪阶下】已定约：%s，整军北赴雁门！" % end_s, false)
+			_render()
+		elif sandbox_mode:
+			var end_s2 := str(((result.get("romance_eval", {}) as Dictionary).get("ending", {}) as Dictionary).get("short_title", ""))
+			_set_status("【承诺场】演练完成：%s" % end_s2, false)
+			_open_ending_gallery(true, "endings")
+	)
+	_raise_active_overlays()
 	_render()
 
 
@@ -6540,10 +6609,18 @@ func _on_song_map_travel_requested(action_id: String) -> void:
 			_launch_ch2_battle("ch2_tianheng_summit", "balance")
 		"drama_tianheng_summit":
 			_prepare_for_song_map_travel("")
-			_open_story_theatre("story_tianheng_summit_pre", func() -> void:
-				_ch2_from_campaign = in_campaign
-				_launch_ch2_battle("ch2_tianheng_summit", "balance")
-			)
+			var cur_fl: Dictionary = (_session.state.get("flags", {}) as Dictionary) if _session != null else {}
+			var start_ch7_camp := func() -> void:
+				_open_story_theatre("story_tianheng_summit_pre", func() -> void:
+					_ch2_from_campaign = in_campaign
+					_launch_ch2_battle("ch2_tianheng_summit", "balance")
+				)
+			if not bool(cur_fl.get("rm_three_eve_done", false)) and not bool(_viewed_theatre_ids.get("story_ch7_three_heroines_eve", false)):
+				_open_story_theatre("story_ch7_three_heroines_eve", start_ch7_camp)
+			else:
+				start_ch7_camp.call()
+		"ch7_promise_camp_preview":
+			_open_tianheng_promise_camp(true)
 		"launch_north_pass":
 			_prepare_for_song_map_travel("")
 			_launch_ch3_battle("ch3_north_pass_finale", true)
