@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《蜀道侠客行》（原《蜀 · 蜀山剑心录》）方案 A · 十章完整主线（序章+九章）交互审阅台</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="standalone-theme">
+    :root,
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #f5efe4;
+      --card: #fbf7ee;
+      --card-border: #dfd3be;
+      --border: #cbbca3;
+      --foreground: #231b14;
+      --muted-foreground: #685b4b;
+      --primary: #8a3324;
+      --primary-foreground: #fbf7ee;
+      --secondary: #eadfc9;
+      --secondary-foreground: #32261c;
+      --accent: #d9c8aa;
+      --accent-foreground: #231b14;
+      --success: #2c6e49;
+      --warning: #a36218;
+      --error: #a62b2b;
+      --code-foreground: #7a2e22;
+      --link: #295c8a;
+      --placeholder: #8d7f6e;
+      --chart-1: #2a628f;
+      --chart-2: #2c6e49;
+      --chart-3: #6c4a8e;
+      --chart-4: #1d7874;
+      --chart-5: #b06518;
+      --chart-6: #9e2a2b;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #141210;
+        --card: #1d1a16;
+        --card-border: #322c25;
+        --border: #463d33;
+        --foreground: #ede6d8;
+        --muted-foreground: #a59988;
+        --primary: #d97a5e;
+        --primary-foreground: #18120e;
+        --secondary: #2a241e;
+        --secondary-foreground: #e5dccb;
+        --accent: #342c24;
+        --accent-foreground: #ede6d8;
+        --success: #52b788;
+        --warning: #e09f3e;
+        --error: #e05d5d;
+        --code-foreground: #e89b82;
+        --link: #6ea8da;
+        --placeholder: #7a6f62;
+        --chart-1: #5c9ead;
+        --chart-2: #52b788;
+        --chart-3: #a882dd;
+        --chart-4: #4ecdc4;
+        --chart-5: #f4a261;
+        --chart-6: #e76f51;
+      }
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #141210;
+      --card: #1d1a16;
+      --card-border: #322c25;
+      --border: #463d33;
+      --foreground: #ede6d8;
+      --muted-foreground: #a59988;
+      --primary: #d97a5e;
+      --primary-foreground: #18120e;
+      --secondary: #2a241e;
+      --secondary-foreground: #e5dccb;
+      --accent: #342c24;
+      --accent-foreground: #ede6d8;
+      --success: #52b788;
+      --warning: #e09f3e;
+      --error: #e05d5d;
+      --code-foreground: #e89b82;
+      --link: #6ea8da;
+      --placeholder: #7a6f62;
+      --chart-1: #5c9ead;
+      --chart-2: #52b788;
+      --chart-3: #a882dd;
+      --chart-4: #4ecdc4;
+      --chart-5: #f4a261;
+      --chart-6: #e76f51;
+    }
+  </style>
+  <script id="standalone-theme-script">
+    (function () {
+      const KEY = "shu_standalone_theme_v1";
+      const root = document.documentElement;
+      const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      function resolvedTheme() {
+        if (root.dataset.theme === "dark" || root.dataset.theme === "light") return root.dataset.theme;
+        return mq && mq.matches ? "dark" : "light";
+      }
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+      } catch (e) {}
+      function syncBtn() {
+        const btn = document.getElementById("standaloneThemeToggle");
+        if (!btn) return;
+        const cur = resolvedTheme();
+        btn.textContent = cur === "dark" ? "切换明色宣纸" : "切换深色墨砚";
+        btn.setAttribute("aria-pressed", cur === "dark" ? "true" : "false");
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        syncBtn();
+        const btn = document.getElementById("standaloneThemeToggle");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            const next = resolvedTheme() === "dark" ? "light" : "dark";
+            root.dataset.theme = next;
+            try { localStorage.setItem(KEY, next); } catch (e) {}
+            syncBtn();
+            window.dispatchEvent(new Event("themechange"));
+          });
+        }
+      });
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] min-h-screen antialiased">
+  <!-- Sticky Top Navigation & KPI Header -->
+  <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">《蜀道侠客行》（原《蜀 · 蜀山剑心录》）方案 A · 十章完整主线（序章+九章）与五大反转</h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">十章全量审阅台</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">涵盖第 0 章序章（4 凡人出身 · 沈听岚以鞘合击 · 6 大命格 · 4 彩蛋早结）、Ch1–9 主线脊梁、8 位人物十章泳道与 5 项结构诊断</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="reviewSummaryPill" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]"></span>
+          <button id="standaloneThemeToggle" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">切换深色墨砚</button>
+          <button id="openExportBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+            导出审阅批注 (Markdown)
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Tabs Navigation -->
+      <nav class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="主线审阅视图切换">
+        <button data-tab="tab1" type="button" role="tab" class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"></button>
+        <button data-tab="tab2" type="button" role="tab" class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"></button>
+        <button data-tab="tab3" type="button" role="tab" class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"></button>
+        <button data-tab="tab4" type="button" role="tab" class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- TAB 1: 10-Chapter Timeline & Tension Curve -->
+    <section id="panel-tab1" class="tab-panel space-y-5">
+      <!-- Tension Curve Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">十章情绪张力、暗线疑云与「茶寮初心 ↔ 天衡三问」双镜曲线</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">点击任意章节节点（Ch0–Ch9）或「反转①～⑤」菱标，在下方展开表面体验、暗线真相与衔接改造</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="toggleTension" type="checkbox" checked class="accent-[var(--chart-1)]" />
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-[var(--chart-1)] inline-block"></span>冲突张力</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="toggleMystery" type="checkbox" checked class="accent-[var(--chart-3)]" />
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 border-b-2 border-dashed border-[var(--chart-3)] inline-block"></span>暗线疑云</span>
+            </label>
+            <span class="inline-flex items-center gap-1 text-[var(--error)]">◆ 五大反转落点</span>
+          </div>
+        </div>
+        <svg id="tab1Chart" viewBox="0 0 1000 220" class="w-full h-[220px] block select-none overflow-visible"></svg>
+      </div>
+
+      <!-- Filter Bar + Master-Detail Split -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="phaseFilterBar" class="flex flex-wrap items-center gap-1.5"></div>
+        <div id="quickRevJumpBar" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div id="timelineList" class="lg:col-span-5 space-y-2"></div>
+        <div id="chapterInspector" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 lg:sticky lg:top-[116px]"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Character Swimlanes -->
+    <section id="panel-tab2" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-semibold">8 位核心角色与多线交织泳道图（跨第 0 章序章 ～ 第 9 章归真）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">新增「沈听岚」独立泳道对照序章以鞘合击引路；切换视角可单独检视一刷玩家的「信息差体验」</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="perspectiveSwitch" class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs"></div>
+          </div>
+        </div>
+        <div id="castFilterBar" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--card-border)]"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <div id="swimlaneGrid" class="min-w-[1940px]"></div>
+        </div>
+      </div>
+
+      <div id="swimlaneFocusCard" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4"></div>
+    </section>
+
+    <!-- TAB 3: Five Reversals Tracker -->
+    <section id="panel-tab3" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-semibold">五大反转「埋伏笔 → 造误判 → 掀底牌」联动追踪器（含 Ch0 前置埋线）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">点选任意反转，立即在十章主线图上高亮「Ch0 伏笔 / 误导 / 掀牌 / 余波」因果链路</p>
+          </div>
+          <div id="reversalFilterPills" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-medium text-[var(--muted-foreground)]">十章反转因果链路图</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-2)] inline-block"></span>前置埋伏笔</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--warning)] inline-block"></span>制造误判</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--error)] inline-block"></span>掀底牌爆发</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--success)] inline-block"></span>余波收束</span>
+            </div>
+          </div>
+          <div id="reversalMiniMap" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2"></div>
+        </div>
+      </div>
+
+      <div id="reversalCardsContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 4: Old 7-Chapter vs Plan A 10-Chapter Diagnostic Comparison -->
+    <section id="panel-tab4" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-semibold">旧版 7 章半截主线 vs 方案 A 十章主线（序章+九章）对比诊断</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">涵盖 1 项序章开局升级 + 4 处结构断层修复，点选下方卡片可高亮对应受影响章节与脚本依据</p>
+        </div>
+        <div id="faultFilterCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">十章骨架逐项对照（Ch0–Ch9）</h3>
+          <span id="faultActiveHint" class="text-xs text-[var(--muted-foreground)]">点击上方任意诊断卡片可高亮对应受影响节点</span>
+        </div>
+        <div id="compareTableWrap" class="overflow-x-auto"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h3 class="text-sm font-semibold">脚本实证与改造清单（只读核查记录）</h3>
+        <div id="codeAuditCards" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Export Review Modal -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="exportBackdrop" class="absolute inset-0 bg-[var(--background)] opacity-80"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3 shadow-lg">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-semibold">方案 A 十章审阅批注清单（Markdown）</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">包含第 0 章序章至第 9 章的拍板状态与你的修改备注，可直接复制用于后续剧本落码</p>
+        </div>
+        <button id="closeExportBtn" type="button" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)]">关闭</button>
+      </div>
+      <textarea id="exportTextarea" readonly rows="12" class="w-full text-xs font-mono p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+      <div class="flex items-center justify-between gap-2">
+        <span id="copyStatus" class="text-xs text-[var(--success)]"></span>
+        <div class="flex items-center gap-2">
+          <button id="resetReviewsBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--error)] hover:border-[var(--error)]">重置全部批注</button>
+          <button id="copyExportBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">复制到剪贴板</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "shu_plan_a_story_review_v2";
+
+      const CHAPTERS = [
+        {
+          num: 0, phase: "mountain", phaseLabel: "序章与山门", title: "溪畔夜雨与青石阶",
+          loc: "蜀山脚下青石镇 · 溪畔茶寮 · 半山雾道",
+          scriptIds: ["prologue_script_draft.md", "chapter1_build_system.gd#TALENTS"],
+          tension: 34, mystery: 20, reversals: [],
+          battles: [
+            { name: "溪畔茶寮 · 1 回合双人合击教学演出战", enemies: "强搜暗桩头目（无纹青铜铁牌）× 随从", allies: "沈听岚（临窗披笠少女 · 以鞘合击解围）", mech: "主角踏前卡位护住瘸腿老匠人并牵制出招，沈听岚剑不出鞘以青松剑鞘横点刀脊触发「合击」震飞钢刀" }
+          ],
+          surface: "默认名江砚秋（可选自定义字号）从 4 种凡人市井出身（茶坊跑堂 / 镖局伙计 / 抄书学徒 / 采药客）择一开局；雨夜茶寮替老匠人挡锋，由大师姐沈听岚以鞘合击解围、问出「茶寮初心」并赠青松木牌引荐入山。",
+          shadow: "暗桩腰间无纹青铜铁牌零剧透埋入天衡外围伏笔；翌晨随沈听岚登青石阶时，在半山浓雾中与裹布玄铁重剑背影擦肩而过——对方留下一句「……叶师门下，又添了个傻的」（萧止戈二十年后最后一次回山）。",
+          transitions: {
+            prev: "全剧真正起点：守住主角「凡人市井底色」，不抢祝红缨、林楚汐家族血仇主题，同时一次激活全部 6 大命格。",
+            next: "把掌门叶知闲留到 Ch1 山门压轴首登场；「茶寮初心」写入 `prologue_oath` 与 Ch7 天衡三问形成双镜呼应；含 4 个可回溯彩蛋早结。"
+          },
+          foreshadows: ["无纹青铜铁牌暗桩（对应反转①③）", "半山浓雾裹布重剑擦肩（对应反转④⑤）", "茶寮初心 `prologue_oath`（Ch7 双镜回响）"],
+          prologueExtras: {
+            origins: [
+              "山脚茶坊跑堂（旧粗瓷茶盏 · 双城茶博士彩蛋）",
+              "蜀道镖局小伙计（粗布护腕 · 成都祝红缨/罗松年押镖共鸣）",
+              "寒窗抄书学徒（半卷残墨册 · 杭州林楚汐识篆共鸣）",
+              "川西走山采药客（麻绳轻履 · 山门唐小棠辨药共鸣）"
+            ],
+            earlyEndings: [
+              { id: "ending_prologue_peaceful_life", title: "《太平良民 · 青石安居》", trigger: "第 2 幕茶寮低头抿茶袖手（二次确认）" },
+              { id: "ending_prologue_bronze_lackey", title: "《青铜小卒 · 另投暗桩》", trigger: "第 2 幕滑头替暗桩翻匣并投效铜牌" },
+              { id: "ending_prologue_stay_town", title: "《山脚侠心 · 婉拒青松》", trigger: "第 3 幕合击救人后婉拒木牌留守街坊" },
+              { id: "ending_prologue_chase_mist", title: "《雾中追剑 · 错失卯时》", trigger: "第 4 幕甩开听岚追问雾中重剑背影" }
+            ]
+          }
+        },
+        {
+          num: 1, phase: "mountain", phaseLabel: "序章与山门", title: "蜀山拜师",
+          loc: "蜀山山门 · 听雨回廊 · 后山断碑",
+          scriptIds: ["story_shushan_initiation", "chapter1_session.gd"],
+          tension: 26, mystery: 26, reversals: [],
+          battles: [
+            { name: "山门入门立志与木剑初试", enemies: "后山木桩 / 晨课演练", allies: "叶知闲、沈听岚、唐小棠、顾云舟", mech: "6 大命格已由序章授予，此处改为「入门剑路侧重」三选（剑术+3 / 同门情义+10 / 感悟+3），授「青松木剑」与「归茶旧剑」" }
+          ],
+          surface: "主角随沈听岚持青松木牌入山，掌门叶知闲正式压轴首登场！听完听岚转述昨夜茶寮之事后含笑收徒，结识唐小棠与顾云舟，度过温润的山门初日。",
+          shadow: "叶知闲亲授「归茶旧剑」却对其来历讳莫如深；后山断碑旧痕隐隐对应二十年前师门异变，此时全无剧透。",
+          transitions: {
+            prev: "承接第 0 章序章沈听岚引荐与随身出身信物，保住掌门仪态与拜师仪式感。",
+            next: "自然承接 Ch2 听雨习剑与松院 2v2 试锋，并在 Ch2 深化序章半山背影伏笔。"
+          },
+          foreshadows: ["后山断碑旧剑痕（对应反转④）", "归茶旧剑来历留白（对应反转④、Ch6 剑灵共鸣）"]
+        },
+        {
+          num: 2, phase: "mountain", phaseLabel: "序章与山门", title: "山门试锋",
+          loc: "听雨回廊 · 松院 · 后山松崖",
+          scriptIds: ["courtyard_human_rules.gd", "story_shushan_after_courtyard", "story_ensemble_three_blades_night"],
+          tension: 44, mystery: 42, reversals: [],
+          battles: [
+            { name: "松院真人 2v2 试锋", enemies: "松院同门双人组", allies: "沈听岚（同阵护翼）", mech: "承续茶寮合击默契，绕背破招与合击章法实战，胜出开启问天剑坛" },
+            { name: "子夜松崖对峙（剧情事件）", enemies: "玄黑重剑客（未交锋即退）", allies: "沈听岚", mech: "接续《松崖三剑之夜》：只留三道半寸无锋压痕与点破右腕破绽之言" }
+          ],
+          surface: "江砚秋与沈听岚在松院 2v2 切磋中配合如一，师门气氛仍以切磋成长为主轴。",
+          shadow: "《松崖三剑之夜》触发：暗雾中再次现身的玄黑重剑客与序章半山擦肩者气息如出一辙，一眼点破沈听岚右腕收剑慢半寸，却未伤半片松针便退去，伏笔直指萧叶同源。",
+          transitions: {
+            prev: "因序章已同沈听岚完成 1 回合合击解围，此处「替你挡半侧山风」与 2v2 默契水到渠成。",
+            next: "松院胜出后由叶知闲/沈听岚开启 Ch3 问天剑坛试炼。"
+          },
+          foreshadows: ["无锋重剑三道半寸压痕（对应反转④、⑤）", "玄黑重剑客熟稔蜀山剑路（埋入反转④误判悬念）"]
+        },
+        {
+          num: 3, phase: "mountain", phaseLabel: "序章与山门", title: "问天出山",
+          loc: "问天剑坛 · 出蜀官道",
+          scriptIds: ["wentian_boss_rules.gd", "story_depart_shushan"],
+          tension: 56, mystery: 58, reversals: [],
+          battles: [
+            { name: "问天剑坛守灵试炼", enemies: "守坛剑灵 · 玄霄", allies: "同门助阵", mech: "坛边剑石破除厚重护体剑罡，破罡后领出蜀资格" }
+          ],
+          surface: "江砚秋破开问天剑坛玄霄剑罡，接过师父竹简路引与一百二十文盘缠，与师妹师弟约好先赴成都再下杭州，意气风发踏出山门。",
+          shadow: "叶知闲临行眉心微凝，首次点名川西「残戏客·莫笑生」专掀名宿旧账、天衡盟暗推禁武令，叮嘱遇紫袖白瓷面人或玄铁重剑客万事须留三分清醒。",
+          transitions: {
+            prev: "承接 Ch2 松院试锋资格，完成山门篇武学收束。",
+            next: "领路引乘舟直赴 Ch4 锦官成都，带着「天衡禁武」与「残戏客」两枚悬念钩子入世。"
+          },
+          foreshadows: ["叶知闲对「残戏客」和「无锋重剑」的隐晦预警（对应反转①、③、④）"]
+        },
+        {
+          num: 4, phase: "cities", phaseLabel: "双城历练", title: "锦官行旅",
+          loc: "成都 · 万里桥 · 锦里醉仙居 · 银杏夜巷 · 武侯祠/锦官试台",
+          scriptIds: ["chengdu_bashu_views_director.gd", "story_arrive_chengdu", "story_ch2_hongying_duet_pre/post", "story_ch2_chengdu_pre/post", "ch2_chengdu_arena"],
+          tension: 74, mystery: 76,
+          reversals: [1],
+          battles: [
+            { name: "万里桥夜雨护船", enemies: "借货船潜入之江畔伏兵", allies: "祝红缨", mech: "桥头护舟阻截；船底松香混军营火油味埋下调查线" },
+            { name: "银杏夜巷合战莫笑生", enemies: "残戏客 · 莫笑生 × 青城暗卫", allies: "祝红缨（双刀×红缨枪合击）", mech: "原称锦里破相战；方案 A 去除过早剧透标题，先体验莫笑生以残戏揭名宿伪善" },
+            { name: "武侯祠/锦官试台战陆沉舟", enemies: "西川刀主 · 陆沉舟 × 锦江神射手", allies: "同门 / 祝红缨", mech: "自动衔接 story_ch2_chengdu_pre 与 post 剧场，战后获《断水斩浪刀》" }
+          ],
+          surface: "初入烟火锦官城，助祝红缨万里桥护船、银杏夜巷击退挑衅戏子莫笑生，并在锦官试台堂堂正正击败求战的西川刀主陆沉舟（茶坊/镖局出身各有彩蛋共鸣）。",
+          shadow: "【反转① · 成都局中局】官铁走私与船底军营火油味并非西川刀门图谋，而是天衡盟故意设局逼陆沉舟硬试蜀山剑骨；陆沉舟被蒙在鼓里，战后醒悟交出密信，点出背后棋手直指临安与天衡。同时祝红缨交锋后显露寄银往蜀南孤村与古蜀赤卫遗孤微光。",
+          transitions: {
+            prev: "承接 Ch3 出蜀预警；取消旧版一进城就剧透祝红缨身世的台词。",
+            next: "自动触发战后剧场 `story_ch2_chengdu_post`，凭陆沉舟密信指向东渡 Ch5 临安杭州；删除旧版第5幕提前播出的赤卫终局尾声。"
+          },
+          foreshadows: ["船底松香混火油味（反转①即期引爆）", "莫笑生以戏折拆台假善（反转③伏脉）", "赤卫玄铁令与边村寄银（Ch7/Ch9 回收）"],
+          darkHint: "【剑心蒙尘诱因 +25】面对走私官铁暗桩，可选「斩草除根不留活口」换强力攻击增益，但祝红缨、沈听岚出言忧虑、情义下降。"
+        },
+        {
+          num: 5, phase: "cities", phaseLabel: "双城历练", title: "临安寻剑",
+          loc: "杭州 · 断桥 · 孤山听雨阁 · 钱塘听剑楼",
+          scriptIds: ["westlake_ten_views_director.gd", "story_arrive_hangzhou", "story_ch2_chuxi_duet_pre/post", "story_ch2_hangzhou_pre/post", "ch2_hangzhou_pavilion"],
+          tension: 84, mystery: 92,
+          reversals: [2, 3],
+          battles: [
+            { name: "断桥烟柳 · 西湖试剑", enemies: "西湖暗探 / 镜月阵眼", allies: "顾云舟 / 林楚汐", mech: "初探临安暗探截查之危" },
+            { name: "听雨阁前 · 伞剑合战双煞", enemies: "萧止戈 × 莫笑生（天衡双煞合围）", allies: "林楚汐（清澜伞剑出鞘）", mech: "林楚汐首拔伞中清澜剑，并肩退敌" },
+            { name: "听剑楼 · 谢清秋十招约战", enemies: "听剑楼主 · 谢清秋 × 西湖琴客", allies: "同门 / 林楚汐", mech: "十招连击稳阵考验；自动衔接 pre/post 剧场，获《墨竹点穴扇》" }
+          ],
+          surface: "东渡临安后遇暗探四伏，与孤山抄书女林楚汐在听雨阁拔剑破围（抄书出身有识篆彩蛋），又赴钱塘听剑楼破谢清秋十招阵法。",
+          shadow: "【反转② · 明战暗护】谢清秋摆十招阵并非阻敌，实则借十招考验与画舫调度掩护天心阁遗孤林楚汐避开天衡搜捕！【反转③ · 死敌抛牌·局中局】一直看似疯癫搅局的莫笑生突然反手抛出密档救场——拆穿天衡盟推禁武令、剪除赤卫与天心阁的背后，竟被朝堂卖国权贵密使暗中利用，为削弱边防铺路！",
+          transitions: {
+            prev: "承接 Ch4 陆沉舟临安密信，校准杭州第 4 幕错位文案为「断桥十招约 · 谢清秋」并自动衔接战后剧场。",
+            next: "剥离旧版第 5 幕提前播出的「西湖晴雨断桥白首」尾声；双城名器与双层密案齐备，共赴 Ch6 江南苍玄古坛。"
+          },
+          foreshadows: ["天心阁残卷与伞柄沉重（Ch5 合战显剑，Ch9 收束）", "莫笑生泄漏情报反拆萧止戈棋局（反转③引爆）", "朝堂卖国密使首次浮出水面（指向 Ch7/Ch8）"],
+          darkHint: "【剑心蒙尘诱因 +25】接过莫笑生朝堂密档时，可选「借密档毒计反杀黑衣暗探」换暴击增益，但令天生剑心通明的林楚汐感到刺痛与疏离。"
+        },
+        {
+          num: 6, phase: "climax", phaseLabel: "古坛破局", title: "苍玄古坛",
+          loc: "江南名山 · 苍玄古剑坛",
+          scriptIds: ["story_before_finale", "story_ch2_altar_pre", "story_ch2_altar_post", "ch2_ancient_altar", "story_ensemble_qingcheng_embers"],
+          tension: 88, mystery: 78,
+          reversals: [4],
+          battles: [
+            { name: "苍玄古剑坛 · 破石迎灵（二阶段）", enemies: "苍玄剑主 · 剑灵（双共振剑石 + 三重剑罡）", allies: "沈听岚 / 双城名器加持", mech: "先震响北辰南明与苍玄双石削护罡，再破二阶段剑灵；归茶剑与问天玄霄跨千里共鸣" }
+          ],
+          surface: "主角携成都、杭州所得名器（锦江断流剑/孤山梅影剑等）登苍玄古坛，破两座共鸣剑石与二阶段剑灵，证明蜀山青松剑骨足与川蜀江南并立。",
+          shadow: "【反转④ · 二十年旧案彻底揭晓】归茶旧剑来历、青城清规堂大火与莫笑生变脸源流、以及叶知闲与「止戈师兄」萧止戈二十年前因理念与抢书惨案决裂的完整过往在此正式汇合——序章半山擦肩背影、松崖压痕与师父沉默全线贯通！",
+          transitions: {
+            prev: "旧版把此处当成终点（ch6_finale 直接跳尾声）；方案 A 将其重定为承转高潮，双城线索与二十年旧怨在此合龙。",
+            next: "剑灵点醒「真正逼问武林去留的天衡绝顶正在双城之外」，自然引出 Ch7 天衡绝顶决战！"
+          },
+          foreshadows: ["旧案全貌揭开，消除玩家对萧/叶/莫关系的最后谜团", "苍玄警示指向天衡封剑大阵与北境隐忧（衔接反转⑤）"],
+          darkHint: "【剑心蒙尘诱因 +30】目睹二十年正派卖友与抢书惨案后，可选「强吞古坛剑煞·断绝仁念」换高额破防，使 `shadow_heart` 跨过 Ch7 入魔门槛（≥60）。"
+        },
+        {
+          num: 7, phase: "climax", phaseLabel: "古坛破局", title: "天衡绝顶",
+          loc: "天衡绝顶 · 归寂封剑台",
+          scriptIds: ["story_pre_tianheng_eve", "story_tianheng_summit_pre", "story_tianheng_summit_post", "ch2_tianheng_summit"],
+          tension: 97, mystery: 52,
+          reversals: [5],
+          battles: [
+            { name: "天衡绝顶 · 双煞终战", enemies: "天衡尊者 · 萧止戈 × 残戏客 · 莫笑生", allies: "祝红缨 / 林楚汐 / 蜀山同门", mech: "战前「护人心意 / 破伪担当 / 并济中道」三问抉择加成（盾/攻/衡），破除归寂封剑大阵" }
+          ],
+          surface: "主角与双城红颜登天衡绝顶，力破莫笑生「失序拆伪」与萧止戈「死水封兵」夹击，在剑心三问中以护人之剑震碎白瓷面具、攻破归寂封剑大阵。",
+          shadow: "【反转⑤ · 大义碎裂与山河警钟】萧止戈遗书被叶知闲北方加急军报击碎；同时触发「茶寮初心 ↔ 天衡三问」双镜台词回响（叶师借沈听岚转述点题：『始终如一』或『历劫蜕变』），凡人出身的少年以一线侠心彻底折服双煞。",
+          transitions: {
+            prev: "承接 Ch6 二十年旧案真相，扶正 `ch2_tianheng_summit` 为主线第 7 章，并与 Ch0 茶寮初心形成全剧结构对称。",
+            next: "北方军报与「铁剑北行」无缝接入 Ch8 雁门北关五侠合守终战！"
+          },
+          foreshadows: ["朝堂通敌与塞外压境从暗线转为明面危机，全员宿怨化作同仇敌忾"],
+          darkBranch: {
+            title: "方向 C 双镜黑化分叉（需 `shadow_heart >= 60`，当场互斥正线）",
+            routeA: "黑化 A · 萧止戈之镜「夺阵称尊 · 以血止戈」：认定叶师仁剑太软、萧止戈磨刃太姑息，亲手击倒双煞强夺归寂封剑大阵与天衡令。",
+            routeB: "黑化 B · 莫笑生之镜「接面焚戏 · 掀翻武林」：彻底看透名门伪善，接过第二张裂纹白瓷笑面，与莫笑生并肩撕碎大阵。"
+          }
+        },
+        {
+          num: 8, phase: "finale", phaseLabel: "北关归真", title: "雁门北关",
+          loc: "北境边塞 · 雁门风雪城头",
+          scriptIds: ["story_ch3_north_pass_pre", "story_ch3_north_pass_post", "ch3_north_pass_finale"],
+          tension: 100, mystery: 18, reversals: [],
+          battles: [
+            { name: "终章合战 · 雁门五侠守城战", enemies: "塞外铁兵统领 × 朝堂通敌密使（及城墙内应）", allies: "江砚秋 × 祝红缨 × 林楚汐 × 萧止戈 × 莫笑生", mech: "五侠并肩合战：萧止戈正面顶住重甲，莫笑生傀儡丝擒内应撕密函，祝林江三路清阵破敌" }
+          ],
+          surface: "昔日死敌与双城群侠首次站在同一段风雪城墙：萧止戈先期独守关门，江砚秋偕祝红缨、林楚汐驰援，莫笑生奇袭缚住朝堂内应，五侠共退塞外强敌。",
+          shadow: "所有前期埋线在此实现终极情感兑现——朝堂卖国黑手被当场伏诛，萧止戈终于顿悟「救下北关的正是江湖众生手中活生生的热剑」。",
+          transitions: {
+            prev: "紧接 Ch7 萧止戈北行守关与北方军报危机，不再让 `ch3_north_pass_finale` 孤悬于外。",
+            next: "雪停云开晨照雁门，凯旋南归进入 Ch9 听雨廊收束。"
+          },
+          foreshadows: ["主线所有冲突与内患彻底清零，情感线水到渠成收束至 Ch9"],
+          darkBranch: {
+            title: "方向 C · Ch8 暗黑战局变体（阵营倒转）",
+            routeA: "黑化 A《孤锋镇雁门》：主角以新代天衡尊者率铁卫孤锋血洗通敌密使与塞外敌军（不留降卒），沈听岚与红颜在雪墙拔剑阻拦亦拦不住。",
+            routeB: "黑化 B《双煞反杀台》：江砚秋 × 莫笑生并肩闯北关与朝堂聚点，以绯红傀儡丝反杀卖国权贵并顺手掀翻各大名门秩序。"
+          }
+        },
+        {
+          num: 9, phase: "finale", phaseLabel: "北关归真", title: "剑心归真",
+          loc: "蜀山听雨廊 · 锦里醉仙居 · 西湖断桥",
+          scriptIds: ["story_journey_epilogue", "story_epilogue_hongying_redguard", "story_epilogue_chuxi_umbrella", "story_epilogue_moxiaosheng_unmasked", "story_epilogue_xiaozhige_broken_blade", "xiake_ending_gallery.gd"],
+          tension: 38, mystery: 6, reversals: [],
+          battles: [
+            { name: "无硬战 · 群侠归卷与多结局鉴赏", enemies: "无（可自由续游双城与二周目余观涛隐世切磋）", allies: "蜀山同门、双城红颜、卸面故人", mech: "依据全十章抉择、好感与探索解锁 14 卷水墨终章卡（及序章 4 早结与 2 卷黑化结局）" }
+          ],
+          surface: "凯旋归蜀，众人围坐听雨廊夜茶炉边清点双城旧物与江湖故交：成都赤卫归乡九灯、杭州断桥共执青荷伞、莫笑生青城雪卸面、萧止戈无锋守北碑各自归位。",
+          shadow: "彻底修复旧版在成都/杭州第 5 幕就提前播报「北关雪散后」「北境定边回到成都」的时序倒挂，令红颜承诺与多结局成为十章征途的真实奖赏。",
+          transitions: {
+            prev: "承接 Ch8 雁门凯旋，集中触发四位核心角色归宿尾声与围炉夜话。",
+            next: "主线圆满闭环，无缝开启二周目传承与自由沙盒重游。"
+          },
+          foreshadows: ["全部伏笔、误判与因果悉数回收完毕"],
+          darkBranch: {
+            title: "方向 C · Ch9 专属暗黑结局画卷（与正线五侠/红颜互斥）",
+            routeA: "《孤锋镇世 · 剑冷山河》（`ending_dark_iron_tyrant`）：边关永定、江湖鸦雀无声，听雨廊石案只剩一盏凉透的粗茶。",
+            routeB: "《双面焚戏 · 无主江湖》（`ending_dark_crimson_opera`）：虚伪正道与奸佞俱成焦土，与莫笑生雪夜破檐对饮大笑。"
+          }
+        }
+      ];
+
+      const REVERSALS = [
+        {
+          id: 1,
+          code: "反转①",
+          title: "成都局中局：官铁走私与强迫试剑",
+          triggerCh: 4,
+          badge: "第 4 章 · 锦官行旅",
+          summary: "玩家初以为陆沉舟是借武林会寻衅试剑的狂傲刀主；实则天衡盟自青石镇外围起便暗布禁武与官铁圈套，逼其硬试蜀山剑骨，战后陆沉舟醒悟交密信。",
+          stages: {
+            foreshadow: {
+              chapters: [0, 3, 4],
+              detail: "Ch0 茶寮恶徒腰悬无纹青铜铁牌强搜铁器；Ch3 叶知闲预警天衡暗推禁武令；Ch4 万里桥截获受潮干姜夹带官铁，罗松年嗅出船底松香混军营火油味。"
+            },
+            misdirect: {
+              chapters: [4],
+              detail: "陆沉舟横刀立在桥心高喊「接我三记厚背重刀，看谁配做川蜀武林会头名」，锦江神射手搭箭夹击，令玩家误以为这只是川蜀江湖人的门派争雄。"
+            },
+            payoff: {
+              chapters: [4, 5],
+              detail: "战后剧场 `story_ch2_chengdu_post` 揭破疑局：陆沉舟并非走私首恶而是被天衡胁迫试剑的棋子；他坦荡交出《断水斩浪刀》与密信，明确把幕后黑手指向临安与天衡盟。"
+            }
+          },
+          mapRoles: { 0: "foreshadow", 3: "foreshadow", 4: "payoff", 5: "aftermath" },
+          mapNotes: { 0: "无纹铜牌强搜铁器", 3: "师父首提天衡禁武", 4: "官铁/火油伏笔→交密信", 5: "密信引出临安暗流" }
+        },
+        {
+          id: 2,
+          code: "反转②",
+          title: "明战暗护：谢清秋十招阵掩护林楚汐",
+          triggerCh: 5,
+          badge: "第 5 章 · 临安寻剑",
+          summary: "听剑楼十招约战表面是江南宗师高傲考较蜀山后辈，实则谢清秋借十招阵法与画舫调度引开天衡耳目，暗中护送天心阁遗孤林楚汐脱身。",
+          stages: {
+            foreshadow: {
+              chapters: [4, 5],
+              detail: "Ch4 成都已闻暗探追索江湖秘卷；Ch5 临安柳叔惊慌提及昨夜黑衣暗探翻过孤山书铺冲《天心剑谱》而来，而画舫与琴剑客却提前在断桥就位。"
+            },
+            misdirect: {
+              chapters: [5],
+              detail: "旧版第 4 幕文案错写成「血战钱塘水阁黑衣总坛首领」，令玩家把谢清秋误判成反派总坛把关人；即使按十招约战，表面也似严格难缠的东道宗师。"
+            },
+            payoff: {
+              chapters: [5, 6],
+              detail: "十招破阵后战后剧场揭示：谢清秋故意把全部暗探目光吸到听剑楼十招比武上，以西湖琴剑客与画舫水路助林楚汐隐蔽转移，同时交付《墨竹点穴扇》助蜀山迎战江南古坛。"
+            }
+          },
+          mapRoles: { 4: "foreshadow", 5: "payoff", 6: "aftermath" },
+          mapNotes: { 4: "双城暗探风声", 5: "十招阵掩护→交扇托付", 6: "江南名器汇古坛" }
+        },
+        {
+          id: 3,
+          code: "反转③",
+          title: "死敌抛牌·局中局：莫笑生撕开朝堂卖国黑手",
+          triggerCh: 5,
+          badge: "第 5 章 · 临安寻剑",
+          summary: "在锦里与西湖连续搅局的「疯癫狂徒」莫笑生，竟在听雨阁危机节骨眼反手抛出密档救场——揭穿天衡禁武令已被朝堂卖国权贵密使利用以削弱边防！",
+          stages: {
+            foreshadow: {
+              chapters: [0, 3, 4],
+              detail: "Ch0 外围铜牌已显有人借禁武剪除民间铁器；Ch3 师父点出残戏客专掀名宿旧账；Ch4 锦里夜巷他点出祝红缨暗寄银两养边村（实为试探而非下死手）。"
+            },
+            misdirect: {
+              chapters: [4, 5],
+              detail: "莫笑生始终顶着裂纹白瓷笑面，口口声声要撕光正道画皮，且与天衡尊者萧止戈同框围攻听雨阁，使玩家坚信他是天衡双煞中的纯反派谋士。"
+            },
+            payoff: {
+              chapters: [5, 7, 8],
+              detail: "紧要关头莫笑生反手抛出的密档拆穿全盘暗局：萧止戈与天衡盟自以为在以武止戈，实则已被朝堂通敌密使借刀剪除赤卫军与天心阁，替塞外铁兵南下清障！"
+            }
+          },
+          mapRoles: { 0: "foreshadow", 3: "foreshadow", 4: "misdirect", 5: "payoff", 7: "aftermath", 8: "aftermath" },
+          mapNotes: { 0: "茶寮铜牌收民间铁器", 3: "听雨廊旧账伏脉", 4: "锦里拦路造疯徒误判", 5: "反手抛密档揭朝堂黑手", 7: "军报印证密档", 8: "亲手绑拿内应" }
+        },
+        {
+          id: 4,
+          code: "反转④",
+          title: "二十年旧案彻底揭晓：归茶剑、清规火与止戈师兄",
+          triggerCh: 6,
+          badge: "第 6 章 · 苍玄古坛",
+          summary: "去除旧版人物标题剧透后，归茶旧剑来历、青城清规堂大火与莫笑生变脸源流、叶知闲与「止戈师兄」萧止戈二十年前决裂过往在苍玄古坛一次汇流。",
+          stages: {
+            foreshadow: {
+              chapters: [0, 1, 2, 3],
+              detail: "Ch0 半山晨雾裹布重剑背影留下一句「叶师门下，又添了个傻的」；Ch1 叶知闲授归茶剑却隐去来历；Ch2《松崖三剑之夜》重剑不伤松针；Ch3 师父长叹「可叹那副青城灵气」。"
+            },
+            misdirect: {
+              chapters: [2, 3, 4, 5],
+              detail: "前期严禁在任务标题出现「青城弃徒」「止戈师兄」等泄底字样，令玩家以为雾中怪客/萧止戈是纯粹傲慢冷血的宗师，叶知闲只是普通山门隐士。"
+            },
+            payoff: {
+              chapters: [6, 7],
+              detail: "苍玄古坛归茶剑与问天玄霄跨千里共鸣，正式揭开二十年前三线同源：萧止戈本是叶知闲师兄，因至亲死于抢书焦土而立志绝兵；莫笑生因清规堂大火烧面而创《青城幻相》复仇。"
+            }
+          },
+          mapRoles: { 0: "foreshadow", 1: "foreshadow", 2: "foreshadow", 3: "foreshadow", 4: "misdirect", 5: "misdirect", 6: "payoff", 7: "aftermath" },
+          mapNotes: { 0: "半山雾擦肩「又添个傻的」", 1: "授归茶剑+断碑", 2: "松崖无锋压痕", 3: "师父微凝预警", 4: "银杏巷试探无剧透", 5: "听雨阁痛色伏笔", 6: "古坛共鸣全揭晓", 7: "师兄弟正面对决" }
+        },
+        {
+          id: 5,
+          code: "反转⑤",
+          title: "大义碎裂与山河警钟：遗书落空与铁剑北行",
+          triggerCh: 7,
+          badge: "第 7 章 · 天衡绝顶",
+          summary: "萧止戈写好功成自废伏法的遗书欲背万世骂名换百年无兵，却被叶知闲携北方加急军报棒喝点醒；同时呼应 Ch0「茶寮初心」，以凡人侠骨击碎两极偏执。",
+          stages: {
+            foreshadow: {
+              chapters: [0, 2, 5, 6],
+              detail: "Ch0 凡人茶寮立下「茶寮初心」与半山不伤松针擦肩；Ch2 磨平玄铁重剑刃；Ch5 莫笑生密档指出禁武正被朝堂利用；Ch6 苍玄剑灵警示「天衡正逼问武林脊梁」。"
+            },
+            misdirect: {
+              chapters: [5, 7],
+              detail: "天衡绝顶开战前，萧止戈端坐暴雪中亮出「大阵功成自废武功、独扛千古骂名」的死志遗书，极具悲情殉道者感染力，几乎令玩家动摇质疑拔剑意义。"
+            },
+            payoff: {
+              chapters: [7, 8, 9],
+              detail: "主角在茶寮初心双镜回响中以「护人之剑」驳倒双煞，北方雁门急报轰然击碎萧止戈最后的幻觉：拆弱民间侠气反招外患！萧止戈弃自裁独自北行守关，莫笑生碎面释怀，全员汇入 Ch8 雁门守城战。"
+            }
+          },
+          mapRoles: { 0: "foreshadow", 2: "foreshadow", 5: "foreshadow", 6: "foreshadow", 7: "payoff", 8: "aftermath", 9: "aftermath" },
+          mapNotes: { 0: "茶寮初心↔半山背影", 2: "无锋重剑不伤松针", 5: "密档首曝边防危机", 6: "古坛石碑警示", 7: "遗书撞上军报+双镜回响", 8: "五侠死守北关", 9: "无锋守碑 · 雪卸面" }
+        }
+      ];
+
+      // 8 Character Lanes x 10 Chapters (Ch0 .. Ch9)
+      const SWIMLANES = [
+        {
+          id: "yanqiu", name: "江砚秋", role: "主角 · 凡人入道剑客", color: "var(--chart-1)",
+          cells: [
+            { idt: "市井凡人", surf: "自 4 种谋生出身择一开局，茶寮挺身护老匠人，1 回合卡位配合沈听岚以鞘合击退敌，立茶寮初心获青松木牌。", hid: "毫无显赫家世的凡人底色，日后正是驳倒两大宗师偏执的最强支点；半山雾擦肩未认出重剑客。" },
+            { idt: "山门新徒", surf: "随沈听岚入门初见叶知闲，收青松木剑与「归茶旧剑」，择定入门剑路侧重。", hid: "尚未察觉归茶剑与后山断碑背后的二十年师门重担。" },
+            { idt: "松院试锋", surf: "与沈听岚默契胜出松院 2v2，子夜松崖护在师姐身前。", hid: "重逢半山雾中般的玄黑重剑背影，对「天衡恶名」首次起疑。" },
+            { idt: "问天破罡", surf: "破问天剑坛玄霄剑罡，领路引与百廿文下山游历。", hid: "将师父「留三分清醒」之嘱带入双城江湖。" },
+            { idt: "锦官侠名", surf: "护万里桥货船、巷战莫笑生、试台败陆沉舟获《断水斩浪刀》。", hid: "从火油味与陆沉舟密信中拼出天衡设局第一块拼图（反转①）。" },
+            { idt: "临安立名", surf: "听雨阁护楚汐退双煞，听剑楼接谢清秋十招获《墨竹点穴扇》。", hid: "承接谢清秋暗托与莫笑生密档，视域跃升至朝堂与边防（反转②③）。" },
+            { idt: "古坛宗骨", surf: "携双城名器破苍玄双石与二阶段剑灵，剑名震两川江南。", hid: "随归茶剑共鸣看全叶/萧/莫二十年决裂因果（反转④）。" },
+            { idt: "天衡问心", surf: "抉择「护/锋/中道」破归寂大阵，以「护人之剑」击碎双煞执念。", hid: "触发与 Ch0 茶寮初心双镜回响；若 `shadow_heart >= 60`，可夺阵称尊（黑化A）或接面焚戏（黑化B）。" },
+            { idt: "雁门执剑", surf: "与祝红缨、林楚汐、萧止戈、莫笑生五侠并肩守城退铁兵。", hid: "（黑化变体）A线孤锋率铁卫血洗不留降卒；B线偕莫笑生反杀权贵掀翻名门。" },
+            { idt: "归真剑首", surf: "返蜀听雨廊围炉夜话，收束双城情缘与 14 卷结局画卷。", hid: "（黑化终局）A线《孤锋镇世·剑冷山河》独守冷茶；B线《双面焚戏·无主江湖》焚尽假面。" }
+          ]
+        },
+        {
+          id: "tinglan", name: "沈听岚", role: "大师姐 · 序章引路 & 听雨同门", color: "var(--chart-3)",
+          cells: [
+            { idt: "茶寮鞘击", surf: "下山采药巡防青石镇，借主角卡位破绽以剑鞘合击震飞钢刀，问出茶寮初心并赠青松木牌引荐入山。", hid: "半山雾与重剑背影擦肩时本能按剑警觉，低语「好重的气息」，却仍未识出故人师伯。" },
+            { idt: "引荐入门", surf: "带主角推开蜀山山门，向叶知闲转述昨夜茶寮之事，邀主角日后并肩护翼合击。", hid: "早已默默认可主角不肯叫弱者挨刀的骨气。" },
+            { idt: "松崖挡风", surf: "与主角并肩胜出松院 2v2；子夜松崖巡检反手横剑替主角挡住半侧山风。", hid: "《松崖三剑之夜》被萧止戈指出右腕收剑慢半寸却未伤松针，暗生疑惑。" },
+            { idt: "送行同门", surf: "嘱托出蜀防身诀窍，留在山门照应门墙与同门支线《听岚心结》。", hid: "协助排查后山古碑剑痕与裂痕木剑坠心结。" },
+            { idt: "锦官传讯", surf: "在成都关键主线节点传书呼应，提示双城实战动向。", hid: "暗查松崖夜探者剑路与川西禁武令之联系。" },
+            { idt: "临安遥应", surf: "遥观江南风波，随同门支线进展精进「霜雪穿云」合击。", hid: "始终站在师门与双城之间做最稳妥的后援。" },
+            { id: "古坛并肩", surf: "随主角登江南苍玄古坛（推荐护盾同伴），共破双石与二阶段剑灵。", hid: "亲证师父与「止戈师伯」二十年前决裂真相（反转④）。" },
+            { id: "绝顶护翼", surf: "随同门登天衡绝顶助阵，见证茶寮初心与天衡三问双镜回响。", hid: "她早把青石镇雨夜那句话转述给叶师，成就师徒隔空印证。" },
+            { id: "后援稳阵", surf: "协助稳固蜀山与北行补给线，护佑同门驰援边关。", hid: "如昔年承诺般，永远稳稳护住阵脚左翼三步。（若主角踏入黑化线：苦劝不听后含泪断鞘退守蜀山护山门）" },
+            { id: "霜剑同心", surf: "听雨廊围炉夜话，情义达标则佩回青松剑坠解锁《霜剑同心》。", hid: "从青石镇雨夜的一鞘之缘走到长夜霜重的并肩归人。（黑化线互斥锁定，青松木剑坠独留冷廊）" }
+          ]
+        },
+        {
+          id: "yezhixian", name: "叶知闲", role: "蜀山掌门 · 恩师", color: "var(--chart-2)",
+          cells: [
+            { idt: "山门留白", surf: "序章不出山门，保持一派掌门稳重仪态与初见压轴感。", hid: "「不靠欺人、也能护人」的门风已借沈听岚与青松木牌在山下茶寮先行显影。" },
+            { idt: "山门首登场", surf: "听雨廊青石阶正式首亮相！听听岚转述茶寮之事后微笑收徒，授青松木剑与「归茶旧剑」。", hid: "刻意隐去归茶旧剑来历与后山断碑真相，不愿徒儿背负上代血债。" },
+            { idt: "松院考校", surf: "准许胜出者登问天坛，延续蜀山清修仪轨。", hid: "后山旧碑正是其当年刻痕，与夜访的萧止戈无声隔空对话。" },
+            { idt: "临行警示", surf: "赠路引叮嘱小心川西「残戏客」与天衡禁武令。", hid: "早已识破莫笑生与萧止戈身影，但仍放手让弟子自己看清是非。" },
+            { idt: "蜀山坐镇", surf: "托师叔余观涛在成都迎候照应。", hid: "听雨廊雨夜接下莫笑生抛来的半本天衡暗账（《青城残火夜》因果）。" },
+            { idt: "暗流牵挂", surf: "留在蜀山守山门，关注双城局势递进。", hid: "昔年清规堂大火中暗送莫笑生半口真气的旧恩，开始在杭州发酵。" },
+            { idt: "旧剑共鸣", surf: "虽未亲临苍玄古坛，却以归茶剑牵引出二十年师门分歧。", hid: "揭晓其与师兄萧止戈因抢书惨案各走极端的历史全貌（反转④）。" },
+            { idt: "携报点醒", surf: "携北方边防加急军报直抵天衡绝顶，并以听岚转述之茶寮初心点题！", hid: "以军报铁证打破师兄「封剑即太平」执迷，逼其北行救国（反转⑤）。" },
+            { idt: "山门后盾", surf: "稳固西南江湖大后方，调度同门驰援物资。", hid: "目睹新一代弟子与昔年故人同守雁门，放下二十年心结。" },
+            { idt: "廊下迎归", surf: "听雨廊灯影下笑迎归帆，主持围炉夜话总结十章江湖路。", hid: "确认蜀山剑脉薪火已立，真正无愧于当年苍玄之誓。" }
+          ]
+        },
+        {
+          id: "hongying", name: "祝红缨", role: "醉仙居掌柜 / 赤卫遗孤", color: "var(--error)",
+          cells: [
+            { idt: "蜀道伏脉", surf: "尚未登场；成都坊间只闻锦里醉仙居女掌柜泼辣精明。", hid: "隐姓埋名走镖养活千户赤卫遗孤；若主角选「镖局伙计」，已在蜀道镖路埋下同源彩蛋。" },
+            { idt: "锦里初立", surf: "未出场；在成都锦里稳固醉仙居与各路镖队人脉。", hid: "表面嗜财爱酒，暗中替蜀南边陲孤村汇总药粮与银钱。" },
+            { idt: "暗流摩擦", surf: "未出场；川西已有无纹青铜铁牌外围探子暗中盘查商栈。", hid: "与天衡盟剪除民间武力的暗流日渐摩擦，防备黑白两道暗箭。" },
+            { idt: "山雨欲来", surf: "主角启程赴成都，祝红缨已在万里桥渡口静待商货。", hid: "赤卫玄铁令暗网已察觉官铁异常与天衡探子入川。" },
+            { idt: "烈火红缨", surf: "看似爱财泼辣，偕江砚秋护船并在银杏夜巷破莫笑生假面。", hid: "激战后显露暗寄银两往蜀南孤村与「赤卫玄铁令」真身（去提前剧透）。" },
+            { idt: "稳守西川", surf: "留镇成都协调赤卫旧部，通过双城锦书案传递情报。", hid: "知晓江湖不止西川仇怨，尚有朝堂密使图谋西南商道。" },
+            { idt: "令印证史", surf: "遥相呼应江南古坛，赤卫旧案汇入二十年武林变局大图。", hid: "明白父辈当年被剪除竟同出自天衡「止戈」一盘大棋。" },
+            { idt: "双刀问锋", surf: "随行登上天衡绝顶，枪刀相鸣直面天衡双煞与灭族宿命。", hid: "以「背负血海仍愿护活人」的姿态，直接证伪萧止戈的绝世悲观。" },
+            { idt: "红缨守关", surf: "提红缨枪奔赴雁门城头，协同旧部死守北关风雪女墙。", hid: "将地下赤卫的血性真正摆到护国保民的阳光之下。（黑化A线：痛斥你比萧止戈更绝情，率赤卫旧部孤守西翼并决裂）" },
+            { idt: "九灯归乡", surf: "锦里摆《赤卫归乡簿》与长明九灯，三十二处商栈重挂赤卫旗。", hid: "（原成都第5幕错位尾声移至此章，与苏阿禾、罗松年共贺真归宿；黑化线永不解锁此团圆）" }
+          ]
+        },
+        {
+          id: "chuxi", name: "林楚汐", role: "抄书学徒 / 天心阁遗孤", color: "var(--chart-4)",
+          cells: [
+            { idt: "孤山避世", surf: "未出场；隐居杭州孤山旧书肆抄书补伞。", hid: "天心阁血脉封于伞骨；若主角选「寒窗抄书学徒」，已在古篆墨迹埋下识字共鸣彩蛋。" },
+            { idt: "西湖潜藏", surf: "未出场；天生「剑心通明」令其畏听刀剑悲鸣。", hid: "柳叔与旧书肆暗中遮掩其行踪，避开江湖耳目。" },
+            { idt: "伞骨沉重", surf: "未出场；仍独自修补破损碧荷油纸伞、誊写江南诗抄。", hid: "伞骨内封的《天心剑谱》与「清澜」古剑随江湖风云隐隐作响。" },
+            { idt: "暗探逼近", surf: "临安渐传前朝奇书风声，旧书肆外已有陌生眼线徘徊。", hid: "天衡密探开始收紧西湖周边排查网。" },
+            { idt: "江南风声", surf: "尚未与主角见面，但成都风波已震动江南地下情报网。", hid: "谢清秋已暗中留意孤山听雨阁动向，提前布防画舫。" },
+            { idt: "清澜出鞘", surf: "听雨阁遭围首次拔出伞中清澜剑合战双煞，泪诉畏剑恐惧。", hid: "实得谢清秋听剑楼十招阵暗中调虎离山相护（反转②），交出真心。" },
+            { idt: "音律证剑", surf: "携天心剑意声援古坛破阵，明确剑谱本为护生非争胜。", hid: "告别自责逃避，从被保护者转为主动执伞分担风雨的同行者。" },
+            { idt: "青荷护阵", surf: "天衡绝顶撑碧荷油纸伞护住阵眼，直面灭门宗师萧止戈。", hid: "「听尽刀光悲欢仍愿执伞」，给予主角最核心的护人信念支撑。" },
+            { idt: "伞剑破雪", surf: "五侠合守雁门北关，以清澜剑光兼顾护盾与反击破阵。", hid: "以行动证明当年林氏全家誓死护下的武林气运，今日确能救城。（黑化B线：目睹你与莫笑生焚毁听剑楼契券，独撑碧荷伞雨中背过身去）" },
+            { idt: "断桥共伞", surf: "北关雪散后立于断桥春雨，共执青荷伞或设听雨琴剑义塾。", hid: "（原杭州第5幕错位尾声移至此章，天心剑意化作护乡灯火；黑化线互斥锁定，断桥独余冷雨）" }
+          ]
+        },
+        {
+          id: "moxiaosheng", name: "莫笑生", role: "残戏客 / 青城清规遗火", color: "var(--warning)",
+          cells: [
+            { idt: "戏折初传", surf: "未露面；茶寮避雨客偶谈川西紫袖戏子专拆虚名匾额的奇闻。", hid: "清规堂大火幸存者，戴裂纹白瓷笑面，静候新一批年轻剑客入局。" },
+            { idt: "暗流试探", surf: "未正面登场；继续搜集名门正派两面三刀之实证。", hid: "实则与天衡盟保持若即若离的危险合作，各怀鬼胎。" },
+            { idt: "暗流潜行", surf: "未现山门；在川蜀与江南之间布置绯红傀儡丝耳目。", hid: "借名门丑闻测试江湖各派虚实。" },
+            { idt: "师门点名", surf: "叶知闲警告弟子提防「专掀名宿旧账的残戏客」。", hid: "曾夜投《青城残火夜》暗账至听雨廊，还清叶师当年半口真气救命之恩。" },
+            { idt: "银杏破相", surf: "锦里钉绯红戏本、银杏夜巷拦路斗剑，狂言刺痛祝红缨。", hid: "故意充当疯癫反派制造误判，实则借乱影测江砚秋剑心成色。" },
+            { idt: "反手抛牌", surf: "初随萧止戈围攻听雨阁，骤然【反转③】抛出密档救场！", hid: "忍无可忍拆穿朝堂密使借天衡之手削弱边防的真正黑幕。" },
+            { idt: "大火揭底", surf: "随苍玄古坛揭旧案，其青城百年正传奇才与烧面源流彻底大白。", hid: "（取消旧版遇敌标题直接写「青城弃徒」，在此章才完整揭示痛史）" },
+            { idt: "面具碎裂", surf: "天衡绝顶搭台终问；战败后裂纹白瓷笑面碎落石坪。", hid: "露出火疤下清冷容颜，叹「清规堂大火真灭了」，卸下十年疯癫执念。" },
+            { idt: "傀儡缚奸", surf: "翻上雁门女墙，绯红傀儡丝绑牢朝堂内应、甩碎密函并肩杀敌。", hid: "以行动洗刷半生荒唐戏，替人间撕掉卖国贼的最后画皮。" },
+            { idt: "卸面隐市", surf: "《青城雪卸面》：碎面埋雪，卸袍隐入蜀川茶肆烟火。", hid: "（黑化B线）笑递第二张白瓷笑面，与你同烧名门秩序《双面焚戏·无主江湖》。" }
+          ]
+        },
+        {
+          id: "xiaozhige", name: "萧止戈", role: "天衡尊者 / 磨剑止戈者", color: "var(--chart-6)",
+          cells: [
+            { idt: "雾中擦肩", surf: "半山晨雾肩背裹布长条重物下山，仅留一句「叶师门下，又添了个傻的」（未标姓名）。", hid: "最后一次悄然上山看旧碑；茶寮强搜铁器的无纹青铜牌即其外围禁武爪牙（零剧透伏笔）。" },
+            { idt: "天衡暗影", surf: "未出场；江湖只知天衡盟强势推行禁武令。", hid: "磨平百斤玄铁重剑双刃，立誓以己身换百年无兵。" },
+            { idt: "松崖背影", surf: "子夜现身《松崖三剑之夜》，指点沈听岚收剑破绽后退入云涛。", hid: "连松针也未折断半片——回扣序章半山气息，伏笔其与叶师同源（反转④）。" },
+            { idt: "重剑预警", surf: "师父叮嘱遇玄铁重剑客须留三分清醒。", hid: "加快布局双城，欲一口气收编天下宗门、封存《天心剑谱》与赤卫令。" },
+            { idt: "暗布棋局", surf: "未亲临；【反转①】暗派棋子借官铁走私逼陆沉舟试探蜀山剑骨。", hid: "自以为算尽江湖私欲，却未察觉天衡体系已渗入朝堂买办钉子。" },
+            { idt: "无锋压境", surf: "亲率莫笑生围困听雨阁，望向林楚汐时眼底竟露真实痛色。", hid: "索《天心剑谱》只为封兵；但遭莫笑生【反转③】拆台后局势开始失控。" },
+            { idt: "昔年痛史", surf: "借古坛揭示二十年前至亲惨死抢书焦土、与叶知闲决裂之因。", hid: "玩家至此方懂其「武道即乱源」偏执背后的沉重血泪（反转④）。" },
+            { idt: "遗书崩碎", surf: "绝顶摊出功成自废伏法遗书；【反转⑤】遭雁门急报当头棒喝！", hid: "（黑化A线）被反夺封剑大阵与天衡令，临倒前惊觉你比自己当年走得更冷更绝。" },
+            { idt: "独守绝雪", surf: "先期独守雁门城门结霜迎敌，终与江祝林莫五侠并肩破阵。", hid: "晨光中彻悟「救下北关的不是无兵死水，而是江湖活生生的热剑」。" },
+            { idt: "无锋守碑", surf: "《无锋守北碑》：柱无锋重剑镇守北关风碑，至死方休。", hid: "（黑化A线）失去大阵与门生后生死未卜或成孤碑；主角替位成更冷酷的执剑尊者。" }
+          ]
+        },
+        {
+          id: "factions", name: "陆沉舟 / 谢清秋 / 朝堂密使", role: "双城名宿与幕后黑手线", color: "var(--chart-5)",
+          cells: [
+            { idt: "铜牌初现", surf: "青石镇茶寮出现腰悬「无纹青铜铁牌」的暗桩强搜老匠人铁器（一刷误认地痞差役）。", hid: "实为朝堂卖国密使借天衡禁武令清理民间铁器与地方武装的最底层触角。" },
+            { idt: "潜流未显", surf: "陆沉舟名震西川；谢清秋执掌临安听剑楼；朝野表面承平。", hid: "朝堂卖国权贵密使已开始借天衡盟「禁武」名义清理地方武装。" },
+            { idt: "茶市侧影", surf: "陆沉舟曾于山脚茶市/松崖外线试探蜀山小辈（支线伏笔）。", hid: "密使暗中向川西走私军火与官铁，寻找介入天衡棋局之缺口。" },
+            { idt: "双城帖出", surf: "顾云舟指出成都陆沉舟、杭州谢清秋为必访两大试剑目标。", hid: "双城暗探同时被调动，西湖与锦里风暴将起。" },
+            { idt: "陆沉舟入局", surf: "武侯祠/试台横刀迎战江砚秋；败后赠《断水斩浪刀》并陪礼。", hid: "【反转①】识破自己遭天衡借火油官铁局利用，交出指向临安之密信。" },
+            { idt: "谢清秋掩护", surf: "谢清秋听剑楼摆十招阵；战后赠《墨竹点穴扇》并警示古坛异响。", hid: "【反转②】实为明战暗护林楚汐；【反转③】朝堂密使黑手被莫笑生密档曝光。" },
+            { idt: "双城余波", surf: "断流剑、梅影剑与刀扇武学助主角破苍玄古坛；名宿遥观变局。", hid: "朝堂密使失去天衡掩护后狗急跳墙，加速勾结塞外铁兵南犯。" },
+            { idt: "边报呈堂", surf: "朝堂权贵坐大与塞外压境的加急军报直冲天衡绝顶。", hid: "无声的幕后黑手化作客观灭顶危机，直接引爆【反转⑤】。" },
+            { idt: "密使伏诛", surf: "朝堂通敌密使偕塞外铁兵统领与城内暗桩正面现身雁门。", hid: "内应被莫笑生傀儡丝擒获，统领与密使在五侠合战下彻底溃灭。" },
+            { idt: "双城雅集", surf: "陆沉舟与谢清秋共书《双城剑志》，柳叔与茶博士再续平话。", hid: "江湖不再被假借大义操纵，双城与蜀山互通声气。" }
+          ]
+        }
+      ];
+
+      const FAULTS = [
+        {
+          id: "f0",
+          tag: "升级项 · 序章凡人开局",
+          title: "补入第 0 章序章（4 出身 + 合击教学 + 6 命格 + 4 早结）",
+          severity: "开局代入升级",
+          summary: "旧版直接空降 Ch1 拜师、且仅开放 3/6 命格；方案 A 新增第 0 章《溪畔夜雨与青石阶》，以凡人市井 4 出身 + 沈听岚以鞘合击 1 回合教学战激活全 6 命格，并配 4 个可回溯早结彩蛋与 Ch7 双镜回响。",
+          affectedRows: [0, 1, 2, 7],
+          evidenceFile: "prologue_script_draft.md & chapter1_build_system.gd",
+          oldState: "开局直接 `story_shushan_initiation`，6 种 `TALENTS` 仅在拜师三选使用 `talent_boji / talent_jixia / talent_wuxue`，另 3 种缺少剧情入口，且合击玩法缺自然预告。",
+          newPlan: "Ch0 凡人茶寮挡锋 + 沈听岚以鞘合击解围授予全 6 大命格，Ch1 改为拜师剑路侧重且由叶知闲压轴首登场；含 4 个即时早结彩蛋与 Ch7 双镜回响。"
+        },
+        {
+          id: "f1",
+          tag: "断层一 · 高潮扶正",
+          title: "补齐「7 章半截主线 → 10 章完整主线」脊梁",
+          severity: "结构主干修复",
+          summary: "旧版 `CHAPTERS` 到第 6 章苍玄终战就直接进入第 7 章围炉结局；真正的双煞高潮（天衡绝顶）与五侠终战（雁门北关）被迫孤悬在地图支线/独立按钮上。",
+          affectedRows: [6, 7, 8, 9],
+          evidenceFile: "chapter1_full_journey_director.gd",
+          oldState: "`CHAPTERS` 仅定义 7 项（ch1_init 至 ch7_epilogue），`compute_status` 在 `ch2_altar_won` 后即判定主线通关并触发 `story_journey_epilogue`。",
+          newPlan: "Ch6 苍玄古坛转定位为「二十年旧案总揭晓」承转章；将 `ch2_tianheng_summit`（Ch7）与 `ch3_north_pass_finale`（Ch8）扶正进主线序列，Ch9 才开围炉结局。"
+        },
+        {
+          id: "f2",
+          tag: "断层二 · 剧场自动衔接",
+          title: "修复战前/战后剧场跳转丢失，闭环反转演出",
+          severity: "流程衔接修复",
+          summary: "旧版主线快进入口直调 `_launch_ch2_battle`，直接跳过 `story_ch2_chengdu_pre` / `story_ch2_hangzhou_pre`，且未赋值 `_pending_*_post_story_id`，导致战后反转剧场无法自动弹出。",
+          affectedRows: [4, 5],
+          evidenceFile: "chapter1_mode_view.gd",
+          oldState: "`_on_journey_advance` 第 4652–4657 行在 `_journey_ch2_chengdu` 与 `_journey_ch2_hangzhou` 分支直接 `_launch_ch2_battle`，跳过战前与战后剧场。",
+          newPlan: "所有主线战役统一封装为 `pre_story -> battle -> pending_post_story` 自动流转，确保陆沉舟交密信（反转①）与谢清秋暗护托付（反转②）必播不漏。"
+        },
+        {
+          id: "f3",
+          tag: "断层三 · 双城文案与时序",
+          title: "校准双城五幕第 4 幕错位文案，消除第 5 幕时序倒挂",
+          severity: "叙事时序修复",
+          summary: "杭州第 4 幕写「血战钱塘水阁总坛首领」却打谢清秋十招切磋；更严重的是成都/杭州第 5 幕直接播「北关雪散后」的终章尾声，主角还没去北关就已经在回乡拜堂。",
+          affectedRows: [4, 5, 9],
+          evidenceFile: "westlake_ten_views_director.gd & chengdu_bashu_views_director.gd",
+          oldState: "`HANGZHOU_MAIN_ACTS[3]` 文案与 `ch2_hangzhou_pavilion` 错位；`hz_main_5` 绑 `story_epilogue_chuxi_umbrella`、`cd_main_5` 绑 `story_epilogue_hongying_redguard`。",
+          newPlan: "第 4 幕文案严格对齐陆沉舟/谢清秋真实战局；Ch4/Ch5 收束在合战破相与离城线索，把「赤卫九灯 / 断桥白首」正式收归 Ch9 凯旋后触发。"
+        },
+        {
+          id: "f4",
+          tag: "断层四 · 去剧透标题重构",
+          title: "重构剧透式偶遇标题与开城台词，保住反转张力",
+          severity: "悬念节奏修复",
+          summary: "旧版人物偶遇标题与入城台词直接写透「青城弃徒」「止戈师兄」「终局揭秘·执手共白头」和「暗寄银两给孤村」，玩家尚未进剧情已被界面剧透。",
+          affectedRows: [0, 1, 2, 3, 4, 5, 6, 7],
+          evidenceFile: "xiake_stroll_encounters.gd & chapter1_full_journey_director.gd",
+          oldState: "`xiake_stroll_encounters.gd` 存在「林楚汐·终局揭秘」「莫笑生·第二层·暗藏疑点（青城旧筋骨）」「萧止戈·第四层·终局揭露」及「双城暗线·锦里破相」等剧透标。",
+          newPlan: "全面改为线索意象式标题（如《银杏裂瓷响》《孤山伞影》《松崖无锋痕》），把身份揭秘严格锁定在对应反转触发节点。"
+        },
+        {
+          id: "f5",
+          tag: "升级项二 · 双镜黑化线",
+          title: "方向 C：Ch4–6 积累蒙尘值，Ch7 分叉双镜黑化终局",
+          severity: "重玩深度升级",
+          summary: "为单向正道主线补入真实代价感：Ch4–6 通过冷酷抉择积累 `shadow_heart` 剑心蒙尘值，≥60 时在 Ch7 绝顶解锁萧止戈之镜《以血止戈》与莫笑生之镜《双面焚戏》，改写 Ch8–9 并互斥正线五侠/红颜结局。",
+          affectedRows: [4, 5, 6, 7, 8, 9],
+          evidenceFile: "storyline_branch_tree_standalone.html & xiake_ending_gallery.gd",
+          oldState: "旧版仅单向正道通关，缺少「拿人心换力量」的道德代价分叉，也未呼应双煞「两面偏执铜镜」的堕落可能。",
+          newPlan: "引入 `shadow_heart` 隐藏值与 Ch7 暗红双分叉（A 铁腕尊者 / B 焚戏狂徒），使正道与双暗线构成对称三极结构。"
+        }
+      ];
+
+      const COMPARE_ROWS = [
+        { idx: 0, oldCh: "（无序章）直接空降山门", oldNote: "缺身世代入，6 命格仅用 3 种，合击玩法缺乏前置演出预告", planA: "第 0 章 · 溪畔夜雨与青石阶", planNote: "4 凡人出身 + 沈听岚以鞘合击 1 回合战 + 全 6 命格 + 茶寮初心 + 4 彩蛋早结 + 半山擦肩", faults: ["f0", "f4"] },
+        { idx: 1, oldCh: "第一章 · 蜀山拜师", oldNote: "叶知闲开局即授三选命格；归茶剑未明示伏笔", planA: "第 1 章 · 蜀山拜师", planNote: "随听岚入山初见叶知闲压轴首登场；改为剑路侧重三选（不重复发命格）+ 断碑伏笔", faults: ["f0", "f4"] },
+        { idx: 2, oldCh: "第二章 · 山门试锋", oldNote: "松院 2v2；《松崖三剑之夜》挂在自由偶遇池", planA: "第 2 章 · 山门试锋", planNote: "承茶寮合击默契，松院 2v2 锚定《松崖三剑之夜》并回扣序章半山雾中重剑背影", faults: ["f0", "f4"] },
+        { idx: 3, oldCh: "第三章 · 问天出山", oldNote: "破问天剑罡；临行提「残戏客」与禁武令", planA: "第 3 章 · 问天出山", planNote: "保留预警并收敛泄底词，为反转①③④建立合理悬念预期", faults: ["f4"] },
+        { idx: 4, oldCh: "第四章 · 锦官行旅（含错位第5幕）", oldNote: "快进跳过 pre/post 剧场；第4幕文案错位；第5幕提前播北关归后赤卫九灯", planA: "第 4 章 · 锦官行旅 + 反转①", planNote: "pre→battle→post 闭环；去祝红缨开城剧透；校准第4幕文案；含蒙尘诱因 +25", faults: ["f2", "f3", "f4", "f5"] },
+        { idx: 5, oldCh: "第五章 · 临安寻剑（含错位第5幕）", oldNote: "快进跳过 pre/post；第4幕误写黑衣总坛；第5幕提前播断桥白首尾声", planA: "第 5 章 · 临安寻剑 + 反转②③", planNote: "校准谢清秋十招约战文案与剧场衔接；引爆反转②③；含蒙尘诱因 +25", faults: ["f2", "f3", "f4", "f5"] },
+        { idx: 6, oldCh: "第六章 · 苍玄终战（伪终点）", oldNote: "打完苍玄剑灵直接判定全剧通关，跳过双煞与北关", planA: "第 6 章 · 苍玄古坛 + 反转④", planNote: "转为承转破局揭晓二十年旧案；含强吞剑煞蒙尘诱因 +30", faults: ["f1", "f4", "f5"] },
+        { idx: 7, oldCh: "（游离支线）天衡绝顶", oldNote: "仅大地图可点 `launch_tianheng_summit`，不计入 `CHAPTERS`", planA: "第 7 章 · 天衡绝顶 + 反转⑤ / 黑化分叉", planNote: "扶正主线高潮并触发 Ch0 双镜回响；若蒙尘 ≥60 可分叉黑化 A/B", faults: ["f0", "f1", "f4", "f5"] },
+        { idx: 8, oldCh: "（游离支线）雁门北关", oldNote: "仅大地图 `launch_north_pass` 可入，未与主线7章联动", planA: "第 8 章 · 雁门北关 / 暗黑变体", planNote: "正线五侠并肩守城；黑化 A 走《孤锋镇雁门》，黑化 B 走《双煞反杀台》", faults: ["f1", "f5"] },
+        { idx: 9, oldCh: "第七章 · 剑心归真（过早收束）", oldNote: "苍玄胜后直接进围炉，双城尾声已在Ch4/5提前演完", planA: "第 9 章 · 剑心归真 / 暗黑终局", planNote: "正线归束红缨九灯/楚汐断桥伞与 14 卷；黑化收束《孤锋镇世》或《双面焚戏》", faults: ["f1", "f3", "f5"] }
+      ];
+
+      let state = {
+        activeTab: "tab1",
+        selectedCh: 0,
+        phaseFilter: "all",
+        showTension: true,
+        showMystery: true,
+        perspective: "both",
+        focusedCast: "all",
+        swimSelected: { charId: "yanqiu", ch: 0 },
+        selectedReversal: "all",
+        selectedFault: "all",
+        reviews: loadReviews()
+      };
+
+      function loadReviews() {
+        const init = {};
+        CHAPTERS.forEach((c) => { init[c.num] = { status: "pending", note: "" }; });
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            Object.keys(init).forEach((k) => {
+              if (parsed[k]) init[k] = parsed[k];
+            });
+          }
+        } catch (e) {}
+        return init;
+      }
+
+      function saveReviews() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reviews)); } catch (e) {}
+        updateReviewSummary();
+      }
+
+      function updateReviewSummary() {
+        const vals = Object.values(state.reviews);
+        const approved = vals.filter((v) => v.status === "approved").length;
+        const revise = vals.filter((v) => v.status === "revise").length;
+        document.getElementById("reviewSummaryPill").textContent = `审阅进度：已拍板 ${approved}/${CHAPTERS.length} · 需微调 ${revise}`;
+      }
+
+      const TAB_META = [
+        { id: "tab1", label: "Tab 1 · 十章主线与张力曲线" },
+        { id: "tab2", label: "Tab 2 · 8 位角色十章泳道图" },
+        { id: "tab3", label: "Tab 3 · 五大反转联动追踪" },
+        { id: "tab4", label: "Tab 4 · 旧版 vs 方案 A 诊断" }
+      ];
+
+      function renderTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const tid = btn.dataset.tab;
+          const meta = TAB_META.find((t) => t.id === tid);
+          btn.textContent = meta.label;
+          const on = state.activeTab === tid;
+          btn.className = [
+            "tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors",
+            on
+              ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+              : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] hover:border-[var(--primary)]"
+          ].join(" ");
+        });
+        document.querySelectorAll(".tab-panel").forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== `panel-${state.activeTab}`);
+        });
+      }
+
+      function svgEl(tag, attrs, text) {
+        const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+
+      function smoothPath(pts) {
+        let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i], p1 = pts[i + 1], cx = (p0.x + p1.x) / 2;
+          d += ` C ${cx.toFixed(1)} ${p0.y.toFixed(1)}, ${cx.toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+        }
+        return d;
+      }
+
+      function renderTab1Chart() {
+        const svg = document.getElementById("tab1Chart");
+        svg.innerHTML = "";
+        const W = 1000, H = 220, padL = 44, padR = 24, padT = 36, padB = 34;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        const xOf = (i) => padL + (i + 0.5) * (plotW / CHAPTERS.length);
+        const yOf = (v) => padT + plotH * (1 - v / 100);
+
+        const bands = [
+          { start: 0, span: 4, label: "序章与山门（0–3）", fill: "var(--chart-2)" },
+          { start: 4, span: 2, label: "双城历练（4–5）", fill: "var(--chart-1)" },
+          { start: 6, span: 2, label: "古坛破局（6–7）", fill: "var(--warning)" },
+          { start: 8, span: 2, label: "北关归真（8–9）", fill: "var(--success)" }
+        ];
+        bands.forEach((b) => {
+          const bx = padL + b.start * (plotW / CHAPTERS.length);
+          const bw = b.span * (plotW / CHAPTERS.length);
+          svg.appendChild(svgEl("rect", { x: bx + 2, y: padT - 10, width: bw - 4, height: plotH + 12, rx: "6", fill: b.fill, "fill-opacity": "0.06" }));
+          svg.appendChild(svgEl("text", { x: bx + bw / 2, y: 20, "text-anchor": "middle", fill: "var(--muted-foreground)", "font-size": "12" }, b.label));
+        });
+
+        [25, 50, 75, 100].forEach((v) => {
+          const y = yOf(v);
+          svg.appendChild(svgEl("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: "var(--card-border)", "stroke-width": "1", "stroke-dasharray": v === 50 ? "4 4" : "none" }));
+          svg.appendChild(svgEl("text", { x: padL - 8, y: y + 4, "text-anchor": "end", fill: "var(--muted-foreground)", "font-size": "12" }, `${v}`));
+        });
+
+        const ax = xOf(state.selectedCh);
+        svg.appendChild(svgEl("line", { x1: ax, y1: padT - 6, x2: ax, y2: H - padB, stroke: "var(--primary)", "stroke-width": "2", opacity: "0.35" }));
+
+        const tPts = CHAPTERS.map((c, i) => ({ x: xOf(i), y: yOf(c.tension), c }));
+        const mPts = CHAPTERS.map((c, i) => ({ x: xOf(i), y: yOf(c.mystery), c }));
+
+        if (state.showMystery) {
+          svg.appendChild(svgEl("path", { d: smoothPath(mPts), fill: "none", stroke: "var(--chart-3)", "stroke-width": "2.2", "stroke-dasharray": "6 4", "stroke-linecap": "round" }));
+        }
+        if (state.showTension) {
+          const d = smoothPath(tPts);
+          svg.appendChild(svgEl("path", { d: `${d} L ${tPts[tPts.length - 1].x.toFixed(1)} ${(H - padB).toFixed(1)} L ${tPts[0].x.toFixed(1)} ${(H - padB).toFixed(1)} Z`, fill: "var(--chart-1)", "fill-opacity": "0.10" }));
+          svg.appendChild(svgEl("path", { d, fill: "none", stroke: "var(--chart-1)", "stroke-width": "2.8", "stroke-linecap": "round" }));
+        }
+
+        CHAPTERS.forEach((c, i) => {
+          const pt = tPts[i], mp = mPts[i];
+          const isAct = c.num === state.selectedCh;
+          const g = svgEl("g", { class: "cursor-pointer" });
+          g.addEventListener("click", () => { state.selectedCh = c.num; renderTab1(); });
+
+          g.appendChild(svgEl("rect", { x: pt.x - 36, y: padT - 10, width: "72", height: plotH + 38, fill: "transparent" }));
+
+          if (state.showMystery) {
+            g.appendChild(svgEl("circle", { cx: mp.x, cy: mp.y, r: isAct ? "4.5" : "3", fill: "var(--card)", stroke: "var(--chart-3)", "stroke-width": "2" }));
+          }
+          if (state.showTension) {
+            g.appendChild(svgEl("circle", {
+              cx: pt.x, cy: pt.y, r: isAct ? "7" : "4.5",
+              fill: isAct ? "var(--primary)" : "var(--card)",
+              stroke: isAct ? "var(--primary-foreground)" : (c.num === 0 ? "var(--chart-2)" : "var(--chart-1)"),
+              "stroke-width": "2.2"
+            }));
+          }
+
+          c.reversals.forEach((rid, rIdx) => {
+            const ox = c.reversals.length === 2 ? (rIdx === 0 ? -18 : 18) : 0;
+            const rx = pt.x + ox, ry = Math.max(30, pt.y - 20);
+            const s = 6.5;
+            g.appendChild(svgEl("polygon", {
+              points: `${rx},${ry - s} ${rx + s},${ry} ${rx},${ry + s} ${rx - s},${ry}`,
+              fill: isAct ? "var(--error)" : "var(--warning)", stroke: "var(--card)", "stroke-width": "1.5"
+            }));
+            g.appendChild(svgEl("text", { x: rx, y: ry - 10, "text-anchor": "middle", fill: isAct ? "var(--error)" : "var(--foreground)", "font-size": "12", "font-weight": "700" }, `反转${["①", "②", "③", "④", "⑤"][rid - 1]}`));
+          });
+
+          const shortLabel = c.num === 0 ? "0.序章" : `${c.num}.${c.title.slice(0, 2)}`;
+          g.appendChild(svgEl("text", {
+            x: pt.x, y: H - 10, "text-anchor": "middle",
+            fill: isAct ? "var(--primary)" : "var(--muted-foreground)",
+            "font-size": "12", "font-weight": isAct ? "700" : "500"
+          }, shortLabel));
+
+          svg.appendChild(g);
+        });
+      }
+
+      function statusBadgeInfo(st) {
+        if (st === "approved") return { text: "已拍板", cls: "border-[var(--success)] text-[var(--success)]" };
+        if (st === "revise") return { text: "需微调", cls: "border-[var(--warning)] text-[var(--warning)]" };
+        return { text: "待审阅", cls: "border-[var(--border)] text-[var(--muted-foreground)]" };
+      }
+
+      function renderTab1() {
+        renderTab1Chart();
+
+        const phases = [
+          { id: "all", label: "全部十章" },
+          { id: "mountain", label: "序章与山门 (0–3)" },
+          { id: "cities", label: "双城历练 (4–5)" },
+          { id: "climax", label: "古坛破局 (6–7)" },
+          { id: "finale", label: "北关归真 (8–9)" }
+        ];
+        const pfBar = document.getElementById("phaseFilterBar");
+        pfBar.innerHTML = "";
+        phases.forEach((p) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = p.label;
+          b.className = [
+            "text-xs px-2.5 py-1 rounded-lg border transition-colors",
+            state.phaseFilter === p.id
+              ? "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)] font-semibold"
+              : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+          ].join(" ");
+          b.addEventListener("click", () => { state.phaseFilter = p.id; renderTab1(); });
+          pfBar.appendChild(b);
+        });
+
+        const jrBar = document.getElementById("quickRevJumpBar");
+        jrBar.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">直达反转：</span>`;
+        REVERSALS.forEach((r) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = `${r.code} (Ch${r.triggerCh})`;
+          b.className = [
+            "text-xs px-2 py-1 rounded-lg border transition-colors",
+            state.selectedCh === r.triggerCh
+              ? "border-[var(--error)] text-[var(--error)] bg-[var(--card)] font-semibold"
+              : "border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--card)] hover:border-[var(--error)]"
+          ].join(" ");
+          b.addEventListener("click", () => {
+            state.phaseFilter = "all";
+            state.selectedCh = r.triggerCh;
+            renderTab1();
+          });
+          jrBar.appendChild(b);
+        });
+
+        const list = document.getElementById("timelineList");
+        list.innerHTML = "";
+        CHAPTERS.filter((c) => state.phaseFilter === "all" || c.phase === state.phaseFilter).forEach((c) => {
+          const isAct = c.num === state.selectedCh;
+          const revObj = state.reviews[c.num] || { status: "pending", note: "" };
+          const stInfo = statusBadgeInfo(revObj.status);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = [
+            "w-full text-left p-3.5 rounded-xl border transition-all space-y-2",
+            isAct
+              ? "bg-[var(--card)] border-[var(--primary)] ring-1 ring-[var(--primary)]"
+              : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"
+          ].join(" ");
+          const chTag = c.num === 0 ? "第 0 章 · 序章" : `第 ${c.num} 章`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-bold px-2 py-0.5 rounded ${isAct ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"}">${chTag}</span>
+                <span class="text-sm font-semibold truncate">${c.title}</span>
+                ${c.num === 0 ? `<span class="text-xs px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-medium">4早结</span>` : ""}
+                ${c.reversals.map((rid) => `<span class="text-xs px-1.5 py-0.5 rounded border border-[var(--error)] text-[var(--error)] font-medium">反转${["①", "②", "③", "④", "⑤"][rid - 1]}</span>`).join("")}
+              </div>
+              <span class="text-xs px-1.5 py-0.5 rounded border ${stInfo.cls} shrink-0">${stInfo.text}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">${c.loc}</div>
+            <div class="flex items-center gap-3 text-xs">
+              <div class="flex-1 h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div class="h-full bg-[var(--chart-1)] rounded-full" style="width:${c.tension}%"></div>
+              </div>
+              <span class="text-[var(--muted-foreground)] tabular-nums shrink-0">张力 ${c.tension}</span>
+            </div>
+          `;
+          card.addEventListener("click", () => { state.selectedCh = c.num; renderTab1(); });
+          list.appendChild(card);
+        });
+
+        // Inspector
+        const ch = CHAPTERS[state.selectedCh];
+        const revData = state.reviews[ch.num] || { status: "pending", note: "" };
+        const chRevs = REVERSALS.filter((r) => ch.reversals.includes(r.id));
+        const insp = document.getElementById("chapterInspector");
+        const chBadge = ch.num === 0 ? "第 0 章 · 序章" : `第 ${ch.num} 章`;
+        insp.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">${chBadge}</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${ch.phaseLabel}</span>
+                <h3 class="text-base font-bold">${ch.title}</h3>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">舞台地点：${ch.loc}</div>
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                ${ch.scriptIds.map((sid) => `<code class="text-xs px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--code-foreground)]">${sid}</code>`).join("")}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="inspPrev" type="button" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)]">上一章</button>
+              <button id="inspNext" type="button" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)]">下一章</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--chart-1)] space-y-1">
+              <div class="font-semibold text-[var(--chart-1)]">表面玩家体验（显性主线）</div>
+              <p class="leading-relaxed">${ch.surface}</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--chart-3)] space-y-1">
+              <div class="font-semibold text-[var(--chart-3)]">隐藏暗线真相（里层伏脉）</div>
+              <p class="leading-relaxed">${ch.shadow}</p>
+            </div>
+          </div>
+
+          ${ch.prologueExtras ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+                <div class="font-semibold text-[var(--chart-2)]">凡人市井 4 选 1 出身 & 6 命格入口</div>
+                <ul class="space-y-1 text-[var(--muted-foreground)] list-disc list-inside">
+                  ${ch.prologueExtras.origins.map((o) => `<li>${o}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--warning)] space-y-1.5">
+                <div class="font-semibold text-[var(--warning)]">序章 4 大彩蛋早结（点亮印章可回溯）</div>
+                <div class="space-y-1">
+                  ${ch.prologueExtras.earlyEndings.map((e) => `
+                    <div><span class="font-semibold text-[var(--foreground)]">${e.title}</span>：<span class="text-[var(--muted-foreground)]">${e.trigger}</span></div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          ` : ""}
+
+          ${ch.darkHint ? `
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--error)] text-xs space-y-1">
+              <div class="font-semibold text-[var(--error)]">双镜黑化线 · 蒙尘积累节点</div>
+              <p class="leading-relaxed">${ch.darkHint}</p>
+            </div>
+          ` : ""}
+
+          ${ch.darkBranch ? `
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--error)] text-xs space-y-1.5">
+              <div class="font-semibold text-[var(--error)]">${ch.darkBranch.title}</div>
+              <div><span class="font-semibold">黑化线 A：</span>${ch.darkBranch.routeA}</div>
+              <div><span class="font-semibold">黑化线 B：</span>${ch.darkBranch.routeB}</div>
+            </div>
+          ` : ""}
+
+          ${chRevs.length ? `
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--error)] space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--error)]">本章触发重大反转 (${chRevs.length})</span>
+                <button id="gotoRevTabBtn" type="button" class="text-xs text-[var(--link)] hover:underline">在「五大反转追踪器」查看前序伏笔链路 →</button>
+              </div>
+              ${chRevs.map((r) => `
+                <div class="text-xs space-y-0.5 pt-1 border-t border-[var(--card-border)] first:border-t-0 first:pt-0">
+                  <div class="font-semibold">${r.code} · ${r.title}</div>
+                  <p class="text-[var(--muted-foreground)] leading-relaxed">${r.summary}</p>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">必经核心战局与机制 (${ch.battles.length})</div>
+            <div class="space-y-2">
+              ${ch.battles.map((b) => `
+                <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-semibold">${b.name}</span>
+                    <span class="text-[var(--muted-foreground)]">友军：${b.allies}</span>
+                  </div>
+                  <div class="text-[var(--muted-foreground)]">敌方阵营：${b.enemies}</div>
+                  <div>机制与叙事亮点：${b.mech}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs space-y-1.5">
+            <div class="font-semibold text-[var(--success)]">与上下章衔接改造点</div>
+            <div><span class="font-medium text-[var(--muted-foreground)]">上承：</span>${ch.transitions.prev}</div>
+            <div><span class="font-medium text-[var(--muted-foreground)]">下接：</span>${ch.transitions.next}</div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${ch.foreshadows.map((f) => `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${f}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold">本章审阅拍板</span>
+              <div class="flex items-center gap-1.5">
+                <button data-rev-status="pending" type="button" class="rev-st-btn text-xs px-2.5 py-1 rounded border">待审阅</button>
+                <button data-rev-status="approved" type="button" class="rev-st-btn text-xs px-2.5 py-1 rounded border">已拍板</button>
+                <button data-rev-status="revise" type="button" class="rev-st-btn text-xs px-2.5 py-1 rounded border">需微调</button>
+              </div>
+            </div>
+            <textarea id="chapterNoteInput" rows="2" placeholder="记录本章修改建议（例如：调整战局难度、微调某段对话情绪或反转节奏）..." class="w-full text-xs p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+          </div>
+        `;
+
+        document.getElementById("inspPrev").disabled = ch.num <= 0;
+        document.getElementById("inspNext").disabled = ch.num >= CHAPTERS.length - 1;
+        document.getElementById("inspPrev").addEventListener("click", () => { if (ch.num > 0) { state.selectedCh = ch.num - 1; renderTab1(); } });
+        document.getElementById("inspNext").addEventListener("click", () => { if (ch.num < CHAPTERS.length - 1) { state.selectedCh = ch.num + 1; renderTab1(); } });
+
+        const gotoBtn = document.getElementById("gotoRevTabBtn");
+        if (gotoBtn) {
+          gotoBtn.addEventListener("click", () => {
+            state.selectedReversal = ch.reversals[0];
+            switchTab("tab3");
+          });
+        }
+
+        insp.querySelectorAll(".rev-st-btn").forEach((btn) => {
+          const st = btn.dataset.revStatus;
+          const active = revData.status === st;
+          if (active) {
+            const cMap = {
+              pending: "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)] font-semibold",
+              approved: "bg-[var(--card)] text-[var(--success)] border-[var(--success)] font-semibold ring-1 ring-[var(--success)]",
+              revise: "bg-[var(--card)] text-[var(--warning)] border-[var(--warning)] font-semibold ring-1 ring-[var(--warning)]"
+            };
+            btn.className = `rev-st-btn text-xs px-2.5 py-1 rounded border ${cMap[st]}`;
+          } else {
+            btn.className = "rev-st-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]";
+          }
+          btn.addEventListener("click", () => {
+            state.reviews[ch.num].status = st;
+            saveReviews();
+            renderTab1();
+          });
+        });
+
+        const noteEl = document.getElementById("chapterNoteInput");
+        noteEl.value = revData.note || "";
+        noteEl.addEventListener("input", (e) => {
+          state.reviews[ch.num].note = e.target.value;
+          saveReviews();
+        });
+      }
+
+      // ---------------- TAB 2 ----------------
+      function renderTab2() {
+        const pWrap = document.getElementById("perspectiveSwitch");
+        pWrap.innerHTML = "";
+        [
+          { id: "both", label: "双层对照（显性+暗线）" },
+          { id: "surface", label: "仅看显性表象" },
+          { id: "shadow", label: "仅看暗线底牌" }
+        ].forEach((opt) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = opt.label;
+          b.className = [
+            "px-2.5 py-1 rounded-md transition-colors",
+            state.perspective === opt.id ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-medium" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+          ].join(" ");
+          b.addEventListener("click", () => { state.perspective = opt.id; renderTab2(); });
+          pWrap.appendChild(b);
+        });
+
+        const cfBar = document.getElementById("castFilterBar");
+        cfBar.innerHTML = `<span class="text-xs text-[var(--muted-foreground)] mr-1">聚焦角色：</span>`;
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.textContent = `全部 ${SWIMLANES.length} 线`;
+        allBtn.className = `text-xs px-2.5 py-1 rounded-lg border ${state.focusedCast === "all" ? "bg-[var(--secondary)] border-[var(--primary)] font-semibold" : "border-[var(--border)] text-[var(--muted-foreground)]"}`;
+        allBtn.addEventListener("click", () => { state.focusedCast = "all"; renderTab2(); });
+        cfBar.appendChild(allBtn);
+
+        SWIMLANES.forEach((lane) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = lane.name;
+          b.className = `text-xs px-2.5 py-1 rounded-lg border ${state.focusedCast === lane.id ? "bg-[var(--secondary)] border-[var(--primary)] font-semibold" : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+          b.addEventListener("click", () => {
+            state.focusedCast = state.focusedCast === lane.id ? "all" : lane.id;
+            state.swimSelected = { charId: lane.id, ch: state.swimSelected.ch };
+            renderTab2();
+          });
+          cfBar.appendChild(b);
+        });
+
+        const grid = document.getElementById("swimlaneGrid");
+        const colsHeader = CHAPTERS.map((c) => {
+          const isSelCol = state.swimSelected.ch === c.num;
+          const lbl = c.num === 0 ? `第 0 章 · 序章` : `第 ${c.num} 章 · ${c.title}`;
+          return `
+            <div class="p-2.5 border-l border-[var(--card-border)] text-xs ${isSelCol ? "bg-[var(--secondary)]" : ""}">
+              <div class="flex items-center justify-between gap-1 font-semibold">
+                <span class="truncate">${lbl}</span>
+                ${c.reversals.length ? `<span class="text-[var(--error)]">◆</span>` : ""}
+              </div>
+              <div class="text-[var(--muted-foreground)] truncate mt-0.5">${c.loc.split("·")[0].trim()}</div>
+            </div>
+          `;
+        }).join("");
+
+        const rowsHtml = SWIMLANES
+          .filter((l) => state.focusedCast === "all" || l.id === state.focusedCast)
+          .map((lane) => {
+            const cellsHtml = lane.cells.map((cell, idx) => {
+              const chNum = idx; // 0 .. 9
+              const isSel = state.swimSelected.charId === lane.id && state.swimSelected.ch === chNum;
+              return `
+                <button type="button" data-lane="${lane.id}" data-ch="${chNum}" class="swim-cell text-left p-2.5 border-l border-[var(--card-border)] transition-colors align-top flex flex-col gap-1.5 ${isSel ? "bg-[var(--secondary)] ring-1 ring-inset ring-[var(--primary)]" : "hover:bg-[var(--background)]"}">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)]">${cell.idt}</span>
+                  </div>
+                  ${state.perspective !== "shadow" ? `<div class="text-xs leading-snug"><span class="font-medium text-[var(--chart-1)]">显：</span>${cell.surf}</div>` : ""}
+                  ${state.perspective !== "surface" ? `<div class="text-xs leading-snug text-[var(--muted-foreground)]"><span class="font-medium text-[var(--warning)]">暗：</span>${cell.hid}</div>` : ""}
+                </button>
+              `;
+            }).join("");
+
+            return `
+              <div class="grid border-t border-[var(--card-border)]" style="grid-template-columns: 180px repeat(10, minmax(175px, 1fr));">
+                <div class="sticky left-0 z-10 bg-[var(--card)] p-3 border-r border-[var(--border)] flex flex-col justify-center">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${lane.color}"></span>
+                    <span class="text-xs font-bold">${lane.name}</span>
+                  </div>
+                  <span class="text-xs text-[var(--muted-foreground)] mt-0.5">${lane.role}</span>
+                </div>
+                ${cellsHtml}
+              </div>
+            `;
+          }).join("");
+
+        grid.innerHTML = `
+          <div class="grid bg-[var(--background)]" style="grid-template-columns: 180px repeat(10, minmax(175px, 1fr));">
+            <div class="sticky left-0 z-10 bg-[var(--background)] p-2.5 border-r border-[var(--border)] text-xs font-semibold flex items-center">人物线 \\ 主线章节</div>
+            ${colsHeader}
+          </div>
+          ${rowsHtml}
+        `;
+
+        grid.querySelectorAll(".swim-cell").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.swimSelected = { charId: btn.dataset.lane, ch: Number(btn.dataset.ch) };
+            renderTab2();
+          });
+        });
+
+        const fLane = SWIMLANES.find((l) => l.id === state.swimSelected.charId) || SWIMLANES[0];
+        const fCh = CHAPTERS[state.swimSelected.ch];
+        const fCell = fLane.cells[state.swimSelected.ch];
+        const fChLabel = fCh.num === 0 ? `第 0 章：${fCh.title}` : `第 ${fCh.num} 章：${fCh.title}`;
+        document.getElementById("swimlaneFocusCard").innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background:${fLane.color}"></span>
+              <span class="text-sm font-bold">${fLane.name}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">· ${fLane.role}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">${fChLabel}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">本章身份：${fCell.idt}</span>
+            </div>
+            <button id="jumpToChFromSwim" type="button" class="text-xs text-[var(--link)] hover:underline">跳到 Tab 1 审阅第 ${fCh.num} 章详情 →</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--chart-1)] mb-1">显性行动（玩家表面可见）</div>
+              <p class="leading-relaxed">${fCell.surf}</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--warning)] mb-1">暗线立场与真实意图</div>
+              <p class="leading-relaxed">${fCell.hid}</p>
+            </div>
+          </div>
+        `;
+        document.getElementById("jumpToChFromSwim").addEventListener("click", () => {
+          state.selectedCh = fCh.num;
+          switchTab("tab1");
+        });
+      }
+
+      // ---------------- TAB 3 ----------------
+      function renderTab3() {
+        const pills = document.getElementById("reversalFilterPills");
+        pills.innerHTML = "";
+        const items = [{ id: "all", label: "全部 5 大反转" }, ...REVERSALS.map((r) => ({ id: r.id, label: `${r.code} (Ch${r.triggerCh})` }))];
+        items.forEach((it) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = it.label;
+          b.className = [
+            "text-xs px-2.5 py-1 rounded-lg border transition-colors",
+            state.selectedReversal === it.id
+              ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-medium"
+              : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+          ].join(" ");
+          b.addEventListener("click", () => { state.selectedReversal = it.id; renderTab3(); });
+          pills.appendChild(b);
+        });
+
+        const activeRev = state.selectedReversal === "all" ? null : REVERSALS.find((r) => r.id === state.selectedReversal);
+        const mini = document.getElementById("reversalMiniMap");
+        mini.innerHTML = CHAPTERS.map((c) => {
+          let role = null;
+          let note = "";
+          if (activeRev) {
+            role = activeRev.mapRoles[c.num] || null;
+            note = activeRev.mapNotes[c.num] || "常规主线推进";
+          } else {
+            const trig = REVERSALS.filter((r) => r.triggerCh === c.num);
+            if (trig.length) {
+              role = "payoff";
+              note = trig.map((t) => t.code).join(" / ");
+            } else if (c.num === 0) {
+              role = "foreshadow";
+              note = "铜牌+重剑初埋";
+            } else if (c.num <= 3) {
+              role = "foreshadow";
+              note = "前序埋线";
+            } else if (c.num >= 8) {
+              role = "aftermath";
+              note = "并流收束";
+            }
+          }
+          const roleStyles = {
+            foreshadow: "border-[var(--chart-2)] bg-[var(--background)]",
+            misdirect: "border-[var(--warning)] bg-[var(--background)]",
+            payoff: "border-[var(--error)] bg-[var(--secondary)]",
+            aftermath: "border-[var(--success)] bg-[var(--background)]"
+          };
+          const badgeColors = {
+            foreshadow: "text-[var(--chart-2)]",
+            misdirect: "text-[var(--warning)]",
+            payoff: "text-[var(--error)] font-bold",
+            aftermath: "text-[var(--success)]"
+          };
+          const roleLabels = { foreshadow: "埋伏笔", misdirect: "造误判", payoff: "掀底牌", aftermath: "余波" };
+
+          return `
+            <button type="button" data-map-ch="${c.num}" class="map-node text-left p-2 rounded-lg border transition-all ${role ? roleStyles[role] : "border-[var(--card-border)] opacity-60"}">
+              <div class="flex items-center justify-between gap-1 text-xs">
+                <span class="font-semibold">Ch${c.num}</span>
+                ${role ? `<span class="${badgeColors[role]}">${roleLabels[role]}</span>` : ""}
+              </div>
+              <div class="text-xs font-medium truncate mt-0.5">${c.num === 0 ? "溪畔夜雨" : c.title}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">${note || "—"}</div>
+            </button>
+          `;
+        }).join("");
+
+        mini.querySelectorAll(".map-node").forEach((n) => {
+          n.addEventListener("click", () => {
+            state.selectedCh = Number(n.dataset.mapCh);
+            switchTab("tab1");
+          });
+        });
+
+        const container = document.getElementById("reversalCardsContainer");
+        const visibleRevs = activeRev ? [activeRev] : REVERSALS;
+        container.innerHTML = visibleRevs.map((r) => `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--error)] text-[var(--error)]">${r.code}</span>
+                <h3 class="text-sm sm:text-base font-bold">${r.title}</h3>
+                <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${r.badge}</span>
+              </div>
+              <button type="button" data-rev-ch="${r.triggerCh}" class="rev-jump-ch text-xs text-[var(--link)] hover:underline">前往第 ${r.triggerCh} 章审阅节点 →</button>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${r.summary}</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-t-4 border-t-[var(--chart-2)] space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-[var(--chart-2)]">1. 埋伏笔（前序铺垫）</span>
+                  <span class="text-[var(--muted-foreground)]">Ch${r.stages.foreshadow.chapters.join(", ")}</span>
+                </div>
+                <p class="leading-relaxed">${r.stages.foreshadow.detail}</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-t-4 border-t-[var(--warning)] space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-[var(--warning)]">2. 造误判（预期偏差）</span>
+                  <span class="text-[var(--muted-foreground)]">Ch${r.stages.misdirect.chapters.join(", ")}</span>
+                </div>
+                <p class="leading-relaxed">${r.stages.misdirect.detail}</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-t-4 border-t-[var(--error)] space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-[var(--error)]">3. 掀底牌（反转引爆）</span>
+                  <span class="text-[var(--muted-foreground)]">Ch${r.stages.payoff.chapters.join(", ")}</span>
+                </div>
+                <p class="leading-relaxed">${r.stages.payoff.detail}</p>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        container.querySelectorAll(".rev-jump-ch").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.selectedCh = Number(b.dataset.revCh);
+            switchTab("tab1");
+          });
+        });
+      }
+
+      // ---------------- TAB 4 ----------------
+      function renderTab4() {
+        const fWrap = document.getElementById("faultFilterCards");
+        fWrap.innerHTML = FAULTS.map((f) => {
+          const isAct = state.selectedFault === f.id;
+          return `
+            <button type="button" data-fault="${f.id}" class="fault-card text-left p-3.5 rounded-xl border transition-all space-y-1.5 ${isAct ? "bg-[var(--secondary)] border-[var(--primary)] ring-1 ring-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]"}">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-[var(--primary)]">${f.tag}</span>
+                <span class="px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">${f.severity}</span>
+              </div>
+              <div class="text-sm font-semibold">${f.title}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${f.summary}</p>
+            </button>
+          `;
+        }).join("");
+
+        fWrap.querySelectorAll(".fault-card").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.selectedFault = state.selectedFault === btn.dataset.fault ? "all" : btn.dataset.fault;
+            renderTab4();
+          });
+        });
+
+        const activeFaultObj = FAULTS.find((f) => f.id === state.selectedFault) || null;
+        document.getElementById("faultActiveHint").textContent = activeFaultObj
+          ? `已筛亮「${activeFaultObj.tag}」受影响节点（再次点击卡片可取消筛选）`
+          : "点击上方任意诊断卡片可高亮对应受影响节点";
+
+        const tbl = document.getElementById("compareTableWrap");
+        tbl.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold w-14">序号</th>
+                <th class="py-2 px-3 font-semibold w-[36%]">旧版 7 章半截结构（无序章 + 游离节点）</th>
+                <th class="py-2 px-3 font-semibold w-[42%]">方案 A 十章完整主线（序章 + 九章）</th>
+                <th class="py-2 pl-3 font-semibold">诊断标签</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              ${COMPARE_ROWS.map((row) => {
+                const hit = !activeFaultObj || row.faults.includes(activeFaultObj.id);
+                return `
+                  <tr class="transition-opacity ${hit ? "" : "opacity-40"}">
+                    <td class="py-2.5 pr-3 font-bold align-top">Ch${row.idx}</td>
+                    <td class="py-2.5 px-3 align-top space-y-0.5">
+                      <div class="font-medium text-[var(--muted-foreground)]">${row.oldCh}</div>
+                      <div class="text-[var(--muted-foreground)] leading-snug">${row.oldNote}</div>
+                    </td>
+                    <td class="py-2.5 px-3 align-top space-y-0.5">
+                      <div class="font-semibold text-[var(--foreground)]">${row.planA}</div>
+                      <div class="leading-snug">${row.planNote}</div>
+                    </td>
+                    <td class="py-2.5 pl-3 align-top">
+                      <div class="flex flex-wrap gap-1">
+                        ${row.faults.map((fid) => {
+                          const fo = FAULTS.find((x) => x.id === fid);
+                          const isHi = activeFaultObj && activeFaultObj.id === fid;
+                          return `<span class="px-1.5 py-0.5 rounded border ${isHi ? "border-[var(--primary)] text-[var(--primary)] font-semibold" : "border-[var(--card-border)] text-[var(--muted-foreground)]"}">${fo.tag.split("·")[0].trim()}</span>`;
+                        }).join("")}
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+
+        const audit = document.getElementById("codeAuditCards");
+        audit.innerHTML = FAULTS
+          .filter((f) => !activeFaultObj || f.id === activeFaultObj.id)
+          .map((f) => `
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold">${f.tag}</span>
+                <code class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--code-foreground)]">${f.evidenceFile}</code>
+              </div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <span class="font-semibold text-[var(--error)]">旧版实况：</span>${f.oldState}
+              </div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <span class="font-semibold text-[var(--success)]">方案 A 对策：</span>${f.newPlan}
+              </div>
+            </div>
+          `).join("");
+      }
+
+      function buildMarkdownExport() {
+        const lines = ["# 《蜀道侠客行》（原《蜀 · 蜀山剑心录》）方案 A 十章审阅清单", ""];
+        const labelMap = { pending: "待审阅", approved: "已拍板", revise: "需微调" };
+        CHAPTERS.forEach((c) => {
+          const r = state.reviews[c.num] || { status: "pending", note: "" };
+          const revStr = c.reversals.length ? ` | 反转: ${c.reversals.map((id) => `反转${["①", "②", "③", "④", "⑤"][id - 1]}`).join("、")}` : "";
+          const chHead = c.num === 0 ? `第 0 章（序章） · ${c.title}` : `第 ${c.num} 章 · ${c.title}`;
+          lines.push(`## ${chHead} [${labelMap[r.status]}]`);
+          lines.push(`- 地点：${c.loc}${revStr}`);
+          if (r.note && r.note.trim()) lines.push(`- 修改备注：${r.note.trim()}`);
+          lines.push("");
+        });
+        return lines.join("\n");
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        renderTabs();
+        if (tabId === "tab1") renderTab1();
+        if (tabId === "tab2") renderTab2();
+        if (tabId === "tab3") renderTab3();
+        if (tabId === "tab4") renderTab4();
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.addEventListener("click", () => switchTab(b.dataset.tab));
+      });
+      document.getElementById("toggleTension").addEventListener("change", (e) => { state.showTension = e.target.checked; renderTab1Chart(); });
+      document.getElementById("toggleMystery").addEventListener("change", (e) => { state.showMystery = e.target.checked; renderTab1Chart(); });
+
+      document.getElementById("openExportBtn").addEventListener("click", () => {
+        document.getElementById("exportTextarea").value = buildMarkdownExport();
+        document.getElementById("copyStatus").textContent = "";
+        document.getElementById("exportModal").classList.remove("hidden");
+      });
+      document.getElementById("closeExportBtn").addEventListener("click", () => {
+        document.getElementById("exportModal").classList.add("hidden");
+      });
+      document.getElementById("exportBackdrop").addEventListener("click", () => {
+        document.getElementById("exportModal").classList.add("hidden");
+      });
+      document.getElementById("copyExportBtn").addEventListener("click", async () => {
+        const ta = document.getElementById("exportTextarea");
+        ta.select();
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(ta.value);
+            ok = true;
+          }
+        } catch (e) {}
+        if (!ok) {
+          try { ok = document.execCommand("copy"); } catch (e) {}
+        }
+        document.getElementById("copyStatus").textContent = ok ? "已复制审阅清单到剪贴板！" : "请直接全选上方文本框内容复制。";
+      });
+      document.getElementById("resetReviewsBtn").addEventListener("click", () => {
+        CHAPTERS.forEach((c) => { state.reviews[c.num] = { status: "pending", note: "" }; });
+        saveReviews();
+        document.getElementById("exportTextarea").value = buildMarkdownExport();
+        document.getElementById("copyStatus").textContent = "已重置全部十章批注状态。";
+        if (state.activeTab === "tab1") renderTab1();
+      });
+
+      window.addEventListener("themechange", () => {
+        if (state.activeTab === "tab1") renderTab1Chart();
+      });
+
+      updateReviewSummary();
+      switchTab("tab1");
+    })();
+  </script>
+</body>
+</html>

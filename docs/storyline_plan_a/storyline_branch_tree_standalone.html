@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《蜀道侠客行》（原《蜀 · 蜀山剑心录》）方案 A · 序章至九章剧情分枝树探索器</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="standalone-theme">
+    :root,
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #f5efe4;
+      --card: #fbf7ee;
+      --card-border: #dfd3be;
+      --border: #cbbca3;
+      --foreground: #231b14;
+      --muted-foreground: #685b4b;
+      --primary: #8a3324;
+      --primary-foreground: #fbf7ee;
+      --secondary: #eadfc9;
+      --secondary-foreground: #32261c;
+      --accent: #d9c8aa;
+      --accent-foreground: #231b14;
+      --success: #2c6e49;
+      --warning: #a36218;
+      --error: #a62b2b;
+      --code-foreground: #7a2e22;
+      --link: #295c8a;
+      --placeholder: #8d7f6e;
+      --chart-1: #2a628f;
+      --chart-2: #2c6e49;
+      --chart-3: #6c4a8e;
+      --chart-4: #1d7874;
+      --chart-5: #b06518;
+      --chart-6: #9e2a2b;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #141210;
+        --card: #1d1a16;
+        --card-border: #322c25;
+        --border: #463d33;
+        --foreground: #ede6d8;
+        --muted-foreground: #a59988;
+        --primary: #d97a5e;
+        --primary-foreground: #18120e;
+        --secondary: #2a241e;
+        --secondary-foreground: #e5dccb;
+        --accent: #342c24;
+        --accent-foreground: #ede6d8;
+        --success: #52b788;
+        --warning: #e09f3e;
+        --error: #e05d5d;
+        --code-foreground: #e89b82;
+        --link: #6ea8da;
+        --placeholder: #7a6f62;
+        --chart-1: #5c9ead;
+        --chart-2: #52b788;
+        --chart-3: #a882dd;
+        --chart-4: #4ecdc4;
+        --chart-5: #f4a261;
+        --chart-6: #e76f51;
+      }
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #141210;
+      --card: #1d1a16;
+      --card-border: #322c25;
+      --border: #463d33;
+      --foreground: #ede6d8;
+      --muted-foreground: #a59988;
+      --primary: #d97a5e;
+      --primary-foreground: #18120e;
+      --secondary: #2a241e;
+      --secondary-foreground: #e5dccb;
+      --accent: #342c24;
+      --accent-foreground: #ede6d8;
+      --success: #52b788;
+      --warning: #e09f3e;
+      --error: #e05d5d;
+      --code-foreground: #e89b82;
+      --link: #6ea8da;
+      --placeholder: #7a6f62;
+      --chart-1: #5c9ead;
+      --chart-2: #52b788;
+      --chart-3: #a882dd;
+      --chart-4: #4ecdc4;
+      --chart-5: #f4a261;
+      --chart-6: #e76f51;
+    }
+  </style>
+  <script id="standalone-theme-script">
+    (function () {
+      const KEY = "shu_standalone_theme_v1";
+      const root = document.documentElement;
+      const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      function resolvedTheme() {
+        if (root.dataset.theme === "dark" || root.dataset.theme === "light") return root.dataset.theme;
+        return mq && mq.matches ? "dark" : "light";
+      }
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+      } catch (e) {}
+      function syncBtn() {
+        const btn = document.getElementById("standaloneThemeToggle");
+        if (!btn) return;
+        const cur = resolvedTheme();
+        btn.textContent = cur === "dark" ? "切换明色宣纸" : "切换深色墨砚";
+        btn.setAttribute("aria-pressed", cur === "dark" ? "true" : "false");
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        syncBtn();
+        const btn = document.getElementById("standaloneThemeToggle");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            const next = resolvedTheme() === "dark" ? "light" : "dark";
+            root.dataset.theme = next;
+            try { localStorage.setItem(KEY, next); } catch (e) {}
+            syncBtn();
+            window.dispatchEvent(new Event("themechange"));
+          });
+        }
+      });
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] min-h-screen antialiased">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">《蜀道侠客行》（原《蜀 · 蜀山剑心录》）方案 A · 序章至九章剧情分枝树探索器</h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">含第 0 章凡人开局</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">覆盖第 0 章凡人市井 4 出身、1 回合茶寮演出战与 6 大命格映射、双城红颜线、Ch7 剑心三问双镜回响与 Ch9 全部 14 卷结局</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="simCountPill" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-medium"></span>
+          <button id="standaloneThemeToggle" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">切换深色墨砚</button>
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
+            <button data-zoom="0.75" type="button" class="zoom-btn px-2 py-1 rounded text-xs">75%</button>
+            <button data-zoom="1" type="button" class="zoom-btn px-2 py-1 rounded text-xs">100%</button>
+            <button data-zoom="1.25" type="button" class="zoom-btn px-2 py-1 rounded text-xs">125%</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preset Routes + Layer Toggles -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[var(--card-border)] text-xs">
+        <div class="flex flex-wrap items-center gap-1.5" id="presetBar"></div>
+        <div class="flex flex-wrap items-center gap-3" id="layerToggleBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 space-y-4">
+    <!-- Top Workspace: Tree Canvas + Simulator/Inspector Sidebar -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+      <!-- Left: Scrollable Directed Branch Tree -->
+      <section class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--card-border)] text-xs">
+          <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-1)] inline-block"></span>主线脊梁</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-2)] inline-block"></span>出身/抉择/初心</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rotate-45 bg-[var(--error)] inline-block"></span>五大反转</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-4)] inline-block"></span>红颜/同门/支线</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--warning)] inline-block"></span>序章早结(4)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--error)] inline-block"></span>双镜黑化(2)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--success)] inline-block"></span>14 卷结局</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="viewModeIndicator" class="text-[var(--muted-foreground)]">当前高亮：模拟器激活路径</span>
+            <button id="resetToSimBtn" type="button" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)]">回到模拟高亮</button>
+          </div>
+        </div>
+        <div id="canvasScroll" class="overflow-auto bg-[var(--background)] p-3 max-h-[700px]">
+          <div id="svgScaleWrap" style="width:2680px;height:980px;">
+            <svg id="fullTreeSvg" viewBox="0 0 2680 980" class="w-full h-full block select-none"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Node Inspector & Route Simulator -->
+      <aside class="xl:col-span-4 space-y-4">
+        <!-- Node Detail Inspector -->
+        <div id="nodeInspectorCard" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3"></div>
+
+        <!-- Route & Ending Simulator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div>
+              <h2 class="text-sm font-semibold">序章开局 × 通关路线模拟器</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">推演 4 出身 × 3 破局 → 6 大命格、双镜回响与 14 卷结局</p>
+            </div>
+          </div>
+
+          <!-- Ch0 Origin -->
+          <div class="space-y-1.5 text-xs">
+            <div class="font-semibold text-[var(--muted-foreground)]">0a. 第零章 · 凡人市井出身（4 选 1）</div>
+            <div id="simCh0OriginGroup" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- Ch0 Approach / Oath -->
+          <div class="space-y-1.5 text-xs">
+            <div class="font-semibold text-[var(--muted-foreground)]">0b. 第零章 · 临场破局与茶寮初心（3 选 1）</div>
+            <div id="simCh0ApproachGroup" class="grid grid-cols-3 gap-1.5"></div>
+          </div>
+
+          <!-- Live Talent & Echo Readout -->
+          <div id="simPrologueReadout" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs space-y-1"></div>
+
+          <!-- Ch1 Choice -->
+          <div class="space-y-1.5 text-xs">
+            <div class="font-semibold text-[var(--muted-foreground)]">1. 第一章 · 拜师剑路侧重（单选）</div>
+            <div id="simCh1Group" class="grid grid-cols-3 gap-1.5"></div>
+          </div>
+
+          <!-- Shadow Heart (Dark Route Meter) -->
+          <div class="space-y-1.5 text-xs p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--error)]">剑心蒙尘值 (`shadow_heart`)</span>
+              <span id="shadowMeterLabel" class="font-mono font-semibold">0 / 100</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="shadowMeterBar" class="h-full bg-[var(--error)] rounded-full transition-all" style="width:0%"></div>
+            </div>
+            <div id="simShadowGroup" class="grid grid-cols-1 gap-1 pt-1"></div>
+          </div>
+
+          <!-- Ch7 Choice -->
+          <div class="space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--muted-foreground)]">2. 第七章 · 绝顶抉择（蒙尘≥60 解锁黑化）</span>
+            </div>
+            <div id="simCh7Group" class="grid grid-cols-3 gap-1.5"></div>
+            <div id="simCh7DarkGroup" class="grid grid-cols-2 gap-1.5 pt-1"></div>
+          </div>
+
+          <!-- Side & Bond Flags -->
+          <div class="space-y-1.5 text-xs">
+            <div class="font-semibold text-[var(--muted-foreground)]">3. 支线情义与历练达成（复选）</div>
+            <div id="simFlagsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- Unlocked Endings Output -->
+          <div class="pt-2.5 border-t border-[var(--card-border)] space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold">预计解锁结局画卷</span>
+              <span id="simPrimaryBadge" class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--success)] text-[var(--success)] font-medium"></span>
+            </div>
+            <div id="simUnlockedList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const CANVAS_W = 2680;
+      const CANVAS_H = 980;
+
+      const ORIGIN_META = {
+        o_tea: {
+          label: "茶坊跑堂", full: "山脚茶坊跑堂", item: "旧粗瓷茶盏", bonus: "心情+6 · 钱文+30",
+          egg: "成都/杭州茶博士点茶行话彩蛋"
+        },
+        o_escort: {
+          label: "镖局伙计", full: "蜀道镖局小伙计", item: "粗布护腕", bonus: "气血+3 · 钱文+25",
+          egg: "成都祝红缨/罗松年押镖共鸣 (好感+5)"
+        },
+        o_scribe: {
+          label: "寒窗抄书", full: "寒窗抄书学徒", item: "半卷残墨册", bonus: "感悟+1 · 初真气+10",
+          egg: "杭州断桥初遇林楚汐识篆共鸣 (好感+5)"
+        },
+        o_herb: {
+          label: "走山采药", full: "川西走山采药客", item: "麻绳轻履", bonus: "剑术+1 · 回春草露+1",
+          egg: "山门百草谷与唐小棠辨药共鸣 (好感+5)"
+        }
+      };
+
+      const APPROACH_META = {
+        hard: { label: "硬挡·护人", oath: "protect_folk", oathLabel: "护人初心" },
+        clever: { label: "巧脱·破伪", oath: "break_hypocrisy", oathLabel: "破伪初心" },
+        wit: { label: "智解·中道", oath: "middle_way", oathLabel: "中道初心" }
+      };
+
+      // (originId, approachId) -> one of the 6 TALENTS in chapter1_build_system.gd
+      const TALENT_MATRIX = {
+        "o_escort:hard": { id: "talent_boji", name: "拳掌名师", desc: "攻+2 · 血+6 · 破防+20%" },
+        "o_herb:hard": { id: "talent_boji", name: "拳掌名师", desc: "攻+2 · 血+6 · 破防+20%" },
+        "o_tea:hard": { id: "talent_jixia", name: "侠义热心", desc: "战初2回合护体 · 减伤+1 · 调息+3" },
+        "o_scribe:hard": { id: "talent_jixia", name: "侠义热心", desc: "战初2回合护体 · 减伤+1 · 调息+3" },
+        "o_herb:clever": { id: "talent_qinggong", name: "身轻如燕", desc: "移动+1格 · 侧背袭+20% · 轻灵耗气-5" },
+        "o_escort:clever": { id: "talent_qinggong", name: "身轻如燕", desc: "移动+1格 · 侧背袭+20% · 轻灵耗气-5" },
+        "o_tea:clever": { id: "talent_qiaoshou", name: "巧手匠心", desc: "工坊造价减半 · 支线检定门槛-1" },
+        "o_scribe:clever": { id: "talent_qiaoshou", name: "巧手匠心", desc: "工坊造价减半 · 支线检定门槛-1" },
+        "o_scribe:wit": { id: "talent_wuxue", name: "武学通才", desc: "感悟+2 · 全剑招熟练度+1阶" },
+        "o_herb:wit": { id: "talent_wuxue", name: "武学通才", desc: "感悟+2 · 全剑招熟练度+1阶" },
+        "o_tea:wit": { id: "talent_fengliu", name: "风流名士", desc: "心情+15 · 情义+30% · 初真气+10" },
+        "o_escort:wit": { id: "talent_fengliu", name: "风流名士", desc: "心情+15 · 情义+30% · 初真气+10" }
+      };
+
+      const NODES = [
+        // PROLOGUE (x = 88 .. 436)
+        {
+          id: "ch0", x: 88, y: 430, w: 134, h: 48, kind: "choice", layer: "main", ch: "第 0 章 · 序章",
+          title: "0. 溪畔夜雨开篇", sub: "青石镇 · 凡人出身设定",
+          flags: ["hero_alias (可选字号)", "origin_selected"],
+          surface: "默认名江砚秋（支持自定义江湖字号），自蜀山脚下青石镇谋生行当切入，择定 4 选 1 凡人市井出身。",
+          shadow: "拒绝隐藏大族遗孤套路，以市井凡人底色作为 Ch7/8 驳倒两大宗师偏执的情感根基。"
+        },
+        {
+          id: "o_tea", x: 258, y: 285, w: 140, h: 42, kind: "choice", layer: "main", ch: "Ch0 出身",
+          title: "山脚茶坊跑堂", sub: "旧粗瓷茶盏 · 心情+6",
+          flags: ["origin_tea", "item_tea_cup"],
+          surface: "眼明手快、见惯三教九流；硬挡得「侠义」，巧脱得「巧手」，智解得「风流」。",
+          shadow: "成都/杭州茶博士线触发点茶行话专属彩蛋。"
+        },
+        {
+          id: "o_escort", x: 258, y: 380, w: 140, h: 42, kind: "choice", layer: "main", ch: "Ch0 出身",
+          title: "蜀道镖局小伙计", sub: "粗布护腕 · 气血+3",
+          flags: ["origin_escort", "item_bracer"],
+          surface: "扛货练出一身力气；硬挡得「拳掌」，巧脱得「轻功」，智解得「风流」。",
+          shadow: "成都初见祝红缨、罗松年时触发押镖行话共鸣（好感+5）。"
+        },
+        {
+          id: "o_scribe", x: 258, y: 480, w: 140, h: 42, kind: "choice", layer: "main", ch: "Ch0 出身",
+          title: "寒窗抄书学徒", sub: "半卷残墨册 · 感悟+1",
+          flags: ["origin_scribe", "item_ink_scroll"],
+          surface: "落第书生替书肆抄旧卷；硬挡得「侠义」，巧脱得「巧手」，智解得「通才」。",
+          shadow: "杭州断桥初遇林楚汐时认出古篆偏旁，触发抄书共鸣（好感+5）。"
+        },
+        {
+          id: "o_herb", x: 258, y: 575, w: 140, h: 42, kind: "choice", layer: "main", ch: "Ch0 出身",
+          title: "川西走山采药客", sub: "麻绳轻履 · 剑术+1",
+          flags: ["origin_herb", "item_straw_shoes"],
+          surface: "自幼攀崖采草药；硬挡得「拳掌」，巧脱得「轻功」，智解得「通才」。",
+          shadow: "蜀山百草谷与唐小棠辨识山泉七药触发采药共鸣（好感+5）。"
+        },
+        {
+          id: "ch0_battle", x: 436, y: 430, w: 148, h: 52, kind: "main", layer: "main", ch: "第 0 章 · 机缘",
+          title: "茶寮挡锋 · 鞘击合鸣", sub: "1回合合击教学 · 6命格 · 初心",
+          flags: ["prologue_oath", "talent_* (6选1)", "green_pine_token"],
+          surface: "雨夜暗桩强搜瘸腿老匠人，经「硬挡/巧脱/智解」入 1 回合双人合击教学战：主角卡位扛锋，沈听岚剑不出鞘以鞘合击震飞钢刀，问出「茶寮初心」后留青松木牌引荐入山。",
+          shadow: "恶汉腰间无纹青铜铁牌埋天衡暗桩伏笔；次晨随沈听岚登阶白雾中与裹布玄铁重剑背影擦肩，留下一句「叶师门下，又添了个傻的」（萧止戈零剧透初现）。"
+        },
+
+        // MAIN SPINE (y = 430, shifted cleanly to x = 615..2355)
+        {
+          id: "ch1", x: 615, y: 430, w: 134, h: 48, kind: "main", layer: "main", ch: "第 1 章",
+          title: "1. 蜀山拜师", sub: "听雨廊 · 叶知闲初登场",
+          flags: ["story_shushan_initiation", "journey_initiated"],
+          surface: "随沈听岚持青松木牌入门，掌门叶知闲正式首登场！听完听岚转述昨夜之事后授青松木剑与「归茶旧剑」，择定入门剑路侧重。",
+          shadow: "保留掌门压轴仪式感；命格已由序章授予，Ch1 不再重复；归茶旧剑与后山断碑暗埋二十年前旧案伏笔。"
+        },
+        {
+          id: "ch2", x: 958, y: 430, w: 136, h: 48, kind: "main", layer: "main", ch: "第 2 章",
+          title: "2. 山门试锋", sub: "松院 2v2 · 松崖三剑之夜",
+          flags: ["courtyard_human_won", "story_ensemble_three_blades_night"],
+          surface: "承续茶寮合击默契，与沈听岚并肩胜出松院 2v2 试锋，子夜巡检后山松崖。",
+          shadow: "《松崖三剑之夜》惊现三道半寸无锋压痕与玄黑重剑背影，正好回扣序章随听岚半山雾中擦肩的怪客。"
+        },
+        {
+          id: "ch3", x: 1158, y: 430, w: 136, h: 48, kind: "main", layer: "main", ch: "第 3 章",
+          title: "3. 问天出山", sub: "破玄霄剑罡 · 领路引",
+          flags: ["wentian_boss_won", "journey_departed_shushan"],
+          surface: "破开问天剑坛守灵玄霄护体剑罡，领竹简路引与一百二十文辞别下山。",
+          shadow: "叶知闲临行微凝预警「残戏客·莫笑生」专掀名宿旧账、天衡盟暗推禁武令，叮嘱留三分清醒。"
+        },
+        {
+          id: "ch4", x: 1360, y: 430, w: 144, h: 52, kind: "rev", layer: "main", rev: "反转①", ch: "第 4 章",
+          title: "4. 锦官行旅", sub: "成都 · 官铁火油局中局",
+          flags: ["chengdu_escort_won", "ch2_chengdu_won", "story_ch2_chengdu_post"],
+          surface: "万里桥护船、锦里夜巷合战莫笑生、武侯祠/试台迎战西川刀主陆沉舟（pre→battle→post 闭环）。",
+          shadow: "【反转①】官铁与军营火油味实为天衡盟设局逼陆沉舟试剑；战后醒悟交密信点出临安棋手，祝红缨赤卫线索初露。"
+        },
+        {
+          id: "ch5", x: 1568, y: 430, w: 146, h: 52, kind: "rev", layer: "main", rev: "反转②③", ch: "第 5 章",
+          title: "5. 临安寻剑", sub: "杭州 · 十招暗护与抛牌",
+          flags: ["hangzhou_trial_won", "ch2_hangzhou_won", "story_ch2_hangzhou_post"],
+          surface: "断桥试剑、听雨阁伞剑合战双煞、钱塘听剑楼接谢清秋十招约战（校准第4幕文案，移除错位尾声）。",
+          shadow: "【反转②】谢清秋借十招阵与画舫调动暗护林楚汐；【反转③】莫笑生反手抛密档揭天衡禁武被朝堂卖国密使利用！"
+        },
+        {
+          id: "ch6", x: 1750, y: 430, w: 144, h: 52, kind: "rev", layer: "main", rev: "反转④", ch: "第 6 章",
+          title: "6. 苍玄古坛", sub: "江南 · 揭二十年旧案",
+          flags: ["ch2_altar_won", "story_ch2_altar_post"],
+          surface: "携双城名器震响北辰南明与苍玄双石，击破二阶段苍玄剑灵，归茶剑与玄霄跨千里共鸣。",
+          shadow: "【反转④】归茶来历、青城清规堂大火与莫笑生变脸、叶知闲与「止戈师兄」二十年决裂真相在此正式揭晓。"
+        },
+        {
+          id: "ch7", x: 1925, y: 430, w: 146, h: 52, kind: "rev", layer: "main", rev: "反转⑤", ch: "第 7 章",
+          title: "7. 天衡绝顶", sub: "归寂封剑 · 剑心三问",
+          flags: ["ch2_tianheng_summit_won", "story_tianheng_summit_post"],
+          surface: "扶正原游离高潮：直面莫笑生×萧止戈双煞，抉择剑心三问并强破归寂封剑大阵。",
+          shadow: "【反转⑤】北方军报惊醒萧止戈独行北关、莫笑生碎面释怀；同时触发与第 0 章「茶寮初心」的双镜台词回响！"
+        },
+        {
+          id: "ch8", x: 2210, y: 430, w: 138, h: 48, kind: "main", layer: "main", ch: "第 8 章",
+          title: "8. 雁门北关", sub: "五侠并肩 · 守城终战",
+          flags: ["ch3_north_pass_won", "story_ch3_north_pass_post"],
+          surface: "江砚秋×祝红缨×林楚汐×萧止戈×莫笑生五侠并肩死守城头，莫笑生傀儡丝绑内应、击破塞外铁兵统领与朝堂密使。",
+          shadow: "凡人出身的少年剑客与昔日死敌、双城红颜一起把「护人」二字刻在风雪城墙。"
+        },
+        {
+          id: "ch9", x: 2355, y: 430, w: 136, h: 48, kind: "main", layer: "main", ch: "第 9 章",
+          title: "9. 剑心归真", sub: "听雨围炉 · 多结局收束",
+          flags: ["journey_completed", "story_journey_epilogue"],
+          surface: "凯旋归蜀围炉夜话，集中兑现成都红缨九灯与杭州楚汐断桥伞之约，按前置路径开启 14 卷结局画卷。",
+          shadow: "彻底消除旧版双城第 5 幕提前演大结局的时序倒挂。"
+        },
+
+        // CH1 3-WAY FORK (x = 788) -> 入门剑路侧重
+        {
+          id: "c1_boji", x: 788, y: 310, w: 132, h: 40, kind: "choice", layer: "main", ch: "Ch1 剑路",
+          title: "入门 · 沉劲重剑", sub: "剑术 +3 · 钱文 +60",
+          flags: ["sword+3", "silver+60"],
+          surface: "拜师后专心打磨沉劲重剑步法（不再重复发放命格）。",
+          shadow: "承接序章根基，汇入 Ch2 山门试锋。"
+        },
+        {
+          id: "c1_jixia", x: 788, y: 430, w: 132, h: 40, kind: "choice", layer: "main", ch: "Ch1 剑路",
+          title: "入门 · 同门护阵", sub: "修为 +3 · 同门情义 +10",
+          flags: ["cultivation+3", "affinity+10"],
+          surface: "勤习同门护翼合击章法，沈/唐/顾情义各 +10。",
+          shadow: "配合序章出身彩蛋，更快达成 Ch2–3 山门三同门好感条件。"
+        },
+        {
+          id: "c1_wuxue", x: 788, y: 550, w: 132, h: 40, kind: "choice", layer: "main", ch: "Ch1 剑路",
+          title: "入门 · 博学通脉", sub: "感悟 +3 · 钱文 +100",
+          flags: ["understanding+3", "silver+100"],
+          surface: "兼修六艺典籍博通经脉，获感悟 +3 与盘缠钱文 +100。",
+          shadow: "适配六艺工坊与双城多门派融合。"
+        },
+
+        // TOP BRANCHES: 山门三同门 & 祝红缨线
+        {
+          id: "s_tinglan", x: 1085, y: 80, w: 148, h: 40, kind: "side", layer: "sect", ch: "Ch2–3 同门",
+          title: "沈听岚 · 《听岚心结》", sub: "茶寮结缘 → 松崖合璧",
+          flags: ["sq_tinglan_3_done", "affinity_tinglan>=70"],
+          surface: "自序章雨夜茶寮以鞘合击并肩起结缘，后于听雨回廊与松崖找回裂痕木剑坠，解开师姐心结，松崖合璧共护左翼。",
+          shadow: "松崖无锋压痕时最早见证萧止戈手下留情，触发《霜剑同心》结局条件。"
+        },
+        {
+          id: "s_xiaotang", x: 1085, y: 145, w: 148, h: 40, kind: "side", layer: "sect", ch: "Ch2–3 同门",
+          title: "唐小棠 · 《山泉七药》", sub: "药露同煎 → 青囊相托",
+          flags: ["sq_herb_3_done", "affinity_xiaotang>=70"],
+          surface: "百草药圃试茶煎药、茶市义诊辨假药，唐小棠携青囊药箱随阵护脉。",
+          shadow: "若序章选「川西走山采药客」有额外辨药好感，满足《剑药同行·青囊回春》。"
+        },
+        {
+          id: "s_yunzhou", x: 1085, y: 210, w: 148, h: 40, kind: "side", layer: "sect", ch: "Ch2–3 同门",
+          title: "顾云舟 · 《墨扇点星》", sub: "茶市寻印 → 星图剑谱",
+          flags: ["sq_market_3_done", "affinity_yunzhou>=70"],
+          surface: "墨竹棋亭破古残局、茶市寻印、苏堤手谈，以星图墨阵相助。",
+          shadow: "满足《墨剑知音·星图山河》结局解锁条件。"
+        },
+        {
+          id: "h_hy_1", x: 1400, y: 120, w: 152, h: 42, kind: "side", layer: "heroine", ch: "Ch4 红缨线",
+          title: "祝红缨 · 银杏破相", sub: "醉仙居 → 赤卫玄铁令",
+          flags: ["heroine_hongying_1_done", "heroine_hongying_2_done", "ch2_chengdu_hongying_duet"],
+          surface: "初识痛饮狂歌→银杏巷破莫笑生假面→月下包扎伤口获赠古蜀「赤卫玄铁令」。",
+          shadow: "去剧透后在此层才初显其暗贴蜀南上千户遗孀孤儿的真相；镖局出身有行话共鸣。"
+        },
+        {
+          id: "h_hy_2", x: 1628, y: 120, w: 152, h: 42, kind: "side", layer: "heroine", ch: "Ch4→Ch7",
+          title: "祝红缨 · 烈火见真金", sub: "同生共死 → 助战绝顶",
+          flags: ["heroine_hongying_3_done", "heroine_hongying_4_done", "affinity_hongying>=70"],
+          surface: "识破其独提双刀赴死意图策马折返，双刀×红缨枪入队共赴天衡绝顶与雁门。",
+          shadow: "原第 5 幕尾声《赤卫归乡簿》长明九灯正式后移至 Ch9 凯旋后兑现。"
+        },
+
+        // BOTTOM BRANCHES: 宿敌/演武/六艺 & 林楚汐线
+        {
+          id: "s_rival", x: 1085, y: 690, w: 154, h: 40, kind: "side", layer: "sect", ch: "Ch2–4 宿敌",
+          title: "陆沉舟 · 《青城宿敌录》", sub: "松崖下贴 → 宿敌决战",
+          flags: ["spar_rival_duel_won"],
+          surface: "山脚茶市/松崖外线冷脸试剑，收下正式战贴于松崖一战定交，并接续成都武侯祠试台。",
+          shadow: "达成《双城并肩·青松宿敌》与《万剑归宗》条件。"
+        },
+        {
+          id: "s_tourney", x: 1085, y: 760, w: 154, h: 40, kind: "side", layer: "sect", ch: "Ch2–6 历练",
+          title: "演武小比 × 六艺工坊", sub: "群侠榜 · 药茶剑锻书渔",
+          flags: ["tourney_round_3_won", "arts>=3", "spar_ngplus_sword_saint_won"],
+          surface: "胜出蜀山演武小比三阵、习得三门以上六艺及工坊锻造，或二周目胜出余观涛/剑心问鼎。",
+          shadow: "对应解锁《蜀山剑首》《六艺全才》《剑心归一·无双剑宗》。"
+        },
+        {
+          id: "h_cx_1", x: 1608, y: 685, w: 154, h: 42, kind: "side", layer: "heroine", ch: "Ch5 楚汐线",
+          title: "林楚汐 · 清澜出鞘", sub: "伞下同舟 → 听雨阁破围",
+          flags: ["heroine_chuxi_1_done", "heroine_chuxi_2_done", "ch2_hangzhou_chuxi_duet"],
+          surface: "断桥抄书初识→吹笛理顺内息→听雨阁遭围首次抽出伞中「清澜」古剑合战双煞。",
+          shadow: "承接谢清秋十招阵暗护脱身（反转②）；若序章为寒窗抄书学徒有识篆共鸣。"
+        },
+        {
+          id: "h_cx_2", x: 1836, y: 685, w: 154, h: 42, kind: "side", layer: "heroine", ch: "Ch5→Ch7",
+          title: "林楚汐 · 天心托付", sub: "倾盖如故 → 双城合璧",
+          flags: ["heroine_chuxi_3_done", "heroine_chuxi_4_done", "affinity_chuxi>=70"],
+          surface: "坦承「天心阁」血脉与天生剑心通明，携清澜伞剑入队并肩登天衡、守雁门。",
+          shadow: "原杭州第 5 幕尾声《共执青荷伞》正式后移至 Ch9 凯旋后兑现；双城探索兼顾即亮《双城剑志》。"
+        },
+        {
+          id: "s_dual_city", x: 1628, y: 810, w: 156, h: 40, kind: "side", layer: "sect", ch: "Ch4–5 双城",
+          title: "巴蜀 × 西湖双城风物", sub: "锦江断流 · 孤山梅影",
+          flags: ["cd_main>=3", "hz_main>=3", "views>=8"],
+          surface: "游历锦官五十四坊与西湖十景、集齐双城名器破苍玄古坛。",
+          shadow: "双城主线各胜 ≥3 幕或二十景合破 ≥8 景解锁《双城剑志·锦官临安》。"
+        },
+
+        // CH7 3-WAY FORK (x = 2065)
+        {
+          id: "c7_shield", x: 2065, y: 315, w: 126, h: 40, kind: "choice", layer: "main", ch: "Ch7 三问",
+          title: "剑心归「护」· 护人心意", sub: "血+6·减伤+1·情义+10",
+          flags: ["jianxin_choice_shield", "sword_heart_stance=protect_folk"],
+          surface: "「人间满是裂痕，剑正为替身后者挡风雨！」楚汐红缨齐声响应护阵。",
+          shadow: "若序章亦选「护人」，触发叶师「听岚早把茶寮里那句话说与我听了」双镜回响。"
+        },
+        {
+          id: "c7_blade", x: 2065, y: 430, w: 126, h: 40, kind: "choice", layer: "main", ch: "Ch7 三问",
+          title: "剑心归「锋」· 破伪担当", sub: "攻击+2 · 剑术+2",
+          flags: ["jianxin_choice_blade", "sword_heart_stance=break_hypocrisy"],
+          surface: "「既敢背负血债，何必以绝世死局躲避活着担责！」莫笑生拍板狂笑。",
+          shadow: "若序章亦选「破伪」，触发双镜回响；若不同则触发「历劫蜕变」台词。"
+        },
+        {
+          id: "c7_balance", x: 2065, y: 545, w: 126, h: 40, kind: "choice", layer: "main", ch: "Ch7 三问",
+          title: "剑心归「和」· 并济中道", sub: "攻+1·初真气+20·悟+2",
+          flags: ["jianxin_choice_balance", "sword_heart_stance=middle_way"],
+          surface: "「绝不取无序乱世，亦不取无骨死水！」萧止戈握剑五指微微松动。",
+          shadow: "若序章亦选「中道」，触发双镜回响；叶知闲赞其看透两极。"
+        }
+      ];
+
+      // 14 Ending Nodes (x = 2566)
+      const ENDINGS = [
+        { id: "ending_tianheng_mirror", y: 60, cluster: "主线真结局", title: "剑心破相 · 止戈守河", sub: "破归寂大阵 / 双煞四层真相", flags: ["ch2_tianheng_summit_won"], shadow: "莫笑生碎面隐市，萧止戈携无锋重剑独护北关风雪。" },
+        { id: "ending_north_pass_guardians", y: 122, cluster: "主线真结局", title: "雁门并肩 · 山河脊梁", sub: "胜出终章合战「雁门北关」", flags: ["ch3_north_pass_won"], shadow: "五侠共立飞雪城壁击退塞外强敌与通敌密使。" },
+        { id: "ending_wentian_heir", y: 184, cluster: "主线真结局", title: "问天剑传 · 蜀山正宗", sub: "破问天峰并承继问天归真剑", flags: ["wentian_boss_won"], shadow: "携问天古剑意行侠两川江南，名动武林。" },
+
+        { id: "ending_hongying_blade", y: 268, cluster: "红颜与双城", title: "锦里烈焰 · 赤卫同归", sub: "红缨好感≥70 或赤卫四幕", flags: ["heroine_hongying_4_done", "affinity_hongying>=70"], shadow: "Ch9 回醉仙居点亮长明九灯《赤卫归乡簿》，红缨以命相托。" },
+        { id: "ending_chuxi_umbrella", y: 330, cluster: "红颜与双城", title: "听雨执伞 · 天心共白", sub: "楚汐好感≥70 或天心四幕", flags: ["heroine_chuxi_4_done", "affinity_chuxi>=70"], shadow: "Ch9 重回断桥细雨《共执青荷伞》，天心剑谱化作护乡新灯。" },
+        { id: "ending_dual_city_chronicle", y: 392, cluster: "红颜与双城", title: "双城剑志 · 锦官临安", sub: "双城各胜≥3幕或二十景≥8景", flags: ["cd_main>=3 && hz_main>=3", "views>=8"], shadow: "锦江灯影连西子，蜀山剑心映入人间万里烟火。" },
+
+        { id: "ending_tinglan_bond", y: 476, cluster: "同门与宿敌", title: "霜剑同心 · 听雨归人", sub: "沈听岚情义≥70 或《听岚心结》", flags: ["affinity_tinglan>=70"], shadow: "沈听岚系回青松剑坠，总稳稳站在左翼三步内。" },
+        { id: "ending_xiaotang_bond", y: 538, cluster: "同门与宿敌", title: "剑药同行 · 青囊回春", sub: "唐小棠情义≥70 或《山泉七药》", flags: ["affinity_xiaotang>=70"], shadow: "唐小棠提百草药箱追上大路，寒雨处处有清汤。" },
+        { id: "ending_yunzhou_bond", y: 600, cluster: "同门与宿敌", title: "墨剑知音 · 星图山河", sub: "顾云舟情义≥70 或《墨扇点星》", flags: ["affinity_yunzhou>=70"], shadow: "「你持剑破前阵，我执笔写青史。」" },
+        { id: "ending_rival_equals", y: 662, cluster: "同门与宿敌", title: "双城并肩 · 青松宿敌", sub: "完结《青城宿敌录》松崖胜陆沉舟", flags: ["spar_rival_duel_won"], shadow: "与陆沉舟以武相交，定下杭州成都高台重逢之约。" },
+
+        { id: "ending_shushan_chief", y: 746, cluster: "演武 · 六艺 · 基础", title: "蜀山剑首 · 群侠归心", sub: "胜出蜀山演武小比第三阵", flags: ["tourney_round_3_won"], shadow: "连克青城江南游侠稳居榜首，小辈齐声敬服。" },
+        { id: "ending_six_arts", y: 808, cluster: "演武 · 六艺 · 基础", title: "六艺全才 · 琴剑名士", sub: "三门以上六艺或两门+工坊", flags: ["arts>=3"], shadow: "炼剑点茶兼捕鲤，市井风物皆入蜀山真功夫。" },
+        { id: "ending_ngplus_saint", y: 870, cluster: "演武 · 六艺 · 基础", title: "剑心归一 · 无双剑宗", sub: "胜二周目剑圣/传承通关二周目", flags: ["spar_ngplus_sword_saint_won"], shadow: "携历战剑印登顶问天，叶师剑影含笑化虹而散。" },
+        { id: "ending_depart_shu", y: 932, cluster: "演武 · 六艺 · 基础", title: "青衫出蜀 · 初入江湖", sub: "基础保底结局（必然解锁）", flags: ["default_true"], shadow: "辞别听雨回廊，年轻剑客的第一页江湖自此翻开。" }
+      ].map((e) => ({
+        id: e.id, x: 2566, y: e.y, w: 172, h: 42, kind: "end", layer: "ending", ch: `结局 · ${e.cluster}`,
+        title: e.title, sub: e.sub, flags: e.flags,
+        surface: `解锁条件：${e.sub}。`, shadow: e.shadow
+      }));
+
+      // 4 Prologue Early Endings (2x2 cluster in lower-left space: x=622/822, y=760/865)
+      const PROLOGUE_EARLY_ENDINGS = [
+        {
+          id: "ending_prologue_peaceful_life", x: 622, y: 760, w: 174, h: 44, kind: "early", layer: "early", ch: "序章早结 · 2幕",
+          title: "太平良民 · 青石安居", sub: "茶寮袖手 · 错过山门", flags: ["ending_prologue_peaceful_life", "可回溯"],
+          surface: "触发：茶寮强搜时选「低头抿茶装作没看见」（二次确认）。沈听岚独自退敌离去，主角做三十年凡人东家。",
+          shadow: "秋夜听茶客聊起雁门五侠时笑叹「年轻时我也差点上山」；点亮印章后可随时回溯重选。"
+        },
+        {
+          id: "ending_prologue_bronze_lackey", x: 822, y: 760, w: 174, h: 44, kind: "early", layer: "early", ch: "序章早结 · 2幕",
+          title: "青铜小卒 · 另投暗桩", sub: "滑头投效 · 天衡外围", flags: ["ending_prologue_bronze_lackey", "可回溯"],
+          surface: "触发：茶寮强搜时选「主动替暗桩翻木匣并打听无纹青铜铁牌差事」。沈听岚冷眸拂袖而去。",
+          shadow: "三年后被路过青石镇的蜀山蓝衫少侠一脚踹翻收保护费木桌（埋天衡外围零剧透伏笔）。"
+        },
+        {
+          id: "ending_prologue_stay_town", x: 622, y: 865, w: 174, h: 44, kind: "early", layer: "early", ch: "序章早结 · 3幕",
+          title: "山脚侠心 · 婉拒青松", sub: "合击救人 · 留守街坊", flags: ["ending_prologue_stay_town", "可回溯"],
+          surface: "触发：以鞘合击救下老匠人后，婉拒沈听岚青松木牌：「山下街坊生计离不开我。」",
+          shadow: "沈听岚拱手赞叹「不入江湖，亦有侠心」；老匠人赠精工图纸，十年后成蜀山弟子必访「听雨老店」。"
+        },
+        {
+          id: "ending_prologue_chase_mist", x: 822, y: 865, w: 174, h: 44, kind: "early", layer: "early", ch: "序章早结 · 4幕",
+          title: "雾中追剑 · 错失卯时", sub: "追问重剑 · 独行北境", flags: ["ending_prologue_chase_mist", "可回溯"],
+          surface: "触发：半山浓雾听到「叶师门下，又添了个傻的」时，甩开沈听岚执意追问重剑背影。",
+          shadow: "被平剑脊轻压坐回青石阶，获赠「三年后北上自来寻我」；醒来已误卯时吉时，独步踏向北境（零剧透彩蛋）。"
+        }
+      ];
+
+      // 6 Dual-Mirror Dark Route Nodes (Direction C: x=2060..2362, y=755/875)
+      const DARK_NODES = [
+        {
+          id: "d7_iron", x: 2060, y: 755, w: 122, h: 42, kind: "dark", layer: "dark", ch: "黑化A · Ch7",
+          title: "夺阵 · 以血止戈", sub: "蒙尘≥60 · 萧止戈之镜",
+          flags: ["shadow_heart>=60", "dark_route=iron_tyrant"],
+          surface: "认定叶师仁剑太软、萧止戈磨平重剑太姑息——亲手击倒双煞并强夺归寂封剑大阵与天衡令！",
+          shadow: "走入萧止戈的镜子，决心以真见血的铁腕重塑天下；当场锁定黑化终局，与正线五侠/红颜情缘互斥。"
+        },
+        {
+          id: "d8_iron", x: 2210, y: 755, w: 126, h: 42, kind: "dark", layer: "dark", ch: "黑化A · Ch8",
+          title: "孤锋镇雁门", sub: "铁卫血洗 · 不留降卒",
+          flags: ["ch8_dark_iron_siege"],
+          surface: "以新代天衡尊者身份独自率铁卫驰援雁门，血洗朝堂通敌密使与塞外敌军，城头尸骨如山。",
+          shadow: "沈听岚、祝红缨与林楚汐在雪墙拔剑阻拦，却再也唤不回当年青石镇那个为老匠人挡刀的少年。"
+        },
+        {
+          id: "ending_dark_iron_tyrant", x: 2362, y: 755, w: 140, h: 44, kind: "dark", layer: "dark", ch: "黑化结局 A",
+          title: "孤锋镇世·剑冷山河", sub: "海内肃清 · 众叛亲离",
+          flags: ["ending_dark_iron_tyrant", "互斥正线"],
+          surface: "黑化终局 A：边关永定、朝野与武林噤若寒蝉，再无一人敢生乱，亦再无一人敢直视你的眼睛。",
+          shadow: "听雨廊石案只剩一盏凉透的粗茶——你活成了比昔年萧止戈更冷酷的孤峰执剑人。"
+        },
+        {
+          id: "d7_opera", x: 2060, y: 875, w: 122, h: 42, kind: "dark", layer: "dark", ch: "黑化B · Ch7",
+          title: "接面 · 双面焚戏", sub: "蒙尘≥60 · 莫笑生之镜",
+          flags: ["shadow_heart>=60", "dark_route=crimson_opera"],
+          surface: "彻底看透名门与朝堂皆是吃人戏台，伸手接过第二张裂纹白瓷笑面，与莫笑生并肩撕碎大阵！",
+          shadow: "走入莫笑生的镜子，誓要一把火烧尽天下虚伪牌匾；当场锁定黑化终局，与正线五侠/红颜互斥。"
+        },
+        {
+          id: "d8_opera", x: 2210, y: 875, w: 126, h: 42, kind: "dark", layer: "dark", ch: "黑化B · Ch8",
+          title: "双煞反杀台", sub: "傀儡诛奸 · 掀翻秩序",
+          flags: ["ch8_dark_opera_purge"],
+          surface: "江砚秋 × 莫笑生闯入北关与朝堂暗桩聚点，以绯红傀儡丝反杀卖国权贵并顺手掀翻各大名门。",
+          shadow: "狂笑声压过雁门寒风，昔日同门与红颜只能眼睁睁看着两张白瓷面具将秩序焚作灰烬。"
+        },
+        {
+          id: "ending_dark_crimson_opera", x: 2362, y: 875, w: 140, h: 44, kind: "dark", layer: "dark", ch: "黑化结局 B",
+          title: "双面焚戏·无主江湖", sub: "旧规皆焚 · 狂笑江湖",
+          flags: ["ending_dark_crimson_opera", "互斥正线"],
+          surface: "黑化终局 B：伪善正道与奸佞权贵俱成焦土，人间再无繁文缛节，亦无安稳可言。",
+          shadow: "雪夜破檐下，你与莫笑生举坛大笑对饮——既然世人皆戴假面，不如把这戏台一把烧个干净。"
+        }
+      ];
+
+      const ALL_NODES = [...NODES, ...PROLOGUE_EARLY_ENDINGS, ...DARK_NODES, ...ENDINGS];
+      const nodeMap = Object.fromEntries(ALL_NODES.map((n) => [n.id, n]));
+
+      const EDGES = [
+        // Prologue fan-out & reconverge
+        { from: "ch0", to: "o_tea", kind: "choice", layer: "main" },
+        { from: "ch0", to: "o_escort", kind: "choice", layer: "main" },
+        { from: "ch0", to: "o_scribe", kind: "choice", layer: "main" },
+        { from: "ch0", to: "o_herb", kind: "choice", layer: "main" },
+        { from: "o_tea", to: "ch0_battle", kind: "choice", layer: "main" },
+        { from: "o_escort", to: "ch0_battle", kind: "choice", layer: "main" },
+        { from: "o_scribe", to: "ch0_battle", kind: "choice", layer: "main" },
+        { from: "o_herb", to: "ch0_battle", kind: "choice", layer: "main" },
+        { from: "ch0_battle", to: "ch1", kind: "main", layer: "main" },
+        { from: "ch0_battle", to: "ending_prologue_peaceful_life", kind: "early", layer: "early" },
+        { from: "ch0_battle", to: "ending_prologue_bronze_lackey", kind: "early", layer: "early" },
+        { from: "ch0_battle", to: "ending_prologue_stay_town", kind: "early", layer: "early" },
+        { from: "ch0_battle", to: "ending_prologue_chase_mist", kind: "early", layer: "early" },
+
+        // Ch1 -> 3 choices -> Ch2
+        { from: "ch1", to: "c1_boji", kind: "choice", layer: "main" },
+        { from: "ch1", to: "c1_jixia", kind: "main", layer: "main" },
+        { from: "ch1", to: "c1_wuxue", kind: "choice", layer: "main" },
+        { from: "c1_boji", to: "ch2", kind: "choice", layer: "main" },
+        { from: "c1_jixia", to: "ch2", kind: "main", layer: "main" },
+        { from: "c1_wuxue", to: "ch2", kind: "choice", layer: "main" },
+
+        // Spine Ch2 -> Ch7
+        { from: "ch2", to: "ch3", kind: "main", layer: "main" },
+        { from: "ch3", to: "ch4", kind: "main", layer: "main" },
+        { from: "ch4", to: "ch5", kind: "main", layer: "main" },
+        { from: "ch5", to: "ch6", kind: "main", layer: "main" },
+        { from: "ch6", to: "ch7", kind: "main", layer: "main" },
+
+        // Ch7 -> 3 choices -> Ch8 -> Ch9
+        { from: "ch7", to: "c7_shield", kind: "choice", layer: "main" },
+        { from: "ch7", to: "c7_blade", kind: "choice", layer: "main" },
+        { from: "ch7", to: "c7_balance", kind: "main", layer: "main" },
+        { from: "c7_shield", to: "ch8", kind: "choice", layer: "main" },
+        { from: "c7_blade", to: "ch8", kind: "choice", layer: "main" },
+        { from: "c7_balance", to: "ch8", kind: "main", layer: "main" },
+        { from: "ch8", to: "ch9", kind: "main", layer: "main" },
+
+        // Direction C: Dual Dark Routes from Ch7
+        { from: "ch7", to: "d7_iron", kind: "dark", layer: "dark" },
+        { from: "d7_iron", to: "d8_iron", kind: "dark", layer: "dark" },
+        { from: "d8_iron", to: "ending_dark_iron_tyrant", kind: "dark", layer: "dark" },
+        { from: "ch7", to: "d7_opera", kind: "dark", layer: "dark" },
+        { from: "d7_opera", to: "d8_opera", kind: "dark", layer: "dark" },
+        { from: "d8_opera", to: "ending_dark_crimson_opera", kind: "dark", layer: "dark" },
+
+        // Sect & Side branches
+        { from: "ch2", to: "s_tinglan", kind: "side", layer: "sect" },
+        { from: "ch2", to: "s_xiaotang", kind: "side", layer: "sect" },
+        { from: "ch2", to: "s_yunzhou", kind: "side", layer: "sect" },
+        { from: "c1_jixia", to: "s_tinglan", kind: "side", layer: "sect" },
+        { from: "c1_jixia", to: "s_xiaotang", kind: "side", layer: "sect" },
+        { from: "c1_jixia", to: "s_yunzhou", kind: "side", layer: "sect" },
+
+        { from: "ch2", to: "s_rival", kind: "side", layer: "sect" },
+        { from: "ch2", to: "s_tourney", kind: "side", layer: "sect" },
+        { from: "c1_wuxue", to: "s_tourney", kind: "side", layer: "sect" },
+        { from: "s_rival", to: "ch4", kind: "side", layer: "sect" },
+
+        // Heroines & Dual city
+        { from: "ch4", to: "h_hy_1", kind: "side", layer: "heroine" },
+        { from: "h_hy_1", to: "h_hy_2", kind: "side", layer: "heroine" },
+        { from: "h_hy_2", to: "ch7", kind: "side", layer: "heroine" },
+        { from: "h_hy_2", to: "ch8", kind: "side", layer: "heroine" },
+
+        { from: "ch5", to: "h_cx_1", kind: "side", layer: "heroine" },
+        { from: "h_cx_1", to: "h_cx_2", kind: "side", layer: "heroine" },
+        { from: "h_cx_2", to: "ch7", kind: "side", layer: "heroine" },
+        { from: "h_cx_2", to: "ch8", kind: "side", layer: "heroine" },
+
+        { from: "ch4", to: "s_dual_city", kind: "side", layer: "sect" },
+        { from: "ch5", to: "s_dual_city", kind: "side", layer: "sect" },
+        { from: "s_dual_city", to: "ch6", kind: "side", layer: "sect" },
+
+        // Convergence to Endings
+        { from: "ch9", to: "ending_tianheng_mirror", kind: "end", layer: "ending" },
+        { from: "ch9", to: "ending_north_pass_guardians", kind: "end", layer: "ending" },
+        { from: "ch9", to: "ending_wentian_heir", kind: "end", layer: "ending" },
+        { from: "ch9", to: "ending_depart_shu", kind: "end", layer: "ending" },
+
+        { from: "h_hy_2", to: "ending_hongying_blade", kind: "end", layer: "ending" },
+        { from: "ch9", to: "ending_hongying_blade", kind: "end", layer: "ending" },
+        { from: "h_cx_2", to: "ending_chuxi_umbrella", kind: "end", layer: "ending" },
+        { from: "ch9", to: "ending_chuxi_umbrella", kind: "end", layer: "ending" },
+        { from: "s_dual_city", to: "ending_dual_city_chronicle", kind: "end", layer: "ending" },
+        { from: "ch9", to: "ending_dual_city_chronicle", kind: "end", layer: "ending" },
+
+        { from: "s_tinglan", to: "ending_tinglan_bond", kind: "end", layer: "ending" },
+        { from: "s_xiaotang", to: "ending_xiaotang_bond", kind: "end", layer: "ending" },
+        { from: "s_yunzhou", to: "ending_yunzhou_bond", kind: "end", layer: "ending" },
+        { from: "s_rival", to: "ending_rival_equals", kind: "end", layer: "ending" },
+        { from: "s_tourney", to: "ending_shushan_chief", kind: "end", layer: "ending" },
+        { from: "s_tourney", to: "ending_six_arts", kind: "end", layer: "ending" },
+        { from: "s_tourney", to: "ending_ngplus_saint", kind: "end", layer: "ending" }
+      ];
+
+      const PRESETS = {
+        all_five: {
+          label: "全通五侠真结局",
+          origin: "o_escort", approach: "hard",
+          ch1: "c1_boji", ch7: "c7_shield",
+          shadowChoices: { s0: false, s4: false, s5: false, s6: false },
+          flags: { hy: true, cx: true, tl: true, xt: true, yz: true, rival: true, tourney: true, arts: true, dual: true, ngplus: true }
+        },
+        early_eggs: {
+          label: "序章早结彩蛋(4)",
+          origin: "o_tea", approach: "clever",
+          ch1: "c1_jixia", ch7: "c7_blade",
+          shadowChoices: { s0: false, s4: false, s5: false, s6: false },
+          flags: { hy: false, cx: false, tl: false, xt: false, yz: false, rival: false, tourney: false, arts: false, dual: false, ngplus: false }
+        },
+        dark_iron: {
+          label: "黑化A·以血止戈",
+          origin: "o_escort", approach: "hard",
+          ch1: "c1_boji", ch7: "d7_iron",
+          shadowChoices: { s0: false, s4: true, s5: true, s6: true },
+          flags: { hy: false, cx: false, tl: false, xt: false, yz: false, rival: true, tourney: true, arts: false, dual: true, ngplus: false }
+        },
+        dark_opera: {
+          label: "黑化B·双面焚戏",
+          origin: "o_scribe", approach: "clever",
+          ch1: "c1_wuxue", ch7: "d7_opera",
+          shadowChoices: { s0: true, s4: true, s5: true, s6: true },
+          flags: { hy: false, cx: false, tl: false, xt: false, yz: false, rival: false, tourney: false, arts: true, dual: true, ngplus: false }
+        },
+        hongying: {
+          label: "红缨赤卫护人线",
+          origin: "o_escort", approach: "hard",
+          ch1: "c1_boji", ch7: "c7_shield",
+          shadowChoices: { s0: false, s4: false, s5: false, s6: false },
+          flags: { hy: true, cx: false, tl: true, xt: false, yz: false, rival: true, tourney: false, arts: false, dual: true, ngplus: false }
+        },
+        chuxi: {
+          label: "楚汐天心并济线",
+          origin: "o_scribe", approach: "wit",
+          ch1: "c1_wuxue", ch7: "c7_balance",
+          shadowChoices: { s0: false, s4: false, s5: false, s6: false },
+          flags: { hy: false, cx: true, tl: false, xt: false, yz: true, rival: false, tourney: false, arts: true, dual: true, ngplus: false }
+        },
+        fast: {
+          label: "轻度一刷速通线",
+          origin: "o_tea", approach: "clever",
+          ch1: "c1_jixia", ch7: "c7_blade",
+          shadowChoices: { s0: false, s4: false, s5: false, s6: false },
+          flags: { hy: false, cx: false, tl: false, xt: false, yz: false, rival: false, tourney: false, arts: false, dual: false, ngplus: false }
+        }
+      };
+
+      const SHADOW_ITEMS = [
+        { key: "s0", pts: 10, label: "Ch0 执念微因（+10 · 仅埋刺不锁线）" },
+        { key: "s4", pts: 25, label: "Ch4 成都：斩草除根不留活口（+25 · 强攻/扣情义）" },
+        { key: "s5", pts: 25, label: "Ch5 杭州：借密档毒计反杀（+25 · 暴击/扣情义）" },
+        { key: "s6", pts: 30, label: "Ch6 古坛：强吞剑煞断绝仁念（+30 · 破防大增）" }
+      ];
+
+      const FLAG_ITEMS = [
+        { key: "hy", label: "祝红缨 4 幕 / 好感≥70" },
+        { key: "cx", label: "林楚汐 4 幕 / 好感≥70" },
+        { key: "tl", label: "沈听岚情义 ≥ 70" },
+        { key: "xt", label: "唐小棠情义 ≥ 70" },
+        { key: "yz", label: "顾云舟情义 ≥ 70" },
+        { key: "rival", label: "胜出《青城宿敌录》" },
+        { key: "tourney", label: "胜出蜀山演武第三阵" },
+        { key: "arts", label: "习得三门六艺 / 工坊" },
+        { key: "dual", label: "双城主线≥3幕 / 二十景≥8" },
+        { key: "ngplus", label: "胜二周目隐境剑圣" }
+      ];
+
+      let state = {
+        zoom: 1,
+        highlightMode: "sim", // "sim" | "node"
+        activePreset: "all_five",
+        selectedNodeId: "ch0_battle",
+        layers: { main: true, early: true, sect: true, heroine: true, rev: true, dark: true, ending: true },
+        sim: JSON.parse(JSON.stringify(PRESETS.all_five))
+      };
+
+      function getShadowScore() {
+        const sc = state.sim.shadowChoices || {};
+        return SHADOW_ITEMS.reduce((acc, it) => acc + (sc[it.key] ? it.pts : 0), 0);
+      }
+
+      function getEchoStatus() {
+        if (state.sim.ch7 === "d7_iron") {
+          return { same: false, dark: true, text: "坠入萧止戈之镜（以血止戈）" };
+        }
+        if (state.sim.ch7 === "d7_opera") {
+          return { same: false, dark: true, text: "坠入莫笑生之镜（双面焚戏）" };
+        }
+        const oath = APPROACH_META[state.sim.approach].oath;
+        const ch7Map = { c7_shield: "protect_folk", c7_blade: "break_hypocrisy", c7_balance: "middle_way" };
+        const same = oath === ch7Map[state.sim.ch7];
+        return {
+          same, dark: false,
+          oathLabel: APPROACH_META[state.sim.approach].oathLabel,
+          text: same ? "始终如一（双镜回响）" : "历劫蜕变（成长对照）"
+        };
+      }
+
+      function evaluateSimulation() {
+        if (state.activePreset === "early_eggs") {
+          const activeNodes = new Set([
+            "ch0", state.sim.origin, "ch0_battle",
+            ...PROLOGUE_EARLY_ENDINGS.map((e) => e.id)
+          ]);
+          return { activeNodes, unlockedList: PROLOGUE_EARLY_ENDINGS, isEarlyMode: true, darkRoute: null };
+        }
+
+        const shadowScore = getShadowScore();
+        const isDarkIron = state.sim.ch7 === "d7_iron" && shadowScore >= 60;
+        const isDarkOpera = state.sim.ch7 === "d7_opera" && shadowScore >= 60;
+        const darkRoute = isDarkIron ? "iron" : isDarkOpera ? "opera" : null;
+        if (!darkRoute && (state.sim.ch7 === "d7_iron" || state.sim.ch7 === "d7_opera")) {
+          state.sim.ch7 = "c7_shield";
+        }
+
+        const f = state.sim.flags;
+        const activeNodes = new Set(["ch0", state.sim.origin, "ch0_battle", "ch1", state.sim.ch1, "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", state.sim.ch7]);
+        if (isDarkIron) {
+          activeNodes.add("d8_iron");
+          activeNodes.add("ending_dark_iron_tyrant");
+        } else if (isDarkOpera) {
+          activeNodes.add("d8_opera");
+          activeNodes.add("ending_dark_crimson_opera");
+        } else {
+          activeNodes.add("ch8");
+          activeNodes.add("ch9");
+        }
+
+        if (f.tl) activeNodes.add("s_tinglan");
+        if (f.xt) activeNodes.add("s_xiaotang");
+        if (f.yz) activeNodes.add("s_yunzhou");
+        if (f.rival) activeNodes.add("s_rival");
+        if (f.tourney || f.arts || f.ngplus) activeNodes.add("s_tourney");
+        if (f.hy) { activeNodes.add("h_hy_1"); activeNodes.add("h_hy_2"); }
+        if (f.cx) { activeNodes.add("h_cx_1"); activeNodes.add("h_cx_2"); }
+        if (f.dual) activeNodes.add("s_dual_city");
+
+        if (darkRoute) {
+          const darkObj = DARK_NODES.find((d) => d.id === (isDarkIron ? "ending_dark_iron_tyrant" : "ending_dark_crimson_opera"));
+          const compat = [];
+          if (f.rival) compat.push(ENDINGS.find((e) => e.id === "ending_rival_equals"));
+          if (f.tourney) compat.push(ENDINGS.find((e) => e.id === "ending_shushan_chief"));
+          if (f.arts) compat.push(ENDINGS.find((e) => e.id === "ending_six_arts"));
+          if (f.dual) compat.push(ENDINGS.find((e) => e.id === "ending_dual_city_chronicle"));
+          compat.forEach((e) => activeNodes.add(e.id));
+          return { activeNodes, unlockedList: [darkObj, ...compat], isEarlyMode: false, darkRoute };
+        }
+
+        const unlocked = {
+          ending_wentian_heir: true,
+          ending_shushan_chief: !!f.tourney,
+          ending_rival_equals: !!f.rival,
+          ending_tinglan_bond: !!f.tl,
+          ending_xiaotang_bond: !!f.xt,
+          ending_yunzhou_bond: !!f.yz,
+          ending_six_arts: !!f.arts,
+          ending_ngplus_saint: !!f.ngplus,
+          ending_tianheng_mirror: true,
+          ending_chuxi_umbrella: !!f.cx,
+          ending_hongying_blade: !!f.hy,
+          ending_north_pass_guardians: true,
+          ending_dual_city_chronicle: !!f.dual,
+          ending_depart_shu: true
+        };
+
+        Object.entries(unlocked).forEach(([eid, ok]) => {
+          if (ok) activeNodes.add(eid);
+        });
+
+        const unlockedList = ENDINGS.filter((e) => unlocked[e.id]);
+        return { activeNodes, unlockedList, isEarlyMode: false, darkRoute: null };
+      }
+
+      function getNodeLineage(startId) {
+        const up = new Set([startId]);
+        const down = new Set([startId]);
+        const qUp = [startId];
+        while (qUp.length) {
+          const cur = qUp.shift();
+          EDGES.forEach((e) => {
+            if (e.to === cur && !up.has(e.from)) { up.add(e.from); qUp.push(e.from); }
+          });
+        }
+        const qDn = [startId];
+        while (qDn.length) {
+          const cur = qDn.shift();
+          EDGES.forEach((e) => {
+            if (e.from === cur && !down.has(e.to)) { down.add(e.to); qDn.push(e.to); }
+          });
+        }
+        return new Set([...up, ...down]);
+      }
+
+      function el(tag, attrs, text) {
+        const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+
+      function kindColor(kind) {
+        if (kind === "main") return "var(--chart-1)";
+        if (kind === "choice") return "var(--chart-2)";
+        if (kind === "rev" || kind === "dark") return "var(--error)";
+        if (kind === "side") return "var(--chart-4)";
+        if (kind === "early") return "var(--warning)";
+        return "var(--success)";
+      }
+
+      function isLayerVisible(layer) {
+        return !!state.layers[layer];
+      }
+
+      function renderTree() {
+        const svg = document.getElementById("fullTreeSvg");
+        const wrap = document.getElementById("svgScaleWrap");
+        wrap.style.width = `${Math.round(CANVAS_W * state.zoom)}px`;
+        wrap.style.height = `${Math.round(CANVAS_H * state.zoom)}px`;
+        svg.setAttribute("viewBox", `0 0 ${CANVAS_W} ${CANVAS_H}`);
+        svg.innerHTML = "";
+
+        const simEval = evaluateSimulation();
+        const hiSet = state.highlightMode === "sim" ? simEval.activeNodes : getNodeLineage(state.selectedNodeId);
+
+        // Background zone bands (starting below top arc y=28)
+        const bands = [
+          { y: 32, h: 206, label: "上层分支：山门三同门（沈 / 唐 / 顾）× 成都祝红缨（赤卫线）" },
+          { y: 248, h: 375, label: "中轴主线：第 0 章凡人出身 & 演出战 → 九章核心脊梁 · 剑心抉择 · 五大反转" },
+          { y: 638, h: 325, label: "下层分支：杭州林楚汐（天心线）× 宿敌演武六艺 × 双城风物" }
+        ];
+        bands.forEach((b) => {
+          svg.appendChild(el("rect", {
+            x: 16, y: b.y, width: 2426, height: b.h, rx: "12",
+            fill: "var(--card)", "fill-opacity": "0.45", stroke: "var(--card-border)", "stroke-width": "1"
+          }));
+          svg.appendChild(el("text", {
+            x: 28, y: b.y + 18, fill: "var(--muted-foreground)", "font-size": "12", "font-weight": "600"
+          }, b.label));
+        });
+
+        // Mirror echo dashed arc above all bands: Ch0 battle <-> Ch7
+        if (state.layers.main) {
+          const echoHi = hiSet.has("ch0_battle") && hiSet.has("ch7");
+          svg.appendChild(el("path", {
+            d: "M 436 404 C 436 4, 1925 4, 1925 384",
+            fill: "none",
+            stroke: "var(--chart-2)",
+            "stroke-width": echoHi ? "2" : "1.2",
+            "stroke-dasharray": "6 4",
+            opacity: echoHi ? "0.8" : "0.22"
+          }));
+          svg.appendChild(el("text", {
+            x: 1180, y: 20, "text-anchor": "middle",
+            fill: "var(--chart-2)", "font-size": "12", "font-weight": "600",
+            opacity: echoHi ? "0.95" : "0.4"
+          }, `第 0 章「茶寮初心」 ↔ 第 7 章「天衡三问」（${getEchoStatus().text}）`));
+        }
+
+        // Prologue Early Endings cluster box
+        if (state.layers.early) {
+          svg.appendChild(el("rect", {
+            x: 515, y: 678, width: 420, height: 254, rx: "10",
+            fill: "var(--card)", "fill-opacity": "0.65", stroke: "var(--card-border)", "stroke-width": "1"
+          }));
+          svg.appendChild(el("text", {
+            x: 725, y: 702, "text-anchor": "middle", fill: "var(--warning)", "font-size": "12", "font-weight": "600"
+          }, "序章彩蛋早结 (4 · 点亮印章后可回溯重选)"));
+        }
+
+        // Direction C Dual-Mirror Dark Route cluster box
+        if (state.layers.dark) {
+          svg.appendChild(el("rect", {
+            x: 1982, y: 676, width: 460, height: 266, rx: "10",
+            fill: "var(--card)", "fill-opacity": "0.65", stroke: "var(--error)", "stroke-width": "1", "stroke-dasharray": "5 4"
+          }));
+          svg.appendChild(el("text", {
+            x: 2212, y: 700, "text-anchor": "middle", fill: "var(--error)", "font-size": "12", "font-weight": "600"
+          }, "双镜黑化终局线（方向 C · shadow_heart ≥ 60 · 与正线互斥）"));
+        }
+
+        // Cluster brackets on right for 14 Endings
+        const clusters = [
+          { y: 32, h: 180, title: "主线真结局 (3)" },
+          { y: 238, h: 182, title: "红颜与双城 (3)" },
+          { y: 446, h: 244, title: "同门与宿敌 (4)" },
+          { y: 716, h: 244, title: "演武/六艺/基础 (4)" }
+        ];
+        if (state.layers.ending) {
+          clusters.forEach((cl) => {
+            svg.appendChild(el("rect", {
+              x: 2468, y: cl.y, width: 196, height: cl.h, rx: "10",
+              fill: "var(--card)", "fill-opacity": "0.65", stroke: "var(--card-border)", "stroke-width": "1"
+            }));
+            svg.appendChild(el("text", {
+              x: 2566, y: cl.y + 15, "text-anchor": "middle", fill: "var(--success)", "font-size": "12", "font-weight": "600"
+            }, cl.title));
+          });
+        }
+
+        // Edges
+        EDGES.forEach((e) => {
+          const a = nodeMap[e.from], b = nodeMap[e.to];
+          if (!a || !b) return;
+          if (!isLayerVisible(a.layer) || !isLayerVisible(b.layer)) return;
+          const isHi = hiSet.has(e.from) && hiSet.has(e.to);
+          const x1 = a.x + a.w / 2;
+          const x2 = b.x - b.w / 2;
+          const dx = Math.max(32, Math.abs(x2 - x1) * 0.45);
+          const d = `M ${x1} ${a.y} C ${x1 + dx} ${a.y}, ${x2 - dx} ${b.y}, ${x2} ${b.y}`;
+          svg.appendChild(el("path", {
+            d,
+            fill: "none",
+            stroke: kindColor(e.kind),
+            "stroke-width": isHi ? (e.kind === "main" ? "3" : "2.2") : "1.4",
+            "stroke-dasharray": e.kind === "side" || e.kind === "early" || e.kind === "dark" ? "6 4" : "none",
+            opacity: isHi ? "0.95" : "0.18"
+          }));
+        });
+
+        // Nodes
+        ALL_NODES.forEach((n) => {
+          if (!isLayerVisible(n.layer)) return;
+          const isHi = hiSet.has(n.id);
+          const isSel = n.id === state.selectedNodeId;
+          const col = kindColor(n.kind);
+
+          const g = el("g", {
+            class: "cursor-pointer",
+            tabindex: "0",
+            role: "button",
+            "aria-label": n.title,
+            opacity: isHi ? "1" : "0.24"
+          });
+          g.addEventListener("click", () => {
+            state.highlightMode = "node";
+            state.selectedNodeId = n.id;
+            renderAll();
+          });
+          g.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              state.highlightMode = "node";
+              state.selectedNodeId = n.id;
+              renderAll();
+            }
+          });
+
+          g.appendChild(el("rect", {
+            x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: "8",
+            fill: isSel ? "var(--primary)" : "var(--card)",
+            stroke: isSel ? "var(--primary)" : col,
+            "stroke-width": isSel ? "2.4" : "1.6"
+          }));
+
+          g.appendChild(el("text", {
+            x: n.x, y: n.y - 3, "text-anchor": "middle",
+            fill: isSel ? "var(--primary-foreground)" : "var(--foreground)",
+            "font-size": "12", "font-weight": "700"
+          }, n.title));
+
+          g.appendChild(el("text", {
+            x: n.x, y: n.y + 13, "text-anchor": "middle",
+            fill: isSel ? "var(--primary-foreground)" : "var(--muted-foreground)",
+            "font-size": "12"
+          }, n.sub));
+
+          if (n.rev && state.layers.rev) {
+            const rx = n.x, ry = n.y - n.h / 2 - 14, ds = 6;
+            g.appendChild(el("polygon", {
+              points: `${rx},${ry - ds} ${rx + ds},${ry} ${rx},${ry + ds} ${rx - ds},${ry}`,
+              fill: "var(--error)", stroke: "var(--card)", "stroke-width": "1.2"
+            }));
+            g.appendChild(el("text", {
+              x: rx + 10, y: ry + 4, "text-anchor": "start",
+              fill: "var(--error)", "font-size": "12", "font-weight": "700"
+            }, n.rev));
+          }
+
+          svg.appendChild(g);
+        });
+      }
+
+      function renderInspector() {
+        const n = nodeMap[state.selectedNodeId] || nodeMap.ch0_battle;
+        const incoming = EDGES.filter((e) => e.to === n.id).map((e) => nodeMap[e.from]).filter(Boolean);
+        const outgoing = EDGES.filter((e) => e.from === n.id).map((e) => nodeMap[e.to]).filter(Boolean);
+        const card = document.getElementById("nodeInspectorCard");
+        card.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">${n.ch}</span>
+                ${n.rev ? `<span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--error)] text-[var(--error)]">${n.rev}</span>` : ""}
+                <h2 class="text-sm sm:text-base font-bold">${n.title}</h2>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${n.sub}</div>
+            </div>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--chart-1)]">
+              <div class="font-semibold text-[var(--chart-1)] mb-0.5">显性走向 / 触发要件</div>
+              <p class="leading-relaxed">${n.surface}</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--warning)]">
+              <div class="font-semibold text-[var(--warning)] mb-0.5">暗线伏脉 / 结局归宿</div>
+              <p class="leading-relaxed">${n.shadow}</p>
+            </div>
+            <div class="flex flex-wrap gap-1 pt-0.5">
+              ${n.flags.map((fl) => `<code class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--code-foreground)]">${fl}</code>`).join("")}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+            <div class="space-y-1">
+              <div class="font-semibold text-[var(--muted-foreground)]">前置入边 (${incoming.length})</div>
+              <div class="flex flex-wrap gap-1">
+                ${incoming.length ? incoming.map((p) => `<button type="button" data-jump="${p.id}" class="jump-node px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] truncate max-w-full">${p.title}</button>`).join("") : `<span class="text-[var(--muted-foreground)]">起点节点</span>`}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="font-semibold text-[var(--muted-foreground)]">后继出边 (${outgoing.length})</div>
+              <div class="flex flex-wrap gap-1">
+                ${outgoing.length ? outgoing.map((p) => `<button type="button" data-jump="${p.id}" class="jump-node px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] truncate max-w-full">${p.title}</button>`).join("") : `<span class="text-[var(--muted-foreground)]">终局叶节点</span>`}
+              </div>
+            </div>
+          </div>
+        `;
+        card.querySelectorAll(".jump-node").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.highlightMode = "node";
+            state.selectedNodeId = b.dataset.jump;
+            renderAll();
+          });
+        });
+      }
+
+      function renderControlsAndSimulator() {
+        document.querySelectorAll(".zoom-btn").forEach((b) => {
+          const z = Number(b.dataset.zoom);
+          const on = Math.abs(state.zoom - z) < 0.01;
+          b.className = `zoom-btn px-2 py-1 rounded text-xs transition-colors ${on ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+        });
+
+        // Presets bar
+        const pBar = document.getElementById("presetBar");
+        pBar.innerHTML = `<span class="text-[var(--muted-foreground)] mr-1">预设路线：</span>`;
+        Object.entries(PRESETS).forEach(([pid, p]) => {
+          const isAct = state.highlightMode === "sim" && state.activePreset === pid;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = p.label;
+          b.className = `px-2.5 py-1 rounded-lg border transition-colors ${isAct ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold" : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] hover:border-[var(--primary)]"}`;
+          b.addEventListener("click", () => {
+            state.highlightMode = "sim";
+            state.activePreset = pid;
+            state.sim = JSON.parse(JSON.stringify(p));
+            renderAll();
+          });
+          pBar.appendChild(b);
+        });
+
+        // Layer toggles
+        const lBar = document.getElementById("layerToggleBar");
+        lBar.innerHTML = `<span class="text-[var(--muted-foreground)]">图层：</span>`;
+        [
+          { key: "main", label: "序章·主线·抉择" },
+          { key: "early", label: "序章早结(4)" },
+          { key: "dark", label: "双镜黑化(2)" },
+          { key: "sect", label: "同门宿敌六艺" },
+          { key: "heroine", label: "双城红颜" },
+          { key: "rev", label: "反转菱标" },
+          { key: "ending", label: "14卷结局" }
+        ].forEach((lt) => {
+          const lbl = document.createElement("label");
+          lbl.className = "inline-flex items-center gap-1 cursor-pointer";
+          lbl.innerHTML = `<input type="checkbox" ${state.layers[lt.key] ? "checked" : ""} class="accent-[var(--primary)]" /><span>${lt.label}</span>`;
+          lbl.querySelector("input").addEventListener("change", (ev) => {
+            state.layers[lt.key] = ev.target.checked;
+            renderTree();
+          });
+          lBar.appendChild(lbl);
+        });
+
+        // 0a. Origins
+        const og = document.getElementById("simCh0OriginGroup");
+        og.innerHTML = "";
+        Object.entries(ORIGIN_META).forEach(([oid, info]) => {
+          const on = state.sim.origin === oid;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = info.label;
+          b.className = `px-2 py-1.5 rounded-lg border text-xs transition-colors ${on ? "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)] font-semibold" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]"}`;
+          b.addEventListener("click", () => {
+            state.highlightMode = "sim";
+            state.activePreset = "custom";
+            state.sim.origin = oid;
+            renderAll();
+          });
+          og.appendChild(b);
+        });
+
+        // 0b. Approach & Oath
+        const ag = document.getElementById("simCh0ApproachGroup");
+        ag.innerHTML = "";
+        Object.entries(APPROACH_META).forEach(([aid, info]) => {
+          const on = state.sim.approach === aid;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = info.label;
+          b.className = `px-2 py-1.5 rounded-lg border text-xs transition-colors ${on ? "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)] font-semibold" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]"}`;
+          b.addEventListener("click", () => {
+            state.highlightMode = "sim";
+            state.activePreset = "custom";
+            state.sim.approach = aid;
+            renderAll();
+          });
+          ag.appendChild(b);
+        });
+
+        // Prologue derived Talent + Echo readout
+        const origInfo = ORIGIN_META[state.sim.origin];
+        const talent = TALENT_MATRIX[`${state.sim.origin}:${state.sim.approach}`];
+        const echo = getEchoStatus();
+        document.getElementById("simPrologueReadout").innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="font-semibold">授予命格：<span class="text-[var(--primary)]">${talent.name}</span></span>
+            <span class="px-1.5 py-0.5 rounded border ${echo.dark ? "border-[var(--error)] text-[var(--error)]" : echo.same ? "border-[var(--success)] text-[var(--success)]" : "border-[var(--warning)] text-[var(--warning)]"}">${echo.text}</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">信物「${origInfo.item}」（${origInfo.bonus}）· ${talent.desc}</div>
+          <div class="text-[var(--muted-foreground)]">彩蛋：${origInfo.egg}</div>
+        `;
+
+        // Shadow Heart Meter & Temptations
+        const shadowScore = getShadowScore();
+        const darkUnlocked = shadowScore >= 60;
+        document.getElementById("shadowMeterLabel").textContent = `${shadowScore} / 100 ${darkUnlocked ? "（已达黑化门槛 ≥60）" : "（需 ≥60）"}`;
+        document.getElementById("shadowMeterBar").style.width = `${Math.min(100, shadowScore)}%`;
+        const sg = document.getElementById("simShadowGroup");
+        sg.innerHTML = "";
+        SHADOW_ITEMS.forEach((it) => {
+          const on = !!(state.sim.shadowChoices && state.sim.shadowChoices[it.key]);
+          const lbl = document.createElement("label");
+          lbl.className = `flex items-center gap-1.5 px-2 py-1 rounded border cursor-pointer transition-colors ${on ? "border-[var(--error)] text-[var(--foreground)] bg-[var(--card)]" : "border-[var(--card-border)] text-[var(--muted-foreground)]"}`;
+          lbl.innerHTML = `<input type="checkbox" ${on ? "checked" : ""} class="accent-[var(--error)] shrink-0" /><span class="truncate">${it.label}</span>`;
+          lbl.querySelector("input").addEventListener("change", (ev) => {
+            state.highlightMode = "sim";
+            state.activePreset = "custom";
+            if (!state.sim.shadowChoices) state.sim.shadowChoices = {};
+            state.sim.shadowChoices[it.key] = ev.target.checked;
+            renderAll();
+          });
+          sg.appendChild(lbl);
+        });
+
+        // Ch1
+        const c1g = document.getElementById("simCh1Group");
+        c1g.innerHTML = "";
+        [
+          { id: "c1_boji", label: "沉劲重剑" },
+          { id: "c1_jixia", label: "同门护阵" },
+          { id: "c1_wuxue", label: "博学通脉" }
+        ].forEach((opt) => {
+          const on = state.sim.ch1 === opt.id;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = opt.label;
+          b.className = `px-2 py-1.5 rounded-lg border text-xs transition-colors ${on ? "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)] font-semibold" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]"}`;
+          b.addEventListener("click", () => {
+            state.highlightMode = "sim";
+            state.activePreset = "custom";
+            state.sim.ch1 = opt.id;
+            renderAll();
+          });
+          c1g.appendChild(b);
+        });
+
+        // Ch7 (Righteous 3 + Conditional Dark 2)
+        const c7g = document.getElementById("simCh7Group");
+        c7g.innerHTML = "";
+        [
+          { id: "c7_shield", label: "护人心意" },
+          { id: "c7_blade", label: "破伪担当" },
+          { id: "c7_balance", label: "并济中道" }
+        ].forEach((opt) => {
+          const on = state.sim.ch7 === opt.id;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = opt.label;
+          b.className = `px-2 py-1.5 rounded-lg border text-xs transition-colors ${on ? "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)] font-semibold" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]"}`;
+          b.addEventListener("click", () => {
+            state.highlightMode = "sim";
+            state.activePreset = "custom";
+            state.sim.ch7 = opt.id;
+            renderAll();
+          });
+          c7g.appendChild(b);
+        });
+
+        const c7dg = document.getElementById("simCh7DarkGroup");
+        c7dg.innerHTML = "";
+        [
+          { id: "d7_iron", label: "黑化A·以血止戈" },
+          { id: "d7_opera", label: "黑化B·双面焚戏" }
+        ].forEach((opt) => {
+          const on = state.sim.ch7 === opt.id;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.disabled = !darkUnlocked;
+          b.textContent = darkUnlocked ? opt.label : `${opt.label} (锁)`;
+          b.className = `px-2 py-1.5 rounded-lg border text-xs transition-colors ${
+            !darkUnlocked
+              ? "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--card-border)] opacity-40 cursor-not-allowed"
+              : on
+                ? "bg-[var(--card)] text-[var(--error)] border-[var(--error)] font-semibold ring-1 ring-[var(--error)]"
+                : "bg-[var(--background)] text-[var(--error)] border-[var(--error)] opacity-80 hover:opacity-100"
+          }`;
+          b.addEventListener("click", () => {
+            if (!darkUnlocked) return;
+            state.highlightMode = "sim";
+            state.activePreset = "custom";
+            state.sim.ch7 = opt.id;
+            renderAll();
+          });
+          c7dg.appendChild(b);
+        });
+
+        // Flags grid
+        const fg = document.getElementById("simFlagsGrid");
+        fg.innerHTML = "";
+        FLAG_ITEMS.forEach((it) => {
+          const on = !!state.sim.flags[it.key];
+          const lbl = document.createElement("label");
+          lbl.className = `flex items-center gap-1.5 p-1.5 rounded-lg border cursor-pointer transition-colors ${on ? "bg-[var(--background)] border-[var(--primary)] text-[var(--foreground)]" : "bg-[var(--background)] border-[var(--card-border)] text-[var(--muted-foreground)]"}`;
+          lbl.innerHTML = `<input type="checkbox" ${on ? "checked" : ""} class="accent-[var(--primary)] shrink-0" /><span class="truncate">${it.label}</span>`;
+          lbl.querySelector("input").addEventListener("change", (ev) => {
+            state.highlightMode = "sim";
+            state.activePreset = "custom";
+            state.sim.flags[it.key] = ev.target.checked;
+            renderAll();
+          });
+          fg.appendChild(lbl);
+        });
+
+        // Results
+        const { unlockedList, isEarlyMode, darkRoute } = evaluateSimulation();
+        if (isEarlyMode) {
+          document.getElementById("simCountPill").textContent = `序章彩蛋：${unlockedList.length} 卷早结（可回溯）`;
+          document.getElementById("simPrimaryBadge").textContent = `彩蛋分支：即时结算`;
+          document.getElementById("simPrimaryBadge").className = "px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--warning)] text-[var(--warning)] font-medium";
+          document.getElementById("viewModeIndicator").textContent = state.highlightMode === "sim"
+            ? `当前高亮：序章 4 大彩蛋早结分支`
+            : `当前高亮：节点「${nodeMap[state.selectedNodeId].title}」前后因果`;
+        } else if (darkRoute) {
+          document.getElementById("simCountPill").textContent = `双镜黑化：锁定 ${unlockedList[0].title}（互斥正线）`;
+          document.getElementById("simPrimaryBadge").textContent = `暗黑终局：与五侠/红颜互斥`;
+          document.getElementById("simPrimaryBadge").className = "px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--error)] text-[var(--error)] font-medium";
+          document.getElementById("viewModeIndicator").textContent = state.highlightMode === "sim"
+            ? `当前高亮：黑化分支（蒙尘 ${shadowScore} · ${unlockedList[0].title}）`
+            : `当前高亮：节点「${nodeMap[state.selectedNodeId].title}」前后因果`;
+        } else {
+          document.getElementById("simCountPill").textContent = `命格：${talent.name} · 解锁：${unlockedList.length} / 14 卷结局`;
+          document.getElementById("simPrimaryBadge").textContent = `主推：${unlockedList[0].title}`;
+          document.getElementById("simPrimaryBadge").className = "px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--success)] text-[var(--success)] font-medium";
+          document.getElementById("viewModeIndicator").textContent = state.highlightMode === "sim"
+            ? `当前高亮：模拟器路径（${origInfo.label} · ${talent.name} · ${unlockedList.length} 卷）`
+            : `当前高亮：节点「${nodeMap[state.selectedNodeId].title}」前后因果`;
+        }
+
+        const uList = document.getElementById("simUnlockedList");
+        uList.innerHTML = unlockedList.map((e) => {
+          const brd = isEarlyMode ? "border-[var(--warning)]" : (e.kind === "dark" ? "border-[var(--error)] text-[var(--error)] font-semibold" : "border-[var(--success)]");
+          return `
+            <button type="button" data-end="${e.id}" class="sim-end-pill px-2 py-1 rounded-md bg-[var(--background)] border ${brd} text-[var(--foreground)] hover:border-[var(--primary)]">
+              ${e.title}
+            </button>
+          `;
+        }).join("");
+        uList.querySelectorAll(".sim-end-pill").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.highlightMode = "node";
+            state.selectedNodeId = b.dataset.end;
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderControlsAndSimulator();
+        renderTree();
+        renderInspector();
+      }
+
+      document.querySelectorAll(".zoom-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.zoom = Number(b.dataset.zoom);
+          renderControlsAndSimulator();
+          renderTree();
+        });
+      });
+
+      document.getElementById("resetToSimBtn").addEventListener("click", () => {
+        state.highlightMode = "sim";
+        renderAll();
+      });
+
+      window.addEventListener("themechange", renderTree);
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
