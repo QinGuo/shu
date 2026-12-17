@@ -1,7 +1,7 @@
 extends Control
 class_name XiakeReleaseTitleScreen
 
-## 发行版主标题首页（《蜀山剑心录》）：
+## 发行版主标题首页（《蜀道侠客行》）：
 ##  - 左侧水墨留白品牌与五项精简主菜单（继续 / 新启 / 读档 / 志录 / 设置）
 ##  - 沉浸式全景蜀山画卷与御风立绘
 ##  - 「启程引路」两步式新玩家开局引导弹层（选篇 + 难度与 0.5x 倍速预设）
@@ -359,14 +359,14 @@ func setup(ctx: Dictionary) -> void:
 		var logo_rect := TextureRect.new()
 		logo_rect.name = "ReleaseMainTitle"
 		logo_rect.texture = logo_tex
-		logo_rect.custom_minimum_size = Vector2(388.0, 96.0)
+		logo_rect.custom_minimum_size = Vector2(360.0, 128.0)
 		logo_rect.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		logo_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		logo_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
 		logo_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		menu_col.add_child(logo_rect)
 	else:
-		var main_title := _lbl("蜀山剑心录", 48, SUMI_INK)
+		var main_title := _lbl("蜀道侠客行", 48, SUMI_INK)
 		main_title.name = "ReleaseMainTitle"
 		menu_col.add_child(main_title)
 
@@ -477,7 +477,7 @@ func setup(ctx: Dictionary) -> void:
 	top_bar.add_child(_scroll_btn("新手指南", "ReleaseGuideBtn", func() -> void: _invoke("on_open_guide"), false, 13, 34, true))
 
 	# 5. Bottom Peripheral Chrome: Warm Ink Version Left + Secret-Unlocked Park/Debug Right
-	var ver_lbl := _lbl("蜀 · 蜀山剑心录  发行版", 12, Color("#2a2219"))
+	var ver_lbl := _lbl("蜀道侠客行  发行版", 12, Color("#2a2219"))
 	ver_lbl.add_theme_color_override("font_outline_color", Color(0.96, 0.93, 0.86, 0.78))
 	ver_lbl.add_theme_constant_override("outline_size", 3)
 	ver_lbl.anchor_left = 0.048
@@ -572,7 +572,7 @@ func unlock_secret_entries() -> void:
 	if is_instance_valid(_dbg_btn):
 		_dbg_btn.visible = true
 	if is_instance_valid(_ver_lbl):
-		_ver_lbl.text = "蜀 · 蜀山剑心录  发行版  ◆ 秘印已启：右下角已现世纪公园彩蛋"
+		_ver_lbl.text = "蜀道侠客行  发行版  ◆ 秘印已启：右下角已现世纪公园彩蛋"
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("try{sessionStorage.setItem('shu_dev_unlocked','1');}catch(e){}", true)
 

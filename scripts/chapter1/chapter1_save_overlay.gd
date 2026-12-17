@@ -174,7 +174,7 @@ static func _season_name_for_turn(turn_n: int) -> String:
 
 func write_slot(slot_idx: int, snapshot: Dictionary, chronicles_override: Dictionary = {}) -> Dictionary:
 	if snapshot.is_empty() or not snapshot.has("scene"):
-		return {"ok": false, "message": "当前尚无已开启的正篇进度可存入；请先开始《蜀山剑心录》或正篇。"}
+		return {"ok": false, "message": "当前尚无已开启的正篇进度可存入；请先开始《蜀道侠客行》或正篇。"}
 	_ensure_slots_dir()
 	var prof := Chapter1BuildSystem.compute_combat_profile(snapshot, false)
 	var is_yr := MonthDirector.is_year_mode(snapshot)

@@ -1,6 +1,6 @@
 extends RefCounted
 
-## 《蜀山剑心录》二周目传承与「第二章 · 出蜀入江湖」尾声叙事。
+## 《蜀道侠客行》二周目传承与「第二章 · 出蜀入江湖」尾声叙事。
 ## 使用 user://shu_chapter1_ngplus.json 记录通关次数、可继承钱文与跨派武学标记。
 
 const LEGACY_PATH := "user://shu_chapter1_ngplus.json"

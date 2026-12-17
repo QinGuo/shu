@@ -387,8 +387,9 @@ def generate_pwa_and_itch_visuals(web_dir: Path, itch_dir: Path) -> None:
         for x in range(512):
             tw_px[x, y] = (245, 237, 222, a)
     icon_base.alpha_composite(top_wash, (0, 0))
-    icon_logo = logo.resize((420, int(round(420 * logo.height / logo.width))), Image.Resampling.LANCZOS)
-    icon_base.alpha_composite(icon_logo, (46, 26))
+    s_ic = min(420.0 / logo.width, 148.0 / logo.height)
+    icon_logo = logo.resize((max(1, int(round(logo.width * s_ic))), max(1, int(round(logo.height * s_ic)))), Image.Resampling.LANCZOS)
+    icon_base.alpha_composite(icon_logo, ((512 - icon_logo.width) // 2, 22))
     icon_rgb = icon_base.convert("RGB")
     icon_rgb.save(web_dir / "icon-512.png", format="PNG", optimize=True)
     icon_rgb.resize((192, 192), Image.Resampling.LANCZOS).save(web_dir / "icon-192.png", format="PNG", optimize=True)
@@ -397,15 +398,17 @@ def generate_pwa_and_itch_visuals(web_dir: Path, itch_dir: Path) -> None:
     # 2. Social OpenGraph Cover (1200x630)
     og_base = scene.resize((1200, 675), Image.Resampling.LANCZOS).crop((0, 22, 1200, 652))
     og_base = Image.alpha_composite(og_base, _make_left_parchment_scrim(1200, 630, 0.24, 0.56))
-    og_logo = logo.resize((460, int(round(460 * logo.height / logo.width))), Image.Resampling.LANCZOS)
-    og_base.alpha_composite(og_logo, (48, 220))
+    s_og = min(460.0 / logo.width, 196.0 / logo.height)
+    og_logo = logo.resize((max(1, int(round(logo.width * s_og))), max(1, int(round(logo.height * s_og)))), Image.Resampling.LANCZOS)
+    og_base.alpha_composite(og_logo, (48, 206))
     og_base.convert("RGB").save(web_dir / "og-cover.jpg", format="JPEG", quality=88, optimize=True)
 
     # 3. itch.io Storefront Cover (exact 630x500)
     itch_cov = scene.crop((400, 0, 1761, 1080)).resize((630, 500), Image.Resampling.LANCZOS)
     itch_cov = Image.alpha_composite(itch_cov, _make_left_parchment_scrim(630, 500, 0.26, 0.62))
-    itch_logo = logo.resize((300, int(round(300 * logo.height / logo.width))), Image.Resampling.LANCZOS)
-    itch_cov.alpha_composite(itch_logo, (26, 36))
+    s_it = min(310.0 / logo.width, 138.0 / logo.height)
+    itch_logo = logo.resize((max(1, int(round(logo.width * s_it))), max(1, int(round(logo.height * s_it)))), Image.Resampling.LANCZOS)
+    itch_cov.alpha_composite(itch_logo, (24, 30))
     itch_cov.convert("RGB").save(itch_dir / "itch_cover_630x500.png", format="PNG", optimize=True)
 
 
@@ -424,7 +427,7 @@ def package_itch_release(web_dir: Path, itch_dir: Path) -> tuple[Path, int]:
             zf.write(f, arcname=f.name, compress_type=comp, compresslevel=6 if comp == zipfile.ZIP_DEFLATED else None)
 
     (itch_dir / "itch_store_description.html").write_text(
-        """<h2>蜀 · 蜀山剑心录｜宋画水墨养成 × 3D 立体战棋</h2>
+        """<h2>蜀道侠客行｜宋画水墨养成 × 3D 立体战棋</h2>
 <p><strong>一柄青锋入山门，半卷宋画见江湖。</strong> 网页即点即玩，免安装免登录；手机浏览器可添加到主屏幕享全屏类 App 体验。</p>
 <ul>
   <li><strong>双城四卷按需轻装</strong>：首包约 44 MB 秒开山门，赴成都锦里 / 杭州西湖再动态载入长卷。</li>
@@ -434,17 +437,17 @@ def package_itch_release(web_dir: Path, itch_dir: Path) -> tuple[Path, int]:
 </ul>
 <p><em>Tips：点击游戏封面左上「蜀山」朱印 5 次，可开启隐藏现代彩蛋「世纪公园」20 人漫游对战广场。</em></p>
 <hr>
-<h3>Shu: Scroll of Sword &amp; Heart (Web Playable Demo)</h3>
+<h3>Shu Road: Ballad of the Sword (Web Playable Demo)</h3>
 <p>A Song-dynasty ink-wash cultivation &amp; 3D HD-2D hex-tactical Wuxia RPG playable directly in desktop &amp; mobile browsers (PWA fullscreen supported, no SharedArrayBuffer required).</p>
 """,
         encoding="utf-8",
     )
 
     (itch_dir / "xiaohongshu_launch_copy.md").write_text(
-        """# 《蜀 · 蜀山剑心录》小红书冷启动发帖模板包
+        """# 《蜀道侠客行》小红书冷启动发帖模板包
 
 ## 一、主页置顶 & 评论区导流话术
-- 主页简介：`独立武侠试玩《蜀·蜀山剑心录》👉 [你的 itch.io / 短链]`
+- 主页简介：`独立武侠试玩《蜀道侠客行》👉 [你的 itch.io / 短链]`
 - 评论区安全提示：`点开若在小红书内置窗口卡顿/不能全屏，点右上「···」→「在 Safari / 系统浏览器打开」，还能「添加到主屏幕」像 App 一样全屏玩！`
 
 ---
@@ -452,24 +455,24 @@ def package_itch_release(web_dir: Path, itch_dir: Path) -> tuple[Path, int]:
 ## 二、爆款帖子 1（美学 + 技术差异化：宋画走进 3D 战棋）
 **标题**：做了一幅“能走进去打架的宋画”，手机点开网页就能玩！
 **正文**：
-花几个月给《蜀山剑心录》打磨了一套“宋代青绿山水长卷 × 3D 立体六角战棋”：
+花几个月给《蜀道侠客行》打磨了一套“宋代青绿山水长卷 × 3D 立体六角战棋”：
 ✅ 手机/电脑网页直玩，免下载免版号（Safari 可直接添加到桌面当 App 全屏）
 ✅ 杭州西湖湿石雨夜、成都锦里古桥、蜀山松崖云海等 11 座立体棋盘
 ✅ 侧击背袭、雷雨踩水震退、双女主同门合击一气呵成
 试玩还带了「SHU1: 存档码」，手机摸鱼打完随时切回电脑续档！
-#独立游戏 #国风游戏 #武侠游戏 #网页游戏 #战棋游戏 #蜀山剑心录
+#独立游戏 #国风游戏 #武侠游戏 #网页游戏 #战棋游戏 #蜀道侠客行
 
 ---
 
 ## 三、爆款帖子 2（双女主 & 反派群像悬念卡）
 **标题**：表面只是书肆抄书女和客栈老板娘？剥开底色全员高能！
 **正文**：
-在《蜀山剑心录》杭州与成都双城线里，四位关键人物都藏着“市井表象 → 江湖宿命”的反转：
+在《蜀道侠客行》杭州与成都双城线里，四位关键人物都藏着“市井表象 → 江湖宿命”的反转：
 🌸 林楚汐：西湖断桥边怯生生的抄书女，油纸伞骨竟刻着前朝「天心剑谱」
 🔥 祝红缨：锦里灌辣酒的女掌柜，腰间一块青铜令统领古蜀赤卫遗孤
 🎭 莫笑生：疯癫游走双城的杂剧戏子，青城变脸白/赤/墨/破四相逼问少年剑心
 ⚖️ 萧止戈：磨平重剑双刃的天衡尊者，背负骂名只为终结乱世刀兵
-#人物设定 #古风群像 #国风悬疑 #独立游戏开发 #蜀山剑心录
+#人物设定 #古风群像 #国风悬疑 #独立游戏开发 #蜀道侠客行
 
 ---
 
@@ -480,7 +483,7 @@ def package_itch_release(web_dir: Path, itch_dir: Path) -> tuple[Path, int]:
 只要连续点击「蜀山」朱砂小印章 **5 次**，右下角就会亮出隐藏按钮 **「彩蛋·世纪公园」**！
 20 位宋代侠客与反派全员穿越到现代世纪公园音乐广场散步斗嘴、随时点人单挑试招！
 你点出来之后最先找谁单挑？评论区告诉我 👇
-#游戏彩蛋 #独立游戏 #蜀山剑心录 #武侠
+#游戏彩蛋 #独立游戏 #蜀道侠客行 #武侠
 """,
         encoding="utf-8",
     )
@@ -502,7 +505,7 @@ def package_itch_release(web_dir: Path, itch_dir: Path) -> tuple[Path, int]:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>《蜀 · 蜀山剑心录》itch.io 上架与小红书发布工作台</title>
+<title>《蜀道侠客行》itch.io 上架与小红书发布工作台</title>
 <style>
   body {{ margin: 0; padding: 24px; background: #1d1914; color: #2b231b; font-family: "Noto Serif SC", "Songti SC", system-ui, sans-serif; }}
   .wrap {{ max-width: 960px; margin: 0 auto; background: #f8f1e1; border: 2px solid #b88e42; border-radius: 12px; padding: 26px 28px; box-shadow: 0 18px 46px rgba(0,0,0,0.45); }}
@@ -522,7 +525,7 @@ def package_itch_release(web_dir: Path, itch_dir: Path) -> tuple[Path, int]:
 </head>
 <body>
 <div class="wrap">
-  <h1>《蜀 · 蜀山剑心录》itch.io 上架与小红书首发工作台</h1>
+  <h1>《蜀道侠客行》itch.io 上架与小红书首发工作台</h1>
   <div class="sub">Mac Mini 本地直取包 · 已剔除本地缓存文件，通过 4 阶段全量验证与跨源 iframe 实测</div>
   <div class="grid">
     <div>
@@ -712,7 +715,7 @@ def main() -> None:
     project_godot = """config_version=5
 
 [application]
-config/name="蜀 · 蜀山剑心录"
+config/name="蜀道侠客行"
 config/version="0.5.0-chapter1"
 run/main_scene="res://scenes/chapter1.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
@@ -784,7 +787,7 @@ progressive_web_app/enabled=false
     sub_project_godot = """config_version=5
 
 [application]
-config/name="蜀山剑心录 · 双城分包"
+config/name="蜀道侠客行 · 双城分包"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 """
     populate_sub_stage(stage_dir, stage_core, core_files, project_godot, export_presets, True)
@@ -832,7 +835,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
     if index_html_path.is_file():
         html_src = index_html_path.read_text(encoding="utf-8")
         html_src = re.sub(r"<html([^>]*)>", lambda m: m.group(0) if "lang=" in m.group(1) else f'<html lang="zh-CN"{m.group(1)}>', html_src, count=1)
-        html_src = re.sub(r"<title>.*?</title>", "<title>蜀 · 蜀山剑心录 — 宋风水墨武侠 × 3D 立体战棋</title>", html_src, count=1, flags=re.DOTALL)
+        html_src = re.sub(r"<title>.*?</title>", "<title>蜀道侠客行 — 宋风水墨武侠 × 3D 立体战棋</title>", html_src, count=1, flags=re.DOTALL)
         html_src = html_src.replace('"ensureCrossOriginIsolationHeaders":true', '"ensureCrossOriginIsolationHeaders":false')
         old_check = "const missing = Engine.getMissingFeatures({\n\t\tthreads: GODOT_THREADS_ENABLED,\n\t});"
         new_check = (
@@ -927,9 +930,9 @@ window.__shuFetchPack = function(url, vfsPath) {
 \t<meta name="apple-mobile-web-app-capable" content="yes">
 \t<meta name="mobile-web-app-capable" content="yes">
 \t<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-\t<meta name="apple-mobile-web-app-title" content="蜀山剑心录">
+\t<meta name="apple-mobile-web-app-title" content="蜀道侠客行">
 \t<meta name="description" content="宋画水墨武侠养成 × 3D 立体六角战棋，网页即点即玩，支持添加手机主屏幕全屏畅玩。">
-\t<meta property="og:title" content="蜀 · 蜀山剑心录">
+\t<meta property="og:title" content="蜀道侠客行">
 \t<meta property="og:description" content="宋画水墨武侠养成 × 3D 立体六角战棋 · 蜀山四季与成都临安双城江湖">
 \t<meta property="og:image" content="og-cover.jpg">
 \t<meta name="twitter:card" content="summary_large_image">
@@ -1146,7 +1149,7 @@ window.__shuFetchPack = function(url, vfsPath) {
         if '<div id="status-notice"></div>' in html_src and 'id="shu-loader-card"' not in html_src:
             loader_card_html = """<div id="shu-loader-card">
 \t\t\t<span class="shu-seal">蜀山绘卷</span>
-\t\t\t<h1>蜀 · 蜀山剑心录</h1>
+\t\t\t<h1>蜀道侠客行</h1>
 \t\t\t<div class="shu-sub">宋画水墨养成 × 3D 立体战棋 · 正在铺展山门</div>
 \t\t\t<div id="shu-load-bar-track"><div id="shu-load-bar-fill"></div></div>
 \t\t\t<div id="shu-load-pct">正在备墨研纸…</div>
@@ -1291,8 +1294,8 @@ window.__shuFetchPack = function(url, vfsPath) {
     manifest_path.write_text(
         json.dumps(
             {
-                "name": "蜀 · 蜀山剑心录",
-                "short_name": "蜀山剑心录",
+                "name": "蜀道侠客行",
+                "short_name": "蜀道侠客行",
                 "description": "宋风水墨武侠养成 × 3D 立体六角战棋，网页即点即玩，支持添加手机主屏幕全屏畅玩。",
                 "display": "standalone",
                 "orientation": "landscape",

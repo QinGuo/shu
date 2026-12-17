@@ -1,7 +1,7 @@
 extends RefCounted
 class_name Chapter1SliceDirector
 
-## 「蜀山剑心录 · 完整可玩切片」四幕闭环流程编导与通关结卷画卷：
+## 「蜀道侠客行 · 完整可玩切片」四幕闭环流程编导与通关结卷画卷：
 ## 将 2D 山居养成、2D 集镇/山门见闻、剑心行囊构筑、3D 松院 2v2 战棋与 3D 问天剑坛首领战
 ## 串联为节奏紧凑、一气呵成的 15 分钟四幕完整体验。
 
@@ -126,7 +126,7 @@ static func compute_slice_status(state: Dictionary) -> Dictionary:
 		5:
 			hint_text = "四幕完整可玩切片已圆满通关！可随时重温结卷或继续自由漫游。"
 			next_action_id = "_open_slice_finale"
-			next_action_label = "◆ 查看《蜀山剑心录》通关结卷"
+			next_action_label = "◆ 查看《蜀道侠客行》通关结卷"
 
 	var acts: Array[Dictionary] = [
 		{"num": "一", "title": "听雨受剑（2D 山居习剑）", "done": a1, "active": current_act == 1},
@@ -244,7 +244,7 @@ static func build_finale_overlay(summary: Dictionary, profile: Dictionary, on_st
 	card.add_child(vbox)
 
 	var title := Label.new()
-	title.text = "《蜀山剑心录》 · 完整可玩切片通关结卷"
+	title.text = "《蜀道侠客行》 · 完整可玩切片通关结卷"
 	title.add_theme_font_size_override("font_size", 28)
 	title.add_theme_color_override("font_color", INK)
 	vbox.add_child(title)

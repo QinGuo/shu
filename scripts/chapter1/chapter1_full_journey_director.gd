@@ -1,7 +1,7 @@
 extends RefCounted
 class_name Chapter1FullJourneyDirector
 
-## 《蜀山剑心录 · 完整江湖篇》七章剧情主线编导：
+## 《蜀道侠客行 · 完整江湖篇》七章剧情主线编导：
 ## 将「蜀山拜师 → 山门试锋 → 问天出山 → 成都行旅与战斗 → 杭州西湖与战斗 → 苍玄终战 → 围炉多结局」
 ## 串联为可从零完整通关的一体化武侠主线，并保持现有自由模式与四幕切片完全兼容。
 
@@ -283,7 +283,7 @@ const STORY_SCENES: Dictionary = {
 		"finish_label": "★ 展开围炉夜话与多结局画卷 ▶",
 		"finish_stats": {"mood": 25},
 		"finish_flags": {"journey_completed": true},
-		"finish_msg": "★ 《蜀山剑心录 · 完整江湖篇》七章圆满通关！",
+		"finish_msg": "★ 《蜀道侠客行 · 完整江湖篇》七章圆满通关！",
 	},
 	"story_ch2_chengdu_pre": {
 		"chapter": "第四章 · 锦官武林会",
@@ -1515,7 +1515,7 @@ const STORY_SCENES: Dictionary = {
 				"text": "剑从来不是粉饰太平或宣泄毁灭之器，而是明知人间满是裂痕，仍愿替身后之人挡下漫天风雨的担当！",
 			},
 		],
-		"finish_label": "★ 收剑下台 · 刻入《蜀山剑心录》终卷 ▶",
+		"finish_label": "★ 收剑下台 · 刻入《蜀道侠客行》终卷 ▶",
 		"finish_stats": {"understanding": 3, "mood": 25},
 		"finish_flags": {"ch2_tianheng_summit_won": true, "villain_moxiaosheng_4_done": true, "villain_xiaozhige_4_done": true},
 		"finish_msg": "《天衡绝顶 · 归寂封剑》主线圆满收官！双煞真相彻底揭晓，解锁终局「剑心破相 · 止戈守河」。",

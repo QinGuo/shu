@@ -1,7 +1,7 @@
 extends Control
 class_name Chapter1HomeGuideOverlay
 
-## 《蜀山剑心录》首页交互新手引导与玩法指南弹层：
+## 《蜀道侠客行》首页交互新手引导与玩法指南弹层：
 ## 分四卷说明「游玩路线 / 核心操作 / 战棋心法 / 双城神兵」，并支持一键直达各核心模式。
 
 signal closed

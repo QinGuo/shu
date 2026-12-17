@@ -998,7 +998,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 
 	var title_lbl := actions.find_child("FirstChapterTitle", true, false) as Label
 	if title_lbl != null:
-		title_lbl.text = "蜀山剑心录"
+		title_lbl.text = "蜀道侠客行"
 		title_lbl.add_theme_font_size_override("font_size", 30)
 
 	var leg := Chapter1NgPlus.load_legacy(legacy_path)
@@ -4272,7 +4272,7 @@ func _request_full_journey_start() -> void:
 		_confirmation = {
 			"index": 0,
 			"mode": "journey",
-			"message": "开启《蜀山剑心录 · 完整江湖篇》（蜀山拜师→成都→杭州七章全流程），会替换当前运行中的进度。是否确认？"
+			"message": "开启《蜀道侠客行 · 完整江湖篇》（蜀山拜师→成都→杭州七章全流程），会替换当前运行中的进度。是否确认？"
 		}
 		_selected_index = 0
 		_set_status("请先确认如何处理当前进度。")
@@ -4288,7 +4288,7 @@ func _request_playable_slice_start() -> void:
 		_confirmation = {
 			"index": 0,
 			"mode": "slice",
-			"message": "开启《蜀山剑心录》四幕完整可玩切片，会替换当前运行中的进度。是否确认？"
+			"message": "开启《蜀道侠客行》四幕完整可玩切片，会替换当前运行中的进度。是否确认？"
 		}
 		_selected_index = 0
 		_set_status("请先确认如何处理当前进度。")
@@ -4405,7 +4405,7 @@ func _perform_launch(index: int, mode: String) -> void:
 					parts_j.append("问天旧剑")
 				_set_status("★ 剑心传承开启二周目江湖！（%s）" % (" · ".join(parts_j) if not parts_j.is_empty() else "传承已就绪"), false)
 			else:
-				_set_status("已开启《蜀山剑心录 · 完整江湖篇》！先完成蜀山山门拜师立志。", false)
+				_set_status("已开启《蜀道侠客行 · 完整江湖篇》！先完成蜀山山门拜师立志。", false)
 			_render()
 			_play_ink_transition("初入蜀山 · 新启江湖")
 			_open_story_theatre("story_shushan_initiation")
@@ -4415,7 +4415,7 @@ func _perform_launch(index: int, mode: String) -> void:
 		var ch1 := _session as Chapter1Session
 		if ch1 != null:
 			ch1.enable_slice_mode()
-			_set_status("已开启《蜀山剑心录》完整可玩切片！请按左侧四幕指引体验山居习剑与立体战棋。", false)
+			_set_status("已开启《蜀道侠客行》完整可玩切片！请按左侧四幕指引体验山居习剑与立体战棋。", false)
 			_render()
 		return
 	if mode == "month" or mode == "year":
