@@ -55,6 +55,10 @@ const CG_NORTH_PASS_SNOW := "res://assets/art/ending_cgs/cg_story_north_pass_sno
 const CG_CH0_TEAHOUSE_RAIN := "res://assets/art/ending_cgs/cg_story_ch0_teahouse_rain.webp"
 const CG_CH4_WANLI_BRIDGE := "res://assets/art/ending_cgs/cg_story_ch4_wanli_bridge.webp"
 const CG_CH9_NEW_BELL_BRIDGE := "res://assets/art/ending_cgs/cg_story_ch9_new_bell_bridge.webp"
+const CG_CH5_TINGYU_FIRE := "res://assets/art/ending_cgs/cg_story_ch5_tingyu_fire.webp"
+const CG_CH6_SLUICE_ALTAR := "res://assets/art/ending_cgs/cg_story_ch6_sluice_altar.webp"
+const CG_CH9_DARK_IRON_TEA := "res://assets/art/ending_cgs/cg_story_ch9_dark_iron_tea.webp"
+const CG_CH9_DARK_OPERA_STAGE := "res://assets/art/ending_cgs/cg_story_ch9_dark_opera_stage.webp"
 
 const STORY_CG_GALLERY: Array[Dictionary] = [
 	{
@@ -173,6 +177,42 @@ const STORY_CG_GALLERY: Array[Dictionary] = [
 		"poem": "「新钟挂门迎百姓，后辈自修溪上桥。」",
 		"desc": "蜀山新钟晨光初透，山下少年弟子与乡邻并手修起新桥；廊台木桌上，留着两道旧凹痕的剑鞘静靠在两盏热茶旁。",
 		"unlock_flags": ["journey_completed", "ch8_north_pass_settled"],
+	},
+	{
+		"id": "cg_ch5_tingyu_fire",
+		"title": "听雨火夜 · 斩索托梁",
+		"seal": "火夜",
+		"path": CG_CH5_TINGYU_FIRE,
+		"poem": "「裂瓷飞斩引火索，孤影重剑护遗编。」",
+		"desc": "西湖听雨阁骤起大火，莫笑生凌空斩索抛下半卷《天衡暗账》，萧止戈暗影重剑独撑焦梁，林楚汐持伞守望门阶。",
+		"unlock_flags": ["journey_hangzhou_cleared", "heroine_chuxi_1_done"],
+	},
+	{
+		"id": "cg_ch6_sluice_altar",
+		"title": "苍玄木闸 · 背面三楔",
+		"seal": "苍玄",
+		"path": CG_CH6_SLUICE_ALTAR,
+		"poem": "「翻过木闸见暗楔，孤雁高飞急报北。」",
+		"desc": "苍玄石坛暮色沉沉，江砚秋反转老榆木闸模型悟透背面三楔解锁法，纸包碎糖与赤卫铁令并置石阶。",
+		"unlock_flags": ["ch6_letters_dispatched", "ch6_confession_read"],
+	},
+	{
+		"id": "cg_ch9_dark_iron_tea",
+		"title": "孤锋岔路 · 茶寮沉默",
+		"seal": "冷茶",
+		"path": CG_CH9_DARK_IRON_TEA,
+		"poem": "「漏瓦尽补天无雪，满堂失声怯望卿。」",
+		"desc": "黑化甲终幕：青石茶寮壁悬朱印禁令，门外卖炭翁跌倒泼炭，满屋茶客却无一人敢率先伸手。",
+		"unlock_flags": ["rm_dark_iron"],
+	},
+	{
+		"id": "cg_ch9_dark_opera_stage",
+		"title": "焚戏岔路 · 雪夜戏台",
+		"seal": "雪台",
+		"path": CG_CH9_DARK_OPERA_STAGE,
+		"poem": "「野台孩童问反派，半坛烧酒雪中寒。」",
+		"desc": "黑化乙终幕：成都焦瓦残雪之夜，戏台纸面孩童齐指角落孤寡老匠，莫笑生递来半坛烧酒却再无人接。",
+		"unlock_flags": ["rm_dark_opera"],
 	},
 ]
 
@@ -1257,20 +1297,27 @@ func _build_cg_gallery_tab(stage: Control) -> void:
 	fs_btn.pressed.connect(_open_cg_lightbox)
 	info_col.add_child(fs_btn)
 
+	var thumb_sc := ScrollContainer.new()
+	thumb_sc.name = "CgThumbScroll"
+	thumb_sc.custom_minimum_size = Vector2(0, 108)
+	thumb_sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	thumb_sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	vbox.add_child(thumb_sc)
+
 	var thumb_row := HBoxContainer.new()
-	thumb_row.custom_minimum_size = Vector2(0, 100)
-	thumb_row.add_theme_constant_override("separation", 6)
-	vbox.add_child(thumb_row)
+	thumb_row.custom_minimum_size = Vector2(0, 94)
+	thumb_row.add_theme_constant_override("separation", 8)
+	thumb_sc.add_child(thumb_row)
 	_cg_thumb_btns.clear()
 	for spec: Dictionary in STORY_CG_GALLERY:
 		var cgid := str(spec["id"])
 		var tb := Button.new()
 		tb.name = "CgThumbBtn_" + cgid
-		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tb.custom_minimum_size = Vector2(92, 90)
 		tb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		tb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		tb.text = "【%s】\n%s" % [str(spec["seal"]), str(spec["title"]).split(" · ")[0]]
-		tb.add_theme_font_size_override("font_size", 11)
+		tb.add_theme_font_size_override("font_size", 12)
 		tb.pressed.connect(func() -> void:
 			_selected_cg_id = cgid
 			_refresh_cg_gallery()

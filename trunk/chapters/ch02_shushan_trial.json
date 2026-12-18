@@ -52,8 +52,102 @@
             "summary": "松院试锋拆锁得平口铁楔比对松干钝痕，首追二十年前清规堂守门旧案。",
             "args": {"clue": "flat_iron_wedge"}
           },
+          "next_action": "story_ch2_q_ferry_workshop",
+          "finish_msg": "收好平口铁楔证物，趁夜摸下青石镇一看周师傅茶坊旧居。"
+        }
+      ]
+    },
+    "story_ch2_q_ferry_workshop": {
+      "chapter": "第二章 · 山脚烟火与封坊多解",
+      "title": "茶市面香、封条暗印与老木匠木工凿",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_market_street.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "uncle_liu",
+          "hero_expr": "thoughtful",
+          "npc_expr": "neutral",
+          "npc_emote": "sparkle",
+          "origin_variants": {
+            "tea": "入夜青石茶市热面摊蒸腾着浓郁油葱香。你借煮茶熟络熟门熟路溜近周师傅木作坊外侧，一眼认出门口红泥封条竟压反了监运司落印。",
+            "escort": "青石镇夜市依旧喧闹，老挑夫蹲在墙根吸旱烟闲聊。你走镖养成的好眼力瞬间盯住屋檐暗影里两名腰悬青城外院无纹铁牌的守夜汉子。",
+            "scribe": "夜市灯笼光影摇晃，你假意帮肉铺对账借火一照，瞧出周师傅门楣那张公文封条朱砂落笔竟与蜀山抄库旧单同出一手摹字匠。",
+            "herb": "傍晚集市药摊飘来艾草熏烟，你闻出周师傅院门门槛洒了一层防潮生石灰——那不是普通木匠粉，分明是官营水闸坊用来封仓护铁的熟灰！"
+          },
+          "text": "下山趁夜绕回青石镇市井，街头阳春面锅热气缭绕，角落却有人把周师傅的旧木作坊贴上白封条并在后巷鬼祟守夜。"
+        },
+        {
+          "speaker": "老面摊主 · 青城外院守卒",
+          "kind": "dialogue",
+          "npc_id": "uncle_liu",
+          "hero_expr": "serious",
+          "npc_expr": "worried",
+          "npc_emote": "none",
+          "text": "老面摊主偷偷朝你挤挤眼：「小哥，这半筐刻木水闸用的老梨木凿子还是今早周老汉赶在被调走前托我藏灶底的。」后巷脚步渐近，你是翻墙潜查、请茶问信、拓印封蜡还是当街拔剑喝退宵小？"
+        }
+      ],
+      "choices": [
+        {
+          "label": "【轻功潜入】借夜雨檐影翻过西墙查验官铁封条号头，悄然取走半枚残楔",
+          "flags": {"ch2_workshop_resolved": true},
+          "stats": {"understanding": 2, "cultivation": 1},
+          "persona_obs": {"id": "obs_ch2_workshop", "phase": "p1", "deltas": {"SN": -1, "JP": -1}},
+          "chronicle_event": {
+            "id": "ev_ch2_workshop_stealth",
+            "chapter": 2,
+            "tag": "夜探封坊",
+            "summary": "借夜色翻墙潜入被封木作坊，查清官铁封条编号并摸走残楔对照。",
+            "args": {"method": "stealth"}
+          },
           "next_action": "story_ch2_l2_slow_half_inch",
-          "finish_msg": "收好平口铁楔证物，灶房灯火正暖。"
+          "finish_msg": "未惊动一人便摸清封条真号，循后山小径悄然回山！"
+        },
+        {
+          "label": "【市井人情】掏十五文请老脚夫与铁匠学徒吃碗热阳春面，顺口套出监运司签押规律",
+          "flags": {"ch2_workshop_resolved": true},
+          "stats": {"silver": -15, "mood": 6, "affinity_xiaotang": 2},
+          "persona_obs": {"id": "obs_ch2_workshop", "phase": "p1", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch2_workshop_favor",
+            "chapter": 2,
+            "tag": "市井问情",
+            "summary": "请青石镇脚夫与铁匠学徒吃热面问明监运司差役换班时辰与征匠实情。",
+            "args": {"method": "social"}
+          },
+          "next_action": "story_ch2_l2_slow_half_inch",
+          "finish_msg": "几碗热面下肚，老伙计把谁来过茶坊交代得明明白白！"
+        },
+        {
+          "label": "【工匠取证】借炭灰细细拓印门闩生铁楔锉痕与封蜡缺角，留作实证不动声色",
+          "flags": {"ch2_workshop_resolved": true},
+          "stats": {"understanding": 2, "mood": 4},
+          "persona_obs": {"id": "obs_ch2_workshop", "phase": "p1", "deltas": {"SN": 1, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch2_workshop_forensic",
+            "chapter": 2,
+            "tag": "拓痕存证",
+            "summary": "于被封作坊外拓印铁楔锉痕与假封蜡缺角，完好保留供后续对质之铁证。",
+            "args": {"method": "craft"}
+          },
+          "next_action": "story_ch2_l2_slow_half_inch",
+          "finish_msg": "炭拓纸迹清晰分毫，与山门捡到的平口铁楔如出一辙！"
+        },
+        {
+          "label": "【正面亮剑】当街喝退企图砸箱夺具的恶徒，护回周师傅留下的半筐梨木凿",
+          "flags": {"ch2_workshop_resolved": true},
+          "stats": {"sword": 2, "mood": 4},
+          "persona_obs": {"id": "obs_ch2_workshop", "phase": "p1", "deltas": {"EI": 1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch2_workshop_combat",
+            "chapter": 2,
+            "tag": "正剑护坊",
+            "summary": "当街喝退青城外院暗探护住周师傅半筐梨木凿，虽打草惊蛇却稳住镇民人心。",
+            "args": {"method": "combat"}
+          },
+          "next_action": "story_ch2_l2_slow_half_inch",
+          "finish_msg": "恶徒抱头鼠窜而去，你替面摊老伯安顿好木工匣后迎着月色上山！"
         }
       ]
     },

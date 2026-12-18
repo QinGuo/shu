@@ -526,7 +526,10 @@
     "ch6_confession_read": false,
     "tianheng_report_seen": false,
     "north_pass_gate_opened": false,
-    "ch8_north_pass_settled": false
+    "ch8_north_pass_settled": false,
+    "ch2_workshop_resolved": false,
+    "ch4_xiaotang_clinic_done": false,
+    "ch5_yunzhou_map_done": false
   },
   "theme": {
     "accent": "#397C78",

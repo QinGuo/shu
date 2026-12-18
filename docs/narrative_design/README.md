@@ -24,6 +24,14 @@
 | **10** | [10_后续开发路线图.md](./10_后续开发路线图.md) | Phase 0–4 阶段规划（档位二标准完整版）、Phase 2 逐章 18 项标准模板、Batch 1 详案与全矩阵回归指标 |
 | **Ch0** | [chapters/ch00_溪畔夜雨与青石阶.md](./chapters/ch00_溪畔夜雨与青石阶.md) | Phase 2 Batch 1 第零章完整 18 项详案与逐句剧本（4 出身 / 6 命格 / 鞘击战 / 4 早结 / `L1` / 4 个 `p1` 人格观察） |
 | **Ch1** | [chapters/ch01_蜀山拜师.md](./chapters/ch01_蜀山拜师.md) | Phase 2 Batch 1 第一章完整 18 项详案与逐句剧本（听雨廊写信拜师 / 端水一月 / 灶边归茶 / 断碑两碗茶 / 封铺来信） |
+| **Ch2** | [chapters/ch02_山门试锋.md](./chapters/ch02_山门试锋.md) | Phase 2 Batch 2 第二章完整 18 项详案（铁楔拆案 / `S6` 冯六小渡口 4 出身×4 解法 / `L2` 鸡腿崖夜与慢半寸真相） |
+| **Ch3** | [chapters/ch03_问天出山.md](./chapters/ch03_问天出山.md) | Phase 2 Batch 2 第三章完整 18 项详案（问天剑坛回忆战 / `L3` 两把钥匙与百廿文盘缠 / `S4` 刻刀初现铺垫） |
+| **Ch4** | [chapters/ch04_锦官行旅.md](./chapters/ch04_锦官行旅.md) | Phase 2 Batch 3 第四章完整 18 项详案（万里桥试台反转一 / 唐小棠夜市巡诊 / `H1`–`H4` 封埠放船与备用铜钥匙） |
+| **Ch5** | [chapters/ch05_临安寻剑.md](./chapters/ch05_临安寻剑.md) | Phase 2 Batch 3 第五章完整 18 项详案（孤山补伞 / 顾云舟留白地图 / `C1`–`C4` 临安原账抉择与暗火夜审） |
+| **Ch6** | [chapters/ch06_苍玄古坛.md](./chapters/ch06_苍玄古坛.md) | Phase 2 Batch 4 第六章完整 18 项详案（老榆木水闸模型 `S1` / 萧莫旧火私谈 `S3` / `H5` / `C5` 独吞剑煞 / `L5` 火塘） |
+| **Ch7** | [chapters/ch07_天衡绝顶.md](./chapters/ch07_天衡绝顶.md) | Phase 2 Batch 4 第七章完整 18 项详案（雪夜三约 / 山河警钟 / 单次割焚 `M7` / 正暗分叉 / 30 秒互动承诺场） |
+| **Ch8** | [chapters/ch08_雁门北关.md](./chapters/ch08_雁门北关.md) | Phase 2 Batch 5 第八章完整 18 项详案（第五碗凉汤 `H6` / 五侠守关 / 4 出身拔楔 / 《天心剑谱》`S2` / 双黑化决裂阵战） |
+| **Ch9** | [chapters/ch09_剑心归真.md](./chapters/ch09_剑心归真.md) | Phase 2 Batch 5 第九章完整 18 项详案（春审留白 `S5` / 一文归茶 / 6 档归宿 / 溪桥茶暖 `S8` / 双黑化 `M10` / 《江湖判词》） |
 
 ---
 

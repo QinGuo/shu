@@ -199,6 +199,8 @@ static func generate(state: Dictionary, persona: RefCounted = null, chronicle: R
 		saved.append("青石镇老木匠周师傅")
 	if _has_chronicle(entries, "ev_ch4_h4_release") or ((bool(flags.get("ch2_chengdu_won", false)) or bool(flags.get("journey_chengdu_cleared", false))) and not bool(flags.get("rm_h4_seal", false))):
 		saved.append("川西七家医馆候药百姓")
+	if _has_chronicle(entries, "ev_ch4_xiaotang_clinic") or bool(flags.get("ch4_xiaotang_clinic_done", false)):
+		saved.append("锦官夜市染瘴脚夫（与唐小棠协力救治）")
 	if _has_chronicle(entries, "ev_ch5_c4_shield") or ((bool(flags.get("ch2_hangzhou_won", false)) or bool(flags.get("journey_hangzhou_cleared", false))) and not bool(flags.get("rm_c4_post", false))):
 		saved.append("临安柳巷陈裁缝")
 		saved.append("竹篱井孤独阿婆（火前护离）")
@@ -260,6 +262,10 @@ static func generate(state: Dictionary, persona: RefCounted = null, chronicle: R
 		for e: Dictionary in entries:
 			if str(e.get("event_id", "")) == hid and highlights.size() < 2:
 				highlights.append("【%s】%s" % [str(e.get("tag", "")), str(e.get("summary", ""))])
+	if _has_chronicle(entries, "ev_ch4_xiaotang_clinic") or bool(flags.get("ch4_xiaotang_clinic_done", false)):
+		highlights.append("第四章 · 与唐小棠于锦官夜市烟火中稳脉救疫，安抚满街脚夫。")
+	if _has_chronicle(entries, "ev_ch5_yunzhou_map") or bool(flags.get("ch5_yunzhou_map_done", false)):
+		highlights.append("第五章 · 随顾云舟于西湖烟雨中实勘留白山图，揭破官军接防空壳。")
 	if highlights.is_empty():
 		highlights.append("尚未录得重大节点战绩，行迹仍在青石山道展开。")
 

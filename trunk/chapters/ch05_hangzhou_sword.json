@@ -81,6 +81,7 @@
       "chapter": "第五章 · 听雨阁大火",
       "title": "托梁暗影、死敌抛账与【C4】原账之争",
       "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_ch5_tingyu_fire.webp",
       "allow_skip": false,
       "beats": [
         {
@@ -120,7 +121,8 @@
             "summary": "听雨阁火后力主遮去《天衡暗账》五户活人门牌，保全临安城西柳巷陈裁缝与竹篱井阿婆性命。",
             "args": {"saved": ["陈裁缝", "竹篱井阿婆"]}
           },
-          "finish_msg": "青丝穗重补碧荷伞骨，五户街坊平安撤入暗巷。"
+          "finish_msg": "青丝穗重补碧荷伞骨，五户街坊平安撤入暗巷。",
+          "next_action": "story_ch5_q_yunzhou_map"
         },
         {
           "label": "★ 原账一字不改照贴长街 · 逼幕后管事狗急跳墙（暗影蒙尘 +25 · 理解 +2）",
@@ -134,7 +136,78 @@
             "summary": "坚持原页张贴带住址暗账逼出管事，致使竹篱井阿婆葬身火海、陈裁缝断臂；林楚汐冷冷交还碧荷旧伞退开五步。",
             "args": {"harm": ["竹篱井阿婆", "陈裁缝"]}
           },
-          "finish_msg": "管事当夜弃船逃窜留下大量罪证，可柳巷冲天火光里再也见不到竹篱井阿婆。"
+          "finish_msg": "管事当夜弃船逃窜留下大量罪证，可柳巷冲天火光里再也见不到竹篱井阿婆。",
+          "next_action": "story_ch5_q_yunzhou_map"
+        }
+      ]
+    },
+    "story_ch5_q_yunzhou_map": {
+      "chapter": "第五章 · 雨巷茶香与顾云舟补图",
+      "title": "修伞木声、桂花热茶与《全蜀钱塘山图》留白处",
+      "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "yunzhou",
+          "hero_expr": "neutral",
+          "npc_expr": "thoughtful",
+          "npc_emote": "none",
+          "text": "雨后西湖雨巷响着修伞匠不紧不慢削竹骨的轻响，茶棚锅里煮着新焙桂花龙井。赶来江南汇合的顾云舟在湿青石桌角铺开那幅边角磨损的《全蜀钱塘山图》，墨扇点住钱塘西岸一片大片空白。"
+        },
+        {
+          "speaker": "顾云舟",
+          "kind": "dialogue",
+          "npc_id": "yunzhou",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "「师兄你看这处官文上标注『屯粮官军三营五百』的河汊——我徒步走了三百里水路却故意留白不敢下笔，因为连半缕炊烟、半片马粪都不曾见过。江湖山图上真正吓人的从不是画出来的险峰，而是纸上写满千军万马、实处却连一口锅灶都没烧过气的假账。」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "【实地步测】随顾云舟雇乌篷小舟钻入西岸暗汊实测水深与空营桩痕，亲笔补实真图",
+          "flags": {"ch5_yunzhou_map_done": true},
+          "stats": {"affinity_yunzhou": 6, "understanding": 2, "mood": 6},
+          "persona_obs": {"id": "obs_ch5_atlas", "phase": "p2", "deltas": {"SN": 1, "EI": -1}},
+          "chronicle_event": {
+            "id": "ev_ch5_yunzhou_map",
+            "chapter": 5,
+            "tag": "西湖补图",
+            "summary": "陪顾云舟乘乌篷船实测钱塘空营河汊水深与废桩，坐实官军虚报兵籍。",
+            "args": {"method": "survey"}
+          },
+          "finish_msg": "水尺落笔生实，西岸所谓接防官营不过是一排长满青苔的空木桩。"
+        },
+        {
+          "label": "【茶楼市井】邀西湖退伍老纤夫喝碗桂花龙井闲聊三月漕运旧事，听清从未有北兵过境",
+          "flags": {"ch5_yunzhou_map_done": true},
+          "stats": {"affinity_yunzhou": 5, "mood": 8},
+          "persona_obs": {"id": "obs_ch5_atlas", "phase": "p2", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch5_yunzhou_map",
+            "chapter": 5,
+            "tag": "西湖补图",
+            "summary": "与顾云舟于雨巷茶寮请退伍老纤夫饮茶叙旧，从水路民生口碑印证官军未曾过境。",
+            "args": {"method": "tavern"}
+          },
+          "finish_msg": "老纤夫笑着拍腿道「官船若真来过三回，早把我们纤道踩成宽街咯」，线索一听便明！"
+        },
+        {
+          "label": "【账图互核】把顾云舟三月风向水程笔记与听雨阁焦账当场比对，推出运单伪造破绽",
+          "flags": {"ch5_yunzhou_map_done": true},
+          "stats": {"understanding": 2, "affinity_yunzhou": 5, "mood": 6},
+          "persona_obs": {"id": "obs_ch5_atlas", "phase": "p2", "deltas": {"SN": -1, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch5_yunzhou_map",
+            "chapter": 5,
+            "tag": "西湖补图",
+            "summary": "协助顾云舟将山图水程与听雨阁焦边暗账并排推演，锁定官印时间差。",
+            "args": {"method": "deduce"}
+          },
+          "finish_msg": "日期水程互相戳破，杜承简与北境马市的暗中手脚已露端倪！"
         }
       ]
     },

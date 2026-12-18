@@ -13,6 +13,7 @@ const ScenicStage := preload("res://scripts/chapter1/wuxia_scenic_battle_stage.g
 const MonthDirector := preload("res://scripts/chapter1/xiake_month_director.gd")
 const CityMilestones := preload("res://scripts/chapter1/city_exploration_milestones.gd")
 const Chapter2Director := preload("res://scripts/chapter1/chapter2_director.gd")
+const RomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
 
 const STOPS: Array[Dictionary] = [
 	{
@@ -393,6 +394,17 @@ static func year_bond_cheer_for(state: Dictionary, comp_id := "") -> Dictionary:
 	}
 
 
+static func resolve_north_pass_route(state: Dictionary) -> String:
+	var fl: Dictionary = state.get("flags", {}) as Dictionary
+	if fl.is_empty():
+		return "righteous"
+	var rs: RefCounted = RomanceStateCls.from_flags(fl)
+	if rs == null:
+		return "righteous"
+	var ev: Dictionary = rs.call("evaluate") as Dictionary
+	return str(ev.get("effective_route", "righteous"))
+
+
 static func make_ch3_board(chapter: Dictionary, stop_id: String, state: Dictionary = {}, free_practice := true, use_recommended_comp := true) -> CourtyardHumanRules:
 	var spec := find_stop(stop_id)
 	if spec.is_empty():
@@ -403,16 +415,35 @@ static func make_ch3_board(chapter: Dictionary, stop_id: String, state: Dictiona
 		return null
 	var definition: Dictionary = (parsed as Dictionary).duplicate(true)
 	var r_lim := int(spec.get("round_limit", 9))
+	var np_route := resolve_north_pass_route(state) if stop_id == "ch3_north_pass_finale" else "righteous"
 	definition["id"] = stop_id
 	definition["round_limit"] = r_lim
 	definition["obstacles"] = (spec.get("obstacles", [[2, 0], [3, 4]]) as Array).duplicate(true)
-	definition["barricades"] = (spec.get("barricades", []) as Array).duplicate(true)
-	definition["presentation"] = {
+	if np_route == "opera":
+		definition["barricades"] = [{"id": "wooden_gate", "name": "烧焦敌营木拒马", "pos": [2, 2], "hp": 3, "max_hp": 3}]
+	else:
+		definition["barricades"] = (spec.get("barricades", []) as Array).duplicate(true)
+	var pres := {
 		"title": "中原武林大会 · " + str(spec.get("title", "")),
 		"win": str(spec.get("win_msg", "大胜破阵！")),
 		"loss": "大会切磋暂且退阵，整顿剑印经脉后可再登高台！",
 		"open_log": str(spec.get("open_log", "")),
 	}
+	if np_route == "iron":
+		pres = {
+			"title": "雁门北关 · 孤锋独剑镇关（岔路甲）",
+			"win": "铁锋连斩强敌，敌军溃散，城头却只剩天衡铁卫无声跪迎。",
+			"loss": "强袭受挫退返中军整兵，重整剑势再破雁门！",
+			"open_log": "【孤锋独剑】昔日同道已尽数退开阵外。你独提重锋立于雪关正中，剑势暴涨而四下死寂——此战无人并肩，唯有以绝对之力强压全关！",
+		}
+	elif np_route == "opera":
+		pres = {
+			"title": "雁门北关 · 双面奇袭敌营（岔路乙）",
+			"win": "奇袭痛快淋漓，敌营主旗应声而断——回首关城却已被野火吞去半边。",
+			"loss": "奇袭暂退暗巷重振，整顿双面丝线杀招后再入夜营！",
+			"open_log": "【双面奇袭】你与莫笑生戴起双副白瓷笑面弃守侧翼、直扑敌营中军！丝线合击凌厉无匹，身后城门却已亮起滚滚火光！",
+		}
+	definition["presentation"] = pres
 
 	var rec_comp := str(spec.get("recommended_comp", "tinglan"))
 	var new_units: Array = []
@@ -421,36 +452,57 @@ static func make_ch3_board(chapter: Dictionary, stop_id: String, state: Dictiona
 			continue
 		var ud := (u as Dictionary).duplicate(true)
 		if str(ud.get("team", "")) == "player":
-			if new_units.size() == 1 and use_recommended_comp:
-				ud["id"] = rec_comp
+			if np_route == "iron" and new_units.size() >= 1:
+				continue
+			if new_units.size() == 1:
+				if np_route == "opera":
+					ud["id"] = "ally_moxiaosheng"
+					ud["name"] = "莫笑生"
+				elif use_recommended_comp:
+					ud["id"] = rec_comp
 			new_units.append(ud)
-	for au: Variant in (spec.get("extra_allies", []) as Array):
-		if au is Dictionary:
-			new_units.append((au as Dictionary).duplicate(true))
+	if np_route == "righteous":
+		for au: Variant in (spec.get("extra_allies", []) as Array):
+			if au is Dictionary:
+				new_units.append((au as Dictionary).duplicate(true))
 	for eu: Variant in (spec.get("enemies", []) as Array):
 		if eu is Dictionary:
 			new_units.append((eu as Dictionary).duplicate(true))
 	definition["units"] = new_units
 
 	var board := CourtyardHumanRules.new()
-	board.cover_available = true
+	board.cover_available = (np_route != "iron")
 	board.record_opening = true
-	board.record_south_blocks = true
+	board.record_south_blocks = (np_route != "iron")
 	board.record_review = true
 	if not board.configure(definition).ok:
 		return null
+	if np_route == "iron":
+		board.deploy_count = 1
 
 	var prof := BuildSystem.compute_combat_profile(state, free_practice)
-	if not free_practice:
+	if not free_practice and np_route == "righteous":
 		var yc3 := year_bond_cheer_for(state, rec_comp if use_recommended_comp else "")
 		if bool(yc3.get("active", false)):
 			prof["bonus_power"] = int(prof.get("bonus_power", 0)) + int(yc3.get("atk_bonus", 0))
 			prof["start_qi"] = mini(100, int(prof.get("start_qi", 65)) + int(yc3.get("qi_bonus", 0)))
 	var dcity := CityMilestones.dual_city_tournament_bonus()
-	if bool(dcity.get("active", false)):
+	if bool(dcity.get("active", false)) and np_route == "righteous":
 		prof["bonus_hp"] = int(prof.get("bonus_hp", 0)) + int(dcity.get("hp_bonus", 0))
 		prof["start_qi"] = mini(100, int(prof.get("start_qi", 65)) + int(dcity.get("qi_bonus", 0)))
-	if use_recommended_comp:
+	if np_route == "iron":
+		prof["bonus_power"] = int(prof.get("bonus_power", 0)) + 4
+		prof["bonus_hp"] = int(prof.get("bonus_hp", 0)) + 14
+		prof["damage_reduction"] = int(prof.get("damage_reduction", 0)) + 1
+		prof["start_qi"] = 100
+	elif np_route == "opera":
+		prof["bonus_power"] = int(prof.get("bonus_power", 0)) + 3
+		prof["start_qi"] = 100
+		prof["companion_id"] = "ally_moxiaosheng"
+		prof["companion_name"] = "莫笑生"
+		prof["companion_unit_name"] = "莫笑生"
+		prof["companion_reach"] = 2
+	elif use_recommended_comp:
 		prof["companion_id"] = rec_comp
 		for cmp: Dictionary in BuildSystem.COMPANIONS:
 			if str(cmp["id"]) == rec_comp:
@@ -460,18 +512,26 @@ static func make_ch3_board(chapter: Dictionary, stop_id: String, state: Dictiona
 				break
 	BuildSystem.apply_profile_to_board(board, prof)
 
-	var a_defs: Array = spec.get("extra_allies", []) as Array
-	for uidx_a: int in range(board.units.size()):
-		var bu_a: Dictionary = board.units[uidx_a]
-		var bu_id := str(bu_a.get("id", ""))
-		for adef_v: Variant in a_defs:
-			if adef_v is Dictionary and str((adef_v as Dictionary).get("id", "")) == bu_id:
-				var adef := adef_v as Dictionary
-				if adef.has("shield"):
-					bu_a["sword_shield"] = int(adef.get("shield", 0))
-				if adef.has("hp"):
-					bu_a["hp"] = int(adef.get("hp", 30))
-					bu_a["max_hp"] = int(adef.get("max_hp", 30))
+	if np_route == "iron" and not board.units.is_empty():
+		board.units[0]["sword_shield"] = int(board.units[0].get("sword_shield", 0)) + 3
+	elif np_route == "opera" and board.units.size() > 1:
+		board.units[1]["hp"] = 34
+		board.units[1]["max_hp"] = 34
+		board.units[1]["power"] = 9
+		board.units[1]["sword_shield"] = 1
+	elif np_route == "righteous":
+		var a_defs: Array = spec.get("extra_allies", []) as Array
+		for uidx_a: int in range(board.units.size()):
+			var bu_a: Dictionary = board.units[uidx_a]
+			var bu_id := str(bu_a.get("id", ""))
+			for adef_v: Variant in a_defs:
+				if adef_v is Dictionary and str((adef_v as Dictionary).get("id", "")) == bu_id:
+					var adef := adef_v as Dictionary
+					if adef.has("shield"):
+						bu_a["sword_shield"] = int(adef.get("shield", 0))
+					if adef.has("hp"):
+						bu_a["hp"] = int(adef.get("hp", 30))
+						bu_a["max_hp"] = int(adef.get("max_hp", 30))
 	var e_defs: Array = spec.get("enemies", []) as Array
 	var e_cursor := 0
 	for uidx: int in range(board.units.size()):
@@ -483,5 +543,7 @@ static func make_ch3_board(chapter: Dictionary, stop_id: String, state: Dictiona
 			e_cursor += 1
 	board.beat_limit = r_lim
 	board.set_meta("ch3_stop_id", stop_id)
+	if stop_id == "ch3_north_pass_finale":
+		board.set_meta("north_pass_route", np_route)
 	board.set_meta("scenic_stage_id", str(spec.get("stage_id", ScenicStage.stage_id_for_battle(stop_id))))
 	return board

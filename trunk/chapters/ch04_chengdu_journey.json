@@ -105,21 +105,93 @@
             "summary": "拒绝借官威封埠，在万里桥冒风险放行川西急需的救命药船，保住红缨商栈信诺。",
             "args": {"decision": "release"}
           },
-          "finish_msg": "保住鲜药抢运入城，祝红缨眼中亮起信任：「这才像敢扛事的同道！」"
+            "finish_msg": "保住鲜药抢运入城，祝红缨眼中亮起信任：「这才像敢扛事的同道！」",
+            "next_action": "story_ch4_q_xiaotang_clinic"
+          },
+          {
+            "label": "★ 强硬封埠扣船 · 先断绝一切私铁流出（暗影蒙尘 +25 · 攻势激增）",
+            "flags": {"rm_active": true, "rm_h4_seal": true},
+            "stats": {"attack": 2, "understanding": 1, "affinity_hongying": -2},
+            "persona_obs": {"id": "obs_ch4_h4", "phase": "p2", "deltas": {"TF": 1, "JP": 1}},
+            "chronicle_event": {
+              "id": "ev_ch4_h4_seal",
+              "chapter": 4,
+              "tag": "封埠断铁",
+              "summary": "坚持动用铁令封锁万里桥码头彻查走私官铁，致药船延误损毁，祝红缨心冷收回商栈备用铜钥匙。",
+              "args": {"decision": "seal"}
+            },
+            "finish_msg": "铁链哗啦封死港口，走私头目无处遁形——可祝红缨枪尖挑走封条，声音冷得像冰。",
+            "next_action": "story_ch4_q_xiaotang_clinic"
+          }
+      ]
+    },
+    "story_ch4_q_xiaotang_clinic": {
+      "chapter": "第四章 · 锦官夜市烟火",
+      "title": "糖画灯火、瘴寒伪毒谣与唐小棠巡诊",
+      "backdrop": "res://assets/art/battle_plates/plate_market_street.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "xiaotang",
+          "hero_expr": "neutral",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "夜色垂落锦官长街，糖画担与热醪糟摊正飘着甜香，红灯笼一路亮到桥头。忽有一名刚卸完药包的码头挑夫抱腹栽倒在青石板上浑身打摆子，街角立刻有人高喊「官河茶叶下了断肠毒」，惶恐人群一时挤成一团！"
         },
         {
-          "label": "★ 强硬封埠扣船 · 先断绝一切私铁流出（暗影蒙尘 +25 · 攻势激增）",
-          "flags": {"rm_active": true, "rm_h4_seal": true},
-          "stats": {"attack": 2, "understanding": 1, "affinity_hongying": -2},
-          "persona_obs": {"id": "obs_ch4_h4", "phase": "p2", "deltas": {"TF": 1, "JP": 1}},
+          "speaker": "唐小棠",
+          "kind": "dialogue",
+          "npc_id": "xiaotang",
+          "hero_expr": "serious",
+          "npc_expr": "determined",
+          "npc_emote": "qi",
+          "text": "随行巡诊的唐小棠半步不退蹲进泥水里，两指按住挑夫寸关尺与舌苔后声音陡然沉稳下来：「都别慌！不是毒——是连阴湿雾泡了陈年樟木引发的湿寒急瘴！药不是只留给大侠疗剑伤的，能叫挑夫明日还扛得起扁担，才算我药王谷的医道。」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "【医道协作】陪小棠按君臣佐使分拣艾草姜苓，借茶肆滚水当街熬出大锅驱瘴热汤",
+          "flags": {"ch4_xiaotang_clinic_done": true},
+          "stats": {"affinity_xiaotang": 6, "cultivation": 1, "mood": 8},
+          "persona_obs": {"id": "obs_ch4_clinic", "phase": "p2", "deltas": {"TF": -1, "SN": 1}},
           "chronicle_event": {
-            "id": "ev_ch4_h4_seal",
+            "id": "ev_ch4_xiaotang_clinic",
             "chapter": 4,
-            "tag": "封埠断铁",
-            "summary": "坚持动用铁令封锁万里桥码头彻查走私官铁，致药船延误损毁，祝红缨心冷收回商栈备用铜钥匙。",
-            "args": {"decision": "seal"}
+            "tag": "夜市巡诊",
+            "summary": "陪唐小棠在锦官夜市辨明湿寒急瘴并当街熬汤救治十余名码头挑夫。",
+            "args": {"method": "medical"}
           },
-          "finish_msg": "铁链哗啦封死港口，走私头目无处遁形——可祝红缨枪尖挑走封条，声音冷得像冰。"
+          "finish_msg": "热汤一下肚挑夫便止了冷颤，唐小棠额角沾灰却笑得格外明亮。"
+        },
+        {
+          "label": "【商栈人情】亮出醉仙居名帖向老药铺赊齐苍术陈皮、手写实账平息囤药风波",
+          "flags": {"ch4_xiaotang_clinic_done": true},
+          "stats": {"affinity_xiaotang": 4, "affinity_hongying": 3, "mood": 6},
+          "persona_obs": {"id": "obs_ch4_clinic", "phase": "p2", "deltas": {"EI": 1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch4_xiaotang_clinic",
+            "chapter": 4,
+            "tag": "夜市巡诊",
+            "summary": "借醉仙居信用替唐小棠担保赊齐紧缺药材并记清街坊账目，稳住锦官夜市。",
+            "args": {"method": "merchant"}
+          },
+          "finish_msg": "老药铺当场开柜放药，满街商贩与挑夫纷纷齐声道谢。"
+        },
+        {
+          "label": "【观察破谣】顺水渍追查湿霉樟木来源并当众揪出借谣抬价的泼皮，护住小棠药摊",
+          "flags": {"ch4_xiaotang_clinic_done": true},
+          "stats": {"understanding": 2, "affinity_xiaotang": 4, "mood": 6},
+          "persona_obs": {"id": "obs_ch4_clinic", "phase": "p2", "deltas": {"SN": -1, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch4_xiaotang_clinic",
+            "chapter": 4,
+            "tag": "夜市巡诊",
+            "summary": "勘明湿霉源头当街拆穿囤药造谣者，护助唐小棠义诊顺利收尾。",
+            "args": {"method": "investigate"}
+          },
+          "finish_msg": "谣言不攻自破，挑夫们服下药汤后纷纷安稳散去。"
         }
       ]
     },

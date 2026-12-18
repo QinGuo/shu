@@ -4137,6 +4137,12 @@ func _launch_ch3_battle(stop_id: String, use_rec_comp := true) -> void:
 	add_child(view)
 	_decorate_courtyard_human_view(view, board, false)
 	var battle_title := "中原大会 · " + str(spec.get("title", "论剑"))
+	if stop_id == "ch3_north_pass_finale" and board.has_meta("north_pass_route"):
+		var np_r := str(board.get_meta("north_pass_route"))
+		if np_r == "iron":
+			battle_title = "雁门北关 · 孤锋独剑镇关（岔路甲）"
+		elif np_r == "opera":
+			battle_title = "雁门北关 · 双面奇袭敌营（岔路乙）"
 	view.set_meta("battle_title_prefix", battle_title)
 	var ch3_suite := "north_pass_anthem" if stop_id == "ch3_north_pass_finale" else str(WuxiaScenicBattleStage.catalog_entry(scenic_id).get("music_suite", "cangyuan_altar_duel"))
 	view.set_meta("music_suite", ch3_suite)

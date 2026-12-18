@@ -18,6 +18,7 @@ const SessionCls := preload("res://scripts/chapter1/chapter1_session.gd")
 const SaveOverlayCls := preload("res://scripts/chapter1/chapter1_save_overlay.gd")
 const NgPlusCls := preload("res://scripts/chapter1/chapter1_ngplus.gd")
 const EndingGalleryCls := preload("res://scripts/chapter1/xiake_ending_gallery.gd")
+const Ch3DirCls := preload("res://scripts/chapter1/chapter3_assembly_director.gd")
 
 var _checks := 0
 var _failures := 0
@@ -46,6 +47,7 @@ func _run() -> void:
 	_test_all_ten_chapters_integrity()
 	_test_dark_and_promise_scene_variants()
 	_test_polish_features_and_variants()
+	_test_ab_milestone()
 	_test_ten_branches_plus_r7b_and_verdict()
 	_test_persona_trajectories_and_provenance()
 	await _test_ending_gallery_verdict_tab_and_roundtrip()
@@ -233,6 +235,97 @@ func _test_polish_features_and_variants() -> void:
 		"Ch8 Dark Opera differentiates C_high vs C_std")
 
 
+func _test_ab_milestone() -> void:
+	# 1. Part A: 4 new climax/dark CGs wired in Ch5/Ch6/Ch9 + 17-entry STORY_CG_GALLERY
+	for sc_pair: Array in [
+		["story_ch5_m5_fire_and_c4", "res://assets/art/ending_cgs/cg_story_ch5_tingyu_fire.webp"],
+		["story_ch6_m6_sluice_model", "res://assets/art/ending_cgs/cg_story_ch6_sluice_altar.webp"],
+		["story_ch9_m10_dark_iron_epilogue", "res://assets/art/ending_cgs/cg_story_ch9_dark_iron_tea.webp"],
+		["story_ch9_m10_dark_opera_epilogue", "res://assets/art/ending_cgs/cg_story_ch9_dark_opera_stage.webp"],
+	]:
+		var sc_cg := ChapterLoaderCls.get_scene(str(sc_pair[0]), {})
+		var p_exp := str(sc_pair[1])
+		_check(str(sc_cg.get("cg_path", "")) == p_exp and ResourceLoader.exists(p_exp),
+			"A+B %s binds new CG %s" % [str(sc_pair[0]), p_exp])
+	var gal_paths: Array[String] = []
+	for g_spec: Dictionary in EndingGalleryCls.STORY_CG_GALLERY:
+		gal_paths.append(str(g_spec.get("path", "")))
+	for cg_exp: String in [
+		EndingGalleryCls.CG_CH5_TINGYU_FIRE,
+		EndingGalleryCls.CG_CH6_SLUICE_ALTAR,
+		EndingGalleryCls.CG_CH9_DARK_IRON_TEA,
+		EndingGalleryCls.CG_CH9_DARK_OPERA_STAGE,
+	]:
+		_check(cg_exp in gal_paths and ResourceLoader.exists(cg_exp), "EndingGallery includes A+B CG %s" % cg_exp)
+	_check(EndingGalleryCls.STORY_CG_GALLERY.size() == 17, "STORY_CG_GALLERY has 17 entries total")
+
+	# 2. Part A: Differentiated Ch8 North Pass Tactical Routes (Righteous / Dark Iron / Dark Opera)
+	var b_right := Ch3DirCls.make_ch3_board(_pack, "ch3_north_pass_finale", {"flags": {"ch0_completed": true}}, false, true)
+	_check(b_right != null and str(b_right.get_meta("north_pass_route")) == "righteous", "North Pass righteous board keeps righteous meta")
+	var p_right := 0
+	for bu: Variant in b_right.units:
+		if bu is Dictionary and int((bu as Dictionary).get("team", 1)) == 0:
+			p_right += 1
+	_check(p_right == 4 and int(b_right.gate.get("max_hp", 0)) == 10, "North Pass righteous mounts 4 allies & 10HP gate (got %d)" % p_right)
+
+	var st_iron := {"flags": {"rm_active": true, "rm_h4_seal": true, "rm_c4_post": true, "rm_c5_swallow": true, "rm_dark_iron": true}, "stats": {}}
+	var b_iron := Ch3DirCls.make_ch3_board(_pack, "ch3_north_pass_finale", st_iron, false, true)
+	_check(b_iron != null and str(b_iron.get_meta("north_pass_route")) == "iron", "North Pass dark iron resolves solo meta")
+	var iron_players: Array = []
+	for bu: Variant in b_iron.units:
+		if bu is Dictionary and int((bu as Dictionary).get("team", 1)) == 0:
+			iron_players.append(bu)
+	_check(iron_players.size() == 1 and str((iron_players[0] as Dictionary).get("id", "")) == "jiang" and not b_iron.cover_available,
+		"North Pass Dark Iron fields Jiang solo without companion cover")
+	_check(int((iron_players[0] as Dictionary).get("sword_shield", 0)) >= 3 and int((iron_players[0] as Dictionary).get("power", 0)) > int((b_right.units[0] as Dictionary).get("power", 0)),
+		"North Pass Dark Iron solo Jiang gains elevated attack & shield")
+
+	var st_opera := {"flags": {"rm_active": true, "rm_h4_seal": true, "rm_c4_post": true, "rm_c5_swallow": true, "rm_dark_opera": true}, "stats": {}}
+	var b_opera := Ch3DirCls.make_ch3_board(_pack, "ch3_north_pass_finale", st_opera, false, true)
+	_check(b_opera != null and str(b_opera.get_meta("north_pass_route")) == "opera", "North Pass dark opera resolves twin-mask meta")
+	var opera_players: Array = []
+	for bu: Variant in b_opera.units:
+		if bu is Dictionary and int((bu as Dictionary).get("team", 1)) == 0:
+			opera_players.append(bu)
+	_check(opera_players.size() == 2 and str((opera_players[1] as Dictionary).get("id", "")) == "ally_moxiaosheng",
+		"North Pass Dark Opera fields Jiang + Mo Xiaosheng raid duo")
+	_check(int((opera_players[1] as Dictionary).get("power", 0)) >= 9 and int(b_opera.gate.get("max_hp", 99)) == 3 and str(b_opera.gate.get("name", "")) == "烧焦敌营木拒马",
+		"North Pass Dark Opera boosts Mo Xiaosheng power & lowers camp gate HP=3")
+
+	# 3. Part B: 3 Multi-Path Quests, Companion Highlights & Verdict Provenance + SHU1 Round-Trip
+	for qpair: Array in [
+		["story_ch2_q_ferry_workshop", 4],
+		["story_ch4_q_xiaotang_clinic", 3],
+		["story_ch5_q_yunzhou_map", 3],
+	]:
+		var qsc := ChapterLoaderCls.get_scene(str(qpair[0]), {})
+		_check((qsc.get("choices", []) as Array).size() >= int(qpair[1]),
+			"%s offers >= %d distinct resolution paths" % [str(qpair[0]), int(qpair[1])])
+
+	var sess_ab := SessionCls.new()
+	sess_ab.configure(_pack)
+	JourneyDirCls.apply_story_choice("story_ch2_q_ferry_workshop", 1, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch4_q_xiaotang_clinic", 0, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch5_q_yunzhou_map", 0, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
+	var fl_ab: Dictionary = sess_ab.state["flags"] as Dictionary
+	_check(bool(fl_ab.get("ch2_workshop_resolved", false)) and bool(fl_ab.get("ch4_xiaotang_clinic_done", false)) and bool(fl_ab.get("ch5_yunzhou_map_done", false)),
+		"Part B quest flags recorded cleanly on Session state")
+	var v_ab := VerdictCls.generate(sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
+	var saved_ab: Array = v_ab.get("saved_people", []) as Array
+	var hl_ab: Array = v_ab.get("highlights", []) as Array
+	_check("锦官夜市染瘴脚夫（与唐小棠协力救治）" in saved_ab, "Tang Xiaotang clinic adds real porter rescue provenance")
+	_check(("｜".join(hl_ab)).contains("唐小棠") and ("｜".join(hl_ab)).contains("顾云舟"),
+		"Tang Xiaotang & Gu Yunzhou highlights appear in ShuVerdictGenerator when completed")
+	var v_clean := VerdictCls.generate({"flags": {}}, PersonaCls.new(), ChronicleCls.new())
+	_check(not (("｜".join(v_clean.get("highlights", []) as Array)).contains("唐小棠")),
+		"ShuVerdictGenerator never hallucinates Tang Xiaotang highlight when skipped")
+
+	var code_ab := SaveOverlayCls.encode_save_code(sess_ab.snapshot(), {}, sess_ab)
+	var dec_ab := SaveOverlayCls.decode_save_code(code_ab, _pack)
+	_check(bool(dec_ab.get("ok", false)) and bool(((dec_ab.get("snapshot", {}) as Dictionary).get("flags", {}) as Dictionary).get("ch5_yunzhou_map_done", false)),
+		"SHU1 save/load preserves all Part B quest flags")
+
+
 func _play_full_walkthrough(origin_idx: int, oath_idx: int, l2_idx: int, h4_idx: int, c4_idx: int, c5_idx: int, ch7_stance_idx: int, post_ch7_patch: Dictionary, promise_target: String) -> Dictionary:
 	var sess := SessionCls.new()
 	sess.configure(_pack)
@@ -403,11 +496,13 @@ func _test_ending_gallery_verdict_tab_and_roundtrip() -> void:
 	gal.open_gallery(rest, false, null, "verdict")
 	await process_frame
 	var v_root := gal.find_child("EndingVerdictTabRoot", true, false) as Control
+	var cg_scroll := gal.find_child("CgThumbScroll", true, false) as ScrollContainer
 	var mbti_btn := gal.find_child("VerdictMbtiToggleBtn", true, false) as Button
 	var mbti_lbl := gal.find_child("VerdictMbtiFootnoteLbl", true, false) as Label
 	var insc_lbl := gal.find_child("VerdictClosingInscriptionLbl", true, false) as Label
 	var hist_lbl := gal.find_child("VerdictHistoryTextLbl", true, false) as Label
 	_check(v_root != null and v_root.visible, "XiakeEndingGallery opens Verdict tab visibly")
+	_check(cg_scroll != null, "XiakeEndingGallery mounts CgThumbScroll for 17 CGs")
 	_check(mbti_lbl != null and not mbti_lbl.visible, "MBTI footnote is hidden/collapsed by default")
 	if mbti_btn != null:
 		mbti_btn.pressed.emit()

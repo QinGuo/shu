@@ -76,6 +76,7 @@
       "chapter": "第九章 · 孤锋终幕（岔路甲）",
       "title": "茶寮沉默 —— 补好的漏瓦与几十双惊惶眼",
       "backdrop": "res://assets/art/stroll_scenes/stroll_corridor.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_ch9_dark_iron_tea.webp",
       "allow_skip": false,
       "beats": [
         {
@@ -117,6 +118,7 @@
       "chapter": "第九章 · 雪夜戏台（岔路乙）",
       "title": "半坛烧酒未接 —— 那出戏里的坏人谁来扮？",
       "backdrop": "res://assets/art/battle_plates/plate_market_street.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_ch9_dark_opera_stage.webp",
       "allow_skip": false,
       "beats": [
         {
