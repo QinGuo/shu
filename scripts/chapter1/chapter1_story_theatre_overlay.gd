@@ -11,6 +11,7 @@ const Director := preload("res://scripts/chapter1/chapter1_full_journey_director
 const ActorCls := preload("res://scripts/chapter1/xiake_character_actor.gd")
 const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
+const CityPackStreamerCls := preload("res://scripts/chapter1/city_pack_streamer.gd")
 
 const PAPER := Color("#f7efe0")
 const INK := Color("#2a221b")
@@ -190,6 +191,16 @@ func _build_ui() -> void:
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(shade)
+	if not cg_path.is_empty() and not has_story_cg:
+		CityPackStreamerCls.ensure_sword_arts_loaded(self, func() -> void:
+			if is_instance_valid(self) and is_instance_valid(_bg_rect) and ResourceLoader.exists(cg_path):
+				var cg_tex := load(cg_path) as Texture2D
+				if cg_tex != null:
+					_bg_rect.texture = cg_tex
+					_has_story_cg = true
+					if is_instance_valid(shade):
+						shade.color = Color(0.08, 0.07, 0.06, 0.14)
+		)
 
 	_fx_flash_rect = ColorRect.new()
 	_fx_flash_rect.name = "StoryFxFlashRect"

@@ -4538,6 +4538,10 @@ func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) ->
 	if not _pending_bashu_backdrop.is_empty():
 		st_flags["_bashu_backdrop_override"] = _pending_bashu_backdrop
 		_pending_bashu_backdrop = ""
+	var ch1_ctx := _session as Chapter1Session
+	if ch1_ctx != null and ch1_ctx.persona_state != null:
+		var p_ev_st: Dictionary = ch1_ctx.persona_state.call("evaluate") as Dictionary
+		st_flags["_persona_axes"] = (p_ev_st.get("axes", {}) as Dictionary).duplicate(true)
 	ov.open_scene(scene_id, _theme_resource, st_flags)
 	_raise_active_overlays()
 	_sync_music_suite()

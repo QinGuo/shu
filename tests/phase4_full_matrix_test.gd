@@ -45,6 +45,7 @@ func _run() -> void:
 
 	_test_all_ten_chapters_integrity()
 	_test_dark_and_promise_scene_variants()
+	_test_polish_features_and_variants()
 	_test_ten_branches_plus_r7b_and_verdict()
 	_test_persona_trajectories_and_provenance()
 	await _test_ending_gallery_verdict_tab_and_roundtrip()
@@ -129,6 +130,107 @@ func _test_dark_and_promise_scene_variants() -> void:
 	JourneyDirCls.apply_story_choice("story_ch7_m7_address_burn", 1, st_walk)
 	_check(str((st_walk["flags"] as Dictionary).get("sword_heart_stance", "")) == "break_hypocrisy", "Ch7 stance choice writes independent sword_heart_stance")
 	_check(not bool((st_walk["flags"] as Dictionary).get("rm_oath_hypocrisy", false)), "Ch7 stance does NOT overwrite Ch0 rm_oath_*")
+
+
+func _test_polish_features_and_variants() -> void:
+	# 1. Bespoke Song-ink-wash Story CGs wired in Ch0, Ch4, Ch9 & EndingGallery
+	for sc_pair: Array in [
+		["story_ch0_breakout", "res://assets/art/ending_cgs/cg_story_ch0_teahouse_rain.webp"],
+		["story_ch4_h1_h4_decision", "res://assets/art/ending_cgs/cg_story_ch4_wanli_bridge.webp"],
+		["story_ch9_m9_spring_trial_and_bell", "res://assets/art/ending_cgs/cg_story_ch9_new_bell_bridge.webp"],
+	]:
+		var sc_cg := ChapterLoaderCls.get_scene(str(sc_pair[0]), {})
+		var p_exp := str(sc_pair[1])
+		_check(str(sc_cg.get("cg_path", "")) == p_exp and ResourceLoader.exists(p_exp),
+			"%s binds existing bespoke CG %s" % [str(sc_pair[0]), p_exp])
+	var gal_paths: Array[String] = []
+	for g_spec: Dictionary in EndingGalleryCls.STORY_CG_GALLERY:
+		gal_paths.append(str(g_spec.get("path", "")))
+	for cg_exp: String in [
+		EndingGalleryCls.CG_CH0_TEAHOUSE_RAIN,
+		EndingGalleryCls.CG_CH4_WANLI_BRIDGE,
+		EndingGalleryCls.CG_CH9_NEW_BELL_BRIDGE,
+	]:
+		_check(cg_exp in gal_paths and ResourceLoader.exists(cg_exp), "EndingGallery lists bespoke CG %s" % cg_exp)
+
+	# 2. Ch4 & Ch5 all 4 origin_variants + subtle persona_variants
+	var ch4_texts: Dictionary = {}
+	var ch5_texts: Dictionary = {}
+	for o_spec: Array in [
+		["tea", {}],
+		["escort", {"rm_origin_escort": true}],
+		["scribe", {"rm_origin_scribe": true}],
+		["herb", {"rm_origin_herb": true}],
+	]:
+		var oname := str(o_spec[0])
+		var ofl: Dictionary = o_spec[1] as Dictionary
+		var s4 := ChapterLoaderCls.get_scene("story_ch4_m4_bridge", ofl)
+		var s5 := ChapterLoaderCls.get_scene("story_ch5_m5_gushan", ofl)
+		ch4_texts[oname] = str(((s4.get("beats", []) as Array)[2] as Dictionary).get("text", ""))
+		ch5_texts[oname] = str(((s5.get("beats", []) as Array)[0] as Dictionary).get("text", ""))
+	var uniq4: Dictionary = {}
+	var uniq5: Dictionary = {}
+	for ok: Variant in ch4_texts.keys():
+		uniq4[str(ch4_texts[ok])] = true
+		uniq5[str(ch5_texts[ok])] = true
+	_check(uniq4.size() == 4, "Ch4 origin_variants produce 4 distinct texts")
+	_check(uniq5.size() == 4, "Ch5 origin_variants produce 4 distinct texts")
+
+	var s4_s := ChapterLoaderCls.get_scene("story_ch4_h1_h4_decision", {"_persona_axes": {"SN": {"letter": "S"}}})
+	var s4_n := ChapterLoaderCls.get_scene("story_ch4_h1_h4_decision", {"_persona_axes": {"SN": {"letter": "N"}}})
+	var t4_s := str(((s4_s.get("beats", []) as Array)[1] as Dictionary).get("text", ""))
+	var t4_n := str(((s4_n.get("beats", []) as Array)[1] as Dictionary).get("text", ""))
+	_check(t4_s != t4_n and "清单" in t4_s and "太过凑巧" in t4_n, "Ch4 persona_variants differentiate S vs N monologues")
+	_check(not ("MBTI" in t4_s) and not ("MBTI" in t4_n), "Ch4 persona_variants never expose MBTI labels")
+
+	var s5_t := ChapterLoaderCls.get_scene("story_ch5_m5_fire_and_c4", {"_persona_axes": {"TF": {"letter": "T"}}})
+	var s5_f := ChapterLoaderCls.get_scene("story_ch5_m5_fire_and_c4", {"_persona_axes": {"TF": {"letter": "F"}}})
+	var t5_t := str(((s5_t.get("beats", []) as Array)[1] as Dictionary).get("text", ""))
+	var t5_f := str(((s5_f.get("beats", []) as Array)[1] as Dictionary).get("text", ""))
+	_check(t5_t != t5_f and "罪证链" in t5_t and "喉头瞬间发紧" in t5_f, "Ch5 persona_variants differentiate T vs F reactions")
+
+	# 3. Ch8 stance_variants, dark_high_variants, and Shen Tinglan Ch0 oath_variants
+	var stance_seen: Dictionary = {}
+	for st_id: String in ["protect_folk", "break_hypocrisy", "middle_way"]:
+		var sc8 := ChapterLoaderCls.get_scene("story_ch8_m8_north_pass_pre", {"sword_heart_stance": st_id})
+		var b_txt := str(((sc8.get("beats", []) as Array)[2] as Dictionary).get("text", ""))
+		stance_seen[b_txt] = true
+	_check(stance_seen.size() == 3, "Ch8 West Gate stance_variants yield 3 distinct scenes")
+
+	var di_hi := ChapterLoaderCls.get_scene("story_ch8_m10_dark_iron_post", {
+		"rm_active": true, "rm_dark_iron": true, "rm_l2_a": false, "rm_l4_official": false, "rm_c2_a": false,
+	})
+	var di_std := ChapterLoaderCls.get_scene("story_ch8_m10_dark_iron_post", {
+		"rm_active": true, "rm_dark_iron": true, "rm_l2_a": true, "rm_l5_a": true, "rm_c2_a": true,
+	})
+	var di_hi_l := str(((di_hi.get("beats", []) as Array)[1] as Dictionary).get("text", ""))
+	var di_std_l := str(((di_std.get("beats", []) as Array)[1] as Dictionary).get("text", ""))
+	var di_hi_c := str(((di_hi.get("beats", []) as Array)[2] as Dictionary).get("text", ""))
+	var di_std_c := str(((di_std.get("beats", []) as Array)[2] as Dictionary).get("text", ""))
+	_check(di_hi_l != di_std_l and "渗血" in di_hi_l, "Ch8 Dark Iron differentiates L_high vs L_std")
+	_check(di_hi_c != di_std_c and "最后一划" in di_hi_c, "Ch8 Dark Iron differentiates C_high vs C_std")
+
+	var op_oaths: Dictionary = {}
+	for o_flags: Dictionary in [
+		{"rm_active": true, "rm_dark_opera": true},
+		{"rm_active": true, "rm_dark_opera": true, "rm_oath_hypocrisy": true},
+		{"rm_active": true, "rm_dark_opera": true, "rm_oath_middle": true},
+		{"rm_active": true, "rm_dark_opera": true, "rm_oath_force": true},
+	]:
+		var op_sc := ChapterLoaderCls.get_scene("story_ch8_m10_dark_opera_post", o_flags)
+		op_oaths[str(((op_sc.get("beats", []) as Array)[1] as Dictionary).get("text", ""))] = true
+	_check(op_oaths.size() == 4, "Ch8 Dark Opera Tinglan 《移人》 echoes all 4 distinct Ch0 prologue_oaths")
+
+	var op_hi := ChapterLoaderCls.get_scene("story_ch8_m10_dark_opera_post", {
+		"rm_active": true, "rm_dark_opera": true, "rm_h2_b": false, "rm_h5_official": false, "rm_c2_a": false,
+	})
+	var op_std := ChapterLoaderCls.get_scene("story_ch8_m10_dark_opera_post", {
+		"rm_active": true, "rm_dark_opera": true, "rm_h2_b": true, "rm_h4_seal": true, "rm_c2_a": true,
+	})
+	_check(str(((op_hi.get("beats", []) as Array)[0] as Dictionary).get("text", "")) != str(((op_std.get("beats", []) as Array)[0] as Dictionary).get("text", "")),
+		"Ch8 Dark Opera differentiates H_high vs H_std")
+	_check(str(((op_hi.get("beats", []) as Array)[2] as Dictionary).get("text", "")) != str(((op_std.get("beats", []) as Array)[2] as Dictionary).get("text", "")),
+		"Ch8 Dark Opera differentiates C_high vs C_std")
 
 
 func _play_full_walkthrough(origin_idx: int, oath_idx: int, l2_idx: int, h4_idx: int, c4_idx: int, c5_idx: int, ch7_stance_idx: int, post_ch7_patch: Dictionary, promise_target: String) -> Dictionary:
@@ -294,8 +396,9 @@ func _test_ending_gallery_verdict_tab_and_roundtrip() -> void:
 	_check(rest.persona_state.observed_ids.size() >= 10, "SHU1 restore retains full p1-p3 persona observations (got=%d)" % rest.persona_state.observed_ids.size())
 	_check(rest.chronicle_ledger.entries.size() >= 10, "SHU1 restore retains full Ch0-Ch9 chronicle ledger (got=%d)" % rest.chronicle_ledger.entries.size())
 
-	# Mount XiakeEndingGallery on "verdict" tab
+	# Mount XiakeEndingGallery on "verdict" tab with NG+ history path
 	var gal := EndingGalleryCls.new()
+	gal._verdict_legacy_path = tmp_ng
 	root.add_child(gal)
 	gal.open_gallery(rest, false, null, "verdict")
 	await process_frame
@@ -303,6 +406,7 @@ func _test_ending_gallery_verdict_tab_and_roundtrip() -> void:
 	var mbti_btn := gal.find_child("VerdictMbtiToggleBtn", true, false) as Button
 	var mbti_lbl := gal.find_child("VerdictMbtiFootnoteLbl", true, false) as Label
 	var insc_lbl := gal.find_child("VerdictClosingInscriptionLbl", true, false) as Label
+	var hist_lbl := gal.find_child("VerdictHistoryTextLbl", true, false) as Label
 	_check(v_root != null and v_root.visible, "XiakeEndingGallery opens Verdict tab visibly")
 	_check(mbti_lbl != null and not mbti_lbl.visible, "MBTI footnote is hidden/collapsed by default")
 	if mbti_btn != null:
@@ -310,6 +414,17 @@ func _test_ending_gallery_verdict_tab_and_roundtrip() -> void:
 		await process_frame
 	_check(mbti_lbl != null and mbti_lbl.visible, "Clicking VerdictMbtiToggleBtn expands MBTI footnote")
 	_check(insc_lbl != null and insc_lbl.text == VerdictCls.CLOSING_INSCRIPTION, "Verdict tab renders closing inscription")
+	_check(hist_lbl != null and "第1次：" in hist_lbl.text and "剑心[" in hist_lbl.text, "VerdictHistoryCard renders persisted NG+ history")
+	var v_sc := gal.find_child("VerdictScrollContainer", true, false) as ScrollContainer
+	_check(v_sc != null, "Verdict tab mounts VerdictScrollContainer")
+	if v_sc != null:
+		var prev_y := v_sc.scroll_vertical
+		var ev_pg := InputEventKey.new()
+		ev_pg.keycode = KEY_PAGEDOWN
+		ev_pg.pressed = true
+		gal._unhandled_input(ev_pg)
+		await process_frame
+		_check(v_sc.scroll_vertical >= prev_y, "KEY_PAGEDOWN scrolls VerdictScrollContainer without error")
 
 	gal.queue_free()
 	await process_frame

@@ -674,9 +674,9 @@ def main() -> None:
             elif rel == "assets/art/xiake_ui/song_dynasty_grand_map.webp":
                 q, slim = 0.74, 1600
             elif rel.startswith("assets/art/ending_cgs/cg_ending_"):
-                q, slim = 0.58, 1024
+                q, slim = 0.46, 896
             elif is_story_cg:
-                q, slim = 0.54, 960
+                q, slim = 0.44, 840
             elif is_cast_bust:
                 q, slim = 0.72, 512
             elif "jiang_sword_cycle/" in rel and not is_char_norm:
@@ -704,7 +704,9 @@ def main() -> None:
             elif is_city_tex:
                 q, slim = 0.80, 0
             elif rel.startswith("assets/art/battle_plates/"):
-                q, slim = 0.56, 1080
+                q, slim = 0.45, 920
+            elif rel.startswith("assets/art/stroll_scenes/"):
+                q, slim = 0.46, 896
             elif rel.startswith(("assets/art/tea-memory/", "assets/art/weather3/")):
                 q, slim = 0.48, 840
             else:
@@ -915,6 +917,20 @@ window.__shuFetchPack = function(url, vfsPath) {
 		state.done = true;
 	}).catch((err) => {
 		if (err && err.name === 'AbortError') return;
+		state.done = true;
+		state.error = String(err || 'fetch error');
+	});
+};
+window.__shuFetchBgPack = function(url, vfsPath) {
+	const state = { done: false, ok: false, error: '' };
+	window.__shuBgPackState = state;
+	fetch(url).then(async (resp) => {
+		if (!resp.ok) { state.done = true; state.error = 'HTTP ' + resp.status; return; }
+		const buf = await resp.arrayBuffer();
+		engine.copyToFS(vfsPath, buf);
+		state.ok = true;
+		state.done = true;
+	}).catch((err) => {
 		state.done = true;
 		state.error = String(err || 'fetch error');
 	});

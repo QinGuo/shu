@@ -103,12 +103,16 @@ static func record_verdict(verdict: Dictionary, path := LEGACY_PATH) -> Dictiona
 	var final_d: Dictionary = verdict.get("final_ending", {}) as Dictionary
 	var persona_d: Dictionary = verdict.get("persona", {}) as Dictionary
 	var orig_d: Dictionary = verdict.get("origin", {}) as Dictionary
+	var sw_d: Dictionary = verdict.get("sword_heart", {}) as Dictionary
+	var rom_d: Dictionary = verdict.get("romance", {}) as Dictionary
 	var rec := {
 		"run_seq": hist.size() + 1,
 		"ending_id": str(final_d.get("id", "")),
 		"ending_title": str(final_d.get("title", "")),
 		"persona_title": str(persona_d.get("title", "")),
 		"origin_label": str(orig_d.get("label", "")),
+		"stance": str(sw_d.get("sword_heart_stance", "")),
+		"romance_summary": str(rom_d.get("ending_title", "")),
 		"theme_tone": str(verdict.get("theme_tone", "warm_gold")),
 		"verdict_poem": str(verdict.get("verdict_poem", "")),
 	}

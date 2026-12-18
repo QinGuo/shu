@@ -52,8 +52,20 @@ const CG_VILLAINS_SHOWDOWN := "res://assets/art/ending_cgs/cg_story_villains_sho
 const CG_QINGCHENG_FIRE := "res://assets/art/ending_cgs/cg_story_qingcheng_fire.webp"
 const CG_CHUXI_QINGLAN := "res://assets/art/ending_cgs/cg_story_chuxi_qinglan.webp"
 const CG_NORTH_PASS_SNOW := "res://assets/art/ending_cgs/cg_story_north_pass_snow.webp"
+const CG_CH0_TEAHOUSE_RAIN := "res://assets/art/ending_cgs/cg_story_ch0_teahouse_rain.webp"
+const CG_CH4_WANLI_BRIDGE := "res://assets/art/ending_cgs/cg_story_ch4_wanli_bridge.webp"
+const CG_CH9_NEW_BELL_BRIDGE := "res://assets/art/ending_cgs/cg_story_ch9_new_bell_bridge.webp"
 
 const STORY_CG_GALLERY: Array[Dictionary] = [
+	{
+		"id": "cg_ch0_teahouse_rain",
+		"title": "溪畔雨夜 · 剑鞘停锋",
+		"seal": "雨夜",
+		"path": CG_CH0_TEAHOUSE_RAIN,
+		"poem": "「青石雨棚先挡棒，乌木未出鞘半分。」",
+		"desc": "尚未学剑的江砚秋抄起木扁担挡在负伤的叶知闲身前，沈听岚自檐门跃入、仅凭剑鞘留半寸余地解围。",
+		"unlock_flags": [],
+	},
 	{
 		"id": "cg_baishi",
 		"title": "听雨拜师 · 敬茶入道",
@@ -109,6 +121,15 @@ const STORY_CG_GALLERY: Array[Dictionary] = [
 		"unlock_flags": [],
 	},
 	{
+		"id": "cg_ch4_wanli_bridge",
+		"title": "万里夜雾 · 干姜暗铁",
+		"seal": "万里桥",
+		"path": CG_CH4_WANLI_BRIDGE,
+		"poem": "「醉仙九灯映锦水，急药官铁两难封。」",
+		"desc": "成都万里桥码头夜雾茫茫，干姜麻袋裂口露出私铸玄铁，祝红缨执红缨长枪与江砚秋并立江畔斟酌放船还是封埠。",
+		"unlock_flags": ["chengdu_escort_won", "city_story_cd_bridge_done", "heroine_hongying_1_done"],
+	},
+	{
 		"id": "cg_villains_showdown",
 		"title": "天衡对峙 · 破相止戈",
 		"seal": "天衡",
@@ -143,6 +164,15 @@ const STORY_CG_GALLERY: Array[Dictionary] = [
 		"poem": "「风雪边关列五影，玄铁红缨护山河。」",
 		"desc": "萧止戈、莫笑生与主角团并肩守定雁门北关，以热血铁剑挡住塞外风雪与铁兵。",
 		"unlock_flags": ["ch3_north_pass_won"],
+	},
+	{
+		"id": "cg_ch9_new_bell_bridge",
+		"title": "山门新钟 · 溪桥茶暖",
+		"seal": "归真",
+		"path": CG_CH9_NEW_BELL_BRIDGE,
+		"poem": "「新钟挂门迎百姓，后辈自修溪上桥。」",
+		"desc": "蜀山新钟晨光初透，山下少年弟子与乡邻并手修起新桥；廊台木桌上，留着两道旧凹痕的剑鞘静靠在两盏热茶旁。",
+		"unlock_flags": ["journey_completed", "ch8_north_pass_settled"],
 	},
 ]
 
@@ -328,6 +358,8 @@ var _verdict_data: Dictionary = {}
 var _verdict_mbti_expanded: bool = false
 var _verdict_mbti_lbl: Label
 var _verdict_mbti_btn: Button
+var _verdict_scroll: ScrollContainer
+var _verdict_legacy_path: String = NgPlus.LEGACY_PATH
 var _actor_nodes: Dictionary = {}
 var _banter_scroll: _BanterBottomScroll
 var _speaker_lbl: Label
@@ -1226,8 +1258,8 @@ func _build_cg_gallery_tab(stage: Control) -> void:
 	info_col.add_child(fs_btn)
 
 	var thumb_row := HBoxContainer.new()
-	thumb_row.custom_minimum_size = Vector2(0, 108)
-	thumb_row.add_theme_constant_override("separation", 8)
+	thumb_row.custom_minimum_size = Vector2(0, 100)
+	thumb_row.add_theme_constant_override("separation", 6)
 	vbox.add_child(thumb_row)
 	_cg_thumb_btns.clear()
 	for spec: Dictionary in STORY_CG_GALLERY:
@@ -1238,7 +1270,7 @@ func _build_cg_gallery_tab(stage: Control) -> void:
 		tb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		tb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		tb.text = "【%s】\n%s" % [str(spec["seal"]), str(spec["title"]).split(" · ")[0]]
-		tb.add_theme_font_size_override("font_size", 13)
+		tb.add_theme_font_size_override("font_size", 11)
 		tb.pressed.connect(func() -> void:
 			_selected_cg_id = cgid
 			_refresh_cg_gallery()
@@ -1375,6 +1407,7 @@ func _build_verdict_tab(stage: Control) -> void:
 	sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	outer.add_child(sc)
+	_verdict_scroll = sc
 
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1469,6 +1502,50 @@ func _build_verdict_tab(stage: Control) -> void:
 	_verdict_mbti_lbl.add_theme_font_size_override("font_size", 13)
 	_verdict_mbti_lbl.add_theme_color_override("font_color", sub_col)
 	vb.add_child(_verdict_mbti_lbl)
+
+	var hist_card := PanelContainer.new()
+	hist_card.name = "VerdictHistoryCard"
+	var h_bg := Color(0.20, 0.23, 0.27, 0.92) if is_cold else Color(0.99, 0.97, 0.92, 0.92)
+	var h_st := _pill_style(h_bg, brd_col)
+	h_st.set_border_width_all(1)
+	hist_card.add_theme_stylebox_override("panel", h_st)
+	vb.add_child(hist_card)
+	var h_vb := VBoxContainer.new()
+	h_vb.add_theme_constant_override("separation", 4)
+	hist_card.add_child(h_vb)
+	var h_hdr := Label.new()
+	h_hdr.text = "十三 · 历次通关判词留档"
+	h_hdr.add_theme_font_size_override("font_size", 14)
+	h_hdr.add_theme_color_override("font_color", title_col)
+	h_vb.add_child(h_hdr)
+	var leg_d := NgPlus.load_legacy(_verdict_legacy_path if not _verdict_legacy_path.is_empty() else NgPlus.LEGACY_PATH)
+	var v_hist: Array = leg_d.get("verdict_history", []) as Array
+	var hist_lines: Array[String] = []
+	var start_hi := v_hist.size() - 1
+	var stop_hi := maxi(0, v_hist.size() - 5)
+	for hi: int in range(start_hi, stop_hi - 1, -1):
+		if hi >= 0 and hi < v_hist.size() and v_hist[hi] is Dictionary:
+			var rec_h: Dictionary = v_hist[hi] as Dictionary
+			var stance_s := str(rec_h.get("stance", ""))
+			var rom_s := str(rec_h.get("romance_summary", ""))
+			var extra_s := ""
+			if not stance_s.is_empty():
+				extra_s += " · 剑心[%s]" % stance_s
+			if not rom_s.is_empty():
+				extra_s += " · %s" % rom_s
+			hist_lines.append("• 第%d次：%s · %s%s" % [
+				int(rec_h.get("run_seq", hi + 1)),
+				str(rec_h.get("ending_title", "")),
+				str(rec_h.get("persona_title", "")),
+				extra_s,
+			])
+	var h_lbl := Label.new()
+	h_lbl.name = "VerdictHistoryTextLbl"
+	h_lbl.text = "\n".join(hist_lines) if not hist_lines.is_empty() else "本局为初开卷轴，通关第八／九章后将自动留存历次通关判词以供回望对比。"
+	h_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	h_lbl.add_theme_font_size_override("font_size", 13)
+	h_lbl.add_theme_color_override("font_color", body_col)
+	h_vb.add_child(h_lbl)
 
 	var insc_lbl := Label.new()
 	insc_lbl.name = "VerdictClosingInscriptionLbl"
@@ -1608,6 +1685,27 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				_switch_tab("banter")
 			accept_event()
+		elif _tab_id == "verdict" and is_instance_valid(_verdict_scroll):
+			var delta := 0
+			if ke.keycode == KEY_DOWN:
+				delta = 96
+			elif ke.keycode == KEY_UP:
+				delta = -96
+			elif ke.keycode == KEY_PAGEDOWN:
+				delta = 320
+			elif ke.keycode == KEY_PAGEUP:
+				delta = -320
+			elif ke.keycode == KEY_HOME:
+				_verdict_scroll.scroll_vertical = 0
+				accept_event()
+				return
+			elif ke.keycode == KEY_END:
+				_verdict_scroll.scroll_vertical = 99999
+				accept_event()
+				return
+			if delta != 0:
+				_verdict_scroll.scroll_vertical = maxi(0, _verdict_scroll.scroll_vertical + delta)
+				accept_event()
 
 
 class _BanterBottomScroll extends Control:

@@ -134,7 +134,7 @@ static func prefetch_sword_arts_pack(parent: Node) -> void:
 			_register_pack_uids()
 			_flush_sword_arts_callbacks()
 			return
-	if parent.get_node_or_null("SwordArtsPrefetchHttp") != null:
+	if parent.get_node_or_null("SwordArtsPrefetchHttp") != null or parent.get_node_or_null("SwordArtsPrefetchPoll") != null:
 		return
 	var base_url := "/"
 	if JavaScriptBridge.eval("typeof window !== 'undefined' && window.location ? true : false", true):
@@ -142,6 +142,27 @@ static func prefetch_sword_arts_pack(parent: Node) -> void:
 		if not base_url.ends_with("/"):
 			base_url += "/"
 	var pack_url := "%ssword_arts.pck?v=%s" % [base_url, STREAM_VERSION]
+	var has_bg_fetch := bool(JavaScriptBridge.eval("typeof window.__shuFetchBgPack === 'function'", true))
+	if has_bg_fetch:
+		JavaScriptBridge.eval("window.__shuBgPackState = { done: false, ok: false, error: '' };", true)
+		JavaScriptBridge.eval("window.__shuFetchBgPack(%s, %s)" % [JSON.stringify(pack_url), JSON.stringify(cached_path)], true)
+		var poll := Timer.new()
+		poll.name = "SwordArtsPrefetchPoll"
+		poll.wait_time = 0.2
+		poll.autostart = true
+		poll.timeout.connect(func() -> void:
+			var st_json := str(JavaScriptBridge.eval("JSON.stringify(window.__shuBgPackState || {})", true))
+			var parsed: Variant = JSON.parse_string(st_json)
+			if parsed is Dictionary and bool((parsed as Dictionary).get("done", false)):
+				poll.stop()
+				poll.queue_free()
+				if bool((parsed as Dictionary).get("ok", false)) and FileAccess.file_exists(cached_path):
+					if ProjectSettings.load_resource_pack(cached_path, false):
+						_register_pack_uids()
+						_flush_sword_arts_callbacks()
+		)
+		parent.add_child(poll)
+		return
 	var http := HTTPRequest.new()
 	http.name = "SwordArtsPrefetchHttp"
 	http.use_threads = false

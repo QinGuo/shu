@@ -106,6 +106,18 @@ static func _chapter_for_scene(scene_id: String) -> String:
 	return ""
 
 
+static func _pick_beat_variant(b: Dictionary, dict_key: String, candidates: Array) -> void:
+	if not (b.get(dict_key) is Dictionary):
+		return
+	var vmap: Dictionary = b.get(dict_key) as Dictionary
+	for cand: Variant in candidates:
+		var ck := str(cand)
+		if not ck.is_empty() and vmap.has(ck):
+			b["text"] = str(vmap[ck])
+			break
+	b.erase(dict_key)
+
+
 static func get_scene(scene_id: String, flags: Dictionary = {}) -> Dictionary:
 	var ch_id := _chapter_for_scene(scene_id)
 	if ch_id.is_empty():
@@ -118,39 +130,46 @@ static func get_scene(scene_id: String, flags: Dictionary = {}) -> Dictionary:
 	sc["scene_id"] = scene_id
 	var origin_id := origin_from_flags(flags)
 	var rs_ev: Dictionary = {}
+	var oath_key := ""
 	if not flags.is_empty():
 		var rs: RefCounted = RomanceStateCls.from_flags(flags)
 		if rs != null:
 			rs_ev = rs.call("evaluate") as Dictionary
+			oath_key = str(rs.get("prologue_oath"))
 	var p_target := str(rs_ev.get("promise_target", "none"))
 	var h_post: Dictionary = rs_ev.get("harm_state", {}) as Dictionary
 	var promise_key := p_target if p_target in ["L", "H", "C"] else "solo"
 	if promise_key in ["L", "H", "C"] and str(h_post.get(promise_key, "none")) == "patched":
 		promise_key += "_patched"
 	var holder_key := str(rs_ev.get("spare_key_holder", "Hongying"))
+	var stance_key := str(rs_ev.get("sword_heart_stance", ""))
+	var dh: Dictionary = rs_ev.get("dark_high", {}) as Dictionary
+	var dh_keys: Array[String] = []
+	for hero_c: String in ["L", "H", "C"]:
+		dh_keys.append(hero_c + ("_high" if bool(dh.get(hero_c, false)) else "_std"))
+	var p_letters: Array[String] = []
+	var p_axes_v: Variant = flags.get("_persona_axes", {})
+	if p_axes_v is Dictionary:
+		var p_axes := p_axes_v as Dictionary
+		for ax_k: Variant in p_axes.keys():
+			var ax_v: Variant = p_axes[ax_k]
+			if ax_v is Dictionary:
+				var ltr := str((ax_v as Dictionary).get("letter", ""))
+				if not ltr.is_empty() and ltr != "X":
+					p_letters.append(ltr)
 	var raw_beats: Array = sc.get("beats", []) as Array
 	var resolved_beats: Array = []
 	for raw_b: Variant in raw_beats:
 		if not (raw_b is Dictionary):
 			continue
 		var b: Dictionary = (raw_b as Dictionary).duplicate(true)
-		if b.get("origin_variants") is Dictionary:
-			var vars: Dictionary = b.get("origin_variants") as Dictionary
-			if vars.has(origin_id):
-				b["text"] = str(vars[origin_id])
-			b.erase("origin_variants")
-		if b.get("promise_variants") is Dictionary:
-			var pvars: Dictionary = b.get("promise_variants") as Dictionary
-			if pvars.has(promise_key):
-				b["text"] = str(pvars[promise_key])
-			elif pvars.has(p_target):
-				b["text"] = str(pvars[p_target])
-			b.erase("promise_variants")
-		if b.get("key_variants") is Dictionary:
-			var kvars: Dictionary = b.get("key_variants") as Dictionary
-			if kvars.has(holder_key):
-				b["text"] = str(kvars[holder_key])
-			b.erase("key_variants")
+		_pick_beat_variant(b, "origin_variants", [origin_id])
+		_pick_beat_variant(b, "stance_variants", [stance_key])
+		_pick_beat_variant(b, "oath_variants", [oath_key])
+		_pick_beat_variant(b, "dark_high_variants", dh_keys)
+		_pick_beat_variant(b, "promise_variants", [promise_key, p_target])
+		_pick_beat_variant(b, "key_variants", [holder_key])
+		_pick_beat_variant(b, "persona_variants", p_letters)
 		resolved_beats.append(b)
 	sc["beats"] = resolved_beats
 	return sc

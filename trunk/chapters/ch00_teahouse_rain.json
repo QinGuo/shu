@@ -145,6 +145,7 @@
       "chapter": "第零章 · 雨棚破围",
       "title": "茶棚窄隙 · 各凭本事破围",
       "backdrop": "res://assets/art/stroll_scenes/stroll_corridor.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_ch0_teahouse_rain.webp",
       "allow_skip": false,
       "beats": [
         {
