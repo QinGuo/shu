@@ -337,7 +337,7 @@
           <div class="title-row">
             <h1>《蜀道侠客行》感情线三稿 · 离线交互审阅与分支模拟器</h1>
             <span class="badge info">100% 离线单文件</span>
-            <span class="badge">对齐终稿 3c9da07</span>
+            <span class="badge">对齐定稿 e04bf3c · Baseline v1.0</span>
           </div>
           <p class="subtitle">覆盖第 0–9 章、18 场核心感情戏（L1–L6 / H1–H6 / C1–C6）、雪夜三约、三态伤害与跨章降级补救、排他承诺及 16 种蒙尘组合穷举</p>
         </div>
@@ -525,11 +525,18 @@
       show_force:      { label: "恃强（拳头硬才算规矩 · +10蒙尘）", shadow: 10, ch8_opera: "「早该听出你那夜说『拳头硬才算规矩』的冷话……是我没拦住」" }
     };
 
+    const STANCES = {
+      protect_folk:    { label: "护人心意（归茶暂托祝红缨，挡失控剑气护老船工）", ch8_entry: "护人立场进场：肩背硬架冷箭护匠队全数入门，多抢回一队未过桥伤兵" },
+      break_hypocrisy: { label: "破伪担当（归茶交沈听岚，斩帷幕迫名宿亮答话）", ch8_entry: "破伪立场进场：挑起假回执令冯六当场复述密令，诱发内应暴露" },
+      middle_way:      { label: "并济中道（归茶托林楚汐，青松木剑横地立互不统属规）", ch8_entry: "并济立场进场：先摘剑压雪作保，冯六暂缴弯刀；周师傅点名后由守军亲手还刀" }
+    };
+
     function defaultChoices() {
       return {
         origin: "tea",
         breakout: "block",
         prologue_oath: "protect_folk",
+        sword_heart_stance: "protect_folk",
         l2_choice: "B",
         l4_reply: "private",
         l5_choice: "B",
@@ -626,6 +633,10 @@
       const effectiveRoute = (darkUnlocked && (c.ch7_route === "iron" || c.ch7_route === "opera"))
         ? c.ch7_route
         : "righteous";
+      const swordHeartStance = (effectiveRoute === "righteous")
+        ? (STANCES[c.sword_heart_stance] ? c.sword_heart_stance : "protect_folk")
+        : "none";
+      const oathMatchesStance = (effectiveRoute === "righteous") && (c.prologue_oath === swordHeartStance);
 
       // Cross-chapter patch (only on righteous route!)
       const harmPost = { L: harmPre.L, H: harmPre.H, C: harmPre.C };
@@ -694,14 +705,15 @@
 
       let ch8Text = "";
       if (effectiveRoute === "righteous") {
+        const stancePrefix = `【${STANCES[swordHeartStance].ch8_entry}】 `;
         if (promiseTarget === "L") {
-          ch8Text = harmPost.L === "patched"
+          ch8Text = stancePrefix + (harmPost.L === "patched"
             ? "【L6 · 带疤恋人版】青松剑鞘慢半寸挡箭护冯六（崩出第二道凹痕）。「左边给你留着呢。」她碰他领口，特意按过他第二次登台挡箭落疤的右肩嘱咐少逞强。"
-            : "【L6 · 常规恋人版】青松剑鞘慢半寸挡箭护冯六（崩出第二道凹痕）。「左边给你留着呢。」她手指轻触他左袖冰痂，轻叹回去欠了两回左手茶。";
+            : "【L6 · 常规恋人版】青松剑鞘慢半寸挡箭护冯六（崩出第二道凹痕）。「左边给你留着呢。」她手指轻触他左袖冰痂，轻叹回去欠了两回左手茶。");
         } else if (harmPost.L === "unhealed") {
-          ch8Text = "【L6 · 未愈伤害版】仍以青松剑鞘慢半寸救下冯六（主线零门槛），收鞘后止步礼节颔首：「冯六带进去，各司其职，莫误军机。」";
+          ch8Text = stancePrefix + "【L6 · 未愈伤害版】仍以青松剑鞘慢半寸救下冯六（主线零门槛），收鞘后止步礼节颔首：「冯六带进去，各司其职，莫误军机。」";
         } else {
-          ch8Text = "【L6 · 生死师姐弟版】青松剑鞘慢半寸挡箭护冯六。「左边给你留着呢。」她利落把水囊干粮抛进他怀里，叮嘱留神背后湿石后转护伤兵。";
+          ch8Text = stancePrefix + "【L6 · 生死师姐弟版】青松剑鞘慢半寸挡箭护冯六。「左边给你留着呢。」她利落把水囊干粮抛进他怀里，叮嘱留神背后湿石后转护伤兵。";
         }
       } else if (effectiveRoute === "iron") {
         ch8Text = [
@@ -711,11 +723,18 @@
         ].join(" ｜ ");
       } else {
         ch8Text = [
-          "【黑乙 · 听岚《移人》】" + (darkHigh.L ? "高情谊版：攥青松木牌回忆茶寮手无寸铁挨刀不退，回放" + OATHS[c.prologue_oath].ch8_opera + "。" : "普通同伴版：收公文宣布不再为蜀山之人。") + " 均南下转移证人。",
+          "【黑乙 · 听岚《移人》】" + (darkHigh.L ? "高情谊版：太行山脚手握蜀山掌门正印，回忆茶寮手无寸铁挨刀不退，回放" + OATHS[c.prologue_oath].ch8_opera + "；飞鸽急调江南/川西分坛按林楚汐名册疏散，自护太行周边百姓。" : "普通同伴版：握紧蜀山掌门正印飞鸽急调各分坛按名册疏散，宣布不再为蜀山之人。") + " 均护太行百姓入谷避祸。",
           "【黑乙 · 红缨《烧车堵口》】" + (darkHigh.H ? "高情谊版：浇酒焚车追念银杏夜巷护孤。" : "普通同伴版：断轴堵门。") + " 均死守川陕粮道。",
           "【黑乙 · 楚汐《半页灰烬》】" + (darkHigh.C ? "高情谊版：雪泥拾半页退田契回忆虎口包扎。" : "普通同伴版：冷言明年谁算地契。") + " 均撑碧荷伞入雪。"
         ].join(" ｜ ");
       }
+
+      const unhealedOthersForMix = (effectiveRoute === "righteous" && promiseTarget !== "none")
+        ? ["L", "H", "C"].filter(k => k !== promiseTarget && harmPost[k] === "unhealed").map(k => ({ L: "沈听岚", H: "祝红缨", C: "林楚汐" }[k]))
+        : [];
+      const mixedHarmNote = unhealedOthersForMix.length
+        ? `（混合尾声：${unhealedOthersForMix.join("、")}因伤未愈保持十步外礼貌疏离，互不抵消）`
+        : "";
 
       // Ch9 Ending
       let ending = { title: "", kind: "solo", badge: "", body: "", others: "", blocked: "" };
@@ -746,7 +765,7 @@
           body: isPatched
             ? "青石阶新挂申冤铜钟。江砚秋先退三步问「师姐，这头一课怎么定规矩」，再不擅自代庖；沈听岚拨过双痕剑鞘，端起左手边热茶，约定第一课先教弟子把话问明白。"
             : "青石阶新挂申冤铜钟，沈听岚亲手把新刻青松木牌递给淋雨小童，回头笑问谁教第一课；两人并肩站定，他自觉往右挪半寸，左手边一直空着给他。",
-          others: "祝红缨重张九灯醉仙居与三十二家商栈；林楚汐孤山开办听雨琴剑义塾；萧止戈北关刻碑（无「原谅」），莫笑生青城雪卸面。",
+          others: "祝红缨重张九灯醉仙居与三十二家商栈；林楚汐孤山开办听雨琴剑义塾；萧止戈北关刻碑（无「原谅」），莫笑生青城雪卸面。" + mixedHarmNote,
           blocked: "互斥：祝红缨归宿、林楚汐归宿及两条黑化单卷。主线画卷《蜀山剑首》《无锋守北碑》《青城雪卸面》照常点亮。"
         };
       } else if (promiseTarget === "H") {
@@ -758,7 +777,7 @@
           body: isPatched
             ? "醉仙居九灯重亮。祝红缨把遗属名册库房备用钥匙继续扣在自己腰间「先看三年规矩」，只交前堂小铜匙给他盯三天；扫墓回来照样揪住他算错的三文钱丢过麦芽糖。"
             : "醉仙居九灯重亮。祝红缨将商栈备用钥匙抛给他盯铺三天，自己去给父亲扫墓；回来复账笑翻——雁门剑首坐镇三天，竟把一笔黄连算错了三文钱。",
-          others: "沈听岚代掌蜀山立敲钟新规；林楚汐孤山办义塾；萧止戈北关刻碑（每年只寄死者名单与工钱，无「原谅」）。",
+          others: "沈听岚代掌蜀山立敲钟新规；林楚汐孤山办义塾；萧止戈北关刻碑（每年只寄死者名单与工钱，无「原谅」）。" + mixedHarmNote,
           blocked: "互斥：沈听岚归宿、林楚汐归宿及两条黑化单卷。"
         };
       } else if (promiseTarget === "C") {
@@ -774,7 +793,7 @@
           kind: "romance",
           badge: isPatched ? "R7-B 补救相守" : "正线专属",
           body: (prelude ? prelude + " → " : "") + "听雨琴剑义塾教遗属后代工楷抄回本名；断桥微雨中，他拎着松子糖撑大伞，林楚汐解开缚带静静收起碧荷伞，站到他油纸伞檐下。",
-          others: "沈听岚掌蜀山立新规；祝红缨把锦官药栈开到钱塘畔，隔三差五登门蹭笋汤。",
+          others: "沈听岚掌蜀山立新规；祝红缨把锦官药栈开到钱塘畔，隔三差五登门蹭笋汤。" + mixedHarmNote,
           blocked: "互斥：沈听岚归宿、祝红缨归宿及两条黑化单卷。"
         };
       } else {
@@ -802,6 +821,8 @@
         relic: ORIGINS[c.origin].relic,
         originEgg: ORIGINS[c.origin].egg,
         oathLabel: OATHS[c.prologue_oath].label,
+        swordHeartStance,
+        oathMatchesStance,
         shadow,
         darkUnlocked,
         effectiveRoute,
@@ -875,17 +896,18 @@
       ["Ch5 临安", "临安（会楚汐、接十招、得副页）", "蜀山南下江南途中（寄出 L4 急信）", "仍在成都（绝不现身临安，靠马队送图与木闸）", "临安（初拔清澜、见老船工认杜承简、出《苍玄》夹页）", "江、林查实杜承简十年前杀赤卫、眼下断粮道，不知守门真凶"],
       ["Ch6 苍玄", "江南苍玄古坛", "江南苍玄古坛（合流并念出师父自陈）", "Ch6 托马队发信后自成都启程北上（护周师傅）", "江南苍玄古坛", "至此叶知闲守门 + 萧压案 + 莫笑生身世全部合龙"],
       ["Ch7 绝顶", "太行天衡绝顶", "太行天衡绝顶", "Ch7 初抵达天衡山脚与林楚汐首次会面", "太行天衡绝顶", "五人及周师傅汇合；顾云舟军报揭破杜承简通敌放水门"],
-      ["Ch8 雁门", "西水门外墙水下拔三楔", "正线左翼护冯六伤兵；黑甲断鞘退蜀；黑乙南移证人", "正线冲西翼旧粮道；黑甲离阵拆铺；黑乙烧车守道", "正线城头辨空转滑轮；黑甲荒村藏书；黑乙雪泥拾残契", "四人站位互不重叠；萧重剑顶闸链、莫红丝缚杜手腕"]
+      ["Ch8 雁门", "西水门外墙水下拔三楔", "正线左翼护冯六伤兵；黑甲握正印断鞘退蜀；黑乙太行山脚以正印飞调各省弟子按名册疏散", "正线冲西翼旧粮道；黑甲离阵拆铺；黑乙烧车守道", "正线城头辨空转滑轮；黑甲荒村藏书；黑乙雪泥拾残契", "四人站位互不重叠；萧重剑顶闸链、莫红丝缚杜手腕"]
     ];
 
     const PROPS_ROWS = [
       ["归茶旧剑", "叶、萧合买（剑尖曾嵌断碑）→ Ch1 叶暂授江 → Ch6 咬合苍玄剑槽 → Ch7 缺口扣住天衡阵锁", "Ch9 正线：江砚秋亲手放回蜀山灶房门边，以一文钱约师兄弟春茶"],
       ["青松剑鞘（两道凹痕）", "Ch0 沈听岚挡第二刀留第一道凹痕 → Ch8 正线救冯六停半寸留第二道凹痕", "Ch9 正线：周师傅修鞘欲磨平，沈亲口留存；黑甲线：硬接江一剑齐腰断成两截（只回忆第一道凹痕）"],
       ["青松木牌", "Ch0 沈听岚赠江砚秋入山（Ch0 婉拒早结则退回旧牌）", "Ch9 正线：旧牌归江砚秋自存；《霜剑同心》中由沈听岚将新刻青松木牌传给下一名淋雨少年"],
+      ["蜀山掌门副印 / 正印", "Ch3 借钥匙查旧案 → Ch5–6 听岚携副印南下古坛作保 → Ch7 叶知闲念完自陈交出正印予听岚", "正线：Ch9 听岚接掌蜀山铸大铜钟；黑甲：正印握紧收袖退守蜀山；黑乙：以正印飞鸽急调各分坛按名册疏散"],
       ["商栈备用铜钥匙", "Ch4 祝红缨所持 → 封埠线收回（Hongying）；放行且 affection[H]>=1 交江（Yanqiu）", "Ch9 正线：常规归宿交他看铺，patched 变体留祝处三年后再议；黑甲线：Hongying 掷铜钥匙入血泥，Yanqiu 则枪断红发带称早换锁"],
-      ["赤卫玄铁令", "Ch4 祝红缨托江寻认领之人 → Ch5 林摸凹点印证船篓 → Ch7 祝亲手钉石柱作证", "随正线旧案重审归档入卷"],
+      ["赤卫玄铁令", "Ch4 祝红缨托江寻认领之人 → Ch5 林摸凹点印证船篓 → Ch6 空车/绝顶前归还祝红缨（零恋爱照常）→ Ch7 祝亲手钉石柱作证", "随正线旧案重审归档入卷"],
       ["半张水闸图 & 木闸模型", "Ch0 冯六偷走半张 → 成都仿锁入杜手；Ch6 捎木闸助江悟背面退楔 → Ch8 拔楔后从杜行囊取回原图", "Ch8 战后江双手奉还周师傅，背面幼女画的歪鸭子未洇"],
-      ["天衡暗账两半", "莫笑生拆两半：Ch4 末甩叶知闲（听岚拿到），Ch5 抛林楚汐 → Ch6 合证", "Ch7 作破伪物证；ledger 补救线由江抢先割下住址栏、莫投入火盆，其余路径由莫自割焚毁（同一物件只处理一次）"],
+      ["天衡暗账两半 ＆ 莫笑生自查《遗属名册》", "莫笑生把暗账分甩叶（Ch4末）与林（Ch5火场，抛前将含活人门牌的《遗属名册》抽回袖中）→ Ch6 合证", "Ch7 绝顶：ledger 补救线由江抢先割下《遗属名册》住址栏、莫投入火盆，其余正线由莫自割焚毁（同一物件只处理一次）"],
       ["青石随身旧物", "Ch0 随 4 出身择一携带（粗瓷盏 / 缠手护腕 / 残墨册 / 麻绳轻履）", "Ch7【承诺场】唯一排他交托一人；独行与两条暗线始终留于己身"]
     ];
 
@@ -950,6 +972,23 @@
           input: Object.assign(defaultChoices(), { prologue_oath:"show_force", h2_choice:"A", h4_choice:"release", h5_reply:"private", c4_choice:"post", c5_choice:"swallow", ch7_route:"iron" }),
           check: r => r.shadow === 65 && r.effectiveRoute === "iron" && r.darkHigh.H === true && r.spareKeyHolder === "Yanqiu" && r.ch8Text.includes("红发带"),
           summary: r => `shadow=${r.shadow}, darkHigh.H=${r.darkHigh.H}, key=${r.spareKeyHolder}→红发带`
+        },
+        {
+          id: "T11", name: "e04bf3c 校验：Ch0 初心与 Ch7 绝顶立场独立分立",
+          input: Object.assign(defaultChoices(), { prologue_oath:"protect_folk", sword_heart_stance:"break_hypocrisy", ch7_route:"righteous" }),
+          check: r => r.choices.prologue_oath === "protect_folk" && r.swordHeartStance === "break_hypocrisy" && r.oathMatchesStance === false && r.ch8Text.includes("破伪立场进场"),
+          summary: r => `oath=${r.choices.prologue_oath}, stance=${r.swordHeartStance}, match=${r.oathMatchesStance}`
+        },
+        {
+          id: "T12", name: "e04bf3c 校验：黑乙《移人》持正印 + 多人受损混合尾声",
+          input: Object.assign(defaultChoices(), { prologue_oath:"show_force", h4_choice:"seal", c4_choice:"post", c5_choice:"share", ch7_route:"opera" }),
+          check: r => {
+            const operaOk = r.ch8Text.includes("蜀山掌门正印") && !r.ch8Text.includes("青松木牌");
+            const mix = evaluateStoryState(Object.assign(defaultChoices(), { h2_choice:"A", h4_choice:"seal", h5_reply:"private", patch_h:true, c4_choice:"post", ch7_route:"righteous", promise_target:"H" }));
+            const mixOk = mix.promiseTarget === "H" && mix.harmPost.C === "unhealed" && mix.ending.others.includes("林楚汐因伤未愈保持十步外礼貌疏离");
+            return operaOk && mixOk;
+          },
+          summary: r => "黑乙《移人》正印飞鸽 + 混合受损各自结算=PASS"
         }
       ];
 
@@ -959,8 +998,8 @@
       });
     }
 
-    global.ShuRomanceEngine = {
-      ORIGINS, BREAKOUTS, TALENT_MAP, OATHS, PRESETS, SCENES_DATA, TIMELINE_ROWS, PROPS_ROWS,
+      global.ShuRomanceEngine = {
+      ORIGINS, BREAKOUTS, TALENT_MAP, OATHS, STANCES, PRESETS, SCENES_DATA, TIMELINE_ROWS, PROPS_ROWS,
       defaultChoices, evaluateStoryState, runRegressionTests
     };
   })(typeof window !== "undefined" ? window : globalThis);
@@ -1149,6 +1188,11 @@
             { value: "iron", label: "岔路甲·夺令称尊", disabled: !canDark },
             { value: "opera", label: "岔路乙·接面焚戏", disabled: !canDark }
           ], res.effectiveRoute)}
+          ${isRighteous ? pillGroup("sword_heart_stance", "Ch7 正线破局立场（锁定带入 Ch8 进场）", [
+            { value: "protect_folk", label: "护人心意" },
+            { value: "break_hypocrisy", label: "破伪担当" },
+            { value: "middle_way", label: "并济中道" }
+          ], res.swordHeartStance) : ""}
           ${patchHtml}
           ${promiseHtml}
         </div>
@@ -1236,6 +1280,7 @@
 
       document.getElementById("stateTagsRow").innerHTML = [
         `<span class="badge"><code>prologue_oath = ${res.choices.prologue_oath}</code></span>`,
+        `<span class="badge"><code>sword_heart_stance = ${res.swordHeartStance}</code></span>`,
         `<span class="badge"><code>shadow_heart = ${res.shadow}</code></span>`,
         `<span class="badge"><code>dark_route = ${res.effectiveRoute}</code></span>`,
         `<span class="badge"><code>promise_target = ${res.promiseTarget}</code></span>`,
@@ -1515,6 +1560,7 @@
         ``,
         `- **出身与命格**：${E.ORIGINS[res.choices.origin].label}（旧物：${res.relic}） × ${res.talent}`,
         `- **茶寮初心**：\`${res.choices.prologue_oath}\`（${res.oathLabel}）`,
+        `- **Ch7 绝顶立场**：\`${res.swordHeartStance}\`（与初心一致：${res.oathMatchesStance ? "是" : "否"}）`,
         `- **蒙尘与路线**：\`shadow_heart = ${res.shadow}\` ｜ \`dark_route = ${res.effectiveRoute}\` ｜ \`promise_target = ${res.promiseTarget}\``,
         ``,
         `## 女主状态`,

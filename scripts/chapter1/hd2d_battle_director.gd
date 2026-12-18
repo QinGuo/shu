@@ -856,12 +856,15 @@ func handle_key_input(event: InputEvent) -> void:
 	var ke := event as InputEventKey
 	if ke.ctrl_pressed or ke.alt_pressed or ke.meta_pressed:
 		return
+	var vp := _stage.get_viewport() if is_instance_valid(_stage) and _stage.is_inside_tree() else null
 	if ke.pressed and not ke.echo and ke.keycode in [KEY_HOME, KEY_BACKSPACE, KEY_BACKSLASH]:
+		if vp != null and vp.is_inside_tree():
+			vp.set_input_as_handled()
 		reset_camera_view()
-		_stage.get_viewport().set_input_as_handled()
 		return
 	if ke.keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_PAGEUP, KEY_PAGEDOWN]:
-		_stage.get_viewport().set_input_as_handled()
+		if vp != null and vp.is_inside_tree():
+			vp.set_input_as_handled()
 
 
 func handle_gui_input(event: InputEvent) -> bool:

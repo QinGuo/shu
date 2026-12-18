@@ -30,7 +30,7 @@ def main() -> None:
     existing_font.close()
 
     extra_chars: set[int] = set(range(32, 127))
-    for folder in ["scripts/chapter1", "addons/cultivation_mode", "assets/data"]:
+    for folder in ["scripts/chapter1", "addons/cultivation_mode", "assets/data", "trunk"]:
         for p in (ROOT / folder).rglob("*"):
             if p.suffix not in (".gd", ".json"):
                 continue

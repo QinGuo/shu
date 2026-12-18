@@ -31,6 +31,7 @@ func _initialize() -> void:
 	_test_session_and_shu1_backward_compat()
 	await _test_ch7_promise_camp_eve_and_ending_gallery()
 	await _test_ch0_to_ch7_theatre_end_to_end()
+	_test_e04bf3c_alignment_and_stance_separation()
 	_check(_checks >= 135, "All assertion checks actually executed (count=%d)" % _checks)
 	print("Romance unit tests finished: %d check(s), %d failure(s)." % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)
@@ -699,3 +700,92 @@ func _test_ch0_to_ch7_theatre_end_to_end() -> void:
 	s2_copy.configure(pack)
 	_check(bool((s2_copy.restore(s2.snapshot()) as Dictionary).get("ok", false)),
 		"Path2 full session snapshot restores cleanly with zero non-bool flags")
+
+
+func _test_e04bf3c_alignment_and_stance_separation() -> void:
+	# 1. prologue_oath (Ch0) and sword_heart_stance (Ch7) stay independent across flags & SHU1 round-trip
+	var loader: Variant = PackLoaderCls.new()
+	var loaded: Dictionary = loader.load_pack("res://games/shu_chapter1/game.json")
+	var pack: Dictionary = loaded.get("pack", {}) as Dictionary
+	var rs_sep: Variant = RomanceCls.new({
+		"prologue_oath": "protect_folk",
+		"sword_heart_stance": "break_hypocrisy",
+		"ch7_route": "righteous",
+	})
+	var ev_sep: Dictionary = rs_sep.evaluate()
+	_check(
+		str(ev_sep.get("sword_heart_stance", "")) == "break_hypocrisy"
+		and not bool(ev_sep.get("oath_matches_stance", true)),
+		"e04bf3c: RomanceState keeps Ch0 oath and Ch7 sword_heart_stance separate"
+	)
+
+	var sep_flags := {}
+	rs_sep.write_to_flags(sep_flags, true)
+	var rs_from: Variant = RomanceCls.from_flags(sep_flags)
+	_check(
+		str(rs_from.get("prologue_oath")) == "protect_folk"
+		and str(rs_from.get("sword_heart_stance")) == "break_hypocrisy",
+		"e04bf3c: from_flags restores protect_folk oath alongside break_hypocrisy Ch7 stance"
+	)
+
+	var sess: Variant = Chapter1SessionCls.new()
+	sess.configure(pack)
+	var sess_flags: Dictionary = sess.state.get("flags", {}) as Dictionary
+	rs_sep.write_to_flags(sess_flags, true)
+	var code: String = SaveOverlayCls.encode_save_code(sess.snapshot())
+	var dec: Dictionary = SaveOverlayCls.decode_save_code(code, pack)
+	_check(bool(dec.get("ok", false)), "e04bf3c: SHU1 encode/decode succeeds with stance flags")
+	var sess2: Variant = Chapter1SessionCls.new()
+	sess2.configure(pack)
+	sess2.restore(dec.get("snapshot", {}) as Dictionary)
+	var rs2: Variant = sess2.get_romance_state()
+	_check(
+		str(rs2.get("prologue_oath")) == "protect_folk"
+		and str(rs2.get("sword_heart_stance")) == "break_hypocrisy",
+		"e04bf3c: SHU1 snapshot preserves Ch0 oath and Ch7 stance separately"
+	)
+
+	# 2. story_tianheng_summit_pre choice writes jianxin_choice_* without overwriting rm_oath_*
+	var st_dir: Dictionary = {"stats": {}, "flags": {"rm_active": true, "rm_oath_force": false}}
+	JourneyDirCls.apply_story_choice("story_tianheng_summit_pre", 1, st_dir) # break_hypocrisy
+	var d_flags: Dictionary = st_dir.get("flags", {}) as Dictionary
+	var rs_dir: Variant = RomanceCls.from_flags(d_flags)
+	_check(
+		bool(d_flags.get("jianxin_choice_blade", false))
+		and not bool(d_flags.get("rm_oath_hypocrisy", false))
+		and str(rs_dir.get("prologue_oath")) == "protect_folk"
+		and str(rs_dir.get("sword_heart_stance")) == "break_hypocrisy",
+		"e04bf3c: Ch7 story_tianheng_summit_pre stance does not mutate Ch0 rm_oath_*"
+	)
+
+	# 3. Dark route B (opera) Tinglan 《移人》 uses 蜀山掌门正印 and not 青松木牌
+	var ev_op := _eval({
+		"prologue_oath": "show_force",
+		"h4_choice": "seal",
+		"c4_choice": "post",
+		"c5_choice": "share",
+		"ch7_route": "opera",
+	})
+	var ch8_op := str(ev_op.get("ch8_text", ""))
+	_check(
+		"掌门正印" in ch8_op and not ("青松木牌" in ch8_op),
+		"e04bf3c: Dark route opera 《移人》 uses Shushan master seal rather than pine token"
+	)
+
+	# 4. Mixed unhealed/patched epilogue preserves unhealed other heroine distance note
+	var ev_mix := _eval({
+		"h2_choice": "A",
+		"h4_choice": "seal",
+		"h5_reply": "private",
+		"patch_h": true,
+		"c4_choice": "post",
+		"ch7_route": "righteous",
+		"promise_target": "H",
+	})
+	var mix_others := str((ev_mix.get("ending", {}) as Dictionary).get("others", ""))
+	_check(
+		str(ev_mix.get("promise_target", "")) == "H"
+		and str((ev_mix.get("harm_post", {}) as Dictionary).get("C", "")) == "unhealed"
+		and "林楚汐因伤未愈保持十步外敬礼距离" in mix_others,
+		"e04bf3c: Mixed harm ending preserves unhealed distance note for non-promised heroine"
+	)

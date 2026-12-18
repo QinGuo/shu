@@ -1021,14 +1021,14 @@ func _build() -> void:
 	gv.add_child(_guide_lbl)
 	add_child(_guide_panel)
 
-	# Top-mid turn transition banner
+	# Top-mid turn transition banner (placed cleanly below TurnOrderBar)
 	_turn_banner = PanelContainer.new()
 	_turn_banner.name = "TurnBanner"
 	_turn_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_turn_banner.visible = false
 	_turn_banner.anchor_left = 0.5
 	_turn_banner.anchor_right = 0.5
-	_turn_banner.offset_top = 86
+	_turn_banner.offset_top = 108
 	_turn_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_turn_banner.add_theme_stylebox_override("panel", _mist_style(Color(0.97, 0.95, 0.91, 0.88), BRD_OCHRE, 10, 1, 12.0, 12.0, 6.0, 6.0))
 	_turn_banner_lbl = _label("", 15, INK_JADE)
@@ -1045,7 +1045,7 @@ func _build() -> void:
 	_puzzle_banner.anchor_right = 0.5
 	_puzzle_banner.offset_left = -310
 	_puzzle_banner.offset_right = 310
-	_puzzle_banner.offset_top = 86
+	_puzzle_banner.offset_top = 108
 	_puzzle_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_puzzle_banner.add_theme_stylebox_override("panel", _mist_style(Color(0.99, 0.95, 0.86, 0.86), BRD_OCHRE, 10, 1, 10.0, 10.0, 5.0, 5.0))
 	_puzzle_banner_lbl = _label("", 12, INK_OCHRE)
@@ -1063,7 +1063,7 @@ func _build() -> void:
 	_coach_banner.anchor_right = 0.5
 	_coach_banner.offset_left = -310
 	_coach_banner.offset_right = 310
-	_coach_banner.offset_top = 114
+	_coach_banner.offset_top = 148
 	_coach_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_coach_banner.add_theme_stylebox_override("panel", _mist_style(Color(0.98, 0.96, 0.89, 0.90), BRD_JADE, 10, 1, 12.0, 10.0, 5.0, 5.0))
 	var coach_row := HBoxContainer.new()
@@ -3214,7 +3214,9 @@ func _skill_slot(sk: Dictionary, player_turn: bool) -> Button:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and _guide_visible and event is InputEventKey and event.pressed and not event.echo:
+	if is_inside_tree() and visible and _guide_visible and event is InputEventKey and event.pressed and not event.echo:
 		if (event as InputEventKey).keycode == KEY_ESCAPE:
+			var vp := get_viewport()
+			if vp != null and vp.is_inside_tree():
+				vp.set_input_as_handled()
 			toggle_tactical_guide()
-			get_viewport().set_input_as_handled()

@@ -13,6 +13,8 @@ const WentianBossRules := preload("res://scripts/chapter1/wentian_boss_rules.gd"
 const Chapter1BuildSystem := preload("res://scripts/chapter1/chapter1_build_system.gd")
 const Chapter1SliceDirector := preload("res://scripts/chapter1/chapter1_slice_director.gd")
 const ShuRomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
+const ShuPersonaStateCls := preload("res://scripts/chapter1/shu_persona_state.gd")
+const ShuChronicleLedgerCls := preload("res://scripts/chapter1/shu_chronicle_ledger.gd")
 const COURTYARD_HUMAN_PASS := "courtyard_human_pass"
 const COURTYARD_HUMAN_CLOSE := "courtyard_human_close"
 const WENTIAN_BOSS_START := "begin_wentian_boss_trial"
@@ -31,6 +33,59 @@ var courtyard_human_board: WoodenFormation
 var _courtyard_human_active := false
 var wentian_boss_board: WoodenFormation
 var _wentian_boss_active := false
+var persona_state: RefCounted = ShuPersonaStateCls.new()
+var chronicle_ledger: RefCounted = ShuChronicleLedgerCls.new()
+
+
+func start_new() -> Dictionary:
+	var res := super.start_new()
+	if bool(res.get("ok", false)):
+		reset_narrative_ledgers()
+	return res
+
+
+func reset_narrative_ledgers() -> void:
+	persona_state = ShuPersonaStateCls.new()
+	chronicle_ledger = ShuChronicleLedgerCls.new()
+
+
+func export_narrative_bundle() -> Dictionary:
+	var p_dict: Dictionary = persona_state.call("to_dict") as Dictionary if persona_state != null else {}
+	var c_dict: Dictionary = chronicle_ledger.call("to_dict") as Dictionary if chronicle_ledger != null else {}
+	return {
+		"persona": p_dict,
+		"chronicle": c_dict,
+	}
+
+
+func import_narrative_bundle(bundle: Dictionary) -> void:
+	if bundle.get("persona") is Dictionary:
+		persona_state = ShuPersonaStateCls.from_dict(bundle["persona"] as Dictionary)
+	else:
+		persona_state = ShuPersonaStateCls.new()
+	if bundle.get("chronicle") is Dictionary:
+		chronicle_ledger = ShuChronicleLedgerCls.from_dict(bundle["chronicle"] as Dictionary)
+	else:
+		chronicle_ledger = ShuChronicleLedgerCls.new()
+
+
+func save_narrative_sidecar(base_dir := "user://shu_narrative") -> void:
+	var rid := str(state.get("run_id", ""))
+	if rid.is_empty():
+		return
+	if persona_state != null:
+		ShuPersonaStateCls.save_for_run(rid, persona_state, base_dir)
+	if chronicle_ledger != null:
+		ShuChronicleLedgerCls.save_for_run(rid, chronicle_ledger, base_dir)
+
+
+func load_narrative_sidecar(base_dir := "user://shu_narrative") -> void:
+	var rid := str(state.get("run_id", ""))
+	if rid.is_empty():
+		reset_narrative_ledgers()
+		return
+	persona_state = ShuPersonaStateCls.load_for_run(rid, base_dir)
+	chronicle_ledger = ShuChronicleLedgerCls.load_for_run(rid, base_dir)
 
 
 func ferry_window_open() -> bool:
@@ -121,13 +176,16 @@ func restore(candidate: Dictionary) -> Dictionary:
 			var fl: Dictionary = migrated["flags"] as Dictionary
 			if fl.has("sword_heart_stance"):
 				var leg_stance := str(fl.get("sword_heart_stance", ""))
+				var is_legacy_save := not bool(fl.get("rm_active", false))
 				if leg_stance == "break_hypocrisy":
 					fl["jianxin_choice_blade"] = true
-					fl["rm_oath_hypocrisy"] = true
+					if is_legacy_save:
+						fl["rm_oath_hypocrisy"] = true
 				elif leg_stance == "middle_way":
 					fl["jianxin_choice_balance"] = true
-					fl["rm_oath_middle"] = true
-				elif leg_stance == "show_force":
+					if is_legacy_save:
+						fl["rm_oath_middle"] = true
+				elif leg_stance == "show_force" and is_legacy_save:
 					fl["rm_oath_force"] = true
 				elif leg_stance == "protect_folk":
 					fl["jianxin_choice_shield"] = true
@@ -142,8 +200,14 @@ func restore(candidate: Dictionary) -> Dictionary:
 			for fk: Variant in init_f.keys():
 				if not fl.has(fk):
 					fl[fk] = bool(init_f[fk])
-		return super.restore(migrated)
-	return super.restore(candidate)
+		var res_mig := super.restore(migrated)
+		if bool(res_mig.get("ok", false)):
+			load_narrative_sidecar()
+		return res_mig
+	var res_raw := super.restore(candidate)
+	if bool(res_raw.get("ok", false)):
+		load_narrative_sidecar()
+	return res_raw
 
 
 func is_slice_mode() -> bool:

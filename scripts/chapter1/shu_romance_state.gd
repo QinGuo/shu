@@ -81,6 +81,14 @@ const OATHS := {
 	},
 }
 
+const STANCES := ["protect_folk", "break_hypocrisy", "middle_way"]
+
+const STANCE_LABELS := {
+	"protect_folk": "护人心意",
+	"break_hypocrisy": "破伪担当",
+	"middle_way": "并济中道",
+}
+
 const HEROINE_NAMES := {
 	"L": "沈听岚",
 	"H": "祝红缨",
@@ -129,6 +137,7 @@ const ALL_ROMANCE_FLAG_KEYS: Array[String] = [
 var origin: String = "tea"
 var breakout: String = "block"
 var prologue_oath: String = "protect_folk"
+var sword_heart_stance: String = ""
 var l2_choice: String = "B"
 var l4_reply: String = "private"
 var l5_choice: String = "B"
@@ -166,6 +175,7 @@ var ch7_cut_by_yanqiu: bool = false
 var eligible: Dictionary = {"L": false, "H": false, "C": false}
 var promise_target: String = "none"
 var dark_high: Dictionary = {"L": false, "H": false, "C": false}
+var oath_matches_stance: bool = false
 
 
 func _init(initial_choices: Dictionary = {}) -> void:
@@ -182,6 +192,8 @@ func apply_choices(patch: Dictionary) -> void:
 		breakout = _sanitize_breakout(str(patch.get("breakout", "block")))
 	if patch.has("prologue_oath"):
 		prologue_oath = _sanitize_oath(str(patch.get("prologue_oath", "protect_folk")))
+	if patch.has("sword_heart_stance"):
+		sword_heart_stance = _sanitize_stance(str(patch.get("sword_heart_stance", "")))
 	if patch.has("l2_choice"):
 		l2_choice = "A" if str(patch.get("l2_choice", "B")) == "A" else "B"
 	if patch.has("l4_reply"):
@@ -230,6 +242,7 @@ func evaluate() -> Dictionary:
 	var c_origin := _sanitize_origin(origin)
 	var c_breakout := _sanitize_breakout(breakout)
 	var c_oath := _sanitize_oath(prologue_oath)
+	var c_stance := _sanitize_stance(sword_heart_stance)
 	var c_route := _sanitize_ch7_route(ch7_route)
 	var c_promise := _sanitize_promise(promise_choice)
 
@@ -300,6 +313,8 @@ func evaluate() -> Dictionary:
 	var d_unlocked := sh >= 60
 	var eff_route := c_route if (d_unlocked and (c_route == "iron" or c_route == "opera")) else "righteous"
 	var d_route := eff_route if eff_route != "righteous" else "none"
+	var eff_stance := c_stance if eff_route == "righteous" else ""
+	var oath_match := (not eff_stance.is_empty()) and (c_oath == eff_stance)
 
 	# Ch7 righteous-only patches
 	var h_post := h_pre.duplicate()
@@ -356,6 +371,7 @@ func evaluate() -> Dictionary:
 	eligible = elig
 	promise_target = p_target
 	dark_high = d_high
+	oath_matches_stance = oath_match
 
 	var l5_lines: Array[String] = []
 	if str(h_pre["H"]) == "unhealed":
@@ -434,10 +450,10 @@ func evaluate() -> Dictionary:
 	else:
 		var opera_parts: Array[String] = [
 			"【黑二 · 听岚《移人》】" + (
-				"高情义版：攥青松木牌回忆茶坊手无寸铁挨刀不退，回放" + str((OATHS[c_oath] as Dictionary).get("ch8_opera", "")) + "。"
+				"高情义版：太行山脚手握蜀山掌门正印，回忆茶坊手无寸铁挨刀不退，回放" + str((OATHS[c_oath] as Dictionary).get("ch8_opera", "")) + "；传信急调江南/川西分坛按林楚汐名册疏散，自护太行周边百姓。"
 				if bool(d_high["L"])
-				else "普通同伴版：收公文宣布不再为蜀山之人。"
-			) + " 均南下转移证人。",
+				else "普通同伴版：握紧蜀山掌门正印传信急调各分坛按名册疏散，宣布不再为蜀山之人。"
+			) + " 均护太行百姓入谷避难。",
 			"【黑二 · 红缨《烧车堵口》】" + (
 				"高情义版：洒酒烧车追念银杏夜巷护孤。"
 				if bool(d_high["H"])
@@ -464,6 +480,8 @@ func evaluate() -> Dictionary:
 		"relic": str(origin_info.get("relic", "旧粗瓷茶盏")),
 		"origin_egg": str(origin_info.get("egg", "")),
 		"oath_label": str(oath_info.get("label", "")),
+		"sword_heart_stance": eff_stance,
+		"oath_matches_stance": oath_match,
 		"shadow_heart": sh,
 		"shadow": sh,
 		"dark_unlocked": d_unlocked,
@@ -549,6 +567,7 @@ func _evaluate_ending(
 		}
 	if p_target == "L":
 		var is_patched := str(h_post["L"]) == "patched"
+		var mix_l := _mixed_unhealed_note("L", h_post)
 		return {
 			"id": "ending_tinglan_bond",
 			"title": "《霜剑同心 · 带疤相守》" if is_patched else "《霜剑同心 · 专属归宿》",
@@ -560,7 +579,7 @@ func _evaluate_ending(
 				if is_patched
 				else "青石阶新挂申冤铜钟，沈听岚亲手把新刻青松木牌递给淋雨小童，回头笑问谁教第一课；两人并肩站定，他自觉往右移半寸，左手边一直空着给她。"
 			),
-			"others": "祝红缨重张九灯醉仙居与三十二家商栈；林楚汐孤山开办听雨琴剑义塾；萧止戈北关刻碑（不言宽容），莫笑生青城雪卸面。",
+			"others": "祝红缨重张九灯醉仙居与三十二家商栈；林楚汐孤山开办听雨琴剑义塾；萧止戈北关刻碑（不言宽容），莫笑生青城雪卸面。" + mix_l,
 			"blocked": "不并立：祝红缨归宿、林楚汐归宿及两条暗线单卷。主线画卷《蜀山剑首》《无锋守北碑》《青城雪卸面》照常点亮。",
 			"blocked_ids": [
 				"ending_hongying_blade",
@@ -573,6 +592,7 @@ func _evaluate_ending(
 		}
 	if p_target == "H":
 		var is_patched_h := str(h_post["H"]) == "patched"
+		var mix_h := _mixed_unhealed_note("H", h_post)
 		return {
 			"id": "ending_hongying_blade",
 			"title": "《赤卫归乡 · 带疤相守》" if is_patched_h else "《赤卫归乡 · 专属归宿》",
@@ -584,7 +604,7 @@ func _evaluate_ending(
 				if is_patched_h
 				else "醉仙居九灯重亮。祝红缨将商栈备用铜匙抛给他盯铺三天，自己去给父亲扫墓；回来复账笑开——雁门剑首坐镇三天，竟把一笔药钱算错了三文。"
 			),
-			"others": "沈听岚代掌蜀山立敲钟新规；林楚汐孤山办义塾；萧止戈北关刻碑（每年只寄亡者名单与工钱，不言宽容）。",
+			"others": "沈听岚代掌蜀山立敲钟新规；林楚汐孤山办义塾；萧止戈北关刻碑（每年只寄亡者名单与工钱，不言宽容）。" + mix_h,
 			"blocked": "不并立：沈听岚归宿、林楚汐归宿及两条暗线单卷。",
 			"blocked_ids": [
 				"ending_tinglan_bond",
@@ -597,6 +617,7 @@ func _evaluate_ending(
 		}
 	if p_target == "C":
 		var is_patched_c := str(h_post["C"]) == "patched"
+		var mix_c := _mixed_unhealed_note("C", h_post)
 		var prelude := ""
 		if is_patched_c and c_cause == "ledger":
 			prelude = "【贴址带疤前奏】上断桥前先共赴城西柳巷，替独臂陈裁缝修好木门框，再去竹篱井为孤独阿婆烧完三支香，此后每年清明同走这一趟。"
@@ -609,7 +630,7 @@ func _evaluate_ending(
 			"kind": "romance",
 			"badge": "R7-B 补救相守" if is_patched_c else "正线专属",
 			"body": (prelude + " -> " if not prelude.is_empty() else "") + "听雨琴剑义塾教遗属后代正书抄回本名；断桥微雨中，他拎着松子糖撑大伞，林楚汐解开束带静静收起碧荷伞，站到他油纸伞檐下。",
-			"others": "沈听岚掌蜀山立新规；祝红缨把锦官药栈开到钱塘畔，隔三差五登门喝热汤。",
+			"others": "沈听岚掌蜀山立新规；祝红缨把锦官药栈开到钱塘畔，隔三差五登门喝热汤。" + mix_c,
 			"blocked": "不并立：沈听岚归宿、祝红缨归宿及两条暗线单卷。",
 			"blocked_ids": [
 				"ending_tinglan_bond",
@@ -677,6 +698,7 @@ func get_choices_dict() -> Dictionary:
 		"origin": origin,
 		"breakout": breakout,
 		"prologue_oath": prologue_oath,
+		"sword_heart_stance": sword_heart_stance,
 		"l2_choice": l2_choice,
 		"l4_reply": l4_reply,
 		"l5_choice": l5_choice,
@@ -702,6 +724,8 @@ func to_dict() -> Dictionary:
 	var ev := evaluate()
 	var d := get_choices_dict()
 	d["schema_version"] = SCHEMA_VERSION
+	d["sword_heart_stance"] = str(ev["sword_heart_stance"])
+	d["oath_matches_stance"] = bool(ev["oath_matches_stance"])
 	d["shadow_heart"] = int(ev["shadow_heart"])
 	d["dark_route"] = str(ev["dark_route"])
 	d["effective_route"] = str(ev["effective_route"])
@@ -788,6 +812,11 @@ func write_to_flags(flags: Dictionary, mark_active: bool = true) -> Dictionary:
 		flags["rm_promise_h"] = true
 	elif promise_target == "C":
 		flags["rm_promise_c"] = true
+	var c_stance := _sanitize_stance(sword_heart_stance)
+	if not c_stance.is_empty():
+		flags["jianxin_choice_shield"] = (c_stance == "protect_folk")
+		flags["jianxin_choice_blade"] = (c_stance == "break_hypocrisy")
+		flags["jianxin_choice_balance"] = (c_stance == "middle_way")
 	return flags
 
 
@@ -833,23 +862,45 @@ static func from_flags(flags: Dictionary) -> RefCounted:
 		st.origin = str(inferred["origin"])
 		st.breakout = str(inferred["breakout"])
 
-	# Prologue oath (direct rm flags or infer from legacy jianxin/sword_heart_stance)
+	# Prologue oath (strictly separated from Ch7 sword_heart_stance when rm_active or rm_oath_* is present)
+	var has_rm_oath := (
+		bool(flags.get("rm_oath_force", false))
+		or bool(flags.get("rm_oath_hypocrisy", false))
+		or bool(flags.get("rm_oath_middle", false))
+	)
 	if bool(flags.get("rm_oath_force", false)):
 		st.prologue_oath = "show_force"
 	elif bool(flags.get("rm_oath_hypocrisy", false)):
 		st.prologue_oath = "break_hypocrisy"
 	elif bool(flags.get("rm_oath_middle", false)):
 		st.prologue_oath = "middle_way"
+	elif st_active:
+		st.prologue_oath = "protect_folk"
 	else:
-		var stance := str(flags.get("sword_heart_stance", ""))
-		if stance == "break_hypocrisy" or bool(flags.get("jianxin_choice_blade", false)):
+		var leg_stance := str(flags.get("sword_heart_stance", ""))
+		if leg_stance == "break_hypocrisy" or bool(flags.get("jianxin_choice_blade", false)):
 			st.prologue_oath = "break_hypocrisy"
-		elif stance == "middle_way" or bool(flags.get("jianxin_choice_balance", false)):
+		elif leg_stance == "middle_way" or bool(flags.get("jianxin_choice_balance", false)):
 			st.prologue_oath = "middle_way"
-		elif stance == "show_force":
+		elif leg_stance == "show_force":
 			st.prologue_oath = "show_force"
 		else:
 			st.prologue_oath = "protect_folk"
+
+	# Ch7 sword_heart_stance (independent from Ch0 prologue_oath)
+	var raw_stance := str(flags.get("sword_heart_stance", ""))
+	if not _sanitize_stance(raw_stance).is_empty():
+		st.sword_heart_stance = _sanitize_stance(raw_stance)
+	elif bool(flags.get("jianxin_choice_blade", false)):
+		st.sword_heart_stance = "break_hypocrisy"
+	elif bool(flags.get("jianxin_choice_balance", false)):
+		st.sword_heart_stance = "middle_way"
+	elif bool(flags.get("jianxin_choice_shield", false)):
+		st.sword_heart_stance = "protect_folk"
+	else:
+		st.sword_heart_stance = ""
+	if has_rm_oath and st.prologue_oath == "protect_folk":
+		st.prologue_oath = "protect_folk"
 
 	st.l2_choice = "A" if bool(flags.get("rm_l2_a", false)) else "B"
 	st.l4_reply = "official" if bool(flags.get("rm_l4_official", false)) else "private"
@@ -947,3 +998,19 @@ static func _sanitize_promise(v: String) -> String:
 	if v == "L" or v == "H" or v == "C":
 		return v
 	return "none"
+
+
+static func _sanitize_stance(v: String) -> String:
+	if v in STANCES:
+		return v
+	return ""
+
+
+static func _mixed_unhealed_note(chosen: String, h_post: Dictionary) -> String:
+	var names: Array[String] = []
+	for hk: String in ["L", "H", "C"]:
+		if hk != chosen and str(h_post.get(hk, "none")) == "unhealed":
+			names.append(str(HEROINE_NAMES[hk]))
+	if names.is_empty():
+		return ""
+	return "（混合尾声：%s因伤未愈保持十步外敬礼距离，互不抵消）" % "、".join(names)

@@ -42,6 +42,7 @@ static func load_legacy(path := LEGACY_PATH) -> Dictionary:
 		"tianheng_cleared": false,
 		"north_pass_cleared": false,
 		"ngplus_villain_allies_unlocked": false,
+		"early_endings": [],
 	}
 	if not FileAccess.file_exists(path):
 		return out
@@ -72,6 +73,24 @@ static func record_tower_progress(cleared_floor: int, completed_all: bool, path 
 		if with_oath:
 			cur["tower_oath_clears"] = int(cur.get("tower_oath_clears", 0)) + 1
 	save_legacy(cur, path)
+	return cur
+
+
+static func record_early_ending(ending_id: String, title: String, path := LEGACY_PATH) -> Dictionary:
+	var cur := load_legacy(path)
+	var eid := ending_id.strip_edges()
+	if not eid.is_empty():
+		var early: Array = (cur.get("early_endings", []) as Array).duplicate()
+		if not (eid in early):
+			early.append(eid)
+		cur["early_endings"] = early
+		var unlocked: Array = (cur.get("unlocked_endings", []) as Array).duplicate()
+		if not (eid in unlocked):
+			unlocked.append(eid)
+		cur["unlocked_endings"] = unlocked
+		if not title.is_empty() and str(cur.get("best_ending", "")).is_empty():
+			cur["best_ending"] = title
+		save_legacy(cur, path)
 	return cur
 
 

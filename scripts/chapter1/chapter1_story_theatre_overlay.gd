@@ -4,6 +4,7 @@ class_name Chapter1StoryTheatreOverlay
 ## 完整江湖主线交互剧情剧场（复用 XiakeCharacterActor 多表情演剧 + 角色志向抉择）
 
 signal scene_completed(scene_id: String, choice_idx: int)
+signal early_ending_reached(ending_id: String, flag_name: String, title: String)
 signal closed
 
 const Director := preload("res://scripts/chapter1/chapter1_full_journey_director.gd")
@@ -29,6 +30,7 @@ var _hero_slot: Control
 var _npc_slot: Control
 var _cur_npc_id: String = ""
 var _dlg_scroll: _StoryBottomScroll
+var _active_dock_h: float = 168.0
 var _dlg_avatar_frame: PanelContainer
 var _dlg_avatar_rect: TextureRect
 var _avatar_pop_tween: Tween
@@ -39,7 +41,10 @@ var _speaker_mood_lbl: Label
 var _text_lbl: Label
 var _step_lbl: Label
 var _action_row: HBoxContainer
-var _choices_box: HBoxContainer
+var _choices_box: GridContainer
+var _choices_scroll: ScrollContainer
+var _early_confirm_panel: PanelContainer
+var _early_card_panel: PanelContainer
 var _bg_rect: TextureRect
 var _fx_flash_rect: ColorRect
 var _has_story_cg: bool = false
@@ -149,6 +154,8 @@ func _build_ui() -> void:
 	_history_panel = null
 	_history_list = null
 	_history_lines.clear()
+	_early_confirm_panel = null
+	_early_card_panel = null
 	_cur_npc_id = ""
 
 	var stage := Control.new()
@@ -400,11 +407,21 @@ func _build_ui() -> void:
 	_text_lbl.add_theme_color_override("font_color", INK)
 	txt_scroll.add_child(_text_lbl)
 
-	_choices_box = HBoxContainer.new()
+	_choices_scroll = ScrollContainer.new()
+	_choices_scroll.name = "StoryChoicesScroll"
+	_choices_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_choices_scroll.size_flags_vertical = Control.SIZE_SHRINK_END
+	_choices_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_choices_scroll.visible = false
+	dvb.add_child(_choices_scroll)
+
+	_choices_box = GridContainer.new()
 	_choices_box.name = "StoryChoicesBox"
-	_choices_box.add_theme_constant_override("separation", 10)
-	_choices_box.visible = false
-	dvb.add_child(_choices_box)
+	_choices_box.columns = 2
+	_choices_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_choices_box.add_theme_constant_override("h_separation", 10)
+	_choices_box.add_theme_constant_override("v_separation", 8)
+	_choices_scroll.add_child(_choices_box)
 
 	_action_row = HBoxContainer.new()
 	_action_row.alignment = BoxContainer.ALIGNMENT_END
@@ -468,9 +485,10 @@ func _apply_responsive_layout() -> void:
 	var is_compact_land := vp.y > 0.0 and vp.y <= 460.0
 	var is_narrow_port := vp.x > 0.0 and vp.x <= 560.0
 	if is_compact_land:
+		var dh_c := 124.0 if _active_dock_h <= 170.0 else maxf(124.0, _active_dock_h * 0.78)
 		_dlg_scroll.offset_left = 18.0
 		_dlg_scroll.offset_right = -18.0
-		_dlg_scroll.offset_top = -132.0
+		_dlg_scroll.offset_top = -(dh_c + 8.0)
 		_dlg_scroll.offset_bottom = -8.0
 		if is_instance_valid(_text_lbl):
 			_text_lbl.add_theme_font_size_override("font_size", 14)
@@ -479,10 +497,10 @@ func _apply_responsive_layout() -> void:
 			_top_bar.offset_bottom = 50.0
 		if is_instance_valid(_hero_slot):
 			_hero_slot.offset_top = 56.0
-			_hero_slot.offset_bottom = -136.0
+			_hero_slot.offset_bottom = -(dh_c + 12.0)
 		if is_instance_valid(_npc_slot):
 			_npc_slot.offset_top = 56.0
-			_npc_slot.offset_bottom = -136.0
+			_npc_slot.offset_bottom = -(dh_c + 12.0)
 		if is_instance_valid(_history_panel):
 			_history_panel.anchor_left = 0.06
 			_history_panel.anchor_right = 0.94
@@ -495,9 +513,10 @@ func _apply_responsive_layout() -> void:
 		if is_instance_valid(_step_lbl):
 			_step_lbl.visible = true
 	elif is_narrow_port:
+		var dh_n := 210.0 if _active_dock_h <= 170.0 else maxf(210.0, _active_dock_h)
 		_dlg_scroll.offset_left = 14.0
 		_dlg_scroll.offset_right = -14.0
-		_dlg_scroll.offset_top = -220.0
+		_dlg_scroll.offset_top = -(dh_n + 10.0)
 		_dlg_scroll.offset_bottom = -10.0
 		if is_instance_valid(_dlg_avatar_rect):
 			_dlg_avatar_rect.custom_minimum_size = Vector2(34, 34)
@@ -517,10 +536,10 @@ func _apply_responsive_layout() -> void:
 				tb_m.add_theme_font_size_override("font_size", 11)
 		if is_instance_valid(_hero_slot):
 			_hero_slot.offset_top = 60.0
-			_hero_slot.offset_bottom = -224.0
+			_hero_slot.offset_bottom = -(dh_n + 14.0)
 		if is_instance_valid(_npc_slot):
 			_npc_slot.offset_top = 60.0
-			_npc_slot.offset_bottom = -224.0
+			_npc_slot.offset_bottom = -(dh_n + 14.0)
 		if is_instance_valid(_history_panel):
 			_history_panel.anchor_left = 0.05
 			_history_panel.anchor_right = 0.95
@@ -529,9 +548,10 @@ func _apply_responsive_layout() -> void:
 		if is_instance_valid(_step_lbl):
 			_step_lbl.visible = false
 	else:
+		var dh := maxf(168.0, _active_dock_h)
 		_dlg_scroll.offset_left = 52.0
 		_dlg_scroll.offset_right = -52.0
-		_dlg_scroll.offset_top = -182.0
+		_dlg_scroll.offset_top = -(dh + 14.0)
 		_dlg_scroll.offset_bottom = -14.0
 		if is_instance_valid(_dlg_margin):
 			_dlg_margin.add_theme_constant_override("margin_left", 28)
@@ -549,10 +569,10 @@ func _apply_responsive_layout() -> void:
 				tb_d.add_theme_font_size_override("font_size", 13)
 		if is_instance_valid(_hero_slot):
 			_hero_slot.offset_top = 74.0
-			_hero_slot.offset_bottom = -188.0
+			_hero_slot.offset_bottom = -(dh + 16.0)
 		if is_instance_valid(_npc_slot):
 			_npc_slot.offset_top = 74.0
-			_npc_slot.offset_bottom = -188.0
+			_npc_slot.offset_bottom = -(dh + 16.0)
 		if is_instance_valid(_history_panel):
 			_history_panel.anchor_left = 0.14
 			_history_panel.anchor_right = 0.86
@@ -735,6 +755,9 @@ func _on_choice_selected(ci: int) -> void:
 	var choices: Array = _scene_def.get("choices", []) as Array
 	if ci >= 0 and ci < choices.size():
 		var cd: Dictionary = choices[ci] as Dictionary
+		if cd.get("early_ending") is Dictionary and not (cd["early_ending"] as Dictionary).is_empty():
+			_show_early_ending_confirm(cd["early_ending"] as Dictionary)
+			return
 		var react_beats: Array = cd.get("react_beats", []) as Array
 		if not react_beats.is_empty():
 			_in_choice_reaction = true
@@ -742,6 +765,154 @@ func _on_choice_selected(ci: int) -> void:
 			_apply_beat(0, true)
 			return
 	_emit_finish(ci)
+
+
+func _clear_early_modals() -> void:
+	if is_instance_valid(_early_confirm_panel):
+		_early_confirm_panel.queue_free()
+		_early_confirm_panel = null
+	if is_instance_valid(_early_card_panel):
+		_early_card_panel.queue_free()
+		_early_card_panel = null
+
+
+func _show_early_ending_confirm(early_def: Dictionary) -> void:
+	_clear_early_modals()
+	var ov := PanelContainer.new()
+	ov.name = "EarlyEndingConfirmPanel"
+	ov.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ov.mouse_filter = Control.MOUSE_FILTER_STOP
+	ov.z_index = 40
+	ov.add_theme_stylebox_override("panel", _pill_style(Color(0.05, 0.06, 0.05, 0.72), Color(0, 0, 0, 0)))
+	add_child(ov)
+	_early_confirm_panel = ov
+
+	var ctr := CenterContainer.new()
+	ctr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ov.add_child(ctr)
+
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(540, 0)
+	card.add_theme_stylebox_override("panel", _pill_style(PAPER, GOLD))
+	ctr.add_child(card)
+
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 12)
+	card.add_child(vb)
+
+	var h := Label.new()
+	h.text = "人生分岔 · 是否就此止步？"
+	h.add_theme_font_size_override("font_size", 19)
+	h.add_theme_color_override("font_color", CRIMSON)
+	vb.add_child(h)
+
+	var q := Label.new()
+	q.text = str(early_def.get("confirm_text", "真要做出此番抉择吗？"))
+	q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	q.add_theme_font_size_override("font_size", 15)
+	q.add_theme_color_override("font_color", INK)
+	vb.add_child(q)
+
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_END
+	row.add_theme_constant_override("separation", 10)
+	vb.add_child(row)
+
+	var cancel_b := Button.new()
+	cancel_b.name = "EarlyEndingCancelBtn"
+	cancel_b.text = "再想想，留在此处"
+	cancel_b.custom_minimum_size = Vector2(150, 38)
+	cancel_b.add_theme_font_size_override("font_size", 13)
+	cancel_b.add_theme_stylebox_override("normal", _pill_style(Color("#2d443c"), GOLD))
+	cancel_b.add_theme_color_override("font_color", Color("#fff9ea"))
+	cancel_b.pressed.connect(_clear_early_modals)
+	row.add_child(cancel_b)
+
+	var ok_b := Button.new()
+	ok_b.name = "EarlyEndingConfirmBtn"
+	ok_b.text = "确定如此抉择"
+	ok_b.custom_minimum_size = Vector2(150, 38)
+	ok_b.add_theme_font_size_override("font_size", 13)
+	ok_b.add_theme_stylebox_override("normal", _pill_style(CRIMSON, GOLD_BRIGHT))
+	ok_b.add_theme_color_override("font_color", Color("#fff9ea"))
+	var cap_def := early_def.duplicate(true)
+	ok_b.pressed.connect(func() -> void: _show_early_ending_card(cap_def))
+	row.add_child(ok_b)
+
+
+func _show_early_ending_card(early_def: Dictionary) -> void:
+	_clear_early_modals()
+	var eid := str(early_def.get("id", ""))
+	var flag_name := str(early_def.get("flag", ""))
+	var title_txt := str(early_def.get("title", "早期结局"))
+	early_ending_reached.emit(eid, flag_name, title_txt)
+
+	var ov := PanelContainer.new()
+	ov.name = "EarlyEndingCardPanel"
+	ov.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ov.mouse_filter = Control.MOUSE_FILTER_STOP
+	ov.z_index = 42
+	ov.add_theme_stylebox_override("panel", _pill_style(Color(0.06, 0.05, 0.04, 0.86), Color(0, 0, 0, 0)))
+	add_child(ov)
+	_early_card_panel = ov
+
+	var ctr := CenterContainer.new()
+	ctr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ov.add_child(ctr)
+
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(640, 0)
+	card.add_theme_stylebox_override("panel", _pill_style(PAPER, GOLD_BRIGHT))
+	ctr.add_child(card)
+
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 12)
+	card.add_child(vb)
+
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
+	vb.add_child(top)
+	var t_lbl := Label.new()
+	t_lbl.text = title_txt
+	t_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t_lbl.add_theme_font_size_override("font_size", 22)
+	t_lbl.add_theme_color_override("font_color", CRIMSON)
+	top.add_child(t_lbl)
+	var seal := Label.new()
+	seal.text = "【印记 · %s】" % str(early_def.get("seal_name", "人生一叹"))
+	seal.add_theme_font_size_override("font_size", 13)
+	seal.add_theme_color_override("font_color", JADE)
+	top.add_child(seal)
+
+	var body := Label.new()
+	body.text = str(early_def.get("epilogue_text", ""))
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_theme_font_size_override("font_size", 15)
+	body.add_theme_color_override("font_color", INK)
+	vb.add_child(body)
+
+	var note := Label.new()
+	note.text = "此段结局印记已收入江湖画卷；可随时回溯方才那一念，继续走上蜀山正篇。"
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.add_theme_font_size_override("font_size", 12)
+	note.add_theme_color_override("font_color", Color("#546058"))
+	vb.add_child(note)
+
+	var foot := HBoxContainer.new()
+	foot.alignment = BoxContainer.ALIGNMENT_END
+	vb.add_child(foot)
+	var rw_b := Button.new()
+	rw_b.name = "EarlyEndingRewindBtn"
+	rw_b.text = "回溯至刚才的抉择 · 继续正篇"
+	rw_b.custom_minimum_size = Vector2(240, 40)
+	rw_b.add_theme_font_size_override("font_size", 14)
+	rw_b.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD_BRIGHT))
+	rw_b.add_theme_color_override("font_color", Color("#fff9ea"))
+	rw_b.pressed.connect(func() -> void:
+		_chosen_idx = -1
+		_clear_early_modals()
+	)
+	foot.add_child(rw_b)
 
 
 func _play_speaker_cue(spk: String, npc_id: String, emote: String) -> void:
@@ -890,7 +1061,10 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 	var is_last := (_beat_idx >= _beats.size() - 1)
 	var choices: Array = _scene_def.get("choices", []) as Array
 	var showing_choices := is_last and not _in_choice_reaction and not choices.is_empty()
-	var dock_h := 222.0 if showing_choices else 168.0
+	var multi_row_choices := showing_choices and choices.size() > 3
+	var five_plus_choices := showing_choices and choices.size() >= 5
+	var dock_h := (296.0 if five_plus_choices else (286.0 if multi_row_choices else 222.0)) if showing_choices else 168.0
+	_active_dock_h = dock_h
 	if is_instance_valid(_dlg_scroll):
 		_dlg_scroll.tail_side = "none" if (kind == "narration" or kind == "monologue") else ("left" if spk == "江砚秋" else "right")
 		_dlg_scroll.offset_top = -(dock_h + 14.0)
@@ -902,7 +1076,10 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		_npc_slot.offset_bottom = -(dock_h + 16.0)
 
 	if showing_choices:
+		_choices_scroll.visible = true
+		_choices_scroll.custom_minimum_size.y = 122.0 if five_plus_choices else (124.0 if multi_row_choices else 70.0)
 		_choices_box.visible = true
+		_choices_box.columns = 3 if five_plus_choices else (2 if multi_row_choices else maxi(1, choices.size()))
 		_action_row.visible = false
 		for ci: int in range(choices.size()):
 			var cd: Dictionary = choices[ci] as Dictionary
@@ -911,8 +1088,8 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 			cb.text = str(cd.get("label", ""))
 			cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			cb.custom_minimum_size.y = 62
-			cb.add_theme_font_size_override("font_size", 13)
+			cb.custom_minimum_size.y = 52 if five_plus_choices else (50 if multi_row_choices else 62)
+			cb.add_theme_font_size_override("font_size", 12 if five_plus_choices else 13)
 			cb.add_theme_stylebox_override("normal", _pill_style(JADE if ci == 0 else Color("#243f54"), GOLD_BRIGHT if ci == 0 else GOLD))
 			cb.add_theme_stylebox_override("hover", _pill_style(JADE.lightened(0.12), GOLD_BRIGHT))
 			cb.add_theme_color_override("font_color", Color("#fff9ea"))
@@ -920,6 +1097,7 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 			cb.pressed.connect(func() -> void: _on_choice_selected(cap_i))
 			_choices_box.add_child(cb)
 	elif is_last:
+		_choices_scroll.visible = false
 		_choices_box.visible = false
 		_action_row.visible = true
 		var fb := Button.new()
@@ -933,6 +1111,7 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		fb.pressed.connect(func() -> void: _emit_finish(_chosen_idx))
 		_action_row.add_child(fb)
 	else:
+		_choices_scroll.visible = false
 		_choices_box.visible = false
 		_action_row.visible = true
 		var nb := Button.new()
@@ -956,17 +1135,21 @@ func _emit_finish(choice_idx: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or not (event is InputEventKey) or not event.pressed or event.echo:
+	if not visible or not is_inside_tree() or not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var kc := (event as InputEventKey).keycode
 	if kc in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
 		var choices: Array = _scene_def.get("choices", []) as Array
 		if not _typing_done or _beat_idx < _beats.size() - 1 or _in_choice_reaction or choices.is_empty():
+			var vp := get_viewport()
+			if vp != null and vp.is_inside_tree():
+				vp.set_input_as_handled()
 			_advance_or_finish_typing()
-			accept_event()
 	elif kc == KEY_ESCAPE and bool(_scene_def.get("allow_skip", true)):
+		var vp := get_viewport()
+		if vp != null and vp.is_inside_tree():
+			vp.set_input_as_handled()
 		_emit_finish(_chosen_idx if _chosen_idx >= 0 else -1)
-		accept_event()
 
 
 class _StoryBottomScroll extends Control:

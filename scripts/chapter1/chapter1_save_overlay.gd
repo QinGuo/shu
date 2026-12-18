@@ -43,11 +43,14 @@ var last_restored_chronicles: Dictionary = {}
 var has_restored_chronicles: bool = false
 
 
-static func export_dual_city_bundle() -> Dictionary:
-	return {
+static func export_dual_city_bundle(session_ref: RefCounted = null) -> Dictionary:
+	var out := {
 		"hangzhou": WestLakeTenViewsDirector.export_bundle(),
 		"chengdu": ChengduBashuViewsDirector.export_bundle(),
 	}
+	if session_ref != null and session_ref.has_method("export_narrative_bundle"):
+		out["narrative"] = session_ref.call("export_narrative_bundle")
+	return out
 
 
 static func apply_dual_city_bundle(bundle: Dictionary) -> void:
@@ -179,7 +182,7 @@ func write_slot(slot_idx: int, snapshot: Dictionary, chronicles_override: Dictio
 	var prof := Chapter1BuildSystem.compute_combat_profile(snapshot, false)
 	var is_yr := MonthDirector.is_year_mode(snapshot)
 	var yr_turn := MonthDirector.current_turn(snapshot)
-	var chron_bundle: Dictionary = chronicles_override.duplicate(true) if not chronicles_override.is_empty() else export_dual_city_bundle()
+	var chron_bundle: Dictionary = chronicles_override.duplicate(true) if not chronicles_override.is_empty() else export_dual_city_bundle(_session)
 	var c_cnt := _chronicle_counts_from_bundle(chron_bundle)
 	var rec := {
 		"slot": slot_idx,
@@ -220,10 +223,10 @@ func clear_slot(slot_idx: int) -> void:
 	_web_slot_remove(slot_idx)
 
 
-static func encode_save_code(snapshot: Dictionary, chronicles_override: Dictionary = {}) -> String:
+static func encode_save_code(snapshot: Dictionary, chronicles_override: Dictionary = {}, session_ref: RefCounted = null) -> String:
 	if snapshot.is_empty():
 		return ""
-	var chron_bundle: Dictionary = chronicles_override.duplicate(true) if not chronicles_override.is_empty() else export_dual_city_bundle()
+	var chron_bundle: Dictionary = chronicles_override.duplicate(true) if not chronicles_override.is_empty() else export_dual_city_bundle(session_ref)
 	var envelope := {
 		"__shu_bundle_v2": true,
 		"snapshot": snapshot,
@@ -585,7 +588,7 @@ func _on_export_code_pressed() -> void:
 	if not _can_save_active():
 		return
 	var snap: Dictionary = _session.call("snapshot")
-	var code := encode_save_code(snap)
+	var code := encode_save_code(snap, {}, _session)
 	_code_input.text = code
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.clipboard_set(code)

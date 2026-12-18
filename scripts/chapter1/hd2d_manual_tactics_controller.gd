@@ -973,6 +973,13 @@ func _skills_for_hero(hero_idx: int) -> Array[Dictionary]:
 	var u: Dictionary = _battle.units[hero_idx]
 	var uname := str(u.get("name", ""))
 	if hero_idx == 0 or "砚秋" in uname:
+		if _battle != null and _battle.has_meta("ch0_tutorial_skirmish"):
+			var op_lbl := str(_battle.get_meta("ch0_opener_label", "茶灶阻敌"))
+			var op_desc := str(_battle.get_meta("ch0_opener_desc", "借手边旧物牵制差役三息，候沈听岚剑鞘解围。"))
+			return [
+				{"id": "basic_slash", "hk": "1", "label": "招架护身", "qi": -20, "cd": 0, "range": 1, "shape": "single", "mult": 1.0, "form": "strike", "desc": "未习内功时的本能护身，蓄稳架势并喘回 20 点气力。"},
+				{"id": "ch0_opener", "hk": "2", "label": op_lbl, "qi": 15, "cd": 0, "range": 1, "shape": "single_push", "mult": 1.20, "breaks": true, "form": "returning_tide_push", "desc": op_desc},
+			]
 		var basic_gain := 20 + int(_build_profile.get("basic_extra_qi", 0))
 		var list: Array[Dictionary] = [
 			{"id": "basic_slash", "hk": "1", "label": "基础剑式", "qi": -basic_gain, "cd": 0, "range": 1, "shape": "single", "mult": 1.0, "form": "songfeng_pierce", "desc": "平稳近身一剑，恢复 %d 点真气。" % basic_gain},
@@ -1578,6 +1585,13 @@ func hud_state() -> Dictionary:
 		"combo_casts": int(_battle_stats.get("combo_casts", 0)),
 		"forecast": _forecast_lbl.text if is_instance_valid(_forecast_lbl) else "",
 	}
+	if _battle != null and _battle.has_meta("ch0_tutorial_skirmish") and _active_hero == 0:
+		out["style_name"] = "未入山门"
+		out["style_battle_tag"] = "市井护身"
+		out["gongti"] = "寻常气力"
+		out["gongti_desc"] = "尚未修习内功与蜀山剑诀，全凭寻常胆气与谋生身手护人。"
+		out["sword_name"] = "手边旧物"
+		out["style_desc"] = "以出身谋生本领周旋护身，等待听岚剑鞘介入合击。"
 	if _battle == null:
 		return out
 	if _active_hero >= 0 and _active_hero < _battle.units.size():
@@ -2894,8 +2908,16 @@ func _process(_delta: float) -> void:
 		_refresh_command_ui()
 
 
+func _mark_input_handled() -> void:
+	if not is_inside_tree():
+		return
+	var vp := get_viewport()
+	if vp != null and vp.is_inside_tree():
+		vp.set_input_as_handled()
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
-	if not (event is InputEventKey) or not is_instance_valid(_view) or not _view.is_visible_in_tree():
+	if not is_inside_tree() or not (event is InputEventKey) or not is_instance_valid(_view) or not _view.is_visible_in_tree():
 		return
 	var ke := event as InputEventKey
 	if not ke.pressed or ke.echo:
@@ -2904,114 +2926,113 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		for drawer_name: String in ["BattleTacticalGuideCard", "HudToolsPopover", "HudElixirMenu", "BattleSettingsDrawer"]:
 			var drw := _view.find_child(drawer_name, true, false) as Control
 			if drw != null and drw.visible:
+				_mark_input_handled()
 				if drawer_name == "BattleTacticalGuideCard":
 					help_guide_toggled.emit()
 				else:
 					drw.visible = false
-				get_viewport().set_input_as_handled()
 				return
 		var set_scroll := _view.find_child("BattleSettlementScroll", true, false) as Control
+		_mark_input_handled()
 		if set_scroll != null and set_scroll.visible:
 			request_leave_battle(true)
-			get_viewport().set_input_as_handled()
 			return
 		request_leave_battle(false)
-		get_viewport().set_input_as_handled()
 		return
 	if manual_mode and not bool(_view.get("_running")) and ke.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
 		var start_btn := _view.get("_start") as Button
 		if start_btn != null and start_btn.visible and not start_btn.disabled:
+			_mark_input_handled()
 			start_btn.pressed.emit()
-			get_viewport().set_input_as_handled()
 			return
 	if ke.keycode == KEY_B:
+		_mark_input_handled()
 		toggle_auto_pilot()
-		get_viewport().set_input_as_handled()
 		return
 	if ke.keycode == KEY_X:
+		_mark_input_handled()
 		if manual_mode:
 			toggle_battle_speed()
 		elif is_instance_valid(_view) and _view.has_method("_toggle_playback_rate"):
 			_view.call("_toggle_playback_rate")
-		get_viewport().set_input_as_handled()
 		return
 	if _all_arts_practice and manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
 		if ke.keycode == KEY_T:
+			_mark_input_handled()
 			cycle_hero_sword_style()
-			get_viewport().set_input_as_handled()
 			return
 		if ke.keycode == KEY_V:
+			_mark_input_handled()
 			cycle_hero_martial_page()
-			get_viewport().set_input_as_handled()
 			return
 		if ke.keycode == KEY_G:
+			_mark_input_handled()
 			refill_practice_qi()
-			get_viewport().set_input_as_handled()
 			return
 		if ke.keycode == KEY_N:
+			_mark_input_handled()
 			cycle_practice_tier()
-			get_viewport().set_input_as_handled()
 			return
 		if ke.keycode == KEY_C:
+			_mark_input_handled()
 			demo_duet_combo()
-			get_viewport().set_input_as_handled()
 			return
 	if ke.keycode == KEY_T and manual_mode:
+		_mark_input_handled()
 		toggle_all_threat()
-		get_viewport().set_input_as_handled()
 		return
 	if ke.keycode == KEY_H and manual_mode:
+		_mark_input_handled()
 		help_guide_toggled.emit()
-		get_viewport().set_input_as_handled()
 		return
 	if ke.keycode == KEY_R and manual_mode:
+		_mark_input_handled()
 		restart_battle_requested.emit()
-		get_viewport().set_input_as_handled()
 		return
 	if not manual_mode or _turn_phase != "player_input" or _active_hero < 0:
 		return
 	if ke.keycode == KEY_BACKSPACE or (ke.keycode == KEY_Z and ke.shift_pressed):
 		if undo_turn_snapshot():
-			get_viewport().set_input_as_handled()
+			_mark_input_handled()
 	elif ke.keycode == KEY_Z:
 		if undo_hero_move():
-			get_viewport().set_input_as_handled()
+			_mark_input_handled()
 	elif ke.keycode == KEY_Q:
+		_mark_input_handled()
 		_flip_active_hero_facing()
-		get_viewport().set_input_as_handled()
 	elif ke.keycode == KEY_SPACE:
+		_mark_input_handled()
 		end_hero_turn_with_meditation()
-		get_viewport().set_input_as_handled()
 	elif ke.keycode >= KEY_1 and ke.keycode <= KEY_6:
 		var idx := int(ke.keycode - KEY_1)
 		var skills := _skills_for_hero(_active_hero)
 		if idx >= 0 and idx < skills.size():
+			_mark_input_handled()
 			select_skill(str(skills[idx]["id"]))
-			get_viewport().set_input_as_handled()
 	elif ke.keycode == KEY_7:
 		if use_elixir("elixir_heal_dew"):
-			get_viewport().set_input_as_handled()
+			_mark_input_handled()
 	elif ke.keycode == KEY_8:
 		if use_elixir("elixir_qi_dew"):
-			get_viewport().set_input_as_handled()
+			_mark_input_handled()
 	elif ke.keycode == KEY_9:
 		if use_elixir("elixir_surge_powder"):
-			get_viewport().set_input_as_handled()
+			_mark_input_handled()
 	elif ke.keycode == KEY_F:
 		for ssk: Dictionary in _skills_for_hero(_active_hero):
 			if bool(ssk.get("style_sig", false)):
+				_mark_input_handled()
 				select_skill(str(ssk["id"]))
-				get_viewport().set_input_as_handled()
 				break
 	elif ke.keycode == KEY_0:
 		for csk: Dictionary in _skills_for_hero(_active_hero):
 			if bool(csk.get("combo", false)):
+				_mark_input_handled()
 				select_skill(str(csk["id"]))
-				get_viewport().set_input_as_handled()
 				break
 	elif ke.keycode == KEY_E:
 		if toggle_active_heroine_weapon():
-			get_viewport().set_input_as_handled()
+			_mark_input_handled()
 
 
 func _apply_practice_art_page(page_idx: int, rebuild := true) -> void:
@@ -4407,6 +4428,22 @@ func _execute_enemy_round() -> void:
 		var lim := int(_battle.get("beat_limit")) if _battle.get("beat_limit") != null else 18
 		if str(_battle.outcome).is_empty() and _battle.tick >= lim:
 			_battle.outcome = "败" if _battle.has_meta("puzzle_spec") else "和"
+	if _battle.has_meta("ch0_tutorial_skirmish"):
+		for hi: int in range(mini(2, _battle.units.size())):
+			var hu: Dictionary = _battle.units[hi]
+			if int(hu.get("team", 1)) == 0 and int(hu.get("hp", 0)) < 6:
+				hu["hp"] = 6
+		_battle.defeats.erase("江砚秋")
+		_battle.defeats.erase("沈听岚")
+		if str(_battle.outcome) == "败":
+			_battle.outcome = ""
+		if str(_battle.outcome).is_empty() and _battle.tick >= 1 and _battle.has_method("_trigger_scabbard_sweep"):
+			var sweep_raw: Variant = _battle.call("_trigger_scabbard_sweep")
+			if sweep_raw is Array:
+				for sev: Variant in (sweep_raw as Array):
+					if sev is Dictionary:
+						enemy_events.append(sev as Dictionary)
+			skill_cast.emit("沈听岚", "剑鞘横格 · 收手慢半寸", true)
 	_apply_hero_defensive_relics(enemy_events)
 	_sync_stage_mask_phases()
 

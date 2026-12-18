@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch00",
+  "title": "第零章 · 溪畔夜雨与青石阶",
+  "scenes": {
+    "story_ch0_teahouse_open": {
+      "chapter": "第零章 · 溪畔夜雨",
+      "title": "青石镇外 · 溪畔夜雨茶寮",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_corridor.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "mentor",
+          "hero_expr": "neutral",
+          "npc_expr": "tired",
+          "npc_emote": "drop",
+          "text": "秋末夜雨砸在青石镇外的茅草茶寮檐角，溪水涨得老高。油灯底下只剩一只缺口的粗瓷碗，一位青衫老丈按着左肋坐在角落，袖口浸着暗红，呼吸却还稳。"
+        },
+        {
+          "speaker": "青衣老丈",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "老丈抬眼望了望棚外雨幕，沙哑低声道：「小兄弟，今夜雨急，若是讨生活路过的，趁后巷水浅先走罢。待会儿来的不是买茶吃面的主。」"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "fx": "shake",
+          "text": "话音未落，竹帘被一脚踹翻！三名挂着青城外院铜牌的汉子提着短棍闯进棚来，带头的络腮汉子「咚」地将湿蓑衣摔在案上：「老东西，那封不该带出川北的信呢？」"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "monologue",
+          "npc_id": "mentor",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "我此刻身上半点内功都不会，连一柄像样的铁剑也没有。手边只有常年谋生练出来的那点力气、眼力，或是趁夜色溜进后巷的退路……"
+        }
+      ],
+      "choices": [
+        {
+          "label": "山脚茶坊帮工出身 —— 拎起灶上滚水铜壶挡在案前，护住老丈与茶灶",
+          "flags": {
+            "rm_active": true,
+            "rm_origin_escort": false,
+            "rm_origin_scribe": false,
+            "rm_origin_herb": false
+          },
+          "stats": {"mood": 6},
+          "persona_obs": {"id": "obs_ch0_origin_react", "phase": "p1", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch0_origin_tea",
+            "chapter": 0,
+            "tag": "出身",
+            "summary": "山脚茶坊帮工出身，雨夜抄起铜壶挡在伤者身前。",
+            "args": {"origin": "tea"}
+          },
+          "next_action": "story_ch0_breakout",
+          "finish_msg": "滚水泼地蒸起白雾，你凭茶坊帮工的巧劲替老丈抢出了第一息！"
+        },
+        {
+          "label": "蜀道镖局押脚出身 —— 顺手抄起门口桑木扁担，横架住茶棚中柱",
+          "flags": {
+            "rm_active": true,
+            "rm_origin_escort": true,
+            "rm_origin_scribe": false,
+            "rm_origin_herb": false
+          },
+          "stats": {"sword": 1, "mood": 6},
+          "persona_obs": {"id": "obs_ch0_origin_react", "phase": "p1", "deltas": {"EI": 1, "SN": 1}},
+          "chronicle_event": {
+            "id": "ev_ch0_origin_escort",
+            "chapter": 0,
+            "tag": "出身",
+            "summary": "蜀道镖局押脚出身，雨夜抡起扁担死守茶棚门口。",
+            "args": {"origin": "escort"}
+          },
+          "next_action": "story_ch0_breakout",
+          "finish_msg": "扁担「砰」地顶住短棍，镖局跑脚练出的下盘硬生生吃住了这一撞！"
+        },
+        {
+          "label": "寒窗抄书学徒出身 —— 压低油灯盯着来人腰牌字号，顺手拨斜门闩卡住退路",
+          "flags": {
+            "rm_active": true,
+            "rm_origin_escort": false,
+            "rm_origin_scribe": true,
+            "rm_origin_herb": false
+          },
+          "stats": {"understanding": 1, "mood": 6},
+          "persona_obs": {"id": "obs_ch0_origin_react", "phase": "p1", "deltas": {"EI": -1, "SN": -1}},
+          "chronicle_event": {
+            "id": "ev_ch0_origin_scribe",
+            "chapter": 0,
+            "tag": "出身",
+            "summary": "寒窗抄书出身，先记牢铜牌号头并借桌案布局拖延来人。",
+            "args": {"origin": "scribe"}
+          },
+          "next_action": "story_ch0_breakout",
+          "finish_msg": "一句「青城西街甲字号」出口，那几名差役动作果然顿了半拍！"
+        },
+        {
+          "label": "川西采药客出身 —— 鼻尖一耸辨出老丈袖上毒粉气味，抓起药篓里的干椒灰拍向火盆",
+          "flags": {
+            "rm_active": true,
+            "rm_origin_escort": false,
+            "rm_origin_scribe": false,
+            "rm_origin_herb": true
+          },
+          "stats": {"cultivation": 1, "mood": 6},
+          "persona_obs": {"id": "obs_ch0_origin_react", "phase": "p1", "deltas": {"EI": -1, "SN": 1}},
+          "chronicle_event": {
+            "id": "ev_ch0_origin_herb",
+            "chapter": 0,
+            "tag": "出身",
+            "summary": "川西采药客出身，凭药性草灰逼退近身差役。",
+            "args": {"origin": "herb"}
+          },
+          "next_action": "story_ch0_breakout",
+          "finish_msg": "辛辣药烟瞬间呛满茶棚，山野采药练就的辨药身手占了先机！"
+        },
+        {
+          "label": "趁乱低头避入后巷雨幕，不惹江湖是非，只求今夜平安无事",
+          "early_ending": {
+            "id": "ending_prologue_peaceful_life",
+            "flag": "ch0_ending_peaceful_seen",
+            "title": "早期结局 · 平安终老",
+            "seal_name": "巷雨安身",
+            "confirm_text": "你只是一个没有武功的普通少年。真要就此避入后巷，再不回头吗？",
+            "epilogue_text": "你在后巷瓦檐下等到三更雨停，走出巷口时茶寮早已灯灭人散，石阶上只剩几片碎碗与一滩渐渐淡去的雨水。\n\n后来你在青石镇学了盘账、娶妻生子，每年秋雨响起时，偶尔会想起那个没有拔剑的夜晚。你安稳过完了一生，也从未成为任何人的故事。"
+          }
+        }
+      ]
+    },
+    "story_ch0_breakout": {
+      "chapter": "第零章 · 雨棚破围",
+      "title": "茶棚窄隙 · 各凭本事破围",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_corridor.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "uncle_liu",
+          "hero_expr": "serious",
+          "npc_expr": "worried",
+          "npc_emote": "sweat",
+          "origin_variants": {
+            "tea": "热气腾起的瞬间，几名差役被烫得骂娘后退。你端灶斟茶十年，对这三步见方的小茶棚哪条凳腿松、哪块地砖滑，闭着眼都清楚。",
+            "escort": "扁担震得虎口发麻，为首差役冷笑：「还有点死力气！」你常年走蜀道山栈护车，最清楚何时该死顶一口气、何时该借坡转步。",
+            "scribe": "被点破腰牌刻字后，三名差役一时互相递眼色不敢真下杀手。你在油灯微光下飞快算清了门柱、炭炉与门外石阶的三处死角。",
+            "herb": "辛辣药烟逼得差役连连掩鼻咳嗽。你在深山悬崖采药躲惯了山魈恶兽，耳目早能顺着风势听出对方靴底踩泥的重心。"
+          },
+          "text": "雨声越发急促，三名差役很快回过神来，分成左右包抄过来。"
+        },
+        {
+          "speaker": "冯六（随行汉子）",
+          "kind": "dialogue",
+          "npc_id": "uncle_liu",
+          "hero_expr": "surprised",
+          "npc_expr": "worried",
+          "npc_emote": "none",
+          "text": "混乱之中，最靠边那名青衫跟班眼神飘忽，竟故意把靴尖往前一磕，把同伴掉在泥水里的半尺短刀悄无声息踢进墙角烂竹筐下，嘴里却顺势喊了声：「脚滑了！」"
+        },
+        {
+          "speaker": "叶知闲",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "text": "青衫老丈按住伤口沉声喝道：「棚口窄，别让他们三人一齐扑上来！只要拖住三息，外头雨声里有我蜀山门人赶到！」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "正面硬挡 —— 抢半步架住最凶那根短棍，替身后老丈死扛出回气余地",
+          "resolve_origin_breakout_talent": true,
+          "breakout_id": "block",
+          "flags": {
+            "rm_active": true,
+            "rm_break_evade": false,
+            "rm_break_wit": false,
+            "ch0_feng_liu_saved": true
+          },
+          "stats": {"sword": 1, "mood": 5},
+          "persona_obs": {"id": "obs_ch0_breakout", "phase": "p1", "deltas": {"TF": -1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch0_break_block",
+            "chapter": 0,
+            "tag": "破围",
+            "summary": "茶寮破围时正面硬挡短棍，替重伤的叶知闲争得三息生机。",
+            "args": {"breakout": "block"}
+          },
+          "next_action": "ch0_teahouse_skirmish",
+          "finish_msg": "硬扛之下虎口渗血，却正迎上檐下跃入的一道剑鞘清影！"
+        },
+        {
+          "label": "借雨滑身 —— 踩着湿滑青石板侧闪绕凳，专挑差役下盘虚处缠斗",
+          "resolve_origin_breakout_talent": true,
+          "breakout_id": "evade",
+          "flags": {
+            "rm_active": true,
+            "rm_break_evade": true,
+            "rm_break_wit": false,
+            "ch0_feng_liu_saved": true
+          },
+          "stats": {"cultivation": 1, "mood": 5},
+          "persona_obs": {"id": "obs_ch0_breakout", "phase": "p1", "deltas": {"JP": -1, "SN": 1}},
+          "chronicle_event": {
+            "id": "ev_ch0_break_evade",
+            "chapter": 0,
+            "tag": "破围",
+            "summary": "借湿滑石板游走绕步，将三名差役的阵脚彻底搅乱。",
+            "args": {"breakout": "evade"}
+          },
+          "next_action": "ch0_teahouse_skirmish",
+          "finish_msg": "你滑步闪过当头一棍，茶棚外檐已响起一声清冽的剑鞘破风！"
+        },
+        {
+          "label": "巧计拆阵 —— 踢翻长凳堵住窄门，再顺手泼水灭灯借暗声东击西",
+          "resolve_origin_breakout_talent": true,
+          "breakout_id": "wit",
+          "flags": {
+            "rm_active": true,
+            "rm_break_evade": false,
+            "rm_break_wit": true,
+            "ch0_feng_liu_saved": true
+          },
+          "stats": {"understanding": 1, "mood": 5},
+          "persona_obs": {"id": "obs_ch0_breakout", "phase": "p1", "deltas": {"SN": -1, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch0_break_wit",
+            "chapter": 0,
+            "tag": "破围",
+            "summary": "暗夜踢凳灭灯拆散合围，为援助争取关键契机。",
+            "args": {"breakout": "wit"}
+          },
+          "next_action": "ch0_teahouse_skirmish",
+          "finish_msg": "灯灭凳翻间敌阵自乱，廊外一点青影已携鞘纵身入棚！"
+        },
+        {
+          "label": "趁势朝差役赔笑递过麻绳，称自己只是镇上跑腿的，愿替他们指认老丈藏信处",
+          "early_ending": {
+            "id": "ending_prologue_bronze_lackey",
+            "flag": "ch0_ending_bronze_seen",
+            "title": "早期结局 · 青城走狗",
+            "seal_name": "铜牌附庸",
+            "confirm_text": "一旦向强权递出那根麻绳，便再难回头做个坦荡少年。当真如此吗？",
+            "epilogue_text": "你接过了差役扔来的一吊碎银与一张外院跑腿铜牌。老丈被押进雨夜时没有骂你，只是低头看了眼地上的破茶碗。\n\n往后五年你在青城街面专替人催账跑腿，酒钱虽不缺，却再也不敢正眼看茶棚里端着粗碗的路人。"
+          }
+        }
+      ]
+    },
+    "story_ch0_oath_and_dawn": {
+      "chapter": "第零章 · 慢半寸与青石晨光",
+      "title": "剑鞘止步 · 听雨立心与老匠托信",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_corridor.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "fx": "sword_draw",
+          "text": "那青衣少女自始至终未曾拔剑出鞘，只用乌木剑鞘横挑格挡，便把顽抗头目的手腕震脱臼。末了一招剑鞘点到那人咽喉前半寸处稳稳停住——她没有下死手，反而留了余地让几人扛着伤员狼狈逃入雨幕。"
+        },
+        {
+          "speaker": "叶知闲",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "neutral",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "雨势渐歇，天边泛起鱼肚白。青衫老丈借着少女递来的伤药裹好左肋，微微笑问：「我姓叶，单名知闲，是蜀山教剑的老人。少年人，你素不相识、手上又无半寸铁，刚才究竟为何肯挡在前面？」"
+        },
+        {
+          "speaker": "周师傅（青石桥老木匠）",
+          "kind": "dialogue",
+          "npc_id": "luo_songnian",
+          "hero_expr": "neutral",
+          "npc_expr": "happy",
+          "npc_emote": "wood",
+          "text": "晨光初透时，守在青石桥头修栏的周师傅摸出一封浆糊封口的粗纸信递给你：「昨夜听桥南动静就怕你吃亏！既然叶先生愿带你上山学真本事，这封给我山门老友的家信顺便帮大伯捎去——记着，学会剑别忘自己从哪条桥上走的。」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "「没有别的讲究，只因见人遇险，实在袖手不忍。」",
+          "flags": {
+            "rm_active": true,
+            "rm_oath_hypocrisy": false,
+            "rm_oath_middle": false,
+            "rm_oath_force": false
+          },
+          "stats": {"affinity_tinglan": 4, "mood": 8},
+          "persona_obs": {"id": "obs_ch0_oath", "phase": "p1", "deltas": {"TF": -1, "EI": 1}},
+          "chronicle_event": {
+            "id": "ev_ch0_oath_protect",
+            "chapter": 0,
+            "tag": "立誓",
+            "summary": "雨停晨光下答叶知闲：只因见人遇险，实在袖手不忍。",
+            "args": {"oath": "protect"}
+          },
+          "next_action": "story_ch0_mist_pass",
+          "finish_msg": "叶知闲点头赞许：「难得这一念不忍。」沈听岚眼底微柔，随你一同踏上青石山道。"
+        },
+        {
+          "label": "「仗着铜牌欺压孤老，这等虚张声势的把戏我早看不惯了。」",
+          "flags": {
+            "rm_active": true,
+            "rm_oath_hypocrisy": true,
+            "rm_oath_middle": false,
+            "rm_oath_force": false
+          },
+          "stats": {"understanding": 1, "mood": 6},
+          "persona_obs": {"id": "obs_ch0_oath", "phase": "p1", "deltas": {"TF": 1, "SN": -1}},
+          "chronicle_event": {
+            "id": "ev_ch0_oath_hypocrisy",
+            "chapter": 0,
+            "tag": "立誓",
+            "summary": "面对叶知闲直言厌憎仗势虚礼，誓要撕破强权伪面。",
+            "args": {"oath": "hypocrisy"}
+          },
+          "next_action": "story_ch0_mist_pass",
+          "finish_msg": "叶知闲略顿：「敢戳穿假面是好事，只是往后莫让怒气先过脑子。」"
+        },
+        {
+          "label": "「先保住茶棚里活人的性命章法，日后再慢慢算清这笔公道。」",
+          "flags": {
+            "rm_active": true,
+            "rm_oath_hypocrisy": false,
+            "rm_oath_middle": true,
+            "rm_oath_force": false
+          },
+          "stats": {"cultivation": 1, "mood": 6},
+          "persona_obs": {"id": "obs_ch0_oath", "phase": "p1", "deltas": {"JP": 1, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch0_oath_middle",
+            "chapter": 0,
+            "tag": "立誓",
+            "summary": "答叶知闲先守救命章法、再求公道周全。",
+            "args": {"oath": "middle"}
+          },
+          "next_action": "story_ch0_mist_pass",
+          "finish_msg": "沈听岚轻轻颔首：「分得出轻重缓急，上山练剑正缺这份定气。」"
+        },
+        {
+          "label": "「世道只认手快力强，连座破茶棚都守不住的人，凭什么讲道理。」",
+          "flags": {
+            "rm_active": true,
+            "rm_oath_hypocrisy": false,
+            "rm_oath_middle": false,
+            "rm_oath_force": true
+          },
+          "stats": {"sword": 1, "mood": 4},
+          "persona_obs": {"id": "obs_ch0_oath", "phase": "p1", "deltas": {"TF": 1, "JP": -1}},
+          "chronicle_event": {
+            "id": "ev_ch0_oath_force",
+            "chapter": 0,
+            "tag": "立誓",
+            "summary": "经历雨夜险境后笃信力量方能守住身前之人，悄悄埋下孤锋执念。",
+            "args": {"oath": "force"}
+          },
+          "next_action": "story_ch0_mist_pass",
+          "finish_msg": "叶知闲长叹一声，却未反驳：「力气不可少，可你若只信这一条，将来会很累。」"
+        },
+        {
+          "label": "把剑与远行留给山里人吧，自己仍留在青石镇跟着周师傅修桥糊口",
+          "early_ending": {
+            "id": "ending_prologue_stay_town",
+            "flag": "ch0_ending_stay_seen",
+            "title": "早期结局 · 守在青石镇",
+            "seal_name": "青石旧桥",
+            "confirm_text": "上山之路千里远风，真决定留在青石镇陪周师傅守着这方水土吗？",
+            "epilogue_text": "叶先生含笑拍了拍你的肩，留下了几吊碎银与一张记着地址的旧木牌便上山去了。\n\n三年后青石桥整修一新，镇上人都夸周家徒弟手稳心诚。只是每逢清明谷雨见蜀山弟子负剑南来时，你手里的刨花总会微微一停。"
+          }
+        }
+      ]
+    },
+    "story_ch0_mist_pass": {
+      "chapter": "第零章 · 溪雾山口",
+      "title": "青石阶尽 · 雾中无锋重剑",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_pine_cliff.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "tinglan",
+          "hero_expr": "neutral",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "晨雾沿着溪谷缠上蜀山青石长阶。叶知闲在前引路半山，沈听岚随你并肩缓行。过三里山弯时，前方松林浓雾里忽然现出一条高挑孤冷的青袍背影。"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "沈听岚脚步微微一滞，低声吩咐：「别出声。」浓雾中那人背负一柄宽阔无锋的玄铁重剑，连剑鞘都不曾包裹，每一步落在地面的松针上竟重得没有回声，转眼便没入北侧岔路云海。"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "monologue",
+          "npc_id": "tinglan",
+          "hero_expr": "thoughtful",
+          "npc_expr": "neutral",
+          "npc_emote": "none",
+          "text": "那人没有回头，不知是何门何派的高人。可他肩背上那股要把天地都担下来、又仿佛谁都不信的冷硬沉气，偏偏让我隐约觉得心里发紧……再抬头时，蜀山「青松问道」山门已近在眼前。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "默记那青袍重剑客稳得近乎苛刻的步点与背影，随后定心随师姐踏入蜀山山门",
+          "flags": {"ch0_completed": true},
+          "stats": {"understanding": 1, "mood": 6},
+          "persona_obs": {"id": "obs_ch0_mist", "phase": "p1", "deltas": {"SN": 1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch0_complete",
+            "chapter": 0,
+            "tag": "登门",
+            "summary": "过溪雾山口望见无名重剑背影，循青石阶正式登上蜀山山门。",
+            "args": {"mist_focus": "detail"}
+          },
+          "next_action": "story_shushan_initiation",
+          "finish_msg": "第零章圆满完成！你已随叶知闲与沈听岚登上蜀山山门，即将正式拜师！"
+        },
+        {
+          "label": "把雾里那阵令人心悸的寒意记在心底，转身迎着朝阳先追上叶师父的脚步",
+          "flags": {"ch0_completed": true},
+          "stats": {"cultivation": 1, "mood": 6},
+          "persona_obs": {"id": "obs_ch0_mist", "phase": "p1", "deltas": {"SN": -1, "EI": -1}},
+          "chronicle_event": {
+            "id": "ev_ch0_complete",
+            "chapter": 0,
+            "tag": "登门",
+            "summary": "感念山雾孤影之寒意后定心上山，随师门步入蜀山清境。",
+            "args": {"mist_focus": "intuition"}
+          },
+          "next_action": "story_shushan_initiation",
+          "finish_msg": "第零章圆满完成！云海散开处正是蜀山山门，第一章拜师礼已开！"
+        },
+        {
+          "label": "好奇难抑，撇下师姐独自沿北侧冷雾追探那青袍重剑客的去向",
+          "early_ending": {
+            "id": "ending_prologue_chase_mist",
+            "flag": "ch0_ending_chase_seen",
+            "title": "早期结局 · 追入溪雾",
+            "seal_name": "雾途断踪",
+            "confirm_text": "山林野雾深重且毫无武艺傍身，真要脱离大路追探那陌生剑客吗？",
+            "epilogue_text": "你沿着湿滑野径追出三里，重剑脚印在一道断崖石滩边戛然而止。雾更浓了，四周只有松涛轰鸣，连来时的青石长阶也再找不见。\n\n三日后是采药山民顺着溪水把发着高热的你背回山下；当你醒来时，只记得梦里一柄冷冰冰的无锋铁剑。"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -9,6 +9,7 @@ const BuildSystem := preload("res://scripts/chapter1/chapter1_build_system.gd")
 const WestLakeTenViews := preload("res://scripts/chapter1/westlake_ten_views_director.gd")
 const ChengduBashuViews := preload("res://scripts/chapter1/chengdu_bashu_views_director.gd")
 const RomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
+const ChapterLoaderCls := preload("res://scripts/chapter1/shu_chapter_loader.gd")
 
 const CHAPTERS: Array[Dictionary] = [
 	{"id": "ch1_init", "num": "一", "title": "蜀山拜师", "short": "山门入道 · 师父授剑"},
@@ -1526,7 +1527,7 @@ const STORY_SCENES: Dictionary = {
 			{
 				"label": "以「护人心意」回应：人间满是裂痕，剑正为替身后者挡风雨（战前气血 +6 · 减伤 +1 · 全员情义 +10）",
 				"stats": {"mood": 15, "affinity_chuxi": 10, "affinity_hongying": 10, "affinity_tinglan": 10},
-				"flags": {"jianxin_choice_shield": true, "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
+				"flags": {"jianxin_choice_shield": true, "jianxin_choice_blade": false, "jianxin_choice_balance": false, "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
 				"react_beats": [
 					{
 						"speaker": "林楚汐 · 祝红缨",
@@ -1551,7 +1552,7 @@ const STORY_SCENES: Dictionary = {
 			{
 				"label": "以「破伪担当」回应：既敢背负血债，何必以绝世死局躲避活着担责（战前攻击 +2 · 剑术 +2）",
 				"stats": {"sword": 2, "mood": 15},
-				"flags": {"jianxin_choice_blade": true, "rm_oath_hypocrisy": true, "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
+				"flags": {"jianxin_choice_blade": true, "jianxin_choice_shield": false, "jianxin_choice_balance": false, "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
 				"react_beats": [
 					{
 						"speaker": "莫笑生（残戏客）",
@@ -1576,7 +1577,7 @@ const STORY_SCENES: Dictionary = {
 			{
 				"label": "以「并济中道」回应：绝不取无序乱世，亦不取无骨死水（攻击 +1 · 初真气 +20 · 理解 +2）",
 				"stats": {"understanding": 2, "cultivation": 2, "mood": 15},
-				"flags": {"jianxin_choice_balance": true, "rm_oath_middle": true, "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
+				"flags": {"jianxin_choice_balance": true, "jianxin_choice_shield": false, "jianxin_choice_blade": false, "villain_moxiaosheng_3_done": true, "villain_xiaozhige_3_done": true},
 				"react_beats": [
 					{
 						"speaker": "萧止戈",
@@ -2935,18 +2936,26 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 		return WestLakeTenViews.get_story_scene(scene_id, str(flags.get("_westlake_backdrop_override", "")), flags)
 	if scene_id.begins_with("story_bashu_"):
 		return ChengduBashuViews.get_story_scene(scene_id, str(flags.get("_bashu_backdrop_override", "")), flags)
+	if scene_id == "story_shushan_initiation" and bool(flags.get("ch0_completed", false)):
+		return ChapterLoaderCls.get_scene("story_ch1_baishi_post_ch0", flags)
+	if scene_id.begins_with("story_ch0_") or scene_id.begins_with("story_ch1_"):
+		return ChapterLoaderCls.get_scene(scene_id, flags)
 	var d: Dictionary = (STORY_SCENES.get(scene_id, {}) as Dictionary).duplicate(true)
 	if d.is_empty():
 		return d
 	if scene_id == "story_ch3_north_pass_pre":
 		var stance := str(flags.get("sword_heart_stance", ""))
 		if stance.is_empty():
-			if bool(flags.get("jianxin_choice_blade", false)) or bool(flags.get("rm_oath_hypocrisy", false)):
+			if bool(flags.get("jianxin_choice_blade", false)):
 				stance = "break_hypocrisy"
-			elif bool(flags.get("jianxin_choice_balance", false)) or bool(flags.get("rm_oath_middle", false)):
+			elif bool(flags.get("jianxin_choice_balance", false)):
 				stance = "middle_way"
 			elif bool(flags.get("jianxin_choice_shield", false)):
 				stance = "protect_folk"
+			elif bool(flags.get("rm_oath_hypocrisy", false)):
+				stance = "break_hypocrisy"
+			elif bool(flags.get("rm_oath_middle", false)):
+				stance = "middle_way"
 		var beats: Array = (d.get("beats", []) as Array).duplicate(true)
 		var echo_line := ""
 		if stance == "protect_folk":
@@ -3234,19 +3243,34 @@ static func compute_status(state: Dictionary) -> Dictionary:
 	}
 
 
-static func apply_story_choice(scene_id: String, choice_idx: int, state: Dictionary) -> Dictionary:
+static func apply_story_choice(scene_id: String, choice_idx: int, state: Dictionary, persona: RefCounted = null, chronicle: RefCounted = null) -> Dictionary:
 	var flags: Dictionary = state.get("flags", {}) as Dictionary
 	var def := get_story_scene(scene_id, flags)
 	if def.is_empty():
 		return {"ok": false, "message": "未找到剧情章节。"}
 	var choices: Array = def.get("choices", []) as Array
 	var msg := ""
+	var next_action := str(def.get("next_action", ""))
+	var early_ending: Dictionary = {}
+	var resolved_talent := ""
 	if not choices.is_empty():
 		var idx := clampi(choice_idx, 0, choices.size() - 1)
 		var ch: Dictionary = choices[idx] as Dictionary
+		if ch.get("early_ending") is Dictionary and not (ch["early_ending"] as Dictionary).is_empty():
+			early_ending = (ch["early_ending"] as Dictionary).duplicate(true)
+			var e_flag := str(early_ending.get("flag", ""))
+			if not e_flag.is_empty() and flags.has(e_flag):
+				flags[e_flag] = true
+			return {
+				"ok": true,
+				"message": str(early_ending.get("title", "早期结局")),
+				"early_ending": early_ending,
+				"next_action": "",
+			}
 		var tal := str(ch.get("talent", ""))
 		if not tal.is_empty():
 			BuildSystem.select_talent(flags, tal)
+			resolved_talent = tal
 		var st_gains: Dictionary = ch.get("stats", {}) as Dictionary
 		_apply_story_stat_gains(state, st_gains)
 		var f_sets: Dictionary = ch.get("flags", {}) as Dictionary
@@ -3255,6 +3279,23 @@ static func apply_story_choice(scene_id: String, choice_idx: int, state: Diction
 			if k_str == "sword_heart_stance":
 				continue
 			flags[k_str] = f_sets[fk]
+		if bool(ch.get("resolve_origin_breakout_talent", false)):
+			var origin_id := ChapterLoaderCls.origin_from_flags(flags)
+			var breakout_id := str(ch.get("breakout_id", ChapterLoaderCls.breakout_from_flags(flags)))
+			resolved_talent = ChapterLoaderCls.resolve_origin_breakout_talent(origin_id, breakout_id)
+			BuildSystem.select_talent(flags, resolved_talent)
+		if persona != null and ch.get("persona_obs") is Dictionary:
+			var obs := ch["persona_obs"] as Dictionary
+			var obs_id := str(obs.get("id", ""))
+			if not obs_id.is_empty() and persona.has_method("observe"):
+				persona.call("observe", obs_id, obs.get("deltas", {}) as Dictionary, str(obs.get("phase", "p1")))
+		if chronicle != null and ch.get("chronicle_event") is Dictionary:
+			var cev := ch["chronicle_event"] as Dictionary
+			var ev_id := str(cev.get("id", ""))
+			if not ev_id.is_empty() and chronicle.has_method("record"):
+				chronicle.call("record", ev_id, int(cev.get("chapter", 0)), str(cev.get("tag", "")), str(cev.get("summary", "")), cev.get("args", {}) as Dictionary)
+		if ch.has("next_action"):
+			next_action = str(ch.get("next_action", ""))
 		msg = str(ch.get("finish_msg", "已立定志向！"))
 	else:
 		var st_g2: Dictionary = def.get("finish_stats", {}) as Dictionary
@@ -3266,7 +3307,13 @@ static func apply_story_choice(scene_id: String, choice_idx: int, state: Diction
 				continue
 			flags[k2_str] = f_s2[fk2]
 		msg = str(def.get("finish_msg", "剧情推进完成！"))
-	return {"ok": true, "message": msg}
+	return {
+		"ok": true,
+		"message": msg,
+		"next_action": next_action,
+		"resolved_talent": resolved_talent,
+		"early_ending": early_ending,
+	}
 
 
 static func _apply_story_stat_gains(state: Dictionary, st_gains: Dictionary) -> void:

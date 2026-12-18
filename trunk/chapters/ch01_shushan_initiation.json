@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch01",
+  "title": "第一章 · 蜀山拜师与山中初课",
+  "scenes": {
+    "story_ch1_baishi_post_ch0": {
+      "chapter": "第一章 · 蜀山拜师",
+      "title": "山门青石 · 先信后剑",
+      "backdrop": "res://assets/art/courtyard/mountain-gate-v1.png",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_baishi.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "叶知闲",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "neutral",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "正式行礼前，叶知闲没有先递木剑，而是先把一封未封口的素纸信摆在你面前：「蜀山规矩浅，练剑先练人；不许无故欺弱，也不逼谁卖命。如今看了这纸章程，若想下山，仍来得及。」"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "heart",
+          "origin_variants": {
+            "tea": "大师姐沈听岚含笑替你理了理袖口：「听闻你原本是山脚茶坊帮工，端得住烫茶稳得住气，今儿进了门，慢些来也没关系。」",
+            "escort": "大师姐沈听岚看了看你磨厚的老茧点头笑道：「镖局跑出来的稳当身板最吃得消基本功，往后对练我陪你过招。」",
+            "scribe": "大师姐沈听岚轻声笑道：「抄书出身记性好，剑招里藏着的句读与起承转合，你看两遍便能明白。」",
+            "herb": "大师姐沈听岚打量你一眼微笑道：「采药人听惯山风草动，练轻身步法与辨敌气息正好合拍。」"
+          },
+          "text": "大师姐沈听岚持青松木剑立在一旁，温声提醒你不必急着一口吃成胖子。"
+        },
+        {
+          "speaker": "唐小棠 · 顾云舟",
+          "kind": "dialogue",
+          "npc_id": "xiaotang",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "music",
+          "text": "廊下传来清脆药瓶声，唐小棠背着青囊药箱探出半个身子冲你眨眼，身旁摇着纸扇绘本的顾云舟也抱拳行礼：「新师弟总算拜进来了！药堂糖丸管够，后山地图我借你抄！」"
+        },
+        {
+          "speaker": "叶知闲",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "proud",
+          "npc_expr": "happy",
+          "npc_emote": "qi",
+          "text": "你叩首接过青松木剑，不曾改掉自己入山前的底色与命格。叶知闲含笑问：「既已留下来，这一月入门开蒙，你想先从哪一路蜀山剑基练起？」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "先练沉劲护阵 —— 扎稳马步、横剑格架，学会替同行人挡下第一阵风浪",
+          "flags": {
+            "journey_initiated": true,
+            "mentor_lesson_heard": true,
+            "ch1_letter_read": true,
+            "ch1_sword_heavy": true,
+            "ch1_sword_guard": false,
+            "ch1_sword_arts": false
+          },
+          "stats": {"sword": 2, "cultivation": 1, "silver": 60, "mood": 10},
+          "persona_obs": {"id": "obs_ch1_baishi", "phase": "p1", "deltas": {"JP": 1, "SN": 1}},
+          "chronicle_event": {
+            "id": "ev_ch1_sword_heavy",
+            "chapter": 1,
+            "tag": "入门剑路",
+            "summary": "读罢叶知闲素信仍留山拜师，择定「沉劲护阵」作为入门剑基。",
+            "args": {"sword_path": "heavy"}
+          },
+          "next_action": "story_ch1_fellows_and_water",
+          "finish_msg": "拜入蜀山门墙！习得「沉劲护阵」起手，保有原出身命格与路数。"
+        },
+        {
+          "label": "先练守正快剑 —— 专磨「慢半寸」的收势分寸，既能破招亦知留手",
+          "flags": {
+            "journey_initiated": true,
+            "mentor_lesson_heard": true,
+            "ch1_letter_read": true,
+            "ch1_sword_heavy": false,
+            "ch1_sword_guard": true,
+            "ch1_sword_arts": false
+          },
+          "stats": {"cultivation": 2, "affinity_tinglan": 6, "silver": 60, "mood": 10},
+          "persona_obs": {"id": "obs_ch1_baishi", "phase": "p1", "deltas": {"TF": -1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch1_sword_guard",
+            "chapter": 1,
+            "tag": "入门剑路",
+            "summary": "读罢山门素信后留山拜师，择定「守正分寸」作为入门剑基。",
+            "args": {"sword_path": "guard"}
+          },
+          "next_action": "story_ch1_fellows_and_water",
+          "finish_msg": "拜入蜀山门墙！选修「守正快剑」心法，沈听岚随旁指点收势。"
+        },
+        {
+          "label": "先练游侠灵变 —— 把山野坊间带上的巧劲化进松风剑路里灵活应变",
+          "flags": {
+            "journey_initiated": true,
+            "mentor_lesson_heard": true,
+            "ch1_letter_read": true,
+            "ch1_sword_heavy": false,
+            "ch1_sword_guard": false,
+            "ch1_sword_arts": true
+          },
+          "stats": {"understanding": 2, "sword": 1, "silver": 60, "mood": 10},
+          "persona_obs": {"id": "obs_ch1_baishi", "phase": "p1", "deltas": {"JP": -1, "SN": -1}},
+          "chronicle_event": {
+            "id": "ev_ch1_sword_arts",
+            "chapter": 1,
+            "tag": "入门剑路",
+            "summary": "读罢山门素信后留山拜师，择定「游侠灵变」作为入门剑基。",
+            "args": {"sword_path": "arts"}
+          },
+          "next_action": "story_ch1_fellows_and_water",
+          "finish_msg": "拜入蜀山门墙！领悟「游侠灵变」化用之道，感悟稳步精进。"
+        }
+      ]
+    },
+    "story_ch1_fellows_and_water": {
+      "chapter": "第一章 · 同门日课",
+      "title": "端水听雨 · 同门高光与师叔敲打",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_herb_valley.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "唐小棠",
+          "kind": "dialogue",
+          "npc_id": "xiaotang",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "午后山下一名砍柴老汉浑身发抖被抬进药庐，几名外门师兄手忙脚乱想灌热姜汤。唐小棠按住碗沿摇头：「不是风寒，指腹发青是误沾崖缝阴湿瘴苔！灌热汤反而助毒入肺。」三枚银针配一帖冷草煎服下去，一刻钟老汉便稳了脉象。"
+        },
+        {
+          "speaker": "顾云舟",
+          "kind": "dialogue",
+          "npc_id": "yunzhou",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "药庐外石桌上，顾云舟铺开一幅尺许长的手绘蜀山后山风候舆图：「刚才砍柴老汉出事那处沟壑，我上月标注过『秋露渗瘴』。江湖里不光靠剑快能救人——少走一条错路，能多保十个人命。」"
+        },
+        {
+          "speaker": "余观涛",
+          "kind": "dialogue",
+          "npc_id": "guantao",
+          "hero_expr": "neutral",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "text": "暮色时戒律堂长老余观涛踱步巡视剑坪，冷眼盯着你手里晃荡的盛水木盆敲了敲戒尺：「别以为叶掌门带你上山就高枕无忧！端水站桩满不了一月、水洒半碗，蜀山照样按门规遣你下山。」"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "serious",
+          "npc_expr": "happy",
+          "npc_emote": "none",
+          "text": "余师叔走后，沈听岚把木盆舀满清泉放到你掌心，温和笑道：「余师叔嘴硬心实，怕新弟子浮躁吃亏。头这一个月不摸铁剑，你打算怎么磨过这一盆清水？」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "邀上小棠与云舟结伴对练端水，彼此看着肩线稳不稳、累了就换手讲个笑话",
+          "flags": {"ch1_fellows_met": true},
+          "stats": {"affinity_xiaotang": 4, "affinity_yunzhou": 4, "cultivation": 1, "mood": 6},
+          "persona_obs": {"id": "obs_ch1_water_basin", "phase": "p1", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch1_fellows_water",
+            "chapter": 1,
+            "tag": "日课",
+            "summary": "山门初课与唐小棠、顾云舟彼此照应，共同磨过一月端水静桩。",
+            "args": {"style": "together"}
+          },
+          "next_action": "story_ch1_guicha_and_stele",
+          "finish_msg": "笑声伴着水波纹渐渐沉定，你与同门之间多了几分不言自明的默契。"
+        },
+        {
+          "label": "独自守在听雨檐下对着水面静站，从盆中倒影一点点修正呼吸节拍",
+          "flags": {"ch1_fellows_met": true},
+          "stats": {"cultivation": 2, "understanding": 1, "mood": 5},
+          "persona_obs": {"id": "obs_ch1_water_basin", "phase": "p1", "deltas": {"EI": -1, "SN": 1}},
+          "chronicle_event": {
+            "id": "ev_ch1_fellows_water",
+            "chapter": 1,
+            "tag": "日课",
+            "summary": "檐下独守水盆静站一月，从细微水纹里体察呼吸与重心的落点。",
+            "args": {"style": "solo"}
+          },
+          "next_action": "story_ch1_guicha_and_stele",
+          "finish_msg": "三十日晨昏下来，水盆波心竟稳得能清晰照出檐角松针！"
+        }
+      ]
+    },
+    "story_ch1_guicha_and_stele": {
+      "chapter": "第一章 · 无名归茶与夜碑",
+      "title": "柴间旧剑 · 剑碑两盏半凉茶",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_pine_cliff.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "mentor",
+          "hero_expr": "surprised",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "端水满月那天傍晚，你帮伙房老伯整理积灰柴间，在茶饼纸包底层翻出一柄素净无铭的精铁长剑——剑身重心极稳，刃口磨得柔和却隐有清光。老伯笑摆摆手说「早年寄放的旧剑，既合手便归你用，权当一盏归茶」。"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "mentor",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "夜半睡不着，你拎着新得的无名铁剑去后山剑坪试手。行到崖边古剑碑前时，月色清冷——青石供案上竟平白摆着两只尚带微温的白瓷茶盏：左边一盏茶水未动，右边一盏已饮去大半。"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "monologue",
+          "npc_id": "mentor",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "子时的风吹过剑碑「莫负初心」四字。究竟是谁夜深上山斟了这两盏茶？为何只饮一盏、留下另一盏在这无人空碑前微凉？"
+        }
+      ],
+      "choices": [
+        {
+          "label": "细看茶渍余温与石台脚印浅深，默记在心，次日不声张只留心察看",
+          "flags": {"ch1_guicha_acquired": true, "ch1_stele_tea_seen": true},
+          "stats": {"sword": 2, "understanding": 1},
+          "persona_obs": {"id": "obs_ch1_stele_tea", "phase": "p1", "deltas": {"SN": 1, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch1_guicha_stele",
+            "chapter": 1,
+            "tag": "奇遇与疑窦",
+            "summary": "伙房得无名归茶剑；夜登后山见剑碑供案两盏茶仅饮其一。",
+            "args": {"reaction": "inspect"}
+          },
+          "next_action": "story_ch1_zhou_reply",
+          "finish_msg": "习得归茶旧剑发力诀窍，并记下了古碑前那道微温却无人回应的茶香。"
+        },
+        {
+          "label": "解下随身水囊替空着的那半盏添上温水，心想若真有故人未归，也别让茶冷透了",
+          "flags": {"ch1_guicha_acquired": true, "ch1_stele_tea_seen": true},
+          "stats": {"sword": 2, "affinity_tinglan": 3, "mood": 6},
+          "persona_obs": {"id": "obs_ch1_stele_tea", "phase": "p1", "deltas": {"SN": -1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch1_guicha_stele",
+            "chapter": 1,
+            "tag": "奇遇与疑窦",
+            "summary": "伙房得无名归茶剑；夜见剑碑两盏孤茶，轻手添温以待未归之人。",
+            "args": {"reaction": "warm"}
+          },
+          "next_action": "story_ch1_zhou_reply",
+          "finish_msg": "归茶铁剑入手温润趁手，你在月色下替那方古碑静静斟满半盏。"
+        }
+      ]
+    },
+    "story_ch1_zhou_reply": {
+      "chapter": "第一章 · 镇上回信与晨钟",
+      "title": "封坊传信 · 晨钟初响",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_market_street.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "luo_songnian",
+          "hero_expr": "serious",
+          "npc_expr": "worried",
+          "npc_emote": "drop",
+          "text": "次日破晓，山下挑脚捎上青石镇周师傅托人转递的回信：镇外官桥近来被一位姓杜的主事强帖封查木作坊，想逼匠人画水道图纸。周师傅硬撑着没交出底稿，铺门暂时贴了封条。"
+        },
+        {
+          "speaker": "周师傅（信笺字迹）",
+          "kind": "dialogue",
+          "npc_id": "luo_songnian",
+          "hero_expr": "serious",
+          "npc_expr": "happy",
+          "npc_emote": "wood",
+          "text": "纸角虽然沾着木屑，字却写得笨拙而踏实：「娃儿放心在山上学艺！老汉手里的图纸锁得稳当，你切莫为镇上这点事分心急着下山。等开春把桥修利索了，大伯还等着看你背剑走过桥头。」"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "proud",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "远处蜀山大殿响起清亮晨钟。沈听岚提剑站在听雨廊光影里朝你招手：「站满一月只是开篇——师父说今日起可往后山剑坪演练松风剑式、游历山门镇市，待火候够了再去松院同真人试锋！」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "仔细写好一封回信托山脚挑脚带回：请周师傅护好身子，待自己剑成定回青石看望",
+          "flags": {"ch1_zhou_reply_read": true, "ch1_zhou_promise_seen": true, "ch1_early_dawn_stance_set": true},
+          "stats": {"mood": 8, "silver": 40},
+          "persona_obs": {"id": "obs_ch1_dawn_reflection", "phase": "p1", "deltas": {"JP": 1, "EI": 1}},
+          "chronicle_event": {
+            "id": "ev_ch1_complete",
+            "chapter": 1,
+            "tag": "初成",
+            "summary": "读周师傅封坊回信后工整写信相约再会，正式开启蜀山山门修行。",
+            "args": {"letter_reply": "promised"}
+          },
+          "finish_msg": "第一章《蜀山拜师》礼成！听雨廊、后山剑坪与青石集镇日常已全部为你敞开。"
+        },
+        {
+          "label": "把信折好贴身藏进襟里，话不多说，迎着晨雾提剑步入后山剑坪开始早课",
+          "flags": {"ch1_zhou_reply_read": true, "ch1_zhou_promise_seen": true, "ch1_early_dawn_stance_set": true},
+          "stats": {"sword": 1, "mood": 8},
+          "persona_obs": {"id": "obs_ch1_dawn_reflection", "phase": "p1", "deltas": {"JP": -1, "EI": -1}},
+          "chronicle_event": {
+            "id": "ev_ch1_complete",
+            "chapter": 1,
+            "tag": "初成",
+            "summary": "贴身收妥周师傅来信，沉默提剑步入晨雾剑坪开始蜀山修行。",
+            "args": {"letter_reply": "silent"}
+          },
+          "finish_msg": "第一章《蜀山拜师》礼成！青石桥的牵挂已藏进袖中，现在可自由习剑与闯荡蜀山！"
+        }
+      ]
+    }
+  }
+}

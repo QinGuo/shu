@@ -112,6 +112,10 @@ static func build_entry_spec(view: Control, board: RefCounted) -> Dictionary:
 
 	var stage_entry := WuxiaScenicBattleStage.catalog_entry(stage_id)
 	var terrain := WuxiaScenicBattleStage.terrain_spec(stage_id)
+	if board != null and (board as Object).has_meta("scenic_terrain_override"):
+		var ov: Variant = (board as Object).get_meta("scenic_terrain_override")
+		if ov is Dictionary and not (ov as Dictionary).is_empty():
+			terrain = (ov as Dictionary).duplicate(true)
 	var title := str(view.get_meta("battle_title_prefix", "")) if is_instance_valid(view) else ""
 	if title.is_empty() and board != null:
 		title = str(board.get("title"))

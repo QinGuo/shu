@@ -777,6 +777,12 @@ func _build_onboarding_modal() -> void:
 	var g_btn := _btn("先看新手指南", "OnboardGuideBtn", guide_cb, Color("#e8dec8"), Color("#dfd0b2"), Color("#8e7952"), 1, Color("#2b261f"), 14, 44)
 	foot.add_child(g_btn)
 
+	var pro_cb := func() -> void:
+		_close_onboarding_modal()
+		_invoke("on_start_prologue")
+	var pro_btn := _btn("★ 序章纵切（Ch0夜雨→Ch1拜师）", "OnboardStartPrologueBtn", pro_cb, Color("#255849"), Color("#2f6e5b"), GOLD, 1, CREAM_INK, 13, 44)
+	foot.add_child(pro_btn)
+
 	var f_sp := Control.new()
 	f_sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(f_sp)

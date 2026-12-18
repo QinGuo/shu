@@ -23,6 +23,7 @@ const Chapter1BuildSystem := preload("res://scripts/chapter1/chapter1_build_syst
 const Chapter1BuildOverlay := preload("res://scripts/chapter1/chapter1_build_overlay.gd")
 const Chapter1SliceDirector := preload("res://scripts/chapter1/chapter1_slice_director.gd")
 const Chapter1FullJourneyDirector := preload("res://scripts/chapter1/chapter1_full_journey_director.gd")
+const Ch0TeahouseSkirmishDirector := preload("res://scripts/chapter1/ch0_teahouse_skirmish_director.gd")
 const Chapter1StoryTheatreOverlay := preload("res://scripts/chapter1/chapter1_story_theatre_overlay.gd")
 const Chapter1HomeGuideOverlay := preload("res://scripts/chapter1/chapter1_home_guide_overlay.gd")
 const XiakeCharacterActor := preload("res://scripts/chapter1/xiake_character_actor.gd")
@@ -507,6 +508,7 @@ func _mount_release_title_screen() -> void:
 		"confirm_ctrl": rel_confirm,
 		"on_continue": on_continue_cb,
 		"on_start_journey": _request_full_journey_start,
+		"on_start_prologue": _request_prologue_slice_start,
 		"on_start_year": _request_year_cultivation_start,
 		"on_open_save": _open_save_overlay,
 		"on_open_codex": _open_codex_overlay,
@@ -1123,6 +1125,17 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	for cname_s: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		hero_slice_btn.add_theme_color_override(cname_s, Color("#fff8e4"))
 	sub_campaign_row.add_child(hero_slice_btn)
+
+	var prologue_slice_btn := _make_button("★ 序章纵切 (Ch0-Ch1)", "StartPrologueSliceButton", _request_prologue_slice_start, locked)
+	prologue_slice_btn.focus_mode = Control.FOCUS_ALL
+	prologue_slice_btn.custom_minimum_size.y = 33
+	prologue_slice_btn.add_theme_font_size_override("font_size", 12)
+	prologue_slice_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	prologue_slice_btn.add_theme_stylebox_override("normal", _panel_style(Color("#255849"), Color("#d8b668"), 5, 1, 5))
+	prologue_slice_btn.add_theme_stylebox_override("hover", _panel_style(Color("#2f6e5b"), Color("#ffe596"), 5, 1, 5))
+	for cname_p: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		prologue_slice_btn.add_theme_color_override(cname_p, Color("#fff8e4"))
+	sub_campaign_row.add_child(prologue_slice_btn)
 
 	if start_btn != null:
 		start_btn.reparent(sub_campaign_row, false)
@@ -2410,9 +2423,15 @@ func _build_battle_settings_drawer(view: Control, header: Node, leave_btn: Butto
 		)
 		if mc.has_signal("auto_pilot_changed"):
 			mc.connect("auto_pilot_changed", func(on: bool) -> void: sync_auto_btn.call(on))
+		if mc.has_signal("manual_mode_changed"):
+			mc.connect("manual_mode_changed", func(on: bool) -> void:
+				if is_instance_valid(auto_mode_btn):
+					auto_mode_btn.visible = not on
+			)
 		header.add_child(auto_mode_btn)
 		header.move_child(auto_mode_btn, leave_btn.get_index())
 		sync_auto_btn.call(bool(mc.get("auto_pilot_enabled")))
+		auto_mode_btn.visible = not bool(mc.get("manual_mode"))
 	header.add_child(gear)
 	header.move_child(gear, leave_btn.get_index())
 	leave_btn.text = "← 返廊" if (_view_mode == "game" and _session != null) else "← 返回"
@@ -4283,6 +4302,22 @@ func _request_full_journey_start() -> void:
 	_perform_launch(0, "journey")
 
 
+func _request_prologue_slice_start() -> void:
+	if _input_busy or _is_performing():
+		return
+	if _session != null and _session_has_progress():
+		_confirmation = {
+			"index": 0,
+			"mode": "prologue_slice",
+			"message": "开启《第零章·溪畔夜雨 → 第一章·蜀山拜师》序章纵切，会替换当前运行中的进度。是否确认？"
+		}
+		_selected_index = 0
+		_set_status("请先确认如何处理当前进度。")
+		_render()
+		return
+	_perform_launch(0, "prologue_slice")
+
+
 func _request_playable_slice_start() -> void:
 	if _input_busy or _is_performing():
 		return
@@ -4375,8 +4410,21 @@ func _request_month_cultivation_start() -> void:
 
 
 func _perform_launch(index: int, mode: String) -> void:
-	if not _restoring_save_snapshot and mode in ["new", "year", "month", "journey", "slice"]:
+	if not _restoring_save_snapshot and mode in ["new", "year", "month", "journey", "slice", "prologue_slice"]:
 		Chapter1SaveOverlay.reset_dual_city_progress()
+	if mode == "prologue_slice":
+		super._perform_launch(index, "new")
+		var ch1_p := _session as Chapter1Session
+		if ch1_p != null:
+			ch1_p.enable_journey_mode()
+			ch1_p.reset_narrative_ledgers()
+			if _store != null and bool(ch1_p.call("can_save")):
+				_store.call("save_session", ch1_p)
+			_set_status("已开启《第零章 · 溪畔夜雨茶寮》序章纵切！", false)
+			_render()
+			_play_ink_transition("秋雨茶寮 · 初入江湖")
+			_open_story_theatre("story_ch0_teahouse_open")
+		return
 	if mode == "journey":
 		var force_ngp := _pending_ngplus_journey
 		_pending_ngplus_journey = false
@@ -4467,6 +4515,17 @@ func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) ->
 	ov.scene_completed.connect(func(sid: String, cidx: int) -> void:
 		_on_story_theatre_completed(sid, cidx, on_done_cb)
 	)
+	ov.early_ending_reached.connect(func(eid: String, flag_name: String, title_txt: String) -> void:
+		Chapter1NgPlus.record_early_ending(eid, title_txt, legacy_path)
+		var ch1_ee := _session as Chapter1Session
+		if ch1_ee != null and ch1_ee.state.get("flags") is Dictionary and not flag_name.is_empty():
+			var fl_ee: Dictionary = ch1_ee.state["flags"] as Dictionary
+			if fl_ee.has(flag_name):
+				fl_ee[flag_name] = true
+			if ch1_ee.chronicle_ledger != null:
+				ch1_ee.chronicle_ledger.call("record", "ev_" + eid, 0, "分岔", "曾在抉择中触及「%s」后回溯本心。" % title_txt, {"ending_id": eid})
+			ch1_ee.save_narrative_sidecar()
+	)
 	ov.closed.connect(_close_story_theatre)
 	var st_flags: Dictionary = {}
 	if _view_mode == "game" and _session != null:
@@ -4538,8 +4597,11 @@ func _on_story_theatre_completed(scene_id: String, choice_idx: int, on_done_cb: 
 		if str(sq_cd.get("story_id", "")) == scene_id:
 			ChengduBashuViewsDirector.record_side_done(str(sq_cd.get("id", "")))
 	var ch1 := _session as Chapter1Session
+	var next_action := ""
 	if ch1 != null:
-		var res := Chapter1FullJourneyDirector.apply_story_choice(scene_id, choice_idx, ch1.state)
+		var res := Chapter1FullJourneyDirector.apply_story_choice(scene_id, choice_idx, ch1.state, ch1.persona_state, ch1.chronicle_ledger)
+		ch1.save_narrative_sidecar()
+		next_action = str(res.get("next_action", ""))
 		if _store != null and bool(ch1.call("can_save")):
 			_store.call("save_session", ch1)
 		_set_status(str(res.get("message", "")), not bool(res.get("ok", false)))
@@ -4549,6 +4611,58 @@ func _on_story_theatre_completed(scene_id: String, choice_idx: int, on_done_cb: 
 	_sync_chengdu_quest_ui()
 	if on_done_cb.is_valid():
 		on_done_cb.call()
+	elif next_action == "ch0_teahouse_skirmish":
+		_launch_ch0_teahouse_skirmish()
+	elif next_action.begins_with("story_"):
+		_open_story_theatre(next_action)
+
+
+func _launch_ch0_teahouse_skirmish() -> void:
+	if is_instance_valid(_formation):
+		_close_formation()
+	var pack := _current_pack() if _session != null else _featured_pack()
+	if pack.is_empty():
+		return
+	var st := _snapshot() if _session != null else {}
+	var board := Ch0TeahouseSkirmishDirector.make_ch0_board(pack, st)
+	_last_battle_launch = {"kind": "ch0_skirmish", "is_free": false}
+	_human_duel_formal = true
+	var view := WoodenView.new()
+	view.name = "Ch0TeahouseSkirmish"
+	_configure_wooden_view(view)
+	_configure_formation_presentation(view)
+	_apply_scenic_stage_to_view(view, "stage_tingyu_rain")
+	view.courtyard_hour = "戌时"
+	view.setup(board)
+	view.closed.connect(_on_ch0_teahouse_skirmish_closed.bind(view, board))
+	_formation = view
+	if is_instance_valid(_screen):
+		_screen.hide()
+	add_child(view)
+	_decorate_courtyard_human_view(view, board, false)
+	view.set_meta("battle_title_prefix", "第零章 · 溪畔夜雨茶寮")
+	view.set_meta("music_suite", "sword_skirmish")
+	if view._title_label != null:
+		view._title_label.text = "第零章 · 溪畔夜雨茶寮（初试护身）"
+	_sync_music_suite()
+	call_deferred("_auto_start_puzzle_manual_mode", view)
+
+
+func _on_ch0_teahouse_skirmish_closed(view: WoodenView, _board: WoodenSession.WoodenFormation) -> void:
+	if _formation != view:
+		return
+	_close_formation()
+	var ch1 := _session as Chapter1Session
+	if ch1 != null:
+		if ch1.state.get("flags") is Dictionary:
+			(ch1.state["flags"] as Dictionary)["ch0_skirmish_done"] = true
+		if ch1.chronicle_ledger != null:
+			ch1.chronicle_ledger.call("record", "ev_ch0_skirmish_won", 0, "战阵", "夜雨茶寮牵制差役三息，迎得沈听岚乌木剑鞘横格解围。", {})
+		ch1.save_narrative_sidecar()
+		if _store != null and bool(ch1.call("can_save")):
+			_store.call("save_session", ch1)
+	_render()
+	_open_story_theatre("story_ch0_oath_and_dawn")
 
 
 ## Phones held sideways (~390 CSS px tall): shrink the design frame from 1440x900 to 720 tall and
@@ -4712,9 +4826,14 @@ func _close_slice_finale() -> void:
 
 func _input(event: InputEvent) -> void:
 	if _system_menu_open and event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_ESCAPE:
+		var vp := get_viewport() if is_inside_tree() else null
+		if vp != null and vp.is_inside_tree():
+			vp.set_input_as_handled()
 		_toggle_system_menu()
-		get_viewport().set_input_as_handled()
 		return
+	if is_instance_valid(_formation) and event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_ESCAPE:
+		if _formation.get_node_or_null("Hd2dManualTacticsController") != null:
+			return
 	super._input(event)
 
 
@@ -6291,6 +6410,10 @@ func _on_save_snapshot_restored(snapshot: Dictionary, label: String) -> void:
 		return
 	if has_chron:
 		Chapter1SaveOverlay.apply_dual_city_bundle(chron_bundle)
+		if _session != null and _session.has_method("import_narrative_bundle") and chron_bundle.get("narrative") is Dictionary:
+			_session.call("import_narrative_bundle", chron_bundle["narrative"] as Dictionary)
+			if _session.has_method("save_narrative_sidecar"):
+				_session.call("save_narrative_sidecar")
 	_view_mode = "game"
 	_confirmation.clear()
 	_saved_revision = int(_snapshot().get("revision", 0))
@@ -7880,6 +8003,8 @@ class _MoveHotkeyListener extends Node:
 		if hotkey_actions.has(ke.keycode):
 			var fn: Callable = hotkey_actions[ke.keycode]
 			if fn.is_valid():
+				var vp := get_viewport() if is_inside_tree() else null
+				if vp != null and vp.is_inside_tree():
+					vp.set_input_as_handled()
 				fn.call()
-				get_viewport().set_input_as_handled()
 
