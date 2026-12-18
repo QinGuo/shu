@@ -4622,6 +4622,8 @@ func _on_story_theatre_completed(scene_id: String, choice_idx: int, on_done_cb: 
 	_sync_chengdu_quest_ui()
 	if next_action == "ch0_teahouse_skirmish":
 		_launch_ch0_teahouse_skirmish()
+	elif next_action == "ch2_workshop_skirmish":
+		_launch_ch2_workshop_skirmish(on_done_cb)
 	elif next_action.begins_with("story_"):
 		_open_story_theatre(next_action, on_done_cb)
 	elif on_done_cb.is_valid():
@@ -4674,6 +4676,63 @@ func _on_ch0_teahouse_skirmish_closed(view: WoodenView, _board: WoodenSession.Wo
 			_store.call("save_session", ch1)
 	_render()
 	_open_story_theatre("story_ch0_oath_and_dawn")
+
+
+func _launch_ch2_workshop_skirmish(on_done_cb: Callable = Callable()) -> void:
+	if is_instance_valid(_formation):
+		_close_formation()
+	var pack := _current_pack() if _session != null else _featured_pack()
+	if pack.is_empty():
+		return
+	var st := _snapshot() if _session != null else {}
+	var board := Ch0TeahouseSkirmishDirector.make_ch2_workshop_board(pack, st)
+	_last_battle_launch = {"kind": "ch2_workshop_skirmish", "is_free": false}
+	_human_duel_formal = true
+	var view := WoodenView.new()
+	view.name = "Ch2WorkshopSkirmish"
+	_configure_wooden_view(view)
+	_configure_formation_presentation(view)
+	_apply_scenic_stage_to_view(view, "stage_market_street")
+	view.courtyard_hour = "戌时"
+	view.setup(board)
+	view.closed.connect(_on_ch2_workshop_skirmish_closed.bind(view, board, on_done_cb))
+	_formation = view
+	if is_instance_valid(_screen):
+		_screen.hide()
+	add_child(view)
+	_decorate_courtyard_human_view(view, board, false)
+	view.set_meta("battle_title_prefix", "第二章 · 青石封坊护匣")
+	view.set_meta("music_suite", "sword_skirmish")
+	if view._title_label != null:
+		view._title_label.text = "第二章 · 青石封坊护匣（亮剑退敌）"
+	_sync_music_suite()
+	call_deferred("_auto_start_puzzle_manual_mode", view)
+
+
+func _on_ch2_workshop_skirmish_closed(view: WoodenView, board: WoodenSession.WoodenFormation, on_done_cb: Callable) -> void:
+	if _formation != view:
+		return
+	_close_formation()
+	var ch1 := _session as Chapter1Session
+	var won := str(board.outcome) in ["胜", "victory"]
+	if ch1 != null:
+		if won:
+			if ch1.state.get("flags") is Dictionary:
+				(ch1.state["flags"] as Dictionary)["ch2_workshop_duel_won"] = true
+			if ch1.state.get("stats") is Dictionary:
+				var sts: Dictionary = ch1.state["stats"] as Dictionary
+				sts["silver"] = int(sts.get("silver", 0)) + 35
+				sts["mood"] = clampi(int(sts.get("mood", 50)) + 6, 0, 100)
+			if ch1.chronicle_ledger != null:
+				ch1.chronicle_ledger.call("record", "ev_ch2_workshop_duel_won", 2, "封坊退敌", "夜探青石封坊当街拔剑击退青城外院暗探，护回周师傅半筐老梨木凿。", {})
+			_set_status("护住周师傅半筐老梨木凿！钱文 +35 · 心境 +6", false)
+		else:
+			_set_status("暗探纠缠后撤离，你妥善安顿老梨木凿迎着月色上山。", true)
+		ch1.save_narrative_sidecar()
+		if _store != null and bool(ch1.call("can_save")):
+			_store.call("save_session", ch1)
+	_render()
+	_open_story_theatre("story_ch2_l2_slow_half_inch", on_done_cb)
 
 
 ## Phones held sideways (~390 CSS px tall): shrink the design frame from 1440x900 to 720 tall and

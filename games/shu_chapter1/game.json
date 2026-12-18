@@ -528,8 +528,14 @@
     "north_pass_gate_opened": false,
     "ch8_north_pass_settled": false,
     "ch2_workshop_resolved": false,
+    "ch2_workshop_duel_won": false,
+    "ch3_fengliu_knife_found": false,
+    "ch4_h2_nine_lamps_done": false,
     "ch4_xiaotang_clinic_done": false,
-    "ch5_yunzhou_map_done": false
+    "ch5_l4_letter_done": false,
+    "ch5_yunzhou_map_done": false,
+    "ch6_s3_old_fire_seen": false,
+    "ch6_l5_firepit_done": false
   },
   "theme": {
     "accent": "#397C78",

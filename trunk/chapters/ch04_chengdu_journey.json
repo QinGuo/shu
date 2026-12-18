@@ -46,7 +46,7 @@
       ],
       "choices": [
         {
-          "label": "喝完三文钱醪糟汤，随祝红缨回看万里桥扣船公文（进入【H4】封埠还是放行药船）",
+          "label": "喝完三文钱醪糟汤，先随祝红缨回醉仙居对账点灯再看扣船公文",
           "flags": {"heroine_hongying_1_done": true, "city_story_cd_bridge_done": true},
           "stats": {"affinity_hongying": 4, "mood": 6},
           "persona_obs": {"id": "obs_ch4_bridge", "phase": "p2", "deltas": {"EI": 1, "SN": 1}},
@@ -57,8 +57,67 @@
             "summary": "万里桥截获假干姜官铁与假封条，醉仙居九灯之下与祝红缨定盟护栈（并无意中向杜承简提起周师傅姓名）。",
             "args": {}
           },
+          "next_action": "story_ch4_h2_nine_lamps",
+          "finish_msg": "回到醉仙居，堂前算珠声与巷外风灯正暖。"
+        }
+      ]
+    },
+    "story_ch4_h2_nine_lamps": {
+      "chapter": "第四章 · 醉仙居与银杏夜巷",
+      "title": "【H2/H3】三文碎账与银杏九盏灯",
+      "backdrop": "res://assets/art/battle_plates/plate_chengdu_wanli.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_hongying_ginkgo.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "祝红缨",
+          "kind": "dialogue",
+          "npc_id": "hongying",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "醉仙居打烊后油灯轻微爆响，祝红缨把一叠厚账本摔上柜台，指尖拨得红木算珠脆响连连：「这包川西鲜姜多称了一两还是少算了三文钱，差一文都不行！你们山门大侠整日只知挥剑讲大义，可见过三文钱买不起一帖抓药方子的苦命人？」"
+        },
+        {
+          "speaker": "祝红缨",
+          "kind": "dialogue",
+          "npc_id": "hongying",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "heart",
+          "text": "核完账走出后巷，秋风卷着金黄银杏叶飘落。祝红缨仰起下巴替廊檐挂稳第九盏长明灯，语气放软下来：「这九盏灯是我爹当年立下的规矩——不是点给江湖名侠看的体面，是半夜拉货的脚夫、守着药锅的寡母走到巷口时，一眼能看见前面还亮着人烟。」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 接过算盘替她核清三文碎账，帮着把第九盏风灯挂稳廊檐 · 烟火同心（信任/情意+）",
+          "flags": {"rm_active": true, "rm_h2_b": false, "ch4_h2_nine_lamps_done": true},
+          "stats": {"affinity_hongying": 5, "mood": 6},
+          "persona_obs": {"id": "obs_ch4_h2", "phase": "p2", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch4_h2_nine_lamps",
+            "chapter": 4,
+            "tag": "九灯烟火",
+            "summary": "在醉仙居与祝红缨核清三文账目并共点银杏夜巷九盏长明灯。",
+            "args": {"warm": true}
+          },
           "next_action": "story_ch4_h1_h4_decision",
-          "finish_msg": "船货账单铺上酒案，码头风声正紧。"
+          "finish_msg": "第九盏风灯稳稳亮进秋夜，堂外急脚却送来了官府封埠催条。"
+        },
+        {
+          "label": "只道江湖人不计三文小利，提枪去巷口巡查守夜即可 · 侠客疏离",
+          "flags": {"rm_active": true, "rm_h2_b": true, "ch4_h2_nine_lamps_done": true},
+          "stats": {"sword": 1, "understanding": 1},
+          "persona_obs": {"id": "obs_ch4_h2", "phase": "p2", "deltas": {"EI": -1, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch4_h2_nine_lamps",
+            "chapter": 4,
+            "tag": "九灯烟火",
+            "summary": "在银杏夜巷替醉仙居守夜巡街，未与祝红缨细算三文账目。",
+            "args": {"warm": false}
+          },
+          "next_action": "story_ch4_h1_h4_decision",
+          "finish_msg": "祝红缨独自拨完最后一行算珠合上账本，转眼便迎上官府封埠急报。"
         }
       ]
     },
@@ -95,7 +154,7 @@
       "choices": [
         {
           "label": "★ 放行急药船 · 按商栈互助担下风险：「救命药一刻不能耽误，官铁漏网我们用腿追回来！」",
-          "flags": {"rm_active": true, "rm_h4_seal": false, "rm_h2_b": false},
+          "flags": {"rm_active": true, "rm_h4_seal": false},
           "stats": {"affinity_hongying": 6, "mood": 6},
           "persona_obs": {"id": "obs_ch4_h4", "phase": "p2", "deltas": {"TF": -1, "JP": -1}},
           "chronicle_event": {

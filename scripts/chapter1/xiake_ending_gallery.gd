@@ -27,6 +27,9 @@ const ENSEMBLE_SEALS: Array[Dictionary] = [
 const CLOSURE_EPILOGUES: Array[Dictionary] = [
 	{"id": "ch7_three_eve", "label": "群芳雪夜三约", "scene_id": "story_ch7_three_heroines_eve"},
 	{"id": "pre_tianheng_eve", "label": "天衡灯前拭剑", "scene_id": "story_pre_tianheng_eve"},
+	{"id": "ch3_s4_knife", "label": "镇口缺耳刻刀", "scene_id": "story_ch3_s4_fengliu_knife"},
+	{"id": "ch6_s3_old_fire", "label": "清规旧火私谈", "scene_id": "story_ch6_s3_old_fire_dialogue"},
+	{"id": "ch6_l5_firepit", "label": "古坛雨夜火塘", "scene_id": "story_ch6_l5_rain_firepit"},
 	{"id": "chuxi_umbrella", "label": "共执青荷伞", "scene_id": "story_epilogue_chuxi_umbrella"},
 	{"id": "hongying_redguard", "label": "赤卫归乡簿", "scene_id": "story_epilogue_hongying_redguard"},
 	{"id": "moxiaosheng_unmasked", "label": "青城雪卸面", "scene_id": "story_epilogue_moxiaosheng_unmasked"},

@@ -37,43 +37,101 @@
         {
           "speaker": "【旁白】",
           "kind": "narration",
-          "npc_id": "tinglan",
+          "npc_id": "chuxi",
           "hero_expr": "thoughtful",
           "npc_expr": "serious",
           "npc_emote": "none",
-          "text": "恰逢蜀山信鸽冒雨扑至——沈听岚留在山门禁存阁又追出一页旧档来函催问进度。此刻你手边信笺两半，正要择定回听岚的措辞并赴明早听雨阁约。"
+          "text": "雨丝打在青荷伞面上沙沙作响。林楚汐静静看着湖心一叶孤舟，只等你回一句：究竟是按她的法子分头撑稳伞骨、由她亲自渡湖见旧人，还是硬要替她担下这段水路？"
         }
       ],
       "choices": [
         {
-          "label": "★ 尊重楚汐亲自渡湖，并给听岚写一封热腾腾报平安的私信（「我一切安好，勿念」）",
-          "flags": {"rm_active": true, "rm_c2_a": false, "rm_l4_official": false, "heroine_chuxi_1_done": true},
-          "stats": {"affinity_chuxi": 6, "affinity_tinglan": 4, "mood": 6},
+          "label": "★ 尊重林楚汐亲自渡湖见老船工，留下来帮她用蜂蜡铜针补稳碧荷伞骨（信任/情意+）",
+          "flags": {"rm_active": true, "rm_c2_a": false, "heroine_chuxi_1_done": true},
+          "stats": {"affinity_chuxi": 6, "mood": 6},
           "persona_obs": {"id": "obs_ch5_c2l4", "phase": "p2", "deltas": {"TF": -1, "EI": 1}},
           "chronicle_event": {
             "id": "ev_ch5_c2_respect",
             "chapter": 5,
             "tag": "孤山焙书",
-            "summary": "在孤山旧书铺陪林楚汐焙书补伞、尊重她亲自渡湖见老船工，并回沈听岚私信报平安（祝红缨依时空坐镇成都未入临安）。",
-            "args": {"c2": "respect", "l4": "private"}
+            "summary": "在孤山旧书铺陪林楚汐焙书补伞，尊重她亲自渡湖见老船工（祝红缨依时空坐镇成都未入临安）。",
+            "args": {"c2": "respect"}
           },
-          "next_action": "story_ch5_m5_fire_and_c4",
-          "finish_msg": "修完碧荷伞骨又寄出私信，孤山雨夜暂得喘息。"
+          "next_action": "story_ch5_l4_shushan_letter",
+          "finish_msg": "修完碧荷伞骨送别孤舟，窗外忽传蜀山信鸽拍响落檐之声。"
         },
         {
-          "label": "仍按师门公文例式回函沈听岚，并坚持要替林楚汐代渡西湖",
-          "flags": {"rm_active": true, "rm_c2_a": true, "rm_l4_official": true, "heroine_chuxi_1_done": true},
-          "stats": {"understanding": 1, "affinity_tinglan": -1},
+          "label": "坚持替林楚汐代渡西湖见老船工，怕她独自涉险（理解+1）",
+          "flags": {"rm_active": true, "rm_c2_a": true, "heroine_chuxi_1_done": true},
+          "stats": {"understanding": 1},
           "persona_obs": {"id": "obs_ch5_c2l4", "phase": "p2", "deltas": {"TF": 1, "JP": 1}},
           "chronicle_event": {
-            "id": "ev_ch5_l4_official",
+            "id": "ev_ch5_c2_proxy",
             "chapter": 5,
-            "tag": "公文越代",
-            "summary": "仅按公文例式回复沈听岚急信，并执意替林楚汐代担渡湖之险。",
-            "args": {"c2": "proxy", "l4": "official"}
+            "tag": "孤山越代",
+            "summary": "在孤山旧书铺坚持替林楚汐代渡西湖见老船工，反令她眼底生出三分疏离。",
+            "args": {"c2": "proxy"}
+          },
+          "next_action": "story_ch5_l4_shushan_letter",
+          "finish_msg": "林楚汐淡声应下转身收起书卷，檐前正落下一封蜀山急信。"
+        }
+      ]
+    },
+    "story_ch5_l4_shushan_letter": {
+      "chapter": "第五章 · 蜀山孤灯急信",
+      "title": "【L4】留山查档信笺与涂改重写的半行",
+      "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "tinglan",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "大雨夜里，蜀山信鸽湿淋淋地扑进孤山小院檐下。你拆开竹筒，前两页是沈听岚工整抄录的禁存阁旧档：二十年前青城清规堂移交物证、十年前天衡铁楔批号一一清晰如刻，冷峻得不带半句废话。"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "sad",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "可翻到末页右下角，墨迹却被涂掉两回又极浅地补回一行：「江南阴雨湿冷，左臂旧伤若隐隐作痛莫再硬熬；山门一切安好，师父仍按时喝茶——不必急着赶回，只需写明几时动身。」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 写完临安查案回执后另附一页私信报平安，叮嘱她留山翻卷莫忘温茶 · 【L4】双向回应（情意+）",
+          "flags": {"rm_active": true, "rm_l4_official": false, "ch5_l4_letter_done": true},
+          "stats": {"affinity_tinglan": 6, "mood": 5},
+          "persona_obs": {"id": "obs_ch5_l4", "phase": "p2", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch5_l4_letter",
+            "chapter": 5,
+            "tag": "孤灯回信",
+            "summary": "临安雨夜给留守蜀山查档的沈听岚附去私信报平安，约定两头照应。",
+            "args": {"private": true}
           },
           "next_action": "story_ch5_m5_fire_and_c4",
-          "finish_msg": "合上公文函封，林楚汐眼底悄然淡去三分温度。"
+          "finish_msg": "信鸽顶雨展翼西去；天尚未亮，听雨阁方向却骤然映起冲天火光！"
+        },
+        {
+          "label": "只按师门公文例式逐条回复查案进度与铁楔字号，末页空白不提私话",
+          "flags": {"rm_active": true, "rm_l4_official": true, "ch5_l4_letter_done": true},
+          "stats": {"understanding": 2},
+          "persona_obs": {"id": "obs_ch5_l4", "phase": "p2", "deltas": {"TF": 1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch5_l4_letter",
+            "chapter": 5,
+            "tag": "孤灯回信",
+            "summary": "临安雨夜仅按公文例式回复沈听岚急信，未留私语。",
+            "args": {"private": false}
+          },
+          "next_action": "story_ch5_m5_fire_and_c4",
+          "finish_msg": "公文竹筒才封蜡送出，听雨阁方向骤然冲起滚滚浓烟！"
         }
       ]
     },

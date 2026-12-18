@@ -224,6 +224,8 @@ static func generate(state: Dictionary, persona: RefCounted = null, chronicle: R
 		harms.append("第五章原页照贴《天衡暗账》，致使竹篱井阿婆葬身火海、陈裁缝断臂（+25 蒙尘）。")
 	if _has_chronicle(entries, "ev_ch6_c5_miasma") or bool(flags.get("rm_c5_swallow", false)):
 		harms.append("第六章古坛独吞三道剑煞震回清澜剑，在林楚汐心上留下一道寒痕（+30 蒙尘）。")
+	if _has_chronicle(entries, "ev_ch6_l5_grab_scroll") or bool(flags.get("rm_l5_a", false)):
+		harms.append("第六章古坛雨夜坚持替沈听岚代念师父自陈，伤及她作为蜀山大弟子的担当。")
 	if eff_route == "iron":
 		harms.append("第七至九章夺天衡令杀尽雁门降卒、押冯六入狱、挥剑震断青松剑鞘，终令山脚禁授匠术、茶客见你噤声。")
 	elif eff_route == "opera":
@@ -262,10 +264,18 @@ static func generate(state: Dictionary, persona: RefCounted = null, chronicle: R
 		for e: Dictionary in entries:
 			if str(e.get("event_id", "")) == hid and highlights.size() < 2:
 				highlights.append("【%s】%s" % [str(e.get("tag", "")), str(e.get("summary", ""))])
+	if _has_chronicle(entries, "ev_ch2_workshop_duel_won") or bool(flags.get("ch2_workshop_duel_won", false)):
+		highlights.append("第二章 · 夜探青石封坊当街拔剑退敌，亲手护回周师傅半筐老梨木凿。")
+	if (_has_chronicle(entries, "ev_ch4_h2_nine_lamps") or bool(flags.get("ch4_h2_nine_lamps_done", false))) and not bool(flags.get("rm_h2_b", false)):
+		highlights.append("第四章 · 醉仙居核清三文账并共点银杏夜巷九盏长明灯，记住江湖烟火本色。")
 	if _has_chronicle(entries, "ev_ch4_xiaotang_clinic") or bool(flags.get("ch4_xiaotang_clinic_done", false)):
 		highlights.append("第四章 · 与唐小棠于锦官夜市烟火中稳脉救疫，安抚满街脚夫。")
 	if _has_chronicle(entries, "ev_ch5_yunzhou_map") or bool(flags.get("ch5_yunzhou_map_done", false)):
 		highlights.append("第五章 · 随顾云舟于西湖烟雨中实勘留白山图，揭破官军接防空壳。")
+	if _has_chronicle(entries, "ev_ch3_fengliu_knife") or bool(flags.get("ch3_fengliu_knife_found", false)):
+		highlights.append("第三章 · 镇口茶棚识出周师傅旧木刻刀与缺耳身影，早早埋下雁门回头伏笔。")
+	if _has_chronicle(entries, "ev_ch6_s3_old_fire") or bool(flags.get("ch6_s3_old_fire_seen", false)):
+		highlights.append("第六章 · 于苍玄暗廊旁听萧止戈与莫笑生清规旧火私谈，洞悉二人执念同源。")
 	if highlights.is_empty():
 		highlights.append("尚未录得重大节点战绩，行迹仍在青石山道展开。")
 

@@ -172,8 +172,8 @@
     "round_limit": 14,
     "obstacles": [[2, 0], [3, 4]],
     "mechanisms": [
-      {"id": "east_monolith", "name": "东垣古剑碑", "pos": [2, 1]},
-      {"id": "west_monolith", "name": "西垣古剑碑", "pos": [3, 3]}
+      {"id": "beichen_monolith", "name": "北辰星石", "pos": [2, 1], "effect_kind": "beichen"},
+      {"id": "nanming_monolith", "name": "南明星石", "pos": [3, 3], "effect_kind": "nanming"}
     ],
     "barricades": [
       {"id": "altar_pillar", "name": "残破石牌坊", "pos": [2, 2], "hp": 10, "max_hp": 10}
@@ -182,7 +182,7 @@
       "title": "苍玄古剑坛 · 月夜道观残垣",
       "win": "苍玄古剑归鞘清鸣！青石庭前月色如洗，江砚秋终成名动川湖的剑侠！",
       "loss": "古剑坛威压沉重，先回茶亭重整穴位配招再破终局。",
-      "open_log": "冷月映照八角积水古庭院，苍玄古剑主·沉元携墨衣剑卫·玄卫立于古剑石碑之间试锋！"
+      "open_log": "冷月映照八角积水古庭院，苍玄古剑主·沉元携墨衣剑卫·玄卫立阵！踏击北辰星石加攻护体、南明星石回血增气，双石合鸣可引护门破阵重击！"
     },
     "skills": [
       {"id": "strike", "label": "基础剑式", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0, "description": "平稳近身出剑。"},
@@ -499,8 +499,8 @@
     "round_limit": 14,
     "obstacles": [[2, 0], [3, 4]],
     "mechanisms": [
-      {"id": "east_seal_pillar", "name": "东垣封剑碑", "pos": [2, 1]},
-      {"id": "west_seal_pillar", "name": "西垣封剑碑", "pos": [3, 3]}
+      {"id": "guicha_lock_pillar", "name": "归茶阵锁碑", "pos": [2, 1], "effect_kind": "guicha_lock"},
+      {"id": "silk_anchor_pillar", "name": "悬剑丝柱", "pos": [3, 3], "effect_kind": "silk_anchor"}
     ],
     "barricades": [
       {"id": "tianheng_bell", "name": "天衡石鼎", "pos": [2, 2], "hp": 10, "max_hp": 10}
@@ -509,7 +509,7 @@
       "title": "天衡绝顶 · 归寂封剑终战",
       "win": "裂纹白瓷笑面碎落石台，萧止戈伏剑收势读完边陲急报，归寂大阵终破！（解锁双煞终局真相与 260 钱文）",
       "loss": "天衡双煞联手合围势沉力猛，且先调息整备武学与同门合击后再登绝顶。",
-      "open_log": "天衡绝顶云雾翻涌，天衡尊者·萧止戈与残戏客·莫笑生并立归寂封剑台！先震响双碑破护罡，再破相制敌！"
+      "open_log": "天衡绝顶云雾翻涌，天衡尊者·萧止戈与残戏客·莫笑生并立归寂封剑台！扣归茶阵锁碑可破萧止戈护盾、斩悬剑丝柱可破莫笑生相盾，双柱齐破可合按剑柄护众破敌！"
     },
     "skills": [
       {"id": "strike", "label": "基础剑式", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0, "description": "平稳近身出剑。"},

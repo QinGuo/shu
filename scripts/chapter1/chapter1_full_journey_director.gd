@@ -2893,6 +2893,23 @@ const STORY_SCENES: Dictionary = {
 				"text": "「第三手最简明——」红缨一声清响将赤卫玄铁令拍上桌沿，又低声把先父遗言托付清楚：「明日登台我先钉令逼萧止戈解封商栈与工匠铁器；若他不肯收手，赤卫三十二间商栈便从今夜起停调北军军草！」",
 			},
 			{
+				"speaker": "祝红缨 · 林楚汐",
+				"npc_id": "hongying",
+				"hero_expr": "thoughtful",
+				"npc_expr": "sad",
+				"npc_emote": "drop",
+				"text": "正事定妥，偏室松泛下来。祝红缨看着眼前面生的黑衣姑娘忽然问起十年前父亲在船篓里到底说了什么；林楚汐放下茶盏轻声复述出那句颤抖的话：「他说——『小女娃再往里缩缩，快压坏老子给女儿买的糖了。』」",
+			},
+			{
+				"speaker": "【旁白】",
+				"kind": "narration",
+				"npc_id": "chuxi",
+				"hero_expr": "happy",
+				"npc_expr": "neutral",
+				"npc_emote": "sparkle",
+				"text": "祝红缨先是静了半息随后大笑出泪，推开木门蹲在雪地里闷了许久。翌日清晨上山前，江砚秋解开马背绑绳才发觉里头被悄悄塞进了一包冰硬的川西麦芽糖——而另一包，正稳稳落在林楚汐的行囊夹层里。",
+			},
+			{
 				"speaker": "沈听岚 · 祝红缨 · 林楚汐",
 				"npc_id": "chuxi",
 				"hero_expr": "determined",
@@ -2999,7 +3016,7 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 	var mapped_id := _mapped_ch0_campaign_scene_id(scene_id, flags)
 	if not mapped_id.is_empty():
 		var m_sc := ChapterLoaderCls.get_scene(mapped_id, flags)
-		if mapped_id == "story_ch6_c5_l5_confession":
+		if mapped_id == "story_ch6_l5_rain_firepit":
 			_append_l5_confession_beat(m_sc, flags)
 		if not m_sc.is_empty():
 			return m_sc
@@ -3007,7 +3024,7 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 		if scene_id.begins_with("story_ch%d_" % ch_i):
 			var ext_sc := ChapterLoaderCls.get_scene(scene_id, flags)
 			if not ext_sc.is_empty():
-				if scene_id == "story_ch6_c5_l5_confession":
+				if scene_id == "story_ch6_l5_rain_firepit":
 					_append_l5_confession_beat(ext_sc, flags)
 				return ext_sc
 	var d: Dictionary = (STORY_SCENES.get(scene_id, {}) as Dictionary).duplicate(true)

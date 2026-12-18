@@ -38,18 +38,18 @@
           "text": "你立刻提笔连写两封加急书：其一包好赤卫玄铁令塞进返程空车暗格寄还祝红缨，嘱她贴身护好周师傅北上——可急报随即传到：祝红缨大队行至雁门外围军驿时，杜承简竟出示兵部与监运司双印「急修水门征匠调令」，依律将周师傅与匠队强征调走了！其二八百里飞鸽嘱顾云舟直奔雁门守备营死守独立封存的边仓原簿，并当面核问究竟有没有接防官军跨过太行山！"
         },
         {
-          "speaker": "萧止戈 · 莫笑生",
-          "kind": "dialogue",
+          "speaker": "【旁白】",
+          "kind": "narration",
           "npc_id": "xiaozhige",
           "hero_expr": "thoughtful",
           "npc_expr": "serious",
           "npc_emote": "none",
-          "text": "进入江南古坛暗廊时，石壁深处隐约传来两道低沉对话。萧止戈独自停在旧碑前微闭双眼：「清规堂那年门板后的第三声响，你这二十年每天半夜还听得见吗？」莫笑生站在石柱高处冷笑擦着半裂白瓷面：「我听不见响，只记得叶知闲渡来的那半口蜀山真气有多烫——烫得我一辈子闭不上眼。」"
+          "text": "你暂让同伴先在前殿整备火折，自己刚步入苍玄古坛外暗廊，却听见旧碑阴影深处忽然传来两道极低沉的熟悉嗓音——一顿步在碑前，一倚柱于暗处。"
         }
       ],
       "choices": [
         {
-          "label": "★ 携干姜与碎角麦芽糖给红缨回一封真情私信，并按约踏入苍玄古坛双门影阵（信任/情意+）",
+          "label": "★ 携干姜与碎角麦芽糖给红缨回一封真情私信，循声缓步移近暗廊阴影（信任/情意+）",
           "flags": {"rm_active": true, "rm_h5_official": false, "ch6_letters_dispatched": true},
           "stats": {"affinity_hongying": 5, "understanding": 1, "mood": 6},
           "persona_obs": {"id": "obs_ch6_sluice", "phase": "p2", "deltas": {"EI": 1, "TF": -1}},
@@ -60,10 +60,11 @@
             "summary": "从老榆木闸模型悟透背面退楔之法，寄还赤卫玄铁令予祝红缨并飞鸽顾云舟先入雁门保簿；得知杜承简凭兵部监运双印征走周师傅。",
             "args": {"clue": "reverse_wedge"}
           },
-          "finish_msg": "赤卫玄铁令归车返川，顾云舟已星夜先入雁门守备营保簿。"
+          "next_action": "story_ch6_s3_old_fire_dialogue",
+          "finish_msg": "赤卫玄铁令归车返川，顾云舟已星夜先入雁门守备营保簿；前方暗廊似乎有人正在低语。"
         },
         {
-          "label": "只按官式商栈回执复函成都，收起老榆木闸模型先行踏入苍玄古坛",
+          "label": "只按官式商栈回执复函成都，收起老榆木闸模型缓步走入古坛暗廊",
           "flags": {"rm_active": true, "rm_h5_official": true, "ch6_letters_dispatched": true},
           "stats": {"understanding": 2},
           "persona_obs": {"id": "obs_ch6_sluice", "phase": "p2", "deltas": {"TF": 1, "JP": 1}},
@@ -74,7 +75,74 @@
             "summary": "悟透木闸背面退楔之法并分函寄还玄铁令与嘱顾云舟保簿；成都回函仅按公文例式处置。",
             "args": {"clue": "reverse_wedge", "h5": "official"}
           },
-          "finish_msg": "公函已发，三人即将合力破开苍玄双门影。"
+          "next_action": "story_ch6_s3_old_fire_dialogue",
+          "finish_msg": "公函已发，你听见暗廊碑前传出两声低沉旧话。"
+        }
+      ]
+    },
+    "story_ch6_s3_old_fire_dialogue": {
+      "chapter": "第六章 · 清规旧火私谈",
+      "title": "旧碑暗廊 · 门板后的第三声响",
+      "backdrop": "res://assets/art/battle_plates/plate_cangxuan_ruins.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_qingcheng_fire.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "莫笑生",
+          "kind": "dialogue",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "石柱旁隔着半扇暗影，莫笑生摘下半截白瓷面具，露出左脸暗红火疤：「二十年前第三声撞门响过后，你在里头还是外头？我记得那年你连蜀山大门都不肯再回半步，怎的十年后，反倒自己立了个比清规堂更硬的铁门，把全天下的刀全锁进去？」"
+        },
+        {
+          "speaker": "萧止戈",
+          "kind": "dialogue",
+          "npc_id": "xiaozhige",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "萧止戈握着裹布的无锋重剑，指节发白却没有躲开视线：「我妹被抬出来时，袖口还攥着半片焦纸。我怨叶知闲迟拔了那一下闩，更怨那屋里屋外几十个手里有剑、个个自称替天行道的人。我认当年压案不查的账——但我宁可把全天下的铁器锁死在我一人肩上，也不准再有第二个孩子被人堵死在火门后头。」"
+        },
+        {
+          "speaker": "莫笑生",
+          "kind": "dialogue",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "serious",
+          "npc_expr": "fierce",
+          "npc_emote": "qi",
+          "text": "莫笑生冷笑半声，重新将白瓷笑面扣回脸上：「好一个自己扛。那你上天衡绝顶之前记住一件事——当年门板外头死守规矩的人，今日全坐在你台下头排等着你替他们交差呢。」言罢暗廊灯影微晃，两人一前一后隐入风雪长阶。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "静立暗廊厘清两人同源死结，揣着这层寒意入古坛星宿阵汇合（悟性 +2）",
+          "flags": {"ch6_s3_old_fire_seen": true},
+          "stats": {"understanding": 2},
+          "persona_obs": {"id": "obs_ch6_s3_old_fire", "phase": "p2", "deltas": {"TF": 1, "SN": 1}},
+          "chronicle_event": {
+            "id": "ev_ch6_s3_old_fire",
+            "chapter": 6,
+            "tag": "清规旧火",
+            "summary": "于苍玄古坛暗廊旁听萧止戈与莫笑生清规旧火私谈，看清二人同出一场大火的执念死结。",
+            "args": {}
+          },
+          "finish_msg": "萧止戈与莫笑生的私人交锋令你明白，天衡之局并非单纯黑白对立。"
+        },
+        {
+          "label": "默念门板后迟来的三记撞响，记住那场旧火之人命分量缓步入坛（心境 +4 · 悟性 +1）",
+          "flags": {"ch6_s3_old_fire_seen": true},
+          "stats": {"mood": 4, "understanding": 1},
+          "persona_obs": {"id": "obs_ch6_s3_old_fire", "phase": "p2", "deltas": {"TF": -1, "SN": -1}},
+          "chronicle_event": {
+            "id": "ev_ch6_s3_old_fire",
+            "chapter": 6,
+            "tag": "清规旧火",
+            "summary": "于苍玄古坛暗廊旁听萧止戈与莫笑生清规旧火私谈，铭记门后旧创而入古坛。",
+            "args": {}
+          },
+          "finish_msg": "风过旧碑，暗廊里的二十年旧火已在心头落印。"
         }
       ]
     },
@@ -117,7 +185,7 @@
       "choices": [
         {
           "label": "★ 与听岚楚汐三人分担震散剑煞，低头向楚汐坦白自己确实动过「独掌一剑省事」的那一念恶念",
-          "flags": {"rm_active": true, "rm_c5_swallow": false, "rm_l5_a": false, "ch6_confession_read": true},
+          "flags": {"rm_active": true, "rm_c5_swallow": false, "ch6_confession_read": true},
           "stats": {"affinity_chuxi": 6, "affinity_tinglan": 4, "mood": 8},
           "persona_obs": {"id": "obs_ch6_c5", "phase": "p2", "deltas": {"EI": 1, "TF": -1}},
           "chronicle_event": {
@@ -127,11 +195,12 @@
             "summary": "古坛三人共担震散剑煞并向林楚汐坦承动过执迷恶念；于蜀山掌门副印前共读叶知闲亲笔自陈。",
             "args": {"confessed": true}
           },
-          "finish_msg": "剑煞尽散，师门之错由三人亲手捧回天衡绝顶对质。"
+          "next_action": "story_ch6_l5_rain_firepit",
+          "finish_msg": "剑煞尽散，师门自陈既读，夜雨骤起，三人留在古坛火塘旁守夜。"
         },
         {
           "label": "★ 咬牙独吞三道剑煞霸道镇压阵眼（暗影蒙尘 +30 · 攻击+3 · 清澜剑被震回伞槽）",
-          "flags": {"rm_active": true, "rm_c5_swallow": true, "rm_l5_a": true, "ch6_confession_read": true},
+          "flags": {"rm_active": true, "rm_c5_swallow": true, "ch6_confession_read": true},
           "stats": {"attack": 3, "cultivation": 2, "affinity_chuxi": -2},
           "persona_obs": {"id": "obs_ch6_c5", "phase": "p2", "deltas": {"EI": -1, "TF": 1}},
           "chronicle_event": {
@@ -141,7 +210,73 @@
             "summary": "苍玄古坛独自吞下三道霸道剑煞强破阵眼，虽获凶猛破防之力，却震寒了林楚汐与沈听岚之心。",
             "args": {"miasma": true}
           },
-          "finish_msg": "霸道黑气镇压古坛，可沈听岚与林楚汐皆默默退后一步不肯接话。"
+          "next_action": "story_ch6_l5_rain_firepit",
+          "finish_msg": "霸道黑气镇压古坛，夜雨落下，火塘前尚有一场难避的对谈。"
+        }
+      ]
+    },
+    "story_ch6_l5_rain_firepit": {
+      "chapter": "第六章 · 读自陈前那一夜",
+      "title": "【L5】古坛雨夜火塘 · 不抢你的事",
+      "backdrop": "res://assets/art/battle_plates/plate_cangxuan_ruins.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "hongying",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "恰在此时，祝红缨的第二封快马急信送到：天衡盟已下帖召天下各派入冬齐聚太行天衡绝顶交剑归寂，萧止戈更亮出官军接防西路运粮回执；同行的还有莫笑生送来的两张请帖——一张写着「来看你师父认错」，另一张空白无字，底下压着半张尚未上彩的白瓷笑面。"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "sad",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "当夜古坛外大雨倾盆。火塘旁，沈听岚把叶知闲那份自陈细细折好收进贴身衣襟，决定上绝顶后由她亲口当众宣读。你看着她苍白的侧脸胸口发闷，脱口说出那句最习惯的替人扛事：「师姐，那份自陈给我。你一念，天下人都骂你欺师灭祖——这恶名我来背，反正我原本就是山脚来的野小子。」"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "surprised",
+          "npc_expr": "fierce",
+          "npc_emote": "qi",
+          "text": "沈听岚猛地抬头，眼中烧起一丝冷火——这是两人相识两年多以来，她头一回对你动了真怒：「在蜀山，我是大弟子。师父做错的事，轮不到你替我挡在前面。」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 退半步蹲回火塘对面，约定台下左翼替她接住一切 · 正途深化（信任/情意+）",
+          "flags": {"rm_active": true, "rm_l5_a": false, "ch6_l5_firepit_done": true},
+          "stats": {"affinity_tinglan": 6, "mood": 6},
+          "persona_obs": {"id": "obs_ch6_l5", "phase": "p2", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch6_l5_stand_left",
+            "chapter": 6,
+            "tag": "火塘托举",
+            "summary": "古坛雨夜火塘收手不代念自陈，约定在天衡台下左翼稳稳接住沈听岚。",
+            "args": {}
+          },
+          "finish_msg": "「我不抢你的事，只在台下左边盯着。」沈听岚肩头微松，收下了这份托底之诺。"
+        },
+        {
+          "label": "坚持抢过自陈代念 · 触及沈听岚未愈裂痕（门下大弟子之怒）",
+          "flags": {"rm_active": true, "rm_l5_a": true, "ch6_l5_firepit_done": true},
+          "stats": {"affinity_tinglan": -3},
+          "persona_obs": {"id": "obs_ch6_l5", "phase": "p2", "deltas": {"EI": -1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch6_l5_grab_scroll",
+            "chapter": 6,
+            "tag": "火塘争执",
+            "summary": "古坛雨夜坚持替沈听岚代念师父自陈，伤及她作为蜀山大弟子的担当，令二人心门落锁。",
+            "args": {"harm": ["沈听岚"]}
+          },
+          "finish_msg": "沈听岚冷声收回帛书，直至绝顶也只按同门规矩与你并肩，心中那扇门却悄然落了锁。"
         }
       ]
     }

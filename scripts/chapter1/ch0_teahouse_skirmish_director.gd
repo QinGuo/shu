@@ -211,3 +211,72 @@ static func resolve_scabbard_combo_finish(board: CourtyardHumanRules) -> Array[D
 			})
 	board.outcome = "胜"
 	return events
+
+
+static func make_ch2_workshop_board(pack: Dictionary, state: Dictionary) -> CourtyardHumanRules:
+	var chapter: Dictionary = (pack.get("chapter", {}) as Dictionary) if pack.get("chapter") is Dictionary else {}
+	var rel := str(chapter.get("courtyard_human_encounter", "res://games/shu_chapter1/courtyard_human_encounter.json"))
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(rel))
+	var definition: Dictionary = (parsed as Dictionary).duplicate(true) if parsed is Dictionary else {"schema_version": 1, "skills": [], "units": []}
+	definition["id"] = "ch2_workshop_skirmish"
+	definition["round_limit"] = 5
+	definition["obstacles"] = [[0, 0], [5, 0], [0, 4], [5, 4]]
+	definition["barricades"] = [
+		{"id": "chisel_crate", "name": "周师傅梨木凿箱", "pos": [2, 2], "hp": 8, "max_hp": 8}
+	]
+	definition["presentation"] = {
+		"title": "第二章 · 青石封坊护匣",
+		"win": "两名青城外院暗探丢棍鼠窜，周师傅的半筐老梨木凿完好无损保住！（钱文 +35 · 心境 +6）",
+		"loss": "暗探纠缠不休，先回坊口调息配招后再稳稳护匣退敌。",
+		"open_log": "戌时青石镇夜市暗巷！青城外院两名暗探围上老木作坊企图砸箱夺具，提剑护住周师傅梨木凿箱退敌！"
+	}
+	var jiang_u := {
+		"id": "jiang",
+		"name": "江砚秋",
+		"team": "player",
+		"pos": [1, 2],
+		"hp": 30,
+		"max_hp": 30,
+		"skills": ["strike", "pine_wind_strike", "listening_rain_pierce", "rising_peak_uppercut"],
+	}
+	var thug_a := {
+		"id": "workshop_thug_a",
+		"name": "青城外院暗探·甲",
+		"short_name": "暗探甲",
+		"team": "enemy",
+		"role": "vanguard",
+		"weapon": "blade",
+		"advances": true,
+		"reach": 1,
+		"pos": [4, 1],
+		"hp": 14,
+		"max_hp": 14,
+		"attack": {"label": "短棍抢砸", "effect": "strike", "range": 1, "damage": 3},
+	}
+	var thug_b := {
+		"id": "workshop_thug_b",
+		"name": "青城外院暗探·乙",
+		"short_name": "暗探乙",
+		"team": "enemy",
+		"role": "flanker",
+		"weapon": "blade",
+		"advances": true,
+		"reach": 2,
+		"pos": [4, 3],
+		"hp": 12,
+		"max_hp": 12,
+		"attack": {"label": "暗巷包抄", "effect": "strike", "range": 1, "damage": 3},
+	}
+	definition["units"] = [jiang_u, thug_a, thug_b]
+
+	var board := CourtyardHumanRules.new()
+	board.cover_available = true
+	board.record_opening = false
+	board.record_south_blocks = false
+	board.record_review = false
+	if not board.configure(definition).ok:
+		return board
+	var prof := BuildSystem.compute_combat_profile(state, false)
+	BuildSystem.apply_profile_to_board(board, prof)
+	board.set_meta("scenic_stage_id", "stage_market_street")
+	return board

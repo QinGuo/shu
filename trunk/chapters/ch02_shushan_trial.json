@@ -146,8 +146,8 @@
             "summary": "当街喝退青城外院暗探护住周师傅半筐梨木凿，虽打草惊蛇却稳住镇民人心。",
             "args": {"method": "combat"}
           },
-          "next_action": "story_ch2_l2_slow_half_inch",
-          "finish_msg": "恶徒抱头鼠窜而去，你替面摊老伯安顿好木工匣后迎着月色上山！"
+          "next_action": "ch2_workshop_skirmish",
+          "finish_msg": "恶徒不肯善罢甘休——亮剑护住周师傅这半筐老梨木凿！"
         }
       ]
     },

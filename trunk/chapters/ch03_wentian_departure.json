@@ -41,19 +41,34 @@
       ],
       "choices": [
         {
-          "label": "谢过小棠药囊与云舟路线图，回廊收拾行囊准备见师父辞行",
+          "label": "先与顾云舟细核官铁坊印纹与川道省钱老店，记稳物证后再回廊辞行（理据核查）",
           "flags": {"wentian_clue_found": true},
-          "stats": {"affinity_xiaotang": 4, "affinity_yunzhou": 4, "understanding": 1},
-          "persona_obs": {"id": "obs_ch3_wentian", "phase": "p1", "deltas": {"EI": 1, "SN": 1}},
+          "stats": {"affinity_yunzhou": 5, "affinity_xiaotang": 3, "understanding": 1},
+          "persona_obs": {"id": "obs_ch3_wentian", "phase": "p1", "deltas": {"SN": 1, "JP": 1}},
           "chronicle_event": {
             "id": "ev_ch3_wentian_clue",
             "chapter": 3,
             "tag": "问天出山",
-            "summary": "问天剑坛救同门触发门缝火光闪回，借顾云舟舆图线索锁定官铁坊流向。",
+            "summary": "问天剑坛救同门触发门缝火光闪回，并与顾云舟详核官铁坊印纹及川道驿馆路线。",
             "args": {"clue": "official_ironworks"}
           },
           "next_action": "story_ch3_l3_departure_tea",
-          "finish_msg": "行囊药散齐备，准备连夜辞行出山。"
+          "finish_msg": "物证路线一一对齐，回听雨廊准备见师父辞行。"
+        },
+        {
+          "label": "追念归茶火光里的三声撞门与「锁死了！」，同唐小棠再三试熟急救药囊（直觉护生）",
+          "flags": {"wentian_clue_found": true},
+          "stats": {"affinity_xiaotang": 5, "affinity_yunzhou": 3, "mood": 4},
+          "persona_obs": {"id": "obs_ch3_wentian", "phase": "p1", "deltas": {"SN": -1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch3_wentian_clue",
+            "chapter": 3,
+            "tag": "问天出山",
+            "summary": "问天剑坛救同门记下门缝火光里的三声撞门，受唐小棠三瓶救急药散后再回廊辞行。",
+            "args": {"clue": "fire_echo"}
+          },
+          "next_action": "story_ch3_l3_departure_tea",
+          "finish_msg": "药囊齐备而心悸未消，你回听雨廊准备见师父辞行。"
         }
       ]
     },
@@ -83,18 +98,18 @@
           "text": "叶知闲把那口略显沉手的「归茶」系回你背上：「剑名叫『归茶』，意思是不管走到多远的关口，都得记得回来喝那口热茶。周师傅山脚茶棚新近封门修整，若顺道替他问一声安好，莫让人家以为上了山便忘了旧路。」"
         },
         {
-          "speaker": "镇口茶棚老板 · 缺耳身影",
+          "speaker": "镇口茶棚老板 · 货车阴影",
           "kind": "dialogue",
           "npc_id": "luo_songnian",
           "hero_expr": "thoughtful",
           "npc_expr": "serious",
           "npc_emote": "drop",
-          "text": "下到出蜀官道镇口茶棚，你啃着刚起锅的加蛋阳春面，忽见路边货车底有个左耳缺角的瘦小伙计飞快朝马蹄柱踢了一把木刻刀后又缩回人群——那把刻刀的木柄纹路，分明和第零章茶寮周师傅匣子里少掉的一模一样。来不及追问，官道驿鼓已鸣。"
+          "text": "下到出蜀官道镇口茶棚，刚啃上一碗热腾腾的加蛋阳春面，忽见路边货车轮下蹲着个左耳缺角的瘦小身影——那人手肘碰落了一枚缠着油布的小物件踢进马蹄柱旁，抬头与你眼神一碰竟猛地把头缩了回去。"
         }
       ],
       "choices": [
         {
-          "label": "牢记茶棚木刻刀线索与一百二十文叮嘱，踏上东去成都官道（钱文 +120）",
+          "label": "★ 接过一百二十文路费与路引告别师姐，起身去捡货车旁那件掉落旧物（钱文 +120）",
           "flags": {"journey_departed_shushan": true},
           "stats": {"silver": 120, "affinity_tinglan": 4, "mood": 10},
           "persona_obs": {"id": "obs_ch3_depart", "phase": "p1", "deltas": {"JP": 1, "SN": 1}},
@@ -102,10 +117,87 @@
             "id": "ev_ch3_depart_shushan",
             "chapter": 3,
             "tag": "青衫出蜀",
-            "summary": "领师门路引与一百二十文盘缠出山，留沈听岚守山查禁存阁；镇口初见缺耳旧影暗埋伏笔。",
+            "summary": "领师门路引与一百二十文盘缠出山，留沈听岚守山查禁存阁；官道镇口撞见货车旁缺耳旧影。",
             "args": {"silver": 120}
           },
-          "finish_msg": "青衫出蜀！沈听岚留山查禁存阁，你携一百二十文路费直赴成都锦官城！"
+          "next_action": "story_ch3_s4_fengliu_knife",
+          "finish_msg": "青衫出蜀，钱囊已有百廿文！你俯身探看货车轮下那件物事。"
+        }
+      ]
+    },
+    "story_ch3_s4_fengliu_knife": {
+      "chapter": "第三章 · 镇口茶棚",
+      "title": "【S4】缺耳旧影与周师傅的木刻刀",
+      "backdrop": "res://assets/art/ending_cgs/cg_ending_jianghu_road.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "luo_songnian",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "货车横梁上还挂着监运司外包杂役的炭灰布牌。那名左耳缺角、腰间晃着无纹铜牌的年轻人趁茶棚老板掀锅盖冒热雾时，攥着车绳想翻身混进商队后排——脚边却明晃晃遗下了一柄用旧麻线缠柄的松木刻刀。"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "monologue",
+          "npc_id": "luo_songnian",
+          "hero_expr": "thoughtful",
+          "npc_expr": "neutral",
+          "npc_emote": "none",
+          "origin_variants": {
+            "tea": "【茶坊跑堂直觉】你在茶棚端盘见过上百号跑街苦力，一眼认出那柄刻刀木柄被常年茶汤烫得乌亮——正是第零章茶寮雨夜周师傅匣子里少掉的一把，而那缺耳小子回头望了一眼刀柄，神色竟像是怕真把老木匠的手艺弄坏了。",
+            "escort": "【镖局伙计眼光】这货车的麻绳打法外松内死，分明是官仓杂役押运重匠车队用的套绳。你捡起地上麻线缠柄的松木刻刀，认出正是周师傅当年留下的手艺旧器，而那个左耳缺角的跟班踢刀入柱阴影时，手腕竟微微发颤。",
+            "scribe": "【抄书学徒细辨】刻刀木柄内侧用炭笔细细刻着半个歪扭「周」字与小鸭爪印——和第零章夜雨茶寮所见一模一样。那缺耳青年明明抢走了它，临躲上车队前却特地把刀拨进干草避水处，半点也不像心硬绝情之辈。",
+            "herb": "【采药客辨痕】刀刃上还沾着点点川西老榆木屑与防潮松脂味，正是周师傅常用的修闸随身刻刀。那缺耳小子躲在货车旁揉了揉冻红手指，望见地上刻刀时咬了咬牙，终究没敢当街抢回去。"
+          },
+          "text": "你俯身拾起这把麻线缠柄的松木刻刀——木柄温润旧痕，分明与第零章茶寮周师傅匣中失物同源；而那缺耳青年临走望向刀柄时的迟疑，也悄然落入眼中。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "向茶棚老板验刀问明官车去向，记牢这名缺耳杂役曾迟疑护刀（查明伏笔 · 悟性 +2）",
+          "flags": {"ch3_fengliu_knife_found": true},
+          "stats": {"understanding": 2},
+          "persona_obs": {"id": "obs_ch3_knife", "phase": "p1", "deltas": {"SN": 1, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch3_fengliu_knife",
+            "chapter": 3,
+            "tag": "刻刀伏笔",
+            "summary": "在出蜀镇口茶棚拾获周师傅旧松木刻刀，问明监运杂役车队去向并记下缺耳青年迟疑护刀的细节。",
+            "args": {"method": "inspect"}
+          },
+          "finish_msg": "「原来那车队往北关驿路调工去了……」你收妥木刻刀，记下这道伏笔。"
+        },
+        {
+          "label": "暗随商队尾行半条街试探那缺耳青年反应，确认他并非死心塌地的冷血之徒（步法 +1 · 心境 +4）",
+          "flags": {"ch3_fengliu_knife_found": true},
+          "stats": {"sword": 1, "mood": 4},
+          "persona_obs": {"id": "obs_ch3_knife", "phase": "p1", "deltas": {"EI": 1, "JP": -1}},
+          "chronicle_event": {
+            "id": "ev_ch3_fengliu_knife",
+            "chapter": 3,
+            "tag": "刻刀伏笔",
+            "summary": "出蜀镇口暗随半街试探缺耳青年，拾回周师傅松木刻刀并看清此人心里尚存一分顾忌。",
+            "args": {"method": "shadow"}
+          },
+          "finish_msg": "半街试探见他终究未向路边老弱动粗，你将刻刀仔细收好启程赴川。"
+        },
+        {
+          "label": "用随身油布仔细包好木刻刀贴身收妥，默许他日重逢亲手奉还周师傅（心境 +5 · 悟性 +1）",
+          "flags": {"ch3_fengliu_knife_found": true},
+          "stats": {"mood": 5, "understanding": 1},
+          "persona_obs": {"id": "obs_ch3_knife", "phase": "p1", "deltas": {"EI": -1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch3_fengliu_knife",
+            "chapter": 3,
+            "tag": "刻刀伏笔",
+            "summary": "出蜀镇口用油布收好周师傅失落木刻刀，记下缺耳青年的迟疑转身奔赴成都。",
+            "args": {"method": "keep"}
+          },
+          "finish_msg": "刻刀贴身包妥，驿鼓催行，百廿文盘缠正领你走向成都锦官城！"
         }
       ]
     }

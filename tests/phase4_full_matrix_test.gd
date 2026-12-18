@@ -18,7 +18,9 @@ const SessionCls := preload("res://scripts/chapter1/chapter1_session.gd")
 const SaveOverlayCls := preload("res://scripts/chapter1/chapter1_save_overlay.gd")
 const NgPlusCls := preload("res://scripts/chapter1/chapter1_ngplus.gd")
 const EndingGalleryCls := preload("res://scripts/chapter1/xiake_ending_gallery.gd")
+const Ch2DirCls := preload("res://scripts/chapter1/chapter2_director.gd")
 const Ch3DirCls := preload("res://scripts/chapter1/chapter3_assembly_director.gd")
+const Ch0SkirmishCls := preload("res://scripts/chapter1/ch0_teahouse_skirmish_director.gd")
 
 var _checks := 0
 var _failures := 0
@@ -305,25 +307,183 @@ func _test_ab_milestone() -> void:
 	var sess_ab := SessionCls.new()
 	sess_ab.configure(_pack)
 	JourneyDirCls.apply_story_choice("story_ch2_q_ferry_workshop", 1, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch3_s4_fengliu_knife", 0, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch4_h2_nine_lamps", 0, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch4_q_xiaotang_clinic", 0, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch5_l4_shushan_letter", 0, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch5_q_yunzhou_map", 0, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch6_s3_old_fire_dialogue", 0, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch6_l5_rain_firepit", 1, sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
 	var fl_ab: Dictionary = sess_ab.state["flags"] as Dictionary
-	_check(bool(fl_ab.get("ch2_workshop_resolved", false)) and bool(fl_ab.get("ch4_xiaotang_clinic_done", false)) and bool(fl_ab.get("ch5_yunzhou_map_done", false)),
-		"Part B quest flags recorded cleanly on Session state")
+	_check(bool(fl_ab.get("ch2_workshop_resolved", false)) and bool(fl_ab.get("ch3_fengliu_knife_found", false)) and bool(fl_ab.get("ch4_h2_nine_lamps_done", false)) and bool(fl_ab.get("ch4_xiaotang_clinic_done", false)) and bool(fl_ab.get("ch5_l4_letter_done", false)) and bool(fl_ab.get("ch5_yunzhou_map_done", false)) and bool(fl_ab.get("ch6_s3_old_fire_seen", false)) and bool(fl_ab.get("ch6_l5_firepit_done", false)),
+		"Part B & Ch3/Ch4/Ch5/Ch6 scene flags recorded cleanly on Session state")
+
+	# Ch6 Ancient Altar Beichen/Nanming monoliths + Dual-Star Grand Resonance check
+	var b_altar: RefCounted = Ch2DirCls.make_ch2_board("ch2_ancient_altar", {}, true)
+	_check(b_altar != null and (b_altar.get("mechanisms") as Array).size() == 2,
+		"ch2_ancient_altar mounts 2 star monolith mechanisms")
+	if b_altar != null:
+		var u0_before_pwr := int((b_altar.get("units") as Array)[0].get("power", 5))
+		var ev_star1: Array[Dictionary] = []
+		var ok_beichen := bool(b_altar.call("trigger_arena_mechanism", Vector2i(2, 1), 0, ev_star1))
+		var u0_after_b: Dictionary = (b_altar.get("units") as Array)[0] as Dictionary
+		_check(ok_beichen and int(u0_after_b.get("power", 0)) == u0_before_pwr + 1 and int(u0_after_b.get("sword_shield", 0)) >= 1,
+			"beichen_monolith grants living allies +1 power & sword_shield >= 1")
+		_check(not ev_star1.is_empty() and str((ev_star1[0] as Dictionary).get("form_label", "")) == "北辰星石·截流破罡",
+			"beichen_monolith emits 北辰星石·截流破罡 strike label")
+		u0_after_b["hp"] = int(u0_after_b.get("max_hp", 32)) - 6
+		var hp_before_n := int(u0_after_b["hp"])
+		var ev_star2: Array[Dictionary] = []
+		var ok_nanming := bool(b_altar.call("trigger_arena_mechanism", Vector2i(3, 3), 0, ev_star2))
+		var hp_after_n := int((b_altar.get("units") as Array)[0].get("hp", 0))
+		_check(ok_nanming and hp_after_n == hp_before_n + 5 and str((ev_star2[0] as Dictionary).get("form_label", "")) == "南明星石·点星回春",
+			"nanming_monolith heals allies +5 HP & emits 南明星石·点星回春")
+		_check(ev_star2.size() == 2 and str((ev_star2[1] as Dictionary).get("form_label", "")) == "星宿双石合鸣·护门破阵",
+			"Activating both star monoliths triggers Dual-Star Grand Resonance bonus strike")
+
+	# Ch4 H2->H4 and Ch5 C2->L4 chaining & independence checks
+	var ch4_b := ChapterLoaderCls.get_scene("story_ch4_m4_bridge", {})
+	var ch4_b_ch: Array = ch4_b.get("choices", []) as Array
+	_check(not ch4_b_ch.is_empty() and str((ch4_b_ch[0] as Dictionary).get("next_action", "")) == "story_ch4_h2_nine_lamps",
+		"story_ch4_m4_bridge chains next_action to story_ch4_h2_nine_lamps")
+	var ch4_h2 := ChapterLoaderCls.get_scene("story_ch4_h2_nine_lamps", {})
+	var ch4_h2_ch: Array = ch4_h2.get("choices", []) as Array
+	_check(ch4_h2_ch.size() >= 2 and str((ch4_h2_ch[0] as Dictionary).get("next_action", "")) == "story_ch4_h1_h4_decision" and str((ch4_h2_ch[1] as Dictionary).get("next_action", "")) == "story_ch4_h1_h4_decision",
+		"story_ch4_h2_nine_lamps chains both choices to story_ch4_h1_h4_decision")
+	var sess_h2h4 := SessionCls.new()
+	sess_h2h4.configure(_pack)
+	JourneyDirCls.apply_story_choice("story_ch4_h2_nine_lamps", 1, sess_h2h4.state, sess_h2h4.persona_state, sess_h2h4.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch4_h1_h4_decision", 0, sess_h2h4.state, sess_h2h4.persona_state, sess_h2h4.chronicle_ledger)
+	var fl_h2h4: Dictionary = sess_h2h4.state["flags"] as Dictionary
+	_check(bool(fl_h2h4.get("rm_h2_b", false)) and not bool(fl_h2h4.get("rm_h4_seal", true)),
+		"Decoupled H2=aloof + H4=release keeps rm_h2_b=true & rm_h4_seal=false")
+
+	var ch5_g := ChapterLoaderCls.get_scene("story_ch5_m5_gushan", {})
+	var ch5_g_ch: Array = ch5_g.get("choices", []) as Array
+	_check(ch5_g_ch.size() >= 2 and str((ch5_g_ch[0] as Dictionary).get("next_action", "")) == "story_ch5_l4_shushan_letter" and str((ch5_g_ch[1] as Dictionary).get("next_action", "")) == "story_ch5_l4_shushan_letter",
+		"story_ch5_m5_gushan chains both choices to story_ch5_l4_shushan_letter")
+	var ch5_l4 := ChapterLoaderCls.get_scene("story_ch5_l4_shushan_letter", {})
+	var ch5_l4_ch: Array = ch5_l4.get("choices", []) as Array
+	_check(ch5_l4_ch.size() >= 2 and str((ch5_l4_ch[0] as Dictionary).get("next_action", "")) == "story_ch5_m5_fire_and_c4" and str((ch5_l4_ch[1] as Dictionary).get("next_action", "")) == "story_ch5_m5_fire_and_c4",
+		"story_ch5_l4_shushan_letter chains both choices to story_ch5_m5_fire_and_c4")
+	var sess_c2l4 := SessionCls.new()
+	sess_c2l4.configure(_pack)
+	JourneyDirCls.apply_story_choice("story_ch5_m5_gushan", 1, sess_c2l4.state, sess_c2l4.persona_state, sess_c2l4.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch5_l4_shushan_letter", 0, sess_c2l4.state, sess_c2l4.persona_state, sess_c2l4.chronicle_ledger)
+	var fl_c2l4: Dictionary = sess_c2l4.state["flags"] as Dictionary
+	_check(bool(fl_c2l4.get("rm_c2_a", false)) and not bool(fl_c2l4.get("rm_l4_official", true)),
+		"Decoupled C2=proxy + L4=private keeps rm_c2_a=true & rm_l4_official=false")
+
+	# Ch3 S4 next_action & 4 origin_variants + Ch6 S3 / decoupled C5->L5 flow checks
+	var ch3_tea := ChapterLoaderCls.get_scene("story_ch3_l3_departure_tea", {})
+	var ch3_tea_choices: Array = ch3_tea.get("choices", []) as Array
+	_check(not ch3_tea_choices.is_empty() and str((ch3_tea_choices[0] as Dictionary).get("next_action", "")) == "story_ch3_s4_fengliu_knife",
+		"story_ch3_l3_departure_tea chains next_action to story_ch3_s4_fengliu_knife")
+	var knife_texts: Array[String] = []
+	for orig_f: Dictionary in [{}, {"rm_origin_escort": true}, {"rm_origin_scribe": true}, {"rm_origin_herb": true}]:
+		var ksc := ChapterLoaderCls.get_scene("story_ch3_s4_fengliu_knife", orig_f)
+		var kb: Array = ksc.get("beats", []) as Array
+		if kb.size() >= 2:
+			knife_texts.append(str((kb[1] as Dictionary).get("text", "")))
+	_check(knife_texts.size() == 4 and knife_texts[0] != knife_texts[1] and knife_texts[1] != knife_texts[2] and knife_texts[2] != knife_texts[3],
+		"story_ch3_s4_fengliu_knife renders 4 distinct origin_variants")
+	_check((ChapterLoaderCls.get_scene("story_ch3_s4_fengliu_knife", {}).get("choices", []) as Array).size() >= 3,
+		"story_ch3_s4_fengliu_knife offers >= 3 investigation choices")
+
+	var ch6_sluice := ChapterLoaderCls.get_scene("story_ch6_m6_sluice_model", {})
+	var ch6_s_ch: Array = ch6_sluice.get("choices", []) as Array
+	_check(ch6_s_ch.size() >= 2 and str((ch6_s_ch[0] as Dictionary).get("next_action", "")) == "story_ch6_s3_old_fire_dialogue" and str((ch6_s_ch[1] as Dictionary).get("next_action", "")) == "story_ch6_s3_old_fire_dialogue",
+		"story_ch6_m6_sluice_model chains both choices to story_ch6_s3_old_fire_dialogue")
+	var ch6_c5 := ChapterLoaderCls.get_scene("story_ch6_c5_l5_confession", {})
+	var ch6_c5_ch: Array = ch6_c5.get("choices", []) as Array
+	_check(ch6_c5_ch.size() >= 2 and str((ch6_c5_ch[0] as Dictionary).get("next_action", "")) == "story_ch6_l5_rain_firepit" and str((ch6_c5_ch[1] as Dictionary).get("next_action", "")) == "story_ch6_l5_rain_firepit",
+		"story_ch6_c5_l5_confession chains both choices to story_ch6_l5_rain_firepit")
+
+	var sess_decouple := SessionCls.new()
+	sess_decouple.configure(_pack)
+	JourneyDirCls.apply_story_choice("story_ch6_c5_l5_confession", 0, sess_decouple.state, sess_decouple.persona_state, sess_decouple.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch6_l5_rain_firepit", 1, sess_decouple.state, sess_decouple.persona_state, sess_decouple.chronicle_ledger)
+	var fl_dec1: Dictionary = sess_decouple.state["flags"] as Dictionary
+	_check(not bool(fl_dec1.get("rm_c5_swallow", true)) and bool(fl_dec1.get("rm_l5_a", false)),
+		"Decoupled C5=share + L5=grab yields rm_c5_swallow=false, rm_l5_a=true")
+
+	var sess_decouple2 := SessionCls.new()
+	sess_decouple2.configure(_pack)
+	JourneyDirCls.apply_story_choice("story_ch6_c5_l5_confession", 1, sess_decouple2.state, sess_decouple2.persona_state, sess_decouple2.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch6_l5_rain_firepit", 0, sess_decouple2.state, sess_decouple2.persona_state, sess_decouple2.chronicle_ledger)
+	var fl_dec2: Dictionary = sess_decouple2.state["flags"] as Dictionary
+	_check(bool(fl_dec2.get("rm_c5_swallow", false)) and not bool(fl_dec2.get("rm_l5_a", true)),
+		"Decoupled C5=miasma + L5=stand_left yields rm_c5_swallow=true, rm_l5_a=false")
+
+	var l5_dyn_sc := JourneyDirCls.get_story_scene("story_ch6_l5_rain_firepit", {"rm_active": true, "rm_h4_seal": true})
+	_check((l5_dyn_sc.get("beats", []) as Array).size() == 4,
+		"story_ch6_l5_rain_firepit dynamically appends Shen Tinglan l5_text beat on prior harm")
+
+	# Ch7 Tianheng Summit dual-boss pillars (guicha_lock & silk_anchor + Twin-Pillar Summit Break)
+	var b_summit: RefCounted = Ch2DirCls.make_ch2_board("ch2_tianheng_summit", {}, true)
+	_check(b_summit != null and (b_summit.get("mechanisms") as Array).size() == 2,
+		"ch2_tianheng_summit mounts 2 summit pillar mechanisms")
+	if b_summit != null:
+		var s_units: Array = b_summit.get("units") as Array
+		var xiao_hp0 := int((s_units[2] as Dictionary).get("hp", 40))
+		var mo_hp0 := int((s_units[3] as Dictionary).get("hp", 32))
+		var ev_sum1: Array[Dictionary] = []
+		var ok_guicha := bool(b_summit.call("trigger_arena_mechanism", Vector2i(2, 1), 0, ev_sum1))
+		_check(ok_guicha and int((s_units[2] as Dictionary).get("shield", 9)) == 0 and int((s_units[2] as Dictionary).get("sword_shield", 9)) == 0 and int((s_units[2] as Dictionary).get("hp", 0)) == xiao_hp0 - 5,
+			"guicha_lock_pillar shatters Xiao Zhige shield/sword_shield and deals 5 resonance damage")
+		_check(int((s_units[0] as Dictionary).get("sword_shield", 0)) >= 1 and not ev_sum1.is_empty() and str((ev_sum1[0] as Dictionary).get("form_label", "")) == "归茶嵌扣·归寂阵滞",
+			"guicha_lock_pillar grants ally sword_shield >= 1 & emits 归茶嵌扣·归寂阵滞")
+		(s_units[0] as Dictionary)["hp"] = int((s_units[0] as Dictionary).get("max_hp", 34)) - 5
+		var hp_pre_silk := int((s_units[0] as Dictionary)["hp"])
+		var pwr_pre_silk := int((s_units[0] as Dictionary).get("power", 5))
+		var ev_sum2: Array[Dictionary] = []
+		var ok_silk := bool(b_summit.call("trigger_arena_mechanism", Vector2i(3, 3), 0, ev_sum2))
+		_check(ok_silk and int((s_units[0] as Dictionary).get("hp", 0)) == hp_pre_silk + 4 and int((s_units[0] as Dictionary).get("power", 0)) == pwr_pre_silk + 1,
+			"silk_anchor_pillar heals allies +4 HP & Twin-Pillar Break grants +1 ally power")
+		_check(int((s_units[3] as Dictionary).get("shield", 9)) == 0 and int((s_units[3] as Dictionary).get("hp", 0)) == mo_hp0 - 9 and int((s_units[2] as Dictionary).get("hp", 0)) == xiao_hp0 - 9,
+			"Twin-Pillar Summit Break hits both Xiao Zhige & Mo Xiaosheng for 4 extra damage")
+		var ev2_labels: Array[String] = []
+		for evi: Dictionary in ev_sum2:
+			ev2_labels.append(str(evi.get("form_label", "")))
+		_check(("断丝落剑·破相夺势" in ev2_labels) and ("双柱齐破·三女按剑护众" in ev2_labels),
+			"silk_anchor_pillar & Twin-Pillar Summit Break emit expected form labels")
+
+	# Ch2 Workshop micro-skirmish (story_ch2_q_ferry_workshop choice 3 + board + verdict + SHU1)
+	var ch2_ws_sc := ChapterLoaderCls.get_scene("story_ch2_q_ferry_workshop", {})
+	var ch2_ws_ch: Array = ch2_ws_sc.get("choices", []) as Array
+	_check(ch2_ws_ch.size() >= 4 and str((ch2_ws_ch[3] as Dictionary).get("next_action", "")) == "ch2_workshop_skirmish",
+		"story_ch2_q_ferry_workshop choice 3 chains to ch2_workshop_skirmish")
+	var b_ws: RefCounted = Ch0SkirmishCls.make_ch2_workshop_board(_pack, {})
+	_check(b_ws != null and (b_ws.get("units") as Array).size() >= 4 and str((b_ws.get("units") as Array)[1].get("id", "")) == "workshop_thug_a" and str((b_ws.get("units") as Array)[2].get("id", "")) == "workshop_thug_b",
+		"make_ch2_workshop_board builds playable micro-skirmish with Jiang, 2 thugs, and chisel_crate")
+
+	# Ch7 Frozen Maltose beats in story_ch7_three_heroines_eve
+	var eve_maltose := JourneyDirCls.get_story_scene("story_ch7_three_heroines_eve", {})
+	var eve_dump := JSON.stringify(eve_maltose)
+	_check(("麦芽糖" in eve_dump) and ("女儿买的糖" in eve_dump),
+		"story_ch7_three_heroines_eve includes the two packs of frozen Sichuan maltose payoff")
+
+	(sess_ab.state["flags"] as Dictionary)["ch2_workshop_duel_won"] = true
+	sess_ab.chronicle_ledger.record("ev_ch2_workshop_duel_won", 2, "封坊退敌", "夜探青石封坊当街拔剑退敌，护回周师傅半筐老梨木凿。", {})
+
 	var v_ab := VerdictCls.generate(sess_ab.state, sess_ab.persona_state, sess_ab.chronicle_ledger)
 	var saved_ab: Array = v_ab.get("saved_people", []) as Array
 	var hl_ab: Array = v_ab.get("highlights", []) as Array
+	var harm_ab: Array = (v_ab.get("harms_caused", {}) as Dictionary).get("items", []) as Array
 	_check("锦官夜市染瘴脚夫（与唐小棠协力救治）" in saved_ab, "Tang Xiaotang clinic adds real porter rescue provenance")
-	_check(("｜".join(hl_ab)).contains("唐小棠") and ("｜".join(hl_ab)).contains("顾云舟"),
-		"Tang Xiaotang & Gu Yunzhou highlights appear in ShuVerdictGenerator when completed")
+	_check(("｜".join(hl_ab)).contains("老梨木凿") and ("｜".join(hl_ab)).contains("九盏长明灯") and ("｜".join(hl_ab)).contains("唐小棠") and ("｜".join(hl_ab)).contains("顾云舟") and ("｜".join(hl_ab)).contains("木刻刀") and ("｜".join(hl_ab)).contains("清规旧火"),
+		"Workshop duel, nine lamps, Tang Xiaotang, Gu Yunzhou, Feng Liu knife & S3 old-fire highlights appear in ShuVerdictGenerator when completed")
+	_check(("｜".join(harm_ab)).contains("沈听岚"), "L5 grab scroll records real Tinglan harm provenance")
 	var v_clean := VerdictCls.generate({"flags": {}}, PersonaCls.new(), ChronicleCls.new())
-	_check(not (("｜".join(v_clean.get("highlights", []) as Array)).contains("唐小棠")),
-		"ShuVerdictGenerator never hallucinates Tang Xiaotang highlight when skipped")
+	var clean_hl_joined := "｜".join(v_clean.get("highlights", []) as Array)
+	_check(not clean_hl_joined.contains("老梨木凿") and not clean_hl_joined.contains("九盏长明灯") and not clean_hl_joined.contains("唐小棠") and not clean_hl_joined.contains("木刻刀") and not clean_hl_joined.contains("清规旧火"),
+		"ShuVerdictGenerator never hallucinates skipped Ch2/Ch3/Ch4/Ch6 highlights")
 
 	var code_ab := SaveOverlayCls.encode_save_code(sess_ab.snapshot(), {}, sess_ab)
 	var dec_ab := SaveOverlayCls.decode_save_code(code_ab, _pack)
-	_check(bool(dec_ab.get("ok", false)) and bool(((dec_ab.get("snapshot", {}) as Dictionary).get("flags", {}) as Dictionary).get("ch5_yunzhou_map_done", false)),
-		"SHU1 save/load preserves all Part B quest flags")
+	var dec_fl: Dictionary = (dec_ab.get("snapshot", {}) as Dictionary).get("flags", {}) as Dictionary
+	_check(bool(dec_ab.get("ok", false)) and bool(dec_fl.get("ch2_workshop_duel_won", false)) and bool(dec_fl.get("ch4_h2_nine_lamps_done", false)) and bool(dec_fl.get("ch5_l4_letter_done", false)) and bool(dec_fl.get("ch5_yunzhou_map_done", false)) and bool(dec_fl.get("ch3_fengliu_knife_found", false)) and bool(dec_fl.get("ch6_s3_old_fire_seen", false)) and bool(dec_fl.get("ch6_l5_firepit_done", false)),
+		"SHU1 save/load preserves all Part B & Ch2/Ch3/Ch4/Ch5/Ch6 flags")
 
 
 func _play_full_walkthrough(origin_idx: int, oath_idx: int, l2_idx: int, h4_idx: int, c4_idx: int, c5_idx: int, ch7_stance_idx: int, post_ch7_patch: Dictionary, promise_target: String) -> Dictionary:
@@ -344,14 +504,22 @@ func _play_full_walkthrough(origin_idx: int, oath_idx: int, l2_idx: int, h4_idx:
 	JourneyDirCls.apply_story_choice("story_ch2_l2_slow_half_inch", l2_idx, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch3_m3_flashback", 0, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch3_l3_departure_tea", 0, sess.state, sess.persona_state, sess.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch3_s4_fengliu_knife", 0, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch4_m4_bridge", 0, sess.state, sess.persona_state, sess.chronicle_ledger)
+	var h2_idx := 1 if bool(post_ch7_patch.get("rm_h2_b", false)) else 0
+	JourneyDirCls.apply_story_choice("story_ch4_h2_nine_lamps", h2_idx, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch4_h1_h4_decision", h4_idx, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch4_m4_post_trial", 0, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch5_m5_gushan", 0, sess.state, sess.persona_state, sess.chronicle_ledger)
+	var l4_idx := 1 if bool(post_ch7_patch.get("rm_l4_official", false)) else 0
+	JourneyDirCls.apply_story_choice("story_ch5_l4_shushan_letter", l4_idx, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch5_m5_fire_and_c4", c4_idx, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch5_m5_post_duel", 0, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch6_m6_sluice_model", 0, sess.state, sess.persona_state, sess.chronicle_ledger)
+	JourneyDirCls.apply_story_choice("story_ch6_s3_old_fire_dialogue", 0, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch6_c5_l5_confession", c5_idx, sess.state, sess.persona_state, sess.chronicle_ledger)
+	var l5_idx := 1 if bool(post_ch7_patch.get("rm_l5_a", false)) else 0
+	JourneyDirCls.apply_story_choice("story_ch6_l5_rain_firepit", l5_idx, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch7_m7_summit_debate", 0, sess.state, sess.persona_state, sess.chronicle_ledger)
 	JourneyDirCls.apply_story_choice("story_ch7_m7_address_burn", ch7_stance_idx, sess.state, sess.persona_state, sess.chronicle_ledger)
 	for fk: Variant in post_ch7_patch.keys():
