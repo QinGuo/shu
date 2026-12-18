@@ -50,6 +50,7 @@ func _run() -> void:
 	await _test_early_endings_and_rewind()
 	_test_ch0_teahouse_skirmish()
 	await _test_live_vertical_slice_walkthrough()
+	await _test_ten_chapter_ui_flow()
 
 	_check(_checks >= 55, "Executed full vertical slice test matrix (checks=%d)" % _checks)
 	print("Ch0+Ch1 vertical slice tests finished: %d check(s), %d failure(s)." % [_checks, _failures])
@@ -216,6 +217,18 @@ func _test_early_endings_and_rewind() -> void:
 				await process_frame
 			_check(ov.find_child("EarlyEndingCardPanel", true, false) == null and ov.find_child("StoryChoiceBtn_0", true, false) != null,
 				"Rewind cleanly returns player to mainline choices for " + sid)
+			if sid == "story_ch0_teahouse_open":
+				ov.size = Vector2(1440.0, 900.0)
+				ov.call("_apply_responsive_layout")
+				var cbox := ov.find_child("StoryChoicesBox", true, false) as GridContainer
+				var cb_test := ov.find_child("StoryChoiceBtn_0", true, false) as Button
+				var cb_font_sz := cb_test.get_theme_font_size("font_size") if cb_test != null else 0
+				_check(cbox != null and cbox.columns == 2, "Ch0 5-choice screen uses 2 readable columns on desktop (never 3)")
+				_check(cb_test != null and cb_font_sz >= 16 and cb_test.custom_minimum_size.y >= 64.0,
+					"Ch0 5-choice buttons use >=16px legible font & >=64px height (got %d / %.0f)" % [cb_font_sz, cb_test.custom_minimum_size.y if cb_test != null else 0.0])
+				ov.size = Vector2(390.0, 844.0)
+				ov.call("_apply_responsive_layout")
+				_check(cbox != null and cbox.columns == 1, "Ch0 5-choice screen stacks into 1 full-width column on narrow portrait")
 		ov.queue_free()
 		await process_frame
 
@@ -314,6 +327,153 @@ func _test_live_vertical_slice_walkthrough() -> void:
 		"All Ch1 vertical slice narrative flags completed cleanly")
 	_check(p_obs.size() == 8, "Hidden persona recorded all 8 p1 observations across Ch0 (4) + Ch1 (4) (got=%d)" % p_obs.size())
 	_check(c_entries.size() >= 8, "Chronicle ledger captured >= 8 Ch0+Ch1 events (got=%d)" % c_entries.size())
+
+	v.queue_free()
+	await process_frame
+
+
+func _test_ten_chapter_ui_flow() -> void:
+	# 1. Unified Title Onboarding CTA starts Ch0 (10-chapter mainline) + modal hotkey guard
+	var packed_scene := load("res://scenes/chapter1.tscn") as PackedScene
+	var v := packed_scene.instantiate()
+	var tag := "tench_" + str(Time.get_ticks_usec())
+	v.save_base_dir = "user://test_runs/e2e_" + tag
+	v.set("city_save_prefix", "user://test_runs/e2e_tcity_" + tag)
+	v.set("save_slots_dir", "user://test_runs/e2e_tslots_" + tag)
+	v.set("legacy_path", "user://test_runs/e2e_tleg_" + tag + ".json")
+	root.add_child(v)
+	await process_frame
+	await process_frame
+
+	var new_btn := v.find_child("ReleaseNewJourneyBtn", true, false) as Button
+	if new_btn != null:
+		new_btn.pressed.emit()
+		await process_frame
+	var confirm_btn := v.find_child("OnboardConfirmStartBtn", true, false) as Button
+	_check(confirm_btn != null, "Title ReleaseOnboardingModal mounts OnboardConfirmStartBtn")
+	if confirm_btn != null:
+		confirm_btn.pressed.emit()
+		await process_frame
+		await process_frame
+
+	var sess: RefCounted = v.get("_session") as RefCounted
+	var fl_s := (sess.get("state") as Dictionary).get("flags", {}) as Dictionary if sess != null else {}
+	var ov := v.get("_story_theatre_overlay") as Control
+	_check(sess != null and bool(sess.call("is_journey_mode")) and bool(fl_s.get("campaign_ten_chapter", false))
+		and ov != null and str(ov.get("_scene_id")) == "story_ch0_teahouse_open",
+		"Primary OnboardConfirmStartBtn starts unified 10-chapter mainline at story_ch0_teahouse_open")
+
+	_check(bool(v.call("_is_story_modal_blocking")), "Story theatre overlay activates _is_story_modal_blocking()")
+	var kev := InputEventKey.new()
+	kev.keycode = KEY_K
+	kev.pressed = true
+	v.call("_unhandled_key_input", kev)
+	await process_frame
+	_check(v.get("_build_overlay") == null, "Hotkey K does not open BuildOverlay over active StoryTheatreOverlay")
+
+	# 2. Full 10-chapter JourneyDirector.compute_status progression Ch0 -> Ch9
+	var st := {"scene": "tingyu_corridor", "stats": {"sword": 0}, "counts": {}, "flags": {"campaign_ten_chapter": true}}
+	var jfl: Dictionary = st["flags"] as Dictionary
+	var j0 := JourneyDirCls.compute_status(st)
+	_check(int(j0.get("chapter", -1)) == 0 and (j0.get("chapters", []) as Array).size() == 10 and str(j0.get("next_action_id", "")) == "_story_ch0_resume",
+		"10-ch status Ch0 points to _story_ch0_resume")
+	jfl["ch0_completed"] = true
+	var j1 := JourneyDirCls.compute_status(st)
+	_check(int(j1.get("chapter", -1)) == 1 and str(j1.get("next_action_id", "")) == "_story_shushan_initiation",
+		"10-ch status Ch1 points to _story_shushan_initiation")
+	jfl["journey_initiated"] = true
+	(st["stats"] as Dictionary)["sword"] = 3
+	var j2_bat := JourneyDirCls.compute_status(st)
+	_check(int(j2_bat.get("chapter", -1)) == 2 and str(j2_bat.get("next_action_id", "")) == "_journey_courtyard_battle",
+		"10-ch status Ch2 points to _journey_courtyard_battle")
+	jfl["courtyard_human_won"] = true
+	var j2_shop := JourneyDirCls.compute_status(st)
+	_check(int(j2_shop.get("chapter", -1)) == 2 and str(j2_shop.get("next_action_id", "")) == "_story_ch2_after_courtyard",
+		"10-ch status Ch2 post-courtyard points to _story_ch2_after_courtyard")
+	jfl["ch2_workshop_resolved"] = true
+	var j3_bat := JourneyDirCls.compute_status(st)
+	_check(int(j3_bat.get("chapter", -1)) == 3 and str(j3_bat.get("next_action_id", "")) == "_journey_wentian_battle",
+		"10-ch status Ch3 points to _journey_wentian_battle")
+	jfl["wentian_boss_won"] = true
+	var j3_dep := JourneyDirCls.compute_status(st)
+	_check(int(j3_dep.get("chapter", -1)) == 3 and str(j3_dep.get("next_action_id", "")) == "_story_depart_shushan",
+		"10-ch status Ch3 post-wentian points to _story_depart_shushan")
+	jfl["journey_departed_shushan"] = true
+	var j4 := JourneyDirCls.compute_status(st)
+	_check(int(j4.get("chapter", -1)) == 4 and str(j4.get("next_action_id", "")) == "_journey_enter_chengdu",
+		"10-ch status Ch4 points to _journey_enter_chengdu")
+	jfl["journey_chengdu_arrived"] = true
+	jfl["chengdu_escort_won"] = true
+	var j4_duel := JourneyDirCls.compute_status(st)
+	_check(int(j4_duel.get("chapter", -1)) == 4 and str(j4_duel.get("next_action_id", "")) == "_journey_ch2_chengdu",
+		"10-ch status Ch4 post-escort points to _journey_ch2_chengdu")
+	jfl["ch2_chengdu_won"] = true
+	var j4_post := JourneyDirCls.compute_status(st)
+	_check(int(j4_post.get("chapter", -1)) == 4 and str(j4_post.get("next_action_id", "")) == "_story_ch4_post_trial",
+		"10-ch status Ch4 post-duel points to _story_ch4_post_trial")
+	jfl["journey_chengdu_cleared"] = true
+	jfl["journey_hangzhou_arrived"] = true
+	jfl["hangzhou_visited"] = true
+	jfl["hangzhou_trial_won"] = true
+	jfl["ch2_hangzhou_won"] = true
+	jfl["journey_hangzhou_cleared"] = true
+	var j6_bat := JourneyDirCls.compute_status(st)
+	_check(int(j6_bat.get("chapter", -1)) == 6 and str(j6_bat.get("next_action_id", "")) == "_journey_finale_battle",
+		"10-ch status Ch6 points to _journey_finale_battle")
+	jfl["ch2_altar_won"] = true
+	var j6_post := JourneyDirCls.compute_status(st)
+	_check(int(j6_post.get("chapter", -1)) == 6 and str(j6_post.get("next_action_id", "")) == "_story_ch6_post_altar",
+		"10-ch status Ch6 post-altar points to _story_ch6_post_altar")
+	jfl["ch6_l5_firepit_done"] = true
+	var j7_sum := JourneyDirCls.compute_status(st)
+	_check(int(j7_sum.get("chapter", -1)) == 7 and str(j7_sum.get("next_action_id", "")) == "_journey_ch7_summit",
+		"10-ch status Ch7 points to _journey_ch7_summit")
+	jfl["ch2_tianheng_summit_won"] = true
+	var j7_res := JourneyDirCls.compute_status(st)
+	_check(int(j7_res.get("chapter", -1)) == 7 and str(j7_res.get("next_action_id", "")) == "_journey_ch7_resolution",
+		"10-ch status Ch7 post-summit points to _journey_ch7_resolution")
+	jfl["ch7_resolution_done"] = true
+	var j8_np := JourneyDirCls.compute_status(st)
+	_check(int(j8_np.get("chapter", -1)) == 8 and str(j8_np.get("next_action_id", "")) == "_journey_ch8_north_pass",
+		"10-ch status Ch8 points to _journey_ch8_north_pass")
+	jfl["ch3_north_pass_won"] = true
+	var j8_post := JourneyDirCls.compute_status(st)
+	_check(int(j8_post.get("chapter", -1)) == 8 and str(j8_post.get("next_action_id", "")) == "_story_ch8_post_pass",
+		"10-ch status Ch8 post-win points to _story_ch8_post_pass")
+	jfl["ch8_north_pass_settled"] = true
+	var j9_ep := JourneyDirCls.compute_status(st)
+	_check(int(j9_ep.get("chapter", -1)) == 9 and str(j9_ep.get("next_action_id", "")) == "_story_ch9_epilogue",
+		"10-ch status Ch9 points to _story_ch9_epilogue")
+	jfl["journey_completed"] = true
+	var j9_done := JourneyDirCls.compute_status(st)
+	_check(int(j9_done.get("chapter", -1)) == 9 and bool(j9_done.get("all_done", false)) and str(j9_done.get("next_action_id", "")) == "_journey_open_verdict",
+		"10-ch status Ch9 completed reaches all_done and points to _journey_open_verdict")
+
+	# 3. Ch8 pre-battle scenes must NOT auto-chain post-battle before the battle
+	for pre_sid: String in ["story_ch8_m8_north_pass_pre", "story_ch8_m10_dark_iron_pre", "story_ch8_m10_dark_opera_pre"]:
+		var sc_pre := ChapterLoaderCls.get_scene(pre_sid, {})
+		var ch_pre := (sc_pre.get("choices", []) as Array)[0] as Dictionary
+		_check(str(ch_pre.get("next_action", "bad")).is_empty() and not bool((ch_pre.get("flags", {}) as Dictionary).get("ch3_north_pass_won", false)),
+			"Ch8 pre-battle scene %s has empty next_action and does not pre-set ch3_north_pass_won" % pre_sid)
+	for post_sid: String in ["story_ch8_m8_north_pass_post", "story_ch8_m10_dark_iron_post", "story_ch8_m10_dark_opera_post"]:
+		var sc_post := ChapterLoaderCls.get_scene(post_sid, {})
+		var ch_post := (sc_post.get("choices", []) as Array)[0] as Dictionary
+		_check(bool((ch_post.get("flags", {}) as Dictionary).get("ch3_north_pass_won", false)),
+			"Ch8 post-battle scene %s sets ch3_north_pass_won" % post_sid)
+
+	# 4. CityCompanionBanterPill does NOT overlap CampaignCityBanner in campaign mode
+	var box := Control.new()
+	box.size = Vector2(1440, 900)
+	root.add_child(box)
+	var ban_hz := JourneyDirCls.build_city_campaign_banner(j4.get("hangzhou_banner", {}) as Dictionary, true, Callable(), Callable())
+	box.add_child(ban_hz)
+	v.call("_mount_city_companion_banner", box, "hangzhou", true)
+	await process_frame
+	var banter_p := box.find_child("CityCompanionBanterPill", true, false) as Control
+	if banter_p != null:
+		_check(not banter_p.get_global_rect().intersects(ban_hz.get_global_rect()),
+			"CityCompanionBanterPill does not overlap CampaignCityBanner in campaign mode")
+	box.queue_free()
 
 	v.queue_free()
 	await process_frame

@@ -1355,6 +1355,9 @@ static func add_stat(state_or_sandbox: Dictionary, stat_id: String, delta: int, 
 	else:
 		stats = state_or_sandbox["stats"] as Dictionary
 		flags = state_or_sandbox.get("flags", {}) as Dictionary
+		# Live Chapter1Session stats follow rules.json keys; do not inject unknown stat IDs that fail _validate_stats().
+		if stats.has("energy") and not stats.has(stat_id):
+			return int(stats.get(stat_id, def_v))
 	var cur := int(stats.get(stat_id, def_v))
 	var adj_delta := delta
 	if delta > 0 and stat_id.begins_with("affinity_") and active_talent_id(flags) == "talent_fengliu":

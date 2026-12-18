@@ -307,7 +307,8 @@ static func apply_stop_rewards(stop_id: String, session_ref: RefCounted, free_pr
 				var st_h: Variant = session_ref.get("state")
 				if st_h is Dictionary and (st_h as Dictionary).get("stats") is Dictionary:
 					var st_stats: Dictionary = (st_h as Dictionary)["stats"]
-					st_stats["affinity_hongying"] = clampi(int(st_stats.get("affinity_hongying", 0)) + 15, 0, 100)
+					if st_stats.has("affinity_hongying"):
+						st_stats["affinity_hongying"] = clampi(int(st_stats.get("affinity_hongying", 0)) + 15, 0, 100)
 			return "锦里并肩破相大捷！祝红缨正式随行入队（好感 +15）并解锁「双刀×红缨枪」全战技！"
 		"ch2_hangzhou_chuxi_duet":
 			target_flags["companion_chuxi"] = true
@@ -318,7 +319,8 @@ static func apply_stop_rewards(stop_id: String, session_ref: RefCounted, free_pr
 				var st_c: Variant = session_ref.get("state")
 				if st_c is Dictionary and (st_c as Dictionary).get("stats") is Dictionary:
 					var st_stats_c: Dictionary = (st_c as Dictionary)["stats"]
-					st_stats_c["affinity_chuxi"] = clampi(int(st_stats_c.get("affinity_chuxi", 0)) + 15, 0, 100)
+					if st_stats_c.has("affinity_chuxi"):
+						st_stats_c["affinity_chuxi"] = clampi(int(st_stats_c.get("affinity_chuxi", 0)) + 15, 0, 100)
 			return "西湖听雨破相大捷！林楚汐正式随行入队（好感 +15）并解锁「折扇×油纸伞」全战技！"
 		"ch2_tianheng_summit":
 			target_flags["ch2_tianheng_summit_won"] = true
@@ -331,8 +333,10 @@ static func apply_stop_rewards(stop_id: String, session_ref: RefCounted, free_pr
 				var st_t: Variant = session_ref.get("state")
 				if st_t is Dictionary and (st_t as Dictionary).get("stats") is Dictionary:
 					var st_stats_t: Dictionary = (st_t as Dictionary)["stats"]
-					st_stats_t["affinity_chuxi"] = clampi(int(st_stats_t.get("affinity_chuxi", 0)) + 15, 0, 100)
-					st_stats_t["affinity_hongying"] = clampi(int(st_stats_t.get("affinity_hongying", 0)) + 15, 0, 100)
+					if st_stats_t.has("affinity_chuxi"):
+						st_stats_t["affinity_chuxi"] = clampi(int(st_stats_t.get("affinity_chuxi", 0)) + 15, 0, 100)
+					if st_stats_t.has("affinity_hongying"):
+						st_stats_t["affinity_hongying"] = clampi(int(st_stats_t.get("affinity_hongying", 0)) + 15, 0, 100)
 			return "天衡绝顶破阵大捷！《归寂封剑大阵》既破，双煞终局真相全数揭晓，楚汐与红缨情义各 +15！"
 	return ""
 

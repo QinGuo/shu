@@ -21,6 +21,19 @@ const CHAPTERS: Array[Dictionary] = [
 	{"id": "ch7_epilogue", "num": "七", "title": "剑心归真", "short": "围炉茶话 · 多结局画卷"},
 ]
 
+const TEN_CHAPTERS: Array[Dictionary] = [
+	{"id": "ch0_teahouse", "num": "零", "title": "溪畔夜雨", "short": "茶寮初逢 · 初心破围"},
+	{"id": "ch1_init", "num": "一", "title": "蜀山拜师", "short": "山门入道 · 师父授剑"},
+	{"id": "ch2_shushan", "num": "二", "title": "山门试锋", "short": "松院 2v2 · 青石封坊"},
+	{"id": "ch3_wentian", "num": "三", "title": "问天出山", "short": "破剑罡 · 辞别出蜀"},
+	{"id": "ch4_chengdu", "num": "四", "title": "锦官行旅", "short": "护船救药 · 战陆沉舟"},
+	{"id": "ch5_hangzhou", "num": "五", "title": "临安寻剑", "short": "孤山断桥 · 战谢清秋"},
+	{"id": "ch6_finale", "num": "六", "title": "苍玄古坛", "short": "古坛二段 · 火塘交心"},
+	{"id": "ch7_tianheng", "num": "七", "title": "天衡绝顶", "short": "绝顶问心 · 承诺或分途"},
+	{"id": "ch8_northpass", "num": "八", "title": "雁门北关", "short": "水门迎战 · 破晓还图"},
+	{"id": "ch9_return", "num": "九", "title": "剑心归真", "short": "新钟迎春 · 江湖判词"},
+]
+
 const STORY_SCENES: Dictionary = {
 	"story_shushan_initiation": {
 		"chapter": "序幕 · 拜入蜀山",
@@ -3155,14 +3168,246 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 	return d
 
 
+static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, stats: Dictionary, scene_id: String, drills: int) -> Dictionary:
+	var ch0_done := bool(flags.get("ch0_completed", false))
+	var ch1_done := ch0_done and bool(flags.get("journey_initiated", false))
+	var ch2_done := ch1_done and bool(flags.get("courtyard_human_won", false)) and bool(flags.get("ch2_workshop_resolved", false))
+	var ch3_done := ch2_done and bool(flags.get("wentian_boss_won", false)) and bool(flags.get("journey_departed_shushan", false))
+
+	var cd_escort := bool(flags.get("chengdu_escort_won", false))
+	var cd_duel := bool(flags.get("ch2_chengdu_won", false))
+	var cd_cleared := bool(flags.get("journey_chengdu_cleared", false))
+	var cd_heroine := bool(flags.get("heroine_hongying_1_done", false))
+	var ch4_done := ch3_done and cd_duel and cd_cleared
+
+	var hz_trial := bool(flags.get("hangzhou_trial_won", false))
+	var hz_duel := bool(flags.get("ch2_hangzhou_won", false))
+	var hz_cleared := bool(flags.get("journey_hangzhou_cleared", false))
+	var hz_heroine := bool(flags.get("heroine_chuxi_1_done", false))
+	var ch5_done := ch4_done and hz_duel and hz_cleared
+
+	var ch6_done := ch5_done and bool(flags.get("ch2_altar_won", false)) and bool(flags.get("ch6_l5_firepit_done", false))
+	var ch7_settled := bool(flags.get("ch7_resolution_done", false)) or bool(flags.get("rm_dark_iron", false)) or bool(flags.get("rm_dark_opera", false))
+	var ch7_done := ch6_done and bool(flags.get("ch2_tianheng_summit_won", false)) and ch7_settled
+	var ch8_done := ch7_done and bool(flags.get("ch3_north_pass_won", false)) and bool(flags.get("ch8_north_pass_settled", false))
+	var ch9_done := ch8_done and bool(flags.get("journey_completed", false))
+
+	var cur_ch := 0
+	if ch0_done and not ch1_done:
+		cur_ch = 1
+	elif ch1_done and not ch2_done:
+		cur_ch = 2
+	elif ch2_done and not ch3_done:
+		cur_ch = 3
+	elif ch3_done and not ch4_done:
+		cur_ch = 4
+	elif ch4_done and not ch5_done:
+		cur_ch = 5
+	elif ch5_done and not ch6_done:
+		cur_ch = 6
+	elif ch6_done and not ch7_done:
+		cur_ch = 7
+	elif ch7_done and not ch8_done:
+		cur_ch = 8
+	elif ch8_done:
+		cur_ch = 9
+
+	var next_id := ""
+	var next_lbl := ""
+	var hint := ""
+	match cur_ch:
+		0:
+			hint = "续行第零章「溪畔夜雨茶寮」，择定出身并突围救老丈，启程拜入蜀山。"
+			next_id = "_story_ch0_resume"
+			next_lbl = "★ 第零章 · 续行溪畔夜雨"
+		1:
+			hint = "茶寮雨止，随叶知闲掌门与沈听岚师姐登蜀山，立誓入道。"
+			next_id = "_story_shushan_initiation"
+			next_lbl = "★ 第一章 · 蜀山拜师入道"
+		2:
+			if not bool(flags.get("courtyard_human_won", false)):
+				if drills < 1 and int(stats.get("sword", 0)) < 2:
+					hint = "先赴后山剑坪习练一式基础剑法，并可按 [K] 配装经脉。"
+					if scene_id != "back_mountain":
+						next_id = "go_to_mountain" if scene_id == "tingyu_corridor" else "return_to_corridor"
+						next_lbl = "▶ 第二章 · 前往后山剑坪习剑"
+					else:
+						next_id = "pine_wind"
+						next_lbl = "▶ 第二章 · 习练松风剑式"
+				else:
+					hint = "剑招初熟！可先按 [K] 配装经脉，随后迎战松院真人 2v2 试锋。"
+					next_id = "_journey_courtyard_battle"
+					next_lbl = "★ 第二章 · 开启松院 2v2 试锋"
+			else:
+				hint = "松院既胜！前去验看生铁楔旧物并夜赴青石封坊探查工坊暗线。"
+				next_id = "_story_ch2_after_courtyard"
+				next_lbl = "★ 第二章 · 查铁楔与青石封坊"
+		3:
+			if not bool(flags.get("wentian_boss_won", false)):
+				hint = "青石封坊脉络渐明！按 [K] 整备药散名剑，直登问天剑坛迎战玄霄。"
+				next_id = "_journey_wentian_battle"
+				next_lbl = "★ 第三章 · 登问天剑坛破剑罡"
+			else:
+				hint = "已破问天剑罡！回廊听陈年回响、领师门路引，再拾冯六木刻刀出蜀。"
+				next_id = "_story_depart_shushan"
+				next_lbl = "★ 第三章 · 辞别师门出蜀赴成都"
+		4:
+			if not bool(flags.get("journey_chengdu_arrived", false)):
+				hint = "携冯六刻刀顺道南行！入成都锦官城，逛五十四坊并追查赤卫铁料。"
+				next_id = "_journey_enter_chengdu"
+				next_lbl = "★ 第四章 · 乘舟入成都游历开战"
+			elif not cd_escort:
+				hint = "正在成都：先战「万里桥头夜雨护船」（亦可点城中「★ 结识红缨」预热）。"
+				next_id = "_journey_city_battle_chengdu"
+				next_lbl = "★ 第四章 · 迎战万里桥护船"
+			elif not cd_duel:
+				hint = "护船既胜！先过「醉仙居暗账与药铺」主线剧情，再战西川刀主陆沉舟。"
+				next_id = "_journey_ch2_chengdu"
+				next_lbl = "★ 第四章 · 锦官剧情与战陆沉舟"
+			else:
+				hint = "陆沉舟已败！收妥赤卫玄铁令与焦边暗账，准备东渡杭州。"
+				next_id = "_story_ch4_post_trial"
+				next_lbl = "★ 第四章 · 破局余响与出蜀东渡"
+		5:
+			if not bool(flags.get("journey_hangzhou_arrived", false)) or not bool(flags.get("hangzhou_visited", false)):
+				hint = "顺江东渡临安杭州城！寻西湖孤山旧案线索，再约战听剑楼主谢清秋。"
+				next_id = "_journey_enter_hangzhou"
+				next_lbl = "★ 第五章 · 东渡入杭州西湖"
+			elif not hz_trial:
+				hint = "正在杭州：先战「断桥烟柳 · 西湖试剑」，亦可在西湖街巷结识林楚汐。"
+				next_id = "_journey_city_battle_hangzhou"
+				next_lbl = "★ 第五章 · 迎战断桥西湖试剑"
+			elif not hz_duel:
+				hint = "西湖初试告捷！先过「孤山长街暗账」主线剧情，再赴听剑楼接谢清秋十招。"
+				next_id = "_journey_ch2_hangzhou"
+				next_lbl = "★ 第五章 · 西湖剧情与战谢清秋"
+			else:
+				hint = "听剑楼十招胜出！揭破谢清秋旧藏密录，直指第六章苍玄古坛。"
+				next_id = "_story_ch5_post_duel"
+				next_lbl = "★ 第五章 · 收官并赴苍玄古坛"
+		6:
+			if not bool(flags.get("ch2_altar_won", false)):
+				hint = "先赴古坛暗廊查清清规堂旧火之结，再迎战「苍玄古剑坛」二阶段决战！"
+				next_id = "_journey_finale_battle"
+				next_lbl = "★ 第六章 · 苍玄古坛决战"
+			else:
+				hint = "古坛既破！赴火塘边与林楚汐、沈听岚深谈交心，定下剑心正暗基调。"
+				next_id = "_story_ch6_post_altar"
+				next_lbl = "★ 第六章 · 火塘夜话交心"
+		7:
+			if not bool(flags.get("ch2_tianheng_summit_won", false)):
+				hint = "赴天衡绝顶前夕，历经偏室夜谈与剑心立场之辩，决战萧止戈与莫笑生！"
+				next_id = "_journey_ch7_summit"
+				next_lbl = "★ 第七章 · 天衡绝顶之战"
+			else:
+				hint = "绝顶一战分晓！此刻定下守正回头与【承诺场】，或踏入孤锋/双面岔路。"
+				next_id = "_journey_ch7_resolution"
+				next_lbl = "★ 第七章 · 天衡问心与承诺场"
+		8:
+			if not bool(flags.get("ch3_north_pass_won", false)):
+				hint = "冰雪封关！奔赴雁门北关水门迎战杜承简大阵，护住周师傅与冯六。"
+				next_id = "_journey_ch8_north_pass"
+				next_lbl = "★ 第八章 · 雁门北关水门决战"
+			else:
+				hint = "北关大捷！见证破晓还图与故人终曲，迈向第九章最终回响。"
+				next_id = "_story_ch8_post_pass"
+				next_lbl = "★ 第八章 · 破晓还图与归途"
+		9:
+			if not bool(flags.get("journey_completed", false)):
+				hint = "重返蜀山山门，迎春审、敲新钟、看遍人间烟火与各线归宿。"
+				next_id = "_story_ch9_epilogue"
+				next_lbl = "★ 第九章 · 剑心归真终幕"
+			else:
+				hint = "十章主线圆满落幕！点击展开专属于此世历程的《江湖判词》与水墨画卷。"
+				next_id = "_journey_open_verdict"
+				next_lbl = "★ 第九章 · 《江湖判词》与画卷"
+
+	var rows: Array[Dictionary] = []
+	var done_map := [ch0_done, ch1_done, ch2_done, ch3_done, ch4_done, ch5_done, ch6_done, ch7_done, ch8_done, ch9_done]
+	for idx: int in range(TEN_CHAPTERS.size()):
+		var cdef := TEN_CHAPTERS[idx]
+		var copy := cdef.duplicate(true)
+		copy["index"] = idx
+		copy["done"] = bool(done_map[idx])
+		copy["active"] = (idx == cur_ch)
+		rows.append(copy)
+
+	var cd_next_id := "_journey_city_battle_chengdu"
+	var cd_next_lbl := "★ 万里桥护船战"
+	if cd_escort and not cd_duel:
+		cd_next_id = "_journey_ch2_chengdu"
+		cd_next_lbl = "★ 暗账剧情 · 战陆沉舟"
+	elif cd_duel and not cd_cleared:
+		cd_next_id = "_story_ch4_post_trial"
+		cd_next_lbl = "★ 破局余响 · 领密账出蜀"
+	elif cd_cleared:
+		cd_next_id = "_journey_enter_hangzhou"
+		cd_next_lbl = "★ 东渡赴杭州城 ▶"
+
+	var hz_next_id := "_journey_city_battle_hangzhou"
+	var hz_next_lbl := "★ 断桥西湖试剑"
+	if hz_trial and not hz_duel:
+		hz_next_id = "_journey_ch2_hangzhou"
+		hz_next_lbl = "★ 西湖暗卷 · 战谢清秋"
+	elif hz_duel and not hz_cleared:
+		hz_next_id = "_story_ch5_post_duel"
+		hz_next_lbl = "★ 听剑收官 · 赴苍玄古坛"
+	elif hz_cleared:
+		hz_next_id = "_journey_finale_battle"
+		hz_next_lbl = "★ 第六章 · 苍玄古坛 ▶"
+
+	var ch_meta := TEN_CHAPTERS[cur_ch]
+	return {
+		"chapter": cur_ch,
+		"total_chapters": 10,
+		"ten_chapter_mode": true,
+		"tracker_header": "◆ 十章主线 · 第%s章" % str(ch_meta["num"]),
+		"chapter_title": "第%s章 · %s" % [str(ch_meta["num"]), str(ch_meta["title"])],
+		"all_done": ch9_done,
+		"chapters": rows,
+		"hint": hint,
+		"next_action_id": next_id,
+		"next_action_label": next_lbl,
+		"chengdu_banner": {
+			"title": "主线第四章 · 锦官行旅（成都）",
+			"steps": [
+				"%s 万里桥护船" % ("●" if cd_escort else "◇"),
+				"%s 暗账与战陆沉舟" % ("●" if cd_duel else "◇"),
+				"%s 收账出蜀" % ("●" if cd_cleared else "◇"),
+			],
+			"heroine_id": "hongying",
+			"heroine_met": cd_heroine,
+			"heroine_hint": "" if cd_heroine else "推进「暗账与战陆沉舟」即可结识祝红缨，亦可先在城中逛醉仙居。",
+			"next_id": cd_next_id,
+			"next_label": cd_next_lbl,
+		},
+		"hangzhou_banner": {
+			"title": "主线第五章 · 临安寻剑（杭州）",
+			"steps": [
+				"%s 断桥试剑" % ("●" if hz_trial else "◇"),
+				"%s 孤山与战谢清秋" % ("●" if hz_duel else "◇"),
+				"%s 听剑收官" % ("●" if hz_cleared else "◇"),
+			],
+			"heroine_id": "chuxi",
+			"heroine_met": hz_heroine,
+			"heroine_hint": "" if hz_heroine else "推进「孤山与战谢清秋」即可结识林楚汐，亦可先赴听雨阁一探。",
+			"next_id": hz_next_id,
+			"next_label": hz_next_lbl,
+		},
+	}
+
+
 static func compute_status(state: Dictionary) -> Dictionary:
 	var flags: Dictionary = state.get("flags", {}) as Dictionary
 	var stats: Dictionary = state.get("stats", {}) as Dictionary
 	var counts: Dictionary = state.get("counts", {}) as Dictionary
 	var scene_id := str(state.get("scene", ""))
 
-	var init_done := bool(flags.get("journey_initiated", false))
 	var drills := int(counts.get("pine_wind", 0)) + int(counts.get("listening_rain", 0)) + int(counts.get("returning_tide", 0)) + int(counts.get("rising_peak", 0)) + int(counts.get("swift_swallow", 0))
+	if bool(flags.get("ch0_completed", false)) or bool(flags.get("campaign_ten_chapter", false)):
+		return _compute_ten_chapter_status(state, flags, stats, scene_id, drills)
+
+	var init_done := bool(flags.get("journey_initiated", false))
 	var ch2_done := init_done and bool(flags.get("courtyard_human_won", false))
 	var ch3_done := ch2_done and bool(flags.get("wentian_boss_won", false)) and bool(flags.get("journey_departed_shushan", false))
 
@@ -3411,8 +3656,11 @@ static func _apply_story_stat_gains(state: Dictionary, st_gains: Dictionary) -> 
 	var st_dict: Dictionary = state.get("stats", {}) as Dictionary
 	for sk: Variant in st_gains.keys():
 		var k_s := str(sk)
-		if has_session_stats and (k_s == "affinity_hongying" or k_s == "affinity_chuxi") and not st_dict.has(k_s):
-			continue
+		if has_session_stats and not st_dict.has(k_s):
+			if k_s == "attack" and st_dict.has("sword"):
+				k_s = "sword"
+			else:
+				continue
 		BuildSystem.add_stat(state, k_s, int(st_gains[sk]), state.is_empty())
 
 
@@ -3424,9 +3672,9 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 	panel.anchor_top = 1.0
 	panel.anchor_bottom = 1.0
 	panel.offset_left = 14
-	panel.offset_right = 436
+	panel.offset_right = 468
 	panel.offset_bottom = -52 if is_hangzhou else -16
-	panel.offset_top = panel.offset_bottom - 104
+	panel.offset_top = panel.offset_bottom - 116
 	panel.z_index = 40
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color(0.11, 0.09, 0.07, 0.90)
@@ -3446,14 +3694,14 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 	var tl := Label.new()
 	tl.text = str(info.get("title", "主线行程"))
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tl.add_theme_font_size_override("font_size", 14)
+	tl.add_theme_font_size_override("font_size", 15)
 	tl.add_theme_color_override("font_color", Color("#ffe29a"))
 	top_r.add_child(tl)
 
 	var steps_txt := " · ".join(info.get("steps", []) as Array)
 	var sl := Label.new()
 	sl.text = steps_txt
-	sl.add_theme_font_size_override("font_size", 12)
+	sl.add_theme_font_size_override("font_size", 13)
 	sl.add_theme_color_override("font_color", Color("#f2e8d2"))
 	vb.add_child(sl)
 
@@ -3463,10 +3711,10 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 		hl.name = "BannerHeroineHint"
 		hl.text = "◆ " + heroine_hint
 		hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hl.add_theme_font_size_override("font_size", 11)
+		hl.add_theme_font_size_override("font_size", 12)
 		hl.add_theme_color_override("font_color", Color("#f6b8c8") if is_hangzhou else Color("#ffb27a"))
 		vb.add_child(hl)
-		panel.offset_top -= 22
+		panel.offset_top -= 24
 
 	var btn_r := HBoxContainer.new()
 	btn_r.add_theme_constant_override("separation", 8)
@@ -3475,8 +3723,8 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 	var sb := Button.new()
 	sb.name = "BannerCityStoryBtn"
 	sb.text = "★ 城中偶遇"
-	sb.custom_minimum_size = Vector2(108, 32)
-	sb.add_theme_font_size_override("font_size", 12)
+	sb.custom_minimum_size = Vector2(114, 36)
+	sb.add_theme_font_size_override("font_size", 13)
 	var ss := StyleBoxFlat.new()
 	ss.bg_color = Color("#2f6356")
 	ss.border_color = Color("#d8b668")
@@ -3487,7 +3735,7 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 		ss.border_color = Color("#ffe29a")
 		ss.set_border_width_all(2)
 	ss.set_corner_radius_all(5)
-	ss.set_content_margin_all(5)
+	ss.set_content_margin_all(6)
 	sb.add_theme_stylebox_override("normal", ss)
 	sb.add_theme_color_override("font_color", Color("#fff8e4"))
 	sb.pressed.connect(func() -> void:
@@ -3502,14 +3750,14 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 		nb.name = "BannerNextBattleBtn"
 		nb.text = str(info.get("next_label", "前往主线战斗 ▶"))
 		nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nb.custom_minimum_size.y = 32
-		nb.add_theme_font_size_override("font_size", 13)
+		nb.custom_minimum_size.y = 36
+		nb.add_theme_font_size_override("font_size", 14)
 		var ns := StyleBoxFlat.new()
 		ns.bg_color = Color("#74281f")
 		ns.border_color = Color("#ffe29a")
 		ns.set_border_width_all(1)
 		ns.set_corner_radius_all(5)
-		ns.set_content_margin_all(5)
+		ns.set_content_margin_all(6)
 		nb.add_theme_stylebox_override("normal", ns)
 		nb.add_theme_color_override("font_color", Color("#fff8e4"))
 		nb.pressed.connect(func() -> void:

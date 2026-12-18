@@ -62,7 +62,7 @@
       "choices": [
         {
           "label": "率五侠与守军并肩封死泄洪暗渠、擒下欲焚原簿的杜承简（入正线破晓还图与【L6/C6】）",
-          "flags": {"ch3_north_pass_won": true, "north_pass_gate_opened": true},
+          "flags": {"north_pass_gate_opened": true},
           "stats": {"sword": 3, "cultivation": 2, "mood": 12},
           "persona_obs": {"id": "obs_ch8_pass", "phase": "p3", "deltas": {"EI": 1, "TF": -1}},
           "chronicle_event": {
@@ -72,7 +72,7 @@
             "summary": "西便门救入周师傅与冯六并先问老人要谁搭手，依背面口诀拔除三枚逆楔，携五侠与城中百姓共接铁链保住雁门与边仓原簿。",
             "args": {"rescued": ["周师傅", "冯六", "雁门守卒与工匠"]}
           },
-          "next_action": "story_ch8_m8_north_pass_post",
+          "next_action": "",
           "finish_msg": "冰河倒灌截断暗渠，城楼百姓共接铁链，雁门守住了！"
         }
       ]
@@ -110,7 +110,7 @@
       "choices": [
         {
           "label": "★ 护送杜承简囚车、边仓原簿与证人南下归案，迎来【第九章 · 剑心归真】",
-          "flags": {"ch8_north_pass_settled": true},
+          "flags": {"ch3_north_pass_won": true, "ch8_north_pass_settled": true},
           "stats": {"mood": 10},
           "persona_obs": {"id": "obs_ch8_dawn", "phase": "p3", "deltas": {"SN": 1, "TF": -1}},
           "chronicle_event": {
@@ -145,7 +145,7 @@
       "choices": [
         {
           "label": "继续冷令清剿城头余敌，步向昔日挚友逐一离阵的终章",
-          "flags": {"ch3_north_pass_won": true, "rm_dark_iron": true},
+          "flags": {"rm_dark_iron": true},
           "stats": {"attack": 4},
           "persona_obs": {"id": "obs_ch8_iron", "phase": "p3", "deltas": {"EI": -2, "TF": 1}},
           "chronicle_event": {
@@ -155,7 +155,7 @@
             "summary": "凭天衡令抢先半日救关却未问老人，将冯六押入大牢并杀尽降卒，独掌绝对军令。",
             "args": {"harm": ["雁门降卒", "冯六"]}
           },
-          "next_action": "story_ch8_m10_dark_iron_post",
+          "next_action": "",
           "finish_msg": "关破敌灭，城头却只剩铁卫死寂跪迎。"
         }
       ]
@@ -209,7 +209,7 @@
       "choices": [
         {
           "label": "★ 独自收回染血长剑，进入终幕《孤锋镇世 · 剑冷山河》",
-          "flags": {"ch8_north_pass_settled": true},
+          "flags": {"ch3_north_pass_won": true, "ch8_north_pass_settled": true},
           "persona_obs": {"id": "obs_ch8_iron_post", "phase": "p3", "deltas": {"EI": -2, "JP": 1}},
           "chronicle_event": {
             "id": "ev_ch8_allies_parted_iron",
@@ -243,7 +243,7 @@
       "choices": [
         {
           "label": "回头望见城门火光冲天，步入《烧车》《移人》《半页灰烬》之局",
-          "flags": {"ch3_north_pass_won": true, "rm_dark_opera": true},
+          "flags": {"rm_dark_opera": true},
           "stats": {"attack": 3, "understanding": 2},
           "persona_obs": {"id": "obs_ch8_opera", "phase": "p3", "deltas": {"JP": -2, "TF": 1}},
           "chronicle_event": {
@@ -253,7 +253,7 @@
             "summary": "与莫笑生合击直取敌营与杜承简，却弃守侧翼原约引发正面防线血战危机。",
             "args": {"harm": ["侧翼守军", "私粮车队"]}
           },
-          "next_action": "story_ch8_m10_dark_opera_post",
+          "next_action": "",
           "finish_msg": "笑声尚未落地，城头火舌已吞没粮车。"
         }
       ]
@@ -309,7 +309,7 @@
       "choices": [
         {
           "label": "★ 接住莫笑生递来的半坛烧酒，步向终幕《双面焚戏 · 无主江湖》",
-          "flags": {"ch8_north_pass_settled": true},
+          "flags": {"ch3_north_pass_won": true, "ch8_north_pass_settled": true},
           "persona_obs": {"id": "obs_ch8_opera_post", "phase": "p3", "deltas": {"JP": -2, "TF": 1}},
           "chronicle_event": {
             "id": "ev_ch8_burn_deeds",

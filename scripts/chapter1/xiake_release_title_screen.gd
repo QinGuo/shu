@@ -657,9 +657,9 @@ func _build_onboarding_modal() -> void:
 		[
 			"journey",
 			"OnboardModeJourneyBtn",
-			"完整江湖 · 七章主线",
+			"完整江湖 · 十章主线",
 			"首推",
-			"拜入蜀山习剑 → 游历成都锦官与临安西湖 → 战棋决战苍玄（附全程新手指引）",
+			"从第零章溪畔夜雨起程 → 蜀山拜师 → 成都/杭州双城 → 苍玄古坛 → 天衡绝顶 → 雁门北关 → 江湖判词",
 		],
 		[
 			"year",
@@ -792,7 +792,7 @@ func _build_onboarding_modal() -> void:
 		if _selected_mode == "year":
 			_invoke("on_start_year")
 		else:
-			_invoke("on_start_journey")
+			_invoke("on_start_prologue")
 	var start_b := _btn("★  踏入蜀山，开启江湖 ▶", "OnboardConfirmStartBtn", start_cb, VERMILION, VERMILION_HOVER, GOLD_BRIGHT, 2, CREAM_INK, 16, 48)
 	start_b.custom_minimum_size.x = 260
 	foot.add_child(start_b)

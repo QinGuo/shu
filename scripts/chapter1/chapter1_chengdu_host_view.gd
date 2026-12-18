@@ -685,11 +685,13 @@ func _refresh_chengdu_main_quest_bar() -> void:
 	p.add_child(row)
 
 	var info_l := Label.new()
+	var bar_tag := "◇ 成都城志" if entered_from_campaign else "★ 成都主线"
 	if next_id != "":
 		var act := ChengduBashuViews.main_act_by_id(next_id)
-		info_l.text = "★ 成都主线 %d/%d · 下一步：%s" % [m_done, m_tot, str(act.get("title", next_id))]
+		var step_verb := "可选：" if entered_from_campaign else "下一步："
+		info_l.text = "%s %d/%d · %s%s" % [bar_tag, m_done, m_tot, step_verb, str(act.get("title", next_id))]
 	else:
-		info_l.text = "★ 成都主线 %d/%d 已圆满 · 支线 %d/%d · 巴蜀风物 %d/10" % [m_done, m_tot, s_done, s_tot, int(sum.get("both_done", 0))]
+		info_l.text = "%s %d/%d 已圆满 · 支线 %d/%d · 巴蜀风物 %d/10" % [bar_tag, m_done, m_tot, s_done, s_tot, int(sum.get("both_done", 0))]
 	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info_l.add_theme_font_size_override("font_size", 12 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 13)

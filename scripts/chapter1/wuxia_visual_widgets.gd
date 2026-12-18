@@ -507,13 +507,18 @@ class JourneyMiniStepper extends Control:
 		var count := chapters.size()
 		if count <= 0:
 			return
-		var w := maxf(240.0, size.x)
+		var w := maxf(260.0, size.x)
 		var h := maxf(34.0, size.y)
 		var fnt := _fnt()
 		var cy := h * 0.5
-		var pad_x := 18.0
+		var is_ten := count >= 9
+		var pad_x := 14.0 if is_ten else 18.0
 		var span := maxf(40.0, w - pad_x * 2.0)
 		var step := span / float(maxi(1, count - 1))
+		var r := 10.5 if is_ten else 12.5
+		var glow_r := 13.0 if is_ten else 15.5
+		var fnt_sz := 10 if is_ten else 11
+		var str_w := r * 2.0
 
 		draw_line(Vector2(pad_x, cy), Vector2(pad_x + span, cy), Color("#4c4030"), 3.0)
 		for i: int in range(count - 1):
@@ -529,10 +534,10 @@ class JourneyMiniStepper extends Control:
 			var fill := JADE if is_done else (CRIMSON if is_act else Color("#24201b"))
 			var brd := GOLD_BRIGHT if is_act else (Color("#78c9a8") if is_done else Color("#6e5d42"))
 			if is_act:
-				draw_circle(pt, 15.5, Color(1.0, 0.84, 0.45, 0.25))
-			draw_circle(pt, 12.5, fill)
-			draw_arc(pt, 12.5, 0.0, TAU, 24, brd, 2.0 if is_act else 1.4)
-			draw_string(fnt, pt + Vector2(-7, 4), str(cr.get("num", "")), HORIZONTAL_ALIGNMENT_CENTER, 14, 11, Color("#fff8e4"))
+				draw_circle(pt, glow_r, Color(1.0, 0.84, 0.45, 0.25))
+			draw_circle(pt, r, fill)
+			draw_arc(pt, r, 0.0, TAU, 24, brd, 2.0 if is_act else 1.4)
+			draw_string(fnt, pt + Vector2(-str_w * 0.5, 4), str(cr.get("num", "")), HORIZONTAL_ALIGNMENT_CENTER, str_w, fnt_sz, Color("#fff8e4"))
 
 
 class CollectionProgressBar extends PanelContainer:

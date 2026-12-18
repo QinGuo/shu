@@ -169,8 +169,9 @@ func restore(candidate: Dictionary) -> Dictionary:
 						valid_stat_ids[sid] = true
 						if not st.has(sid):
 							st[sid] = int(r.get("initial", 0))
-			for extra_sk: String in ["affinity_hongying", "affinity_chuxi"]:
-				if not valid_stat_ids.has(extra_sk) and st.has(extra_sk):
+			for extra_sk: Variant in st.keys():
+				var extra_sk_s := str(extra_sk)
+				if not valid_stat_ids.has(extra_sk_s):
 					st.erase(extra_sk)
 		if migrated.get("flags") is Dictionary:
 			var fl: Dictionary = migrated["flags"] as Dictionary

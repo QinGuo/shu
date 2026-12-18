@@ -794,6 +794,20 @@ func _declutter_header(top_row: HBoxContainer) -> void:
 		_position_system_menu.call_deferred()
 
 
+func _is_story_modal_blocking() -> bool:
+	return (
+		is_instance_valid(_story_theatre_overlay)
+		or is_instance_valid(_promise_camp_stage)
+		or is_instance_valid(_ending_gallery_overlay)
+		or is_instance_valid(_slice_finale_overlay)
+	)
+
+
+func _close_system_menu_if_open() -> void:
+	if _system_menu_open:
+		_toggle_system_menu()
+
+
 func _toggle_system_menu() -> void:
 	_system_menu_open = not _system_menu_open
 	var drawer := _screen.find_child("SystemMenuDrawer", true, false) as Control if is_instance_valid(_screen) else null
@@ -3070,6 +3084,8 @@ func _on_wentian_boss_closed(view: WoodenView, board: WoodenSession.WoodenFormat
 				msg_out = str(res.get("message", "问天剑坛试炼已结算。"))
 				_set_status(msg_out, false)
 				show_month_rep = ch1.is_month_mode()
+				if ch1.is_journey_mode() and str(ch1.state.get("phase", "")) == "result":
+					ch1.call("acknowledge_result")
 			else:
 				_set_status(str(res.get("reason", "结算未完成。")), true)
 		else:
@@ -3103,6 +3119,8 @@ func _on_courtyard_human_closed(view: WoodenView, board: WoodenSession.WoodenFor
 				if won_h:
 					_reward_battle_win(false)
 				_set_status(str(res.get("message", "松院真人交锋已结算。")), false)
+				if ch1.is_journey_mode() and str(ch1.state.get("phase", "")) == "result":
+					ch1.call("acknowledge_result")
 			else:
 				_set_status(str(res.get("reason", "结算未完成。")), true)
 		else:
@@ -3315,10 +3333,24 @@ func _on_ch2_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 		_open_story_theatre("story_tianheng_summit_post", func() -> void:
 			_on_ch7_tianheng_summit_resolved(free_p)
 		)
-	elif won and not free_p and stop_id == "ch2_ancient_altar" and ch1_after != null and ch1_after.is_journey_mode():
-		Chapter1NgPlus.record_clear(ch1_after.three_day_summary(), ch1_after.state.get("flags", {}) as Dictionary, legacy_path)
-		if not bool((ch1_after.state.get("flags", {}) as Dictionary).get("journey_completed", false)):
-			_open_story_theatre("story_journey_epilogue", func() -> void: _open_ending_gallery(false, "banter"))
+	elif won and not free_p and ch1_after != null and ch1_after.is_journey_mode():
+		var c_fl_after := ch1_after.state.get("flags", {}) as Dictionary
+		var is_ten_ch_after := bool(c_fl_after.get("ch0_completed", false)) or bool(c_fl_after.get("campaign_ten_chapter", false))
+		if stop_id == "ch2_chengdu_arena" and is_ten_ch_after and not bool(c_fl_after.get("journey_chengdu_cleared", false)) and pending_cd_post != "story_ch2_chengdu_post":
+			_open_story_theatre("story_ch2_chengdu_post", func() -> void:
+				_sync_city_journey_banner()
+			)
+		elif stop_id == "ch2_hangzhou_pavilion" and is_ten_ch_after and not bool(c_fl_after.get("journey_hangzhou_cleared", false)) and pending_post != "story_ch2_hangzhou_post":
+			_open_story_theatre("story_ch2_hangzhou_post", func() -> void:
+				_sync_city_journey_banner()
+			)
+		elif stop_id == "ch2_ancient_altar":
+			if is_ten_ch_after:
+				_open_story_theatre("story_ch2_altar_post")
+			else:
+				Chapter1NgPlus.record_clear(ch1_after.three_day_summary(), c_fl_after, legacy_path)
+				if not bool(c_fl_after.get("journey_completed", false)):
+					_open_story_theatre("story_journey_epilogue", func() -> void: _open_ending_gallery(false, "banter"))
 
 
 func _apply_companion_pick(comp_id: String, from_campaign: bool) -> void:
@@ -3962,6 +3994,7 @@ func _open_settings_overlay() -> void:
 	if is_instance_valid(_settings_overlay):
 		_close_settings_overlay()
 		return
+	_close_system_menu_if_open()
 	var ov := WuxiaSettingsOverlay.new()
 	if _theme_resource != null:
 		ov.theme = _theme_resource
@@ -4007,6 +4040,7 @@ func _open_achievements_overlay() -> void:
 	if is_instance_valid(_achievements_overlay):
 		_close_achievements_overlay()
 		return
+	_close_system_menu_if_open()
 	var cur_st := _snapshot() if _session != null else {}
 	Chapter1NgPlus.sync_legacy_from_progress(cur_st, legacy_path)
 	var ov := ShushanAchievementsOverlay.new()
@@ -4046,7 +4080,7 @@ func _start_ng_plus_journey() -> void:
 	Chapter1NgPlus.sync_legacy_from_progress(cur_st, legacy_path)
 	_close_achievements_overlay()
 	_pending_ngplus_journey = true
-	_perform_launch(0, "journey")
+	_perform_launch(0, "prologue_slice")
 
 
 func _close_achievements_overlay() -> void:
@@ -4183,7 +4217,11 @@ func _on_ch3_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 		if not is_free and _store != null and _session != null and bool(_session.call("can_save")):
 			_store.call("save_session", _session)
 	_close_formation()
-	if not is_instance_valid(_ch3_overlay):
+	var is_journey_np := (not is_free) and (_session is Chapter1Session) and (_session as Chapter1Session).is_journey_mode() and stop_id == "ch3_north_pass_finale"
+	if is_journey_np:
+		if is_instance_valid(_screen):
+			_screen.show()
+	elif not is_instance_valid(_ch3_overlay):
 		_open_chapter3_overlay()
 	else:
 		_ch3_overlay.show()
@@ -4193,6 +4231,9 @@ func _on_ch3_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 	_sync_music_suite()
 	if won and stop_id == "ch3_north_pass_finale":
 		var ch0_done := _session != null and (_session.state.get("flags", {}) is Dictionary) and bool((_session.state["flags"] as Dictionary).get("ch0_completed", false))
+		if is_journey_np and _session is Chapter1Session:
+			var ch1_np := _session as Chapter1Session
+			Chapter1NgPlus.record_clear(ch1_np.three_day_summary(), ch1_np.state.get("flags", {}) as Dictionary, legacy_path)
 		_open_story_theatre("story_ch3_north_pass_post", func() -> void: _open_ending_gallery(is_free, "verdict" if ch0_done else "banter"))
 
 
@@ -4420,14 +4461,22 @@ func _perform_launch(index: int, mode: String) -> void:
 	if not _restoring_save_snapshot and mode in ["new", "year", "month", "journey", "slice", "prologue_slice"]:
 		Chapter1SaveOverlay.reset_dual_city_progress()
 	if mode == "prologue_slice":
+		var force_ngp_p := _pending_ngplus_journey
+		_pending_ngplus_journey = false
+		if force_ngp_p:
+			Chapter1NgPlus.sync_legacy_from_progress(_snapshot() if _session != null else {}, legacy_path)
 		super._perform_launch(index, "new")
 		var ch1_p := _session as Chapter1Session
 		if ch1_p != null:
 			ch1_p.enable_journey_mode()
+			if ch1_p.state.get("flags") is Dictionary:
+				(ch1_p.state["flags"] as Dictionary)["campaign_ten_chapter"] = true
 			ch1_p.reset_narrative_ledgers()
+			if force_ngp_p:
+				Chapter1NgPlus.apply_to_new_run(ch1_p, legacy_path, true)
 			if _store != null and bool(ch1_p.call("can_save")):
 				_store.call("save_session", ch1_p)
-			_set_status("已开启《第零章 · 溪畔夜雨茶寮》序章纵切！", false)
+			_set_status("已开启《蜀道侠客行 · 十章完整主线》（第零章溪畔夜雨起程）！", false)
 			_render()
 			_play_ink_transition("秋雨茶寮 · 初入江湖")
 			_open_story_theatre("story_ch0_teahouse_open")
@@ -4514,6 +4563,8 @@ func _perform_launch(index: int, mode: String) -> void:
 
 func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) -> void:
 	_close_story_theatre()
+	_close_system_menu_if_open()
+	_xiake_open_popover = ""
 	var ov := Chapter1StoryTheatreOverlay.new()
 	if _theme_resource != null:
 		ov.theme = _theme_resource
@@ -4563,6 +4614,7 @@ func _close_story_theatre() -> void:
 
 func _open_home_guide(tab_idx: int = 0) -> void:
 	_close_home_guide()
+	_close_system_menu_if_open()
 	var ov := Chapter1HomeGuideOverlay.new()
 	if _theme_resource != null:
 		ov.theme = _theme_resource
@@ -4798,21 +4850,35 @@ func _on_journey_advance(action_id: String) -> void:
 	var ch1 := _session as Chapter1Session
 	if ch1 == null:
 		return
+	var cur_fl: Dictionary = ch1.state.get("flags", {}) as Dictionary
+	var is_ten_ch := bool(cur_fl.get("ch0_completed", false)) or bool(cur_fl.get("campaign_ten_chapter", false))
 	match action_id:
+		"_story_ch0_resume":
+			_open_story_theatre("story_ch0_teahouse_open")
 		"_story_shushan_initiation":
 			_open_story_theatre("story_shushan_initiation")
 		"_journey_courtyard_battle":
+			if str(ch1.state.get("phase", "")) == "result":
+				ch1.call("acknowledge_result")
 			ch1.state["scene"] = "back_mountain"
 			if ch1.state.get("stats") is Dictionary:
 				(ch1.state["stats"] as Dictionary)["energy"] = maxi(20, int((ch1.state["stats"] as Dictionary).get("energy", 0)))
 			_run_action("begin_courtyard_human_duel")
+		"_story_ch2_after_courtyard":
+			_open_story_theatre("story_shushan_after_courtyard")
 		"_journey_wentian_battle":
+			if str(ch1.state.get("phase", "")) == "result":
+				ch1.call("acknowledge_result")
 			ch1.state["scene"] = "back_mountain"
 			if ch1.state.get("stats") is Dictionary:
 				(ch1.state["stats"] as Dictionary)["energy"] = maxi(20, int((ch1.state["stats"] as Dictionary).get("energy", 0)))
 			_run_action("begin_wentian_boss_trial")
 		"_story_depart_shushan":
-			_open_story_theatre("story_depart_shushan", func() -> void: _on_journey_advance("_journey_enter_chengdu"))
+			_open_story_theatre("story_depart_shushan", func() -> void:
+				var fl_now: Dictionary = ch1.state.get("flags", {}) as Dictionary
+				if not (bool(fl_now.get("ch0_completed", false)) or bool(fl_now.get("campaign_ten_chapter", false))):
+					_on_journey_advance("_journey_enter_chengdu")
+			)
 		"_journey_enter_chengdu":
 			if is_instance_valid(_active_city_host) and _active_city_id != "chengdu":
 				_close_city_host(_active_city_id, _active_city_host.call("exploration_summary"))
@@ -4836,18 +4902,70 @@ func _on_journey_advance(action_id: String) -> void:
 			_city_from_campaign = true
 			_open_city_battle_trial("hangzhou")
 		"_journey_ch2_chengdu":
-			_ch2_from_campaign = true
-			_launch_ch2_battle("ch2_chengdu_arena", "")
+			var start_cd_duel := func() -> void:
+				_ch2_from_campaign = true
+				_launch_ch2_battle("ch2_chengdu_arena", "")
+			if is_ten_ch and not bool(cur_fl.get("ch4_xiaotang_clinic_done", false)):
+				_open_story_theatre("story_ch2_chengdu_pre", start_cd_duel)
+			else:
+				start_cd_duel.call()
+		"_story_ch4_post_trial":
+			_open_story_theatre("story_ch2_chengdu_post", func() -> void: _sync_city_journey_banner())
 		"_journey_ch2_hangzhou":
-			_ch2_from_campaign = true
-			_launch_ch2_battle("ch2_hangzhou_pavilion", "")
+			var start_hz_duel := func() -> void:
+				_ch2_from_campaign = true
+				_launch_ch2_battle("ch2_hangzhou_pavilion", "")
+			if is_ten_ch and not bool(cur_fl.get("ch5_yunzhou_map_done", false)):
+				_open_story_theatre("story_ch2_hangzhou_pre", start_hz_duel)
+			else:
+				start_hz_duel.call()
+		"_story_ch5_post_duel":
+			_open_story_theatre("story_ch2_hangzhou_post", func() -> void: _sync_city_journey_banner())
 		"_journey_finale_battle":
 			if is_instance_valid(_active_city_host):
 				_close_city_host(_active_city_id, _active_city_host.call("exploration_summary"))
-			_open_story_theatre("story_before_finale", func() -> void:
+			var pre_altar_sid := "story_ch2_altar_pre" if is_ten_ch else "story_before_finale"
+			_open_story_theatre(pre_altar_sid, func() -> void:
 				_ch2_from_campaign = true
 				_launch_ch2_battle("ch2_ancient_altar", "")
 			)
+		"_story_ch6_post_altar":
+			_open_story_theatre("story_ch2_altar_post")
+		"_journey_ch7_summit":
+			if is_instance_valid(_active_city_host):
+				_close_city_host(_active_city_id, _active_city_host.call("exploration_summary"))
+			var start_ch7_summit := func() -> void:
+				_open_story_theatre("story_tianheng_summit_pre", func() -> void:
+					_ch2_from_campaign = true
+					_launch_ch2_battle("ch2_tianheng_summit", "balance")
+				)
+			if not bool(cur_fl.get("rm_three_eve_done", false)) and not bool(_viewed_theatre_ids.get("story_ch7_three_heroines_eve", false)):
+				_open_story_theatre("story_ch7_three_heroines_eve", start_ch7_summit)
+			else:
+				start_ch7_summit.call()
+		"_journey_ch7_resolution":
+			_on_ch7_tianheng_summit_resolved(false)
+		"_journey_ch8_north_pass":
+			if is_instance_valid(_active_city_host):
+				_close_city_host(_active_city_id, _active_city_host.call("exploration_summary"))
+			_open_story_theatre("story_ch3_north_pass_pre", func() -> void:
+				_launch_ch3_battle("ch3_north_pass_finale", true)
+			)
+		"_story_ch8_post_pass":
+			_open_story_theatre("story_ch3_north_pass_post", func() -> void:
+				_open_ending_gallery(false, "verdict")
+			)
+		"_story_ch9_epilogue":
+			var ch9_sid := "story_ch9_m9_spring_trial_and_bell"
+			if bool(cur_fl.get("rm_dark_iron", false)):
+				ch9_sid = "story_ch9_m10_dark_iron_epilogue"
+			elif bool(cur_fl.get("rm_dark_opera", false)):
+				ch9_sid = "story_ch9_m10_dark_opera_epilogue"
+			_open_story_theatre(ch9_sid, func() -> void:
+				_open_ending_gallery(false, "verdict")
+			)
+		"_journey_open_verdict":
+			_open_ending_gallery(false, "verdict")
 		"_journey_open_ending":
 			_open_ending_gallery(false, "banter")
 		"_open_build":
@@ -5596,6 +5714,7 @@ func _open_ending_gallery(free_p := false, start_tab: String = "banter") -> void
 	if is_instance_valid(_ending_gallery_overlay):
 		_ending_gallery_overlay.queue_free()
 		_ending_gallery_overlay = null
+	_close_system_menu_if_open()
 	var ov := XiakeEndingGallery.new()
 	add_child(ov)
 	_ending_gallery_overlay = ov
@@ -5642,8 +5761,13 @@ func _on_ch7_tianheng_summit_resolved(sandbox_mode: bool = false) -> void:
 			var f2: Dictionary = (ch1.state.get("flags", {}) as Dictionary) if ch1 != null else {}
 			var ev2: Dictionary = (ShuRomanceStateCls.from_flags(f2) as RefCounted).call("evaluate") as Dictionary
 			if str(ev2.get("effective_route", "righteous")) != "righteous":
+				if not f2.is_empty():
+					f2["ch7_resolution_done"] = true
+				if ch1 != null and _store != null and bool(ch1.call("can_save")):
+					_store.call("save_session", ch1)
 				var end_t := str((ev2.get("ending", {}) as Dictionary).get("short_title", "暗线单卷"))
-				_set_status("天衡既决 · 已走入「%s」（暗线不可进【承诺场】）" % end_t, false)
+				_set_status("天衡既决 · 已走入「%s」（暗线不可进【承诺场】，可由左侧推进第八章雁门北关）" % end_t, false)
+				_render()
 				return
 			_open_tianheng_promise_camp(sandbox_mode)
 		)
@@ -5674,6 +5798,8 @@ func _open_tianheng_promise_camp(sandbox_mode: bool = false) -> void:
 			_promise_camp_stage = null
 		var ch1_now := _session as Chapter1Session
 		if ch1_now != null and not sandbox_mode:
+			if ch1_now.state.get("flags") is Dictionary:
+				(ch1_now.state["flags"] as Dictionary)["ch7_resolution_done"] = true
 			var ev_done: Dictionary = ch1_now.apply_romance_choices(result, true)
 			if _store != null and bool(ch1_now.call("can_save")):
 				_store.call("save_session", ch1_now)
@@ -6281,6 +6407,7 @@ func _open_build_overlay(force_free_practice := false) -> void:
 	if is_instance_valid(_build_overlay):
 		_close_build_overlay()
 		return
+	_close_system_menu_if_open()
 	var is_free := force_free_practice or (_view_mode != "game" or _session == null)
 	_build_overlay = Chapter1BuildOverlay.new()
 	add_child(_build_overlay)
@@ -6343,6 +6470,8 @@ func _on_build_changed_live(msg: String, is_free: bool) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		if _is_story_modal_blocking():
+			return
 		var ke := event as InputEventKey
 		if ke.keycode == KEY_H and not ke.ctrl_pressed and not ke.alt_pressed and _view_mode == "library":
 			if is_instance_valid(_home_guide_overlay):
@@ -6439,6 +6568,7 @@ func _open_save_overlay() -> void:
 	if is_instance_valid(_save_overlay):
 		_close_save_overlay()
 		return
+	_close_system_menu_if_open()
 	var active_sess: RefCounted = _session if (_view_mode == "game" and _session != null) else null
 	var pack := _current_pack() if not _current_pack().is_empty() else _featured_pack()
 	_save_overlay = Chapter1SaveOverlay.new()
@@ -6499,6 +6629,7 @@ func _open_codex_overlay() -> void:
 	if is_instance_valid(_codex_overlay):
 		_close_codex_overlay()
 		return
+	_close_system_menu_if_open()
 	var st := _snapshot() if (_view_mode == "game" and _session != null) else {}
 	_codex_overlay = Chapter1CodexOverlay.new()
 	add_child(_codex_overlay)
@@ -6517,6 +6648,7 @@ func _close_codex_overlay() -> void:
 
 
 func _open_cast_dossier_overlay(initial_char_id := "") -> void:
+	_close_system_menu_if_open()
 	if is_instance_valid(_cast_dossier_overlay):
 		if initial_char_id.is_empty():
 			_close_cast_dossier_overlay()
@@ -6558,6 +6690,7 @@ func _open_song_grand_map_overlay(initial_landmark := "chengdu") -> void:
 	if is_instance_valid(_song_grand_map_overlay):
 		_close_song_grand_map_overlay()
 		return
+	_close_system_menu_if_open()
 	_song_grand_map_overlay = XiakeSongGrandMapOverlay.new()
 	add_child(_song_grand_map_overlay)
 	var m_flags: Dictionary = _snapshot().get("flags", {}) if _session != null else Chapter1BuildSystem.get_sandbox_flags()
@@ -6976,11 +7109,22 @@ func _mount_city_companion_banner(host: Control, city_id: String, from_campaign:
 	var pill := PanelContainer.new()
 	pill.name = "CityCompanionBanterPill"
 	pill.theme = _theme_resource
-	pill.anchor_left = 0.02
-	pill.anchor_top = 0.77 if city_id == "hangzhou" else 0.84
-	pill.anchor_right = 0.62
-	pill.anchor_bottom = 0.89 if city_id == "hangzhou" else 0.96
-	pill.z_index = 45
+	if from_campaign:
+		pill.anchor_left = 0.0
+		pill.anchor_right = 0.0
+		pill.anchor_top = 1.0
+		pill.anchor_bottom = 1.0
+		pill.offset_left = 14
+		pill.offset_right = 468
+		pill.offset_bottom = -206 if city_id == "hangzhou" else -170
+		pill.offset_top = pill.offset_bottom - 82
+		pill.z_index = 39
+	else:
+		pill.anchor_left = 0.02
+		pill.anchor_top = 0.77 if city_id == "hangzhou" else 0.84
+		pill.anchor_right = 0.62
+		pill.anchor_bottom = 0.89 if city_id == "hangzhou" else 0.96
+		pill.z_index = 45
 	var st_b := StyleBoxFlat.new()
 	st_b.bg_color = Color(0.96, 0.93, 0.86, 0.94)
 	st_b.border_color = Color("#c69a47")

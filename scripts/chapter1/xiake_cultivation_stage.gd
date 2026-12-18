@@ -399,10 +399,14 @@ func setup(params: Dictionary) -> void:
 		hint_card.add_child(h_row)
 		var h_lbl := Label.new()
 		h_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var is_early_month_g := MonthDirector.is_month_mode(_state) and MonthDirector.current_turn(_state) <= 2
+		var is_journey_g := bool(params.get("journey_mode", false))
 		var st_g := _stats()
 		var fl_g := _flags()
 		var guide_msg := "点击地面 / WASD 漫步 · E 交谈 · 底部习剑"
-		if is_early_month:
+		if is_journey_g and not is_early_month_g:
+			guide_msg = "左侧金框可一键推进十章主线 · 点击地面/WASD漫步 · 底部习武游历"
+		elif is_early_month_g:
 			if int(st_g.get("sword", 0)) < 2 and int(st_g.get("cultivation", 0)) < 2:
 				guide_msg = "第1步 · 点底部【习武】练一式剑法，或点左侧【推进下月】"
 			elif not bool(fl_g.get("tourney_round_1_won", false)):
@@ -565,8 +569,8 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	box.anchor_top = 0.0
 	box.offset_left = 20
 	box.offset_top = 18
-	box.offset_right = 430
-	box.offset_bottom = 340
+	box.offset_right = 446
+	box.offset_bottom = 390
 	box.mouse_filter = Control.MOUSE_FILTER_PASS
 	box.z_index = 26
 	add_child(box)
@@ -692,23 +696,25 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	var is_journey := bool(params.get("journey_mode", false))
 	var is_slice := bool(params.get("slice_mode", false)) and not is_journey
 	if is_journey and not MonthDirector.is_month_mode(_state) and str(_state.get("phase", "")) == "ready":
+		var j_info := JourneyDirector.compute_status(_state)
+		var total_ch := int(j_info.get("total_chapters", 7))
+		var ch_i := int(j_info.get("chapter", 1))
 		var j_wrap := PanelContainer.new()
 		j_wrap.name = "JourneyTrackerPanel"
 		j_wrap.position = Vector2(4, 136)
-		j_wrap.custom_minimum_size = Vector2(368, 56)
+		j_wrap.custom_minimum_size = Vector2(396 if total_ch >= 9 else 368, 56)
 		j_wrap.add_theme_stylebox_override("panel", _vtex_style(TEX_VERANDA_CALENDAR_PANEL, 46, 46, 38, 38, 34, 34, 24, 24))
 		box.add_child(j_wrap)
 		_slice_panel = j_wrap
 
-		var j_info := JourneyDirector.compute_status(_state)
 		var jv := VBoxContainer.new()
-		jv.add_theme_constant_override("separation", 5)
+		jv.add_theme_constant_override("separation", 6)
 		j_wrap.add_child(jv)
 		var j_hdr := HBoxContainer.new()
 		j_hdr.add_theme_constant_override("separation", 6)
 		jv.add_child(j_hdr)
-		var ch_i := int(j_info.get("chapter", 1))
-		var jhl := _lbl("◆ 完整江湖 · 第 %d/7 章" % ch_i, 13, Color("#261f18"))
+		var j_hdr_txt := str(j_info.get("tracker_header", "◆ 完整江湖 · 第 %d/%d 章" % [ch_i, total_ch]))
+		var jhl := _lbl(j_hdr_txt, 14, Color("#261f18"))
 		jhl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		j_hdr.add_child(jhl)
 		var jcol_btn := Button.new()
@@ -726,7 +732,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		if not slice_collapsed:
 			var stepper := VisualWidgets.JourneyMiniStepper.new(j_info.get("chapters", []) as Array)
 			jv.add_child(stepper)
-			jv.add_child(_lbl(str(j_info.get("chapter_title", "")) + " · " + str(j_info.get("hint", "")), 12, Color("#443a2e"), true))
+			jv.add_child(_lbl(str(j_info.get("chapter_title", "")) + " · " + str(j_info.get("hint", "")), 13, Color("#443a2e"), true))
 			var jnext_lbl := str(j_info.get("next_action_label", ""))
 			var jnext_id := str(j_info.get("next_action_id", ""))
 			if not jnext_lbl.is_empty():
@@ -734,10 +740,10 @@ func _build_top_left_hud(params: Dictionary) -> void:
 				jb.name = "JourneyQuickAdvanceButton"
 				jb.text = jnext_lbl
 				jb.disabled = bool(params.get("input_locked", false))
-				jb.custom_minimum_size.y = 32
-				jb.add_theme_font_size_override("font_size", 12)
-				jb.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 12, 12, 4, 4))
-				jb.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 12, 12, 4, 4, Color(1.06, 1.05, 0.98, 1.0)))
+				jb.custom_minimum_size.y = 38
+				jb.add_theme_font_size_override("font_size", 14)
+				jb.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 12, 12, 5, 5))
+				jb.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 12, 12, 5, 5, Color(1.06, 1.05, 0.98, 1.0)))
 				jb.add_theme_color_override("font_color", Color("#193026"))
 				jb.pressed.connect(func() -> void: _invoke_cb("journey_advance", [jnext_id]))
 				jv.add_child(jb)

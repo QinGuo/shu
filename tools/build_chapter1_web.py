@@ -233,7 +233,13 @@ def collect_closure(seeds: list[str], extra_dirs: list[str], exclude_files: set[
 def collect_split_closures() -> tuple[set[str], set[str], set[str], set[str], set[str]]:
     core = collect_closure(CORE_SEEDS, CORE_DIRS, exclude_files=CITY_CORE_EXCLUDES, exclude_prefixes=CORE_EXCLUDE_PREFIXES)
     core.add("assets/art/jiang_sword_cycle/idle/atlas-00.png")
-    cd = collect_closure(CHENGDU_SEEDS, CHENGDU_DIRS) - core
+    town_vol_pngs = {
+        f.relative_to(ROOT).as_posix()
+        for pref in TOWN_VOL_PREFIXES
+        for f in (ROOT / pref).glob("*.png")
+        if f.is_file()
+    }
+    cd = (collect_closure(CHENGDU_SEEDS, CHENGDU_DIRS) | town_vol_pngs) - core
     hz = collect_closure(HANGZHOU_SEEDS, HANGZHOU_DIRS, exclude_prefixes=TOWN_VOL_PREFIXES) - core
     stage_glbs = [
         f.relative_to(ROOT).as_posix()
@@ -588,6 +594,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / ".local" / "build" / "chapter1-web")
     parser.add_argument("--skip-export", action="store_true")
+    parser.add_argument(
+        "-q",
+        "--quiet",
+        action="store_true",
+        help="Suppress verbose Godot import/export stdout; write full logs to <output>/build_godot.log and print only errors plus pack summary.",
+    )
     args = parser.parse_args()
 
     out_dir: Path = args.output.resolve()
@@ -777,9 +789,41 @@ progressive_web_app/enabled=false
     if args.skip_export:
         return
 
+    godot_log_path = out_dir / "build_godot.log"
+    if args.quiet:
+        godot_log_path.write_text("", encoding="utf-8")
+
+    def run_logged_subprocess(cmd: list[str], label: str) -> subprocess.CompletedProcess:
+        if not args.quiet:
+            return subprocess.run(cmd)
+        res = subprocess.run(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        out_text = res.stdout or ""
+        with godot_log_path.open("a", encoding="utf-8") as log_f:
+            log_f.write(f"=== {label} (exit={res.returncode}) ===\n{out_text}\n")
+        err_lines = [
+            ln for ln in out_text.splitlines()
+            if ("SCRIPT ERROR:" in ln or "Parse Error:" in ln or "ERROR:" in ln)
+            and not (res.returncode == 0 and "resources still in use at exit" in ln)
+        ]
+        for ln in err_lines[:20]:
+            print(f"  [{label}] {ln}")
+        if res.returncode != 0:
+            tail = out_text.splitlines()[-40:]
+            print(f"  [{label}] failed (exit={res.returncode}); last lines (full log: {godot_log_path}):")
+            for ln in tail:
+                print(f"    {ln}")
+        return res
+
     print("Importing unified staged project in Godot 4.7.2...")
     for attempt in range(3):
-        res = subprocess.run([GODOT_BIN, "--headless", "--path", str(stage_dir), "--import"])
+        res = run_logged_subprocess([GODOT_BIN, "--headless", "--path", str(stage_dir), "--import"], "godot --import")
         if res.returncode == 0:
             break
         if attempt == 2:
@@ -800,7 +844,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
     def run_godot_export(cmd: list[str], out_path: Path, label: str) -> None:
         print(f"Exporting {label}...")
         for attempt in range(3):
-            res = subprocess.run(cmd)
+            res = run_logged_subprocess(cmd, label)
             if res.returncode == 0:
                 return
             if out_path.is_file() and out_path.stat().st_size > 1024 and attempt == 2:
@@ -1396,17 +1440,24 @@ self.addEventListener('fetch', (event) => {{
         index_js_path.write_text(js_src, encoding="utf-8")
 
     print("Precompressing startup assets with gzip...")
-    subprocess.run(
+    precompress_res = run_logged_subprocess(
         [sys.executable, str(ROOT / "tools" / "serve_preview.py"), "--precompress-only", "--directory", str(web_dir)],
-        check=True,
+        "serve_preview --precompress-only",
     )
+    precompress_res.check_returncode()
 
     itch_zip_path, itch_zip_bytes = package_itch_release(web_dir, out_dir / "itch")
+    story_graph_src = ROOT / "docs" / "narrative_design" / "story_graph_audit.html"
+    if story_graph_src.is_file():
+        shutil.copy2(story_graph_src, web_dir / "story_graph.html")
 
     raw_total = 0
     gz_total = 0
+    index_pck_bytes = 0
     for name in ("index.wasm", "index.pck", "index.js"):
         raw = (web_dir / name).stat().st_size
+        if name == "index.pck":
+            index_pck_bytes = raw
         gz_path = web_dir / (name + ".gz")
         gz = gz_path.stat().st_size if gz_path.is_file() else raw
         raw_total += raw
@@ -1417,7 +1468,10 @@ self.addEventListener('fetch', (event) => {{
     sw_pck_bytes = (web_dir / "sword_arts.pck").stat().st_size
     print(f"TOTAL Web startup: raw={raw_total/1e6:.2f} MB, gzip={gz_total/1e6:.2f} MB")
     print(f"ON-DEMAND sub-packs: chengdu.pck={cd_pck_bytes/1e6:.2f} MB, hangzhou.pck={hz_pck_bytes/1e6:.2f} MB, sword_arts.pck={sw_pck_bytes/1e6:.2f} MB")
+    print(f"BUDGET CHECK: index.pck={index_pck_bytes/1e6:.2f}/36.00 MB, hangzhou.pck={hz_pck_bytes/1e6:.2f}/68.50 MB")
     print(f"ITCH.IO clean ZIP: {itch_zip_path} ({itch_zip_bytes/1e6:.2f} MB)")
+    if args.quiet:
+        print(f"Godot build log: {godot_log_path}")
 
     receipt = {
         "entry": "res://scenes/chapter1.tscn",

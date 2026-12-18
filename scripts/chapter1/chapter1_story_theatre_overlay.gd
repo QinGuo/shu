@@ -32,6 +32,9 @@ var _npc_slot: Control
 var _cur_npc_id: String = ""
 var _dlg_scroll: _StoryBottomScroll
 var _active_dock_h: float = 168.0
+var _showing_choices: bool = false
+var _choice_count: int = 0
+var _choice_scroll_target_h: float = 0.0
 var _dlg_avatar_frame: PanelContainer
 var _dlg_avatar_rect: TextureRect
 var _avatar_pop_tween: Tween
@@ -130,6 +133,10 @@ func _build_ui() -> void:
 	_hero_slot = null
 	_npc_slot = null
 	_dlg_scroll = null
+	_active_dock_h = 168.0
+	_showing_choices = false
+	_choice_count = 0
+	_choice_scroll_target_h = 0.0
 	_dlg_avatar_frame = null
 	_dlg_avatar_rect = null
 	if _avatar_pop_tween != null and _avatar_pop_tween.is_valid():
@@ -430,8 +437,8 @@ func _build_ui() -> void:
 	_choices_box.name = "StoryChoicesBox"
 	_choices_box.columns = 2
 	_choices_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_choices_box.add_theme_constant_override("h_separation", 10)
-	_choices_box.add_theme_constant_override("v_separation", 8)
+	_choices_box.add_theme_constant_override("h_separation", 12)
+	_choices_box.add_theme_constant_override("v_separation", 10)
 	_choices_scroll.add_child(_choices_box)
 
 	_action_row = HBoxContainer.new()
@@ -485,6 +492,33 @@ func _build_ui() -> void:
 	_apply_responsive_layout()
 
 
+static func _choice_columns_for(choices_count: int, is_narrow_port: bool) -> int:
+	if is_narrow_port:
+		return 1
+	return 1 if choices_count <= 1 else 2
+
+
+func _choice_pill_style(fill: Color, border: Color) -> StyleBoxFlat:
+	var s := _pill_style(fill, border)
+	s.content_margin_left = 14
+	s.content_margin_right = 14
+	s.content_margin_top = 8
+	s.content_margin_bottom = 8
+	return s
+
+
+func _sync_choice_buttons_layout(cols: int, font_px: int, btn_min_h: float, scroll_h: float) -> void:
+	if is_instance_valid(_choices_box):
+		_choices_box.columns = cols
+		for child: Node in _choices_box.get_children():
+			if child is Button:
+				var cb := child as Button
+				cb.add_theme_font_size_override("font_size", font_px)
+				cb.custom_minimum_size.y = btn_min_h
+	if is_instance_valid(_choices_scroll) and _showing_choices:
+		_choices_scroll.custom_minimum_size.y = scroll_h
+
+
 func _apply_responsive_layout() -> void:
 	if not is_instance_valid(_dlg_scroll):
 		return
@@ -496,13 +530,15 @@ func _apply_responsive_layout() -> void:
 	var is_compact_land := vp.y > 0.0 and vp.y <= 460.0
 	var is_narrow_port := vp.x > 0.0 and vp.x <= 560.0
 	if is_compact_land:
-		var dh_c := 124.0 if _active_dock_h <= 170.0 else maxf(124.0, _active_dock_h * 0.78)
+		var dh_c := 124.0 if _active_dock_h <= 170.0 else minf(vp.y - 64.0, maxf(180.0, _active_dock_h * 0.72))
 		_dlg_scroll.offset_left = 18.0
 		_dlg_scroll.offset_right = -18.0
 		_dlg_scroll.offset_top = -(dh_c + 8.0)
 		_dlg_scroll.offset_bottom = -8.0
 		if is_instance_valid(_text_lbl):
 			_text_lbl.add_theme_font_size_override("font_size", 14)
+		if is_instance_valid(_speaker_lbl):
+			_speaker_lbl.add_theme_font_size_override("font_size", 14)
 		if is_instance_valid(_top_bar):
 			_top_bar.offset_top = 8.0
 			_top_bar.offset_bottom = 50.0
@@ -518,13 +554,13 @@ func _apply_responsive_layout() -> void:
 			_history_panel.anchor_top = 0.06
 			_history_panel.anchor_bottom = 0.94
 		if is_instance_valid(_dlg_avatar_rect):
-			_dlg_avatar_rect.custom_minimum_size = Vector2(34, 34)
-		if is_instance_valid(_dlg_avatar_rect):
 			_dlg_avatar_rect.custom_minimum_size = Vector2(42, 42)
 		if is_instance_valid(_step_lbl):
 			_step_lbl.visible = true
+		var scroll_c := clampf(_choice_scroll_target_h * 0.65, 96.0, maxf(96.0, dh_c - 104.0))
+		_sync_choice_buttons_layout(_choice_columns_for(_choice_count, false), 14, 54.0, scroll_c)
 	elif is_narrow_port:
-		var dh_n := 210.0 if _active_dock_h <= 170.0 else maxf(210.0, _active_dock_h)
+		var dh_n := 210.0 if _active_dock_h <= 170.0 else minf(vp.y * 0.52, maxf(260.0, _active_dock_h))
 		_dlg_scroll.offset_left = 14.0
 		_dlg_scroll.offset_right = -14.0
 		_dlg_scroll.offset_top = -(dh_n + 10.0)
@@ -537,6 +573,8 @@ func _apply_responsive_layout() -> void:
 			_dlg_margin.add_theme_constant_override("margin_top", 18)
 		if is_instance_valid(_text_lbl):
 			_text_lbl.add_theme_font_size_override("font_size", 14)
+		if is_instance_valid(_speaker_lbl):
+			_speaker_lbl.add_theme_font_size_override("font_size", 13)
 		if is_instance_valid(_top_bar):
 			_top_bar.offset_top = 10.0
 			_top_bar.offset_bottom = 54.0
@@ -558,6 +596,8 @@ func _apply_responsive_layout() -> void:
 			_history_panel.anchor_bottom = 0.90
 		if is_instance_valid(_step_lbl):
 			_step_lbl.visible = false
+		var scroll_p := clampf(_choice_scroll_target_h, 120.0, maxf(120.0, dh_n - 120.0))
+		_sync_choice_buttons_layout(_choice_columns_for(_choice_count, true), 14, 54.0, scroll_p)
 	else:
 		var dh := maxf(168.0, _active_dock_h)
 		_dlg_scroll.offset_left = 52.0
@@ -569,7 +609,9 @@ func _apply_responsive_layout() -> void:
 			_dlg_margin.add_theme_constant_override("margin_right", 28)
 			_dlg_margin.add_theme_constant_override("margin_top", 24)
 		if is_instance_valid(_text_lbl):
-			_text_lbl.add_theme_font_size_override("font_size", 16)
+			_text_lbl.add_theme_font_size_override("font_size", 17)
+		if is_instance_valid(_speaker_lbl):
+			_speaker_lbl.add_theme_font_size_override("font_size", 15)
 		if is_instance_valid(_top_bar):
 			_top_bar.offset_top = 18.0
 			_top_bar.offset_bottom = 66.0
@@ -593,6 +635,8 @@ func _apply_responsive_layout() -> void:
 			_dlg_avatar_rect.custom_minimum_size = Vector2(42, 42)
 		if is_instance_valid(_step_lbl):
 			_step_lbl.visible = true
+		var btn_h_d := 66.0 if _choice_count >= 3 else 68.0
+		_sync_choice_buttons_layout(_choice_columns_for(_choice_count, false), 16, btn_h_d, _choice_scroll_target_h)
 
 
 func _infer_env_lighting() -> Dictionary:
@@ -1072,25 +1116,20 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 	var is_last := (_beat_idx >= _beats.size() - 1)
 	var choices: Array = _scene_def.get("choices", []) as Array
 	var showing_choices := is_last and not _in_choice_reaction and not choices.is_empty()
-	var multi_row_choices := showing_choices and choices.size() > 3
 	var five_plus_choices := showing_choices and choices.size() >= 5
-	var dock_h := (296.0 if five_plus_choices else (286.0 if multi_row_choices else 222.0)) if showing_choices else 168.0
+	var three_plus_choices := showing_choices and choices.size() >= 3
+	var dock_h := (416.0 if five_plus_choices else (352.0 if three_plus_choices else 264.0)) if showing_choices else 168.0
 	_active_dock_h = dock_h
+	_showing_choices = showing_choices
+	_choice_count = choices.size()
+	_choice_scroll_target_h = (228.0 if five_plus_choices else (164.0 if three_plus_choices else 88.0)) if showing_choices else 0.0
 	if is_instance_valid(_dlg_scroll):
 		_dlg_scroll.tail_side = "none" if (kind == "narration" or kind == "monologue") else ("left" if spk == "江砚秋" else "right")
-		_dlg_scroll.offset_top = -(dock_h + 14.0)
-		_dlg_scroll.offset_bottom = -14.0
 		_dlg_scroll.queue_redraw()
-	if is_instance_valid(_hero_slot):
-		_hero_slot.offset_bottom = -(dock_h + 16.0)
-	if is_instance_valid(_npc_slot):
-		_npc_slot.offset_bottom = -(dock_h + 16.0)
 
 	if showing_choices:
 		_choices_scroll.visible = true
-		_choices_scroll.custom_minimum_size.y = 122.0 if five_plus_choices else (124.0 if multi_row_choices else 70.0)
 		_choices_box.visible = true
-		_choices_box.columns = 3 if five_plus_choices else (2 if multi_row_choices else maxi(1, choices.size()))
 		_action_row.visible = false
 		for ci: int in range(choices.size()):
 			var cd: Dictionary = choices[ci] as Dictionary
@@ -1098,12 +1137,13 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 			cb.name = "StoryChoiceBtn_%d" % ci
 			cb.text = str(cd.get("label", ""))
 			cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			cb.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			cb.custom_minimum_size.y = 52 if five_plus_choices else (50 if multi_row_choices else 62)
-			cb.add_theme_font_size_override("font_size", 12 if five_plus_choices else 13)
-			cb.add_theme_stylebox_override("normal", _pill_style(JADE if ci == 0 else Color("#243f54"), GOLD_BRIGHT if ci == 0 else GOLD))
-			cb.add_theme_stylebox_override("hover", _pill_style(JADE.lightened(0.12), GOLD_BRIGHT))
-			cb.add_theme_color_override("font_color", Color("#fff9ea"))
+			cb.custom_minimum_size.y = 66 if three_plus_choices else 68
+			cb.add_theme_font_size_override("font_size", 16)
+			cb.add_theme_stylebox_override("normal", _choice_pill_style(JADE if ci == 0 else Color("#243f54"), GOLD_BRIGHT if ci == 0 else GOLD))
+			cb.add_theme_stylebox_override("hover", _choice_pill_style(JADE.lightened(0.12), GOLD_BRIGHT))
+			cb.add_theme_color_override("font_color", Color("#fffaf0"))
 			var cap_i := ci
 			cb.pressed.connect(func() -> void: _on_choice_selected(cap_i))
 			_choices_box.add_child(cb)
@@ -1135,6 +1175,8 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		nb.add_theme_color_override("font_color", Color("#fff9ea"))
 		nb.pressed.connect(func() -> void: _apply_beat(_beat_idx + 1, true))
 		_action_row.add_child(nb)
+
+	_apply_responsive_layout()
 
 	if play_sfx:
 		_play_speaker_cue(spk, npc_id, str(b.get("npc_emote", "sparkle")))
