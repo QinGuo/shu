@@ -517,7 +517,16 @@
     "ch1_stele_tea_seen": false,
     "ch1_zhou_reply_read": false,
     "ch1_zhou_promise_seen": false,
-    "ch1_early_dawn_stance_set": false
+    "ch1_early_dawn_stance_set": false,
+    "ch2_wedge_inspected": false,
+    "wentian_clue_found": false,
+    "journey_chengdu_cleared": false,
+    "journey_hangzhou_cleared": false,
+    "ch6_letters_dispatched": false,
+    "ch6_confession_read": false,
+    "tianheng_report_seen": false,
+    "north_pass_gate_opened": false,
+    "ch8_north_pass_settled": false
   },
   "theme": {
     "accent": "#397C78",

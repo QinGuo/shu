@@ -4,12 +4,30 @@ class_name ShuChapterLoader
 ## 外置主线章节剧本加载器：
 ## 从 res://trunk/chapters/*.json 按需加载并缓存章节演出数据，支持出身文本变体与「4 出身 × 3 破围 = 6 命格」映射。
 
+const RomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
+
 const CH00_PATH := "res://trunk/chapters/ch00_teahouse_rain.json"
 const CH01_PATH := "res://trunk/chapters/ch01_shushan_initiation.json"
+const CH02_PATH := "res://trunk/chapters/ch02_shushan_trial.json"
+const CH03_PATH := "res://trunk/chapters/ch03_wentian_departure.json"
+const CH04_PATH := "res://trunk/chapters/ch04_chengdu_journey.json"
+const CH05_PATH := "res://trunk/chapters/ch05_hangzhou_sword.json"
+const CH06_PATH := "res://trunk/chapters/ch06_cangxuan_altar.json"
+const CH07_PATH := "res://trunk/chapters/ch07_tianheng_summit.json"
+const CH08_PATH := "res://trunk/chapters/ch08_yanmen_pass.json"
+const CH09_PATH := "res://trunk/chapters/ch09_jianxin_return.json"
 
 const CHAPTER_PATHS: Dictionary = {
 	"ch00": CH00_PATH,
 	"ch01": CH01_PATH,
+	"ch02": CH02_PATH,
+	"ch03": CH03_PATH,
+	"ch04": CH04_PATH,
+	"ch05": CH05_PATH,
+	"ch06": CH06_PATH,
+	"ch07": CH07_PATH,
+	"ch08": CH08_PATH,
+	"ch09": CH09_PATH,
 }
 
 const ORIGIN_BREAKOUT_TALENT_MAP: Dictionary = {
@@ -81,10 +99,10 @@ static func resolve_origin_breakout_talent(origin_id: String, breakout_id: Strin
 
 
 static func _chapter_for_scene(scene_id: String) -> String:
-	if scene_id.begins_with("story_ch0_"):
-		return "ch00"
-	if scene_id.begins_with("story_ch1_"):
-		return "ch01"
+	for i: int in range(10):
+		var prefix := "story_ch%d_" % i
+		if scene_id.begins_with(prefix):
+			return "ch%02d" % i
 	return ""
 
 
@@ -99,6 +117,17 @@ static func get_scene(scene_id: String, flags: Dictionary = {}) -> Dictionary:
 	var sc := (scenes[scene_id] as Dictionary).duplicate(true)
 	sc["scene_id"] = scene_id
 	var origin_id := origin_from_flags(flags)
+	var rs_ev: Dictionary = {}
+	if not flags.is_empty():
+		var rs: RefCounted = RomanceStateCls.from_flags(flags)
+		if rs != null:
+			rs_ev = rs.call("evaluate") as Dictionary
+	var p_target := str(rs_ev.get("promise_target", "none"))
+	var h_post: Dictionary = rs_ev.get("harm_state", {}) as Dictionary
+	var promise_key := p_target if p_target in ["L", "H", "C"] else "solo"
+	if promise_key in ["L", "H", "C"] and str(h_post.get(promise_key, "none")) == "patched":
+		promise_key += "_patched"
+	var holder_key := str(rs_ev.get("spare_key_holder", "Hongying"))
 	var raw_beats: Array = sc.get("beats", []) as Array
 	var resolved_beats: Array = []
 	for raw_b: Variant in raw_beats:
@@ -110,6 +139,18 @@ static func get_scene(scene_id: String, flags: Dictionary = {}) -> Dictionary:
 			if vars.has(origin_id):
 				b["text"] = str(vars[origin_id])
 			b.erase("origin_variants")
+		if b.get("promise_variants") is Dictionary:
+			var pvars: Dictionary = b.get("promise_variants") as Dictionary
+			if pvars.has(promise_key):
+				b["text"] = str(pvars[promise_key])
+			elif pvars.has(p_target):
+				b["text"] = str(pvars[p_target])
+			b.erase("promise_variants")
+		if b.get("key_variants") is Dictionary:
+			var kvars: Dictionary = b.get("key_variants") as Dictionary
+			if kvars.has(holder_key):
+				b["text"] = str(kvars[holder_key])
+			b.erase("key_variants")
 		resolved_beats.append(b)
 	sc["beats"] = resolved_beats
 	return sc

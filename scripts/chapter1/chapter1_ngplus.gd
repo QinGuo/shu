@@ -43,6 +43,7 @@ static func load_legacy(path := LEGACY_PATH) -> Dictionary:
 		"north_pass_cleared": false,
 		"ngplus_villain_allies_unlocked": false,
 		"early_endings": [],
+		"verdict_history": [],
 	}
 	if not FileAccess.file_exists(path):
 		return out
@@ -91,6 +92,31 @@ static func record_early_ending(ending_id: String, title: String, path := LEGACY
 		if not title.is_empty() and str(cur.get("best_ending", "")).is_empty():
 			cur["best_ending"] = title
 		save_legacy(cur, path)
+	return cur
+
+
+static func record_verdict(verdict: Dictionary, path := LEGACY_PATH) -> Dictionary:
+	var cur := load_legacy(path)
+	if verdict.is_empty():
+		return cur
+	var hist: Array = (cur.get("verdict_history", []) as Array).duplicate()
+	var final_d: Dictionary = verdict.get("final_ending", {}) as Dictionary
+	var persona_d: Dictionary = verdict.get("persona", {}) as Dictionary
+	var orig_d: Dictionary = verdict.get("origin", {}) as Dictionary
+	var rec := {
+		"run_seq": hist.size() + 1,
+		"ending_id": str(final_d.get("id", "")),
+		"ending_title": str(final_d.get("title", "")),
+		"persona_title": str(persona_d.get("title", "")),
+		"origin_label": str(orig_d.get("label", "")),
+		"theme_tone": str(verdict.get("theme_tone", "warm_gold")),
+		"verdict_poem": str(verdict.get("verdict_poem", "")),
+	}
+	hist.append(rec)
+	if hist.size() > 8:
+		hist = hist.slice(hist.size() - 8, hist.size())
+	cur["verdict_history"] = hist
+	save_legacy(cur, path)
 	return cur
 
 

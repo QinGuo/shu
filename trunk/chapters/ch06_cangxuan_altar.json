@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch06",
+  "title": "第六章 · 苍玄古坛与旧火自陈",
+  "scenes": {
+    "story_ch6_m6_sluice_model": {
+      "chapter": "第六章 · 苍玄山道",
+      "title": "老榆木闸模型、两封公函与清规旧火私谈",
+      "backdrop": "res://assets/art/battle_plates/plate_cangxuan_ruins.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_qingcheng_fire.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "hongying",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "夏末苍玄山道口，祝红缨自成都发出的急脚马队冒尘赶至——随车送来写满「别光顾着查案忘了喝热姜汤」与一包磕碎角的川西麦芽糖（【H5】），还有十年前赤卫押运路线全图与周师傅捎来的一枚巴掌大老榆木水闸模型。"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "monologue",
+          "npc_id": "yunzhou",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "text": "你拉顶环硬拽木栓纹丝不动，反过闸身照周师傅口诀从背面摁退一枚暗木楔，「啪」一声卡死的水闸骤然顺滑落底！原来第零章那半张失窃图只能落死水闸，真想把死闸打开，必须背面退三楔——杜承简此前无论如何也要强征周师傅，全因那半张图根本开不了闸！"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "hongying",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "你立刻提笔连写两封加急书：其一包好赤卫玄铁令塞进返程空车暗格寄还祝红缨，嘱她贴身护好周师傅北上——可急报随即传到：祝红缨大队行至雁门外围军驿时，杜承简竟出示兵部与监运司双印「急修水门征匠调令」，依律将周师傅与匠队强征调走了！其二八百里飞鸽嘱顾云舟直奔雁门守备营死守独立封存的边仓原簿，并当面核问究竟有没有接防官军跨过太行山！"
+        },
+        {
+          "speaker": "萧止戈 · 莫笑生",
+          "kind": "dialogue",
+          "npc_id": "xiaozhige",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "进入江南古坛暗廊时，石壁深处隐约传来两道低沉对话。萧止戈独自停在旧碑前微闭双眼：「清规堂那年门板后的第三声响，你这二十年每天半夜还听得见吗？」莫笑生站在石柱高处冷笑擦着半裂白瓷面：「我听不见响，只记得叶知闲渡来的那半口蜀山真气有多烫——烫得我一辈子闭不上眼。」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 携干姜与碎角麦芽糖给红缨回一封真情私信，并按约踏入苍玄古坛双门影阵（信任/情意+）",
+          "flags": {"rm_active": true, "rm_h5_official": false, "ch6_letters_dispatched": true},
+          "stats": {"affinity_hongying": 5, "understanding": 1, "mood": 6},
+          "persona_obs": {"id": "obs_ch6_sluice", "phase": "p2", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch6_sluice_model",
+            "chapter": 6,
+            "tag": "木闸传书",
+            "summary": "从老榆木闸模型悟透背面退楔之法，寄还赤卫玄铁令予祝红缨并飞鸽顾云舟先入雁门保簿；得知杜承简凭兵部监运双印征走周师傅。",
+            "args": {"clue": "reverse_wedge"}
+          },
+          "finish_msg": "赤卫玄铁令归车返川，顾云舟已星夜先入雁门守备营保簿。"
+        },
+        {
+          "label": "只按官式商栈回执复函成都，收起老榆木闸模型先行踏入苍玄古坛",
+          "flags": {"rm_active": true, "rm_h5_official": true, "ch6_letters_dispatched": true},
+          "stats": {"understanding": 2},
+          "persona_obs": {"id": "obs_ch6_sluice", "phase": "p2", "deltas": {"TF": 1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch6_sluice_model",
+            "chapter": 6,
+            "tag": "木闸传书",
+            "summary": "悟透木闸背面退楔之法并分函寄还玄铁令与嘱顾云舟保簿；成都回函仅按公文例式处置。",
+            "args": {"clue": "reverse_wedge", "h5": "official"}
+          },
+          "finish_msg": "公函已发，三人即将合力破开苍玄双门影。"
+        }
+      ]
+    },
+    "story_ch6_c5_l5_confession": {
+      "chapter": "第六章 · 双门影与自陈书",
+      "title": "【C5】剑煞叩心与叶知闲二十年亲笔自陈",
+      "backdrop": "res://assets/art/battle_plates/plate_cangxuan_ruins.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_qingcheng_fire.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "tinglan",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "fx": "sword_draw",
+          "text": "归茶嵌槽一瞬，清规堂旧火的双重门影迎面扑来：一侧是你看到萧止戈的小妹反身冲入火海拉同门孩子却被外头高手抵死殿门；另一侧你猛一低头——手中横插门闩的那口铁剑竟是完好无缺的「归茶」！门板被里头绝望撞了三下后彻底安静，唯有你交出剑与听岚、楚汐抢出最后那道孩童剑影。"
+        },
+        {
+          "speaker": "林楚汐",
+          "kind": "dialogue",
+          "npc_id": "chuxi",
+          "hero_expr": "fierce",
+          "npc_expr": "fierce",
+          "npc_emote": "drop",
+          "text": "阵眼崩碎，黑气剧毒般四散反扑！霸道剑煞近在咫尺——一口吞下就能获绝强破防内劲震慑全场，可清澜剑光瞬间在阵前剧颤：「【C5】江砚秋，你想一个人扛尽所有剑煞、让身边人都闭嘴站到你身后吗？」"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "sad",
+          "npc_expr": "sad",
+          "npc_emote": "drop",
+          "text": "剑煞平息，沈听岚取出盖有蜀山掌门副印的青帛，用叶知闲自己的口气一字一句往下读：「门外持剑的是我。第一声撞门，我便听见了……直到再没动静，我才敢抽剑。灰烬里有个半张脸烧透的少年剩半口气，我渡给他半口蜀山真气。《意外失火公议书》，我签了。」随后三人方知「归茶」原是叶萧合买、断碑冷茶是萧告别，十年前萧氏亦曾亲批「暂缓复查」。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 与听岚楚汐三人分担震散剑煞，低头向楚汐坦白自己确实动过「独掌一剑省事」的那一念恶念",
+          "flags": {"rm_active": true, "rm_c5_swallow": false, "rm_l5_a": false, "ch6_confession_read": true},
+          "stats": {"affinity_chuxi": 6, "affinity_tinglan": 4, "mood": 8},
+          "persona_obs": {"id": "obs_ch6_c5", "phase": "p2", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch6_c5_share",
+            "chapter": 6,
+            "tag": "坦白分担",
+            "summary": "古坛三人共担震散剑煞并向林楚汐坦承动过执迷恶念；于蜀山掌门副印前共读叶知闲亲笔自陈。",
+            "args": {"confessed": true}
+          },
+          "finish_msg": "剑煞尽散，师门之错由三人亲手捧回天衡绝顶对质。"
+        },
+        {
+          "label": "★ 咬牙独吞三道剑煞霸道镇压阵眼（暗影蒙尘 +30 · 攻击+3 · 清澜剑被震回伞槽）",
+          "flags": {"rm_active": true, "rm_c5_swallow": true, "rm_l5_a": true, "ch6_confession_read": true},
+          "stats": {"attack": 3, "cultivation": 2, "affinity_chuxi": -2},
+          "persona_obs": {"id": "obs_ch6_c5", "phase": "p2", "deltas": {"EI": -1, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch6_c5_miasma",
+            "chapter": 6,
+            "tag": "独吞剑煞",
+            "summary": "苍玄古坛独自吞下三道霸道剑煞强破阵眼，虽获凶猛破防之力，却震寒了林楚汐与沈听岚之心。",
+            "args": {"miasma": true}
+          },
+          "finish_msg": "霸道黑气镇压古坛，可沈听岚与林楚汐皆默默退后一步不肯接话。"
+        }
+      ]
+    }
+  }
+}

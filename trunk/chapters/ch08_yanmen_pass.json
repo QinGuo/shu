@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch08",
+  "title": "第八章 · 雁门北关与水门决战",
+  "scenes": {
+    "story_ch8_m8_north_pass_pre": {
+      "chapter": "第八章 · 雁门西便门",
+      "title": "第五碗凉汤、西便门三声叩门与先问周师傅",
+      "backdrop": "res://assets/art/battle_plates/plate_north_pass_snow.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_north_pass_snow.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "hongying",
+          "hero_expr": "neutral",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "北行土窑歇脚，祝红缨舀到【H6】第五碗羊汤便悄然留在火边；清晨探路归来的萧止戈一饮而尽，又在半夜把百斤无锋重剑架成木栈桥替大队过车——人情还人情，道义归道义，仍半句不言宽恕。"
+        },
+        {
+          "speaker": "冯六 · 周师傅",
+          "kind": "dialogue",
+          "npc_id": "luo_songnian",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "风雪封住雁门西便门！门外骤响「咚、咚、咚！」三声急撞——左耳缺角的冯六拎着一柄弯曲短刀压开雪堆，背上死死驮着奄奄一息的周师傅！「他们要灭口！先接他！」守军弯弓喝令弃刀，周师傅却嘶声喝道：「别扔。卸楔的。」"
+        },
+        {
+          "speaker": "江砚秋 · 周师傅",
+          "kind": "dialogue",
+          "npc_id": "luo_songnian",
+          "hero_expr": "proud",
+          "npc_expr": "happy",
+          "npc_emote": "qi",
+          "fx": "sword_draw",
+          "origin_variants": {
+            "tea": "【正线核心】你咬牙咽下替人做主的念头，半蹲下来先问老人：「周师傅，您要谁给您搭手？」老人指了血污里的冯六。随后五侠守城、你跃下结冰外墙——凭茶坊多年听沸水壶的耳功一耳听出闸底水压沸响，照背面口诀卸落三楔，七八双百姓手掌自背后稳稳抱住压弯的重剑铁链！",
+            "escort": "【正线核心】你没有代人点将，先问：「周师傅，您要谁给您搭手？」老人指了冯六。外墙冰水之中，你凭走镖摸黑解绳的触觉一眼摸出松套活结退法，顺势反拧拔尽三枚逆楔，门楼百姓齐手接住崩弯铁链！",
+            "scribe": "【正线核心】你压住代办习惯，温和先问：「周师傅，您要谁给您搭手？」老人哑声点了冯六。冰水寒冽里，你借城头火光骤然认出湿石背阴处反刻古篆「先左后右」小字，一楔接一楔丝毫不差拔开水闸！",
+            "herb": "【正线核心】你收剑先蹲身问明老人：「周师傅，您要谁给您搭手？」老人颤手指向冯六。滑溜结冰外墙上，你凭川西走山踏湿石磨出的脚功踩稳唯一凸点，凌空拔尽背面三枚逆楔，百姓齐手抱链锁水截敌！"
+          },
+          "text": "你收起替人包办的急躁，蹲到老人眼前先把决定权交还：「周师傅，您要谁给您搭手？」随周师傅与冯六三声号子配合背面卸楔，萧、祝、林、莫四侠分守城楼，七八双普通人的手紧接着自后稳稳抱住了下滑铁链！"
+        }
+      ],
+      "choices": [
+        {
+          "label": "率五侠与守军并肩封死泄洪暗渠、擒下欲焚原簿的杜承简（入正线破晓还图与【L6/C6】）",
+          "flags": {"ch3_north_pass_won": true, "north_pass_gate_opened": true},
+          "stats": {"sword": 3, "cultivation": 2, "mood": 12},
+          "persona_obs": {"id": "obs_ch8_pass", "phase": "p3", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch8_pull_wedges",
+            "chapter": 8,
+            "tag": "五侠守关",
+            "summary": "西便门救入周师傅与冯六并先问老人要谁搭手，依背面口诀拔除三枚逆楔，携五侠与城中百姓共接铁链保住雁门与边仓原簿。",
+            "args": {"rescued": ["周师傅", "冯六", "雁门守卒与工匠"]}
+          },
+          "next_action": "story_ch8_m8_north_pass_post",
+          "finish_msg": "冰河倒灌截断暗渠，城楼百姓共接铁链，雁门守住了！"
+        }
+      ]
+    },
+    "story_ch8_m8_north_pass_post": {
+      "chapter": "第八章 · 破晓还图",
+      "title": "【L6】慢半寸留第二痕、公抄剑谱与歪斜小鸭子",
+      "backdrop": "res://assets/art/battle_plates/plate_north_pass_snow.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_north_pass_snow.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "heart",
+          "promise_variants": {
+            "L": "暗角冷箭奔冯六而去，沈听岚青松剑鞘后发先至「咔」地横格救人，鞘身崩出第二道凹痕——她回头浅笑指了指左雪地：「我就知道你要往这儿站。放心，左边一直给你留着呢。」",
+            "L_patched": "青松剑鞘横格救下冯六，崩出第二道清晰凹痕！沈听岚抬手特意轻按过你绝顶挡箭落疤的右肩，眉梢虽仍带旧痕却软声补了一句：「左翼给你留着，以后可不许自己硬扛完事。」"
+          },
+          "text": "救冯六一瞬，暗角冷箭破风射来！沈听岚青松剑鞘自左翼后发先至护住冯六，木鞘上应声崩出与第零章呼应的第二道凹痕。随后【C6】林楚汐亦坦荡收剑入碧荷伞，并与众人议定把莫笑生缴获与古坛所存《天心剑谱》残编公抄分藏蜀山与孤山书院供人习武强身，从此天下再无可供争夺的「杀伐秘笈」。"
+        },
+        {
+          "speaker": "周师傅 · 冯六",
+          "kind": "dialogue",
+          "npc_id": "luo_songnian",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "wood",
+          "text": "黎明雪霁，你从杜承简行囊取出那半张油渍老图奉还周师傅。老人低头翻到背面——女儿幼时用炭笔画的一只歪扭小鸭子竟丝毫无损。「还好，这鸭子没叫雪水洇开。」老人说完缓缓合眼收声，再不多言，只轻拍着身旁摘下铜牌戴枷领罪的冯六肩头，默许来年开春再随他一起回乡修好最后一座近桥。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 护送杜承简囚车、边仓原簿与证人南下归案，迎来【第九章 · 剑心归真】",
+          "flags": {"ch8_north_pass_settled": true},
+          "stats": {"mood": 10},
+          "persona_obs": {"id": "obs_ch8_dawn", "phase": "p3", "deltas": {"SN": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch8_return_duck_map",
+            "chapter": 8,
+            "tag": "破晓还图",
+            "summary": "沈听岚护冯六剑鞘添第二痕，议定公抄《天心剑谱》于山门与孤山；奉还周师傅背面绘鸭老图后启程南返春审。",
+            "args": {"props": ["双痕青松剑鞘", "天心剑谱", "背面小鸭水闸图"]}
+          },
+          "next_action": "story_ch9_m9_spring_trial_and_bell",
+          "finish_msg": "冰雪初霁，南返朝堂春审与山门归茶就在前方。"
+        }
+      ]
+    },
+    "story_ch8_m10_dark_iron_pre": {
+      "chapter": "第八章 · 孤锋镇雁门（岔路甲）",
+      "title": "强征铁卫开闸 · 锁押冯六与不赦降卒",
+      "backdrop": "res://assets/art/battle_plates/plate_north_pass_snow.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "xiaozhige",
+          "hero_expr": "fierce",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "fx": "sword_draw",
+          "text": "借天衡令与强征铁卫死士日夜狂奔，你竟真的硬抢在破晓前半日杀抵雁门！西便门拍门三声后，你半步未蹲下问周师傅，冷面夺走冯六弯刀亲点工匠下闸；水漫暗渠既成，天衡铁卫立刻将曾引路的冯六套上重链押入死牢。你独剑连斩敌首与杜承简，传令「追杀败兵，不受降卒！」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "继续冷令清剿城头余敌，步向昔日挚友逐一离阵的终章",
+          "flags": {"ch3_north_pass_won": true, "rm_dark_iron": true},
+          "stats": {"attack": 4},
+          "persona_obs": {"id": "obs_ch8_iron", "phase": "p3", "deltas": {"EI": -2, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch8_dark_iron",
+            "chapter": 8,
+            "tag": "孤锋镇关",
+            "summary": "凭天衡令抢先半日救关却未问老人，将冯六押入大牢并杀尽降卒，独掌绝对军令。",
+            "args": {"harm": ["雁门降卒", "冯六"]}
+          },
+          "next_action": "story_ch8_m10_dark_iron_post",
+          "finish_msg": "关破敌灭，城头却只剩铁卫死寂跪迎。"
+        }
+      ]
+    },
+    "story_ch8_m10_dark_iron_post": {
+      "chapter": "第八章 · 孤锋离阵（岔路甲）",
+      "title": "分道、断鞘与藏卷 —— 无人再站你身旁",
+      "backdrop": "res://assets/art/battle_plates/plate_north_pass_snow.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "祝红缨",
+          "kind": "dialogue",
+          "npc_id": "hongying",
+          "hero_expr": "serious",
+          "npc_expr": "fierce",
+          "npc_emote": "drop",
+          "key_variants": {
+            "Yanqiu": "【黑甲 · 分道】敌军已降仍遭铁卫屠戮，祝红缨横枪拦在降卒前，反手从怀里掏出当年那枚备用铜钥匙直接甩进血泥里：「铺子、令符、还有你的好心，我都不要了！」随即率余部永别主阵。",
+            "Hongying": "【黑甲 · 分道】祝红缨横枪死守西翼护住降卒，剑风掠过瞬间挑断红缨发带冷笑一声：「好在备用钥匙我早年就没交出去，钥匙槽早就换过了！江尊者好自为之。」"
+          },
+          "text": "祝红缨横枪死守西翼护住降卒，就此与你彻底割席退回川西把商栈拆散成无人打眼的小铺。"
+        },
+        {
+          "speaker": "沈听岚 · 林楚汐",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "sad",
+          "npc_expr": "sad",
+          "npc_emote": "drop",
+          "text": "【黑甲 · 断鞘与藏卷】当你一剑斩向护着老卒的沈听岚时，那口陪你度过生死风雪的青松木剑鞘齐腰断成两截——她只攥着青石镇挡下第二刀震出的第一道旧凹痕冷声退出此城，紧握蜀山掌门正印退守山门；城角搜书声起，林楚汐默默将余卷塞进碧荷伞带入荒村墙缝藏身。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 独自收回染血长剑，进入终幕《孤锋镇世 · 剑冷山河》",
+          "flags": {"ch8_north_pass_settled": true},
+          "persona_obs": {"id": "obs_ch8_iron_post", "phase": "p3", "deltas": {"EI": -2, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch8_allies_parted_iron",
+            "chapter": 8,
+            "tag": "断鞘分道",
+            "summary": "青松剑鞘齐腰断折，沈听岚收正印退蜀山、祝红缨分道、林楚汐藏卷远走荒村。",
+            "args": {}
+          },
+          "next_action": "story_ch9_m10_dark_iron_epilogue",
+          "finish_msg": "北疆既定，故人散尽。"
+        }
+      ]
+    },
+    "story_ch8_m10_dark_opera_pre": {
+      "chapter": "第八章 · 双面反杀台（岔路乙）",
+      "title": "江莫双煞奇袭敌营 · 失约抛守侧翼",
+      "backdrop": "res://assets/art/battle_plates/plate_north_pass_snow.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "莫笑生 · 江砚秋",
+          "kind": "dialogue",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "fierce",
+          "npc_expr": "happy",
+          "npc_emote": "qi",
+          "fx": "sword_draw",
+          "text": "西便门拍门三声，你摆手叫冯六自去开闸，口头答应替匠队死守侧翼；可当杜承简现身高台时，你与莫笑生绯红丝线合击竟抛开侧翼冲上木台倒吊割喉，继而戴着双副白瓷笑面连夜扑进敌营放火斩旗！奇袭痛快淋漓，正面却因失约留空致防线撕裂。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "回头望见城门火光冲天，步入《烧车》《移人》《半页灰烬》之局",
+          "flags": {"ch3_north_pass_won": true, "rm_dark_opera": true},
+          "stats": {"attack": 3, "understanding": 2},
+          "persona_obs": {"id": "obs_ch8_opera", "phase": "p3", "deltas": {"JP": -2, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch8_dark_opera",
+            "chapter": 8,
+            "tag": "双面奇袭",
+            "summary": "与莫笑生合击直取敌营与杜承简，却弃守侧翼原约引发正面防线血战危机。",
+            "args": {"harm": ["侧翼守军", "私粮车队"]}
+          },
+          "next_action": "story_ch8_m10_dark_opera_post",
+          "finish_msg": "笑声尚未落地，城头火舌已吞没粮车。"
+        }
+      ]
+    },
+    "story_ch8_m10_dark_opera_post": {
+      "chapter": "第八章 · 火夜三幕（岔路乙）",
+      "title": "烧车堵口、掌门正印《移人》与半页退田灰烬",
+      "backdrop": "res://assets/art/battle_plates/plate_north_pass_snow.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "祝红缨 · 沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "surprised",
+          "npc_expr": "sad",
+          "npc_emote": "drop",
+          "text": "【黑乙 · 烧车与移人】为堵住你抛空引起的正面缺口，祝红缨咬牙火烧九盏灯召来的最后两车私粮方保住城门；而在太行风雪深处，沈听岚紧紧握住蜀山掌门正印，连夜飞鸽急调江南、川西各分坛弟子按名册护送无辜百姓转移避祸——再不再看重那枚虚名木牌。"
+        },
+        {
+          "speaker": "林楚汐",
+          "kind": "dialogue",
+          "npc_id": "chuxi",
+          "hero_expr": "sad",
+          "npc_expr": "sad",
+          "npc_emote": "drop",
+          "text": "【黑乙 · 半页灰烬】当你痛快砸开杜承简官库将满箱田契连同债据一把火全烧个精光、听着满街叫好狂笑时，林楚汐独自蹲在浑浊雪泥里拈起半页没烧透的黄纸：「你连问都不曾看一眼……里头那半箱，本是官府当年画押退还给百姓的还田契。」她撑起碧荷伞，转身融进漫天黑雪。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 接住莫笑生递来的半坛烧酒，步向终幕《双面焚戏 · 无主江湖》",
+          "flags": {"ch8_north_pass_settled": true},
+          "persona_obs": {"id": "obs_ch8_opera_post", "phase": "p3", "deltas": {"JP": -2, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch8_burn_deeds",
+            "chapter": 8,
+            "tag": "焚契失途",
+            "summary": "祝红缨被迫烧车堵口、沈听岚握掌门正印急调移人、林楚汐自泥里拾起烧焦的退田还民契撑伞离去。",
+            "args": {"harm": ["官府退田还民契"]}
+          },
+          "next_action": "story_ch9_m10_dark_opera_epilogue",
+          "finish_msg": "大火烧尽旧枷锁，也一并烧尽辨别善恶的分寸。"
+        }
+      ]
+    }
+  }
+}

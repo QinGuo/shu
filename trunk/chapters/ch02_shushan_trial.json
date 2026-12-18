@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch02",
+  "title": "第二章 · 山门试锋与铁楔钝痕",
+  "scenes": {
+    "story_ch2_m2_iron_wedge": {
+      "chapter": "第二章 · 山门试锋",
+      "title": "后山松崖 · 平口铁楔与那年守门",
+      "backdrop": "res://assets/art/battle_plates/plate_shushan_courtyard.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_qiutai.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "唐小棠 · 顾云舟",
+          "kind": "dialogue",
+          "npc_id": "xiaotang",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "松院二对二试锋尘埃落定，你从青石阶旁捡起半枚震碎的锁芯——里面竟卡着一块打磨得平口见棱的生铁楔。顾云舟翻开地图对比后山松干钝痕，眉头微微皱起：「这不是贼偷用的勾爪，倒像是官铁作坊统一批出的镇山机括楔。」"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "neutral",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "fx": "sword_draw",
+          "text": "夜半松崖冷风如刀。沈听岚提灯立在一旁，陪你迎下暗夜重剑三招试试分寸。收势之时，那口乌沉重剑的剑风掠过松干，劈在二十年前那道早已风化的钝痕旁边——竟分毫不差，如出一脉。"
+        },
+        {
+          "speaker": "叶知闲",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "surprised",
+          "npc_expr": "sad",
+          "npc_emote": "drop",
+          "text": "回到听雨廊把平口铁楔拍上木案，你直接追问师父当年禁武风波究竟谁在守门。叶知闲攥着茶杯的手静了足足三息，才低低吐出一句：「二十年前清规堂门外拿剑顶着门闩的……是我。先把眼下山脚查清楚，往后该交代的，一笔也不会少。」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "记下「那年守门是我」的沉重留白，连夜赶往灶房帮小棠收拾碗筷再赴松崖复练",
+          "flags": {"ch2_wedge_inspected": true},
+          "stats": {"understanding": 1, "mood": 6},
+          "persona_obs": {"id": "obs_ch2_wedge", "phase": "p1", "deltas": {"SN": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch2_iron_wedge",
+            "chapter": 2,
+            "tag": "初破机关",
+            "summary": "松院试锋拆锁得平口铁楔比对松干钝痕，首追二十年前清规堂守门旧案。",
+            "args": {"clue": "flat_iron_wedge"}
+          },
+          "next_action": "story_ch2_l2_slow_half_inch",
+          "finish_msg": "收好平口铁楔证物，灶房灯火正暖。"
+        }
+      ]
+    },
+    "story_ch2_l2_slow_half_inch": {
+      "chapter": "第二章 · 烟火日常与慢半寸",
+      "title": "香菇炖鸡、右腕药膏与松崖夜风",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_pine_cliff.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "唐小棠",
+          "kind": "dialogue",
+          "npc_id": "xiaotang",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "子时前灶房砂锅咕嘟冒着白气，唐小棠刚掀锅盖喊了一声香菇炖鸡好了，顾云舟抓起竹筷便去夹大鸡腿，被她反手拿药勺敲回碗沿：「留一只给崖上挨夜风的沈师姐！你新练的步法才偷懒半炷香，还好意思抢头口？」"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "neutral",
+          "npc_expr": "neutral",
+          "npc_emote": "none",
+          "text": "送热鸡汤上后山松崖时，只见沈听岚背对着灯火正活动发僵的右腕。她听见脚步便急忙把袖口放下来，可案头那罐用油纸包得极仔细的金疮药膏还是露了一角——正是你前夜陪她试剑时她偷偷多塞进你行囊里的那一味。"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "「别乱猜。」她低声开口，目光落向雾海，「我这一剑比常人慢半寸，不是手慢，是十年前替一个小师弟格开铁楔伤了旧筋——从那以后便逼着自己，每一次收剑都多想半寸。你说，若对手根本不给你留余地，这慢半寸究竟值不值？」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "抢先一步说「我替你挡掉所有冷箭，这慢半寸你不用硬扛」",
+          "flags": {"rm_active": true, "rm_l2_a": true},
+          "stats": {"affinity_tinglan": 3, "mood": 6},
+          "persona_obs": {"id": "obs_ch2_l2", "phase": "p1", "deltas": {"EI": 1, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch2_l2_protect",
+            "chapter": 2,
+            "tag": "同门问答",
+            "summary": "松崖夜风中许诺替沈听岚挡去外围冷箭，未多问她右腕留手深意。",
+            "args": {"choice": "A"}
+          },
+          "finish_msg": "沈听岚轻轻蹙眉却未争辩，只叮嘱你先顾好自己周身。"
+        },
+        {
+          "label": "递过热汤先问她「那这慢半寸究竟为了守住谁」，愿陪她一起看清出剑分寸",
+          "flags": {"rm_active": true, "rm_l2_a": false},
+          "stats": {"affinity_tinglan": 6, "mood": 8},
+          "persona_obs": {"id": "obs_ch2_l2", "phase": "p1", "deltas": {"TF": -1, "SN": -1}},
+          "chronicle_event": {
+            "id": "ev_ch2_l2_understand",
+            "chapter": 2,
+            "tag": "同门深谈",
+            "summary": "端热汤问明「慢半寸」缘由，与沈听岚就出剑与收手分寸达成初步默契。",
+            "args": {"choice": "B"}
+          },
+          "finish_msg": "沈听岚眼底寒意化开几分：「能多留一条活路给还没出鞘的人，便值。」"
+        }
+      ]
+    }
+  }
+}

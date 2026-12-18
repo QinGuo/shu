@@ -1494,7 +1494,7 @@ const STORY_SCENES: Dictionary = {
 				"hero_expr": "thoughtful",
 				"npc_expr": "serious",
 				"npc_emote": "qi",
-				"text": "叶知闲携北方加急军报拾阶上台，向半生故友发出最痛切的一问：「止戈师兄，你剪除赤卫军、覆灭天心阁、抽空江湖侠骨……可知朝堂权贵已坐大、塞外铁兵已在雁门列阵？！」",
+				"text": "叶知闲携北方加急军报拾阶上台，向半生故友发出最痛切的一问：「萧止戈，你剪除赤卫军、覆灭天心阁、抽空江湖侠骨……可知朝堂权贵已坐大、塞外铁兵已在雁门列阵？！」",
 			},
 			{
 				"speaker": "林楚汐 · 祝红缨",
@@ -2931,15 +2931,85 @@ const STORY_SCENES: Dictionary = {
 }
 
 
+static func _append_l5_confession_beat(d: Dictionary, flags: Dictionary) -> void:
+	if d.is_empty() or not RomanceStateCls.has_explicit_romance_state({"flags": flags}):
+		return
+	var rs_l5: RefCounted = RomanceStateCls.from_flags(flags)
+	var ev_l5: Dictionary = rs_l5.call("evaluate") as Dictionary
+	var l5_q := str(ev_l5.get("l5_text", ""))
+	if not l5_q.is_empty():
+		var beats_l5: Array = (d.get("beats", []) as Array).duplicate(true)
+		beats_l5.append({
+			"speaker": "沈听岚（古坛火堆旁追问）",
+			"npc_id": "tinglan",
+			"hero_expr": "serious",
+			"npc_expr": "serious",
+			"npc_emote": "drop",
+			"text": l5_q,
+		})
+		d["beats"] = beats_l5
+
+
+static func _mapped_ch0_campaign_scene_id(scene_id: String, flags: Dictionary) -> String:
+	if not bool(flags.get("ch0_completed", false)):
+		return ""
+	var is_iron := bool(flags.get("rm_dark_iron", false))
+	var is_opera := bool(flags.get("rm_dark_opera", false))
+	match scene_id:
+		"story_shushan_initiation":
+			return "story_ch1_baishi_post_ch0"
+		"story_shushan_after_courtyard":
+			return "story_ch2_m2_iron_wedge"
+		"story_depart_shushan":
+			return "story_ch3_m3_flashback"
+		"story_ch2_chengdu_pre":
+			return "story_ch4_m4_bridge"
+		"story_ch2_chengdu_post":
+			return "story_ch4_m4_post_trial"
+		"story_ch2_hangzhou_pre":
+			return "story_ch5_m5_gushan"
+		"story_ch2_hangzhou_post":
+			return "story_ch5_m5_post_duel"
+		"story_ch2_altar_pre":
+			return "story_ch6_m6_sluice_model"
+		"story_ch2_altar_post":
+			return "story_ch6_c5_l5_confession"
+		"story_tianheng_summit_pre":
+			return "story_ch7_m7_summit_debate"
+		"story_ch3_north_pass_pre":
+			if is_iron:
+				return "story_ch8_m10_dark_iron_pre"
+			if is_opera:
+				return "story_ch8_m10_dark_opera_pre"
+			return "story_ch8_m8_north_pass_pre"
+		"story_ch3_north_pass_post":
+			if is_iron:
+				return "story_ch8_m10_dark_iron_post"
+			if is_opera:
+				return "story_ch8_m10_dark_opera_post"
+			return "story_ch8_m8_north_pass_post"
+	return ""
+
+
 static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Dictionary:
 	if scene_id.begins_with("story_westlake_"):
 		return WestLakeTenViews.get_story_scene(scene_id, str(flags.get("_westlake_backdrop_override", "")), flags)
 	if scene_id.begins_with("story_bashu_"):
 		return ChengduBashuViews.get_story_scene(scene_id, str(flags.get("_bashu_backdrop_override", "")), flags)
-	if scene_id == "story_shushan_initiation" and bool(flags.get("ch0_completed", false)):
-		return ChapterLoaderCls.get_scene("story_ch1_baishi_post_ch0", flags)
-	if scene_id.begins_with("story_ch0_") or scene_id.begins_with("story_ch1_"):
-		return ChapterLoaderCls.get_scene(scene_id, flags)
+	var mapped_id := _mapped_ch0_campaign_scene_id(scene_id, flags)
+	if not mapped_id.is_empty():
+		var m_sc := ChapterLoaderCls.get_scene(mapped_id, flags)
+		if mapped_id == "story_ch6_c5_l5_confession":
+			_append_l5_confession_beat(m_sc, flags)
+		if not m_sc.is_empty():
+			return m_sc
+	for ch_i: int in range(10):
+		if scene_id.begins_with("story_ch%d_" % ch_i):
+			var ext_sc := ChapterLoaderCls.get_scene(scene_id, flags)
+			if not ext_sc.is_empty():
+				if scene_id == "story_ch6_c5_l5_confession":
+					_append_l5_confession_beat(ext_sc, flags)
+				return ext_sc
 	var d: Dictionary = (STORY_SCENES.get(scene_id, {}) as Dictionary).duplicate(true)
 	if d.is_empty():
 		return d
@@ -3279,6 +3349,9 @@ static func apply_story_choice(scene_id: String, choice_idx: int, state: Diction
 			if k_str == "sword_heart_stance":
 				continue
 			flags[k_str] = f_sets[fk]
+		var stance_set := str(ch.get("set_sword_heart_stance", "")).strip_edges()
+		if not stance_set.is_empty():
+			flags["sword_heart_stance"] = stance_set
 		if bool(ch.get("resolve_origin_breakout_talent", false)):
 			var origin_id := ChapterLoaderCls.origin_from_flags(flags)
 			var breakout_id := str(ch.get("breakout_id", ChapterLoaderCls.breakout_from_flags(flags)))

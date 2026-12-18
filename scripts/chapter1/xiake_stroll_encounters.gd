@@ -2701,7 +2701,7 @@ const HEROINE_STORY_ENCOUNTERS: Array[Dictionary] = [
 		"scene_id": "city_hangzhou_hupao",
 		"companion": "chuxi",
 		"cg_path": "res://assets/art/ending_cgs/cg_story_six_heroes_alliance.webp",
-		"speaker": "林楚汐 · 终局揭秘 · 执手共白头",
+		"speaker": "林楚汐 · 孤山秘室 · 执手共白头",
 		"place": "杭州 · 孤山天心遗卷",
 		"line": "风波暂平，林楚汐带你走入孤山旧书肆最深处的石室，指尖轻抚伞骨与泛黄古篆，终于将深藏二十年的家族宿命一字一句向你倾吐。",
 		"beats": [
@@ -2820,7 +2820,7 @@ const HEROINE_STORY_ENCOUNTERS: Array[Dictionary] = [
 		"scene_id": "city_chengdu_brocade",
 		"companion": "hongying",
 		"cg_path": "res://assets/art/ending_cgs/cg_story_six_heroes_alliance.webp",
-		"speaker": "祝红缨 · 终局揭秘 · 烈火见真金",
+		"speaker": "祝红缨 · 九灯密室 · 烈火见真金",
 		"place": "成都 · 蜀南赤卫密堂",
 		"line": "危局既破，祝红缨亲手点亮醉仙居密室九盏长明铜灯——原来墙上密密麻麻挂着的，全是古蜀边军阵亡将士的名牌与军簿。",
 		"beats": [
@@ -2965,7 +2965,7 @@ const VILLAIN_STORY_ENCOUNTERS: Array[Dictionary] = [
 		"scene_id": "city_chengdu_brocade",
 		"cg_path": "res://assets/art/ending_cgs/cg_story_qingcheng_fire.webp",
 		"companion": "moxiaosheng",
-		"speaker": "莫笑生 · 第四层 · 终局揭露（青城弃徒的卸面）",
+		"speaker": "莫笑生 · 第四层 · 旧火卸面",
 		"place": "银杏残台 · 碎面露真",
 		"line": "合击剑芒震响铜锣，莫笑生脸上那张裂纹白瓷笑面终于脆响碎裂落地！月光与金杏交映之下，面具后并非极恶魔头，而是一张被清规堂旧火烧出伤痕的清俊苍白面孔。",
 		"beats": [

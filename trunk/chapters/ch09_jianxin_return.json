@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch09",
+  "title": "第九章 · 剑心归真与江湖终局",
+  "scenes": {
+    "story_ch9_m9_spring_trial_and_bell": {
+      "chapter": "第九章 · 剑心归真",
+      "title": "春审还田、一文归茶与山门新钟（含后来茶暖）",
+      "backdrop": "res://assets/art/battle_plates/plate_shushan_courtyard.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_ending_companions.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "chuxi",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "四年春冰消融，朝堂三堂会审斩杜承简、发还赤卫田产。可那卷发黄名册末页仍有七户孤儿的本名早已在十年前大火里烧成空白，林楚汐提笔工整留白那七行——有些缺口，哪怕打赢天下也再填不回去（【S5 无法消除的遗憾】）；冯六减刑出狱后便跟在周师傅身旁，一砖一石沿河补闸。"
+        },
+        {
+          "speaker": "沈听岚 · 叶知闲",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "heart",
+          "text": "大伙先回了一趟蜀山听雨廊。你拍出一枚一文铜板系回「归茶」摆在灶房炭堆边，笑应师伯「二十年前那一碗茶谁也不许赖账」。院外周师傅捧上新修青松剑鞘局促问要不要磨平那两道凹痕，沈听岚指腹慢慢摸过：「不用，留着——青石镇第一痕、雁门第二痕，我都认得。」十年后：萧止戈重锻重剑成石工刻刀守北碑（只收工钱不言宽容），莫笑生于青城雪下卸面说书，叶知闲背草鞋沿村还证认错。"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "tinglan",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "music",
+          "promise_variants": {
+            "L": "【霜剑同心】青石新钟铸毕，沈听岚递新木牌予淋雨小童后笑问第一课怎么教；你自觉往右移出半寸——左手边那把椅座与温热茶碗，从此一直空着留给她。",
+            "L_patched": "【霜剑同心 · 带疤相守】新钟挂起，你先退三步低声问「师姐，头一课如何定规」；沈听岚指腹抚过双痕剑鞘端起左手热茶，轻拍你曾替她挡箭落疤的肩头约好先把话问明白。",
+            "H": "【赤卫归乡】醉仙居九灯重明，祝红缨把备用铜匙抛进你掌心看铺三日，去扫过父亲坟回来挑眉大笑——雁门剑首坐镇三天，竟把一笔草药账算错了整整三文！",
+            "H_patched": "【赤卫归乡 · 带疤相守】醉仙居九灯重明，祝红缨将遗属名册库房备用铜匙仍系腰间「先看三年规矩」，只抛前堂小铜匙交你试掌三日，回来照旧拎着错算三文的账本丢你一块糖。",
+            "C": "【断桥共伞】听雨琴剑义塾里幼童正学工楷抄写自己姓氏，断桥微雨再落时你撑起宽檐大伞拎一包松子糖，林楚汐解开束带静静收起碧荷油纸伞站进了你檐下。",
+            "C_patched": "【断桥共伞 · 带疤相守】清明先赴柳巷替陈裁缝修稳门框、去竹篱井敬罢三支香，后院见孩子练剑手腕发歪你停在半寸外轻问「想自己改还是我扶靶」——楚汐收伞入你檐下。"
+          },
+          "text": "无论与故人执手抑或豁达同行各自游历，诸位都稳稳走进了属于自己的下一程。"
+        },
+        {
+          "speaker": "【后来 · 溪桥茶暖】",
+          "kind": "narration",
+          "npc_id": "luo_songnian",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "【S8 传承尾声】多年后山脚溪水暴涨冲歪半截老桥栏。青发微白的中年人刚想按老毛病站起身，却见几名系青松带、背草药篓的少年后生早已三三两两挑起石块木楔自发修起新栏，旁边戴斗笠的老工头指路号子洪亮稳健——他微微一笑把剑轻轻靠回窗台，安安心心坐回粗陶热茶前：这一次，江湖不必再等任何一位大侠单独去扛了。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 敲响蜀山新钟，亲手拉开发门迎进门外百姓——展开【本周目《江湖判词》】",
+          "flags": {"journey_completed": true},
+          "stats": {"mood": 15},
+          "persona_obs": {"id": "obs_ch9_bell", "phase": "p3", "deltas": {"EI": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch9_new_bell",
+            "chapter": 9,
+            "tag": "山门新钟",
+            "summary": "春审还田、双痕留鞘、一文归茶后亲手拉开山门迎入百姓；多年后见后辈主动修桥，放心放下剑坐回暖茶。",
+            "args": {}
+          },
+          "finish_msg": "十章通关《剑心归真》！正在为你展开专属《江湖判词》……"
+        }
+      ]
+    },
+    "story_ch9_m10_dark_iron_epilogue": {
+      "chapter": "第九章 · 孤锋终幕（岔路甲）",
+      "title": "茶寮沉默 —— 补好的漏瓦与几十双惊惶眼",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_corridor.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "tinglan",
+          "hero_expr": "serious",
+          "npc_expr": "sad",
+          "npc_emote": "drop",
+          "text": "数年后北疆再无战火，天衡禁令已严格管至「未经分舵登记不得私授任何匠术武艺」。青石镇重回旧茶寮，当年你曾躲雨的那几片漏瓦早已严丝合缝；一个拎崩嘴铜壶的少年胆怯询问「修壶小刻刀能进镇吗」，掌柜只不敢作声地指了指雪白壁上那纸由你亲笔落款的朱印告示。"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "tinglan",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "你独自在窗边坐到碗里粗茶凉透凝垢。外头泥地有人滑倒摔碎半筐木炭，满屋吵嚷茶客竟无一人敢率先伸手去扶——几十双眼睛齐刷刷、惊惶地转头盯着坐在角落窗边的你。这一次，天下再没丢掉过一样东西，也没有人再敢拿你当成那个愿意同坐喝茶的少年。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "展开《孤锋镇世 · 剑冷山河》专属《江湖判词》",
+          "flags": {"journey_completed": true},
+          "persona_obs": {"id": "obs_ch9_iron_tea", "phase": "p3", "deltas": {"EI": -2, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch9_dark_iron_tea",
+            "chapter": 9,
+            "tag": "茶寮沉默",
+            "summary": "重返补好漏瓦的青石茶寮，满墙挂着你手写禁令，满堂茶客因畏惧你而不敢扶人。",
+            "args": {}
+          },
+          "finish_msg": "十章终局《孤锋镇世 · 剑冷山河》落定，请看本周目《江湖判词》。"
+        }
+      ]
+    },
+    "story_ch9_m10_dark_opera_epilogue": {
+      "chapter": "第九章 · 雪夜戏台（岔路乙）",
+      "title": "半坛烧酒未接 —— 那出戏里的坏人谁来扮？",
+      "backdrop": "res://assets/art/battle_plates/plate_market_street.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "sad",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "天衡大旗倒了，各地混混恶霸却纷纷戴起白瓷笑面喊着「替天行道」按月收取保命钱。雪夜成都烧黑半边的屋瓦上，你与莫笑生拎坛狂笑；街心野戏台里几个半大孩子糊着白纸面具扮演专劫大户放火的「笑面大侠」。"
+        },
+        {
+          "speaker": "台下众声 · 莫笑生",
+          "kind": "dialogue",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "sad",
+          "npc_expr": "neutral",
+          "npc_emote": "none",
+          "text": "台上那个孩子忽然停下木剑发问：「光有好人不行呀——那这出戏里的坏人谁来扮？」台下几十只手瞬间整齐指住街角一个抱紧旧木匣、不肯掏钱凑份子的孤寡老匠人吼着「叫他跪着扮坏人！」屋顶狂笑骤然卡死在风雪里。莫笑生递来半坛烧酒，你垂下头盯着那只手久久没有去接，屋檐底下开戏铜锣已然震天敲响。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "展开《双面火戏 · 无主江湖》专属《江湖判词》",
+          "flags": {"journey_completed": true},
+          "persona_obs": {"id": "obs_ch9_opera_stage", "phase": "p3", "deltas": {"JP": -2, "TF": 1}},
+          "chronicle_event": {
+            "id": "ev_ch9_dark_opera_stage",
+            "chapter": 9,
+            "tag": "雪夜戏台",
+            "summary": "雪夜屋檐看街心野戏台指逼不肯交钱的老匠人「扮坏人」，狂笑卡死，莫笑生递来半坛烧酒未接。",
+            "args": {}
+          },
+          "finish_msg": "十章终局《双面火戏 · 无主江湖》落定，请看本周目《江湖判词》。"
+        }
+      ]
+    }
+  }
+}

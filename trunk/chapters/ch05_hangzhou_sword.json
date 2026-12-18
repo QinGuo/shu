@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch05",
+  "title": "第五章 · 临安寻剑与孤山雨廊",
+  "scenes": {
+    "story_ch5_m5_gushan": {
+      "chapter": "第五章 · 孤山旧书铺",
+      "title": "摸凹点认令 · 【L4】蜀山急信与【C2】雨廊焙书",
+      "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_chuxi_qinglan.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "林楚汐",
+          "kind": "dialogue",
+          "npc_id": "chuxi",
+          "hero_expr": "neutral",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "origin_variants": {
+            "scribe": "孤山旧书铺雨水敲瓦，林楚汐借炭火焙着潮湿古籍，纤指摸过你递上的赤卫玄铁令凹点蓦地微震。她瞥见你随身揣的半卷残墨册轻声一笑：「抄书匠出身竟连这手古篆缺笔也认得——来，帮我逗逗这只只认线球的花猫。」",
+            "tea": "孤山旧书铺雨声绵密，林楚汐替你沏了半盏西湖龙井，纤指一触赤卫玄铁令边缘凹印神色骤沉，随后又弯起唇角：「茶坊出来的竟真懂三分水候，陪我焙干这卷残书罢。」"
+          },
+          "text": "孤山旧书铺雨帘垂地，林楚汐指腹摸过赤卫玄铁令边缘独一无二的刻痕凹点，悄然对上当年天心阁旧档。"
+        },
+        {
+          "speaker": "林楚汐",
+          "kind": "dialogue",
+          "npc_id": "chuxi",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "heart",
+          "text": "「【C2】渡湖去见那位躲了十年的老船工，我换身粗布衣亲自撑橹便是，不用你代劳露面。若真挂心，替我点一盒桂花糖糕——再挑一把铜针蜂蜡，帮我补补这柄碧荷伞骨。」"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "tinglan",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "恰逢蜀山信鸽冒雨扑至——沈听岚留在山门禁存阁又追出一页旧档来函催问进度。此刻你手边信笺两半，正要择定回听岚的措辞并赴明早听雨阁约。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 尊重楚汐亲自渡湖，并给听岚写一封热腾腾报平安的私信（「我一切安好，勿念」）",
+          "flags": {"rm_active": true, "rm_c2_a": false, "rm_l4_official": false, "heroine_chuxi_1_done": true},
+          "stats": {"affinity_chuxi": 6, "affinity_tinglan": 4, "mood": 6},
+          "persona_obs": {"id": "obs_ch5_c2l4", "phase": "p2", "deltas": {"TF": -1, "EI": 1}},
+          "chronicle_event": {
+            "id": "ev_ch5_c2_respect",
+            "chapter": 5,
+            "tag": "孤山焙书",
+            "summary": "在孤山旧书铺陪林楚汐焙书补伞、尊重她亲自渡湖见老船工，并回沈听岚私信报平安（祝红缨依时空坐镇成都未入临安）。",
+            "args": {"c2": "respect", "l4": "private"}
+          },
+          "next_action": "story_ch5_m5_fire_and_c4",
+          "finish_msg": "修完碧荷伞骨又寄出私信，孤山雨夜暂得喘息。"
+        },
+        {
+          "label": "仍按师门公文例式回函沈听岚，并坚持要替林楚汐代渡西湖",
+          "flags": {"rm_active": true, "rm_c2_a": true, "rm_l4_official": true, "heroine_chuxi_1_done": true},
+          "stats": {"understanding": 1, "affinity_tinglan": -1},
+          "persona_obs": {"id": "obs_ch5_c2l4", "phase": "p2", "deltas": {"TF": 1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch5_l4_official",
+            "chapter": 5,
+            "tag": "公文越代",
+            "summary": "仅按公文例式回复沈听岚急信，并执意替林楚汐代担渡湖之险。",
+            "args": {"c2": "proxy", "l4": "official"}
+          },
+          "next_action": "story_ch5_m5_fire_and_c4",
+          "finish_msg": "合上公文函封，林楚汐眼底悄然淡去三分温度。"
+        }
+      ]
+    },
+    "story_ch5_m5_fire_and_c4": {
+      "chapter": "第五章 · 听雨阁大火",
+      "title": "托梁暗影、死敌抛账与【C4】原账之争",
+      "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "莫笑生 · 萧止戈",
+          "kind": "dialogue",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "surprised",
+          "npc_expr": "fierce",
+          "npc_emote": "qi",
+          "fx": "sword_draw",
+          "text": "浓烟瞬间吞没听雨阁！混战间，莫笑生竟一剑斩断屋角引火油索，抛下另一半完好《天衡暗账》大笑追向潜逃的纵火真凶；而正撞破窗而出时，你回头看见那个黑衣重剑背影正孤零零死撑着将塌的焦梁护住内室账架——却在抛书前把一册标着活人门牌的《遗属名册》抽回自己袖里！"
+        },
+        {
+          "speaker": "林楚汐",
+          "kind": "dialogue",
+          "npc_id": "chuxi",
+          "hero_expr": "serious",
+          "npc_expr": "fierce",
+          "npc_emote": "drop",
+          "text": "冲出火海摊开拼齐的半页《天衡暗账》，上头竟白纸黑字连着临安城西柳巷陈裁缝与竹篱井阿婆五户现居活人门牌！「不能原页照贴！」林楚汐颤声伸手护住书角：「若就这么连住址一齐张贴闹市，暗探今晚就会提刀屠巷！」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 遮去五户活人住址栏 · 先把陈裁缝与竹篱井阿婆护进安全院（「活着才算证据」）",
+          "flags": {"rm_active": true, "rm_c4_post": false},
+          "stats": {"affinity_chuxi": 6, "mood": 6},
+          "persona_obs": {"id": "obs_ch5_c4", "phase": "p2", "deltas": {"TF": -1, "SN": 1}},
+          "chronicle_event": {
+            "id": "ev_ch5_c4_shield",
+            "chapter": 5,
+            "tag": "遮址护人",
+            "summary": "听雨阁火后力主遮去《天衡暗账》五户活人门牌，保全临安城西柳巷陈裁缝与竹篱井阿婆性命。",
+            "args": {"saved": ["陈裁缝", "竹篱井阿婆"]}
+          },
+          "finish_msg": "青丝穗重补碧荷伞骨，五户街坊平安撤入暗巷。"
+        },
+        {
+          "label": "★ 原账一字不改照贴长街 · 逼幕后管事狗急跳墙（暗影蒙尘 +25 · 理解 +2）",
+          "flags": {"rm_active": true, "rm_c4_post": true},
+          "stats": {"understanding": 2, "affinity_chuxi": -2},
+          "persona_obs": {"id": "obs_ch5_c4", "phase": "p2", "deltas": {"TF": 1, "JP": -1}},
+          "chronicle_event": {
+            "id": "ev_ch5_c4_expose",
+            "chapter": 5,
+            "tag": "贴址示众",
+            "summary": "坚持原页张贴带住址暗账逼出管事，致使竹篱井阿婆葬身火海、陈裁缝断臂；林楚汐冷冷交还碧荷旧伞退开五步。",
+            "args": {"harm": ["竹篱井阿婆", "陈裁缝"]}
+          },
+          "finish_msg": "管事当夜弃船逃窜留下大量罪证，可柳巷冲天火光里再也见不到竹篱井阿婆。"
+        }
+      ]
+    },
+    "story_ch5_m5_post_duel": {
+      "chapter": "第五章 · 听剑楼与灯前叠单",
+      "title": "十招无声掩护 · 谁见过接防官军？",
+      "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "谢清秋",
+          "kind": "dialogue",
+          "npc_id": "xie_qingqiu",
+          "hero_expr": "proud",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "fx": "sword_draw",
+          "text": "听剑楼十招收扇一瞬，远处西湖心那一星极弱渔火悄然熄灭。谢清秋把斜倚二楼作诱饵的碧荷油纸伞连同《墨竹点穴扇》递给你：「十年前我答应过那老船工——只要他还得躲，便不说是谁保下了那伞篓里的女娃。扇谱托付你了。」"
+        },
+        {
+          "speaker": "林楚汐 · 江砚秋",
+          "kind": "dialogue",
+          "npc_id": "chuxi",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "text": "回到孤山小院，你接过顾云舟急鸽送来的两张官船运单并排叠上油灯——指尖骤然定在灯罩旁！同一日出库的官铁竟同时写了「雁门军仓」与「塞北马市」；而当年查封十年前老船工粮船、亲手签押趁夜放火的仓吏——竟正是万里桥拾拐的杜承简！"
+        },
+        {
+          "speaker": "江砚秋 · 林楚汐",
+          "kind": "dialogue",
+          "npc_id": "chuxi",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "「既然文书说朝廷官军早已接防西路运粮……顾师弟跑遍官道水路，有谁真正见过这支官军？」林楚汐指节一拧，用周家半月工记旋开伞柄暗槽，取出一张父亲死前藏下的「苍玄」残页：「莫笑生盯住了杜承简，我们必须在苍玄古坛合齐全部真账！」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "记紧「谁见过接防官军」的惊心空白，携苍玄残页即刻动身会师江南古坛",
+          "flags": {"journey_hangzhou_cleared": true},
+          "stats": {"understanding": 2, "sword": 2},
+          "persona_obs": {"id": "obs_ch5_post", "phase": "p2", "deltas": {"SN": -1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch5_lamp_deduction",
+            "chapter": 5,
+            "tag": "灯前叠单",
+            "summary": "听剑楼十招掩护林楚汐渡湖取得船册副页，灯前叠单识破「无接防官军」与杜承简画皮，旋开伞柄取出苍玄残页。",
+            "args": {}
+          },
+          "finish_msg": "接得《墨竹点穴扇》并勘破官军接防伪局，直赴苍玄古坛！"
+        }
+      ]
+    }
+  }
+}

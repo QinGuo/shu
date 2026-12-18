@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch07",
+  "title": "第七章 · 天衡绝顶与绝雪问心",
+  "scenes": {
+    "story_ch7_m7_summit_debate": {
+      "chapter": "第七章 · 天衡雪阶",
+      "title": "雪阶一问、三证并立与顾云舟北关急报",
+      "backdrop": "res://assets/art/battle_plates/plate_tianheng_summit.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_villains_showdown.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "江砚秋 · 叶知闲",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "sad",
+          "npc_emote": "drop",
+          "text": "风雪封顶，沈听岚朗声念完叶知闲自陈。老掌门拾阶接过最后一页时，你站在最前排问出那句：「师父——当年拜师，我给周师傅那封信，您连一夜都不让我欠；您这封，怎么写了二十年？」叶知闲久久垂首，终当众亲念「罪在知闲」，将蜀山掌门正印正式交付沈听岚。"
+        },
+        {
+          "speaker": "林楚汐 · 祝红缨",
+          "kind": "dialogue",
+          "npc_id": "hongying",
+          "hero_expr": "serious",
+          "npc_expr": "fierce",
+          "npc_emote": "qi",
+          "text": "林楚汐举起删去住址的副本：「天心阁遗孤林楚汐，愿以真名作证！」祝红缨随即「咄」一声将早已收回掌中的赤卫玄铁令钉进石柱第一排：「第二个，写我！」"
+        },
+        {
+          "speaker": "顾云舟 · 萧止戈",
+          "kind": "dialogue",
+          "npc_id": "yunzhou",
+          "hero_expr": "surprised",
+          "npc_expr": "fierce",
+          "npc_emote": "sparkle",
+          "fx": "sword_draw",
+          "text": "归寂大阵雪刃呼啸！顾云舟领着雁门信骑嘶马冲上雪坡递上急报与密约抄件——竟揭出杜承简为何非通敌不可：边仓原簿归守将封存、顾云舟先一步赴营保簿无从动手，关外马市又惧两边对账，杜才献上那半张水闸图暗渠引敌趁乱抢焚原簿灭口！萧止戈并排看完「接防回执」与「军报日期」，如铁肩头蓦然一晃。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "看透两封公文错位与《遗属名册》危机，跃向归寂阵心择定天衡终局去向",
+          "flags": {"tianheng_report_seen": true},
+          "stats": {"understanding": 2, "affinity_yunzhou": 4},
+          "persona_obs": {"id": "obs_ch7_summit", "phase": "p3", "deltas": {"SN": -1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch7_summit_witness",
+            "chapter": 7,
+            "tag": "天衡立证",
+            "summary": "雪阶当众诘问师父二十年迟来之信，随三女共证归茶合扣并借顾云舟北关急报拆穿杜承简水门密约。",
+            "args": {}
+          },
+          "next_action": "story_ch7_m7_address_burn",
+          "finish_msg": "归茶扣入大阵，莫笑生指间正拎着写了活人住址的《遗属名册》！"
+        }
+      ]
+    },
+    "story_ch7_m7_address_burn": {
+      "chapter": "第七章 · 剑心抉择",
+      "title": "住址栏单次割焚 · 立三道正心（或蒙尘分叉）",
+      "backdrop": "res://assets/art/battle_plates/plate_tianheng_summit.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "老船工 · 莫笑生",
+          "kind": "dialogue",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "柱顶莫笑生手中勾着载满活人巷名门牌的《遗属名册》。雪阶下的老船工接过林楚汐递来的炭笔朗声道：「我自己的名字今儿我自己来念，我孙女住哪条巷子——劳您别唱了。」莫笑生盯住老人一息，将红丝收低三寸：「成。您起头。」随后一剑将名册活人住址栏整齐割下投入火盆焚毁。"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "tinglan",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "回飞剑气掠过石柱划裂莫笑生半边白瓷笑面，祝红缨抢前将大笔塞进萧止戈手里签下商栈解封令——正道需携手众派受托救援；而若此前心魔蒙尘已深（在下一幕也可选择回头或堕入双镜），亦可直走绝顶立场决断。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 正线立场【护人心意】—— 归茶暂托祝红缨稳阵，以背替老船工硬扛剑气（「今日我来开这扇门！」）",
+          "set_sword_heart_stance": "protect_folk",
+          "flags": {"rm_active": true, "jianxin_choice_shield": true, "jianxin_choice_blade": false, "jianxin_choice_balance": false, "rm_ch7_committed": true},
+          "stats": {"affinity_tinglan": 4, "affinity_hongying": 4, "mood": 8},
+          "persona_obs": {"id": "obs_ch7_stance", "phase": "p3", "deltas": {"TF": -1, "EI": 1}},
+          "chronicle_event": {
+            "id": "ev_ch7_stance_protect",
+            "chapter": 7,
+            "tag": "天衡立道",
+            "summary": "在天衡绝顶守住正道护人之心，亲自护持证人并签妥解封放粮令（不影响茶寮初心存档原值）。",
+            "args": {"stance": "protect_folk"}
+          },
+          "finish_msg": "立定【护人心意】！解封粮车整装待发，进入山脚三隅问心与【承诺场】。"
+        },
+        {
+          "label": "★ 正线立场【破伪担当】—— 归茶交予沈听岚，一剑斩断遮台帷幕（「死人替你们守了二十年体面！」）",
+          "set_sword_heart_stance": "break_hypocrisy",
+          "flags": {"rm_active": true, "jianxin_choice_shield": false, "jianxin_choice_blade": true, "jianxin_choice_balance": false, "rm_ch7_committed": true},
+          "stats": {"sword": 2, "understanding": 1, "mood": 8},
+          "persona_obs": {"id": "obs_ch7_stance", "phase": "p3", "deltas": {"TF": 1, "SN": -1}},
+          "chronicle_event": {
+            "id": "ev_ch7_stance_break",
+            "chapter": 7,
+            "tag": "天衡立道",
+            "summary": "在天衡绝顶立下「破伪担当」，斩幕当众公布自陈与真账而决不以强权压倒弱者。",
+            "args": {"stance": "break_hypocrisy"}
+          },
+          "finish_msg": "立定【破伪担当】！进入【群芳·雪夜三约】与【承诺场】。"
+        },
+        {
+          "label": "★ 正线立场【并济中道】—— 归茶托付林楚汐，横放木剑立下互不统属护送规，两派掌门终把后背交给对方",
+          "set_sword_heart_stance": "middle_way",
+          "flags": {"rm_active": true, "jianxin_choice_shield": false, "jianxin_choice_blade": false, "jianxin_choice_balance": true, "rm_ch7_committed": true},
+          "stats": {"cultivation": 2, "affinity_chuxi": 4, "mood": 8},
+          "persona_obs": {"id": "obs_ch7_stance", "phase": "p3", "deltas": {"JP": 1, "SN": 1}},
+          "chronicle_event": {
+            "id": "ev_ch7_stance_middle",
+            "chapter": 7,
+            "tag": "天衡立道",
+            "summary": "在天衡绝顶立定「并济中道」，促成诸派互信驰援雁门，而后前往【承诺场】。",
+            "args": {"stance": "middle_way"}
+          },
+          "finish_msg": "立定【并济中道】！进入绝顶分岔检验与【承诺场】。"
+        }
+      ]
+    }
+  }
+}

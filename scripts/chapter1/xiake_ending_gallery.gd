@@ -14,6 +14,7 @@ const BuildSystem := preload("res://scripts/chapter1/chapter1_build_system.gd")
 const Ch2Dir := preload("res://scripts/chapter1/chapter2_director.gd")
 const Ch3Dir := preload("res://scripts/chapter1/chapter3_assembly_director.gd")
 const RomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
+const VerdictGenCls := preload("res://scripts/chapter1/shu_verdict_generator.gd")
 
 const ENSEMBLE_SEALS: Array[Dictionary] = [
 	{"id": "three_blades", "seal": "松崖释剑", "scene_id": "story_ensemble_three_blades_night"},
@@ -318,9 +319,15 @@ const BANTER_ACTOR_X: Dictionary = {
 var _tab_banter_btn: Button
 var _tab_scroll_btn: Button
 var _tab_cg_btn: Button
+var _tab_verdict_btn: Button
 var _banter_root: Control
 var _scroll_root: Control
 var _cg_gallery_root: Control
+var _verdict_root: Control
+var _verdict_data: Dictionary = {}
+var _verdict_mbti_expanded: bool = false
+var _verdict_mbti_lbl: Label
+var _verdict_mbti_btn: Button
 var _actor_nodes: Dictionary = {}
 var _banter_scroll: _BanterBottomScroll
 var _speaker_lbl: Label
@@ -568,14 +575,27 @@ static func evaluate_endings(state: Dictionary, free_practice: bool) -> Dictiona
 func open_gallery(session_ref: RefCounted, free_practice: bool, theme_res: Theme = null, start_tab: String = "banter") -> void:
 	_session = session_ref
 	_free = free_practice
-	_tab_id = start_tab if start_tab in ["endings", "cgs"] else "banter"
+	_tab_id = start_tab if start_tab in ["endings", "cgs", "verdict"] else "banter"
 	_beat_idx = 0
+	_verdict_mbti_expanded = false
 	if theme_res != null:
 		theme = theme_res
 	var st := _current_state()
 	var fl := _flags_of(st, _free)
 	fl["ending_gallery_seen"] = true
 	_eval_data = evaluate_endings(st, _free)
+	var persona_ref: RefCounted = null
+	var chronicle_ref: RefCounted = null
+	if _session != null:
+		var pv: Variant = _session.get("persona_state")
+		if pv is RefCounted:
+			persona_ref = pv as RefCounted
+		var cv: Variant = _session.get("chronicle_ledger")
+		if cv is RefCounted:
+			chronicle_ref = cv as RefCounted
+	_verdict_data = VerdictGenCls.generate(st, persona_ref, chronicle_ref)
+	if not _free and (bool(fl.get("journey_completed", false)) or bool(fl.get("ch3_north_pass_won", false))):
+		NgPlus.record_verdict(_verdict_data)
 	_selected_ending_id = str((_eval_data.get("primary", {}) as Dictionary).get("id", "ending_depart_shu"))
 	_banter_beats = _build_banter_beats(_eval_data)
 	_build_ui()
@@ -711,42 +731,50 @@ func _build_ui() -> void:
 	var hdr_l := Label.new()
 	hdr_l.text = "蜀山 · 下山前夜与江湖结局画卷（已解锁 %d / %d 结局）" % [int(_eval_data.get("unlocked_count", 1)), ENDING_DEFS.size()]
 	hdr_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hdr_l.add_theme_font_size_override("font_size", 18)
+	hdr_l.clip_text = true
+	hdr_l.add_theme_font_size_override("font_size", 16)
 	hdr_l.add_theme_color_override("font_color", GOLD_BRIGHT)
 	top_bar.add_child(hdr_l)
 
 	_tab_banter_btn = Button.new()
 	_tab_banter_btn.name = "EndingTabBanterBtn"
 	_tab_banter_btn.text = "同门围炉茶话"
-	_tab_banter_btn.custom_minimum_size = Vector2(148, 36)
+	_tab_banter_btn.custom_minimum_size = Vector2(132, 36)
 	_tab_banter_btn.pressed.connect(func() -> void: _switch_tab("banter"))
 	top_bar.add_child(_tab_banter_btn)
 
 	_tab_scroll_btn = Button.new()
 	_tab_scroll_btn.name = "EndingTabScrollBtn"
 	_tab_scroll_btn.text = "八大江湖结局画卷"
-	_tab_scroll_btn.custom_minimum_size = Vector2(168, 36)
+	_tab_scroll_btn.custom_minimum_size = Vector2(146, 36)
 	_tab_scroll_btn.pressed.connect(func() -> void: _switch_tab("endings"))
 	top_bar.add_child(_tab_scroll_btn)
 
 	_tab_cg_btn = Button.new()
 	_tab_cg_btn.name = "EndingTabCgGalleryBtn"
 	_tab_cg_btn.text = "江湖名画卷"
-	_tab_cg_btn.custom_minimum_size = Vector2(138, 36)
+	_tab_cg_btn.custom_minimum_size = Vector2(118, 36)
 	_tab_cg_btn.pressed.connect(func() -> void: _switch_tab("cgs"))
 	top_bar.add_child(_tab_cg_btn)
+
+	_tab_verdict_btn = Button.new()
+	_tab_verdict_btn.name = "EndingTabVerdictBtn"
+	_tab_verdict_btn.text = "江湖判词"
+	_tab_verdict_btn.custom_minimum_size = Vector2(120, 36)
+	_tab_verdict_btn.pressed.connect(func() -> void: _switch_tab("verdict"))
+	top_bar.add_child(_tab_verdict_btn)
 
 	var camp_btn := Button.new()
 	camp_btn.name = "PreviewPromiseCampBtn"
 	camp_btn.text = "第七章承诺场"
-	camp_btn.custom_minimum_size = Vector2(138, 36)
+	camp_btn.custom_minimum_size = Vector2(124, 36)
 	camp_btn.pressed.connect(func() -> void: promise_camp_preview_requested.emit())
 	top_bar.add_child(camp_btn)
 
 	var close_btn := Button.new()
 	close_btn.name = "CloseEndingGalleryButton"
 	close_btn.text = "收起画卷 [Esc]"
-	close_btn.custom_minimum_size = Vector2(144, 36)
+	close_btn.custom_minimum_size = Vector2(126, 36)
 	close_btn.add_theme_stylebox_override("normal", _pill_style(CRIMSON, GOLD_BRIGHT))
 	close_btn.add_theme_stylebox_override("hover", _pill_style(CRIMSON.lightened(0.1), GOLD_BRIGHT))
 	close_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -1098,6 +1126,7 @@ func _build_ui() -> void:
 		_card_buttons[eid] = cb
 
 	_build_cg_gallery_tab(stage)
+	_build_verdict_tab(stage)
 	_switch_tab(_tab_id)
 	_apply_banter_beat(0, false)
 	_refresh_endings_panel()
@@ -1316,14 +1345,150 @@ func _close_cg_lightbox() -> void:
 		_cg_lightbox.visible = false
 
 
+func _build_verdict_tab(stage: Control) -> void:
+	_verdict_root = Control.new()
+	_verdict_root.name = "EndingVerdictTabRoot"
+	_verdict_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_verdict_root.offset_top = 74
+	stage.add_child(_verdict_root)
+
+	if _verdict_data.is_empty():
+		_verdict_data = VerdictGenCls.generate(_current_state(), null, null)
+	var is_cold := str(_verdict_data.get("theme_tone", "warm_gold")) == "cold_ink"
+	var bg_col := Color(0.14, 0.16, 0.19, 0.97) if is_cold else Color(0.96, 0.93, 0.85, 0.97)
+	var brd_col := Color("#8899aa") if is_cold else Color("#9e7936")
+	var title_col := Color("#dfe8f2") if is_cold else CRIMSON
+	var body_col := Color("#cfd8e2") if is_cold else INK
+	var sub_col := Color("#9fb0c2") if is_cold else MUTED
+
+	var outer := PanelContainer.new()
+	outer.name = "VerdictScrollFrame"
+	outer.anchor_left = 0.05
+	outer.anchor_right = 0.95
+	outer.anchor_top = 0.02
+	outer.anchor_bottom = 0.96
+	outer.add_theme_stylebox_override("panel", _pill_style(bg_col, brd_col))
+	_verdict_root.add_child(outer)
+
+	var sc := ScrollContainer.new()
+	sc.name = "VerdictScrollContainer"
+	sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	outer.add_child(sc)
+
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_theme_constant_override("separation", 10)
+	sc.add_child(vb)
+
+	var fin_d: Dictionary = _verdict_data.get("final_ending", {}) as Dictionary
+	var per_d: Dictionary = _verdict_data.get("persona", {}) as Dictionary
+	var orig_d: Dictionary = _verdict_data.get("origin", {}) as Dictionary
+	var sw_d: Dictionary = _verdict_data.get("sword_heart", {}) as Dictionary
+	var rom_d: Dictionary = _verdict_data.get("romance", {}) as Dictionary
+	var harm_d: Dictionary = _verdict_data.get("harms_caused", {}) as Dictionary
+	var saved_arr: Array = _verdict_data.get("saved_people", []) as Array
+	var dec_arr: Array = _verdict_data.get("key_decisions", []) as Array
+	var hl_arr: Array = _verdict_data.get("highlights", []) as Array
+
+	var top_title := Label.new()
+	top_title.name = "VerdictTopTitle"
+	top_title.text = "【江湖判词】%s · %s" % [str(fin_d.get("title", "《剑心归真》")), str(per_d.get("title", "初入江湖客"))]
+	top_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	top_title.add_theme_font_size_override("font_size", 20)
+	top_title.add_theme_color_override("font_color", title_col)
+	vb.add_child(top_title)
+
+	var poem_lbl := Label.new()
+	poem_lbl.name = "VerdictPoemLbl"
+	poem_lbl.text = str(_verdict_data.get("verdict_poem", ""))
+	poem_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	poem_lbl.add_theme_font_size_override("font_size", 15)
+	poem_lbl.add_theme_color_override("font_color", body_col)
+	vb.add_child(poem_lbl)
+
+	var saved_txt := "、".join(saved_arr) if not saved_arr.is_empty() else "本局行迹尚短，尚未载入具名所救百姓。"
+	var rows := [
+		["一 · 凡人出身", str(orig_d.get("text", ""))],
+		["二 · 武学经历", str(_verdict_data.get("martial_journey", ""))],
+		["三 · 剑心立场", str(sw_d.get("text", ""))],
+		["四 · 江湖人格与三期轨迹", "称号：【%s】\n%s" % [str(per_d.get("title", "")), str(per_d.get("phase_arc", ""))]],
+		["五 · 重要决定（真实账本）", "\n".join(dec_arr)],
+		["六 · 同伴关系与去向", str(_verdict_data.get("companions", ""))],
+		["七 · 情缘归宿", str(rom_d.get("text", ""))],
+		["八 · 所救之人", saved_txt],
+		["九 · 曾经造成的伤害", str(harm_d.get("summary", ""))],
+		["十 · 最大遗憾", str(_verdict_data.get("deepest_regret", ""))],
+		["十一 · 人生高光", "\n".join(hl_arr)],
+		["十二 · 最终结局", "%s（%s）\n%s" % [str(fin_d.get("title", "")), str(fin_d.get("badge", "")), str(fin_d.get("others", ""))]],
+	]
+	for pair: Array in rows:
+		var card := PanelContainer.new()
+		var c_bg := Color(0.20, 0.23, 0.27, 0.92) if is_cold else Color(0.99, 0.97, 0.92, 0.92)
+		var c_st := _pill_style(c_bg, brd_col)
+		c_st.set_border_width_all(1)
+		card.add_theme_stylebox_override("panel", c_st)
+		vb.add_child(card)
+		var cb := VBoxContainer.new()
+		cb.add_theme_constant_override("separation", 4)
+		card.add_child(cb)
+		var hl := Label.new()
+		hl.text = str(pair[0])
+		hl.add_theme_font_size_override("font_size", 14)
+		hl.add_theme_color_override("font_color", title_col)
+		cb.add_child(hl)
+		var bl := Label.new()
+		bl.text = str(pair[1])
+		bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bl.add_theme_font_size_override("font_size", 13)
+		bl.add_theme_color_override("font_color", body_col)
+		cb.add_child(bl)
+
+	var mbti_box := HBoxContainer.new()
+	vb.add_child(mbti_box)
+	_verdict_mbti_btn = Button.new()
+	_verdict_mbti_btn.name = "VerdictMbtiToggleBtn"
+	_verdict_mbti_btn.text = "展开江湖心性注脚（可选） ▼"
+	_verdict_mbti_btn.custom_minimum_size = Vector2(260, 34)
+	_verdict_mbti_btn.add_theme_stylebox_override("normal", _pill_style(Color("#2a4a3d") if not is_cold else Color("#2f3b48"), brd_col))
+	_verdict_mbti_btn.add_theme_color_override("font_color", Color("#fff8e4"))
+	_verdict_mbti_btn.pressed.connect(func() -> void:
+		_verdict_mbti_expanded = not _verdict_mbti_expanded
+		if is_instance_valid(_verdict_mbti_lbl):
+			_verdict_mbti_lbl.visible = _verdict_mbti_expanded
+		if is_instance_valid(_verdict_mbti_btn):
+			_verdict_mbti_btn.text = "收起江湖心性注脚 ▲" if _verdict_mbti_expanded else "展开江湖心性注脚（可选） ▼"
+	)
+	mbti_box.add_child(_verdict_mbti_btn)
+
+	_verdict_mbti_lbl = Label.new()
+	_verdict_mbti_lbl.name = "VerdictMbtiFootnoteLbl"
+	_verdict_mbti_lbl.text = str(per_d.get("mbti_note", ""))
+	_verdict_mbti_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_verdict_mbti_lbl.visible = false
+	_verdict_mbti_lbl.add_theme_font_size_override("font_size", 13)
+	_verdict_mbti_lbl.add_theme_color_override("font_color", sub_col)
+	vb.add_child(_verdict_mbti_lbl)
+
+	var insc_lbl := Label.new()
+	insc_lbl.name = "VerdictClosingInscriptionLbl"
+	insc_lbl.text = str(_verdict_data.get("closing_inscription", "这是江砚秋的一生。\n也是你吗？"))
+	insc_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	insc_lbl.add_theme_font_size_override("font_size", 18)
+	insc_lbl.add_theme_color_override("font_color", title_col)
+	vb.add_child(insc_lbl)
+
+
 func _switch_tab(tid: String) -> void:
-	_tab_id = tid if tid in ["endings", "cgs"] else "banter"
+	_tab_id = tid if tid in ["endings", "cgs", "verdict"] else "banter"
 	if is_instance_valid(_banter_root):
 		_banter_root.visible = (_tab_id == "banter")
 	if is_instance_valid(_scroll_root):
 		_scroll_root.visible = (_tab_id == "endings")
 	if is_instance_valid(_cg_gallery_root):
 		_cg_gallery_root.visible = (_tab_id == "cgs")
+	if is_instance_valid(_verdict_root):
+		_verdict_root.visible = (_tab_id == "verdict")
 	if is_instance_valid(_tab_banter_btn):
 		var on := (_tab_id == "banter")
 		_tab_banter_btn.add_theme_stylebox_override("normal", _pill_style(JADE if on else Color("#302820"), GOLD_BRIGHT if on else GOLD))
@@ -1336,6 +1501,10 @@ func _switch_tab(tid: String) -> void:
 		var on3 := (_tab_id == "cgs")
 		_tab_cg_btn.add_theme_stylebox_override("normal", _pill_style(JADE if on3 else Color("#302820"), GOLD_BRIGHT if on3 else GOLD))
 		_tab_cg_btn.add_theme_color_override("font_color", Color("#fff8e4"))
+	if is_instance_valid(_tab_verdict_btn):
+		var on4 := (_tab_id == "verdict")
+		_tab_verdict_btn.add_theme_stylebox_override("normal", _pill_style(JADE if on4 else Color("#302820"), GOLD_BRIGHT if on4 else GOLD))
+		_tab_verdict_btn.add_theme_color_override("font_color", Color("#fff8e4"))
 	WuxiaUiSfx.play(self, "page_turn", -7.0)
 
 
@@ -1434,6 +1603,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_switch_tab("endings")
 			elif _tab_id == "endings":
 				_switch_tab("cgs")
+			elif _tab_id == "cgs":
+				_switch_tab("verdict")
 			else:
 				_switch_tab("banter")
 			accept_event()

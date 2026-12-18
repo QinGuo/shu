@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch03",
+  "title": "第三章 · 问天剑坛与一百二十文",
+  "scenes": {
+    "story_ch3_m3_flashback": {
+      "chapter": "第三章 · 问天剑坛",
+      "title": "归茶火光闪回 · 云舟追账与小棠赠药",
+      "backdrop": "res://assets/art/battle_plates/plate_wentian_terrace.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_ending_sword_peak.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "mentor",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "fx": "sword_draw",
+          "text": "问天石坛剑罡骤裂，你拎着缺尖旧剑「归茶」飞身拦下一记暴走寒锋救下同门——剑锋嵌进石门暗槽那一刻，脑海猛地闪回半截火光与门板上三记沉闷撞击，却看不清持剑人面容，耳畔只剩一声沙哑的「锁死了！」。"
+        },
+        {
+          "speaker": "顾云舟",
+          "kind": "dialogue",
+          "npc_id": "yunzhou",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "下坛未及喘气，顾云舟便抱着一摞刚比对完印纹的舆图跑来：「师弟，我在官仓旧册和铁匠铺废铁里查明白了——山门破锁用的平口铁楔，全是朝廷监运司下辖官铁坊秘密转出的成批货，落款押印直指成都水路！」"
+        },
+        {
+          "speaker": "唐小棠",
+          "kind": "dialogue",
+          "npc_id": "xiaotang",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "heart",
+          "text": "顾云舟还在舆图背面特意圈出几家花钱最省的川道老店，唐小棠已经蹲在石阶旁把三瓶防瘴散、止血丹全塞进你的包袱：「山下不像山门有药庐兜底，受伤先撒白瓶、赶夜路先含青丸——可别像上次茶寮一样拿蛮力死扛！」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "谢过小棠药囊与云舟路线图，回廊收拾行囊准备见师父辞行",
+          "flags": {"wentian_clue_found": true},
+          "stats": {"affinity_xiaotang": 4, "affinity_yunzhou": 4, "understanding": 1},
+          "persona_obs": {"id": "obs_ch3_wentian", "phase": "p1", "deltas": {"EI": 1, "SN": 1}},
+          "chronicle_event": {
+            "id": "ev_ch3_wentian_clue",
+            "chapter": 3,
+            "tag": "问天出山",
+            "summary": "问天剑坛救同门触发门缝火光闪回，借顾云舟舆图线索锁定官铁坊流向。",
+            "args": {"clue": "official_ironworks"}
+          },
+          "next_action": "story_ch3_l3_departure_tea",
+          "finish_msg": "行囊药散齐备，准备连夜辞行出山。"
+        }
+      ]
+    },
+    "story_ch3_l3_departure_tea": {
+      "chapter": "第三章 · 百廿文出蜀",
+      "title": "温姜茶、禁存阁钥匙与镇口加蛋面",
+      "backdrop": "res://assets/art/ending_cgs/cg_ending_jianghu_road.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_ending_jianghu_road.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "neutral",
+          "npc_expr": "neutral",
+          "npc_emote": "sparkle",
+          "text": "出山前夜微冷，沈听岚在听雨廊替你温了一壶浓姜茶，把师父给的路引与一百二十文路费仔细点过一遍。她抬起眼平静道：「山门里的禁存阁档案不能无人查，我自请向师父借钥匙留山核账——成都万里桥水深，你凡事先看证人，再亮剑。」"
+        },
+        {
+          "speaker": "叶知闲",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "neutral",
+          "npc_expr": "happy",
+          "npc_emote": "none",
+          "text": "叶知闲把那口略显沉手的「归茶」系回你背上：「剑名叫『归茶』，意思是不管走到多远的关口，都得记得回来喝那口热茶。周师傅山脚茶棚新近封门修整，若顺道替他问一声安好，莫让人家以为上了山便忘了旧路。」"
+        },
+        {
+          "speaker": "镇口茶棚老板 · 缺耳身影",
+          "kind": "dialogue",
+          "npc_id": "luo_songnian",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "text": "下到出蜀官道镇口茶棚，你啃着刚起锅的加蛋阳春面，忽见路边货车底有个左耳缺角的瘦小伙计飞快朝马蹄柱踢了一把木刻刀后又缩回人群——那把刻刀的木柄纹路，分明和第零章茶寮周师傅匣子里少掉的一模一样。来不及追问，官道驿鼓已鸣。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "牢记茶棚木刻刀线索与一百二十文叮嘱，踏上东去成都官道（钱文 +120）",
+          "flags": {"journey_departed_shushan": true},
+          "stats": {"silver": 120, "affinity_tinglan": 4, "mood": 10},
+          "persona_obs": {"id": "obs_ch3_depart", "phase": "p1", "deltas": {"JP": 1, "SN": 1}},
+          "chronicle_event": {
+            "id": "ev_ch3_depart_shushan",
+            "chapter": 3,
+            "tag": "青衫出蜀",
+            "summary": "领师门路引与一百二十文盘缠出山，留沈听岚守山查禁存阁；镇口初见缺耳旧影暗埋伏笔。",
+            "args": {"silver": 120}
+          },
+          "finish_msg": "青衫出蜀！沈听岚留山查禁存阁，你携一百二十文路费直赴成都锦官城！"
+        }
+      ]
+    }
+  }
+}

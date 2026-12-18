@@ -4186,7 +4186,8 @@ func _on_ch3_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 	_raise_active_overlays()
 	_sync_music_suite()
 	if won and stop_id == "ch3_north_pass_finale":
-		_open_story_theatre("story_ch3_north_pass_post", func() -> void: _open_ending_gallery(is_free, "banter"))
+		var ch0_done := _session != null and (_session.state.get("flags", {}) is Dictionary) and bool((_session.state["flags"] as Dictionary).get("ch0_completed", false))
+		_open_story_theatre("story_ch3_north_pass_post", func() -> void: _open_ending_gallery(is_free, "verdict" if ch0_done else "banter"))
 
 
 func _on_battle_rematch_requested(open_build: bool) -> void:
@@ -4609,12 +4610,12 @@ func _on_story_theatre_completed(scene_id: String, choice_idx: int, on_done_cb: 
 	_sync_city_journey_banner()
 	_sync_hangzhou_quest_ui()
 	_sync_chengdu_quest_ui()
-	if on_done_cb.is_valid():
-		on_done_cb.call()
-	elif next_action == "ch0_teahouse_skirmish":
+	if next_action == "ch0_teahouse_skirmish":
 		_launch_ch0_teahouse_skirmish()
 	elif next_action.begins_with("story_"):
-		_open_story_theatre(next_action)
+		_open_story_theatre(next_action, on_done_cb)
+	elif on_done_cb.is_valid():
+		on_done_cb.call()
 
 
 func _launch_ch0_teahouse_skirmish() -> void:
