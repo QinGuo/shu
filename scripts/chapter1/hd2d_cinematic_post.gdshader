@@ -23,7 +23,7 @@ void fragment() {
 	vec2 px = TEXTURE_PIXEL_SIZE;
 	vec4 base = texture(TEXTURE, UV);
 	if (transparent_plate_clarity > 0.01 && base.a > 0.006 && base.a < 0.985) {
-		vec3 unpremul = clamp(base.rgb / max(0.035, base.a), vec3(0.0), vec3(1.15));
+		vec3 unpremul = clamp(base.rgb / max(0.008, base.a), vec3(0.0), vec3(1.15));
 		base.rgb = mix(base.rgb, unpremul, transparent_plate_clarity);
 	}
 

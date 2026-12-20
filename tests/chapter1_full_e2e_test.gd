@@ -7549,8 +7549,8 @@ func _test_century_park_hub_e2e(packed_scene: PackedScene) -> void:
 	const MotionLib := preload("res://scripts/chapter1/wuxia_character_motion.gd")
 
 	var bg_tex := ResourceLoader.load("res://assets/art/xiake_ui/century_park_bg.webp") as Texture2D
-	_check(bg_tex != null and bg_tex.get_width() == 1600 and bg_tex.get_height() == 640,
-		"century_park_bg.webp loads cleanly at 1600x640")
+	_check(bg_tex != null and bg_tex.get_width() == 3200 and bg_tex.get_height() == 1280,
+		"century_park_bg.webp loads cleanly at 3200x1280")
 	var u6_tex := ResourceLoader.load("res://assets/art/chapter1_cast/park_unified_cast_6.webp") as Texture2D
 	_check(u6_tex != null and u6_tex.get_width() == 1536 and u6_tex.get_height() == 320,
 		"park_unified_cast_6.webp loads cleanly at 1536x320")
@@ -7568,8 +7568,8 @@ func _test_century_park_hub_e2e(packed_scene: PackedScene) -> void:
 	_check(beast_tex != null and beast_tex.get_width() == 1024 and beast_tex.get_height() == 512,
 		"hd2d_poses_park_beasts.webp loads cleanly at 1024x512")
 	var msq_plate := ResourceLoader.load("res://assets/art/battle_plates/plate_century_music_square.webp") as Texture2D
-	_check(msq_plate != null and msq_plate.get_width() == 1280 and msq_plate.get_height() == 720,
-		"plate_century_music_square.webp loads cleanly at 1280x720")
+	_check(msq_plate != null and msq_plate.get_width() == 2560 and msq_plate.get_height() == 1440,
+		"plate_century_music_square.webp loads cleanly at 2560x1440")
 	var jprof := MotionLib.get_profile("jiang")
 	_check(jprof.has("idle") and jprof.has("locomotion") and jprof.has("combat") and jprof.has("moves"),
 		"WuxiaCharacterMotion provides full idle/locomotion/combat profile for Jiang Yanqiu")
@@ -7994,8 +7994,8 @@ func _test_song_dynasty_grand_map_e2e() -> void:
 	if map_ov != null:
 		var map_tex_rect := map_ov.get("_map_tex_rect") as TextureRect
 		var map_tex := map_tex_rect.texture if map_tex_rect != null else null
-		_check(map_tex != null and int(round(map_tex.get_size().x)) == 1600,
-			"Song Grand Map overlay loads 1600px wide hand-painted x realistic base map texture")
+		_check(map_tex != null and int(round(map_tex.get_size().x)) == 2560,
+			"Song Grand Map overlay loads 2560px wide hand-painted x realistic base map texture")
 
 		var expected_pins := ["shushan", "chengdu", "qingcheng", "three_gorges", "kaifeng", "dongting", "cangxuan_altar", "hangzhou"]
 		var all_pins_ok := true

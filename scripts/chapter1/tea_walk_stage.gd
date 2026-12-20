@@ -447,6 +447,7 @@ func _build_cup_widget(node_name: String, cup_idx: int) -> Control:
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	var sh := _EllipseShadow.new()
+	sh.sun_alpha = 0.0
 	sh.size = Vector2(60.0, 16.0)
 	sh.position = Vector2(8.0, 52.0)
 	holder.add_child(sh)
@@ -1047,6 +1048,42 @@ func _compute_tea_environment_lighting(pos: Vector2) -> Dictionary:
 	}
 
 
+func _compute_tea_shadow_params(env: Dictionary) -> Dictionary:
+	var s_off: Vector2 = env.get("sun_offset", Vector2(15.0, -5.0)) as Vector2
+	var cast_v := Vector2(s_off.x * 4.4, clampf(s_off.y * 8.2, -62.0, -40.0))
+	var mul_rgb := Color(0.54, 0.54, 0.60) if _scene_id == "tea.old_courtyard" else Color(0.50, 0.58, 0.70)
+	return {
+		"cast_vec": cast_v,
+		"cast_op": 0.80,
+		"cont_op": 0.80,
+		"softness": 0.96,
+		"mul_rgb": mul_rgb,
+		"canopy_occ": clampf((1.0 - float(env.get("canopy_shade", 1.0))) * 3.0, 0.0, 0.60),
+		"wind": float(env.get("wind_strength", 0.35)),
+	}
+
+
+func _sync_tea_silhouette(sh: Control, spr: TextureRect, env: Dictionary, foot_off_y: float, flip: bool, w_time: float) -> void:
+	if not is_instance_valid(sh) or not is_instance_valid(spr) or not sh.has_method("sync_silhouette"):
+		return
+	var sp := _compute_tea_shadow_params(env)
+	sh.call("sync_silhouette",
+		spr.texture,
+		spr.size,
+		flip,
+		foot_off_y,
+		0.0,
+		sp["cast_vec"] as Vector2,
+		float(sp["cast_op"]),
+		float(sp["cont_op"]),
+		sp["mul_rgb"] as Color,
+		float(sp["softness"]),
+		float(sp["canopy_occ"]),
+		w_time,
+		float(sp["wind"])
+	)
+
+
 func _sync_jiang_motion_visual() -> void:
 	if not is_instance_valid(_jiang_sprite) or _motion == null:
 		return
@@ -1160,6 +1197,7 @@ func _sync_actor_transforms() -> void:
 		_jiang_reflection.position = Vector2(-j_w * 0.5, -4.0)
 		_jiang_reflection.pivot_offset = Vector2(j_w * 0.5, 0.0)
 		_jiang_reflection.flip_h = flip_it
+	_sync_tea_silhouette(_jiang_shadow, _jiang_sprite, _compute_tea_environment_lighting(_actor_pos), foot_off - 4.0, flip_it, _ambient_time)
 
 	if _scene_id == "tea.sword_terrace":
 		var ye_pos: Vector2 = cfg["ye_pos"] as Vector2
@@ -1171,6 +1209,8 @@ func _sync_actor_transforms() -> void:
 		_ye_sprite.z_index = int(round(ye_pos.y))
 		_ye_shadow.position = ye_pos + Vector2(-38.0, -11.0)
 		_ye_shadow.z_index = int(round(ye_pos.y)) - 1
+		if _ye_sprite.visible:
+			_sync_tea_silhouette(_ye_shadow, _ye_sprite, _compute_tea_environment_lighting(ye_pos), -2.0, true, _ambient_time + 1.1)
 
 		var c1_map: Dictionary = OBJECT_WORLD_MAP["tea.cup_first"]
 		var c2_map: Dictionary = OBJECT_WORLD_MAP["tea.cup_second"]
@@ -1570,27 +1610,8 @@ func _make_pill_button(text_val: String, ctrl_name: String, cb: Callable) -> But
 	return btn
 
 
-class _EllipseShadow extends Control:
-	var sun_offset: Vector2 = Vector2(15.0, -5.0)
-	var sun_rot: float = -0.18
-	var sun_alpha: float = 0.0
-	var contact_alpha: float = 0.30
-
-	func set_sun_cast(off: Vector2, rot_rad: float, s_alpha: float, c_alpha: float) -> void:
-		if off.distance_squared_to(sun_offset) > 0.04 or absf(rot_rad - sun_rot) > 0.004 or absf(s_alpha - sun_alpha) > 0.004 or absf(c_alpha - contact_alpha) > 0.004:
-			sun_offset = off
-			sun_rot = rot_rad
-			sun_alpha = s_alpha
-			contact_alpha = c_alpha
-			queue_redraw()
-
-	func _draw() -> void:
-		var ry := size.y / maxf(1.0, size.x)
-		if sun_alpha > 0.005:
-			draw_set_transform(size * 0.5 + sun_offset, sun_rot, Vector2(1.12, ry * 0.85))
-			draw_circle(Vector2.ZERO, size.x * 0.44, Color(0.05, 0.08, 0.07, sun_alpha))
-		draw_set_transform(size * 0.5, 0.0, Vector2(1.0, ry))
-		draw_circle(Vector2.ZERO, size.x * 0.5, Color(0.05, 0.06, 0.05, contact_alpha))
+class _EllipseShadow extends "res://scripts/chapter1/roam_silhouette_shadow.gd":
+	pass
 
 
 class _TeaCupFillDraw extends Control:

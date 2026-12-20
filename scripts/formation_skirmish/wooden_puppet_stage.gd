@@ -185,7 +185,7 @@ func _play_bump(index: int, torso: Node3D, arm: Node3D) -> void:
 func _basic_attack_origin(hit: Dictionary) -> Vector2:
 	var tip := _puppet_tips.get(hit.index) as Node3D
 	if tip != null:
-		return _camera.unproject_position(tip.global_position)
+		return _unproject_to_stage(tip.global_position)
 	return super._basic_attack_origin(hit)
 
 

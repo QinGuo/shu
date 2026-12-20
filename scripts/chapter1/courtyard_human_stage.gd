@@ -123,7 +123,7 @@ const OPERA_RED_INK := Color("#d83b2d")
 const OPERA_DARK_INK := Color("#42202d")
 const HEAVY_IRON_GOLD := Color("#c99c4a")
 const HEAVY_IRON_DARK := Color("#36302a")
-const COMBAT_STANDEE_HEIGHT_SCALE := 0.84
+const COMBAT_STANDEE_HEIGHT_SCALE := 0.94
 
 const SHOWCASE_PLAYLIST: Array[String] = [
 	"swift_swallow_sweep",
@@ -210,6 +210,15 @@ var _painted_plate_path: String = ""
 var _painted_plate_base_size: float = 6.20
 var _painted_plate_orbited_fallback: bool = false
 var _barricade_prop_style: String = "pine_palisade"
+static var _barricade_shadow_shader: Shader
+var _barricade_shadow_inst: MeshInstance3D = null
+var _barricade_shadow_mat: ShaderMaterial = null
+var _cur_shadow_dir := Vector2(0.66, 0.42)
+var _cur_shadow_len := 0.86
+var _cur_shadow_opacity := 0.68
+var _cur_shadow_softness := 1.0
+var _cur_shadow_mul_tint := Color(0.38, 0.45, 0.56)
+var _cur_plate_mood_tint := Vector3.ONE
 
 var _showcase_tween: Tween
 var _camera_zoom_tween: Tween
@@ -407,6 +416,7 @@ func _set_painted_plate_orbited_fallback(orbited: bool) -> void:
 				else:
 					env.background_mode = Environment.BG_COLOR
 					env.background_color = Color(0.0, 0.0, 0.0, 0.0)
+	_sync_shadow_plate_context_all()
 
 
 func _clamp_painted_plate_target(target_pt: Vector3, cam_size_val: float) -> Vector3:
@@ -506,6 +516,8 @@ func install_painted_stage_plate(plate_path: String, cam_cfg: Dictionary = {}) -
 		move_child(_painted_plate_fg_rect, 1)
 	set_default_courtyard_meshes_visible(false)
 	_ensure_painted_sky_transparent()
+	if _post_mat != null:
+		_post_mat.set_shader_parameter("transparent_plate_clarity", 1.0)
 	if not cam_cfg.is_empty():
 		_default_cam_target = cam_cfg.get("target", _default_cam_target) as Vector3
 		_default_cam_yaw = float(cam_cfg.get("yaw", _default_cam_yaw))
@@ -515,12 +527,16 @@ func install_painted_stage_plate(plate_path: String, cam_cfg: Dictionary = {}) -
 		_cam_rig_initialized = true
 		reset_camera_view(true)
 	_sync_painted_plate_transform()
+	_ensure_current_barricade_shadow()
+	_sync_shadow_plate_context_all()
 
 
 func clear_painted_stage_plate() -> void:
 	_painted_plate_mode = false
 	_painted_plate_path = ""
 	_painted_plate_orbited_fallback = false
+	if _post_mat != null:
+		_post_mat.set_shader_parameter("transparent_plate_clarity", 0.0)
 	if is_instance_valid(_painted_plate_rect):
 		_painted_plate_rect.visible = false
 	if is_instance_valid(_painted_plate_fg_rect):
@@ -532,6 +548,7 @@ func clear_painted_stage_plate() -> void:
 		for ch in _world.get_children():
 			if ch is WorldEnvironment and (ch as WorldEnvironment).environment != null:
 				(ch as WorldEnvironment).environment.background_mode = Environment.BG_SKY
+	_sync_shadow_plate_context_all()
 
 
 func _sync_painted_plate_transform() -> void:
@@ -544,7 +561,7 @@ func _sync_painted_plate_transform() -> void:
 	var stage_sz := size
 	if stage_sz.x < 1.0 or stage_sz.y < 1.0:
 		return
-	var target_vp_sz := Vector2i(maxi(2, roundi(stage_sz.x)), maxi(2, roundi(stage_sz.y)))
+	var target_vp_sz := _desired_viewport_size()
 	if _viewport != null and _viewport.size != target_vp_sz:
 		_viewport.size = target_vp_sz
 	var vp_sz := Vector2(_viewport.size) if _viewport != null else stage_sz
@@ -562,11 +579,269 @@ func _sync_painted_plate_transform() -> void:
 	_painted_plate_rect.scale = Vector2(zoom_sc, zoom_sc)
 	_painted_plate_rect.position = pos
 	if is_instance_valid(_painted_plate_fg_rect):
+		var punch_px := Vector2.ZERO
+		if _cam_punch_offset.length_squared() > 0.000001:
+			var p0 := _unproject_to_stage(_default_cam_target)
+			var p1 := _unproject_to_stage(_default_cam_target + _cam_punch_offset)
+			punch_px = (p1 - p0) * 0.14
+		var punch_pad := (punch_px.length() / maxf(stage_sz.x, 1.0)) * 2.2
+		var fg_zoom := maxf(1.0 + (zoom_sc - 1.0) * 1.12, 1.0 + punch_pad)
+		var fg_half_extra := stage_sz * 0.5 * (fg_zoom - 1.0)
+		var fg_pos := pos * 1.12 + punch_px
+		fg_pos.x = clampf(fg_pos.x, -fg_half_extra.x, fg_half_extra.x)
+		fg_pos.y = clampf(fg_pos.y, -fg_half_extra.y, fg_half_extra.y)
 		_painted_plate_fg_rect.size = stage_sz
 		_painted_plate_fg_rect.pivot_offset = stage_sz * 0.5
-		_painted_plate_fg_rect.scale = Vector2(zoom_sc, zoom_sc)
-		_painted_plate_fg_rect.position = pos
+		_painted_plate_fg_rect.scale = Vector2(fg_zoom, fg_zoom)
+		_painted_plate_fg_rect.position = fg_pos
 		_sync_foreground_occluder_actors()
+	_sync_shadow_plate_context_all()
+
+
+func _compute_painted_plate_uv_rect() -> Vector4:
+	if not _painted_plate_mode or not is_instance_valid(_painted_plate_rect) or _painted_plate_rect.texture == null:
+		return Vector4(0.0, 0.0, 1.0, 1.0)
+	var stage_sz := size
+	if stage_sz.x < 1.0 or stage_sz.y < 1.0:
+		return Vector4(0.0, 0.0, 1.0, 1.0)
+	var tex_sz := _painted_plate_rect.texture.get_size()
+	var uv0 := ForegroundOcc.control_pt_to_covered_uv(
+		Vector2.ZERO,
+		_painted_plate_rect.position,
+		_painted_plate_rect.size,
+		_painted_plate_rect.pivot_offset,
+		_painted_plate_rect.scale,
+		tex_sz,
+		_painted_plate_rect.stretch_mode
+	)
+	var uv1 := ForegroundOcc.control_pt_to_covered_uv(
+		stage_sz,
+		_painted_plate_rect.position,
+		_painted_plate_rect.size,
+		_painted_plate_rect.pivot_offset,
+		_painted_plate_rect.scale,
+		tex_sz,
+		_painted_plate_rect.stretch_mode
+	)
+	return Vector4(uv0.x, uv0.y, uv1.x - uv0.x, uv1.y - uv0.y)
+
+
+func _camera_upright_basis() -> Basis:
+	if _camera == null:
+		return Basis.IDENTITY
+	var cam_z := _camera.global_basis.z
+	var flat_fwd := Vector3(cam_z.x, 0.0, cam_z.z)
+	if flat_fwd.length_squared() < 0.0001:
+		return Basis.IDENTITY
+	flat_fwd = flat_fwd.normalized()
+	var right := Vector3.UP.cross(flat_fwd).normalized()
+	return Basis(right, Vector3.UP, flat_fwd)
+
+
+func _sync_shadow_plate_context_all() -> void:
+	var shadows_on := _painted_plate_mode and not _painted_plate_orbited_fallback
+	var plate_tex: Texture2D = _painted_plate_rect.texture if (shadows_on and is_instance_valid(_painted_plate_rect)) else null
+	var uv_rect := _compute_painted_plate_uv_rect() if plate_tex != null else Vector4(0.0, 0.0, 1.0, 1.0)
+	for idx: int in _standees:
+		var st := _standees[idx]
+		if not is_instance_valid(st):
+			continue
+		if st.has_method("set_painted_ground_shadow_enabled"):
+			st.call("set_painted_ground_shadow_enabled", shadows_on)
+		if st.has_method("set_shadow_plate_context"):
+			st.call("set_shadow_plate_context", plate_tex, uv_rect, _cur_plate_mood_tint)
+	if is_instance_valid(_barricade_shadow_inst) and _barricade_shadow_mat != null:
+		var fig := _barricade_shadow_inst.get_parent() as Node3D
+		_barricade_shadow_inst.visible = shadows_on and fig != null and fig.visible
+		if fig != null:
+			var fig_inv_y := 1.0 / maxf(0.1, fig.global_basis.y.length())
+			_barricade_shadow_inst.position = Vector3(0.0, (0.014 - fig.global_position.y) * fig_inv_y, 0.0)
+			if _camera != null and is_inside_tree():
+				_barricade_shadow_inst.global_basis = _camera_upright_basis()
+		_barricade_shadow_mat.set_shader_parameter("has_plate_tex", plate_tex != null)
+		if plate_tex != null:
+			_barricade_shadow_mat.set_shader_parameter("plate_tex", plate_tex)
+		_barricade_shadow_mat.set_shader_parameter("plate_uv_rect", uv_rect)
+		_barricade_shadow_mat.set_shader_parameter("plate_mood_tint", _cur_plate_mood_tint)
+		_barricade_shadow_mat.set_shader_parameter("shadow_dir", _cur_shadow_dir)
+		_barricade_shadow_mat.set_shader_parameter("shadow_len", _cur_shadow_len)
+		_barricade_shadow_mat.set_shader_parameter("opacity", clampf(_cur_shadow_opacity * 0.92, 0.14, 0.78))
+		_barricade_shadow_mat.set_shader_parameter("penumbra_softness", _cur_shadow_softness)
+		_barricade_shadow_mat.set_shader_parameter("shadow_mul_tint", Vector3(_cur_shadow_mul_tint.r, _cur_shadow_mul_tint.g, _cur_shadow_mul_tint.b))
+
+
+func _ensure_current_barricade_shadow() -> void:
+	if _battle == null:
+		return
+	for i in _battle.units.size():
+		if bool(_battle.units[i].get("cargo", false)) and i < _figures.size():
+			var fig := _figures[i] as Node3D
+			if fig != null:
+				_ensure_barricade_ground_shadow(fig, _barricade_prop_style)
+			break
+
+
+func _ensure_barricade_ground_shadow(fig: Node3D, style: String) -> void:
+	if fig == null:
+		return
+	if _barricade_shadow_shader == null:
+		_barricade_shadow_shader = Shader.new()
+		_barricade_shadow_shader.code = """
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
+
+uniform sampler2D plate_tex : source_color, hint_default_white, filter_linear, repeat_disable;
+uniform bool has_plate_tex = false;
+uniform vec4 plate_uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
+uniform vec3 plate_mood_tint = vec3(1.0, 1.0, 1.0);
+uniform vec3 shadow_mul_tint = vec3(0.38, 0.45, 0.56);
+uniform vec2 shadow_dir = vec2(0.66, 0.42);
+uniform float shadow_len : hint_range(0.25, 1.80) = 0.86;
+uniform float penumbra_softness : hint_range(0.4, 2.6) = 1.0;
+uniform float opacity : hint_range(0.0, 0.90) = 0.62;
+uniform int style_mode = 0;
+
+varying vec2 v_plate_uv;
+varying vec2 v_local_xz;
+
+void vertex() {
+	v_local_xz = VERTEX.xz;
+	vec4 clip_p = PROJECTION_MATRIX * VIEW_MATRIX * MODEL_MATRIX * vec4(VERTEX, 1.0);
+	vec2 vp_uv = vec2(clip_p.x * 0.5 + 0.5, 0.5 - clip_p.y * 0.5);
+	v_plate_uv = plate_uv_rect.xy + vp_uv * plate_uv_rect.zw;
+}
+
+float sd_box(vec2 p, vec2 b) {
+	vec2 d = abs(p) - b;
+	return length(max(d, vec2(0.0))) + min(max(d.x, d.y), 0.0);
+}
+
+float prop_sdf(vec2 p, float h_norm) {
+	if (style_mode == 0) {
+		// cargo_crates: stacked 3-crate cluster (lower duo + top silk crate)
+		float d1 = sd_box(p - vec2(-0.04, -0.10), vec2(0.21, 0.22));
+		float d2 = sd_box(p - vec2(0.06, 0.16), vec2(0.19, 0.20));
+		float d = min(d1, d2);
+		if (h_norm > 0.42) {
+			float d3 = sd_box(p - vec2(-0.01, -0.02), vec2(0.16, 0.17));
+			float d4 = sd_box(p - vec2(0.05, 0.16), vec2(0.15, 0.16));
+			d = min(d3, d4);
+		}
+		return d;
+	} else if (style_mode == 1) {
+		// marble_balustrade: elongated rail + twin lotus end pillars
+		vec2 q = vec2(p.x * 0.94 + p.y * 0.34, -p.x * 0.34 + p.y * 0.94);
+		float d_rail = sd_box(q, vec2(0.13, 0.48));
+		float d_p1 = length(q - vec2(0.0, -0.38)) - 0.12;
+		float d_p2 = length(q - vec2(0.0, 0.38)) - 0.12;
+		return (h_norm > 0.72) ? min(d_p1, d_p2) : min(d_rail, min(d_p1, d_p2));
+	} else if (style_mode == 2) {
+		// sword_pedestal: stepped stone altar + tall central sword spire
+		if (h_norm < 0.45) {
+			return sd_box(p, vec2(0.32, 0.40));
+		}
+		return sd_box(p, vec2(0.06, 0.16));
+	} else if (style_mode == 3) {
+		// ruined_arch_rubble: base slab + twin pillars + lintel
+		float p1 = sd_box(p - vec2(0.0, -0.30), vec2(0.13, 0.13));
+		float p2 = sd_box(p - vec2(0.02, 0.30), vec2(0.13, 0.13));
+		float base_d = sd_box(p, vec2(0.30, 0.44));
+		return (h_norm < 0.22) ? base_d : ((h_norm > 0.62) ? sd_box(p, vec2(0.14, 0.42)) : min(p1, p2));
+	} else if (style_mode == 4) {
+		// bamboo_fence: narrow 5-post slatted screen
+		return sd_box(p, vec2(0.09, 0.44));
+	}
+	// pine_palisade: timber barricade
+	float p_l = sd_box(p - vec2(0.0, -0.24), vec2(0.11, 0.14));
+	float p_r = sd_box(p - vec2(0.0, 0.24), vec2(0.11, 0.14));
+	float p_mid = sd_box(p, vec2(0.09, 0.44));
+	return (h_norm > 0.65) ? min(p_l, p_r) : p_mid;
+}
+
+void fragment() {
+	float style_h = 0.74;
+	if (style_mode == 1) { style_h = 0.92; }
+	else if (style_mode == 2) { style_h = 1.02; }
+	else if (style_mode == 3) { style_h = 0.84; }
+	else if (style_mode == 4) { style_h = 0.80; }
+	else if (style_mode == 5) { style_h = 0.86; }
+
+	vec2 p = v_local_xz;
+	// Tight base contact AO right around the grounded footprint
+	float d_base = prop_sdf(p, 0.05);
+	float base_ao = smoothstep(0.24, -0.04, d_base);
+	float base_core = smoothstep(0.08, -0.05, d_base);
+
+	// 6-slice analytic 2.5D height-extruded directional cast shadow with contact-hardening penumbra
+	float cast_occ = 0.0;
+	float cast_core = 0.0;
+	float cast_dist_k = 1.0;
+	vec2 dir_len_v = shadow_dir * (style_h * shadow_len * 1.12);
+	for (int i = 1; i <= 6; i++) {
+		float h_t = float(i) / 6.0;
+		float d_s = prop_sdf(p - dir_len_v * h_t, h_t);
+		float soft_r = 0.03 + h_t * 0.14 * penumbra_softness;
+		float s_m = smoothstep(soft_r, -0.04, d_s) * mix(1.0, 0.70, h_t);
+		if (s_m > cast_occ) {
+			cast_occ = s_m;
+			cast_dist_k = mix(1.0, 0.74, h_t);
+		}
+		cast_core = max(cast_core, smoothstep(0.03 + h_t * 0.04, -0.05, d_s) * (1.0 - h_t * 0.35));
+	}
+	float shape = max(base_ao * 0.96, cast_occ * 0.94 * cast_dist_k);
+	float core = max(base_core, cast_core * 0.80);
+	float alpha_out = clamp(shape * clamp(opacity * 1.24, 0.18, 0.86), 0.0, 0.86);
+	if (alpha_out < 0.008) {
+		discard;
+	}
+	if (has_plate_tex) {
+		vec3 plate_c = texture(plate_tex, clamp(v_plate_uv, vec2(0.001), vec2(0.999))).rgb * plate_mood_tint;
+		vec3 lin_mul = pow(clamp(shadow_mul_tint, vec3(0.08), vec3(0.92)), vec3(2.2));
+		vec3 pen_tint = clamp(lin_mul * vec3(1.12, 1.24, 1.48), vec3(0.04), vec3(0.75));
+		vec3 umb_tint = lin_mul * 0.62;
+		ALBEDO = plate_c * mix(pen_tint, umb_tint, core);
+	} else {
+		ALBEDO = pow(clamp(shadow_mul_tint, vec3(0.08), vec3(0.92)), vec3(2.2)) * 0.30;
+	}
+	ALPHA = alpha_out;
+}
+"""
+	var existing := fig.get_node_or_null("BarricadeGroundShadow") as MeshInstance3D
+	if existing != null:
+		_barricade_shadow_inst = existing
+		_barricade_shadow_mat = existing.material_override as ShaderMaterial
+	else:
+		var pm := PlaneMesh.new()
+		pm.size = Vector2(2.8, 2.8)
+		pm.subdivide_width = 4
+		pm.subdivide_depth = 4
+		_barricade_shadow_mat = ShaderMaterial.new()
+		_barricade_shadow_mat.shader = _barricade_shadow_shader
+		_barricade_shadow_mat.render_priority = -2
+		_barricade_shadow_inst = MeshInstance3D.new()
+		_barricade_shadow_inst.name = "BarricadeGroundShadow"
+		_barricade_shadow_inst.mesh = pm
+		_barricade_shadow_inst.material_override = _barricade_shadow_mat
+		_barricade_shadow_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_barricade_shadow_inst.custom_aabb = AABB(Vector3(-2.5, -0.4, -2.5), Vector3(5.0, 1.0, 5.0))
+		_barricade_shadow_inst.extra_cull_margin = 2.0
+		fig.add_child(_barricade_shadow_inst)
+
+	var style_mode := 5
+	match style:
+		"cargo_crates":
+			style_mode = 0
+		"marble_balustrade":
+			style_mode = 1
+		"sword_pedestal":
+			style_mode = 2
+		"ruined_arch_rubble":
+			style_mode = 3
+		"bamboo_fence":
+			style_mode = 4
+	if _barricade_shadow_mat != null:
+		_barricade_shadow_mat.set_shader_parameter("style_mode", style_mode)
+	_sync_shadow_plate_context_all()
 
 
 func _sync_painted_plate_fg_visibility(should_show: bool) -> void:
@@ -679,6 +954,7 @@ func style_barricade_prop_for_stage(stage_id: String = "") -> void:
 			blender_pal.visible = true
 		elif pine_gate != null:
 			pine_gate.visible = true
+		_ensure_barricade_ground_shadow(fig, style)
 		return
 	if blender_pal != null:
 		blender_pal.visible = false
@@ -688,6 +964,7 @@ func style_barricade_prop_for_stage(stage_id: String = "") -> void:
 	prop.name = "EnvBarricadeProp"
 	fig.add_child(prop)
 	_populate_barricade_prop(prop, style, stage_id)
+	_ensure_barricade_ground_shadow(fig, style)
 
 
 func _rebuild_styled_gate_debris(style: String, cell: Vector2i) -> void:
@@ -788,15 +1065,6 @@ func _populate_barricade_prop(prop: Node3D, style: String, stage_id: String = ""
 	match style:
 		"cargo_crates":
 			prop.scale = Vector3.ONE * 0.84
-			var csh_pl := PlaneMesh.new()
-			csh_pl.size = Vector2(0.92, 0.96)
-			var csh_mat := StandardMaterial3D.new()
-			csh_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			csh_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			csh_mat.albedo_color = Color(0.04, 0.04, 0.05, 0.34)
-			var csh_n := _part(prop, csh_pl, Vector3(0.02, 0.012, 0.02), Color.WHITE)
-			csh_n.material_override = csh_mat
-			csh_n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			var crate_specs := [
 				[Vector3(0.46, 0.36, 0.48), Vector3(-0.04, 0.18, -0.15), Color("#7a5130"), 0.16],
 				[Vector3(0.42, 0.32, 0.44), Vector3(0.06, 0.16, 0.22), Color("#8c5e38"), -0.12],
@@ -827,15 +1095,6 @@ func _populate_barricade_prop(prop: Node3D, style: String, stage_id: String = ""
 			_set_prop_metallic(band, 0.55, 0.38)
 		"marble_balustrade":
 			prop.rotation.y = 0.34
-			var sh_pl := PlaneMesh.new()
-			sh_pl.size = Vector2(0.88, 1.15)
-			var sh_mat := StandardMaterial3D.new()
-			sh_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			sh_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			sh_mat.albedo_color = Color(0.05, 0.08, 0.12, 0.28)
-			var sh_n := _part(prop, sh_pl, Vector3(0.04, 0.012, 0.02), Color.WHITE)
-			sh_n.material_override = sh_mat
-			sh_n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 			var marble_mat := StandardMaterial3D.new()
 			marble_mat.albedo_color = Color("#f5f2ea")
@@ -1026,22 +1285,22 @@ func _apply_weather_info(info: Dictionary) -> void:
 	if _post_mat != null:
 		match pid:
 			"sunset_glow":
-				_post_mat.set_shader_parameter("bloom_strength", 0.14)
-				_post_mat.set_shader_parameter("bloom_threshold", 0.86)
+				_post_mat.set_shader_parameter("bloom_strength", 0.10)
+				_post_mat.set_shader_parameter("bloom_threshold", 0.89)
 				_post_mat.set_shader_parameter("shadow_grade", Vector3(0.93, 0.92, 1.05))
 				_post_mat.set_shader_parameter("highlight_grade", Vector3(1.09, 0.97, 0.88))
 				_post_mat.set_shader_parameter("saturation_boost", 1.12)
 				_post_mat.set_shader_parameter("contrast_boost", 1.05)
 			"night_rain":
-				_post_mat.set_shader_parameter("bloom_strength", 0.18)
-				_post_mat.set_shader_parameter("bloom_threshold", 0.82)
+				_post_mat.set_shader_parameter("bloom_strength", 0.11)
+				_post_mat.set_shader_parameter("bloom_threshold", 0.88)
 				_post_mat.set_shader_parameter("shadow_grade", Vector3(0.90, 0.95, 1.08))
 				_post_mat.set_shader_parameter("highlight_grade", Vector3(1.08, 0.99, 0.88))
 				_post_mat.set_shader_parameter("saturation_boost", 1.06)
 				_post_mat.set_shader_parameter("contrast_boost", 1.05)
 			_:
-				_post_mat.set_shader_parameter("bloom_strength", 0.10)
-				_post_mat.set_shader_parameter("bloom_threshold", 0.90)
+				_post_mat.set_shader_parameter("bloom_strength", 0.07)
+				_post_mat.set_shader_parameter("bloom_threshold", 0.92)
 				_post_mat.set_shader_parameter("shadow_grade", Vector3(0.95, 0.99, 1.04))
 				_post_mat.set_shader_parameter("highlight_grade", Vector3(1.05, 1.01, 0.95))
 				_post_mat.set_shader_parameter("saturation_boost", 1.08)
@@ -1441,7 +1700,7 @@ func pan_camera_screen(screen_delta: Vector2) -> void:
 	if _camera == null or _viewport == null:
 		return
 	_ensure_camera_rig_initialized()
-	var m_per_px: float = _camera.size / maxf(1.0, float(_viewport.size.y))
+	var m_per_px: float = _camera.size / maxf(1.0, size.y)
 	var cam_r := Vector3(_camera.global_basis.x.x, 0.0, _camera.global_basis.x.z)
 	if cam_r.length_squared() < 0.0001:
 		cam_r = Vector3.RIGHT
@@ -1479,8 +1738,9 @@ func zoom_camera(step_factor: float, anchor_screen := Vector2(-1.0, -1.0), insta
 		return
 	# Zoom smoothly toward the ground point under the mouse cursor when zooming in!
 	if anchor_screen.x >= 0.0 and anchor_screen.y >= 0.0 and new_goal < old_goal:
-		var ray_o := _camera.project_ray_origin(anchor_screen)
-		var ray_d := _camera.project_ray_normal(anchor_screen)
+		var vp_anchor := _stage_to_viewport_point(anchor_screen)
+		var ray_o := _camera.project_ray_origin(vp_anchor)
+		var ray_d := _camera.project_ray_normal(vp_anchor)
 		if absf(ray_d.y) > 0.06:
 			var t_hit := (_default_cam_target.y - ray_o.y) / ray_d.y
 			var hit_pt := ray_o + ray_d * t_hit
@@ -1553,6 +1813,8 @@ func trigger_camera_punch(impact_dir: Vector3, strength := 0.09, zoom_delta := -
 		sy = -0.35
 	var punch_vec: Vector3 = (right * sx + up * sy).normalized() * clampf(strength, 0.0, 0.24)
 	var clamped_zoom: float = clampf(zoom_delta, -0.32, 0.20)
+	if strength >= 0.09 and has_method("pulse_combat_wind_blast"):
+		call("pulse_combat_wind_blast", _cam_cur_target, sx, clampf(strength * 5.2, 0.35, 1.15), duration + 0.18)
 
 	_cam_punch_tween = create_tween()
 	_cam_punch_tween.tween_property(self, "_cam_punch_offset", punch_vec, 0.024).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
@@ -3165,7 +3427,7 @@ func _update_tags() -> void:
 				if _standees.has(i) and _camera != null and i < _figures.size():
 					var anc_gp: Vector3 = _standees[i].card_anchor().global_position
 					var lh: float = float(_tag_heights_2d.get(i, 1.66)) * _figures[i].scale.y
-					var scr: Vector2 = _camera.unproject_position(anc_gp + Vector3.UP * lh)
+					var scr: Vector2 = _unproject_to_stage(anc_gp + Vector3.UP * lh)
 					var p_sz: Vector2 = _tags[i].size
 					_tags[i].position = Vector2(
 						clampf(scr.x - p_sz.x * 0.5, 5.0, maxf(5.0, size.x - p_sz.x - 5.0)),
@@ -3259,11 +3521,11 @@ func _update_tags() -> void:
 		elif _standees.has(mi) and _camera != null and mi < _figures.size():
 			var anc_m: Vector3 = _standees[mi].card_anchor().global_position
 			var lh_m: float = float(_tag_heights_2d.get(mi, 1.72)) * _figures[mi].scale.y
-			var scr_m: Vector2 = _camera.unproject_position(anc_m + Vector3.UP * lh_m)
+			var scr_m: Vector2 = _unproject_to_stage(anc_m + Vector3.UP * lh_m)
 			anchor_x = scr_m.x
 			anchor_top_y = scr_m.y
 		elif mi < _actors.size() and _camera != null:
-			var scr_ma: Vector2 = _camera.unproject_position(_actors[mi].global_position + Vector3.UP * 1.68)
+			var scr_ma: Vector2 = _unproject_to_stage(_actors[mi].global_position + Vector3.UP * 1.68)
 			anchor_x = scr_ma.x
 			anchor_top_y = scr_ma.y
 		card.position = Vector2(
@@ -3291,11 +3553,11 @@ func _update_tags() -> void:
 		elif _standees.has(pi) and _camera != null and pi < _figures.size():
 			var anc_gp: Vector3 = _standees[pi].card_anchor().global_position
 			var lh: float = float(_tag_heights_2d.get(pi, 1.66)) * _figures[pi].scale.y
-			var scr_p: Vector2 = _camera.unproject_position(anc_gp + Vector3.UP * lh)
+			var scr_p: Vector2 = _unproject_to_stage(anc_gp + Vector3.UP * lh)
 			anchor_x = scr_p.x
 			anchor_top_y = scr_p.y
 		elif pi < _actors.size() and _camera != null:
-			var scr_a: Vector2 = _camera.unproject_position(_actors[pi].global_position + Vector3.UP * 1.45)
+			var scr_a: Vector2 = _unproject_to_stage(_actors[pi].global_position + Vector3.UP * 1.45)
 			anchor_x = scr_a.x
 			anchor_top_y = scr_a.y
 		else:
@@ -4689,7 +4951,7 @@ func _draw_stage(canvas: Control) -> void:
 			# Project exact live grounded boot center (post-tween!) & place slim HP/Qi bar cleanly BELOW boots;
 			# if a closer front-row fighter's body occludes this foot zone, dock sleekly under `_tags[i]` so NO bar ever cuts across another fighter's face/waist!
 			var self_gp: Vector3 = _standees[i].card_anchor().global_position if _standees.has(i) else _actors[i].global_position
-			var foot_screen := _camera.unproject_position(Vector3(self_gp.x, 0.0, self_gp.z))
+			var foot_screen := _unproject_to_stage(Vector3(self_gp.x, 0.0, self_gp.z))
 			var shake_t := float(_hp_bar_shake.get(i, 0.0))
 			var shake_dx := sin(shake_t * 210.0) * 4.2 * clampf(shake_t / 0.16, 0.0, 1.0) if shake_t > 0.0 else 0.0
 			var bar_w := 38.0 if is_cargo else 48.0
@@ -4701,7 +4963,7 @@ func _draw_stage(canvas: Control) -> void:
 				if j == i or not _actors[j].visible or int(display_health(j)) <= 0:
 					continue
 				var oth_gp: Vector3 = _standees[j].card_anchor().global_position if _standees.has(j) else _actors[j].global_position
-				var other_foot := _camera.unproject_position(Vector3(oth_gp.x, 0.0, oth_gp.z))
+				var other_foot := _unproject_to_stage(Vector3(oth_gp.x, 0.0, oth_gp.z))
 				var other_h_px := 54.0 if bool(_battle.units[j].get("cargo", false)) else 118.0
 				if other_foot.y > foot_screen.y + 8.0 and absf(other_foot.x - foot_screen.x) < 46.0 and by > other_foot.y - other_h_px and by < other_foot.y + 14.0:
 					occluded_by_front = true
@@ -4793,7 +5055,7 @@ func _draw_stage(canvas: Control) -> void:
 			var drift_x := float(pop.get("drift_x", 0.0)) * minf(1.0, el / 0.28) + tremor_x
 			var txt := str(pop["text"])
 			var str_sz := font2.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize)
-			var center_screen := _camera.unproject_position(pop["pos"]) + Vector2(drift_x, -rise_y)
+			var center_screen := _unproject_to_stage(pop["pos"]) + Vector2(drift_x, -rise_y)
 			var draw_pt := Vector2(center_screen.x - str_sz.x * 0.5, center_screen.y)
 			var col := Color(pop["color"], alpha)
 
@@ -4963,10 +5225,10 @@ func _draw_heal_lotus(canvas: Control, index: int, elapsed: float, alpha: float,
 	for step in range(25):
 		var angle := TAU * float(step) / 24.0
 		var point := at + Vector3(cos(angle) * radius, 0.22 + lift * 0.55, sin(angle) * radius)
-		loop.append(_camera.unproject_position(point))
+		loop.append(_unproject_to_stage(point))
 	canvas.draw_polyline(loop, Color(HEAL_INK, alpha), 2.5, true)
 	if amount > 0:
-		var pos := _camera.unproject_position(at + Vector3.UP * 1.25) + Vector2(-14.0, -elapsed * 32.0)
+		var pos := _unproject_to_stage(at + Vector3.UP * 1.25) + Vector2(-14.0, -elapsed * 32.0)
 		var font := get_theme_default_font()
 		var txt := "+%d 回气" % amount
 		canvas.draw_string_outline(font, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Color(0.06, 0.14, 0.10, alpha))

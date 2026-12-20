@@ -544,6 +544,7 @@ var _npc_ambient_bubble_timer: float = 1.8
 var _park_rabbit_hop_x: float = 0.0
 var _park_rabbit_timer: float = 2.6
 var _beast_sprites: Dictionary = {}
+var _beast_shadows: Dictionary = {}
 var _beast_visual_sizes: Dictionary = {}
 var _beast_pill_btns: Dictionary = {}
 
@@ -1117,6 +1118,7 @@ func _build_tree() -> void:
 		var sh := _ParkEllipseShadow.new()
 		sh.size = Vector2(72.0, 20.0)
 		sh.position = Vector2(-36.0, -10.0)
+		sh.pivot_offset = Vector2(36.0, 10.0)
 		holder.add_child(sh)
 
 		var spr := TextureRect.new()
@@ -1161,7 +1163,9 @@ func _build_tree() -> void:
 		var sw := float(bspec.get("shadow_w", 52.0))
 		bsh.size = Vector2(sw, 15.0)
 		bsh.position = Vector2(-sw * 0.5, -7.5)
+		bsh.pivot_offset = Vector2(sw * 0.5, 7.5)
 		bholder.add_child(bsh)
+		_beast_shadows[bid] = bsh
 
 		var bspr := TextureRect.new()
 		bspr.name = "Sprite"
@@ -1221,6 +1225,7 @@ void fragment() {
 	_player_shadow = _ParkEllipseShadow.new()
 	_player_shadow.size = Vector2(76.0, 22.0)
 	_player_shadow.position = Vector2(-38.0, -11.0)
+	_player_shadow.pivot_offset = Vector2(38.0, 11.0)
 	_player_node.add_child(_player_shadow)
 
 	_player_sprite = TextureRect.new()
@@ -2484,7 +2489,52 @@ func _step_npc_micro_ecology(delta: float) -> void:
 			_npc_ambient_bubble_timer = 3.6
 
 
-func _apply_zone_volumetric_to_sprite(spr: TextureRect, sh: _ParkEllipseShadow, world_pos: Vector2, walking: bool) -> void:
+func _compute_park_shadow_params(env: Dictionary, pos: Vector2, sun_off_override: Vector2 = Vector2.INF) -> Dictionary:
+	var s_off: Vector2 = (env["sun_offset"] as Vector2) if sun_off_override == Vector2.INF else sun_off_override
+	var cast_v := Vector2(s_off.x * 4.4, clampf(s_off.y * 8.2, -62.0, -40.0))
+	var w_east := _smooth01(1600.0, 2250.0, pos.x)
+	var mul_rgb := Color(0.50, 0.58, 0.70).lerp(Color(0.52, 0.54, 0.62), w_east)
+	var cast_op := 0.80
+	var cont_op := 0.80
+	var softness := 0.96
+	match _weather_mood:
+		"sunset":
+			cast_v.x *= 1.32
+			cast_v.y *= 1.12
+			cast_op = 0.84
+			cont_op = 0.84
+			softness = 0.94
+			mul_rgb = Color(0.44, 0.48, 0.66)
+		"rain":
+			cast_v *= 0.62
+			cast_op = 0.50
+			cont_op = 0.74
+			softness = 1.78
+			mul_rgb = Color(0.56, 0.64, 0.76)
+		"night":
+			cast_v *= 0.86
+			cast_op = 0.66
+			cont_op = 0.78
+			softness = 1.32
+			mul_rgb = Color(0.38, 0.46, 0.66)
+			var lx := float(env.get("amb_pt_x", pos.x))
+			var le := float(env.get("amb_pt_energy", 0.0))
+			var dx := pos.x - lx
+			if absf(dx) < 260.0 and le > 0.20:
+				var lamp_k := clampf(1.0 - absf(dx) / 260.0, 0.0, 1.0) * clampf(le, 0.0, 1.0)
+				cast_v.x = lerpf(cast_v.x, signf(dx if absf(dx) > 4.0 else 1.0) * 76.0, lamp_k * 0.82)
+	var canopy_occ := clampf((1.0 - float(env.get("canopy_shade", 1.0))) * 3.0, 0.0, 0.60)
+	return {
+		"cast_vec": cast_v,
+		"cast_op": cast_op,
+		"cont_op": cont_op,
+		"softness": softness,
+		"mul_rgb": mul_rgb,
+		"canopy_occ": canopy_occ,
+	}
+
+
+func _apply_zone_volumetric_to_sprite(spr: TextureRect, sh: _ParkEllipseShadow, world_pos: Vector2, walking: bool, foot_off_y: float = 0.0, air_lift_px: float = 0.0) -> void:
 	if not is_instance_valid(spr):
 		return
 	var env := _compute_park_environment_lighting(world_pos)
@@ -2506,6 +2556,22 @@ func _apply_zone_volumetric_to_sprite(spr: TextureRect, sh: _ParkEllipseShadow, 
 		mat.set_shader_parameter("wind_strength", float(env["wind_strength"]) * 0.65)
 	if is_instance_valid(sh):
 		sh.set_sun_cast(env["sun_offset"] as Vector2, float(env["sun_rot"]), float(env["sun_alpha"]), 0.28)
+		var sp := _compute_park_shadow_params(env, world_pos)
+		sh.sync_silhouette(
+			spr.texture,
+			spr.size,
+			spr.flip_h,
+			foot_off_y,
+			air_lift_px,
+			sp["cast_vec"] as Vector2,
+			float(sp["cast_op"]),
+			float(sp["cont_op"]),
+			sp["mul_rgb"] as Color,
+			float(sp["softness"]),
+			float(sp["canopy_occ"]),
+			_ambient_time + world_pos.x * 0.005,
+			float(env["wind_strength"]) * 0.65
+		)
 
 
 func _smooth01(edge0: float, edge1: float, x: float) -> float:
@@ -2716,6 +2782,22 @@ func _update_player_volumetric_cd(delta: float) -> void:
 		if flash_energy > 0.05:
 			s_off += Vector2(-_facing_x * 6.0 * flash_u, 1.5 * flash_u)
 		_player_shadow.set_sun_cast(s_off, float(env["sun_rot"]), float(env["sun_alpha"]), 0.30)
+		var p_sp := _compute_park_shadow_params(env, _actor_pos, s_off)
+		_player_shadow.sync_silhouette(
+			_player_sprite.texture,
+			_player_visual_size,
+			_player_sprite.flip_h,
+			_player_foot_offset_y,
+			0.0,
+			p_sp["cast_vec"] as Vector2,
+			float(p_sp["cast_op"]),
+			float(p_sp["cont_op"]),
+			p_sp["mul_rgb"] as Color,
+			float(p_sp["softness"]),
+			float(p_sp["canopy_occ"]),
+			_ambient_time,
+			float(env["wind_strength"])
+		)
 
 	_player_light_state = {
 		"env_tint": env["env_tint"],
@@ -3004,9 +3086,9 @@ func _apply_layout(snap_cam: bool) -> void:
 			_player_reflection.pivot_offset = Vector2(_player_visual_size.x * 0.5, 0.0)
 		if is_instance_valid(_player_shadow):
 			if _motion.state == "run":
-				_player_shadow.scale = Vector2(1.18, 1.0)
+				_player_shadow.scale = Vector2(1.06, 1.0)
 			elif _motion.state == "attack" or _motion.state == "guard":
-				_player_shadow.scale = Vector2(1.08, 1.0)
+				_player_shadow.scale = Vector2(1.04, 1.0)
 			else:
 				_player_shadow.scale = Vector2.ONE
 
@@ -3043,7 +3125,7 @@ func _apply_layout(snap_cam: bool) -> void:
 			spr.rotation = (fl_sin * 0.035) if (nid in ["chuxi", "xihu_musician"]) else 0.0
 			spr.position = Vector2(-s_sz.x * 0.5, -s_sz.y + 4.0 + foot_off + idle_bob + fl_lift)
 			var sh_npc := _npc_shadows.get(nid, null) as _ParkEllipseShadow
-			_apply_zone_volumetric_to_sprite(spr, sh_npc, npos, is_patrol_walk)
+			_apply_zone_volumetric_to_sprite(spr, sh_npc, npos, is_patrol_walk, foot_off, maxf(0.0, -fl_lift))
 		var pb := _npc_pill_btns.get(nid, null) as Button
 		if is_instance_valid(pb):
 			var scr_x := (npos.x - _cam_x) * _scale_factor
@@ -3075,6 +3157,28 @@ func _apply_layout(snap_cam: bool) -> void:
 			bspr.position = Vector2(-bsz.x * 0.5 + bx_off, -bsz.y + 4.0 + motion_y)
 			if bid == "park_snake":
 				bspr.scale = Vector2(1.0 + sin(_ambient_time * 2.6) * 0.03, 1.0 - sin(_ambient_time * 2.6) * 0.03)
+			var bsh_n := _beast_shadows.get(bid, null) as _ParkEllipseShadow
+			if is_instance_valid(bsh_n):
+				var bsw := float(bspec.get("shadow_w", 52.0))
+				bsh_n.position = Vector2(-bsw * 0.5 + bx_off, -7.5)
+				var b_env := _compute_park_environment_lighting(bpos)
+				bsh_n.set_sun_cast(b_env["sun_offset"] as Vector2, float(b_env["sun_rot"]), float(b_env["sun_alpha"]), 0.28)
+				var b_sp := _compute_park_shadow_params(b_env, bpos)
+				bsh_n.sync_silhouette(
+					bspr.texture,
+					bsz,
+					bspr.flip_h,
+					0.0,
+					maxf(0.0, -motion_y),
+					b_sp["cast_vec"] as Vector2,
+					float(b_sp["cast_op"]),
+					float(b_sp["cont_op"]),
+					b_sp["mul_rgb"] as Color,
+					float(b_sp["softness"]),
+					float(b_sp["canopy_occ"]),
+					_ambient_time + bpos.x * 0.005,
+					float(b_env["wind_strength"]) * 0.55
+				)
 		var bpb := _beast_pill_btns.get(bid, null) as Button
 		if is_instance_valid(bpb):
 			var bscr_x := (bpos.x - _cam_x) * _scale_factor
@@ -3086,27 +3190,8 @@ func _apply_layout(snap_cam: bool) -> void:
 				bpb.position = Vector2(bscr_x - bbw * 0.5, maxf(70.0, bscr_y - 14.0))
 
 
-class _ParkEllipseShadow extends Control:
-	var sun_offset: Vector2 = Vector2(16.0, -5.5)
-	var sun_rot: float = -0.18
-	var sun_alpha: float = 0.14
-	var contact_alpha: float = 0.30
-
-	func set_sun_cast(off: Vector2, rot_rad: float, s_alpha: float, c_alpha: float) -> void:
-		if off.distance_squared_to(sun_offset) > 0.04 or absf(rot_rad - sun_rot) > 0.004 or absf(s_alpha - sun_alpha) > 0.004 or absf(c_alpha - contact_alpha) > 0.004:
-			sun_offset = off
-			sun_rot = rot_rad
-			sun_alpha = s_alpha
-			contact_alpha = c_alpha
-			queue_redraw()
-
-	func _draw() -> void:
-		var ry := size.y / maxf(1.0, size.x)
-		# Angled sun-cast directional shadow + tight dark boot-sole contact AO core.
-		draw_set_transform(Vector2(size.x * 0.5, size.y * 0.5) + sun_offset, sun_rot, Vector2(1.12, ry * 0.85))
-		draw_circle(Vector2.ZERO, size.x * 0.44, Color(0.05, 0.09, 0.08, sun_alpha))
-		draw_set_transform(Vector2(size.x * 0.5, size.y * 0.5), 0.0, Vector2(1.0, ry))
-		draw_circle(Vector2.ZERO, size.x * 0.5, Color(0.04, 0.07, 0.06, contact_alpha))
+class _ParkEllipseShadow extends "res://scripts/chapter1/roam_silhouette_shadow.gd":
+	pass
 
 
 class _CenturyParkAtmosphereDraw extends Control:

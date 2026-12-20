@@ -8,6 +8,10 @@ const MASK := preload("res://assets/art/hangzhou_qiantang/resident-occlusion.png
 const PAINTED_GAIT := preload("res://addons/cultivation_mode/shu_qiantang_resident.gdshader")
 const FACINGS := ["down", "up", "left", "right"]
 const BAKED_WALK_FRAMES := 8
+const RoamSilhouette := preload("res://scripts/chapter1/roam_silhouette_shadow.gd")
+
+var shadow_params: Dictionary = {}
+var _sil: Control = null
 
 var _body := Sprite2D.new()
 var _shadow := Sprite2D.new()
@@ -36,6 +40,12 @@ func install(profile: Dictionary, art: Dictionary, ground_shadow: GradientTextur
 		_work_mirrored = bool(metadata.get("mirror_x", false))
 	_shadow.texture = ground_shadow
 	add_child(_shadow)
+	_sil = RoamSilhouette.new()
+	_sil.name = "ResidentSilhouetteShadow"
+	_sil.size = Vector2(2.0, 2.0)
+	_sil.position = Vector2(-1.0, -1.0)
+	_sil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_sil)
 	add_child(_body)
 	_shader.shader = PAINTED_GAIT
 	_shader.set_shader_parameter("occluders", MASK)
@@ -90,6 +100,34 @@ func present(citizen: Dictionary, height: float) -> void:
 	_shader.set_shader_parameter("stride_phase", float(citizen.stride) * TAU / 29.0)
 	_shader.set_shader_parameter("side_view", 1.0 if facing in ["left", "right"] else 0.0)
 	_shader.set_shader_parameter("mirrored", (use_porter and facing == "left") or (working and _work_mirrored))
+	_sync_silhouette(sheet, pose, rows, cell, feet, factor, (use_porter and facing == "left") or (working and _work_mirrored), height)
+
+
+func _sync_silhouette(sheet: Texture2D, pose: int, rows: int, cell: Vector2, feet: float, factor: float, mirrored: bool, height: float) -> void:
+	if _sil == null or sheet == null:
+		return
+	var sp := shadow_params
+	var cast_v: Vector2 = sp.get("cast_vec", Vector2(0.57, -0.57) * height) as Vector2
+	var region := Vector4(float(pose % 4) * 0.25, float(floori(pose / 4.0)) / float(rows), 0.25, 1.0 / float(rows))
+	_sil.call("sync_silhouette_region",
+		sheet,
+		region,
+		cell * factor,
+		mirrored,
+		clampf((cell.y - feet) / cell.y, 0.0, 0.4),
+		-2.0,
+		0.0,
+		cast_v,
+		float(sp.get("cast_op", 0.62)),
+		float(sp.get("cont_op", 0.70)),
+		sp.get("mul_rgb", Color(0.56, 0.60, 0.68)) as Color,
+		float(sp.get("softness", 1.1)),
+		0.0,
+		float(sp.get("time", 0.0)) + position.x * 0.004,
+		0.3
+	)
+	if _sil.call("has_silhouette"):
+		_shadow.visible = false
 
 
 static func shadow_texture() -> GradientTexture2D:

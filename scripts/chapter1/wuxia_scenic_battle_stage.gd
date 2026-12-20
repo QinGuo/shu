@@ -165,10 +165,17 @@ const STAGE_TERRAIN_MECHANICS := {
 
 const STAGE_STANDEE_LIGHTING := {
 	"stage_tingyu_rain": {
-		"env_tint": Color(0.84, 0.91, 0.96),
+		"env_tint": Color(0.90, 0.94, 0.98),
 		"rim_col": Color(1.0, 0.76, 0.42, 0.36),
-		"wet_boost": 0.55,
-		"rim_dir_x": -0.85,
+		"wet_boost": 0.42,
+		"rim_dir_x": -0.82,
+		"sun_dir_cam": Vector2(0.24, 0.34),
+		"shadow_len": 0.48,
+		"shadow_opacity": 0.44,
+		"shadow_mul_tint": Color(0.34, 0.43, 0.54),
+		"penumbra_softness": 1.85,
+		"sun_elev_deg": 54.0,
+		"sun_side_contrast": 0.16,
 		"footstep_tint": Color("#b8dcf0"),
 		"footstep_kind": "water",
 	},
@@ -176,15 +183,29 @@ const STAGE_STANDEE_LIGHTING := {
 		"env_tint": Color(0.92, 0.96, 1.0),
 		"rim_col": Color(1.0, 0.94, 0.80, 0.28),
 		"wet_boost": 0.0,
-		"rim_dir_x": -0.75,
+		"rim_dir_x": -0.78,
+		"sun_dir_cam": Vector2(0.66, 0.42),
+		"shadow_len": 0.86,
+		"shadow_opacity": 0.68,
+		"shadow_mul_tint": Color(0.38, 0.45, 0.56),
+		"penumbra_softness": 1.00,
+		"sun_elev_deg": 38.0,
+		"sun_side_contrast": 0.34,
 		"footstep_tint": Color("#d4dfe6"),
 		"footstep_kind": "stone",
 	},
 	"stage_bamboo_pavilion": {
-		"env_tint": Color(0.88, 0.96, 0.90),
+		"env_tint": Color(0.91, 0.97, 0.92),
 		"rim_col": Color(0.76, 0.95, 0.72, 0.28),
 		"wet_boost": 0.08,
-		"rim_dir_x": 0.72,
+		"rim_dir_x": -0.82,
+		"sun_dir_cam": Vector2(0.74, 0.48),
+		"shadow_len": 0.94,
+		"shadow_opacity": 0.66,
+		"shadow_mul_tint": Color(0.38, 0.49, 0.44),
+		"penumbra_softness": 1.15,
+		"sun_elev_deg": 34.0,
+		"sun_side_contrast": 0.34,
 		"footstep_tint": Color("#9cc996"),
 		"footstep_kind": "leaves",
 	},
@@ -192,89 +213,166 @@ const STAGE_STANDEE_LIGHTING := {
 		"env_tint": Color(0.95, 0.98, 0.90),
 		"rim_col": Color(1.0, 0.95, 0.76, 0.28),
 		"wet_boost": 0.14,
-		"rim_dir_x": -0.72,
+		"rim_dir_x": 0.62,
+		"sun_dir_cam": Vector2(-0.42, 0.46),
+		"shadow_len": 0.64,
+		"shadow_opacity": 0.68,
+		"shadow_mul_tint": Color(0.42, 0.47, 0.42),
+		"penumbra_softness": 0.88,
+		"sun_elev_deg": 52.0,
+		"sun_side_contrast": 0.30,
 		"footstep_tint": Color("#c8dfb0"),
 		"footstep_kind": "leaves",
 	},
 	"stage_market_street": {
-		"env_tint": Color(0.99, 0.92, 0.84),
+		"env_tint": Color(0.99, 0.94, 0.89),
 		"rim_col": Color(1.0, 0.78, 0.46, 0.34),
 		"wet_boost": 0.0,
-		"rim_dir_x": -0.80,
+		"rim_dir_x": 0.78,
+		"sun_dir_cam": Vector2(-0.76, 0.44),
+		"shadow_len": 1.04,
+		"shadow_opacity": 0.60,
+		"shadow_mul_tint": Color(0.38, 0.42, 0.52),
+		"penumbra_softness": 1.18,
+		"sun_elev_deg": 28.0,
+		"sun_side_contrast": 0.34,
 		"footstep_tint": Color("#e0c69a"),
 		"footstep_kind": "sand",
 	},
 	"stage_chengdu_wanli": {
-		"env_tint": Color(0.86, 0.92, 0.96),
+		"env_tint": Color(0.90, 0.94, 0.98),
 		"rim_col": Color(1.0, 0.82, 0.54, 0.32),
-		"wet_boost": 0.42,
-		"rim_dir_x": -0.78,
+		"wet_boost": 0.32,
+		"rim_dir_x": -0.86,
+		"sun_dir_cam": Vector2(0.58, 0.28),
+		"shadow_len": 0.68,
+		"shadow_opacity": 0.50,
+		"shadow_mul_tint": Color(0.26, 0.33, 0.46),
+		"penumbra_softness": 1.72,
+		"sun_elev_deg": 42.0,
+		"sun_side_contrast": 0.26,
 		"footstep_tint": Color("#b2d8ea"),
 		"footstep_kind": "water",
 	},
 	"stage_hangzhou_westlake": {
-		"env_tint": Color(0.86, 0.95, 0.96),
+		"env_tint": Color(0.90, 0.96, 0.98),
 		"rim_col": Color(0.84, 0.97, 0.95, 0.34),
-		"wet_boost": 0.48,
-		"rim_dir_x": 0.76,
+		"wet_boost": 0.34,
+		"rim_dir_x": -0.68,
+		"sun_dir_cam": Vector2(0.46, 0.40),
+		"shadow_len": 0.66,
+		"shadow_opacity": 0.52,
+		"shadow_mul_tint": Color(0.40, 0.49, 0.50),
+		"penumbra_softness": 1.45,
+		"sun_elev_deg": 46.0,
+		"sun_side_contrast": 0.22,
 		"footstep_tint": Color("#bceae8"),
 		"footstep_kind": "water",
 	},
 	"stage_wentian_altar": {
-		"env_tint": Color(0.88, 0.94, 1.0),
+		"env_tint": Color(0.91, 0.95, 1.0),
 		"rim_col": Color(0.58, 0.92, 1.0, 0.38),
 		"wet_boost": 0.18,
-		"rim_dir_x": -0.65,
+		"rim_dir_x": 0.86,
+		"sun_dir_cam": Vector2(-0.82, 0.50),
+		"shadow_len": 1.12,
+		"shadow_opacity": 0.74,
+		"shadow_mul_tint": Color(0.35, 0.41, 0.50),
+		"penumbra_softness": 0.94,
+		"sun_elev_deg": 26.0,
+		"sun_side_contrast": 0.42,
 		"footstep_tint": Color("#9ee8ff"),
 		"footstep_kind": "rune",
 	},
 	"stage_cangxuan_altar": {
-		"env_tint": Color(0.83, 0.88, 0.98),
+		"env_tint": Color(0.89, 0.92, 0.99),
 		"rim_col": Color(0.68, 0.84, 1.0, 0.36),
 		"wet_boost": 0.15,
-		"rim_dir_x": -0.68,
+		"rim_dir_x": -0.74,
+		"sun_dir_cam": Vector2(0.48, 0.58),
+		"shadow_len": 0.92,
+		"shadow_opacity": 0.60,
+		"shadow_mul_tint": Color(0.28, 0.36, 0.50),
+		"penumbra_softness": 1.16,
+		"sun_elev_deg": 36.0,
+		"sun_side_contrast": 0.32,
 		"footstep_tint": Color("#a8c8ee"),
 		"footstep_kind": "rune",
 	},
 	"stage_qingcheng_gate": {
-		"env_tint": Color(0.97, 0.92, 0.86),
+		"env_tint": Color(0.97, 0.94, 0.89),
 		"rim_col": Color(1.0, 0.72, 0.48, 0.32),
 		"wet_boost": 0.0,
-		"rim_dir_x": -0.74,
+		"rim_dir_x": -0.80,
+		"sun_dir_cam": Vector2(0.72, 0.42),
+		"shadow_len": 0.96,
+		"shadow_opacity": 0.68,
+		"shadow_mul_tint": Color(0.38, 0.43, 0.53),
+		"penumbra_softness": 1.02,
+		"sun_elev_deg": 32.0,
+		"sun_side_contrast": 0.36,
 		"footstep_tint": Color("#d8c2a4"),
 		"footstep_kind": "stone",
 	},
 	"stage_autumn_arena": {
-		"env_tint": Color(0.99, 0.89, 0.80),
+		"env_tint": Color(0.99, 0.92, 0.89),
 		"rim_col": Color(1.0, 0.64, 0.32, 0.38),
 		"wet_boost": 0.0,
-		"rim_dir_x": -0.82,
+		"rim_dir_x": 0.80,
+		"sun_dir_cam": Vector2(-0.66, 0.52),
+		"shadow_len": 1.02,
+		"shadow_opacity": 0.70,
+		"shadow_mul_tint": Color(0.46, 0.38, 0.34),
+		"penumbra_softness": 0.94,
+		"sun_elev_deg": 30.0,
+		"sun_side_contrast": 0.38,
 		"footstep_tint": Color("#e09b64"),
-		"footstep_kind": "sand",
+		"footstep_kind": "leaves",
 	},
 	"stage_century_music_square": {
 		"env_tint": Color(0.97, 0.98, 0.95),
 		"rim_col": Color(0.95, 0.98, 0.88, 0.28),
 		"wet_boost": 0.10,
-		"rim_dir_x": -0.65,
+		"rim_dir_x": 0.74,
+		"sun_dir_cam": Vector2(-0.68, 0.44),
+		"shadow_len": 0.88,
+		"shadow_opacity": 0.68,
+		"shadow_mul_tint": Color(0.42, 0.47, 0.54),
+		"penumbra_softness": 0.95,
+		"sun_elev_deg": 36.0,
+		"sun_side_contrast": 0.34,
 		"footstep_tint": Color("#d6e4da"),
 		"footstep_kind": "stone",
 	},
 	"stage_tianheng_summit": {
-		"env_tint": Color(0.95, 0.90, 0.84),
+		"env_tint": Color(0.96, 0.92, 0.89),
 		"rim_col": Color(1.0, 0.78, 0.36, 0.42),
 		"wet_boost": 0.14,
-		"rim_dir_x": -0.74,
+		"rim_dir_x": 0.58,
+		"sun_dir_cam": Vector2(-0.38, 0.68),
+		"shadow_len": 1.06,
+		"shadow_opacity": 0.72,
+		"shadow_mul_tint": Color(0.37, 0.42, 0.50),
+		"penumbra_softness": 0.96,
+		"sun_elev_deg": 28.0,
+		"sun_side_contrast": 0.40,
 		"footstep_tint": Color("#e8c882"),
 		"footstep_kind": "rune",
 	},
 	"stage_north_pass_snow": {
-		"env_tint": Color(0.84, 0.92, 1.0),
+		"env_tint": Color(0.90, 0.94, 1.0),
 		"rim_col": Color(1.0, 0.72, 0.44, 0.38),
 		"wet_boost": 0.28,
-		"rim_dir_x": 0.72,
+		"rim_dir_x": 0.68,
+		"sun_dir_cam": Vector2(-0.52, 0.46),
+		"shadow_len": 0.78,
+		"shadow_opacity": 0.58,
+		"shadow_mul_tint": Color(0.36, 0.46, 0.60),
+		"penumbra_softness": 1.36,
+		"sun_elev_deg": 38.0,
+		"sun_side_contrast": 0.28,
 		"footstep_tint": Color("#dceeff"),
-		"footstep_kind": "stone",
+		"footstep_kind": "snow",
 	},
 }
 
@@ -726,6 +824,314 @@ const STAGE_NEXTGEN_PROFILES := {
 	},
 }
 
+const STAGE_LIVING_PLATE_PROFILES := {
+	"stage_chengdu_wanli": {
+		"water_rect": Vector4(0.46, 0.10, 1.0, 0.96),
+		"water_strength": 0.72,
+		"lantern_flicker": 0.85,
+		"canopy_gobo": 0.25,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.48,
+		"haze_color": Color(0.56, 0.68, 0.80),
+		"fg_sway": 0.22,
+		"cloud_shadow": 0.28,
+	},
+	"stage_hangzhou_westlake": {
+		"water_rect": Vector4(0.0, 0.14, 1.0, 0.88),
+		"water_strength": 0.62,
+		"lantern_flicker": 0.25,
+		"canopy_gobo": 0.42,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.46,
+		"haze_color": Color(0.76, 0.88, 0.92),
+		"fg_sway": 0.72,
+		"cloud_shadow": 0.68,
+	},
+	"stage_century_music_square": {
+		"water_rect": Vector4(0.22, 0.22, 0.80, 0.56),
+		"water_strength": 0.68,
+		"lantern_flicker": 0.20,
+		"canopy_gobo": 0.38,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.36,
+		"haze_color": Color(0.84, 0.92, 0.96),
+		"fg_sway": 0.58,
+		"cloud_shadow": 0.62,
+	},
+	"stage_tingyu_rain": {
+		"water_rect": Vector4(0.14, 0.28, 0.88, 0.92),
+		"water_strength": 0.36,
+		"lantern_flicker": 0.78,
+		"canopy_gobo": 0.28,
+		"cas_sharp": 0.22,
+		"arena_focus": 0.45,
+		"haze_color": Color(0.58, 0.70, 0.80),
+		"fg_sway": 0.65,
+		"cloud_shadow": 0.22,
+	},
+	"stage_herb_valley": {
+		"water_rect": Vector4(0.0, 0.20, 1.0, 0.88),
+		"water_strength": 0.42,
+		"lantern_flicker": 0.30,
+		"canopy_gobo": 0.52,
+		"cas_sharp": 0.22,
+		"arena_focus": 0.42,
+		"haze_color": Color(0.78, 0.88, 0.82),
+		"fg_sway": 0.68,
+		"cloud_shadow": 0.64,
+	},
+	"stage_pine_cliff": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.22,
+		"canopy_gobo": 0.56,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.44,
+		"haze_color": Color(0.78, 0.86, 0.94),
+		"fg_sway": 0.60,
+		"cloud_shadow": 0.74,
+	},
+	"stage_bamboo_pavilion": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.24,
+		"canopy_gobo": 0.62,
+		"cas_sharp": 0.22,
+		"arena_focus": 0.44,
+		"haze_color": Color(0.74, 0.86, 0.78),
+		"fg_sway": 0.78,
+		"cloud_shadow": 0.58,
+	},
+	"stage_market_street": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.84,
+		"canopy_gobo": 0.32,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.48,
+		"haze_color": Color(0.90, 0.74, 0.60),
+		"fg_sway": 0.45,
+		"cloud_shadow": 0.26,
+	},
+	"stage_wentian_altar": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.52,
+		"canopy_gobo": 0.48,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.46,
+		"haze_color": Color(0.86, 0.74, 0.66),
+		"fg_sway": 0.25,
+		"cloud_shadow": 0.60,
+	},
+	"stage_cangxuan_altar": {
+		"water_rect": Vector4(0.16, 0.34, 0.84, 0.88),
+		"water_strength": 0.32,
+		"lantern_flicker": 0.48,
+		"canopy_gobo": 0.34,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.50,
+		"haze_color": Color(0.54, 0.64, 0.82),
+		"fg_sway": 0.20,
+		"cloud_shadow": 0.30,
+	},
+	"stage_qingcheng_gate": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.58,
+		"canopy_gobo": 0.50,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.45,
+		"haze_color": Color(0.84, 0.74, 0.66),
+		"fg_sway": 0.55,
+		"cloud_shadow": 0.55,
+	},
+	"stage_autumn_arena": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.35,
+		"canopy_gobo": 0.54,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.42,
+		"haze_color": Color(0.92, 0.80, 0.66),
+		"fg_sway": 0.62,
+		"cloud_shadow": 0.66,
+	},
+	"stage_tianheng_summit": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.62,
+		"canopy_gobo": 0.52,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.46,
+		"haze_color": Color(0.90, 0.76, 0.62),
+		"fg_sway": 0.35,
+		"cloud_shadow": 0.78,
+	},
+	"stage_north_pass_snow": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.76,
+		"canopy_gobo": 0.34,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.48,
+		"haze_color": Color(0.70, 0.80, 0.90),
+		"fg_sway": 0.48,
+		"cloud_shadow": 0.52,
+	},
+}
+
+const STAGE_SPATIAL_LIGHT_ZONES := {
+	"stage_chengdu_wanli": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ff9c4a"), "radius": 3.4, "energy": 0.56, "flicker": 0.90},
+			{"cell": Vector2i(1, 0), "col": Color("#ffad5c"), "radius": 3.2, "energy": 0.48, "flicker": 0.85},
+			{"cell": Vector2i(4, 2), "col": Color("#66c8e0"), "radius": 3.0, "energy": 0.34, "flicker": 0.15},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.4, "depth": 0.18},
+		],
+	},
+	"stage_hangzhou_westlake": {
+		"warm_lights": [
+			{"cell": Vector2i(3, 1), "col": Color("#a8e6f0"), "radius": 3.4, "energy": 0.38, "flicker": 0.25},
+			{"cell": Vector2i(0, 1), "col": Color("#ffd080"), "radius": 3.0, "energy": 0.44, "flicker": 0.35},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.4, "depth": 0.16},
+			{"cell": Vector2i(4, 2), "radius": 2.2, "depth": 0.14},
+		],
+	},
+	"stage_century_music_square": {
+		"warm_lights": [
+			{"cell": Vector2i(2, 2), "col": Color("#5ee8ff"), "radius": 3.0, "energy": 0.46, "flicker": 0.20},
+			{"cell": Vector2i(0, 1), "col": Color("#ffd482"), "radius": 2.8, "energy": 0.38, "flicker": 0.25},
+			{"cell": Vector2i(4, 1), "col": Color("#ffd482"), "radius": 2.8, "energy": 0.38, "flicker": 0.25},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.15},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.15},
+		],
+	},
+	"stage_tingyu_rain": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ff9e48"), "radius": 3.2, "energy": 0.56, "flicker": 0.85},
+			{"cell": Vector2i(0, 3), "col": Color("#ff9e48"), "radius": 3.0, "energy": 0.48, "flicker": 0.80},
+			{"cell": Vector2i(3, 2), "col": Color("#76b4e6"), "radius": 3.2, "energy": 0.32, "flicker": 0.10},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 0), "radius": 2.3, "depth": 0.18},
+			{"cell": Vector2i(4, 3), "radius": 2.2, "depth": 0.16},
+		],
+	},
+	"stage_herb_valley": {
+		"warm_lights": [
+			{"cell": Vector2i(2, 2), "col": Color("#d8f5d6"), "radius": 3.2, "energy": 0.34, "flicker": 0.15},
+			{"cell": Vector2i(0, 1), "col": Color("#ffc874"), "radius": 3.0, "energy": 0.44, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.4, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.4, "depth": 0.16},
+		],
+	},
+	"stage_pine_cliff": {
+		"warm_lights": [
+			{"cell": Vector2i(3, 1), "col": Color("#ffe0a2"), "radius": 3.4, "energy": 0.38, "flicker": 0.10},
+			{"cell": Vector2i(0, 2), "col": Color("#ffad58"), "radius": 2.9, "energy": 0.42, "flicker": 0.35},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.4, "depth": 0.18},
+			{"cell": Vector2i(4, 3), "radius": 2.2, "depth": 0.14},
+		],
+	},
+	"stage_bamboo_pavilion": {
+		"warm_lights": [
+			{"cell": Vector2i(2, 2), "col": Color("#e4f2be"), "radius": 3.0, "energy": 0.34, "flicker": 0.10},
+			{"cell": Vector2i(0, 1), "col": Color("#ffc972"), "radius": 3.0, "energy": 0.42, "flicker": 0.35},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.18},
+			{"cell": Vector2i(4, 1), "radius": 2.1, "depth": 0.15},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.18},
+		],
+	},
+	"stage_market_street": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ff9a46"), "radius": 3.2, "energy": 0.54, "flicker": 0.95},
+			{"cell": Vector2i(4, 1), "col": Color("#ff9a46"), "radius": 3.2, "energy": 0.52, "flicker": 0.90},
+			{"cell": Vector2i(2, 0), "col": Color("#ffb866"), "radius": 3.0, "energy": 0.42, "flicker": 0.50},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.17},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.17},
+		],
+	},
+	"stage_wentian_altar": {
+		"warm_lights": [
+			{"cell": Vector2i(1, 1), "col": Color("#ffa650"), "radius": 3.1, "energy": 0.52, "flicker": 0.65},
+			{"cell": Vector2i(3, 1), "col": Color("#ffa650"), "radius": 3.1, "energy": 0.52, "flicker": 0.65},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_cangxuan_altar": {
+		"warm_lights": [
+			{"cell": Vector2i(2, 2), "col": Color("#66e8ff"), "radius": 3.1, "energy": 0.48, "flicker": 0.35},
+			{"cell": Vector2i(0, 1), "col": Color("#ffd07a"), "radius": 2.8, "energy": 0.42, "flicker": 0.60},
+			{"cell": Vector2i(4, 1), "col": Color("#ffd07a"), "radius": 2.8, "energy": 0.42, "flicker": 0.60},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_qingcheng_gate": {
+		"warm_lights": [
+			{"cell": Vector2i(1, 0), "col": Color("#ffaa56"), "radius": 3.2, "energy": 0.50, "flicker": 0.65},
+			{"cell": Vector2i(3, 0), "col": Color("#ffaa56"), "radius": 3.2, "energy": 0.50, "flicker": 0.65},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.4, "depth": 0.17},
+			{"cell": Vector2i(4, 3), "radius": 2.4, "depth": 0.17},
+		],
+	},
+	"stage_autumn_arena": {
+		"warm_lights": [
+			{"cell": Vector2i(2, 2), "col": Color("#ffd278"), "radius": 3.3, "energy": 0.38, "flicker": 0.15},
+			{"cell": Vector2i(0, 1), "col": Color("#ff9a52"), "radius": 2.9, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ff9a52"), "radius": 2.9, "energy": 0.44, "flicker": 0.45},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_tianheng_summit": {
+		"warm_lights": [
+			{"cell": Vector2i(3, 1), "col": Color("#ffcf74"), "radius": 3.4, "energy": 0.46, "flicker": 0.15},
+			{"cell": Vector2i(2, 2), "col": Color("#ffcf74"), "radius": 3.0, "energy": 0.34, "flicker": 0.15},
+			{"cell": Vector2i(0, 2), "col": Color("#ff9442"), "radius": 2.9, "energy": 0.48, "flicker": 0.70},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_north_pass_snow": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ff8b3d"), "radius": 3.3, "energy": 0.56, "flicker": 1.00},
+			{"cell": Vector2i(4, 1), "col": Color("#ff8b3d"), "radius": 3.3, "energy": 0.56, "flicker": 1.00},
+			{"cell": Vector2i(2, 2), "col": Color("#9cd8ff"), "radius": 3.2, "energy": 0.34, "flicker": 0.00},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(1, 0), "radius": 2.2, "depth": 0.14},
+			{"cell": Vector2i(3, 0), "radius": 2.2, "depth": 0.14},
+		],
+	},
+}
+
 var scenic_stage_id: String = ""
 var century_park_cd_enabled: bool = false
 var century_park_weather_mood: String = "sunny"
@@ -743,6 +1149,19 @@ var _spotlight_peak: float = 0.0
 var _combat_dof_timer: float = 0.0
 var _combat_dof_dur: float = 0.46
 var _combat_dof_peak: float = 0.0
+var _ground_light_timer: float = 0.0
+var _ground_light_dur: float = 0.28
+var _ground_light_peak: float = 0.0
+var _ground_light_world_pos: Vector3 = Vector3.ZERO
+var _ground_light_col: Color = Color(0.5, 0.9, 1.0)
+var _active_fg_sway: float = 0.45
+var _base_cloud_shadow: float = 0.0
+var _active_cloud_shadow: float = 0.0
+var _blast_wind_pos: float = 0.0
+var _blast_wind_vel: float = 0.0
+var _blast_wind_mag: float = 0.0
+var _natural_gust: float = 0.0
+var _mote_blast_offset_x: float = 0.0
 var _century_park_plate_mat: ShaderMaterial
 var _century_park_decals_root: Node3D
 var _century_park_decals: Array[Dictionary] = []
@@ -879,6 +1298,7 @@ func _apply_scenic_plate_or_clear(stage_id: String) -> void:
 		_tactical_grid.set_environment_theme(stage_id, has_plate)
 	if has_method("style_barricade_prop_for_stage"):
 		style_barricade_prop_for_stage(stage_id)
+	_apply_stage_shadow_and_standee_profile()
 
 
 func _ready() -> void:
@@ -982,6 +1402,19 @@ func _apply_stage_nextgen_profile(stage_id: String) -> void:
 		_century_park_plate_mat.set_shader_parameter("mood_tint", Vector3(1.0, 1.0, 1.0))
 		_century_park_plate_mat.set_shader_parameter("sunset_warmth", 0.0)
 		_century_park_plate_mat.set_shader_parameter("night_glow", 0.0)
+		var lprof := (STAGE_LIVING_PLATE_PROFILES.get(stage_id, STAGE_LIVING_PLATE_PROFILES["stage_pine_cliff"]) as Dictionary)
+		var hc: Color = lprof.get("haze_color", Color(0.75, 0.85, 0.92)) as Color
+		_century_park_plate_mat.set_shader_parameter("water_rect", lprof.get("water_rect", Vector4.ZERO))
+		_century_park_plate_mat.set_shader_parameter("water_strength", float(lprof.get("water_strength", 0.0)))
+		_century_park_plate_mat.set_shader_parameter("lantern_flicker", float(lprof.get("lantern_flicker", 0.0)))
+		_century_park_plate_mat.set_shader_parameter("canopy_gobo", float(lprof.get("canopy_gobo", 0.0)))
+		_century_park_plate_mat.set_shader_parameter("cas_sharp", float(lprof.get("cas_sharp", 0.24)))
+		_century_park_plate_mat.set_shader_parameter("arena_focus", float(lprof.get("arena_focus", 0.42)))
+		_century_park_plate_mat.set_shader_parameter("haze_color", Vector3(hc.r, hc.g, hc.b))
+		_active_fg_sway = float(lprof.get("fg_sway", 0.45))
+		_base_cloud_shadow = float(lprof.get("cloud_shadow", 0.45))
+		_active_cloud_shadow = _effective_cloud_shadow_strength()
+		_century_park_plate_mat.set_shader_parameter("cloud_shadow_strength", _active_cloud_shadow)
 	_sync_fg_occluder_plate_uniforms()
 	var refl_op := float(prof.get("refl_op", 0.16))
 	var refl_tint: Color = prof.get("refl_tint", Color(0.76, 0.88, 0.94, 1.0)) as Color
@@ -1000,9 +1433,11 @@ func _apply_stage_nextgen_profile(stage_id: String) -> void:
 			st.call("set_depth_clip_guard", 0.045)
 	var overlay_mood := str(prof.get("overlay_mood", "sunny"))
 	if is_instance_valid(_battle_weather_overlay):
-		(_battle_weather_overlay as _CenturyParkBattleWeatherDraw).weather_mood = overlay_mood
-		_battle_weather_overlay.visible = overlay_mood != "sunny"
-		_battle_weather_overlay.queue_redraw()
+		var w_ov := _battle_weather_overlay as _CenturyParkBattleWeatherDraw
+		w_ov.weather_mood = overlay_mood
+		w_ov.stage_id = scenic_stage_id
+		w_ov.visible = w_ov.has_micro_ecology()
+		w_ov.queue_redraw()
 
 
 func get_century_park_weather_mood() -> String:
@@ -1023,6 +1458,21 @@ func get_century_park_decal_count() -> int:
 	return cnt
 
 
+static func _eval_cloud_band_at_uv(p_uv: Vector2, t: float) -> float:
+	var drift := t * 0.058
+	var w1 := sin((p_uv.x * 3.1 + p_uv.y * 1.9) - drift * 1.25)
+	var w2 := sin((p_uv.x * 1.7 - p_uv.y * 2.6) - drift * 0.85 + 1.4)
+	var w3 := cos((p_uv.x * 4.8 + p_uv.y * 3.4) - drift * 1.75)
+	var raw := w1 * 0.48 + w2 * 0.34 + w3 * 0.18
+	var band := smoothstep(-0.18, 0.72, raw)
+	return band * smoothstep(0.08, 0.36, p_uv.y)
+
+
+func _effective_cloud_shadow_strength() -> float:
+	var mult := 0.28 if century_park_weather_mood == "night" else (0.55 if century_park_weather_mood == "rain" else 1.0)
+	return _base_cloud_shadow * mult
+
+
 func _ensure_century_park_plate_shader() -> void:
 	if _cp_plate_shader == null:
 		_cp_plate_shader = Shader.new()
@@ -1034,27 +1484,92 @@ uniform float night_glow : hint_range(0.0, 1.0) = 0.0;
 uniform float combat_dof_blur : hint_range(0.0, 1.2) = 0.0;
 uniform vec2 focus_uv = vec2(0.5, 0.55);
 
+uniform float u_time = 0.0;
+uniform float cas_sharp : hint_range(0.0, 0.6) = 0.24;
+uniform vec4 water_rect = vec4(0.0, 0.0, 0.0, 0.0);
+uniform float water_strength : hint_range(0.0, 1.2) = 0.0;
+uniform float lantern_flicker : hint_range(0.0, 1.2) = 0.0;
+uniform float canopy_gobo : hint_range(0.0, 1.0) = 0.0;
+uniform float arena_focus : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 haze_color = vec3(0.75, 0.85, 0.92);
+uniform vec2 spell_light_uv = vec2(0.5, 0.55);
+uniform vec3 spell_light_col = vec3(0.5, 0.9, 1.0);
+uniform float spell_light_energy = 0.0;
+uniform float cloud_shadow_strength : hint_range(0.0, 1.0) = 0.0;
+uniform float water_blast : hint_range(0.0, 1.5) = 0.0;
+
+float _eval_cloud_band(vec2 p_uv, float t) {
+	float drift = t * 0.058;
+	float w1 = sin((p_uv.x * 3.1 + p_uv.y * 1.9) - drift * 1.25);
+	float w2 = sin((p_uv.x * 1.7 - p_uv.y * 2.6) - drift * 0.85 + 1.4);
+	float w3 = cos((p_uv.x * 4.8 + p_uv.y * 3.4) - drift * 1.75);
+	return smoothstep(-0.18, 0.72, w1 * 0.48 + w2 * 0.34 + w3 * 0.18);
+}
+
 void fragment() {
-	vec4 base = texture(TEXTURE, UV);
+	vec2 sample_uv = UV;
+	float water_mask = 0.0;
+	if (water_strength > 0.01 && water_rect.z > water_rect.x && water_rect.w > water_rect.y) {
+		vec4 raw_w = texture(TEXTURE, UV);
+		float w_lum = dot(raw_w.rgb, vec3(0.299, 0.587, 0.114));
+		float cool_water = smoothstep(-0.04, 0.12, raw_w.b - raw_w.r * 0.88) * smoothstep(0.14, 0.72, w_lum);
+		float rx = smoothstep(water_rect.x - 0.04, water_rect.x + 0.04, UV.x) * (1.0 - smoothstep(water_rect.z - 0.04, water_rect.z + 0.04, UV.x));
+		float ry = smoothstep(water_rect.y - 0.04, water_rect.y + 0.04, UV.y) * (1.0 - smoothstep(water_rect.w - 0.04, water_rect.w + 0.04, UV.y));
+		water_mask = cool_water * rx * ry * water_strength;
+		if (water_mask > 0.01) {
+			float w_wave1 = sin(UV.y * 82.0 - u_time * 2.1 + UV.x * 16.0);
+			float w_wave2 = cos(UV.x * 58.0 + u_time * 1.5 - UV.y * 24.0);
+			sample_uv = clamp(UV + vec2(w_wave1 * 0.0014, w_wave2 * 0.0007) * water_mask * (1.0 + water_blast * 0.95), vec2(0.001), vec2(0.999));
+		}
+	}
+	vec4 base = texture(TEXTURE, sample_uv);
 	vec3 col = base.rgb;
+	if (cas_sharp > 0.01 && combat_dof_blur < 0.05) {
+		vec2 px = TEXTURE_PIXEL_SIZE;
+		vec3 n_avg = (
+			texture(TEXTURE, sample_uv + vec2(px.x, 0.0)).rgb +
+			texture(TEXTURE, sample_uv - vec2(px.x, 0.0)).rgb +
+			texture(TEXTURE, sample_uv + vec2(0.0, px.y)).rgb +
+			texture(TEXTURE, sample_uv - vec2(0.0, px.y)).rgb
+		) * 0.25;
+		vec3 delta_c = clamp(col - n_avg, vec3(-0.12), vec3(0.12));
+		col = clamp(col + delta_c * cas_sharp, vec3(0.0), vec3(1.0));
+	}
 	if (combat_dof_blur > 0.01) {
 		float dist = distance(UV * vec2(1.45, 1.0), focus_uv * vec2(1.45, 1.0));
 		float blur_k = smoothstep(0.16, 0.54, dist) * clamp(combat_dof_blur, 0.0, 1.0);
 		if (blur_k > 0.01) {
 			vec2 r = TEXTURE_PIXEL_SIZE * (3.2 * blur_k);
 			vec3 acc = col * 2.0;
-			acc += texture(TEXTURE, UV + vec2(r.x, 0.0)).rgb;
-			acc += texture(TEXTURE, UV - vec2(r.x, 0.0)).rgb;
-			acc += texture(TEXTURE, UV + vec2(0.0, r.y)).rgb;
-			acc += texture(TEXTURE, UV - vec2(0.0, r.y)).rgb;
-			acc += texture(TEXTURE, UV + r * 0.72).rgb;
-			acc += texture(TEXTURE, UV - r * 0.72).rgb;
-			acc += texture(TEXTURE, UV + vec2(-r.x, r.y) * 0.72).rgb;
-			acc += texture(TEXTURE, UV + vec2(r.x, -r.y) * 0.72).rgb;
+			acc += texture(TEXTURE, sample_uv + vec2(r.x, 0.0)).rgb;
+			acc += texture(TEXTURE, sample_uv - vec2(r.x, 0.0)).rgb;
+			acc += texture(TEXTURE, sample_uv + vec2(0.0, r.y)).rgb;
+			acc += texture(TEXTURE, sample_uv - vec2(0.0, r.y)).rgb;
+			acc += texture(TEXTURE, sample_uv + r * 0.72).rgb;
+			acc += texture(TEXTURE, sample_uv - r * 0.72).rgb;
+			acc += texture(TEXTURE, sample_uv + vec2(-r.x, r.y) * 0.72).rgb;
+			acc += texture(TEXTURE, sample_uv + vec2(r.x, -r.y) * 0.72).rgb;
 			col = mix(col, acc / 10.0, clamp(blur_k * 0.85, 0.0, 0.90));
 		}
 	}
+	if (water_mask > 0.01) {
+		float shimmer = smoothstep(0.66, 0.96, sin(UV.x * 64.0 + u_time * 2.4) * cos(UV.y * 90.0 - u_time * 1.9));
+		float glint_pin = smoothstep(0.86, 0.99, sin(UV.x * 138.0 - u_time * 3.1 + UV.y * 42.0) * cos(UV.y * 162.0 + u_time * 2.5));
+		float warm_w = clamp(sunset_warmth + night_glow * 0.8 + lantern_flicker * 0.45, 0.0, 1.0);
+		vec3 spark_col = mix(vec3(0.76, 0.92, 1.0), vec3(1.0, 0.88, 0.58), warm_w);
+		col += spark_col * ((shimmer * 0.08 + glint_pin * 0.18 * (1.0 + water_blast * 0.45)) * water_mask);
+	}
 	float lum = dot(col, vec3(0.299, 0.587, 0.114));
+	if (lantern_flicker > 0.01) {
+		float warm_lamp = step(col.b * 1.28, col.r) * step(col.g * 1.04, col.r) * smoothstep(0.44, 0.78, lum);
+		float flk = (sin(u_time * 5.3 + UV.x * 19.0) * 0.6 + sin(u_time * 11.7 - UV.y * 13.0) * 0.4) * 0.09 * lantern_flicker;
+		col *= (1.0 + warm_lamp * flk);
+	}
+	if (canopy_gobo > 0.01) {
+		float floor_m = smoothstep(0.24, 0.48, UV.y);
+		float g_wave = sin(UV.x * 14.0 - u_time * 0.45 + UV.y * 8.0) * 0.55 + cos(UV.x * 9.0 + UV.y * 15.0 + u_time * 0.32) * 0.45;
+		col *= (1.0 + g_wave * 0.045 * canopy_gobo * floor_m);
+	}
 	vec3 out_col = col * mood_tint;
 	if (sunset_warmth > 0.01) {
 		float sky_w = (1.0 - smoothstep(0.15, 0.65, UV.y)) * sunset_warmth;
@@ -1065,6 +1580,22 @@ void fragment() {
 		float bright_pts = smoothstep(0.58, 0.90, lum);
 		float glow_mask = bright_pts * mix(0.24, 1.0, city_band) * night_glow;
 		out_col += vec3(1.0, 0.78, 0.34) * glow_mask * 0.62;
+	}
+	if (arena_focus > 0.01) {
+		float sky_haze = (1.0 - smoothstep(0.05, 0.36, UV.y)) * 0.11 * arena_focus;
+		out_col = mix(out_col, haze_color * mood_tint, sky_haze);
+		float perim = distance(UV * vec2(1.25, 1.0), vec2(0.50 * 1.25, 0.56));
+		float edge_dim = smoothstep(0.38, 0.85, perim) * 0.10 * arena_focus;
+		out_col *= (1.0 - edge_dim);
+	}
+	if (cloud_shadow_strength > 0.01) {
+		float c_band = _eval_cloud_band(sample_uv, u_time) * cloud_shadow_strength * smoothstep(0.08, 0.36, sample_uv.y);
+		out_col *= mix(vec3(1.0), vec3(0.82, 0.87, 0.96), c_band * 0.78);
+	}
+	if (spell_light_energy > 0.005) {
+		vec2 d_sp = (UV - spell_light_uv) * vec2(1.0, 1.65);
+		float falloff = exp(-dot(d_sp, d_sp) * 32.0);
+		out_col += spell_light_col * (falloff * spell_light_energy * 0.55) * (0.30 + 0.70 * out_col);
 	}
 	COLOR = vec4(clamp(out_col, vec3(0.0), vec3(1.15)), base.a);
 }
@@ -1110,8 +1641,6 @@ func set_century_park_weather_mood(mood_id: String) -> void:
 	var st_env := Color(0.97, 0.98, 0.95, 1.0)
 	var st_rim := Color(0.95, 0.98, 0.88, 0.28)
 	var st_wet := 0.10
-	var svec := Vector2(0.56, -0.48)
-	var salpha := 0.32
 	match valid:
 		"sunset":
 			m_tint = Vector3(1.06, 0.88, 0.72)
@@ -1119,15 +1648,12 @@ func set_century_park_weather_mood(mood_id: String) -> void:
 			refl_op = 0.19
 			st_env = Color(1.05, 0.88, 0.76, 1.0)
 			st_rim = Color(1.0, 0.68, 0.24, 0.56)
-			svec = Vector2(0.92, -0.40)
-			salpha = 0.42
 		"rain":
 			m_tint = Vector3(0.84, 0.91, 0.98)
 			refl_op = 0.30
 			st_env = Color(0.86, 0.92, 1.0, 1.0)
 			st_rim = Color(0.76, 0.94, 1.0, 0.42)
 			st_wet = 0.58
-			salpha = 0.18
 		"night":
 			m_tint = Vector3(0.46, 0.55, 0.78)
 			night_g = 1.0
@@ -1135,11 +1661,13 @@ func set_century_park_weather_mood(mood_id: String) -> void:
 			st_env = Color(0.68, 0.76, 0.96, 1.0)
 			st_rim = Color(0.86, 0.80, 0.52, 0.44)
 			st_wet = 0.24
-			salpha = 0.24
+	_active_cloud_shadow = _effective_cloud_shadow_strength()
+	_cur_plate_mood_tint = m_tint
 	if _century_park_plate_mat != null:
 		_century_park_plate_mat.set_shader_parameter("mood_tint", m_tint)
 		_century_park_plate_mat.set_shader_parameter("sunset_warmth", sun_w)
 		_century_park_plate_mat.set_shader_parameter("night_glow", night_g)
+		_century_park_plate_mat.set_shader_parameter("cloud_shadow_strength", _active_cloud_shadow)
 	_sync_fg_occluder_plate_uniforms()
 	if is_instance_valid(_promenade_omni_l):
 		_promenade_omni_l.light_energy = 0.86 if valid == "night" else (0.55 if valid == "sunset" else 0.22)
@@ -1149,26 +1677,87 @@ func set_century_park_weather_mood(mood_id: String) -> void:
 		var st := _standees[idx]
 		if not is_instance_valid(st):
 			continue
-		st.set_weather_lighting(st_env, st_rim, st_wet, svec, salpha)
+		st.set_weather_lighting(st_env, st_rim, st_wet, _cur_shadow_dir, _cur_shadow_opacity)
 		if st.has_method("set_planar_reflection_opacity"):
 			st.call("set_planar_reflection_opacity", refl_op)
+	_apply_stage_shadow_and_standee_profile()
 	if is_instance_valid(_battle_weather_overlay):
-		(_battle_weather_overlay as _CenturyParkBattleWeatherDraw).weather_mood = valid
-		_battle_weather_overlay.visible = valid != "sunny"
-		_battle_weather_overlay.queue_redraw()
+		var w_ov_m := _battle_weather_overlay as _CenturyParkBattleWeatherDraw
+		w_ov_m.weather_mood = valid
+		w_ov_m.stage_id = scenic_stage_id
+		w_ov_m.visible = w_ov_m.has_micro_ecology()
+		w_ov_m.queue_redraw()
 
 
 func _sync_fg_occluder_plate_uniforms() -> void:
 	if _painted_plate_fg_mat == null:
 		return
 	if _century_park_plate_mat != null and century_park_cd_enabled:
-		for p_name: String in ["mood_tint", "sunset_warmth", "night_glow", "combat_dof_blur", "focus_uv"]:
+		for p_name: String in ["mood_tint", "sunset_warmth", "night_glow", "combat_dof_blur", "focus_uv", "u_time", "lantern_flicker", "arena_focus", "haze_color", "cloud_shadow_strength", "spell_light_uv", "spell_light_col", "spell_light_energy"]:
 			_painted_plate_fg_mat.set_shader_parameter(p_name, _century_park_plate_mat.get_shader_parameter(p_name))
+		_painted_plate_fg_mat.set_shader_parameter("fg_sway_strength", _active_fg_sway)
+		_painted_plate_fg_mat.set_shader_parameter("blast_wind_x", _blast_wind_pos)
 	else:
 		_painted_plate_fg_mat.set_shader_parameter("mood_tint", Vector3(1.0, 1.0, 1.0))
 		_painted_plate_fg_mat.set_shader_parameter("sunset_warmth", 0.0)
 		_painted_plate_fg_mat.set_shader_parameter("night_glow", 0.0)
 		_painted_plate_fg_mat.set_shader_parameter("combat_dof_blur", 0.0)
+		_painted_plate_fg_mat.set_shader_parameter("fg_sway_strength", 0.0)
+		_painted_plate_fg_mat.set_shader_parameter("blast_wind_x", 0.0)
+		_painted_plate_fg_mat.set_shader_parameter("lantern_flicker", 0.0)
+		_painted_plate_fg_mat.set_shader_parameter("arena_focus", 0.0)
+		_painted_plate_fg_mat.set_shader_parameter("cloud_shadow_strength", 0.0)
+		_painted_plate_fg_mat.set_shader_parameter("spell_light_energy", 0.0)
+
+
+func pulse_combat_wind_blast(world_pos: Vector3, dir_x := 0.0, strength := 0.9, _duration := 0.45) -> void:
+	var s_dir := signf(dir_x) if absf(dir_x) > 0.05 else (-1.0 if world_pos.x > 0.2 else 1.0)
+	var eff_s := clampf(strength, 0.2, 1.5)
+	_blast_wind_vel = clampf(_blast_wind_vel + s_dir * eff_s * 12.5, -22.0, 22.0)
+	_blast_wind_mag = clampf(maxf(_blast_wind_mag, eff_s), 0.0, 1.5)
+	for idx: int in _standees:
+		var st := _standees[idx]
+		if not is_instance_valid(st):
+			continue
+		var gp := (st as Node3D).global_position
+		var dx := gp.x - world_pos.x
+		var out_s := signf(dx) if absf(dx) > 0.12 else s_dir
+		var dist := Vector2(dx, gp.z - world_pos.z).length()
+		var fall := clampf(1.0 - dist / 6.5, 0.25, 1.0)
+		if st.has_method("nudge_wind_impulse"):
+			st.call("nudge_wind_impulse", out_s * eff_s * 4.4 * fall)
+
+
+func _project_world_to_plate_uv(world_pos: Vector3) -> Vector2:
+	if not _painted_plate_mode or not is_instance_valid(_painted_plate_rect) or _painted_plate_rect.texture == null or _camera == null:
+		return Vector2(0.5, 0.55)
+	var ctrl_pt := _unproject_to_stage(world_pos)
+	return ForegroundOcc.control_pt_to_covered_uv(
+		ctrl_pt,
+		_painted_plate_rect.position,
+		_painted_plate_rect.size,
+		_painted_plate_rect.pivot_offset,
+		_painted_plate_rect.scale,
+		_painted_plate_rect.texture.get_size(),
+		_painted_plate_rect.stretch_mode
+	)
+
+
+func pulse_painted_ground_light(world_pos: Vector3, col: Color, peak_energy := 1.0, duration := 0.28) -> void:
+	if not century_park_cd_enabled or not _painted_plate_mode:
+		return
+	_ensure_century_park_plate_shader()
+	_ground_light_world_pos = Vector3(world_pos.x, 0.02, world_pos.z)
+	_ground_light_col = col
+	_ground_light_peak = clampf(peak_energy * 0.55, 0.15, 1.15)
+	_ground_light_dur = maxf(0.12, duration)
+	_ground_light_timer = _ground_light_dur
+	var uv_p := _project_world_to_plate_uv(_ground_light_world_pos)
+	if _century_park_plate_mat != null:
+		_century_park_plate_mat.set_shader_parameter("spell_light_uv", uv_p)
+		_century_park_plate_mat.set_shader_parameter("spell_light_col", Vector3(col.r, col.g, col.b))
+		_century_park_plate_mat.set_shader_parameter("spell_light_energy", _ground_light_peak)
+	_sync_fg_occluder_plate_uniforms()
 
 
 func spawn_century_park_battle_decal(world_pos: Vector3, decal_kind: String, accent_col: Color, dir_xz := Vector2.RIGHT) -> void:
@@ -1375,6 +1964,13 @@ func _sync_century_park_adaptive_standees() -> void:
 	if not century_park_cd_enabled:
 		return
 	var prof := get_stage_nextgen_profile(scenic_stage_id)
+	var lprof := (STAGE_LIVING_PLATE_PROFILES.get(scenic_stage_id, STAGE_LIVING_PLATE_PROFILES["stage_pine_cliff"]) as Dictionary)
+	var zone_spec := (STAGE_SPATIAL_LIGHT_ZONES.get(scenic_stage_id, {}) as Dictionary)
+	var warm_lights: Array = zone_spec.get("warm_lights", []) as Array
+	var shade_zones: Array = zone_spec.get("shade_zones", []) as Array
+	var canopy_gobo := float(lprof.get("canopy_gobo", 0.0))
+	var night_boost := 1.22 if century_park_weather_mood == "night" else 1.0
+
 	var f_center := _world_position(prof.get("core_cell", Vector2i(2, 2)) as Vector2i)
 	var near_col: Color = prof.get("adaptive_near_col", Color(0.28, 0.88, 1.0, 1.0)) as Color
 	var far_col: Color = prof.get("adaptive_far_col", Color(0.98, 0.84, 0.56, 0.24)) as Color
@@ -1384,22 +1980,154 @@ func _sync_century_park_adaptive_standees() -> void:
 			continue
 		if st.has_method("is_century_park_cd_enabled") and not bool(st.call("is_century_park_cd_enabled")):
 			st.call("set_century_park_cd_enabled", true)
+		if st.has_method("set_painted_ground_shadow_enabled"):
+			st.call("set_painted_ground_shadow_enabled", _painted_plate_mode)
+
 		var gp := (st as Node3D).global_position
 		var d_fount := Vector2(gp.x - f_center.x, gp.z - f_center.z).length()
-		if d_fount < 2.2:
-			var caustic_a := lerpf(0.56, 0.14, clampf(d_fount / 2.2, 0.0, 1.0))
-			if st.has_method("set_adaptive_stage_lighting"):
-				st.call("set_adaptive_stage_lighting", Color(near_col.r, near_col.g, near_col.b, caustic_a), 1.0)
-			if st.has_method("set_rim_direction") and absf(gp.x - f_center.x) > 0.12:
-				st.call("set_rim_direction", signf(f_center.x - gp.x))
-		else:
-			var canopy := 0.86 + 0.05 * sin(_scenic_time * 1.4 + gp.x)
-			if st.has_method("set_adaptive_stage_lighting"):
-				st.call("set_adaptive_stage_lighting", far_col, canopy)
+		var core_blend := clampf(1.0 - d_fount / 3.4, 0.0, 1.0)
+		var eff_bounce := far_col.lerp(Color(near_col.r, near_col.g, near_col.b, 0.54), core_blend)
+
+		var eff_eaves := 1.0
+		for sz_var: Variant in shade_zones:
+			var sz := sz_var as Dictionary
+			var sp := _world_position(sz.get("cell", Vector2i(0, 3)) as Vector2i)
+			var s_rad := maxf(0.5, float(sz.get("radius", 2.2)))
+			var s_dist := Vector2(gp.x - sp.x, gp.z - sp.z).length()
+			var s_fall := pow(clampf(1.0 - s_dist / s_rad, 0.0, 1.0), 1.4)
+			eff_eaves -= float(sz.get("depth", 0.15)) * s_fall
+		if canopy_gobo > 0.25:
+			eff_eaves += 0.03 * sin(_scenic_time * 1.4 + gp.x * 1.3)
+		eff_eaves = clampf(eff_eaves, 0.78, 1.03)
+
+		if st.has_method("set_adaptive_stage_lighting"):
+			st.call("set_adaptive_stage_lighting", eff_bounce, eff_eaves)
+
+		var sum_r := 0.0
+		var sum_g := 0.0
+		var sum_b := 0.0
+		var sum_e := 0.0
+		var dom_e := 0.0
+		var dom_dir_x := 0.0
+		var away_world := Vector3.ZERO
+		for l_var: Variant in warm_lights:
+			var l := l_var as Dictionary
+			var lp := _world_position(l.get("cell", Vector2i(2, 2)) as Vector2i)
+			var l_rad := maxf(0.5, float(l.get("radius", 3.0)))
+			var dx_w := gp.x - lp.x
+			var dz_w := gp.z - lp.z
+			var dist := Vector2(dx_w, dz_w).length()
+			var fall := pow(clampf(1.0 - dist / l_rad, 0.0, 1.0), 1.6)
+			if fall <= 0.005:
+				continue
+			var flk := 1.0 + sin(_scenic_time * 5.3 + lp.x * 2.1) * 0.09 * float(l.get("flicker", 0.0))
+			var e := float(l.get("energy", 0.4)) * fall * flk * night_boost
+			var lc: Color = l.get("col", Color.WHITE) as Color
+			sum_r += lc.r * e
+			sum_g += lc.g * e
+			sum_b += lc.b * e
+			sum_e += e
+			if dist > 0.08:
+				away_world += Vector3(dx_w / dist, 0.0, dz_w / dist) * e
+			if e > dom_e and absf(lp.x - gp.x) > 0.14:
+				dom_e = e
+				dom_dir_x = signf(lp.x - gp.x)
+
+		var clamped_e := clampf(sum_e, 0.0, 0.62)
+		var zone_rim_col := Color(sum_r / maxf(0.001, sum_e), sum_g / maxf(0.001, sum_e), sum_b / maxf(0.001, sum_e), clamped_e) if sum_e > 0.005 else Color(1.0, 0.62, 0.28, 0.0)
+		if dom_e > 0.14 and st.has_method("set_rim_direction"):
+			st.call("set_rim_direction", dom_dir_x)
+
+		var c_band := _eval_cloud_band_at_uv(_project_world_to_plate_uv(gp), _scenic_time)
+		var c_shade := 1.0 - c_band * _active_cloud_shadow * 0.19
+		if st.has_method("set_spatial_lighting"):
+			st.call("set_spatial_lighting", c_shade, zone_rim_col, true)
+		var canopy_occ := clampf((1.0 - eff_eaves) * 2.5, 0.0, 0.68)
+		var local_light_off := Vector2.ZERO
+		if away_world.length_squared() > 0.0001:
+			var cam_b := _camera_upright_basis()
+			local_light_off = Vector2(away_world.dot(cam_b.x), away_world.dot(cam_b.z)) * 0.26
+			local_light_off = local_light_off.limit_length(0.24)
+		if st.has_method("set_shadow_environment_modulation"):
+			st.call("set_shadow_environment_modulation", canopy_occ, local_light_off)
 
 
 static func standee_lighting_profile(stage_id: String) -> Dictionary:
 	return (STAGE_STANDEE_LIGHTING.get(stage_id, STAGE_STANDEE_LIGHTING["stage_pine_cliff"]) as Dictionary).duplicate()
+
+
+func _apply_stage_directional_sun(sun_dir_cam: Vector2, elev_deg: float) -> void:
+	if not _painted_plate_mode or _painted_plate_orbited_fallback or _camera == null or _realism == null:
+		return
+	var sun_n := _realism.get("_sun") as DirectionalLight3D
+	if sun_n == null:
+		return
+	var cam_b := _camera_upright_basis()
+	var dir_n := sun_dir_cam.normalized() if sun_dir_cam.length_squared() > 0.0001 else Vector2(0.66, 0.42).normalized()
+	var elev := deg_to_rad(clampf(elev_deg, 16.0, 68.0))
+	var horiz := (cam_b.x * dir_n.x + cam_b.z * dir_n.y).normalized()
+	var world_ray := (horiz * cos(elev) + Vector3.DOWN * sin(elev)).normalized()
+	sun_n.global_basis = Basis.looking_at(world_ray, Vector3.UP)
+
+
+func _apply_stage_shadow_and_standee_profile() -> void:
+	var prof := standee_lighting_profile(scenic_stage_id)
+	if prof.is_empty():
+		return
+	var s_dir: Vector2 = prof.get("sun_dir_cam", Vector2(0.66, 0.42)) as Vector2
+	var s_len := float(prof.get("shadow_len", 0.86))
+	var s_op := float(prof.get("shadow_opacity", 0.68))
+	var s_soft := float(prof.get("penumbra_softness", 1.0))
+	var s_mul: Color = prof.get("shadow_mul_tint", Color(0.38, 0.45, 0.56)) as Color
+	var elev_deg := float(prof.get("sun_elev_deg", 36.0))
+	var s_contrast := float(prof.get("sun_side_contrast", 0.32))
+	var rim_dx := float(prof.get("rim_dir_x", -0.75))
+
+	if _has_explicit_park_weather_override:
+		match century_park_weather_mood:
+			"sunset":
+				s_len *= 1.18
+				s_op = clampf(s_op * 1.10, 0.50, 0.78)
+				s_soft *= 0.96
+				elev_deg = maxf(18.0, elev_deg - 8.0)
+			"rain":
+				s_len *= 0.66
+				s_op *= 0.64
+				s_soft *= 1.55
+				elev_deg = minf(62.0, elev_deg + 12.0)
+			"night":
+				s_len *= 0.78
+				s_op *= 0.72
+				s_soft *= 1.32
+				elev_deg = minf(56.0, elev_deg + 6.0)
+
+	var mood_v := Vector3.ONE
+	if century_park_cd_enabled and _century_park_plate_mat != null:
+		var mv: Variant = _century_park_plate_mat.get_shader_parameter("mood_tint")
+		if mv is Vector3:
+			mood_v = mv as Vector3
+	_cur_shadow_dir = s_dir
+	_cur_shadow_len = clampf(s_len, 0.25, 1.80)
+	_cur_shadow_opacity = clampf(s_op, 0.14, 0.86)
+	_cur_shadow_softness = clampf(s_soft, 0.4, 2.6)
+	_cur_shadow_mul_tint = s_mul
+	_cur_plate_mood_tint = mood_v
+	_apply_stage_directional_sun(_cur_shadow_dir, elev_deg)
+
+	var shadows_on := _painted_plate_mode and not _painted_plate_orbited_fallback
+	for idx: int in _standees:
+		var st := _standees[idx]
+		if not is_instance_valid(st):
+			continue
+		if st.has_method("set_rim_direction"):
+			st.call("set_rim_direction", rim_dx)
+		if st.has_method("set_sun_shadow_vector"):
+			st.call("set_sun_shadow_vector", _cur_shadow_dir, _cur_shadow_opacity)
+		if st.has_method("set_shadow_style"):
+			st.call("set_shadow_style", _cur_shadow_len, _cur_shadow_softness, _cur_shadow_mul_tint, s_contrast)
+		if st.has_method("set_painted_ground_shadow_enabled"):
+			st.call("set_painted_ground_shadow_enabled", shadows_on)
+	_sync_shadow_plate_context_all()
 
 
 func _apply_weather_info(info: Dictionary) -> void:
@@ -1415,18 +2143,14 @@ func _apply_weather_info(info: Dictionary) -> void:
 	var eff_rim := base_rim.lerp(stage_rim, 0.58)
 	eff_rim.a = maxf(base_rim.a, stage_rim.a)
 	var eff_wet := maxf(float(info.get("wet_sheen", 0.0)), float(prof.get("wet_boost", 0.0)))
-	var rim_dx := float(prof.get("rim_dir_x", -0.75))
-	var svec: Vector2 = info.get("sun_shadow_vec", Vector2(0.56, -0.48))
-	var salpha := float(info.get("sun_shadow_alpha", 0.34))
 	for idx: int in _standees:
 		var st := _standees[idx]
 		if is_instance_valid(st):
-			st.set_weather_lighting(eff_env, eff_rim, eff_wet, svec, salpha)
-			if st.has_method("set_rim_direction"):
-				st.call("set_rim_direction", rim_dx)
+			st.set_weather_lighting(eff_env, eff_rim, eff_wet, _cur_shadow_dir, _cur_shadow_opacity)
 	if _vfx != null and _vfx.has_method("set_stage_footstep_theme"):
 		_vfx.call("set_stage_footstep_theme", prof.get("footstep_tint", Color("#dcd3c0")), str(prof.get("footstep_kind", "stone")))
 	set_century_park_cd_mode(true)
+	_apply_stage_shadow_and_standee_profile()
 
 
 func _apply_terrain_visuals(stage_id: String) -> void:
@@ -1997,7 +2721,30 @@ func _spawn_scenic_motes(col: Color, count: int, mode: String) -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	_scenic_time += delta
+	var dt_b := minf(delta, 0.05)
+	if absf(_blast_wind_pos) > 0.0005 or absf(_blast_wind_vel) > 0.0005 or _blast_wind_mag > 0.001:
+		_blast_wind_vel += (-58.0 * _blast_wind_pos - 7.8 * _blast_wind_vel) * dt_b
+		_blast_wind_pos = clampf(_blast_wind_pos + _blast_wind_vel * dt_b, -1.4, 1.4)
+		_blast_wind_mag = maxf(0.0, _blast_wind_mag - dt_b * 1.95)
+	else:
+		_blast_wind_pos = 0.0
+		_blast_wind_vel = 0.0
+		_blast_wind_mag = 0.0
+	_natural_gust = pow(0.5 + 0.5 * sin(_scenic_time * 0.58 + sin(_scenic_time * 0.23) * 1.4), 2.4)
+	var eff_wind_x := _blast_wind_pos + _natural_gust * 0.26 * sin(_scenic_time * 1.35)
+	var water_ripple := clampf(_blast_wind_mag + _natural_gust * 0.35, 0.0, 1.5)
+	_mote_blast_offset_x = lerpf(_mote_blast_offset_x + (_blast_wind_pos * 1.8 + _natural_gust * 0.08 * sin(_scenic_time * 1.35)) * dt_b, 0.0, clampf(dt_b * 2.2, 0.0, 1.0))
 	if century_park_cd_enabled:
+		var wt_b := _realism.get_wind_time() if _realism != null else _scenic_time
+		var wg_b := (_realism.get_wind_gust() if _realism != null else 0.25) + _natural_gust * 0.52 + _blast_wind_mag * 1.45
+		for s_idx: int in _standees:
+			var st_b := _standees[s_idx]
+			if not is_instance_valid(st_b):
+				continue
+			if _realism != null and st_b.has_method("set_wind_state"):
+				st_b.call("set_wind_state", wt_b, wg_b)
+			if st_b.has_method("set_reflection_ripple"):
+				st_b.call("set_reflection_ripple", water_ripple)
 		if is_instance_valid(_fountain_core_omni):
 			var base_f_e := 0.66 if century_park_weather_mood == "night" else 0.36
 			_fountain_core_omni.light_energy = base_f_e + 0.10 * sin(_scenic_time * 3.2)
@@ -2024,6 +2771,25 @@ func _process(delta: float) -> void:
 			_century_park_plate_mat.set_shader_parameter("combat_dof_blur", 0.0)
 			if _painted_plate_fg_mat != null:
 				_painted_plate_fg_mat.set_shader_parameter("combat_dof_blur", 0.0)
+		if _century_park_plate_mat != null:
+			_century_park_plate_mat.set_shader_parameter("u_time", _scenic_time)
+			_century_park_plate_mat.set_shader_parameter("water_blast", water_ripple)
+		if _ground_light_timer > 0.0:
+			_ground_light_timer = maxf(0.0, _ground_light_timer - delta)
+			var gl_e := clampf(_ground_light_timer / maxf(0.01, _ground_light_dur), 0.0, 1.0) * _ground_light_peak
+			if _century_park_plate_mat != null:
+				_century_park_plate_mat.set_shader_parameter("spell_light_uv", _project_world_to_plate_uv(_ground_light_world_pos))
+				_century_park_plate_mat.set_shader_parameter("spell_light_energy", gl_e)
+		elif _century_park_plate_mat != null:
+			_century_park_plate_mat.set_shader_parameter("spell_light_energy", 0.0)
+		if _painted_plate_fg_mat != null:
+			_painted_plate_fg_mat.set_shader_parameter("u_time", _scenic_time)
+			_painted_plate_fg_mat.set_shader_parameter("blast_wind_x", eff_wind_x)
+			if _ground_light_timer > 0.0 and _century_park_plate_mat != null:
+				_painted_plate_fg_mat.set_shader_parameter("spell_light_uv", _century_park_plate_mat.get_shader_parameter("spell_light_uv"))
+				_painted_plate_fg_mat.set_shader_parameter("spell_light_energy", _century_park_plate_mat.get_shader_parameter("spell_light_energy"))
+			else:
+				_painted_plate_fg_mat.set_shader_parameter("spell_light_energy", 0.0)
 		if not _century_park_decals.is_empty():
 			var keep_decals: Array[Dictionary] = []
 			for d: Dictionary in _century_park_decals:
@@ -2039,7 +2805,7 @@ func _process(delta: float) -> void:
 					dn.queue_free()
 			_century_park_decals = keep_decals
 		if is_instance_valid(_battle_weather_overlay) and _battle_weather_overlay.visible:
-			(_battle_weather_overlay as _CenturyParkBattleWeatherDraw).step_time(_scenic_time)
+			(_battle_weather_overlay as _CenturyParkBattleWeatherDraw).step_time(_scenic_time, eff_wind_x, dt_b)
 	for em: StandardMaterial3D in _ember_mats:
 		if em != null:
 			em.emission_energy_multiplier = 2.0 + sin(_scenic_time * 4.5) * 0.45
@@ -2054,92 +2820,211 @@ func _process(delta: float) -> void:
 		var t := _scenic_time * sp + ph
 		if md == "petal":
 			var drop_y := fmod(t * 0.42, 2.8)
-			node.position = Vector3(h.x + sin(t * 1.3) * 0.55, 3.1 - drop_y, h.z + cos(t * 1.1) * 0.35)
+			node.position = Vector3(h.x + sin(t * 1.3) * 0.55 + _mote_blast_offset_x, 3.1 - drop_y, h.z + cos(t * 1.1) * 0.35)
 		elif md == "ember":
 			var rise_y := fmod(t * 0.48, 2.6)
-			node.position = Vector3(h.x + sin(t * 2.1) * 0.25, 0.35 + rise_y, h.z + cos(t * 1.7) * 0.25)
+			node.position = Vector3(h.x + sin(t * 2.1) * 0.25 + _mote_blast_offset_x * 0.7, 0.35 + rise_y, h.z + cos(t * 1.7) * 0.25)
 		else:
-			node.position = h + Vector3(sin(t * 1.2) * 0.42, sin(t * 1.9) * 0.24, cos(t * 0.9) * 0.36)
+			node.position = h + Vector3(sin(t * 1.2) * 0.42 + _mote_blast_offset_x * 0.8, sin(t * 1.9) * 0.24, cos(t * 0.9) * 0.36)
 
 
 class _CenturyParkBattleWeatherDraw extends Control:
 	var weather_mood: String = "sunny"
+	var stage_id: String = ""
 	var _t: float = 0.0
+	var wind_blast_x: float = 0.0
+	var _wind_drift_accum: float = 0.0
 
-	func step_time(t: float) -> void:
+	func has_micro_ecology() -> bool:
+		return weather_mood != "sunny" or not stage_id.is_empty()
+
+	func step_time(t: float, blast_x := 0.0, dt := 0.016) -> void:
 		_t = t
+		wind_blast_x = blast_x
+		_wind_drift_accum += blast_x * dt * 210.0
 		queue_redraw()
+
+	func _draw_distant_birds(vp: Vector2) -> void:
+		if weather_mood in ["night", "rain"]:
+			return
+		var bird_stages := [
+			"stage_tianheng_summit", "stage_pine_cliff", "stage_hangzhou_westlake",
+			"stage_herb_valley", "stage_century_music_square", "stage_autumn_arena",
+			"stage_north_pass_snow", "stage_qingcheng_gate",
+		]
+		if not (stage_id in bird_stages):
+			return
+		var bird_col := Color(0.20, 0.24, 0.30, 0.48) if stage_id != "stage_tianheng_summit" else Color(0.32, 0.24, 0.20, 0.46)
+		for i in 3:
+			var speed := 19.0 + float(i) * 5.5
+			var bx := fposmod(float(i) * 265.0 + _t * speed + _wind_drift_accum * 0.22, vp.x + 180.0) - 90.0
+			var by := vp.y * (0.095 + float(i) * 0.042) + sin(_t * 0.6 + float(i) * 1.9) * 8.0
+			var wing := 4.8 + float(i % 2) * 1.5
+			var flap := sin(_t * 4.4 + float(i) * 2.1) * wing * 0.62
+			var c := Vector2(bx, by)
+			draw_line(c + Vector2(-wing, -flap), c, bird_col, 1.35, true)
+			draw_line(c, c + Vector2(wing, -flap), bird_col, 1.35, true)
+
+	func _draw_lantern_fireflies(vp: Vector2) -> void:
+		var lantern_stages := [
+			"stage_chengdu_wanli", "stage_market_street", "stage_tingyu_rain",
+			"stage_wentian_altar", "stage_cangxuan_altar", "stage_bamboo_pavilion",
+		]
+		if weather_mood != "night" and not (stage_id in lantern_stages):
+			return
+		for i in 6:
+			var side_x := 0.16 if (i % 2 == 0) else 0.84
+			var base_x := vp.x * side_x + sin(_t * (0.85 + float(i % 3) * 0.22) + float(i) * 1.7) * 34.0 + wind_blast_x * 16.0
+			var base_y := vp.y * (0.32 + float(i % 3) * 0.07) + cos(_t * (1.05 + float(i % 2) * 0.3) + float(i) * 1.3) * 18.0
+			var pulse := 0.35 + 0.65 * (0.5 + 0.5 * sin(_t * 2.8 + float(i) * 2.1))
+			draw_circle(Vector2(base_x, base_y), 5.2, Color(1.0, 0.84, 0.42, pulse * 0.16))
+			draw_circle(Vector2(base_x, base_y), 1.9, Color(1.0, 0.94, 0.66, pulse * 0.64))
+
+	func _draw_incense_wisps(vp: Vector2) -> void:
+		var sources: Array[Vector2] = []
+		match stage_id:
+			"stage_tianheng_summit":
+				sources = [Vector2(vp.x * 0.305, vp.y * 0.36)]
+			"stage_wentian_altar":
+				sources = [Vector2(vp.x * 0.24, vp.y * 0.38), Vector2(vp.x * 0.76, vp.y * 0.38)]
+			"stage_north_pass_snow":
+				sources = [Vector2(vp.x * 0.41, vp.y * 0.42), Vector2(vp.x * 0.76, vp.y * 0.45)]
+			"stage_qingcheng_gate":
+				sources = [Vector2(vp.x * 0.50, vp.y * 0.35)]
+		if sources.is_empty():
+			return
+		var wisp_col := Color(0.92, 0.90, 0.86, 0.11) if stage_id != "stage_north_pass_snow" else Color(0.94, 0.95, 0.98, 0.12)
+		for s_idx in sources.size():
+			var origin := sources[s_idx]
+			for wi in 4:
+				var cyc := fmod(_t * 0.34 + float(wi) * 0.25 + float(s_idx) * 0.17, 1.0)
+				var rise := cyc * 96.0
+				var sway := sin(cyc * 4.2 + _t * 1.1 + float(s_idx)) * (8.0 + cyc * 14.0) + wind_blast_x * 24.0 * cyc
+				var fade := sin(cyc * PI)
+				_draw_feathered_wisp(origin + Vector2(sway, -rise), 1.45 + cyc * 1.1, 0.65, 8.0 + cyc * 10.0, Color(wisp_col.r, wisp_col.g, wisp_col.b, wisp_col.a * fade))
+
+	func _draw_feathered_wisp(pos: Vector2, sx: float, sy: float, radius: float, col: Color) -> void:
+		draw_set_transform(pos, 0.0, Vector2(sx, sy))
+		draw_circle(Vector2.ZERO, radius * 1.45, Color(col.r, col.g, col.b, col.a * 0.28))
+		draw_circle(Vector2.ZERO, radius * 1.0, Color(col.r, col.g, col.b, col.a * 0.55))
+		draw_circle(Vector2.ZERO, radius * 0.58, Color(col.r, col.g, col.b, col.a * 0.80))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	func _draw_warm_shafts(vp: Vector2, col: Color) -> void:
+		for sh_i in 3:
+			var x0 := vp.x * (0.14 + float(sh_i) * 0.28) + sin(_t * 0.35 + float(sh_i)) * 14.0
+			var top_w := vp.x * 0.065
+			var bot_w := vp.x * 0.14
+			var drift := vp.x * 0.14
+			var poly := PackedVector2Array([
+				Vector2(x0, 0.0),
+				Vector2(x0 + top_w, 0.0),
+				Vector2(x0 + drift + bot_w, vp.y * 0.82),
+				Vector2(x0 + drift - bot_w * 0.3, vp.y * 0.82),
+			])
+			var pulse := 0.78 + 0.22 * sin(_t * 0.85 + float(sh_i) * 1.7)
+			var cols := PackedColorArray([
+				Color(col.r, col.g, col.b, col.a * pulse),
+				Color(col.r, col.g, col.b, col.a * 0.45 * pulse),
+				Color(col.r, col.g, col.b, 0.0),
+				Color(col.r, col.g, col.b, 0.0),
+			])
+			draw_polygon(poly, cols)
 
 	func _draw() -> void:
 		var vp := size
-		if vp.x < 10.0 or vp.y < 10.0 or weather_mood == "sunny":
+		if vp.x < 10.0 or vp.y < 10.0:
+			return
+		_draw_distant_birds(vp)
+		_draw_incense_wisps(vp)
+		_draw_lantern_fireflies(vp)
+		if weather_mood == "sunny":
 			return
 		if weather_mood == "rain":
-			for i in 48:
-				var rx := fposmod(float(i) * 163.0 - _t * 210.0, vp.x + 120.0) - 60.0
-				var ry := fposmod(float(i) * 97.0 + _t * 680.0, vp.y + 120.0) - 60.0
-				draw_line(Vector2(rx, ry), Vector2(rx - 14.0, ry + 40.0), Color(0.84, 0.95, 1.0, 0.30), 1.3)
+			# Dual-depth rain streaks: far fine slow layer + near longer brighter layer
+			for i in 42:
+				var rx_f := fposmod(float(i) * 151.0 - _t * 145.0 + _wind_drift_accum * 0.65, vp.x + 120.0) - 60.0
+				var ry_f := fposmod(float(i) * 89.0 + _t * 470.0, vp.y + 120.0) - 60.0
+				draw_line(Vector2(rx_f, ry_f), Vector2(rx_f - 9.0 + wind_blast_x * 24.0, ry_f + 26.0), Color(0.78, 0.90, 0.98, 0.20), 0.95)
+			for j in 28:
+				var rx_n := fposmod(float(j) * 197.0 - _t * 245.0 + _wind_drift_accum * 0.65, vp.x + 140.0) - 70.0
+				var ry_n := fposmod(float(j) * 113.0 + _t * 780.0, vp.y + 140.0) - 70.0
+				draw_line(Vector2(rx_n, ry_n), Vector2(rx_n - 16.0 + wind_blast_x * 44.0, ry_n + 46.0), Color(0.88, 0.96, 1.0, 0.34), 1.45)
 			for p_i in 12:
-				var cyc := fmod(_t * 1.5 + float(p_i) * 0.27, 1.0)
+				var cyc := fmod(_t * 1.55 + float(p_i) * 0.27, 1.0)
 				var px := lerpf(vp.x * 0.20, vp.x * 0.80, float(p_i) / 11.0)
 				var py := lerpf(vp.y * 0.48, vp.y * 0.72, float((p_i * 5) % 7) / 6.0)
+				var fade := 1.0 - cyc
 				draw_set_transform(Vector2(px, py), 0.0, Vector2(1.0, 0.35))
-				draw_arc(Vector2.ZERO, 4.0 + cyc * 14.0, 0.0, TAU, 16, Color(0.86, 0.96, 1.0, (1.0 - cyc) * 0.32), 1.4, true)
+				draw_arc(Vector2.ZERO, 4.0 + cyc * 14.0, 0.0, TAU, 16, Color(0.86, 0.96, 1.0, fade * 0.30), 1.3, true)
+				if cyc > 0.22:
+					var cyc2 := (cyc - 0.22) / 0.78
+					draw_arc(Vector2.ZERO, 3.0 + cyc2 * 10.0, 0.0, TAU, 14, Color(0.90, 0.98, 1.0, (1.0 - cyc2) * 0.22), 1.0, true)
 				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		elif weather_mood == "sunset":
-			for m_i in 18:
-				var mx := fposmod(float(m_i) * 197.0 + _t * 24.0, vp.x)
+			_draw_warm_shafts(vp, Color(1.0, 0.84, 0.50, 0.065))
+			for m_i in 22:
+				var mx := fposmod(float(m_i) * 197.0 + _t * 24.0 + _wind_drift_accum * 0.55, vp.x)
 				var my := fposmod(float(m_i) * 131.0 + sin(_t * 1.3 + float(m_i)) * 30.0, vp.y * 0.82)
-				draw_circle(Vector2(mx, my), 3.0, Color(1.0, 0.84, 0.42, 0.38))
+				var mr := 2.0 + float(m_i % 3) * 0.8
+				draw_circle(Vector2(mx, my), mr * 1.8, Color(1.0, 0.82, 0.40, 0.14))
+				draw_circle(Vector2(mx, my), mr, Color(1.0, 0.88, 0.52, 0.36))
 		elif weather_mood == "night":
 			for lp: Vector2 in [Vector2(vp.x * 0.125, vp.y * 0.40), Vector2(vp.x * 0.865, vp.y * 0.40)]:
 				draw_circle(lp, 26.0, Color(1.0, 0.80, 0.38, 0.18))
 				draw_circle(lp, 9.0, Color(1.0, 0.92, 0.64, 0.44))
 			for ff in 16:
-				var fx := fposmod(float(ff) * 179.0 + sin(_t * 0.9 + float(ff)) * 38.0, vp.x * 0.84) + vp.x * 0.08
+				var fx := fposmod(float(ff) * 179.0 + sin(_t * 0.9 + float(ff)) * 38.0 + _wind_drift_accum * 0.55, vp.x * 0.84) + vp.x * 0.08
 				var fy := vp.y * 0.38 + fposmod(float(ff) * 53.0 + cos(_t * 1.2 + float(ff)) * 22.0, vp.y * 0.34)
 				var fa := 0.35 + 0.65 * (0.5 + 0.5 * sin(_t * 2.6 + float(ff)))
 				draw_circle(Vector2(fx, fy), 2.8, Color(0.86, 1.0, 0.48, fa * 0.72))
 		elif weather_mood == "westlake_mist":
 			for wi in 10:
-				var wx := fposmod(float(wi) * 211.0 + _t * (18.0 + float(wi % 3) * 7.0), vp.x + 220.0) - 110.0
+				var wx := fposmod(float(wi) * 211.0 + _t * (18.0 + float(wi % 3) * 7.0) + _wind_drift_accum * 0.55, vp.x + 240.0) - 120.0
 				var wy := vp.y * 0.54 + float(wi % 5) * (vp.y * 0.065) + sin(_t * 0.7 + float(wi)) * 10.0
-				draw_set_transform(Vector2(wx, wy), 0.0, Vector2(3.6, 0.42))
-				draw_circle(Vector2.ZERO, 26.0, Color(0.84, 0.96, 0.98, 0.075))
-				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+				_draw_feathered_wisp(Vector2(wx, wy), 3.8, 0.42, 24.0, Color(0.84, 0.96, 0.98, 0.065))
 		elif weather_mood == "moon_wisps":
 			for mi in 14:
-				var mx2 := vp.x * 0.10 + fposmod(float(mi) * 173.0 + sin(_t * 0.8 + float(mi)) * 28.0, vp.x * 0.80)
+				var mx2 := vp.x * 0.10 + fposmod(float(mi) * 173.0 + sin(_t * 0.8 + float(mi)) * 28.0 + _wind_drift_accum * 0.55, vp.x * 0.80)
 				var my2 := vp.y * 0.78 - fposmod(_t * 26.0 + float(mi) * 41.0, vp.y * 0.52)
 				var ma := 0.25 + 0.55 * (0.5 + 0.5 * sin(_t * 2.2 + float(mi)))
-				draw_circle(Vector2(mx2, my2), 2.4, Color(0.76, 0.92, 1.0, ma * 0.55))
+				draw_circle(Vector2(mx2, my2), 5.0, Color(0.76, 0.92, 1.0, ma * 0.18))
+				draw_circle(Vector2(mx2, my2), 2.4, Color(0.84, 0.96, 1.0, ma * 0.55))
 		elif weather_mood == "autumn_leaves":
-			for li in 18:
-				var lx := fposmod(float(li) * 149.0 + _t * 64.0 + sin(_t * 1.5 + float(li)) * 22.0, vp.x + 80.0) - 40.0
+			_draw_warm_shafts(vp, Color(1.0, 0.78, 0.42, 0.055))
+			for li in 22:
+				var lx := fposmod(float(li) * 149.0 + _t * 64.0 + sin(_t * 1.5 + float(li)) * 22.0 + _wind_drift_accum * 1.45, vp.x + 80.0) - 40.0
 				var ly := fposmod(float(li) * 89.0 + _t * 48.0, vp.y * 0.88)
-				var rot := _t * 2.1 + float(li) * 0.9
-				var lcol := Color(0.96, 0.48, 0.22, 0.56) if (li % 2 == 0) else Color(0.98, 0.80, 0.30, 0.52)
-				var d := Vector2(cos(rot), sin(rot)) * 5.2
+				var rot := _t * 2.1 + float(li) * 0.9 + wind_blast_x * 3.0
+				var lcol := Color(0.96, 0.48, 0.22, 0.58) if (li % 2 == 0) else Color(0.98, 0.80, 0.30, 0.54)
+				var d := Vector2(cos(rot), sin(rot)) * (4.6 + float(li % 3) * 1.1)
 				draw_line(Vector2(lx, ly) - d, Vector2(lx, ly) + d, lcol, 2.2)
 		elif weather_mood == "tianheng_clouds":
 			for ci in 8:
-				var cx := fposmod(float(ci) * 240.0 + _t * (14.0 + float(ci % 3) * 6.0), vp.x + 260.0) - 130.0
+				var cx := fposmod(float(ci) * 240.0 + _t * (14.0 + float(ci % 3) * 6.0) + _wind_drift_accum * 0.55, vp.x + 280.0) - 140.0
 				var cy := vp.y * (0.20 + float(ci % 4) * 0.08) + sin(_t * 0.65 + float(ci)) * 8.0
-				draw_set_transform(Vector2(cx, cy), 0.0, Vector2(4.2, 0.45))
-				draw_circle(Vector2.ZERO, 28.0, Color(0.98, 0.82, 0.52, 0.065))
-				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-			for ei in 14:
-				var ex := vp.x * 0.14 + fposmod(float(ei) * 167.0 + sin(_t * 1.1 + float(ei)) * 26.0, vp.x * 0.72)
+				_draw_feathered_wisp(Vector2(cx, cy), 4.4, 0.44, 26.0, Color(0.98, 0.82, 0.52, 0.055))
+			for ei in 16:
+				var ex := vp.x * 0.14 + fposmod(float(ei) * 167.0 + sin(_t * 1.1 + float(ei)) * 26.0 + _wind_drift_accum * 0.55, vp.x * 0.72)
 				var ey := vp.y * 0.78 - fposmod(_t * 32.0 + float(ei) * 39.0, vp.y * 0.58)
 				var ea := 0.28 + 0.52 * (0.5 + 0.5 * sin(_t * 2.8 + float(ei)))
-				draw_circle(Vector2(ex, ey), 2.3, Color(1.0, 0.80, 0.34, ea * 0.70))
+				draw_circle(Vector2(ex, ey), 4.6, Color(1.0, 0.76, 0.30, ea * 0.20))
+				draw_circle(Vector2(ex, ey), 2.3, Color(1.0, 0.84, 0.42, ea * 0.70))
 		elif weather_mood == "north_snow":
 			for lp_n: Vector2 in [Vector2(vp.x * 0.41, vp.y * 0.42), Vector2(vp.x * 0.76, vp.y * 0.45)]:
 				var flick := 0.86 + 0.14 * sin(_t * 6.4 + lp_n.x)
 				draw_circle(lp_n, 28.0 * flick, Color(1.0, 0.56, 0.18, 0.14))
 				draw_circle(lp_n, 10.0 * flick, Color(1.0, 0.84, 0.42, 0.32))
-			for si in 38:
-				var sx := fposmod(float(si) * 141.0 + _t * (48.0 + float(si % 3) * 16.0) + sin(_t * 1.4 + float(si)) * 18.0, vp.x + 80.0) - 40.0
-				var sy := fposmod(float(si) * 83.0 + _t * (95.0 + float(si % 4) * 24.0), vp.y + 40.0) - 20.0
-				var sr := 1.6 + float(si % 3) * 0.85
-				draw_circle(Vector2(sx, sy), sr, Color(0.92, 0.96, 1.0, 0.62 if (si % 2 == 0) else 0.40))
+			# Dual-depth snowfall: far tiny crisp flakes + near larger soft-halo flakes
+			for sf in 28:
+				var sx_f := fposmod(float(sf) * 137.0 + _t * 34.0 + sin(_t * 1.1 + float(sf)) * 12.0 + _wind_drift_accum * 0.85, vp.x + 80.0) - 40.0
+				var sy_f := fposmod(float(sf) * 79.0 + _t * 68.0, vp.y + 40.0) - 20.0
+				draw_circle(Vector2(sx_f, sy_f), 1.35, Color(0.90, 0.95, 1.0, 0.38))
+			for sn in 20:
+				var sx_n := fposmod(float(sn) * 179.0 + _t * 64.0 + sin(_t * 1.7 + float(sn)) * 22.0 + _wind_drift_accum * 1.35, vp.x + 80.0) - 40.0
+				var sy_n := fposmod(float(sn) * 97.0 + _t * 122.0, vp.y + 40.0) - 20.0
+				var sr_n := 2.2 + float(sn % 3) * 0.75
+				if absf(wind_blast_x) > 0.18:
+					draw_line(Vector2(sx_n, sy_n), Vector2(sx_n - wind_blast_x * 16.0, sy_n - 5.0), Color(0.94, 0.98, 1.0, clampf(absf(wind_blast_x) * 0.45, 0.10, 0.42)), 1.6)
+				draw_circle(Vector2(sx_n, sy_n), sr_n * 1.9, Color(0.92, 0.96, 1.0, 0.16))
+				draw_circle(Vector2(sx_n, sy_n), sr_n, Color(0.95, 0.98, 1.0, 0.62))

@@ -23,6 +23,7 @@ const STRIP_ROWS := {
 
 var _world: Node3D
 var _camera: Camera3D
+var _stage_host: Control = null
 var _sun: DirectionalLight3D
 var _env: Environment
 var _base_sun_energy := 0.86
@@ -62,11 +63,13 @@ static var _earth_crack_shader: Shader
 static var _glow_shader: Shader
 static var _beam_shader: Shader
 static var _shockwave_ring_shader: Shader
+static var _fleck_quad: QuadMesh
 
 
 func setup(world: Node3D, camera: Camera3D, ui_parent: Control) -> void:
 	_world = world
 	_camera = camera
+	_stage_host = ui_parent
 	for child in _world.get_children():
 		if child is DirectionalLight3D and _sun == null:
 			_sun = child as DirectionalLight3D
@@ -869,9 +872,97 @@ func spawn_boot_dust(world_foot_pos: Vector3, move_facing_sign: float, tint := C
 	)
 	if pscale >= 0.5:
 		if _stage_footstep_kind == "water":
-			spawn_qi_shockwave_ring(world_foot_pos, eff_tint.lightened(0.20), 0.54 * eff_scl, 0.28)
+			spawn_qi_shockwave_ring(world_foot_pos, eff_tint.lightened(0.22), 0.56 * eff_scl, 0.28)
+		elif _stage_footstep_kind == "snow":
+			spawn_qi_shockwave_ring(world_foot_pos, Color("#e8f5ff"), 0.46 * eff_scl, 0.26)
 		elif _stage_footstep_kind == "rune":
 			spawn_qi_shockwave_ring(world_foot_pos, eff_tint, 0.58 * eff_scl, 0.30)
+	_spawn_footstep_terrain_flecks(world_foot_pos, move_facing_sign, eff_tint, eff_scl, pscale)
+
+
+func _spawn_footstep_terrain_flecks(world_foot_pos: Vector3, move_facing_sign: float, eff_tint: Color, eff_scl: float, pscale: float) -> void:
+	if _world == null or pscale < 0.35:
+		return
+	if _fleck_quad == null:
+		_fleck_quad = QuadMesh.new()
+		_fleck_quad.size = Vector2(0.09, 0.09)
+	var kind := _stage_footstep_kind
+	var count := 3
+	if kind == "water" or kind == "leaves":
+		count = 4
+	elif kind == "snow":
+		count = 5
+	for i: int in range(count):
+		var frac := float(i) / maxf(1.0, float(count - 1))
+		var seed_a := fmod(world_foot_pos.x * 3.7 + world_foot_pos.z * 5.3 + float(i) * 1.9, TAU)
+		var mi := MeshInstance3D.new()
+		mi.mesh = _fleck_quad
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.no_depth_test = false
+		var start_pos := world_foot_pos + Vector3((frac - 0.5) * 0.24 - 0.08 * move_facing_sign, 0.06, sin(seed_a) * 0.10)
+		var end_pos := start_pos
+		var apex_y := 0.22
+		var dur := 0.30
+		var base_col := eff_tint
+		if kind == "water":
+			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+			base_col = Color("#d8f6ff")
+			apex_y = (0.26 + frac * 0.20) * eff_scl
+			end_pos += Vector3(-move_facing_sign * (0.22 + frac * 0.16) + cos(seed_a) * 0.12, 0.02, sin(seed_a) * 0.18)
+			dur = 0.28 + frac * 0.08
+			mi.scale = Vector3.ONE * (0.85 + 0.35 * frac) * eff_scl
+		elif kind == "snow":
+			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+			base_col = Color("#eef7ff")
+			apex_y = (0.18 + frac * 0.16) * eff_scl
+			end_pos += Vector3(-move_facing_sign * (0.18 + frac * 0.14) + cos(seed_a) * 0.18, 0.04, sin(seed_a) * 0.16)
+			dur = 0.30 + frac * 0.12
+			mi.scale = Vector3.ONE * (0.95 + 0.45 * frac) * eff_scl
+		elif kind == "leaves":
+			mat.billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED
+			mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+			var warm_leaf := eff_tint.r > eff_tint.g + 0.08
+			base_col = Color("#eb8d44") if (warm_leaf and i % 2 == 0) else (Color("#f0c456") if warm_leaf else (Color("#8ec97e") if i % 2 == 0 else Color("#cbe6a4")))
+			apex_y = (0.24 + frac * 0.24) * eff_scl
+			end_pos += Vector3(-move_facing_sign * (0.24 + frac * 0.20) + cos(seed_a) * 0.16, 0.06 + frac * 0.12, sin(seed_a) * 0.20)
+			dur = 0.38 + frac * 0.14
+			mi.scale = Vector3(1.4, 0.65, 1.0) * eff_scl
+			mi.rotation = Vector3(-0.35, seed_a * 0.4, seed_a)
+		elif kind == "rune":
+			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+			base_col = eff_tint.lightened(0.25)
+			apex_y = (0.35 + frac * 0.23) * eff_scl
+			end_pos += Vector3(cos(seed_a) * 0.18, apex_y, sin(seed_a) * 0.18)
+			dur = 0.32
+			mi.scale = Vector3.ONE * (0.75 + 0.30 * frac) * eff_scl
+		else:
+			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+			apex_y = (0.14 + frac * 0.14) * eff_scl
+			end_pos += Vector3(-move_facing_sign * (0.20 + frac * 0.18) + cos(seed_a) * 0.12, 0.02, sin(seed_a) * 0.14)
+			dur = 0.26 + frac * 0.08
+			mi.scale = Vector3.ONE * (0.80 + 0.30 * frac) * eff_scl
+		mat.albedo_color = Color(base_col.r, base_col.g, base_col.b, 0.88)
+		mi.material_override = mat
+		mi.position = start_pos
+		_world.add_child(mi)
+		_track(mi)
+		var tw := mi.create_tween()
+		tw.set_parallel(true)
+		tw.tween_method(func(u: float) -> void:
+			if not is_instance_valid(mi):
+				return
+			var p := start_pos.lerp(end_pos, u)
+			if kind != "rune":
+				p.y += sin(u * PI) * apex_y
+			mi.position = p
+			if kind == "leaves":
+				mi.rotation.z = seed_a + u * 4.2 * (1.0 if i % 2 == 0 else -1.0)
+			mat.albedo_color.a = 0.88 * (1.0 - u * u)
+		, 0.0, 1.0, dur)
+		tw.chain().tween_callback(mi.queue_free)
 
 
 func spawn_combat_point_light(world_pos: Vector3, color: Color, peak_energy := 2.2, omni_range := 4.2, duration := 0.26) -> void:
@@ -896,6 +987,8 @@ func spawn_combat_point_light(world_pos: Vector3, color: Color, peak_energy := 2
 	_world.add_child(light)
 	_active_point_lights.append(light)
 	_track(light)
+	if _stage_host != null and is_instance_valid(_stage_host) and _stage_host.has_method("pulse_painted_ground_light"):
+		_stage_host.call("pulse_painted_ground_light", world_pos, color, peak_energy, duration)
 	var tw := light.create_tween()
 	tw.tween_property(light, "light_energy", 0.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(func() -> void:
@@ -908,6 +1001,8 @@ func spawn_combat_point_light(world_pos: Vector3, color: Color, peak_energy := 2
 func spawn_qi_shockwave_ring(ground_pos: Vector3, color: Color, max_radius := 1.65, duration := 0.34) -> void:
 	if _world == null:
 		return
+	if max_radius >= 1.15 and _stage_host != null and is_instance_valid(_stage_host) and _stage_host.has_method("pulse_combat_wind_blast"):
+		_stage_host.call("pulse_combat_wind_blast", ground_pos, 0.0, clampf((max_radius - 0.9) * 0.65, 0.35, 1.35), duration + 0.15)
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(max_radius * 2.0, max_radius * 2.0)
 	var rmat := ShaderMaterial.new()
@@ -1103,6 +1198,8 @@ func spawn_heavy_crush(ground_pos: Vector3, qi_color := Color("#ffa034"), scale_
 	spawn_compact_ground_crack(ground_pos, 1.35 * scale_mult)
 	spawn_combat_point_light(ground_pos + Vector3(0.0, 0.65, 0.25), qi_color, 2.9 * scale_mult, 5.4, 0.34)
 	spawn_qi_shockwave_ring(ground_pos, qi_color, 1.98 * scale_mult, 0.38)
+	if _stage_host != null and is_instance_valid(_stage_host) and _stage_host.has_method("pulse_combat_wind_blast"):
+		_stage_host.call("pulse_combat_wind_blast", ground_pos, 0.0, clampf(0.95 * scale_mult, 0.5, 1.4), 0.55)
 
 
 ## Water-geyser splash burst when knocking a foe into West Lake / Jinjiang River water edges (`逼水落澜`).

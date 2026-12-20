@@ -189,10 +189,13 @@ func _make_ground_shadow_pair(parent_node: Node3D, prefix: String) -> Dictionary
 		_contact_shadow_shader_res = Shader.new()
 		_contact_shadow_shader_res.code = """shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never;
+uniform float opacity = 0.36;
 void fragment() {
-	float d = length((UV - vec2(0.5)) * 2.0);
-	ALBEDO = vec3(0.05, 0.06, 0.08);
-	ALPHA = pow(max(0.0, 1.0 - d), 1.75) * 0.30;
+	vec2 q = (UV - vec2(0.5)) * 2.0;
+	float d = length(q);
+	float core = pow(max(0.0, 1.0 - length(q * vec2(1.0, 1.25)) * 1.35), 1.6);
+	ALBEDO = vec3(0.06, 0.07, 0.10);
+	ALPHA = clamp(pow(max(0.0, 1.0 - d), 1.75) * 0.72 + core * 0.45, 0.0, 1.0) * opacity;
 }
 """
 	if _sun_shadow_shader_res == null:
@@ -202,24 +205,66 @@ render_mode unshaded, cull_disabled, depth_draw_never;
 uniform sampler2D sprite_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec4 region_uv = vec4(0.0, 0.0, 1.0, 1.0);
 uniform bool flip_h = false;
-uniform float opacity = 0.26;
-void fragment() {
-	vec2 lu = UV;
-	lu.x = clamp((lu.x - 0.5) + (1.0 - lu.y) * 0.14 + 0.5, 0.02, 0.98);
-	if (flip_h) {
-		lu.x = 1.0 - lu.x;
+uniform vec2 card_size = vec2(0.80, 1.60);
+uniform float boot_pad = 0.0;
+uniform vec2 sun_ground = vec2(0.40, -0.57);
+uniform float opacity = 0.42;
+uniform float penumbra_softness = 1.0;
+uniform vec3 shadow_rgb = vec3(0.10, 0.12, 0.18);
+
+void vertex() {
+	float h_frac = 1.0 - UV.y;
+	float g_len = max(0.001, length(sun_ground));
+	vec2 D = sun_ground / g_len;
+	float s_z = (D.y >= 0.0) ? 1.0 : -1.0;
+	vec2 perp_D = vec2(abs(D.y), -s_z * D.x);
+	vec2 lat_axis = normalize(mix(vec2(1.0, 0.0), perp_D, 0.66 * smoothstep(0.0, 0.34, h_frac)));
+	vec2 cast = sun_ground * (h_frac * card_size.y);
+	vec2 pos = lat_axis * ((UV.x - 0.5) * card_size.x) + cast;
+	VERTEX = vec3(pos.x, 0.0, pos.y);
+}
+
+float samp_a(vec2 lu) {
+	if (lu.x < 0.0 || lu.x > 1.0 || lu.y < 0.0 || lu.y > 1.0) {
+		return 0.0;
 	}
-	vec2 uv = region_uv.xy + clamp(lu, vec2(0.01), vec2(0.99)) * region_uv.zw;
-	float a = texture(sprite_tex, uv).a;
-	float fade = smoothstep(0.0, 0.22, UV.y);
-	ALBEDO = vec3(0.07, 0.09, 0.14);
-	ALPHA = smoothstep(0.25, 0.72, a) * opacity * mix(0.62, 1.0, fade);
+	float sx = flip_h ? (1.0 - lu.x) : lu.x;
+	return texture(sprite_tex, region_uv.xy + vec2(clamp(sx, 0.002, 0.998), clamp(lu.y, 0.002, 0.998)) * region_uv.zw).a;
+}
+
+void fragment() {
+	float h_frac = 1.0 - UV.y;
+	vec2 lu = vec2(UV.x, (1.0 - boot_pad) - h_frac * (1.0 - boot_pad));
+	float blur_r = 0.0012 + pow(h_frac, 1.15) * 0.024 * penumbra_softness;
+	vec2 blur_uv = vec2(blur_r * 1.15, blur_r * 0.92);
+	float ign_rot = fract(52.9829189 * fract(dot(floor(FRAGCOORD.xy), vec2(0.06711056, 0.00583715)))) * 0.52;
+	float acc = 0.0;
+	float w_sum = 0.0;
+	for (int i = 0; i < 12; i++) {
+		float fi = float(i);
+		float r_i = sqrt((fi + 0.5) / 12.0);
+		float theta = fi * 2.39996323 + ign_rot;
+		float w = exp(-r_i * r_i * 1.35);
+		acc += samp_a(lu + vec2(cos(theta), sin(theta)) * (r_i * blur_uv)) * w;
+		w_sum += w;
+	}
+	float occ = acc / max(0.001, w_sum);
+	if (occ < 0.025) {
+		discard;
+	}
+	float umbra = smoothstep(0.36, 0.78, occ);
+	float penumbra = smoothstep(0.03, 0.68, occ);
+	float shape_m = mix(penumbra * 0.92, umbra, 0.36);
+	float dist_fade = mix(1.0, 0.68, pow(h_frac, 1.25));
+	ALBEDO = shadow_rgb;
+	ALPHA = clamp(shape_m * dist_fade * opacity, 0.0, 0.85);
 }
 """
 	var cm := PlaneMesh.new()
 	cm.size = Vector2(0.52, 0.28)
 	var cmat := ShaderMaterial.new()
 	cmat.shader = _contact_shadow_shader_res
+	cmat.set_shader_parameter("opacity", _shadow_contact_opacity())
 	var contact := MeshInstance3D.new()
 	contact.name = prefix + "ContactShadow"
 	contact.mesh = cm
@@ -230,19 +275,75 @@ void fragment() {
 	parent_node.add_child(contact)
 
 	var sm := PlaneMesh.new()
-	sm.size = Vector2(1.22, 1.00)
+	sm.size = Vector2(1.0, 1.0)
+	sm.subdivide_width = 8
+	sm.subdivide_depth = 16
 	var sun_mat := ShaderMaterial.new()
 	sun_mat.shader = _sun_shadow_shader_res
-	sun_mat.set_shader_parameter("opacity", 0.16)
+	_apply_shadow_style_to_mat(sun_mat)
 	var sun := MeshInstance3D.new()
 	sun.name = prefix + "SunSilhouetteShadow"
 	sun.mesh = sm
 	sun.material_override = sun_mat
-	sun.position = Vector3(0.18, 0.002, -0.18)
+	sun.position = Vector3(0.0, 0.002, 0.0)
 	sun.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	sun.custom_aabb = AABB(Vector3(-1.5, -0.2, -1.5), Vector3(3.0, 1.0, 3.0))
+	sun.custom_aabb = AABB(Vector3(-3.0, -0.4, -3.0), Vector3(6.0, 1.4, 6.0))
+	sun.extra_cull_margin = 2.0
 	parent_node.add_child(sun)
-	return {"contact": contact, "sun": sun, "sun_mat": sun_mat}
+	return {"contact": contact, "sun": sun, "sun_mat": sun_mat, "contact_mat": cmat}
+
+
+func _stage_sun_ground() -> Vector2:
+	if stage != null and is_instance_valid(stage):
+		var sun_v: Variant = stage.get("sun")
+		if sun_v is DirectionalLight3D and is_instance_valid(sun_v):
+			var ray: Vector3 = -(sun_v as DirectionalLight3D).basis.z
+			var g := Vector2(ray.x, ray.z) / maxf(0.25, -ray.y)
+			# Shortened so painted streets never get long shadows climbing walls/facades.
+			return (g * 0.55).limit_length(0.40)
+	return Vector2(0.25, -0.20)
+
+
+func _shadow_style() -> Dictionary:
+	var phase := _city_time_phase
+	var op := 0.42
+	var soft := 1.0
+	var rgb := Vector3(0.10, 0.12, 0.18)
+	match phase:
+		"dusk", "sunset":
+			op = 0.46
+			rgb = Vector3(0.10, 0.11, 0.18)
+		"rain":
+			op = 0.26
+			soft = 1.6
+			rgb = Vector3(0.08, 0.11, 0.17)
+		"night":
+			op = 0.30
+			soft = 1.35
+			rgb = Vector3(0.06, 0.08, 0.16)
+	return {"opacity": op, "softness": soft, "rgb": rgb}
+
+
+func _shadow_contact_opacity() -> float:
+	return 0.30 if _city_time_phase in ["rain", "night"] else 0.36
+
+
+func _apply_shadow_style_to_mat(sun_mat: ShaderMaterial) -> void:
+	if sun_mat == null:
+		return
+	var st := _shadow_style()
+	sun_mat.set_shader_parameter("opacity", float(st["opacity"]))
+	sun_mat.set_shader_parameter("penumbra_softness", float(st["softness"]))
+	sun_mat.set_shader_parameter("shadow_rgb", st["rgb"] as Vector3)
+	sun_mat.set_shader_parameter("sun_ground", _stage_sun_ground())
+
+
+func _refresh_shadow_styles() -> void:
+	for m: ShaderMaterial in [_player_sun_shadow_mat, _follower_sun_shadow_mat]:
+		_apply_shadow_style_to_mat(m)
+	for c: MeshInstance3D in [_player_contact_shadow, _follower_contact_shadow]:
+		if is_instance_valid(c) and c.material_override is ShaderMaterial:
+			(c.material_override as ShaderMaterial).set_shader_parameter("opacity", _shadow_contact_opacity())
 
 
 func _create_player_ground_shadows() -> void:
@@ -343,6 +444,15 @@ func _set_sheet_frame(spr: Sprite3D, sheet: Texture2D, idle: Texture2D, moving: 
 		sun_mat.set_shader_parameter("sprite_tex", active_tex)
 		sun_mat.set_shader_parameter("region_uv", r_uv)
 		sun_mat.set_shader_parameter("flip_h", face_left)
+		var reg_px := spr.region_rect.size if spr.region_enabled else (active_tex.get_size() if active_tex != null else Vector2(256.0, 288.0))
+		var card := reg_px * spr.pixel_size
+		card.y /= CAMERA_PITCH_COS
+		sun_mat.set_shader_parameter("card_size", card)
+		var bp := 0.0
+		if spr.region_enabled:
+			bp = (LOCO_CELL.y - LOCO_FOOT_Y) / LOCO_CELL.y
+		sun_mat.set_shader_parameter("boot_pad", bp)
+		sun_mat.set_shader_parameter("sun_ground", _stage_sun_ground())
 
 
 func _apply_player_frame(moving: bool, dt: float) -> void:
@@ -409,6 +519,7 @@ func apply_city_lighting_profile(city_id: String, time_phase := "day") -> void:
 		_apply_city_profile_to_mat(_player_vol_mat, city_id, time_phase)
 	if _follower_vol_mat != null:
 		_apply_city_profile_to_mat(_follower_vol_mat, city_id, time_phase)
+	_refresh_shadow_styles()
 
 
 static func _apply_city_profile_to_mat(mat: ShaderMaterial, city_id: String, time_phase: String) -> void:

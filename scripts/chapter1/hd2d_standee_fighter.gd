@@ -80,8 +80,16 @@ var _rim_peak_color := Color(1.0, 0.86, 0.62, 0.0)
 var _weather_rim_color := Color(1.0, 0.88, 0.66, 0.14)
 var _weather_env_tint := Color.WHITE
 var _weather_wet_sheen := 0.0
-var _sun_shadow_vec := Vector2(0.58, -0.52)
-var _sun_shadow_opacity := 0.34
+var _sun_shadow_vec := Vector2(0.62, 0.42)
+var _sun_shadow_opacity := 0.66
+var _sun_shadow_len := 0.86
+var _sun_shadow_softness := 1.0
+var _sun_shadow_mul_tint := Color(0.38, 0.45, 0.56)
+var _direct_light_occlusion := 0.0
+var _local_light_shadow_offset := Vector2.ZERO
+var _plate_tex_ref: Texture2D = null
+var _plate_uv_rect := Vector4(0.0, 0.0, 1.0, 1.0)
+var _plate_mood_tint := Vector3(1.0, 1.0, 1.0)
 
 # Multi-frame sword clip + frame-accurate event triggers
 var _active_clip := ""
@@ -122,6 +130,7 @@ static var _ghost_shader: Shader
 static var _blade_glint_shader: Shader
 static var _planar_refl_shader: Shader
 static var _atlas_cache: Dictionary = {}
+static var _boot_pad_cache: Dictionary = {}
 
 var _century_cd_enabled := false
 var _blade_glint_inst: MeshInstance3D = null
@@ -135,6 +144,8 @@ var _depth_clip_guard: float = 0.04
 var _cd_flash_shadow_timer := 0.0
 var _inertia_pos := 0.0
 var _inertia_vel := 0.0
+var _painted_ground_shadow_enabled: bool = false
+var _cloud_shade: float = 1.0
 
 
 static func _load_atlas_page(clip_id: String, page_idx: int) -> Texture2D:
@@ -296,6 +307,10 @@ func set_wind_state(w_time: float, w_gust: float) -> void:
 		_sun_shadow_mat.set_shader_parameter("wind_gust", eff_gust)
 
 
+func nudge_wind_impulse(vel_delta: float) -> void:
+	_inertia_vel = clampf(_inertia_vel + vel_delta, -14.0, 14.0)
+
+
 func set_weather_lighting(env_tint: Color, rim_col: Color, wet_sheen: float, sun_shadow_vec: Vector2, sun_shadow_alpha: float) -> void:
 	_weather_env_tint = env_tint
 	_weather_rim_color = rim_col
@@ -348,6 +363,129 @@ func set_adaptive_stage_lighting(bounce_override: Color, canopy_eaves: float) ->
 	if _planar_refl_mat != null:
 		var refl_o := maxf(_planar_refl_opacity, 0.24) if (bounce_override.a > 0.28 and bounce_override.b > 0.70) else _planar_refl_opacity
 		_planar_refl_mat.set_shader_parameter("refl_opacity", refl_o)
+
+
+func set_spatial_lighting(c_shade: float, zone_rim: Color, use_zone_override := true) -> void:
+	_cloud_shade = clampf(c_shade, 0.65, 1.05)
+	if _material != null:
+		_material.set_shader_parameter("cloud_shade", _cloud_shade)
+		_material.set_shader_parameter("zone_light_rim", zone_rim)
+		_material.set_shader_parameter("zone_light_override", 1.0 if use_zone_override else 0.0)
+
+
+func set_shadow_style(shadow_len: float, softness: float, mul_tint: Color, sun_contrast := 0.30) -> void:
+	_sun_shadow_len = clampf(shadow_len, 0.25, 1.80)
+	_sun_shadow_softness = clampf(softness, 0.4, 2.6)
+	_sun_shadow_mul_tint = mul_tint
+	var tint_v := Vector3(mul_tint.r, mul_tint.g, mul_tint.b)
+	if _sun_shadow_mat != null:
+		_sun_shadow_mat.set_shader_parameter("shadow_len", _sun_shadow_len)
+		_sun_shadow_mat.set_shader_parameter("penumbra_softness", _sun_shadow_softness)
+		_sun_shadow_mat.set_shader_parameter("shadow_mul_tint", tint_v)
+	if _shadow_mat != null:
+		_shadow_mat.set_shader_parameter("shadow_mul_tint", tint_v)
+	if _material != null:
+		_material.set_shader_parameter("sun_side_contrast", clampf(sun_contrast, 0.0, 1.0))
+
+
+func set_shadow_plate_context(plate_tex: Texture2D, uv_rect: Vector4, mood_tint := Vector3.ONE) -> void:
+	_plate_tex_ref = plate_tex
+	_plate_uv_rect = uv_rect
+	_plate_mood_tint = mood_tint
+	var has_pt := plate_tex != null
+	if _sun_shadow_mat != null:
+		_sun_shadow_mat.set_shader_parameter("has_plate_tex", has_pt)
+		if has_pt:
+			_sun_shadow_mat.set_shader_parameter("plate_tex", plate_tex)
+		_sun_shadow_mat.set_shader_parameter("plate_uv_rect", uv_rect)
+		_sun_shadow_mat.set_shader_parameter("plate_mood_tint", mood_tint)
+	if _shadow_mat != null:
+		_shadow_mat.set_shader_parameter("has_plate_tex", has_pt)
+		if has_pt:
+			_shadow_mat.set_shader_parameter("plate_tex", plate_tex)
+		_shadow_mat.set_shader_parameter("plate_uv_rect", uv_rect)
+		_shadow_mat.set_shader_parameter("plate_mood_tint", mood_tint)
+
+
+func set_shadow_environment_modulation(direct_occ: float, local_light_off := Vector2.ZERO) -> void:
+	_direct_light_occlusion = clampf(direct_occ, 0.0, 0.90)
+	_local_light_shadow_offset = local_light_off
+
+
+func set_sun_shadow_vector(sun_shadow_vec: Vector2, sun_shadow_alpha: float) -> void:
+	_sun_shadow_vec = sun_shadow_vec
+	_sun_shadow_opacity = clampf(sun_shadow_alpha, 0.08, 0.86)
+	if _sun_shadow_mat != null:
+		_sun_shadow_mat.set_shader_parameter("shadow_dir", _sun_shadow_vec)
+		_sun_shadow_mat.set_shader_parameter("opacity", _sun_shadow_opacity)
+
+
+func set_painted_ground_shadow_enabled(enabled: bool) -> void:
+	_painted_ground_shadow_enabled = enabled
+	if enabled and _sun_shadow_inst == null:
+		_build_sun_silhouette_shadow()
+	if _sun_shadow_inst != null:
+		_sun_shadow_inst.visible = enabled and not _defeated
+		if enabled and _current_tex != null:
+			_sync_sun_shadow_texture(_current_tex, _current_region)
+	if enabled and _plate_tex_ref != null:
+		set_shadow_plate_context(_plate_tex_ref, _plate_uv_rect, _plate_mood_tint)
+
+
+func _compute_boot_pad_frac(tex: Texture2D, region: Rect2) -> float:
+	if tex == null:
+		return 0.0
+	var key := "%d_%d_%d_%d_%d" % [tex.get_rid().get_id(), int(region.position.x), int(region.position.y), int(region.size.x), int(region.size.y)]
+	if _boot_pad_cache.has(key):
+		return float(_boot_pad_cache[key])
+	var img := tex.get_image()
+	var pad := 0.0
+	if img != null and region.size.x > 4.0 and region.size.y > 4.0:
+		if img.is_compressed():
+			img.decompress()
+		var x0 := clampi(int(region.position.x), 0, img.get_width() - 1)
+		var x1 := clampi(int(region.position.x + region.size.x) - 1, x0, img.get_width() - 1)
+		var y0 := clampi(int(region.position.y), 0, img.get_height() - 1)
+		var y1 := clampi(int(region.position.y + region.size.y) - 1, y0, img.get_height() - 1)
+		var max_opaque_y := y1
+		var found := false
+		var min_scan := maxi(y0, y1 - int(region.size.y * 0.22))
+		for yy in range(y1, min_scan - 1, -1):
+			for xx in range(x0, x1 + 1, 2):
+				if img.get_pixel(xx, yy).a > 0.28:
+					max_opaque_y = yy
+					found = true
+					break
+			if found:
+				break
+		if found:
+			pad = clampf(float(y1 - max_opaque_y) / maxf(1.0, float(y1 - y0 + 1)), 0.0, 0.16)
+	_boot_pad_cache[key] = pad
+	return pad
+
+
+func _sync_sun_shadow_texture(tex: Texture2D, region: Rect2) -> void:
+	if tex == null:
+		return
+	var tw := maxf(1.0, float(tex.get_width()))
+	var th := maxf(1.0, float(tex.get_height()))
+	var uv_vec := Vector4(region.position.x / tw, region.position.y / th, region.size.x / tw, region.size.y / th)
+	var should_flip := (_display_facing_sign * _natural_facing) < 0.0
+	var shadow_w: float = _card_world_size.x * lerpf(1.0, 0.86, absf(sin(_turn_angle_val)))
+	var boot_pad := _compute_boot_pad_frac(tex, region)
+	if _sun_shadow_mat != null:
+		_sun_shadow_mat.set_shader_parameter("sprite_tex", tex)
+		_sun_shadow_mat.set_shader_parameter("uv_rect", uv_vec)
+		_sun_shadow_mat.set_shader_parameter("flip_h", should_flip)
+		_sun_shadow_mat.set_shader_parameter("card_size", Vector2(shadow_w, _card_world_size.y))
+		_sun_shadow_mat.set_shader_parameter("boot_pad", boot_pad)
+	if _shadow_mat != null:
+		_shadow_mat.set_shader_parameter("has_sprite_tex", true)
+		_shadow_mat.set_shader_parameter("sprite_tex", tex)
+		_shadow_mat.set_shader_parameter("uv_rect", uv_vec)
+		_shadow_mat.set_shader_parameter("flip_h", should_flip)
+		_shadow_mat.set_shader_parameter("card_size", Vector2(shadow_w, _card_world_size.y))
+		_shadow_mat.set_shader_parameter("boot_pad", boot_pad)
 
 
 func _build_blade_glint_plane() -> void:
@@ -458,6 +596,7 @@ uniform vec2 card_size = vec2(0.85, 1.60);
 uniform float wind_time = 0.0;
 uniform float air_lift = 0.0;
 uniform float refl_opacity : hint_range(0.0, 0.6) = 0.16;
+uniform float refl_ripple_boost : hint_range(0.0, 2.0) = 0.0;
 uniform vec3 refl_tint : source_color = vec3(0.76, 0.88, 0.94);
 uniform vec4 stage_refl_bounds = vec4(-14.0, 14.0, -14.0, 14.0);
 
@@ -475,7 +614,8 @@ void fragment() {
 		discard;
 	}
 	float local_v = clamp(1.0 - UV.y * 0.58, 0.02, 0.995);
-	float local_u = clamp(UV.x + sin(UV.y * 22.0 + wind_time * 3.4) * 0.008 * UV.y, 0.005, 0.995);
+	float rip_amp = 0.008 * (1.0 + refl_ripple_boost * 1.45);
+	float local_u = clamp(UV.x + (sin(UV.y * 22.0 + wind_time * 3.4) * 0.72 + cos(UV.y * 39.0 - wind_time * 2.3) * 0.28) * rip_amp * UV.y, 0.005, 0.995);
 	if (flip_h) {
 		local_u = 1.0 - local_u;
 	}
@@ -484,7 +624,8 @@ void fragment() {
 		discard;
 	}
 	float fade = pow(1.0 - UV.y, 2.2) * refl_opacity * clamp(1.0 - air_lift * 1.4, 0.0, 1.0);
-	ALBEDO = mix(c.rgb, refl_tint, 0.32) * 0.74;
+	float glint = smoothstep(0.76, 0.98, sin(UV.y * 46.0 - wind_time * 2.8 + UV.x * 11.0)) * 0.14 * (1.0 + refl_ripple_boost * 0.5);
+	ALBEDO = mix(c.rgb, refl_tint, 0.32) * 0.74 + refl_tint * glint;
 	ALPHA = c.a * fade;
 }
 """
@@ -529,6 +670,11 @@ func set_reflection_bounds(bounds: Vector4) -> void:
 	_planar_refl_bounds = bounds
 	if _planar_refl_mat != null:
 		_planar_refl_mat.set_shader_parameter("stage_refl_bounds", _planar_refl_bounds)
+
+
+func set_reflection_ripple(boost: float) -> void:
+	if _planar_refl_mat != null:
+		_planar_refl_mat.set_shader_parameter("refl_ripple_boost", clampf(boost, 0.0, 2.0))
 
 
 func set_depth_clip_guard(guard_z: float) -> void:
@@ -913,32 +1059,53 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
 
 uniform sampler2D sprite_tex : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D plate_tex : source_color, hint_default_white, filter_linear, repeat_disable;
+uniform bool has_plate_tex = false;
+uniform vec4 plate_uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
+uniform vec3 plate_mood_tint = vec3(1.0, 1.0, 1.0);
+uniform vec3 shadow_mul_tint = vec3(0.38, 0.45, 0.56);
 uniform vec4 uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
 uniform bool flip_h = false;
-uniform vec2 shadow_dir = vec2(0.58, -0.52);
+uniform vec2 shadow_dir = vec2(0.62, 0.42);
+uniform float shadow_len : hint_range(0.25, 1.80) = 0.86;
+uniform float penumbra_softness : hint_range(0.4, 2.6) = 1.0;
+uniform float direct_occlusion : hint_range(0.0, 0.95) = 0.0;
 uniform vec2 card_size = vec2(1.0, 1.6);
 uniform float air_lift = 0.0;
-uniform float opacity : hint_range(0.0, 0.8) = 0.34;
+uniform float opacity : hint_range(0.0, 0.95) = 0.66;
 uniform float wind_time = 0.0;
 uniform float wind_gust = 0.35;
 uniform float lunge_shear = 0.0;
+uniform float boot_pad = 0.0;
+
+varying vec2 v_plate_uv;
 
 void vertex() {
-	// UV.y = 1.0 at boots (anchor), UV.y = 0.0 at head/blade tip (stretched along sun ground vector!)
 	float h_frac = 1.0 - UV.y;
 	float h_m = h_frac * card_size.y;
-	float lift_scale = clamp(1.0 - air_lift * 0.22, 0.52, 1.0);
+	float lift_scale = clamp(1.0 - air_lift * 0.18, 0.58, 1.0);
 	float wind_sway = sin(wind_time * 3.8 + h_frac * 4.5) * (0.012 + 0.022 * wind_gust) * h_frac;
 	float skel_lean = pow(h_frac, 1.28) * lunge_shear * card_size.y * 0.38;
-	vec2 lateral = vec2((UV.x - 0.5) * card_size.x * lift_scale + wind_sway + skel_lean, 0.0);
-	vec2 cast_off = shadow_dir * (h_m + air_lift * 0.95);
-	VERTEX.x = lateral.x + cast_off.x;
-	VERTEX.z = cast_off.y;
-	VERTEX.y = 0.0;
+	float u_lat = (UV.x - 0.5) * card_size.x * lift_scale + wind_sway + skel_lean;
+
+	float dir_len = max(0.001, length(shadow_dir));
+	vec2 D = shadow_dir / dir_len;
+	float s_z = (D.y >= 0.0) ? 1.0 : -1.0;
+	vec2 perp_D = vec2(abs(D.y), -s_z * D.x);
+	float vol_blend = smoothstep(0.0, 0.34, h_frac);
+	vec2 lat_axis = normalize(mix(vec2(1.0, 0.0), perp_D, 0.66 * vol_blend));
+
+	vec2 cast_off = D * (dir_len * (h_m * shadow_len + air_lift * 0.74));
+	vec2 pos_xz = lat_axis * u_lat + cast_off;
+	VERTEX = vec3(pos_xz.x, 0.0, pos_xz.y);
+
+	vec4 clip_p = PROJECTION_MATRIX * VIEW_MATRIX * MODEL_MATRIX * vec4(VERTEX, 1.0);
+	vec2 vp_uv = vec2(clip_p.x * 0.5 + 0.5, 0.5 - clip_p.y * 0.5);
+	v_plate_uv = plate_uv_rect.xy + vp_uv * plate_uv_rect.zw;
 }
 
 float samp_a(vec2 u_raw) {
-	vec2 cu = clamp(u_raw, vec2(0.001), vec2(0.999));
+	vec2 cu = vec2(clamp(u_raw.x, 0.001, 0.999), clamp(u_raw.y - boot_pad * (1.0 - u_raw.y * 0.0), 0.001, 0.999));
 	if (flip_h) {
 		cu.x = 1.0 - cu.x;
 	}
@@ -946,40 +1113,73 @@ float samp_a(vec2 u_raw) {
 }
 
 void fragment() {
-	// Distance-hardening soft penumbra: razor-sharp at boots (UV.y=1), softly diffused at head/blade tip (UV.y=0)!
+	// 12-tap Gaussian-weighted Golden-Angle Vogel Disk Contact-Hardening Penumbra
 	float h_frac = 1.0 - UV.y;
-	float blur_r = mix(0.002, 0.020, h_frac) + air_lift * 0.012;
-	float a = samp_a(UV) * 0.36
-		+ samp_a(UV + vec2(blur_r, 0.0)) * 0.16
-		+ samp_a(UV - vec2(blur_r, 0.0)) * 0.16
-		+ samp_a(UV + vec2(0.0, blur_r)) * 0.16
-		+ samp_a(UV - vec2(0.0, blur_r)) * 0.16;
-	if (a < 0.14) {
+	float eff_soft = penumbra_softness * (1.0 + direct_occlusion * 0.85);
+	float blur_r = 0.0010 + pow(h_frac, 1.12) * 0.022 * eff_soft + air_lift * 0.016 * eff_soft;
+	vec2 blur_uv = vec2(blur_r * 1.18, blur_r * 0.92);
+	float ign_rot = fract(52.9829189 * fract(dot(floor(FRAGCOORD.xy), vec2(0.06711056, 0.00583715)))) * 0.52;
+
+	float acc = 0.0;
+	float w_sum = 0.0;
+	for (int i = 0; i < 12; i++) {
+		float fi = float(i);
+		float r_i = sqrt((fi + 0.5) / 12.0);
+		float theta = fi * 2.39996323 + ign_rot;
+		vec2 off = vec2(cos(theta), sin(theta)) * (r_i * blur_uv);
+		float w = exp(-r_i * r_i * 1.35);
+		acc += samp_a(UV + off) * w;
+		w_sum += w;
+	}
+	float occ = acc / max(0.001, w_sum);
+	if (occ < 0.025) {
 		discard;
 	}
-	float dist_fade = mix(1.05, 0.44, h_frac);
-	float air_fade = clamp(1.0 - air_lift * 0.42, 0.28, 1.0);
-	ALBEDO = vec3(0.05, 0.08, 0.13);
-	ALPHA = smoothstep(0.14, 0.62, a) * opacity * dist_fade * air_fade;
+	float umbra = smoothstep(0.36, 0.78, occ);
+	float penumbra = smoothstep(0.03, 0.68, occ);
+	float shape_mask = mix(penumbra * 0.92, umbra, 0.38);
+	float dist_fade = mix(1.0, 0.72, pow(h_frac, 1.30));
+	float air_fade = clamp(1.0 - air_lift * 0.34, 0.28, 1.0);
+	float env_vis = 1.0 - direct_occlusion * 0.72;
+	float alpha_out = clamp(shape_mask * clamp(opacity * 1.18, 0.16, 0.88) * dist_fade * air_fade * env_vis, 0.0, 0.88);
+	if (alpha_out < 0.006) {
+		discard;
+	}
+	if (has_plate_tex) {
+		vec3 plate_c = texture(plate_tex, clamp(v_plate_uv, vec2(0.001), vec2(0.999))).rgb * plate_mood_tint;
+		vec3 lin_mul = pow(clamp(shadow_mul_tint, vec3(0.08), vec3(0.92)), vec3(2.2));
+		vec3 pen_tint = clamp(lin_mul * vec3(1.12, 1.24, 1.48), vec3(0.04), vec3(0.75));
+		vec3 umb_tint = lin_mul * 0.72;
+		ALBEDO = plate_c * mix(pen_tint, umb_tint, umbra);
+	} else {
+		ALBEDO = pow(clamp(shadow_mul_tint, vec3(0.08), vec3(0.92)), vec3(2.2)) * 0.35;
+	}
+	ALPHA = alpha_out;
 }
 """
 	_sun_shadow_mesh = PlaneMesh.new()
 	_sun_shadow_mesh.size = Vector2(1.0, 1.0)
-	_sun_shadow_mesh.subdivide_depth = 4
-	_sun_shadow_mesh.subdivide_width = 2
+	_sun_shadow_mesh.subdivide_depth = 16
+	_sun_shadow_mesh.subdivide_width = 8
 
 	_sun_shadow_mat = ShaderMaterial.new()
 	_sun_shadow_mat.shader = _sun_silhouette_shader
-	_sun_shadow_mat.render_priority = 1
+	_sun_shadow_mat.render_priority = -2
 	_sun_shadow_mat.set_shader_parameter("shadow_dir", _sun_shadow_vec)
+	_sun_shadow_mat.set_shader_parameter("shadow_len", _sun_shadow_len)
+	_sun_shadow_mat.set_shader_parameter("penumbra_softness", _sun_shadow_softness)
+	_sun_shadow_mat.set_shader_parameter("shadow_mul_tint", Vector3(_sun_shadow_mul_tint.r, _sun_shadow_mul_tint.g, _sun_shadow_mul_tint.b))
 	_sun_shadow_mat.set_shader_parameter("opacity", _sun_shadow_opacity)
 
 	_sun_shadow_inst = MeshInstance3D.new()
 	_sun_shadow_inst.name = "StandeeSunShadow"
 	_sun_shadow_inst.mesh = _sun_shadow_mesh
 	_sun_shadow_inst.material_override = _sun_shadow_mat
-	_sun_shadow_inst.position = Vector3(0.0, 0.016, 0.0)
+	_sun_shadow_inst.position = Vector3(0.0, 0.015, 0.0)
+	_sun_shadow_inst.custom_aabb = AABB(Vector3(-3.2, -0.5, -3.2), Vector3(6.4, 1.5, 6.4))
+	_sun_shadow_inst.extra_cull_margin = 2.5
 	_sun_shadow_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_sun_shadow_inst.visible = _painted_ground_shadow_enabled and not _defeated
 	add_child(_sun_shadow_inst)
 
 
@@ -989,27 +1189,86 @@ func _build_contact_shadow() -> void:
 		_contact_shadow_shader.code = """
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
-uniform float opacity : hint_range(0.0, 1.0) = 0.56;
+uniform sampler2D sprite_tex : source_color, hint_default_white, filter_linear_mipmap, repeat_disable;
+uniform bool has_sprite_tex = false;
+uniform vec4 uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
+uniform bool flip_h = false;
+uniform vec2 card_size = vec2(0.85, 1.56);
+uniform sampler2D plate_tex : source_color, hint_default_white, filter_linear, repeat_disable;
+uniform bool has_plate_tex = false;
+uniform vec4 plate_uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
+uniform vec3 plate_mood_tint = vec3(1.0, 1.0, 1.0);
+uniform vec3 shadow_mul_tint = vec3(0.38, 0.45, 0.56);
+uniform vec2 shadow_bias_dir = vec2(0.0, 0.05);
+uniform float opacity : hint_range(0.0, 1.0) = 0.76;
+uniform float air_lift : hint_range(0.0, 2.0) = 0.0;
+uniform float boot_pad = 0.0;
+
+varying vec2 v_plate_uv;
+
+void vertex() {
+	vec4 clip_p = PROJECTION_MATRIX * VIEW_MATRIX * MODEL_MATRIX * vec4(VERTEX, 1.0);
+	vec2 vp_uv = vec2(clip_p.x * 0.5 + 0.5, 0.5 - clip_p.y * 0.5);
+	v_plate_uv = plate_uv_rect.xy + vp_uv * plate_uv_rect.zw;
+}
+
+float samp_sole_a(float su_raw, float vy) {
+	if (su_raw < 0.01 || su_raw > 0.99) {
+		return 0.0;
+	}
+	float cu = flip_h ? (1.0 - su_raw) : su_raw;
+	float adj_y = clamp(vy - boot_pad, 0.01, 0.995);
+	return texture(sprite_tex, uv_rect.xy + vec2(cu, adj_y) * uv_rect.zw).a;
+}
+
 void fragment() {
-	// Grounded Dual-Boot Contact AO + Stance Bridge (anchors left & right boot soles tightly onto bluestone!)
-	vec2 d_center = (UV - vec2(0.5, 0.5)) * vec2(2.0, 2.2);
-	vec2 d_left = (UV - vec2(0.32, 0.52)) * vec2(5.2, 5.8);
-	vec2 d_right = (UV - vec2(0.68, 0.52)) * vec2(5.2, 5.8);
-	float core_ao = smoothstep(1.0, 0.08, dot(d_center, d_center)) * 0.52;
-	float boot_l = smoothstep(1.0, 0.04, dot(d_left, d_left)) * 0.88;
-	float boot_r = smoothstep(1.0, 0.04, dot(d_right, d_right)) * 0.88;
-	float alpha = clamp(max(core_ao, max(boot_l, boot_r)), 0.0, 1.0) * opacity;
-	if (alpha < 0.01) { discard; }
-	ALBEDO = vec3(0.04, 0.05, 0.06);
+	float boot_ground = clamp(1.0 - air_lift * 3.0, 0.0, 1.0);
+	float spread = 1.0 + air_lift * 0.34;
+	vec2 bias_uv = clamp(shadow_bias_dir * 0.12, vec2(-0.10), vec2(0.10));
+	vec2 d_outer = (UV - vec2(0.5, 0.5) - bias_uv) * vec2(1.92 / spread, 2.15 / spread);
+	vec2 d_center = (UV - vec2(0.5, 0.5) - bias_uv * 0.45) * vec2(2.35, 2.75);
+	float body_ao = smoothstep(1.0, 0.04, dot(d_outer, d_outer)) * 0.42 * clamp(1.0 - air_lift * 0.36, 0.22, 1.0);
+	float core_ao = smoothstep(1.0, 0.06, dot(d_center, d_center)) * 0.56;
+
+	float sole_mask = 0.0;
+	if (has_sprite_tex) {
+		float su = 0.5 + (UV.x - 0.5) * (1.18 / max(0.25, card_size.x));
+		float s_occ = samp_sole_a(su, 0.985) * 0.30
+			+ samp_sole_a(su, 0.962) * 0.28
+			+ samp_sole_a(su, 0.938) * 0.20
+			+ samp_sole_a(su, 0.916) * 0.13
+			+ samp_sole_a(su, 0.896) * 0.09;
+		float s_wide = (samp_sole_a(su - 0.032, 0.96) + samp_sole_a(su + 0.032, 0.96)) * 0.5;
+		float z_crease = smoothstep(0.22, 0.0, abs(UV.y - 0.50));
+		float z_soft = smoothstep(0.34, 0.0, abs(UV.y - 0.50));
+		sole_mask = max(smoothstep(0.16, 0.68, s_occ) * z_crease, smoothstep(0.12, 0.62, s_wide) * z_soft * 0.58);
+	} else {
+		vec2 d_left = (UV - vec2(0.35, 0.52)) * vec2(5.6, 6.2);
+		vec2 d_right = (UV - vec2(0.65, 0.52)) * vec2(5.6, 6.2);
+		sole_mask = max(smoothstep(1.0, 0.04, dot(d_left, d_left)), smoothstep(1.0, 0.04, dot(d_right, d_right)));
+	}
+	float sole_core = clamp(sole_mask * boot_ground, 0.0, 1.0);
+	float alpha = clamp(max(body_ao, max(core_ao, sole_mask * 0.96) * boot_ground), 0.0, 1.0) * opacity;
+	if (alpha < 0.008) {
+		discard;
+	}
+	if (has_plate_tex) {
+		vec3 plate_c = texture(plate_tex, clamp(v_plate_uv, vec2(0.001), vec2(0.999))).rgb * plate_mood_tint;
+		vec3 lin_mul = pow(clamp(shadow_mul_tint, vec3(0.08), vec3(0.92)), vec3(2.2));
+		ALBEDO = plate_c * mix(lin_mul * 1.15, lin_mul * 0.42, sole_core);
+	} else {
+		ALBEDO = pow(clamp(shadow_mul_tint, vec3(0.08), vec3(0.92)), vec3(2.2)) * 0.25;
+	}
 	ALPHA = alpha;
 }
 """
 	var quad := PlaneMesh.new()
-	quad.size = Vector2(0.84, 0.46)
+	quad.size = Vector2(1.18, 0.68)
 	_shadow_mat = ShaderMaterial.new()
 	_shadow_mat.shader = _contact_shadow_shader
 	_shadow_mat.render_priority = -1
-	_shadow_mat.set_shader_parameter("opacity", 0.56)
+	_shadow_mat.set_shader_parameter("opacity", 0.68)
+	_shadow_mat.set_shader_parameter("shadow_mul_tint", Vector3(_sun_shadow_mul_tint.r, _sun_shadow_mul_tint.g, _sun_shadow_mul_tint.b))
 
 	_shadow_disc = MeshInstance3D.new()
 	_shadow_disc.name = "StandeeContactShadow"
@@ -1065,6 +1324,9 @@ func _apply_sprite(tex: Texture2D, region: Rect2, override_body_px := 0.0, norma
 	if _planar_refl_inst != null:
 		_planar_refl_inst.visible = _century_cd_enabled and not _defeated
 		_sync_planar_reflection_texture(tex, r)
+	if _sun_shadow_inst != null:
+		_sun_shadow_inst.visible = _painted_ground_shadow_enabled and not _defeated
+	_sync_sun_shadow_texture(tex, r)
 
 
 func _process(delta: float) -> void:
@@ -1081,6 +1343,8 @@ func _process(delta: float) -> void:
 			_blade_glint_inst.visible = false
 		if _planar_refl_inst != null:
 			_planar_refl_inst.visible = false
+		if _sun_shadow_inst != null:
+			_sun_shadow_inst.visible = false
 		return
 
 	# 58Hz Defender Kinetic Hit-Vibration runs EVEN during hitstop!
@@ -1098,9 +1362,6 @@ func _process(delta: float) -> void:
 		_blade_glint_inst.position.x = vib_x
 	if _cd_flash_shadow_timer > 0.0:
 		_cd_flash_shadow_timer = maxf(0.0, _cd_flash_shadow_timer - delta)
-		if _sun_shadow_mat != null:
-			var su := clampf(_cd_flash_shadow_timer / 0.32, 0.0, 1.0)
-			_sun_shadow_mat.set_shader_parameter("shadow_dir", _sun_shadow_vec + Vector2(-0.16 * _facing_sign, 0.06) * su)
 	if _century_cd_enabled and _material != null:
 		var dt_i := minf(delta, 0.05)
 		_inertia_vel += (-42.0 * _inertia_pos - 9.0 * _inertia_vel) * dt_i
@@ -1116,7 +1377,7 @@ func _process(delta: float) -> void:
 		if _afterimage_timer <= 0.0:
 			_afterimage_timer = _afterimage_interval
 			_afterimage_remaining -= 1
-			if global_position.distance_to(_last_afterimage_pos) >= 0.28:
+			if global_position.distance_to(_last_afterimage_pos) >= 0.20:
 				_last_afterimage_pos = global_position
 				_emit_single_afterimage(_afterimage_color)
 
@@ -1209,7 +1470,7 @@ func play_sword_clip(clip_id: String, start_frame: int, end_frame: int, fps := 3
 
 
 func start_afterimage_trail(count: int, interval: float, color: Color) -> void:
-	_afterimage_remaining = clampi(count, 0, 2)
+	_afterimage_remaining = clampi(count, 0, 3)
 	_afterimage_interval = maxf(0.025, interval)
 	_afterimage_timer = 0.0
 	_afterimage_color = color
@@ -1233,14 +1494,27 @@ render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
 uniform sampler2D sprite_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec4 uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
 uniform bool flip_h = false;
-uniform vec4 ghost_color : source_color = vec4(0.4, 0.9, 1.0, 0.42);
+uniform vec4 ghost_color : source_color = vec4(0.4, 0.9, 1.0, 0.36);
+uniform float dissolve : hint_range(0.0, 1.0) = 0.0;
 void fragment() {
 	vec2 u = UV;
 	if (flip_h) { u.x = 1.0 - u.x; }
 	vec4 tex = texture(sprite_tex, uv_rect.xy + u * uv_rect.zw);
-	if (tex.a < 0.40) { discard; }
-	ALBEDO = mix(tex.rgb * 0.20, ghost_color.rgb, 0.85);
-	ALPHA = tex.a * ghost_color.a;
+	if (tex.a < 0.36) { discard; }
+	vec2 eps = vec2(0.015, 0.012);
+	float a_min = min(
+		min(texture(sprite_tex, uv_rect.xy + clamp(u - vec2(eps.x, 0.0), vec2(0.001), vec2(0.999)) * uv_rect.zw).a,
+		    texture(sprite_tex, uv_rect.xy + clamp(u + vec2(eps.x, 0.0), vec2(0.001), vec2(0.999)) * uv_rect.zw).a),
+		min(texture(sprite_tex, uv_rect.xy + clamp(u - vec2(0.0, eps.y), vec2(0.001), vec2(0.999)) * uv_rect.zw).a,
+		    texture(sprite_tex, uv_rect.xy + clamp(u + vec2(0.0, eps.y), vec2(0.001), vec2(0.999)) * uv_rect.zw).a)
+	);
+	float edge = clamp(1.0 - a_min * 1.15, 0.0, 1.0);
+	float feibai = sin(u.y * 44.0 + u.x * 14.0) * 0.5 + 0.5;
+	float keep = smoothstep(dissolve * 0.85, dissolve * 0.85 + 0.25, feibai * 0.55 + edge * 0.45);
+	if (keep < 0.05) { discard; }
+	vec3 ink_core = mix(vec3(0.08, 0.12, 0.18), ghost_color.rgb, 0.55);
+	ALBEDO = mix(ink_core, ghost_color.rgb * 1.25, edge * 0.75 + 0.25);
+	ALPHA = tex.a * ghost_color.a * keep * (edge * 0.75 + 0.25);
 }
 """
 	var ghost_mesh := QuadMesh.new()
@@ -1253,7 +1527,8 @@ void fragment() {
 	mat.set_shader_parameter("sprite_tex", _current_tex)
 	mat.set_shader_parameter("uv_rect", Vector4(r.position.x / tw, r.position.y / th, r.size.x / tw, r.size.y / th))
 	mat.set_shader_parameter("flip_h", (_display_facing_sign * _natural_facing) < 0.0)
-	mat.set_shader_parameter("ghost_color", Color(glow_color.r, glow_color.g, glow_color.b, 0.18))
+	mat.set_shader_parameter("ghost_color", Color(glow_color.r, glow_color.g, glow_color.b, 0.36))
+	mat.set_shader_parameter("dissolve", 0.0)
 
 	var ghost := MeshInstance3D.new()
 	ghost.mesh = ghost_mesh
@@ -1262,12 +1537,17 @@ void fragment() {
 	(world_parent as Node3D).add_child(ghost)
 	ghost.global_transform = _quad_mesh_instance.global_transform
 	ghost.global_position -= _card_root.global_basis.z * 0.04
+	var start_gpos := ghost.global_position
+	var drift_vec := -_card_root.global_basis.x * _facing_sign * 0.06
 
 	var fade := ghost.create_tween()
-	fade.tween_method(func(a: float) -> void:
+	fade.tween_method(func(u: float) -> void:
 		if is_instance_valid(mat):
-			mat.set_shader_parameter("ghost_color", Color(glow_color.r, glow_color.g, glow_color.b, a))
-	, 0.18, 0.0, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			mat.set_shader_parameter("dissolve", u)
+			mat.set_shader_parameter("ghost_color", Color(glow_color.r, glow_color.g, glow_color.b, lerpf(0.36, 0.0, u)))
+		if is_instance_valid(ghost):
+			ghost.global_position = start_gpos + drift_vec * u
+	, 0.0, 1.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	fade.tween_callback(ghost.queue_free)
 
 
@@ -1283,11 +1563,13 @@ func _align_to_camera() -> void:
 	# Dynamic HD-2D Diorama Pitch Alignment (-5 deg at eye-level up to -21 deg at bird's-eye):
 	# Faces any elevated or low camera pitch naturally without foreshortening while boots stay planted!
 	var cam_elev := asin(clampf(cam_z.y, 0.15, 0.96))
-	var tilt_rad := clampf(-cam_elev * 0.32, deg_to_rad(-21.0), deg_to_rad(-5.0))
+	var tilt_rad := clampf(-cam_elev * 0.44, deg_to_rad(-24.0), deg_to_rad(-6.0))
 	var upright_basis := Basis(right, Vector3.UP, flat_fwd)
 	_card_root.global_basis = upright_basis.rotated(right, tilt_rad)
 	if _shadow_disc != null:
 		_shadow_disc.global_basis = upright_basis
+	if _sun_shadow_inst != null:
+		_sun_shadow_inst.global_basis = upright_basis
 	if _planar_refl_inst != null:
 		_planar_refl_inst.global_basis = upright_basis
 
@@ -1331,13 +1613,29 @@ func _sync_3d_ground_shadow_and_eaves(delta: float) -> void:
 	var inv_scale_y := 1.0 / maxf(0.1, global_basis.y.length())
 	if _shadow_disc != null:
 		_shadow_disc.position.y = (0.020 - gp.y) * inv_scale_y
+	if _sun_shadow_inst != null:
+		_sun_shadow_inst.position.y = (0.015 - gp.y) * inv_scale_y
 	if _planar_refl_inst != null:
 		_planar_refl_inst.position.y = (0.013 - gp.y) * inv_scale_y
 	if _planar_refl_mat != null:
 		_planar_refl_mat.set_shader_parameter("air_lift", air_y)
 		_planar_refl_mat.set_shader_parameter("wind_time", _breath_time)
+	if _sun_shadow_mat != null:
+		_sun_shadow_mat.set_shader_parameter("air_lift", air_y)
+		var cloud_occ := clampf((1.0 - _cloud_shade) / 0.24, 0.0, 0.62)
+		var eff_occ := clampf(maxf(_direct_light_occlusion, cloud_occ) + _direct_light_occlusion * cloud_occ * 0.25, 0.0, 0.90)
+		var flash_su := clampf(_cd_flash_shadow_timer / 0.32, 0.0, 1.0)
+		var attack_shift := Vector2(0.06 * _facing_sign, 0.02) if _is_attack_pose else Vector2.ZERO
+		var eff_dir := _sun_shadow_vec + _local_light_shadow_offset + Vector2(-0.16 * _facing_sign, 0.06) * flash_su + attack_shift
+		if eff_dir.length_squared() < 0.01:
+			eff_dir = Vector2(0.30, 0.30)
+		_sun_shadow_mat.set_shader_parameter("shadow_dir", eff_dir)
+		_sun_shadow_mat.set_shader_parameter("direct_occlusion", eff_occ)
+		_sun_shadow_mat.set_shader_parameter("opacity", clampf(_sun_shadow_opacity, 0.14, 0.86))
 	if _shadow_mat != null:
-		_shadow_mat.set_shader_parameter("opacity", clampf(0.56 * (1.0 - air_y * 0.65), 0.14, 0.56))
+		_shadow_mat.set_shader_parameter("air_lift", air_y)
+		_shadow_mat.set_shader_parameter("opacity", clampf(0.68 * (1.0 - air_y * 0.42), 0.18, 0.68))
+		_shadow_mat.set_shader_parameter("shadow_bias_dir", (_sun_shadow_vec + _local_light_shadow_offset).limit_length(0.85))
 
 	# Architectural bounce & spell rim decay (real tree/eaves shadows now cast directly by DirectionalLight3D!)
 	if _material != null:
@@ -1477,6 +1775,9 @@ func _set_turn_angle(rad: float) -> void:
 	if _sun_shadow_mat != null:
 		var shadow_w: float = _card_world_size.x * lerpf(1.0, 0.86, absf(sin(rad)))
 		_sun_shadow_mat.set_shader_parameter("card_size", Vector2(shadow_w, _card_world_size.y))
+	if _shadow_mat != null:
+		var shadow_w2: float = _card_world_size.x * lerpf(1.0, 0.86, absf(sin(rad)))
+		_shadow_mat.set_shader_parameter("card_size", Vector2(shadow_w2, _card_world_size.y))
 
 
 func _hide_orbit_arcs() -> void:
@@ -1638,6 +1939,8 @@ func _sync_flip() -> void:
 		_planar_refl_mat.set_shader_parameter("flip_h", should_flip)
 	if _sun_shadow_mat != null:
 		_sun_shadow_mat.set_shader_parameter("flip_h", should_flip)
+	if _shadow_mat != null:
+		_shadow_mat.set_shader_parameter("flip_h", should_flip)
 
 
 func reset_pose() -> void:
@@ -1816,6 +2119,9 @@ func play_step(duration: float, pace: Tween, _lead: float, force_run := false) -
 	_refresh_tactical_dorsal_state()
 	if _vfx != null and is_inside_tree():
 		_vfx.spawn_boot_dust(global_position, _facing_sign, Color("#dcd2be"), 0.88)
+	var is_fast_dash := force_run or duration <= 0.21
+	if is_fast_dash:
+		start_afterimage_trail(2, 0.038, _style_qi_color(Color("#8be9f5")))
 	var use_dorsal := _camera_orbit_dorsal and _dorsal_locomotion_tex != null
 	var step_sheet := _dorsal_locomotion_tex if use_dorsal else _locomotion_tex
 	var step_norm := _dorsal_locomotion_normal_tex if use_dorsal else _locomotion_normal_tex
@@ -1853,7 +2159,11 @@ func play_step(duration: float, pace: Tween, _lead: float, force_run := false) -
 	pace.tween_property(_tilt_pivot, "scale", Vector3(1.05, 0.94, 1.0), (duration - half) * 0.65)
 	if _shadow_disc != null:
 		pace.tween_property(_shadow_disc, "scale", Vector3.ONE, duration - half)
-	pace.chain().tween_property(_tilt_pivot, "scale", Vector3.ONE, 0.08).set_trans(Tween.TRANS_SINE)
+	pace.chain().tween_callback(func() -> void:
+		if _vfx != null and is_inside_tree():
+			_vfx.spawn_boot_dust(global_position, -_facing_sign, Color("#dcd2be"), 0.72)
+	)
+	pace.tween_property(_tilt_pivot, "scale", Vector3.ONE, 0.08).set_trans(Tween.TRANS_SINE)
 	if _century_cd_enabled:
 		pace.tween_callback(func() -> void:
 			_inertia_vel = clampf(_inertia_vel + 3.8 * _facing_sign, -12.0, 12.0)
@@ -2332,6 +2642,8 @@ func play_hit(impact_dir: Vector3, remaining: int, tween: Tween) -> void:
 	set_pose_explicit("hit_recoil")
 	trigger_hit_vibration(0.075, 0.055)
 	pulse_rim_light(Color("#ffc8a8"), 0.78, 0.26)
+	if remaining > 0 and _vfx != null and is_inside_tree():
+		_vfx.spawn_boot_dust(global_position, knock_sign, Color("#dcd2be"), 0.84)
 	if _material != null:
 		_material.set_shader_parameter("flash_color", Color("#fff0dc") if remaining > 0 else Color("#e68068"))
 		tween.set_parallel(true)

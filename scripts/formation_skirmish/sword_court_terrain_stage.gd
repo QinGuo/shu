@@ -27,8 +27,9 @@ func _cell_at(point: Vector2) -> Vector2i:
 	var cell := super._cell_at(point)
 	if not _deploying or _duel_arrival_active:
 		return cell
-	var origin := _camera.project_ray_origin(point)
-	var end := origin + _camera.project_ray_normal(point) * _camera.far
+	var vp_pt := _stage_to_viewport_point(point)
+	var origin := _camera.project_ray_origin(vp_pt)
+	var end := origin + _camera.project_ray_normal(vp_pt) * _camera.far
 	var nearest := INF
 	for model: MeshInstance3D in _stone_pieces:
 		var depth := _ray_mesh_distance_squared(origin, end, model, _rock_faces)

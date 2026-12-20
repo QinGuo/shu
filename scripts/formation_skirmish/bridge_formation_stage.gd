@@ -488,7 +488,7 @@ func _update_review_pose() -> void:
 
 func _basic_attack_origin(hit: Dictionary) -> Vector2:
 	if _bandits.has(hit.index):
-		return _camera.unproject_position(_bandits[hit.index].weapon_tip())
+		return _unproject_to_stage(_bandits[hit.index].weapon_tip())
 	return super._basic_attack_origin(hit)
 
 

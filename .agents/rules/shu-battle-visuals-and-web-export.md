@@ -1,0 +1,45 @@
+---
+trigger: model_decision
+description: "Shu battle clarity, living battle plates, 4K asset upscaling, painted-plate shadows, and Web export budget/preview checklist. Apply when editing Shu combat/roam visuals, shaders, shadows, upscaling art, or exporting Web previews."
+---
+
+# Shu Battle Visuals & Web Export Checklist
+
+## Standee Clarity & Lighting
+- Keep supersampled `SubViewport` rendering and coordinate mapping helpers intact so battle standees remain crisp.
+- Maintain aligned `COMBAT_STANDEE_HEIGHT_SCALE` (`0.94`) and camera tilt; preserve atlas-safe RGSS and face clarity in `scripts/chapter1/hd2d_standee.gdshader`.
+- Keep Bloom restrained in `scripts/chapter1/hd2d_battle_director.gd` and `scripts/chapter1/courtyard_human_stage.gd`, and keep `env_tint` / `wet_boost` balanced in `scripts/chapter1/wuxia_scenic_battle_stage.gd`.
+
+## Living Battle Plates & Foreground Depth
+- Tune per-stage atmospheric/shader parameters via `STAGE_LIVING_PLATE_PROFILES` in `scripts/chapter1/wuxia_scenic_battle_stage.gd` (water/lantern/canopy/CAS/arena_focus/spell ground lighting).
+- Keep `scripts/chapter1/foreground_depth_occluder.gdshader` foliage sway and lighting synchronized with stage tinting, and keep `_CenturyParkBattleWeatherDraw` dual-depth rain/snow/mist/light shafts legible without washing out actors.
+
+## Battle Plate Standards
+- All 14 `assets/art/battle_plates/*.webp` are now `2560×1440` RGB WebP (story CGs also `2560×1440`).
+- Any plate replacement must preserve camera, ground plane and occluder geometry (correlation `r >= 0.995`, low MAD vs backup), run `godot --headless --path . --import`, inspect live `DISPLAY=:0` screenshots, and pass `tests/chapter1_full_e2e_test.gd` with 0 failures.
+
+## 4K Asset Upscaling Lessons
+- Before upscaling, back up originals to `.local/upscale_4k/orig/` and grep `tests/` and `tools/` for hardcoded texture sizes (e.g. `century_park_bg` 3200×1280, `song_dynasty_grand_map` width 2560 checks in the E2E test; `generate_pwa_and_itch_visuals` in `tools/build_chapter1_web.py` resizes title layers back to 1920×1080).
+- NEVER upscale shader data images: exclude `*mask*`, `*-water.png`, `*-occlusion.png`, and any small low-color PNG (check unique-color count / file size); upscaling them spreads colors and bloats size ~10×.
+- For RGBA assets, judge quality with alpha-masked RGB correlation plus `r_alpha`; raw RGB correlation is misleading because transparent pixels change color.
+- Local tool: `.local/tools/realesrgan/realesrgan-ncnn-vulkan`. `realesrgan-x4plus-anime -s 4` for busts/UI; `realesr-animevideov3-x2 -s 2` is ~5× faster and good enough (r ≥ 0.98) for 1.5× city backgrounds.
+- Bailian (`bailian image edit --model qwen-image-3.0-pro`): run sequentially with ~10 s spacing (parallel calls hit 429). A "no text" prompt strips text baked into the art (e.g. `cg_story_heroines_duo`); check CGs that contain text and keep the original as a fallback.
+
+## Painted-Plate Shadow System
+- Per-stage sun is defined in `STAGE_STANDEE_LIGHTING` (`sun_dir_cam`, `shadow_len`, `shadow_opacity`, `shadow_mul_tint`, `penumbra_softness`, `sun_elev_deg`, `sun_side_contrast`, `rim_dir_x`) in `scripts/chapter1/wuxia_scenic_battle_stage.gd`; `_apply_stage_shadow_and_standee_profile()` also aims the 3D `DirectionalLight3D`. Time-of-day changes length/opacity/softness but keeps the azimuth.
+- Shadows must darken the underlying plate (sample the plate through the clip-space UV, then multiply by `pow(tint, 2.2)`), never draw a flat grey overlay.
+- Calibrate by measuring the luminance ratio of a fighter's cast shadow against a painted shadow in the same plate (target ≈ 0.62–0.66), using `.local/clarity_check/verify_shadows.gd` screenshots plus crops.
+- Standee and 2D park shadows auto-detect transparent padding under the feet (`_compute_boot_pad_frac` / `_compute_boot_pad`) so shadows touch the soles.
+- Barricade props get `BarricadeGroundShadow` (analytic per-style shadow) in `scripts/chapter1/courtyard_human_stage.gd`; do not re-add flat `PlaneMesh` shadow boxes.
+- 2D roam shadows live in the shared `scripts/chapter1/roam_silhouette_shadow.gd` (`blend_mul` silhouette + sole AO; `sync_silhouette` / `sync_silhouette_region`). Century Park `_ParkEllipseShadow`, tea street `_EllipseShadow` and district residents (`shu_qiantang_resident_sprite.gd`) all extend/use it. Keep the `sun_offset` / `set_sun_cast` API (E2E checks `sun_offset.x` sign per zone).
+- City player/companion (`addons/cultivation_mode/chengdu_actor.gd`) use a world-projected silhouette driven by `stage.sun` (read `sun.basis`, not `global_basis`, because it runs before the node enters the tree). Keep city shadows short (`g * 0.55`, ≤ 0.40 per unit height; residents ≤ 0.45 h) so they never climb painted walls/facades.
+- New shaders are GPU-heavy (12-tap Vogel disk); check Web FPS on Mac mini after shadow changes.
+
+## Verification Cadence
+- `tests/chapter1_full_e2e_test.gd` takes ~7 min headless with almost no stdout; wait for `CHAPTER1_FULL_E2E: N checks, 0 failures` (currently 1639).
+- Quick visual checks: `.local/clarity_check/verify_clarity.gd`, `verify_shadows.gd`, `verify_park_shadows.gd`, `verify_roam_shadows.gd` (tea / Chengdu / Hangzhou; run with `DISPLAY=:0`).
+
+## Web Export Budget & Preview Verification
+- Compact build: `python3 tools/build_chapter1_web.py --quiet` → `index.pck` must stay ≤ 36.00 MB (currently 35.83 MB, ~0.17 MB headroom) and `hangzhou.pck` ≤ 68.50 MB. Compact-only quality/size limits live in the `write_lossy_webp_import` block; `--hd-lan` overrides them.
+- HD-LAN build for Mac mini 4K: `python3 tools/build_chapter1_web.py --quiet --hd-lan --output .local/build/chapter1-web-hd`, served by `tools/serve_preview.py --host 0.0.0.0 --port 18825 --directory .local/build/chapter1-web-hd/web`.
+- Verify `HTTP 200`, `Content-Encoding: gzip` on `index.pck`, and fresh `Last-Modified` before sharing LAN/Tailscale URLs.

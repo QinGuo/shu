@@ -380,6 +380,12 @@ def generate_pwa_and_itch_visuals(web_dir: Path, itch_dir: Path) -> None:
     fg = Image.open(ui_dir / "title_fg_veranda.webp").convert("RGBA")
     hero = Image.open(ui_dir / "title_hero_jiang.webp").convert("RGBA")
     logo = Image.open(ui_dir / "title_logo_calligraphy.webp").convert("RGBA")
+    if bg.size != (1920, 1080):
+        bg = bg.resize((1920, 1080), Image.Resampling.LANCZOS)
+    if fg.size != (1920, 1080):
+        fg = fg.resize((1920, 1080), Image.Resampling.LANCZOS)
+    if hero.size != (1920, 1080):
+        hero = hero.resize((1920, 1080), Image.Resampling.LANCZOS)
 
     scene = Image.alpha_composite(bg, fg)
     scene = Image.alpha_composite(scene, hero)
@@ -600,6 +606,11 @@ def main() -> None:
         action="store_true",
         help="Suppress verbose Godot import/export stdout; write full logs to <output>/build_godot.log and print only errors plus pack summary.",
     )
+    parser.add_argument(
+        "--hd-lan",
+        action="store_true",
+        help="Build 4K/2.5K high-definition LAN preview without itch.io 36MB downscaling caps.",
+    )
     args = parser.parse_args()
 
     out_dir: Path = args.output.resolve()
@@ -680,17 +691,17 @@ def main() -> None:
             elif is_build_ui_hi:
                 q, slim = 0.84, 0
             elif is_title_hi:
-                q, slim = 0.92, 0
+                q, slim = 0.88, 1920
             elif rel == "assets/art/xiake_ui/century_park_bg.webp":
-                q, slim = 0.58, 1536
+                q, slim = 0.55, 1536
             elif rel == "assets/art/xiake_ui/song_dynasty_grand_map.webp":
-                q, slim = 0.74, 1600
+                q, slim = 0.70, 1600
             elif rel.startswith("assets/art/ending_cgs/cg_ending_"):
-                q, slim = 0.46, 896
+                q, slim = 0.41, 896
             elif is_story_cg:
-                q, slim = 0.44, 840
+                q, slim = 0.38, 768
             elif is_cast_bust:
-                q, slim = 0.72, 512
+                q, slim = 0.66, 512
             elif "jiang_sword_cycle/" in rel and not is_char_norm:
                 q, slim = 0.26, 0
             elif "hd2d_combat_poses" in rel and is_char_norm:
@@ -714,15 +725,20 @@ def main() -> None:
             elif rel in ("assets/art/chengdu_city_banks/jinjiang_bridge.webp", "assets/art/chengdu_city_loops/market_bridge.webp"):
                 q, slim = 0.64, 1024
             elif is_city_tex:
-                q, slim = 0.80, 0
+                q, slim = 0.78, 1536
             elif rel.startswith("assets/art/battle_plates/"):
-                q, slim = 0.45, 920
+                q, slim = 0.39, 840
             elif rel.startswith("assets/art/stroll_scenes/"):
-                q, slim = 0.46, 896
+                q, slim = 0.40, 832
             elif rel.startswith(("assets/art/tea-memory/", "assets/art/weather3/")):
-                q, slim = 0.48, 840
+                q, slim = 0.40, 768
             else:
                 q, slim = 0.60, 1024
+            if args.hd_lan and not is_lossless:
+                if is_char_norm:
+                    q, slim = 0.78, 0
+                else:
+                    q, slim = 0.88, 0
             write_lossy_webp_import(stage_dir, rel, q, mipmaps=is_3d_tex, fix_alpha=not is_char_norm, size_limit=slim, lossless=is_lossless)
             webp_compressed += 1
 
@@ -1446,7 +1462,10 @@ self.addEventListener('fetch', (event) => {{
     )
     precompress_res.check_returncode()
 
-    itch_zip_path, itch_zip_bytes = package_itch_release(web_dir, out_dir / "itch")
+    itch_zip_path: Path | None = None
+    itch_zip_bytes = 0
+    if not args.hd_lan:
+        itch_zip_path, itch_zip_bytes = package_itch_release(web_dir, out_dir / "itch")
     story_graph_src = ROOT / "docs" / "narrative_design" / "story_graph_audit.html"
     if story_graph_src.is_file():
         shutil.copy2(story_graph_src, web_dir / "story_graph.html")
@@ -1468,20 +1487,24 @@ self.addEventListener('fetch', (event) => {{
     sw_pck_bytes = (web_dir / "sword_arts.pck").stat().st_size
     print(f"TOTAL Web startup: raw={raw_total/1e6:.2f} MB, gzip={gz_total/1e6:.2f} MB")
     print(f"ON-DEMAND sub-packs: chengdu.pck={cd_pck_bytes/1e6:.2f} MB, hangzhou.pck={hz_pck_bytes/1e6:.2f} MB, sword_arts.pck={sw_pck_bytes/1e6:.2f} MB")
-    print(f"BUDGET CHECK: index.pck={index_pck_bytes/1e6:.2f}/36.00 MB, hangzhou.pck={hz_pck_bytes/1e6:.2f}/68.50 MB")
-    print(f"ITCH.IO clean ZIP: {itch_zip_path} ({itch_zip_bytes/1e6:.2f} MB)")
+    if args.hd_lan:
+        print(f"HD-LAN MODE: index.pck={index_pck_bytes/1e6:.2f} MB (no 36MB downscale cap), hangzhou.pck={hz_pck_bytes/1e6:.2f} MB")
+    else:
+        print(f"BUDGET CHECK: index.pck={index_pck_bytes/1e6:.2f}/36.00 MB, hangzhou.pck={hz_pck_bytes/1e6:.2f}/68.50 MB")
+        print(f"ITCH.IO clean ZIP: {itch_zip_path} ({itch_zip_bytes/1e6:.2f} MB)")
     if args.quiet:
         print(f"Godot build log: {godot_log_path}")
 
     receipt = {
         "entry": "res://scenes/chapter1.tscn",
+        "hd_lan": bool(args.hd_lan),
         "staged_union_files": len(union_all),
         "core_files": len(core_files),
         "chengdu_files": len(cd_files),
         "hangzhou_files": len(hz_files),
         "webp_pngs": webp_compressed,
         "web_dir": str(web_dir),
-        "itch_zip": str(itch_zip_path),
+        "itch_zip": str(itch_zip_path) if itch_zip_path else None,
         "itch_zip_bytes": itch_zip_bytes,
         "startup_raw_bytes": raw_total,
         "startup_gzip_bytes": gz_total,

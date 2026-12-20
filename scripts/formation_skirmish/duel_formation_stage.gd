@@ -394,7 +394,7 @@ func _draw_jiang_guard_contact(canvas: Control) -> void:
 	if elapsed >= 0.10:
 		return
 	var center := _guard_edge()
-	var base := _camera.unproject_position(_jiang_motion.blade_point(false))
+	var base := _unproject_to_stage(_jiang_motion.blade_point(false))
 	var along := (center - base).normalized()
 	var across := along.orthogonal()
 	var alpha := 1.0 - elapsed / 0.10
@@ -432,7 +432,7 @@ func _basket_guard_cell(hit: Dictionary, frozen_review := false) -> Vector2i:
 			return _review_frame.units[index].cell
 		var ground := _actors[index].position
 		ground.y = _hex_point(hit.to, 0).y
-		return _cell_at(_camera.unproject_position(ground))
+		return _cell_at(_unproject_to_stage(ground))
 	return NO_CELL
 
 
@@ -472,7 +472,7 @@ func _face_guard_threat(from: Vector2i) -> void:
 
 func _basic_attack_origin(hit: Dictionary) -> Vector2:
 	if hit.index == 1 and _tinglan != null:
-		return _camera.unproject_position(_tinglan.blade_tip())
+		return _unproject_to_stage(_tinglan.blade_tip())
 	return super._basic_attack_origin(hit)
 
 
@@ -483,7 +483,7 @@ func _basic_attack_destination(hit: Dictionary) -> Vector2:
 func _guard_edge() -> Vector2:
 	var hilt := _jiang_motion.blade_point(false)
 	var tip := _jiang_motion.blade_point(true)
-	return _camera.unproject_position(hilt.lerp(tip, 0.37))
+	return _unproject_to_stage(hilt.lerp(tip, 0.37))
 
 
 func _atlas_figure_texture(source: Dictionary) -> AtlasTexture:

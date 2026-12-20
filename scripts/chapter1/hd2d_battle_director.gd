@@ -130,6 +130,25 @@ func bind_stage(stage: Control, p_arena_mode: String, p_enemy_kind: String, p_ti
 	arena_title_prefix = p_title_prefix
 
 
+func _unproject_to_stage(cam: Camera3D, world_pos: Vector3) -> Vector2:
+	if _stage != null and _stage.has_method("_unproject_to_stage"):
+		return _stage.call("_unproject_to_stage", world_pos) as Vector2
+	var vp_pt := cam.unproject_position(world_pos)
+	var vp := _stage.get("_viewport") as SubViewport if _stage != null else null
+	if _stage != null and vp != null and vp.size.x > 0 and vp.size.y > 0 and _stage.size.x > 0.0 and _stage.size.y > 0.0:
+		return Vector2(vp_pt.x * (_stage.size.x / float(vp.size.x)), vp_pt.y * (_stage.size.y / float(vp.size.y)))
+	return vp_pt
+
+
+func _stage_to_viewport_point(stage_pos: Vector2) -> Vector2:
+	if _stage != null and _stage.has_method("_stage_to_viewport_point"):
+		return _stage.call("_stage_to_viewport_point", stage_pos) as Vector2
+	var vp := _stage.get("_viewport") as SubViewport if _stage != null else null
+	if _stage != null and vp != null and vp.size.x > 0 and vp.size.y > 0 and _stage.size.x > 0.0 and _stage.size.y > 0.0:
+		return Vector2(stage_pos.x * (float(vp.size.x) / _stage.size.x), stage_pos.y * (float(vp.size.y) / _stage.size.y))
+	return stage_pos
+
+
 func setup(stage: Control, p_arena_mode: String, p_enemy_kind: String, p_title_prefix := "") -> void:
 	bind_stage(stage, p_arena_mode, p_enemy_kind, p_title_prefix)
 
@@ -472,22 +491,22 @@ func _apply_weather_info(info: Dictionary) -> void:
 	if _post_mat != null:
 		match pid:
 			"sunset_glow":
-				_post_mat.set_shader_parameter("bloom_strength", 0.32)
-				_post_mat.set_shader_parameter("bloom_threshold", 0.64)
+				_post_mat.set_shader_parameter("bloom_strength", 0.10)
+				_post_mat.set_shader_parameter("bloom_threshold", 0.89)
 				_post_mat.set_shader_parameter("shadow_grade", Vector3(0.93, 0.92, 1.05))
 				_post_mat.set_shader_parameter("highlight_grade", Vector3(1.09, 0.97, 0.88))
 				_post_mat.set_shader_parameter("saturation_boost", 1.12)
 				_post_mat.set_shader_parameter("contrast_boost", 1.05)
 			"night_rain":
-				_post_mat.set_shader_parameter("bloom_strength", 0.38)
-				_post_mat.set_shader_parameter("bloom_threshold", 0.56)
+				_post_mat.set_shader_parameter("bloom_strength", 0.11)
+				_post_mat.set_shader_parameter("bloom_threshold", 0.88)
 				_post_mat.set_shader_parameter("shadow_grade", Vector3(0.90, 0.95, 1.08))
 				_post_mat.set_shader_parameter("highlight_grade", Vector3(1.08, 0.99, 0.88))
 				_post_mat.set_shader_parameter("saturation_boost", 1.06)
 				_post_mat.set_shader_parameter("contrast_boost", 1.05)
 			_:
-				_post_mat.set_shader_parameter("bloom_strength", 0.26)
-				_post_mat.set_shader_parameter("bloom_threshold", 0.68)
+				_post_mat.set_shader_parameter("bloom_strength", 0.07)
+				_post_mat.set_shader_parameter("bloom_threshold", 0.92)
 				_post_mat.set_shader_parameter("shadow_grade", Vector3(0.95, 0.99, 1.04))
 				_post_mat.set_shader_parameter("highlight_grade", Vector3(1.05, 1.01, 0.95))
 				_post_mat.set_shader_parameter("saturation_boost", 1.08)
@@ -663,7 +682,7 @@ func pan_camera_screen(screen_delta: Vector2) -> void:
 	if cam == null or vp == null:
 		return
 	_ensure_camera_rig_initialized()
-	var m_per_px: float = cam.size / maxf(1.0, float(vp.size.y))
+	var m_per_px: float = cam.size / maxf(1.0, _stage.size.y)
 	var cam_r := Vector3(cam.global_basis.x.x, 0.0, cam.global_basis.x.z)
 	cam_r = cam_r.normalized() if cam_r.length_squared() > 0.0001 else Vector3.RIGHT
 	var cam_fwd := Vector3(-cam.global_basis.z.x, 0.0, -cam.global_basis.z.z)
@@ -688,8 +707,9 @@ func zoom_camera(step_factor: float, anchor_screen := Vector2(-1.0, -1.0), insta
 	if absf(new_goal - old_goal) < 0.001:
 		return
 	if anchor_screen.x >= 0.0 and anchor_screen.y >= 0.0 and new_goal < old_goal:
-		var ray_o := cam.project_ray_origin(anchor_screen)
-		var ray_d := cam.project_ray_normal(anchor_screen)
+		var vp_anchor := _stage_to_viewport_point(anchor_screen)
+		var ray_o := cam.project_ray_origin(vp_anchor)
+		var ray_d := cam.project_ray_normal(vp_anchor)
 		if absf(ray_d.y) > 0.06:
 			var t_hit := (_default_cam_target.y - ray_o.y) / ray_d.y
 			var hit_pt := ray_o + ray_d * t_hit
@@ -1553,7 +1573,7 @@ func update_tags_layout() -> void:
 				if _standees.has(i) and cam != null and i < figures.size():
 					var anc_gp: Vector3 = _standees[i].card_anchor().global_position
 					var lh: float = float(_tag_heights_2d.get(i, 1.60)) * (figures[i] as Node3D).scale.y
-					var scr: Vector2 = cam.unproject_position(anc_gp + Vector3.UP * lh)
+					var scr: Vector2 = _unproject_to_stage(cam, anc_gp + Vector3.UP * lh)
 					var p_sz: Vector2 = tag_lbl.size
 					tag_lbl.position = Vector2(
 						clampf(scr.x - p_sz.x * 0.5, 5.0, maxf(5.0, _stage.size.x - p_sz.x - 5.0)),
@@ -1606,7 +1626,7 @@ func draw_overlay(canvas: Control) -> void:
 			var max_hp_f := maxf(1.0, float(u.max_hp))
 			var is_cargo := bool(u.get("cargo", false)) or str(u.get("id", "")) == "pine_gate"
 			var self_gp: Vector3 = _standees[i].card_anchor().global_position if _standees.has(i) else act_n.global_position
-			var foot_screen := cam.unproject_position(Vector3(self_gp.x, 0.0, self_gp.z))
+			var foot_screen := _unproject_to_stage(cam, Vector3(self_gp.x, 0.0, self_gp.z))
 			var shake_t := float(_hp_bar_shake.get(i, 0.0))
 			var shake_dx := sin(shake_t * 210.0) * 4.2 * clampf(shake_t / 0.16, 0.0, 1.0) if shake_t > 0.0 else 0.0
 			var bar_w := 40.0 if is_cargo else 48.0
@@ -1619,7 +1639,7 @@ func draw_overlay(canvas: Control) -> void:
 				if j == i or not oth_act.visible or int(_stage.call("display_health", j)) <= 0:
 					continue
 				var oth_gp: Vector3 = _standees[j].card_anchor().global_position if _standees.has(j) else oth_act.global_position
-				var other_foot := cam.unproject_position(Vector3(oth_gp.x, 0.0, oth_gp.z))
+				var other_foot := _unproject_to_stage(cam, Vector3(oth_gp.x, 0.0, oth_gp.z))
 				var other_h_px := 58.0 if bool(battle.units[j].get("cargo", false)) else 116.0
 				if other_foot.y > foot_screen.y + 8.0 and absf(other_foot.x - foot_screen.x) < 46.0 and by > other_foot.y - other_h_px and by < other_foot.y + 14.0:
 					occluded_by_front = true
@@ -1679,7 +1699,7 @@ func draw_overlay(canvas: Control) -> void:
 			var drift_x := float(pop.get("drift_x", 0.0)) * minf(1.0, el / 0.25)
 			var txt := str(pop["text"])
 			var str_sz := font2.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize)
-			var center_screen := cam.unproject_position(pop["pos"]) + Vector2(drift_x, -rise_y)
+			var center_screen := _unproject_to_stage(cam, pop["pos"]) + Vector2(drift_x, -rise_y)
 			var draw_pt := Vector2(center_screen.x - str_sz.x * 0.5, center_screen.y)
 			var col := Color(pop["color"], alpha)
 			if is_heavy_pop:

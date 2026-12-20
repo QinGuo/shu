@@ -85,13 +85,35 @@ func _present_residents() -> void:
 	for layer: Node2D in [_residents_behind, _residents_ahead]:
 		layer.position = logical_to_local(Vector2.ZERO)
 		layer.scale = Vector2.ONE * _map_scale()
+	var sun_dir := _resident_sun_screen_dir()
+	var t_now := float(visual_state.elapsed)
 	for index in _figures.size():
 		var person := _residents.people[index]
 		var figure := _figures[index]
 		var layer := _residents_ahead if person.foot.y > player_position.y else _residents_behind
 		if figure.get_parent() != layer:
 			figure.reparent(layer, false)
-		figure.present(person, _residents.height_at(person.foot) * float(person.profile.height))
+		var h := _residents.height_at(person.foot) * float(person.profile.height)
+		figure.shadow_params = {
+			"cast_vec": (sun_dir * h * 0.55).limit_length(h * 0.45),
+			"cast_op": 0.52,
+			"cont_op": 0.70,
+			"mul_rgb": Color(0.56, 0.60, 0.68),
+			"softness": 1.1,
+			"time": t_now,
+		}
+		figure.present(person, h)
+
+
+func _resident_sun_screen_dir() -> Vector2:
+	if _stage != null and is_instance_valid(_stage):
+		var sun_v: Variant = _stage.get("sun")
+		if sun_v is DirectionalLight3D and is_instance_valid(sun_v):
+			var ray: Vector3 = -(sun_v as DirectionalLight3D).basis.z
+			var g := Vector2(ray.x, ray.z) / maxf(0.25, -ray.y)
+			# Ground offset per upright unit -> painting pixels per projected figure pixel (camera pitch 45 deg).
+			return Vector2(g.x / sin(PI / 4.0), g.y)
+	return Vector2(0.57, -0.57)
 
 
 func _gui_input(event: InputEvent) -> void:

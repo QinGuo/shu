@@ -235,6 +235,8 @@ func _ready() -> void:
 				_web_touch_cancel = JavaScriptBridge.create_callback(_cancel_web_touch)
 				_web_touch_canvas.addEventListener("touchcancel", _web_touch_cancel, true)
 	resized.connect(_fit)
+	if get_viewport() != null and not get_viewport().size_changed.is_connected(_fit):
+		get_viewport().size_changed.connect(_fit)
 	_fit()
 
 
@@ -343,8 +345,44 @@ func _motion_rate() -> float:
 	return REVIEW_RATE if is_replaying_review() else _playback_rate
 
 
+func _desired_viewport_render_scale() -> float:
+	if size.x < 2.0 or size.y < 2.0:
+		return 1.0
+	var base_scale := 1.0
+	if is_inside_tree() and get_viewport() != null:
+		var xf_scale := get_viewport().get_final_transform().get_scale()
+		base_scale = maxf(1.0, maxf(xf_scale.x, xf_scale.y))
+	var is_web := OS.has_feature("web")
+	var floor_s := 1.35 if is_web else 1.5
+	var max_s := 1.75 if is_web else 2.0
+	var max_dim := 2304.0 if is_web else 2880.0
+	var target := clampf(maxf(base_scale, floor_s), 1.0, max_s)
+	var max_side := maxf(size.x, size.y)
+	if max_side * target > max_dim:
+		target = maxf(1.0, max_dim / max_side)
+	return target
+
+
+func _desired_viewport_size() -> Vector2i:
+	var s := _desired_viewport_render_scale()
+	return Vector2i(maxi(2, roundi(size.x * s)), maxi(2, roundi(size.y * s)))
+
+
+func _unproject_to_stage(world_pos: Vector3) -> Vector2:
+	var vp_pt := _camera.unproject_position(world_pos)
+	if _viewport != null and _viewport.size.x > 0 and _viewport.size.y > 0 and size.x > 0.0 and size.y > 0.0:
+		return Vector2(vp_pt.x * (size.x / float(_viewport.size.x)), vp_pt.y * (size.y / float(_viewport.size.y)))
+	return vp_pt
+
+
+func _stage_to_viewport_point(stage_pos: Vector2) -> Vector2:
+	if _viewport != null and _viewport.size.x > 0 and _viewport.size.y > 0 and size.x > 0.0 and size.y > 0.0:
+		return Vector2(stage_pos.x * (float(_viewport.size.x) / size.x), stage_pos.y * (float(_viewport.size.y) / size.y))
+	return stage_pos
+
+
 func _fit() -> void:
-	_viewport.size = Vector2i(maxi(2, roundi(size.x)), maxi(2, roundi(size.y)))
+	_viewport.size = _desired_viewport_size()
 	_fit_camera()
 	if not _entrance_camera_from.is_empty():
 		_update_entrance_camera()
@@ -359,7 +397,7 @@ func _wide_camera_size() -> float:
 
 func deployment_camera_pose() -> Dictionary:
 	return {"position": _camera.position, "center": get_global_rect().get_center(),
-		"scale": _camera.size / float(_viewport.size.y)}
+		"scale": _camera.size / maxf(1.0, size.y)}
 
 
 func set_live_battle(active: bool, deployment_pose: Dictionary = {}) -> void:
@@ -408,7 +446,7 @@ func _blend_entrance_camera() -> void:
 	# Keep the projected feet where they were when the panel expands.
 	origin += (_camera.basis.x * shift.x - _camera.basis.y * shift.y) * scale
 	_camera.position = origin.lerp(_entrance_camera_to.position, progress)
-	_camera.size = lerpf(scale * _viewport.size.y, _entrance_camera_to.size, progress)
+	_camera.size = lerpf(scale * maxf(1.0, size.y), _entrance_camera_to.size, progress)
 	_update_tags()
 	_strike_layer.queue_redraw()
 
@@ -449,7 +487,7 @@ func _fit_live_camera() -> void:
 
 
 func _frame_live_board(padding: Vector2, upper_room := 0.0) -> void:
-	var viewport_size := Vector2(_viewport.size)
+	var viewport_size := size
 	var available := viewport_size - padding
 	if available.x <= 0.0 or available.y <= 0.0:
 		return
@@ -1062,7 +1100,7 @@ func _update_tags() -> void:
 		var label_height := 1.65 if index == 0 else (0.90 if unit.get("cargo", false) else 1.28)
 		label_height = float(_figures[index].get_meta("tag_height", label_height))
 		label_height *= _figures[index].scale.y
-		var screen := _camera.unproject_position(_actors[index].position + Vector3.UP * label_height)
+		var screen := _unproject_to_stage(_actors[index].position + Vector3.UP * label_height)
 		var plate_size := Vector2(44.0, 0.0)
 		if tag.visible:
 			var short_name: String = unit.short_name if unit.has("short_name") else SHORT_NAMES[index]
@@ -1572,7 +1610,7 @@ func _basic_attack_destination(hit: Dictionary) -> Vector2:
 
 func _basic_attack_origin(hit: Dictionary) -> Vector2:
 	if _jiang_motion != null and hit.index == 0:
-		return _camera.unproject_position(_jiang_motion.blade_point(false))
+		return _unproject_to_stage(_jiang_motion.blade_point(false))
 	return _project_cell(hit.from, 0.98 * _figures[hit.index].scale.y)
 
 
@@ -1580,8 +1618,8 @@ func _draw_jiang_blade(canvas: Control, elapsed: float, effect: String) -> void:
 	var alpha := smoothstep(0.03, PUSH_CONTACT - 0.02, elapsed) * (1.0 - smoothstep(PUSH_CONTACT, 0.31, elapsed))
 	if alpha <= 0.0:
 		return
-	var from := _camera.unproject_position(_jiang_motion.blade_point(false))
-	var tip := _camera.unproject_position(_jiang_motion.blade_point(true))
+	var from := _unproject_to_stage(_jiang_motion.blade_point(false))
+	var tip := _unproject_to_stage(_jiang_motion.blade_point(true))
 	var light := Color(THRUST_INK if effect == "pierce" else FORM_LIGHT, alpha)
 	if effect == "sweep":
 		light = Color(SWEEP_INK, alpha)
@@ -1634,7 +1672,7 @@ func _draw_cargo_rim(canvas: Control, cargo: Dictionary) -> void:
 
 
 func _project_cell(cell: Vector2i, height: float = 0.06) -> Vector2:
-	return _camera.unproject_position(_world_position(cell) + Vector3.UP * height)
+	return _unproject_to_stage(_world_position(cell) + Vector3.UP * height)
 
 
 func _draw_form(canvas: Control, hit: Dictionary, elapsed: float, alpha: float, caption_y: float) -> void:
@@ -1738,7 +1776,7 @@ func _draw_sweep(canvas: Control, hit: Dictionary, elapsed: float, ink: Color) -
 	for step in range(15):
 		var angle := facing + lerpf(left - 0.31, span, float(step) / 14.0)
 		var point := origin + Vector3(cos(angle) * HEX_WIDTH, 0.62, sin(angle) * HEX_WIDTH)
-		trail.append(_camera.unproject_position(point))
+		trail.append(_unproject_to_stage(point))
 	canvas.draw_polyline(trail, Color("#543f65", ink.a), 9.0, true)
 	canvas.draw_polyline(trail, ink, 3.4, true)
 
@@ -1749,7 +1787,7 @@ func _draw_guard(canvas: Control, index: int, ink: Color) -> void:
 	for step in range(25):
 		var angle := TAU * float(step) / 24.0
 		var point := at + Vector3(cos(angle) * 0.52, 0.25, sin(angle) * 0.52)
-		loop.append(_camera.unproject_position(point))
+		loop.append(_unproject_to_stage(point))
 	canvas.draw_polyline(loop, Color(ink, ink.a * 0.42), 9.0, true)
 	canvas.draw_polyline(loop, ink, 3.0, true)
 
@@ -2057,8 +2095,8 @@ func _deployment_source_at(point: Vector2, cell: Vector2i, touch := false) -> in
 	var closest_foot := -INF
 	var half_width := 24.0 if touch else 17.0
 	for index in _battle.deploy_count:
-		var foot := _camera.unproject_position(_actors[index].position)
-		var head := _camera.unproject_position(_actors[index].position + Vector3.UP * 1.45)
+		var foot := _unproject_to_stage(_actors[index].position)
+		var head := _unproject_to_stage(_actors[index].position + Vector3.UP * 1.45)
 		var body := Rect2(head - Vector2(half_width, 0), Vector2(half_width * 2.0, foot.y - head.y))
 		if body.has_point(point) and foot.y > closest_foot:
 			if not body_first:
@@ -2099,7 +2137,7 @@ func _ray_mesh_distance_squared(origin: Vector3, end: Vector3, model: MeshInstan
 func cell_polygon(cell: Vector2i) -> PackedVector2Array:
 	var points := PackedVector2Array()
 	for index in range(6):
-		points.append(_camera.unproject_position(_hex_point(cell, index)))
+		points.append(_unproject_to_stage(_hex_point(cell, index)))
 	return points
 
 

@@ -63,7 +63,7 @@ func _draw_strikes(canvas: Control) -> void:
 			occupied.append(Rect2(tag.position, tag.size).grow(4.0))
 	for index in _actors.size():
 		if _actors[index].visible:
-			var center := _camera.unproject_position(_actors[index].position + Vector3.UP * 0.58)
+			var center := _unproject_to_stage(_actors[index].position + Vector3.UP * 0.58)
 			occupied.append(Rect2(center - Vector2(17, 30), Vector2(34, 60)))
 	var opacity := minf(_mark_time / 0.24, 1.0)
 	var font := get_theme_default_font()

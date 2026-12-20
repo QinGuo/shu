@@ -38,6 +38,10 @@ uniform float multiplane_depth : hint_range(0.0, 1.5) = 0.0;
 uniform vec4 ground_bounce_override : source_color = vec4(0.32, 0.88, 0.98, 0.0);
 uniform float inertia_whip : hint_range(-1.5, 1.5) = 0.0;
 uniform float depth_clip_guard : hint_range(-0.35, 0.35) = 0.04;
+uniform float cloud_shade : hint_range(0.65, 1.05) = 1.0;
+uniform vec4 zone_light_rim : source_color = vec4(1.0, 0.62, 0.28, 0.0);
+uniform float zone_light_override : hint_range(0.0, 1.0) = 0.0;
+uniform float sun_side_contrast : hint_range(0.0, 1.0) = 0.30;
 
 varying vec3 v_world;
 varying float v_cyl_phi;
@@ -140,6 +144,34 @@ float sample_alpha(vec2 local_u) {
 	return texture(sprite_tex, map_atlas_uv(local_u)).a;
 }
 
+vec4 sample_sprite_crisp(vec2 u) {
+	vec2 dx = dFdx(u);
+	vec2 dy = dFdy(u);
+	vec2 tex_sz = vec2(textureSize(sprite_tex, 0));
+	vec2 region_px = max(vec2(1.0), uv_rect.zw * tex_sz);
+	float min_ratio = max(length(dx * region_px), length(dy * region_px));
+	vec4 c0 = texture(sprite_tex, map_atlas_uv(u));
+	if (min_ratio <= 1.25) {
+		return c0;
+	}
+	vec2 o1 = dx * 0.25 + dy * 0.125;
+	vec2 o2 = -dx * 0.125 + dy * 0.25;
+	vec4 c1 = texture(sprite_tex, map_atlas_uv(u + o1));
+	vec4 c2 = texture(sprite_tex, map_atlas_uv(u - o1));
+	vec4 c3 = texture(sprite_tex, map_atlas_uv(u + o2));
+	vec4 c4 = texture(sprite_tex, map_atlas_uv(u - o2));
+	float w0 = c0.a * 1.4;
+	float w1 = c1.a;
+	float w2 = c2.a;
+	float w3 = c3.a;
+	float w4 = c4.a;
+	float wsum = w0 + w1 + w2 + w3 + w4;
+	float a_avg = (c0.a * 1.4 + c1.a + c2.a + c3.a + c4.a) / 5.4;
+	vec3 rgb_avg = (wsum > 0.001) ? (c0.rgb * w0 + c1.rgb * w1 + c2.rgb * w2 + c3.rgb * w3 + c4.rgb * w4) / wsum : c0.rgb;
+	vec3 crisp_rgb = clamp(rgb_avg + (c0.rgb - rgb_avg) * 0.22 * smoothstep(0.55, 0.90, c0.a), vec3(0.0), vec3(1.0));
+	return vec4(crisp_rgb, a_avg);
+}
+
 float sample_clean_lum(vec2 local_u) {
 	vec4 c = texture(sprite_tex, map_atlas_uv(local_u));
 	float l = dot(c.rgb, vec3(0.299, 0.587, 0.114));
@@ -149,7 +181,7 @@ float sample_clean_lum(vec2 local_u) {
 
 void fragment() {
 	vec2 u = UV;
-	vec4 tex = texture(sprite_tex, map_atlas_uv(u));
+	vec4 tex = sample_sprite_crisp(u);
 	if (tex.a < 0.42) {
 		discard;
 	}
@@ -183,11 +215,12 @@ void fragment() {
 		));
 
 		// 2.5D Heightmap Overhang Self-Shadowing (hat brims -> brow, chin -> neck, tunic/sleeve -> waist):
-		vec2 sun_step = vec2(-0.011, -0.017);
+		float sun_x_uv = sign(rim_dir_x) * (flip_h ? -1.0 : 1.0);
+		vec2 sun_step = vec2(sun_x_uv * 0.012, -0.017);
 		float h_s1 = texture(normal_tex, map_atlas_uv(u + sun_step)).a * step(0.25, sample_alpha(u + sun_step));
 		float h_s2 = texture(normal_tex, map_atlas_uv(u + sun_step * 2.1)).a * step(0.25, sample_alpha(u + sun_step * 2.1));
 		float dh_occ = max(h_s1 - dome_px - 0.018, (h_s2 - dome_px - 0.036) * 0.82);
-		self_occ = clamp(dh_occ * 1.0, 0.0, 0.08);
+		self_occ = clamp(dh_occ * 1.15, 0.0, 0.11);
 	} else {
 		vec2 eps2 = vec2(0.042, 0.034);
 		vec2 eps3 = vec2(0.095, 0.075);
@@ -210,7 +243,7 @@ void fragment() {
 		n_local = normalize(vec3(gx, gy, 0.86));
 	}
 
-	float layer_shadow = 1.0 - clamp(self_occ, 0.0, 0.08) * (1.0 - wet_sheen * 0.35);
+	float layer_shadow = 1.0 - self_occ * (1.0 - wet_sheen * 0.35);
 
 	if (v_is_rim > 0.5) {
 		vec2 rim_out = vec2(a_l - a_r, a_d - a_u);
@@ -235,26 +268,28 @@ void fragment() {
 	float gold_brass = smoothstep(0.48, 0.80, luma) * smoothstep(0.35, 0.72, sat) * step(col_raw.b + 0.10, col_raw.r);
 	float metal_mask = clamp(steel_ice + gold_brass * 0.85, 0.0, 1.0) * (1.0 - v_is_rim);
 
-	// Scheme G: Clean spherical face normal protection in multiplane mode
-	if (multiplane_depth > 0.001) {
-		float skin_mask = smoothstep(0.05, 0.18, col_raw.r - col_raw.b) * smoothstep(0.42, 0.68, luma) * (1.0 - metal_mask) * smoothstep(0.45, 0.22, u.y);
-		n_local.xy *= mix(1.0, 0.42, skin_mask);
-		n_local.y += skin_mask * 0.16;
+	// Clean spherical face normal & luminance protection across all battle stages
+	float skin_mask = smoothstep(0.05, 0.18, col_raw.r - col_raw.b) * smoothstep(0.42, 0.68, luma) * (1.0 - metal_mask) * smoothstep(0.45, 0.22, u.y);
+	if (skin_mask > 0.001) {
+		n_local.xy *= mix(1.0, 0.38, skin_mask);
+		n_local.y += skin_mask * 0.18;
 		n_local = normalize(n_local);
 	}
 	NORMAL = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(n_local, 0.0)).xyz);
 
-	// Filmic Highlight Shoulder Roll-Off on Pale Skin & White Collars (prevents morning Kawase bloom washout on faces!)
-	float hi_excess = max(0.0, luma - 0.60);
+	// Filmic Highlight Shoulder Roll-Off on Pale Skin & White Collars (keeps faces bright & crisp while preventing bloom blowout)
+	float hi_excess = max(0.0, luma - 0.74);
 	if (hi_excess > 0.001 && metal_mask < 0.35) {
-		float compressed_luma = 0.60 + hi_excess / (1.0 + hi_excess * 1.55);
+		float compressed_luma = 0.74 + hi_excess / (1.0 + hi_excess * 0.95);
 		col_raw *= compressed_luma / max(0.001, luma);
 		luma = compressed_luma;
 	}
 
 	// Grounded Boot-Sole Contact AO + Bluestone Warm/Wet Bounce-Light
 	float grounded = clamp(1.0 - air_lift * 1.8, 0.0, 1.0);
-	float boot_ao = mix(1.0, smoothstep(1.004, 0.910, u.y) * 0.38 + 0.62, grounded);
+	float sole_crease = smoothstep(1.002, 0.935, u.y);
+	float ankle_ao = smoothstep(1.004, 0.885, u.y);
+	float boot_ao = mix(1.0, mix(0.50, 1.0, sole_crease * 0.62 + ankle_ao * 0.38), grounded);
 	float stone_bounce = smoothstep(0.97, 0.72, u.y) * (1.0 - smoothstep(0.72, 0.46, u.y)) * grounded;
 
 	// Darken recessed 3D side-thickness slices into carved-lacquer cloth bevels (ZERO flat white edge!)
@@ -269,9 +304,17 @@ void fragment() {
 	float d_lantern3 = length(v_world.xz - vec2(-2.66, -3.65));
 	float lantern_near = clamp(1.0 - min(min(d_lantern1, d_lantern2), d_lantern3) / 3.8, 0.0, 1.0);
 
+	float key_dot = clamp(n_local.x * sign(rim_dir_x), -1.0, 1.0);
+	float body_chiaroscuro = mix(1.0 - sun_side_contrast * 0.22, 1.0 + sun_side_contrast * 0.10, key_dot * 0.5 + 0.5);
+	body_chiaroscuro = mix(body_chiaroscuro, 1.0, skin_mask * 0.45);
+	vec3 cool_away = mix(vec3(0.90, 0.94, 1.02), vec3(1.0), clamp(key_dot * 0.5 + 0.5, 0.0, 1.0));
+
 	vec3 shadow_tint = mix(vec3(0.84, 0.90, 1.02), vec3(1.0), layer_shadow);
 	float canopy_head = mix(1.0, eaves_shade, smoothstep(0.85, 0.15, u.y));
-	vec3 base = col_raw * tint.rgb * env_tint.rgb * boot_ao * rim_shade * layer_shadow * shadow_tint * canopy_head;
+	float cloud_k = clamp((1.0 - cloud_shade) / 0.22, 0.0, 1.0);
+	vec3 cloud_tint = mix(vec3(1.0), vec3(0.84, 0.89, 0.98), cloud_k * (1.0 - skin_mask * 0.28));
+	float eff_cloud = mix(cloud_shade, 1.0, skin_mask * 0.22);
+	vec3 base = col_raw * tint.rgb * env_tint.rgb * boot_ao * rim_shade * layer_shadow * shadow_tint * body_chiaroscuro * mix(cool_away, vec3(1.0), skin_mask * 0.5) * canopy_head * cloud_tint * eff_cloud;
 	vec3 ground_gi = mix(vec3(0.075, 0.070, 0.058), vec3(0.045, 0.068, 0.105), wet_sheen);
 	ground_gi = mix(ground_gi, ground_bounce_override.rgb * 0.14, ground_bounce_override.a);
 	base += ground_gi * env_tint.rgb * stone_bounce;
@@ -279,7 +322,10 @@ void fragment() {
 	// Subtle cool mountain-sky ambient cushion (scales up in Night Rain so dark scenes stay crisp without flattening daytime 3D shadows!)
 	vec3 sky_hemi = base * mix(vec3(0.065, 0.082, 0.118), vec3(0.105, 0.125, 0.158), n_local.y * 0.5 + 0.5) * (0.72 + 1.05 * wet_sheen);
 	vec3 rim_emit = rim_color.rgb * ((edge_factor * 0.44 + pow(fresnel_rim, 2.2) * 0.56) * rim_color.a * side_bias * 0.68);
-	rim_emit += vec3(1.0, 0.58, 0.28) * ((edge_factor * 0.42 + fresnel_rim * 0.45) * lantern_near * (0.24 + 0.44 * wet_sheen));
+	vec3 local_rim_col = mix(vec3(1.0, 0.58, 0.28), zone_light_rim.rgb, zone_light_override);
+	float local_rim_amt = mix(lantern_near * (0.24 + 0.44 * wet_sheen), zone_light_rim.a, zone_light_override);
+	rim_emit += local_rim_col * ((edge_factor * 0.42 + fresnel_rim * 0.45) * local_rim_amt);
+	base += local_rim_col * (local_rim_amt * 0.075 * (0.35 + 0.65 * side_bias));
 
 	// Volumetric Rim & Relief-Ridge Cast/Hit Flash (NEVER washes character into a flat white paper silhouette!)
 	float ink_keep = smoothstep(0.14, 0.50, luma);
@@ -287,7 +333,7 @@ void fragment() {
 	vec3 flash_emit = flash_color.rgb * (flash_amount * (0.05 * ink_keep + 0.20 * (pow(fresnel_rim, 1.7) + edge_factor * 0.55)));
 
 	ALBEDO = mix(base, flash_color.rgb * (0.45 + 0.55 * ink_keep), flash_amount * 0.18 * flash_3d_mask);
-	EMISSION = sky_hemi + base * paper_lift + rim_emit + flash_emit;
+	EMISSION = sky_hemi + base * (paper_lift + skin_mask * 0.06) + rim_emit + flash_emit;
 	METALLIC = metal_mask * 0.58;
 	ROUGHNESS = mix(mix(0.72, 0.26, metal_mask), 0.24, wet_sheen * 0.68);
 	SPECULAR = mix(mix(0.26, 0.76, metal_mask), 0.64, wet_sheen);

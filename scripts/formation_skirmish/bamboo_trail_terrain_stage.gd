@@ -100,8 +100,9 @@ func _cell_at(point: Vector2) -> Vector2i:
 	var cell := super._cell_at(point)
 	if not _deploying:
 		return cell
-	var origin := _camera.project_ray_origin(point)
-	var end := origin + _camera.project_ray_normal(point) * _camera.far
+	var vp_pt := _stage_to_viewport_point(point)
+	var origin := _camera.project_ray_origin(vp_pt)
+	var end := origin + _camera.project_ray_normal(vp_pt) * _camera.far
 	var nearest := INF
 	for blocked: Vector2i in _blocking_rocks:
 		var depth := _ray_mesh_distance_squared(origin, end, _blocking_rocks[blocked], _rock_faces)

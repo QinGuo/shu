@@ -430,7 +430,7 @@ func _presented_charge_occupant(cell: Vector2i) -> int:
 			continue
 		var ground := _actors[index].position
 		ground.y = height
-		if Geometry2D.is_point_in_polygon(_camera.unproject_position(ground), rim):
+		if Geometry2D.is_point_in_polygon(_unproject_to_stage(ground), rim):
 			return index
 	return -1
 
@@ -548,7 +548,7 @@ func _draw_strikes(canvas: Control) -> void:
 		_draw_entry_captions(canvas)
 		return
 	var cell := Vector2i(arena.gate.cell.x, arena.board_size.y - 1)
-	var center := _camera.unproject_position(_world_position(cell))
+	var center := _unproject_to_stage(_world_position(cell))
 	var baseline := center + Vector2(-16, 6)
 	if readable_grid:
 		var route := Color("#e5d59c")
