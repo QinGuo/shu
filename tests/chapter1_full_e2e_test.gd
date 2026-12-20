@@ -7242,8 +7242,8 @@ func _test_heroines_combat_moves_e2e(packed_scene: PackedScene) -> void:
 
 	var diff_tex := ResourceLoader.load("res://assets/art/chapter1_cast/hd2d_poses_heroines.webp") as Texture2D
 	var norm_tex := ResourceLoader.load("res://assets/art/chapter1_cast/hd2d_poses_heroines_normal.webp") as Texture2D
-	_check(diff_tex != null and diff_tex.get_width() == 2688 and diff_tex.get_height() == 1632,
-		"hd2d_poses_heroines.webp loads at 2688x1632")
+	_check(diff_tex != null and diff_tex.get_width() == 5376 and diff_tex.get_height() == 3264,
+		"hd2d_poses_heroines.webp loads at 5376x3264")
 	_check(norm_tex != null and norm_tex.get_width() == 1344 and norm_tex.get_height() == 816,
 		"hd2d_poses_heroines_normal.webp loads at 1344x816")
 
@@ -7447,8 +7447,8 @@ func _test_villains_moxiaosheng_xiaozhige_e2e(packed_scene: PackedScene) -> void
 	var mo_bust := ResourceLoader.load("res://assets/art/chapter1_cast/boss_moxiaosheng.webp") as Texture2D
 	var xiao_bust := ResourceLoader.load("res://assets/art/chapter1_cast/boss_xiaozhige.webp") as Texture2D
 	var sd_cg := ResourceLoader.load("res://assets/art/ending_cgs/cg_story_villains_showdown.webp") as Texture2D
-	_check(v_diff != null and v_diff.get_width() == 2688 and v_diff.get_height() == 816,
-		"hd2d_poses_villains.webp loads at 2688x816")
+	_check(v_diff != null and v_diff.get_width() == 5376 and v_diff.get_height() == 1632,
+		"hd2d_poses_villains.webp loads at 5376x1632")
 	_check(v_norm != null and v_norm.get_width() == 1344 and v_norm.get_height() == 408,
 		"hd2d_poses_villains_normal.webp loads at 1344x408")
 	_check(m_strip != null and m_strip.get_width() == 512 and m_strip.get_height() == 128,
@@ -7552,21 +7552,21 @@ func _test_century_park_hub_e2e(packed_scene: PackedScene) -> void:
 	_check(bg_tex != null and bg_tex.get_width() == 3200 and bg_tex.get_height() == 1280,
 		"century_park_bg.webp loads cleanly at 3200x1280")
 	var u6_tex := ResourceLoader.load("res://assets/art/chapter1_cast/park_unified_cast_6.webp") as Texture2D
-	_check(u6_tex != null and u6_tex.get_width() == 1536 and u6_tex.get_height() == 320,
-		"park_unified_cast_6.webp loads cleanly at 1536x320")
+	_check(u6_tex != null and u6_tex.get_width() == 3072 and u6_tex.get_height() == 640,
+		"park_unified_cast_6.webp loads cleanly at 3072x640")
 	var loco_tex := ResourceLoader.load("res://assets/art/chapter1_cast/jiang_locomotion.webp") as Texture2D
-	_check(loco_tex != null and loco_tex.get_width() == 1536 and loco_tex.get_height() == 576,
-		"jiang_locomotion.webp loads cleanly at 1536x576")
+	_check(loco_tex != null and loco_tex.get_width() == 3072 and loco_tex.get_height() == 1152,
+		"jiang_locomotion.webp loads cleanly at 3072x1152")
 	var all_comp_loco_ok := MotionLib.has_character_locomotion_sheet("jiang")
 	for comp_l: String in ["tinglan", "xiaotang", "yunzhou", "chuxi", "hongying"]:
 		var cl_tex := ResourceLoader.load("res://assets/art/chapter1_cast/%s_locomotion.webp" % comp_l) as Texture2D
-		if cl_tex == null or cl_tex.get_width() != 1536 or cl_tex.get_height() != 576 or not MotionLib.has_character_locomotion_sheet(comp_l):
+		if cl_tex == null or cl_tex.get_width() != 3072 or cl_tex.get_height() != 1152 or not MotionLib.has_character_locomotion_sheet(comp_l):
 			all_comp_loco_ok = false
 			break
-	_check(all_comp_loco_ok, "All 5 core companions (tinglan/xiaotang/yunzhou/chuxi/hongying) mount 1536x576 locomotion atlases and MotionLib profiles")
+	_check(all_comp_loco_ok, "All 5 core companions (tinglan/xiaotang/yunzhou/chuxi/hongying) mount 3072x1152 locomotion atlases and MotionLib profiles")
 	var beast_tex := ResourceLoader.load("res://assets/art/chapter1_cast/hd2d_poses_park_beasts.webp") as Texture2D
-	_check(beast_tex != null and beast_tex.get_width() == 1024 and beast_tex.get_height() == 512,
-		"hd2d_poses_park_beasts.webp loads cleanly at 1024x512")
+	_check(beast_tex != null and beast_tex.get_width() == 2048 and beast_tex.get_height() == 1024,
+		"hd2d_poses_park_beasts.webp loads cleanly at 2048x1024")
 	var msq_plate := ResourceLoader.load("res://assets/art/battle_plates/plate_century_music_square.webp") as Texture2D
 	_check(msq_plate != null and msq_plate.get_width() == 2560 and msq_plate.get_height() == 1440,
 		"plate_century_music_square.webp loads cleanly at 2560x1440")
@@ -8142,9 +8142,9 @@ func _test_jiang_volumetric_3d_and_dorsal_ab_e2e() -> void:
 	var dorsal_norm := load("res://assets/art/chapter1_cast/jiang_dorsal_locomotion_normal.webp") as Texture2D
 	var dorsal_idle_norm := load("res://assets/art/chapter1_cast/jiang_dorsal_idle_normal.webp") as Texture2D
 	var front_idle_norm := load("res://assets/art/chapter1_cast/jiang_idle_unified_normal.webp") as Texture2D
-	_check(dorsal_idle != null and dorsal_loco != null and dorsal_loco.get_width() == 1536 and dorsal_loco.get_height() == 576
+	_check(dorsal_idle != null and dorsal_loco != null and dorsal_loco.get_width() == 3072 and dorsal_loco.get_height() == 1152
 		and front_norm != null and dorsal_norm != null and dorsal_idle_norm != null and front_idle_norm != null,
-		"Scheme A+B: dorsal locomotion (1536x576), dorsal idle, and 4 baked 2.5D normal maps load cleanly")
+		"Scheme A+B: dorsal locomotion (3072x1152), dorsal idle, and 4 baked 2.5D normal maps load cleanly")
 
 	# 2. Chengdu/Hangzhou 3D city actor volumetric shader + dual ground shadows + dorsal switch
 	var gs := GDScript.new()
@@ -8788,7 +8788,7 @@ func _test_roam_and_combat_unified_volumetric_locomotion_e2e() -> void:
 			if tw_walk != null:
 				tw_walk.custom_step(0.05)
 			var reg_walk: Rect2 = st0.get("_current_region") as Rect2
-			step_rows_ok = is_equal_approx(reg_run.position.y, 288.0) and is_equal_approx(reg_walk.position.y, 0.0)
+			step_rows_ok = is_equal_approx(reg_run.position.y, 576.0) and is_equal_approx(reg_walk.position.y, 0.0)
 
 	_check(all_human_ok and tinglan_h_ok,
 		"3D combat mounts painted HD-2D standees for ALL 4 human fighters (no 3D dummy fallback) with unified Tinglan height")

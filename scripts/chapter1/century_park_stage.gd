@@ -993,9 +993,11 @@ func _make_actor_texture(spec: Dictionary) -> Texture2D:
 	if base == null:
 		return null
 	if spec.has("region"):
+		var s := CharacterMotion.authored_atlas_scale(base)
+		var reg: Rect2 = spec.get("region", Rect2()) as Rect2
 		var atl := AtlasTexture.new()
 		atl.atlas = base
-		atl.region = spec.get("region", Rect2()) as Rect2
+		atl.region = Rect2(reg.position * s, reg.size * s)
 		return atl
 	return base
 
@@ -1174,9 +1176,10 @@ func _build_tree() -> void:
 		bspr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var b_base := _load_tex(TEX_PARK_BEASTS)
 		if b_base != null:
+			var b_s := CharacterMotion.authored_atlas_scale(b_base)
 			var batl := AtlasTexture.new()
 			batl.atlas = b_base
-			batl.region = Rect2(0.0, float(int(bspec.get("row", 0))) * 256.0, 256.0, 256.0)
+			batl.region = Rect2(0.0, float(int(bspec.get("row", 0))) * 256.0 * b_s, 256.0 * b_s, 256.0 * b_s)
 			bspr.texture = batl
 		var bvh := float(bspec.get("visual_h", 84.0))
 		var bsz := Vector2(bvh, bvh)
@@ -2992,10 +2995,11 @@ func _step_companion_patrols(delta: float) -> void:
 				var base_tex := _load_tex(loco_path)
 				var spr := _npc_sprites.get(nid, null) as TextureRect
 				if base_tex != null and is_instance_valid(spr):
+					var l_s := CharacterMotion.authored_atlas_scale(base_tex)
 					var fi := int(floor(anim_t * 7.5)) % 6
 					var atl := AtlasTexture.new()
 					atl.atlas = base_tex
-					atl.region = Rect2(float(fi) * 256.0, 0.0, 256.0, 288.0)
+					atl.region = Rect2(float(fi) * 256.0 * l_s, 0.0, 256.0 * l_s, 288.0 * l_s)
 					spr.texture = atl
 					var vh := float(st.get("visual_h", 156.0))
 					var px_scale := vh / 236.0

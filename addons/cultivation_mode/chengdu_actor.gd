@@ -407,21 +407,24 @@ func _set_sheet_frame(spr: Sprite3D, sheet: Texture2D, idle: Texture2D, moving: 
 	var active_norm: Texture2D = null
 	var r_uv := Vector4(0.0, 0.0, 1.0, 1.0)
 	if moving or idle == null:
+		var s := maxf(0.25, float(sheet.get_width()) / 1536.0) if sheet != null else 1.0
+		var cell := LOCO_CELL * s
+		var foot_y := LOCO_FOOT_Y * s
 		spr.texture = sheet
 		spr.region_enabled = true
 		var row := 1 if running else 0
-		var rx := float(frame % 6) * LOCO_CELL.x
-		var ry := float(row) * LOCO_CELL.y
-		spr.region_rect = Rect2(rx, ry, LOCO_CELL.x, LOCO_CELL.y)
-		var ref_px := LOCO_RUN_BODY_PX if running else LOCO_BODY_PX
+		var rx := float(frame % 6) * cell.x
+		var ry := float(row) * cell.y
+		spr.region_rect = Rect2(rx, ry, cell.x, cell.y)
+		var ref_px := (LOCO_RUN_BODY_PX if running else LOCO_BODY_PX) * s
 		spr.pixel_size = body_h / ref_px
-		spr.offset = Vector2(0.0, LOCO_CELL.y * 0.5 - (LOCO_CELL.y - LOCO_FOOT_Y))
+		spr.offset = Vector2(0.0, cell.y * 0.5 - (cell.y - foot_y))
 		active_tex = sheet
 		active_norm = sheet_norm
 		if sheet != null:
 			var sw := maxf(float(sheet.get_width()), 1.0)
 			var sh := maxf(float(sheet.get_height()), 1.0)
-			r_uv = Vector4(rx / sw, ry / sh, LOCO_CELL.x / sw, LOCO_CELL.y / sh)
+			r_uv = Vector4(rx / sw, ry / sh, cell.x / sw, cell.y / sh)
 	else:
 		spr.texture = idle
 		spr.region_enabled = false

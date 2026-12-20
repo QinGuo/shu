@@ -185,6 +185,24 @@ static func _cell_region_for_frame(frame_in_page: int) -> Rect2:
 	)
 
 
+static func authored_atlas_scale(tex: Texture2D) -> float:
+	if tex == null:
+		return 1.0
+	var rp := tex.resource_path
+	var auth_w := 0.0
+	if rp.ends_with("_locomotion.webp") or rp.ends_with("park_unified_cast_6.webp"):
+		auth_w = 1536.0
+	elif rp.ends_with("hd2d_poses_park_beasts.webp"):
+		auth_w = 1024.0
+	elif rp.ends_with("hd2d_poses_heroines.webp") or rp.ends_with("hd2d_poses_villains.webp"):
+		auth_w = 2688.0
+	elif rp.ends_with("hd2d_poses_jiang.webp") or rp.ends_with("hd2d_poses_allies.webp") or rp.ends_with("hd2d_poses_rivals.webp") or rp.ends_with("hd2d_poses_bosses.webp"):
+		auth_w = 3584.0
+	if auth_w > 0.0:
+		return maxf(0.25, float(tex.get_width()) / auth_w)
+	return 1.0
+
+
 func setup(config: Dictionary, camera: Camera3D, phase_offset := 0.0, vfx_director: Hd2dWuxiaVfx = null) -> void:
 	_camera = camera
 	_vfx = vfx_director
@@ -221,14 +239,10 @@ func setup(config: Dictionary, camera: Camera3D, phase_offset := 0.0, vfx_direct
 		_idle_region = _cell_region_for_frame(0)
 
 	if _idle_tex != null:
-		var tw0 := maxf(1.0, float(_idle_tex.get_width()))
 		var th0 := maxf(1.0, float(_idle_tex.get_height()))
-		if _idle_region.size.x <= 0.0 or _idle_region.size.y <= 0.0:
-			_idle_region = Rect2(Vector2.ZERO, Vector2(tw0, th0))
-		elif _idle_region.position.x + _idle_region.size.x > tw0 * 1.02 or _idle_region.position.y + _idle_region.size.y > th0 * 1.02:
-			var uv_fit0 := minf(tw0 / maxf(tw0, _idle_region.position.x + _idle_region.size.x), th0 / maxf(th0, _idle_region.position.y + _idle_region.size.y))
-			_idle_region = Rect2(_idle_region.position * uv_fit0, _idle_region.size * uv_fit0)
-		_pixel_scale = _world_height / maxf(1.0, _idle_region.size.y)
+		var idle_s := authored_atlas_scale(_idle_tex)
+		var eff_idle_h := (_idle_region.size.y * idle_s) if (_idle_region.size.x > 0.0 and _idle_region.size.y > 0.0) else th0
+		_pixel_scale = _world_height / maxf(1.0, eff_idle_h)
 
 	_build_nodes()
 	_apply_sprite(_idle_tex, _idle_region, 0.0, _idle_normal_tex)
@@ -249,8 +263,10 @@ func update_attack_poses(new_poses: Dictionary, idle_tex: Texture2D, idle_norm: 
 	if idle_tex != null:
 		_idle_tex = idle_tex
 		_idle_normal_tex = idle_norm
-		_idle_region = idle_region if idle_region.size.x > 0.0 else Rect2(Vector2.ZERO, Vector2(idle_tex.get_width(), idle_tex.get_height()))
-		_pixel_scale = _world_height / maxf(1.0, _idle_region.size.y)
+		_idle_region = idle_region
+		var idle_s := authored_atlas_scale(_idle_tex)
+		var eff_h := (_idle_region.size.y * idle_s) if (_idle_region.size.x > 0.0 and _idle_region.size.y > 0.0) else maxf(1.0, float(_idle_tex.get_height()))
+		_pixel_scale = _world_height / maxf(1.0, eff_h)
 		if not _is_attack_pose:
 			_apply_current_idle_sprite()
 
@@ -1285,15 +1301,18 @@ func _apply_sprite(tex: Texture2D, region: Rect2, override_body_px := 0.0, norma
 	_current_tex = tex
 	var tw := maxf(1.0, float(tex.get_width()))
 	var th := maxf(1.0, float(tex.get_height()))
+	var s := authored_atlas_scale(tex)
 	var r := region
-	var eff_body_px := override_body_px
+	var eff_body_px := override_body_px * s if override_body_px > 1.0 else 0.0
 	if r.size.x <= 0.0 or r.size.y <= 0.0:
 		r = Rect2(0.0, 0.0, tw, th)
-	elif r.position.x + r.size.x > tw * 1.02 or r.position.y + r.size.y > th * 1.02:
-		var uv_fit := minf(tw / maxf(tw, r.position.x + r.size.x), th / maxf(th, r.position.y + r.size.y))
-		r = Rect2(r.position * uv_fit, r.size * uv_fit)
-		if eff_body_px > 1.0:
-			eff_body_px *= uv_fit
+	else:
+		r = Rect2(r.position * s, r.size * s)
+		if r.position.x + r.size.x > tw * 1.02 or r.position.y + r.size.y > th * 1.02:
+			var uv_fit := minf(tw / maxf(tw, r.position.x + r.size.x), th / maxf(th, r.position.y + r.size.y))
+			r = Rect2(r.position * uv_fit, r.size * uv_fit)
+			if eff_body_px > 1.0:
+				eff_body_px *= uv_fit
 	_current_region = r
 	var pscale := (_world_height / eff_body_px) if eff_body_px > 1.0 else _pixel_scale
 	var w := r.size.x * pscale

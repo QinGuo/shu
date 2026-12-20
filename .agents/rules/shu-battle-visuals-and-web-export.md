@@ -22,7 +22,8 @@ description: "Shu battle clarity, living battle plates, 4K asset upscaling, pain
 - Before upscaling, back up originals to `.local/upscale_4k/orig/` and grep `tests/` and `tools/` for hardcoded texture sizes (e.g. `century_park_bg` 3200×1280, `song_dynasty_grand_map` width 2560 checks in the E2E test; `generate_pwa_and_itch_visuals` in `tools/build_chapter1_web.py` resizes title layers back to 1920×1080).
 - NEVER upscale shader data images: exclude `*mask*`, `*-water.png`, `*-occlusion.png`, and any small low-color PNG (check unique-color count / file size); upscaling them spreads colors and bloats size ~10×.
 - For RGBA assets, judge quality with alpha-masked RGB correlation plus `r_alpha`; raw RGB correlation is misleading because transparent pixels change color.
-- Local tool: `.local/tools/realesrgan/realesrgan-ncnn-vulkan`. `realesrgan-x4plus-anime -s 4` for busts/UI; `realesr-animevideov3-x2 -s 2` is ~5× faster and good enough (r ≥ 0.98) for 1.5× city backgrounds.
+- Local tool: `.local/tools/realesrgan/realesrgan-ncnn-vulkan`. `realesrgan-x4plus-anime -s 4` for busts/UI/character atlases; `realesr-animevideov3-x2 -s 2` is ~5× faster and good enough (r ≥ 0.98) for 1.5× city backgrounds.
+- Character battle/roam sprite atlases: 19 sheets under `assets/art/chapter1_cast/` (4 single-frame sprites + 15 padded-grid sheets with `PAD=16` transparent moat, `border_px=0`) are now 2× via `tools/upscale_character_atlases_2x.py` (`--verify-only` checks all 19 sheets in < 2s). All slicers (`hd2d_standee_fighter.gd`, `wuxia_character_motion.gd`, `century_park_stage.gd`, `tea_walk_stage.gd`, `chengdu_actor.gd`, `painted_town_walker.gd`) scale authored 1× regions via `authored_atlas_scale(tex)` so desktop/`--hd-lan` (2×) and compact itch.io `size_limit` (1×) stay aligned. Full retrospective in `docs/PRODUCTION_EXPERIENCE_PLAYBOOK.md` Section 七.
 - Bailian (`bailian image edit --model qwen-image-3.0-pro`): run sequentially with ~10 s spacing (parallel calls hit 429). A "no text" prompt strips text baked into the art (e.g. `cg_story_heroines_duo`); check CGs that contain text and keep the original as a fallback.
 
 ## Painted-Plate Shadow System
@@ -36,10 +37,11 @@ description: "Shu battle clarity, living battle plates, 4K asset upscaling, pain
 - New shaders are GPU-heavy (12-tap Vogel disk); check Web FPS on Mac mini after shadow changes.
 
 ## Verification Cadence
+- Fast smoke gate (~9s wall-clock, single `scenes/chapter1.tscn` instance): `time /usr/local/bin/godot --headless --path . --script res://tests/fast_smoke_test.gd` (currently 66 checks, 0 failures in < 30s).
 - `tests/chapter1_full_e2e_test.gd` takes ~7 min headless with almost no stdout; wait for `CHAPTER1_FULL_E2E: N checks, 0 failures` (currently 1639).
 - Quick visual checks: `.local/clarity_check/verify_clarity.gd`, `verify_shadows.gd`, `verify_park_shadows.gd`, `verify_roam_shadows.gd` (tea / Chengdu / Hangzhou; run with `DISPLAY=:0`).
 
 ## Web Export Budget & Preview Verification
-- Compact build: `python3 tools/build_chapter1_web.py --quiet` → `index.pck` must stay ≤ 36.00 MB (currently 35.83 MB, ~0.17 MB headroom) and `hangzhou.pck` ≤ 68.50 MB. Compact-only quality/size limits live in the `write_lossy_webp_import` block; `--hd-lan` overrides them.
+- Compact build: `python3 tools/build_chapter1_web.py --quiet` → `index.pck` must stay ≤ 36.00 MB (currently 35.93 MB, ~0.07 MB headroom) and `hangzhou.pck` ≤ 68.50 MB. Compact-only quality/size limits live in the `write_lossy_webp_import` block; `--hd-lan` overrides them.
 - HD-LAN build for Mac mini 4K: `python3 tools/build_chapter1_web.py --quiet --hd-lan --output .local/build/chapter1-web-hd`, served by `tools/serve_preview.py --host 0.0.0.0 --port 18825 --directory .local/build/chapter1-web-hd/web`.
 - Verify `HTTP 200`, `Content-Encoding: gzip` on `index.pck`, and fresh `Last-Modified` before sharing LAN/Tailscale URLs.

@@ -501,6 +501,24 @@ func step(delta: float, is_moving: bool, want_run: bool) -> Dictionary:
 	return events
 
 
+static func authored_atlas_scale(tex: Texture2D) -> float:
+	if tex == null:
+		return 1.0
+	var rp := tex.resource_path
+	var auth_w := 0.0
+	if rp.ends_with("_locomotion.webp") or rp.ends_with("park_unified_cast_6.webp"):
+		auth_w = 1536.0
+	elif rp.ends_with("hd2d_poses_park_beasts.webp"):
+		auth_w = 1024.0
+	elif rp.ends_with("hd2d_poses_heroines.webp") or rp.ends_with("hd2d_poses_villains.webp"):
+		auth_w = 2688.0
+	elif rp.ends_with("hd2d_poses_jiang.webp") or rp.ends_with("hd2d_poses_allies.webp") or rp.ends_with("hd2d_poses_rivals.webp") or rp.ends_with("hd2d_poses_bosses.webp"):
+		auth_w = 3584.0
+	if auth_w > 0.0:
+		return maxf(0.25, float(tex.get_width()) / auth_w)
+	return 1.0
+
+
 func sample_frame(tex_loader: Callable) -> Dictionary:
 	var visual_h := float(_profile.get("visual_h", 156.0))
 	var nat_f := float(_profile.get("natural_facing", 1.0))
@@ -519,11 +537,14 @@ func sample_frame(tex_loader: Callable) -> Dictionary:
 			pose_key = str(mv.get("pose", "strike_a"))
 		var reg: Rect2 = poses.get(pose_key, Rect2()) as Rect2
 		var tex_path := str(combat.get("tex", ""))
-		var atl := _get_atlas(tex_loader, tex_path, reg)
-		if atl != null and reg.size.y > 1.0:
-			var ref_h := float(combat.get("body_ref_h", reg.size.y))
+		var base_c: Texture2D = tex_loader.call(tex_path) as Texture2D if not tex_path.is_empty() else null
+		var sc_c := authored_atlas_scale(base_c)
+		var s_reg := Rect2(reg.position * sc_c, reg.size * sc_c)
+		var atl := _get_atlas(tex_loader, tex_path, s_reg)
+		if atl != null and s_reg.size.y > 1.0:
+			var ref_h := float(combat.get("body_ref_h", reg.size.y)) * sc_c
 			var px_scale := visual_h / maxf(1.0, ref_h)
-			var sz := reg.size * px_scale
+			var sz := s_reg.size * px_scale
 			var rot := 0.0
 			var sc := Vector2.ONE
 			if action_elapsed < t_wu:
@@ -536,7 +557,7 @@ func sample_frame(tex_loader: Callable) -> Dictionary:
 			return {
 				"tex": atl,
 				"tex_path": tex_path,
-				"region_uv": _atlas_region_uv(tex_loader, tex_path, reg),
+				"region_uv": _atlas_region_uv(tex_loader, tex_path, s_reg),
 				"size": sz,
 				"foot_offset_y": 0.0,
 				"scale_mod": sc,
@@ -550,15 +571,17 @@ func sample_frame(tex_loader: Callable) -> Dictionary:
 		var use_d_loco := dorsal_mode and _profile.has("dorsal_locomotion")
 		var loco: Dictionary = _profile.get("dorsal_locomotion" if use_d_loco else "locomotion", {}) as Dictionary
 		var tex_path := str(loco.get("tex", ""))
-		var cw := float(loco.get("cell_w", 256.0))
-		var ch := float(loco.get("cell_h", 288.0))
-		var fy := float(loco.get("foot_y", 276.0))
+		var base_l: Texture2D = tex_loader.call(tex_path) as Texture2D if not tex_path.is_empty() else null
+		var sc_l := authored_atlas_scale(base_l)
+		var cw := float(loco.get("cell_w", 256.0)) * sc_l
+		var ch := float(loco.get("cell_h", 288.0)) * sc_l
+		var fy := float(loco.get("foot_y", 276.0)) * sc_l
 		var row := int(loco.get("run_row", 1) if state == "run" else loco.get("walk_row", 0))
 		var reg := Rect2(float(frame_idx) * cw, float(row) * ch, cw, ch)
 		var atl := _get_atlas(tex_loader, tex_path, reg)
 		if atl != null:
 			# Keep head/torso scale constant across Walk (236) and leaned Run (224); run scales slightly tighter vertically
-			var ref_h := float(loco.get("body_ref_h", 236.0))
+			var ref_h := float(loco.get("body_ref_h", 236.0)) * sc_l
 			var px_scale := visual_h / maxf(1.0, ref_h)
 			var sz := reg.size * px_scale
 			var foot_off := (ch - fy) * px_scale
@@ -579,17 +602,23 @@ func sample_frame(tex_loader: Callable) -> Dictionary:
 	var idle: Dictionary = _profile.get("dorsal_idle" if use_d_idle else "idle", {}) as Dictionary
 	var i_path := str(idle.get("tex", TEX_JIANG_IDLE))
 	var i_reg: Rect2 = idle.get("region", Rect2()) as Rect2
+	var base_i: Texture2D = tex_loader.call(i_path) as Texture2D if not i_path.is_empty() else null
+	var sc_i := authored_atlas_scale(base_i)
+	if i_reg.size.x > 0.0 and i_reg.size.y > 0.0:
+		i_reg = Rect2(i_reg.position * sc_i, i_reg.size * sc_i)
 	var tex_out := _get_atlas(tex_loader, i_path, i_reg)
 	var t_sz := tex_out.get_size() if tex_out != null else Vector2(110.0, visual_h)
 	var i_ref_h := float(idle.get("body_ref_h", 0.0))
 	if i_ref_h <= 1.0:
 		i_ref_h = t_sz.y
+	else:
+		i_ref_h *= sc_i
 	var px_sc := visual_h / maxf(1.0, i_ref_h)
 	var sz_idle := t_sz * px_sc
 	var breath := sin(anim_time * 2.1)
 	var bob_mod := Vector2(1.0 - breath * 0.008, 1.0 + breath * 0.012) if state == "idle" else Vector2.ONE
 	var rot_idle := 0.0
-	var foot_pad := float(idle.get("foot_pad_px", 0.0)) * px_sc
+	var foot_pad := float(idle.get("foot_pad_px", 0.0)) * sc_i * px_sc
 	if state == "walk" or state == "run":
 		var phase := anim_time * (14.5 if state == "run" else 10.5)
 		foot_pad -= absf(sin(phase)) * (8.0 if state == "run" else 4.5)

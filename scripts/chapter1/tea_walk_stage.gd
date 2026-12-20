@@ -681,10 +681,12 @@ func _refresh_scene_visuals() -> void:
 		_motion._profile["visual_h"] = float(cfg.get("actor_height", 172.0))
 
 	var ye_base := _load_tex(TEX_UNIFIED_6)
+	var ye_s := WuxiaMotion.authored_atlas_scale(ye_base)
+	var ye_reg := Rect2(YE_UNIFIED_RECT.position * ye_s, YE_UNIFIED_RECT.size * ye_s)
 	if ye_base != null:
 		var y_atl := AtlasTexture.new()
 		y_atl.atlas = ye_base
-		y_atl.region = YE_UNIFIED_RECT
+		y_atl.region = ye_reg
 		_ye_sprite.texture = y_atl
 	else:
 		_ye_sprite.texture = _load_tex(TEX_YE)
@@ -699,10 +701,10 @@ func _refresh_scene_visuals() -> void:
 			var yw := maxf(1.0, float(ye_base.get_width()))
 			var yh := maxf(1.0, float(ye_base.get_height()))
 			y_mat.set_shader_parameter("region_uv", Vector4(
-				YE_UNIFIED_RECT.position.x / yw,
-				YE_UNIFIED_RECT.position.y / yh,
-				YE_UNIFIED_RECT.size.x / yw,
-				YE_UNIFIED_RECT.size.y / yh
+				ye_reg.position.x / yw,
+				ye_reg.position.y / yh,
+				ye_reg.size.x / yw,
+				ye_reg.size.y / yh
 			))
 		else:
 			y_mat.set_shader_parameter("region_uv", Vector4(0.0, 0.0, 1.0, 1.0))

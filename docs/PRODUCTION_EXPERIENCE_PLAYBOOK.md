@@ -1,4 +1,4 @@
-# 《蜀 · 蜀山剑心录》全栈制作经验与工程避坑宝典（2026-12-16）
+# 《蜀 · 蜀山剑心录》全栈制作经验与工程避坑宝典（2026-12-19 更新）
 
 本文档系统沉淀《蜀 · 蜀山剑心录》从四季庭院养成、双城长卷漫游、世纪公园全角色彩蛋到 14 座 3D HD-2D 实景战棋打磨全过程中总结出的**美术管线、空间遮挡、武侠叙事、战棋手感、WebGL2 工程红线与自动化验证方法论**。配合 [HD2D_BATTLE_STANDARD.md](HD2D_BATTLE_STANDARD.md) 与 [SHUSHAN_MILESTONE_SUMMARY.md](SHUSHAN_MILESTONE_SUMMARY.md) 共同使用。
 
@@ -9,7 +9,7 @@
 ### 1. 双轨头身比与 6 帧步跑管线
 | 现象 / 痛点 | 根因 | 标准解法 |
 | :--- | :--- | :--- |
-| 世纪公园、主城与战棋中人物一会儿大一会儿小，Q 版与修长角色混站违和 | 早期静止站姿图与奔跑图集头身比不一致，且旧探索沿用 Q 版缩放 | 1. **四季养成庭院严格保留 Q 版**，保住日常轻松亲和感；<br>2. **探索漫游与 3D 战棋统一对齐至「约 3 头身新女主/反派奔跑态比例」**；<br>3. 所有核心角色通过 [pack_character_locomotion.py](../tools/pack_character_locomotion.py) 输出统一规格 `1536×576` RGBA WebP（`256×288` 单格、`foot_y=276`、身高 `236px`，第 0 行走、第 1 行跑）。 |
+| 世纪公园、主城与战棋中人物一会儿大一会儿小，Q 版与修长角色混站违和 | 早期静止站姿图与奔跑图集头身比不一致，且旧探索沿用 Q 版缩放 | 1. **四季养成庭院严格保留 Q 版**，保住日常轻松亲和感；<br>2. **探索漫游与 3D 战棋统一对齐至「约 3 头身新女主/反派奔跑态比例」**；<br>3. 所有核心角色通过 [pack_character_locomotion.py](../tools/pack_character_locomotion.py) 产出 `1×` 基准图集（`1536×576`、`256×288`/格、`foot_y=276`、身高 `236px`），再经 [upscale_character_atlases_2x.py](../tools/upscale_character_atlases_2x.py) 带 `PAD=16` 透明隔离带无串边超分至 **`2×` 规格 `3072×1152`（`512×576`/格，第 0 行走、第 1 行跑）**。 |
 
 ### 2. 战棋立绘世界高度梯队与主城超采样清晰度
 - **战棋角色高度对齐**：在 [courtyard_human_stage.gd](../scripts/chapter1/courtyard_human_stage.gd) 的 `_standee_spec_for` 中显式校准各类单位世界高度，避免敌方机关师、刀客在透视远端显矮：
@@ -20,7 +20,7 @@
 
 ### 3. 全员 20 角色 × 3 情绪半身像 & 固定图集红线
 - **3 情绪半身像闭环**：全部 20 位角色配齐 `smile / fierce / worried` 共 60 张居中扩边半身像，打通剧情剧场、[xiake_cast_dossier_overlay.gd](../scripts/chapter1/xiake_cast_dossier_overlay.gd)（人物志）与 [wuxia_battle_hud.gd](../scripts/chapter1/wuxia_battle_hud.gd) 实时战斗表情切换（破招/暴击切 `fierce`、濒危受创切 `worried`、回春破敌切 `smile`）。
-- **固定 UV 图集禁缩红线**：在 [build_chapter1_web.py](../tools/build_chapter1_web.py) 中，所有依赖固定像素 `Rect2` 切帧的图集（`hd2d_combat_poses`、`is_fixed_atlas`）**必须保持 `size_limit = 0`**；所有 2.5D 法线高度图（`*_normal.webp`，由 [bake_hd2d_character_normals.py](../tools/bake_hd2d_character_normals.py) 烘焙）**必须关闭 `process/fix_alpha_border`**，防止透明扩展破坏高度通道。
+- **自适应 UV 图集缩放与法线禁缩红线**：6 处角色切片器统一接入 `authored_atlas_scale(tex)`，使 1× 基准 `Rect2` 坐标在桌面端/`--hd-lan`（2×）自动放大 `2.0`，而在 [build_chapter1_web.py](../tools/build_chapter1_web.py) 紧凑版公网导出中可安全对 19 张角色图集施加 `size_limit`（`1536 / 2688 / 3584 / 1024 / 512`）压回 1× 且身高/脚底锚点完全不变；所有 2.5D 法线高度图（`*_normal.webp`，由 [bake_hd2d_character_normals.py](../tools/bake_hd2d_character_normals.py) 烘焙）**仍必须保持 `size_limit = 0` 并关闭 `process/fix_alpha_border`**，防止透明扩展破坏高度通道。
 
 ---
 
@@ -86,3 +86,33 @@
    - **标准做法**：仅用 PNG `captureScreenshot` 抓取静态对比大图；动态战斗过程改用 CDP **`Page.startScreencast`（`format="jpeg", quality=92, everyNthFrame=1` + 收到帧即刻异步回复 `screencastFrameAck`）** 记录每帧墙钟时间戳，再用 Python 按 **`15 fps`** 单调时钟重采样，最后用系统 `/usr/bin/ffmpeg` 配合 **`-c:v libopenh264 -b:v 4M -pix_fmt yuv420p -movflags +faststart`** 封装（当前系统无 `libx264`，且 FFmpeg 9 抽帧须用 **`-fps_mode vfr`** 替代已移除的 `-vsync vfr`）。
 3. **逐帧目视终检不可替代**：
    - `Console errors: 0` 无法捕获「前景遮罩误吞角色」「六角格漂浮」「旧白卡透底叠字」等空间视觉缺陷；每次重要视觉/战斗改动后，必须对交付 PNG 与视频关键帧逐张调用 `read_file` 亲眼核验通过后再清理 `/tmp/shu_verify_*` 并交付。
+
+---
+
+## 七、4K 混合超分、物理接地软阴影与双档导出/快速冒烟经验（2026-12-19）
+
+### 1. 266 张美术资产 4K/2× 混合超分管线与避坑红线
+- **分层模型选型**：
+  - 116 张成杭城市背景（1.5× 轻超分）：`realesr-animevideov3-x2 -s 2` 速度约快 5×，相关性 `r >= 0.98`。
+  - 60 张半身像、5 张 UI/大地图与 19 张角色战斗/漫游图集：`realesrgan-x4plus-anime -s 4` → LANCZOS 精准回缩至目标 2×/2.5K 尺寸，线条最锐利。
+  - 剧情 CG 与手绘台板：百炼 `qwen-image-3.0-pro` 精修至 `2560×1440`；**必须串行执行并间隔 ~10s**（并发会触发 HTTP 429）。提示词里的“去字/无文字”约束会擦除原图内嵌题字（如 `cg_story_heroines_duo.webp`），须逐张复查并保留 `.local/upscale_4k/orig/` 备份。
+- **严禁超分的着色器数据图**：`*mask*`、`*-water.png`、`*-occlusion.png`、`*_normal.webp` 及低色数小尺寸遮罩 PNG 绝不可超分（超分会扩散颜色边界并令体积暴涨 ~10×）。
+- **RGBA 前景掩码相关性门控**：透明像素 RGB 噪声会导致全图 RGB 相关性失真；RGBA 资产必须同时校验 `r_alpha >= 0.985` 与前景区域（原图 `A > 32`）掩码 RGB 相关性 `r_rgb_masked >= 0.975`。
+- **网格图集零串边与自适应切片**：通过 [upscale_character_atlases_2x.py](../tools/upscale_character_atlases_2x.py) 对每格四周填充 `PAD=16` 透明隔离带后再 4× 超分回贴 2× 网格，强制校验全部分格边界 `border_px == 0`（可用 `--verify-only` 秒级自检）。全端 6 处切片器（[hd2d_standee_fighter.gd](../scripts/chapter1/hd2d_standee_fighter.gd)、[wuxia_character_motion.gd](../scripts/chapter1/wuxia_character_motion.gd)、[century_park_stage.gd](../scripts/chapter1/century_park_stage.gd)、[tea_walk_stage.gd](../scripts/chapter1/tea_walk_stage.gd)、[chengdu_actor.gd](../addons/cultivation_mode/chengdu_actor.gd)、[painted_town_walker.gd](../addons/cultivation_mode/painted_town_walker.gd)）统一通过 `authored_atlas_scale(tex)` 自适应缩放 1× 切帧坐标。
+- **例外边界**：顶点像素空间与遮挡图强耦合的 `Sprite2D` 图集（如 [shu_qiantang_resident.gdshader](../addons/cultivation_mode/shu_qiantang_resident.gdshader) 中 `VERTEX * art_scale` 绑定 `1536×1024` 遮挡图）不盲目放大，避免破坏遮挡对齐。
+
+### 2. 14 关实景台板物理软阴影与全漫游共享剪影阴影
+- **乘算压暗底图，拒用死灰半透明贴片**：3D 战斗阴影在 [hd2d_standee_fighter.gd](../scripts/chapter1/hd2d_standee_fighter.gd) 中经裁剪空间 UV 采样真实台板底色并乘以 `pow(shadow_mul_tint, 2.2)` 线性压暗；2D 漫游统一复用 [roam_silhouette_shadow.gd](../scripts/chapter1/roam_silhouette_shadow.gd) 的 `blend_mul` 剪影着色器（覆盖世纪公园、茶街与成杭街区居民）。
+- **亮度比标定法**：按 [wuxia_scenic_battle_stage.gd](../scripts/chapter1/wuxia_scenic_battle_stage.gd) 的 `STAGE_STANDEE_LIGHTING` 逐关对齐太阳方位，实测角色落影与同图手绘固有阴影（如战鼓/石柱影）亮度比，标定目标 **`0.62 ~ 0.66`**。
+- **12-tap Vogel 软半影与零悬空锚定**：采用 12-tap Golden-Angle Vogel disk 实现接触硬化软半影 + 鞋底接触 AO；缓存 `_compute_boot_pad_frac` / `_compute_boot_pad` 自动扫描贴图底端透明留白，保证阴影紧贴鞋底；路障统一使用 6 类解析投影 `BarricadeGroundShadow`。
+- **主城 3D 投影两条铁律**：在 [chengdu_actor.gd](../addons/cultivation_mode/chengdu_actor.gd) 与 [shu_chengdu_district_walker.gd](../addons/cultivation_mode/shu_chengdu_district_walker.gd) 中必须读取局部 `sun.basis.z`（严禁 `global_basis.z`，因初始化在入树前执行）；且阴影长度须限制在 **`<= 0.40 ~ 0.45 × 身高`**，防止投影爬上背景手绘垂直墙面。
+
+### 3. 公网紧凑包与局域网 4K 满血包双档导出
+- [build_chapter1_web.py](../tools/build_chapter1_web.py) 维护两档职责分离的 Web 产物：
+  - **公网 itch.io 紧凑档**（默认）：严守 `index.pck <= 36.00 MB`（当前 **`35.93 MB`**）与 `hangzhou.pck <= 68.50 MB`（当前 `64.55 MB`），19 张 2× 角色图集自动通过 `size_limit` 回缩 1× 并保持 `q=0.38` 紧凑上限。
+  - **Mac mini 4K 满血档**（`--hd-lan --output .local/build/chapter1-web-hd`）：覆盖所有尺寸与画质上限（`q=0.88, slim=0`），`index.pck = 83.55 MB`（gzip `81.37 MB`）。
+- 异机试玩通过 `tools/serve_preview.py --host 0.0.0.0 --port 18825` 部署，回复前必查 `HTTP 200`、`Content-Encoding: gzip` 与最新 `Last-Modified`，并提醒 **`Cmd + Shift + R`** 强刷浏览器缓存。
+
+### 4. 分层验证提速 47×：`< 9s` 快速冒烟 + `~7 min` 全量回归
+- 新增单实例快速冒烟门禁 [fast_smoke_test.gd](../tests/fast_smoke_test.gd)（只实例化 **1 次** `scenes/chapter1.tscn`，串联数据包/叙事/`SHU1:` 存档、4K/2× 资源尺寸、3D 战棋/14 关阴影/背向走跑、世纪公园、茶街、成杭城市场景 6 大模块），**`66 checks, 0 failures`** 仅需 **`~8.9s`**（提速约 47×）。
+- 日常改动先跑 `fast_smoke_test.gd` + 必要 `DISPLAY=:0` 实拍截图（`verify_clarity.gd` / `verify_shadows.gd` / `verify_park_shadows.gd` / `verify_roam_shadows.gd`）；版本收口再跑全量 [chapter1_full_e2e_test.gd](../tests/chapter1_full_e2e_test.gd)（当前 `1639 checks, 0 failures`）。

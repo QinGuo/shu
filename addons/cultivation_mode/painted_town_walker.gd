@@ -221,10 +221,11 @@ func _draw_player_locomotion() -> void:
 	var sheet_tex: Texture2D = JIANG_DORSAL_LOCO_TEX if (is_dorsal and JIANG_DORSAL_LOCO_TEX != null) else JIANG_LOCO_TEX
 	var idle_tex: Texture2D = JIANG_DORSAL_IDLE_TEX if (is_dorsal and JIANG_DORSAL_IDLE_TEX != null) else JIANG_IDLE_TEX
 	if moving or idle_tex == null:
+		var s := maxf(0.25, float(sheet_tex.get_width()) / 1536.0) if sheet_tex != null else 1.0
 		var px := body_h / 236.0
 		var step := int(walk_distance / 14.0) % 6 if moving else 0
 		var cell := Rect2(-128.0 * px, -276.0 * px, 256.0 * px, 288.0 * px)
-		draw_texture_rect_region(sheet_tex, cell, Rect2(step * 256, 0, 256, 288), _actor_tint)
+		draw_texture_rect_region(sheet_tex, cell, Rect2(float(step) * 256.0 * s, 0.0, 256.0 * s, 288.0 * s), _actor_tint)
 	else:
 		var ih := float(idle_tex.get_height())
 		var iw := float(idle_tex.get_width())

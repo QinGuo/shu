@@ -711,7 +711,20 @@ def main() -> None:
             elif is_fixed_atlas and is_char_norm:
                 q, slim = 0.26, 0
             elif is_fixed_atlas:
-                q, slim = 0.44, 0
+                if rel.endswith(("_locomotion.webp", "park_unified_cast_6.webp")):
+                    q, slim = 0.38, 1536
+                elif rel.endswith(("jiang_idle_unified.webp", "jiang_dorsal_idle.webp")):
+                    q, slim = 0.38, 512
+                elif rel.endswith("hd2d_poses_park_beasts.webp"):
+                    q, slim = 0.38, 1024
+                elif rel.endswith(("hd2d_poses_heroines.webp", "hd2d_poses_villains.webp")):
+                    q, slim = 0.38, 2688
+                elif rel.endswith("hd2d_poses_jiang.webp"):
+                    q, slim = 0.38, 3584
+                elif rel.endswith(("boss_moxiaosheng.webp", "boss_xiaozhige.webp")):
+                    q, slim = 0.38, 384
+                else:
+                    q, slim = 0.44, 0
             elif is_char_norm:
                 q, slim = 0.52, 512
             elif is_3d_tex:
