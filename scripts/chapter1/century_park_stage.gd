@@ -1324,7 +1324,7 @@ func _build_hud() -> void:
 		pb.name = "ParkPill_" + nid
 		pb.text = str(spec.get("name", ""))
 		pb.focus_mode = Control.FOCUS_NONE
-		pb.add_theme_font_size_override("font_size", 11)
+		pb.add_theme_font_size_override("font_size", 13)
 		pb.add_theme_stylebox_override("normal", _song_style(PAPER_PILL, Color("#6e9682"), 10, 1, 8, 2))
 		pb.add_theme_stylebox_override("hover", _song_style(PARK_MINT, PARK_GOLD, 10, 1, 8, 2))
 		for cn: String in ["font_color", "font_hover_color", "font_pressed_color"]:
@@ -1342,7 +1342,7 @@ func _build_hud() -> void:
 		bpb.name = "ParkBeastPill_" + bid
 		bpb.text = str(bspec.get("name", ""))
 		bpb.focus_mode = Control.FOCUS_NONE
-		bpb.add_theme_font_size_override("font_size", 11)
+		bpb.add_theme_font_size_override("font_size", 13)
 		bpb.add_theme_stylebox_override("normal", _song_style(Color(0.96, 0.98, 0.94, 0.94), PARK_GOLD, 10, 1, 7, 2))
 		bpb.add_theme_stylebox_override("hover", _song_style(PARK_TEAL, PARK_GOLD, 10, 1, 7, 2))
 		bpb.add_theme_color_override("font_color", PARK_TEAL_DARK)
@@ -1397,10 +1397,10 @@ func _build_hud() -> void:
 
 	var tag_p := PanelContainer.new()
 	tag_p.add_theme_stylebox_override("panel", _song_style(PARK_TEAL, PARK_GOLD, 5, 1, 8, 3))
-	tag_p.add_child(_lbl("彩蛋调试广场 · 全员20位", 12, Color("#fff8e8")))
+	tag_p.add_child(_lbl("彩蛋调试广场 · 全员20位", 14, Color("#fff8e8")))
 	tr.add_child(tag_p)
 
-	_zone_plaque_lbl = _lbl("世纪公园 · 音乐喷泉草坪", 15, INK_DARK)
+	_zone_plaque_lbl = _lbl("世纪公园 · 音乐喷泉草坪", 17, INK_DARK)
 	tr.add_child(_zone_plaque_lbl)
 
 	for z: Dictionary in ZONES:
@@ -1499,7 +1499,7 @@ func _build_hud() -> void:
 	foot_p.add_theme_stylebox_override("panel", _song_style(Color(0.96, 0.95, 0.90, 0.88), Color("#7ea08d"), 8, 1, 10, 4))
 	_hud_layer.add_child(foot_p)
 	_foot_bar_panel = foot_p
-	_status_lbl = _lbl("WASD / 点击漫步 · Shift 疾跑 · [J/K/L/U] 试招格挡 · [E] 交谈开战 · [M] 名册", 12, INK_DARK)
+	_status_lbl = _lbl("WASD / 点击漫步 · Shift 疾跑 · [J/K/L/U] 试招格挡 · [E] 交谈开战 · [M] 名册", 14, INK_DARK)
 	foot_p.add_child(_status_lbl)
 
 	# Bottom-right NPC interaction card
@@ -1549,17 +1549,17 @@ func _build_hud() -> void:
 
 	var seal_p := PanelContainer.new()
 	seal_p.add_theme_stylebox_override("panel", _song_style(CRIMSON, PARK_GOLD, 4, 1, 6, 2))
-	_interact_seal_lbl = _lbl("知闲", 11, Color("#fff8e8"))
+	_interact_seal_lbl = _lbl("知闲", 13, Color("#fff8e8"))
 	seal_p.add_child(_interact_seal_lbl)
 	title_r.add_child(seal_p)
 
-	_interact_title_lbl = _lbl("叶知闲", 18, INK_DARK)
+	_interact_title_lbl = _lbl("叶知闲", 20, INK_DARK)
 	title_r.add_child(_interact_title_lbl)
 
-	_interact_role_lbl = _lbl("", 13, PARK_TEAL)
+	_interact_role_lbl = _lbl("", 15, PARK_TEAL)
 	title_r.add_child(_interact_role_lbl)
 
-	_interact_line_lbl = _lbl("", 13, INK_DARK, true)
+	_interact_line_lbl = _lbl("", 15, INK_DARK, true)
 	_interact_line_lbl.custom_minimum_size = Vector2(430.0, 58.0)
 	iv.add_child(_interact_line_lbl)
 
@@ -1597,7 +1597,7 @@ func _build_roster_overlay() -> void:
 	var hdr := HBoxContainer.new()
 	hdr.add_theme_constant_override("separation", 10)
 	mv.add_child(hdr)
-	hdr.add_child(_lbl("世纪公园 · 全角色 20 人彩蛋名册（点击瞬移交谈或直接切磋）", 18, INK_DARK))
+	hdr.add_child(_lbl("世纪公园 · 全角色 20 人彩蛋名册（点击瞬移交谈或直接切磋）", 20, INK_DARK))
 	var hsp := Control.new()
 	hsp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(hsp)
@@ -1631,11 +1631,11 @@ func _build_roster_overlay() -> void:
 		row.add_child(top_line)
 		var seal_box := PanelContainer.new()
 		seal_box.add_theme_stylebox_override("panel", _song_style(CRIMSON if bool(spec.get("duo_boss", false)) else PARK_TEAL, PARK_GOLD, 4, 1, 5, 1))
-		seal_box.add_child(_lbl(str(spec.get("seal", "")), 10, Color("#fff8e8")))
+		seal_box.add_child(_lbl(str(spec.get("seal", "")), 12, Color("#fff8e8")))
 		top_line.add_child(seal_box)
-		top_line.add_child(_lbl(str(spec.get("name", "")), 14, INK_DARK))
+		top_line.add_child(_lbl(str(spec.get("name", "")), 16, INK_DARK))
 
-		row.add_child(_lbl(str(spec.get("role", "")), 11, INK_MUTED))
+		row.add_child(_lbl(str(spec.get("role", "")), 13, INK_MUTED))
 
 		var act_r := HBoxContainer.new()
 		act_r.add_theme_constant_override("separation", 6)
@@ -1865,13 +1865,13 @@ func _layout_responsive_hud() -> void:
 	if is_instance_valid(_top_tag):
 		_top_tag.visible = not compact
 	if is_instance_valid(_zone_plaque_lbl):
-		_zone_plaque_lbl.add_theme_font_size_override("font_size", 12 if compact else 15)
+		_zone_plaque_lbl.add_theme_font_size_override("font_size", 14 if compact else 17)
 	for ch: Node in _top_row.get_children():
 		if ch is Button:
 			var b := ch as Button
 			if str(b.name).begins_with("ParkZoneJump_"):
 				b.visible = not compact
-			b.add_theme_font_size_override("font_size", 11 if compact else 12)
+			b.add_theme_font_size_override("font_size", 13 if compact else 14)
 	if is_instance_valid(_top_bar_panel):
 		_top_bar_panel.offset_left = 10.0 if (is_compact_h or is_narrow) else 14.0
 		_top_bar_panel.offset_right = -10.0 if (is_compact_h or is_narrow) else -14.0
@@ -3134,10 +3134,10 @@ func _apply_layout(snap_cam: bool) -> void:
 		if is_instance_valid(pb):
 			var scr_x := (npos.x - _cam_x) * _scale_factor
 			var scr_y := (npos.y - s_sz.y - 8.0) * _scale_factor
-			var vis_ok := scr_x > -70.0 and scr_x < vp_sz.x + 70.0
+			var bw := maxf(54.0, pb.get_combined_minimum_size().x)
+			var vis_ok := scr_x - bw * 0.5 >= 2.0 and scr_x + bw * 0.5 <= vp_sz.x - 2.0
 			pb.visible = vis_ok
 			if vis_ok:
-				var bw := maxf(54.0, pb.get_combined_minimum_size().x)
 				var py := maxf(70.0, scr_y - 22.0)
 				pb.position = Vector2(scr_x - bw * 0.5, py)
 				bubble_pos_map[nid] = Vector2(scr_x, py - 8.0)
@@ -3187,11 +3187,26 @@ func _apply_layout(snap_cam: bool) -> void:
 		if is_instance_valid(bpb):
 			var bscr_x := (bpos.x - _cam_x) * _scale_factor
 			var bscr_y := (bpos.y - bsz.y - 2.0) * _scale_factor
-			var bvis := bscr_x > -70.0 and bscr_x < vp_sz.x + 70.0
+			var bbw := maxf(68.0, bpb.get_combined_minimum_size().x)
+			var bbh := maxf(21.0, bpb.get_combined_minimum_size().y)
+			var bvis := bscr_x - bbw * 0.5 >= 2.0 and bscr_x + bbw * 0.5 <= vp_sz.x - 2.0
 			bpb.visible = bvis
 			if bvis:
-				var bbw := maxf(68.0, bpb.get_combined_minimum_size().x)
-				bpb.position = Vector2(bscr_x - bbw * 0.5, maxf(70.0, bscr_y - 14.0))
+				var bpos_px := Vector2(bscr_x - bbw * 0.5, maxf(70.0, bscr_y - 14.0))
+				for _pass in 3:
+					var br := Rect2(bpos_px, Vector2(bbw, bbh))
+					var hit_any := false
+					for other_pb_v: Variant in _npc_pill_btns.values():
+						var opb := other_pb_v as Button
+						if is_instance_valid(opb) and opb.visible:
+							var or_r := Rect2(opb.position, opb.size if opb.size.x > 4.0 else opb.get_combined_minimum_size())
+							if br.intersects(or_r):
+								bpos_px.y = maxf(70.0, or_r.position.y - bbh - 4.0)
+								hit_any = true
+								break
+					if not hit_any:
+						break
+				bpb.position = bpos_px
 
 
 class _ParkEllipseShadow extends "res://scripts/chapter1/roam_silhouette_shadow.gd":

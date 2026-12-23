@@ -305,7 +305,7 @@ func _build_ui() -> void:
 
 	_subtitle_lbl = Label.new()
 	_subtitle_lbl.name = "HomeGuideSubtitleLabel"
-	_subtitle_lbl.add_theme_font_size_override("font_size", 13)
+	_subtitle_lbl.add_theme_font_size_override("font_size", 15)
 	_subtitle_lbl.add_theme_color_override("font_color", TEAL)
 	title_v.add_child(_subtitle_lbl)
 
@@ -314,7 +314,7 @@ func _build_ui() -> void:
 	close_btn.text = "收起 [Esc]"
 	close_btn.custom_minimum_size = Vector2(116, 36)
 	close_btn.focus_mode = Control.FOCUS_ALL
-	close_btn.add_theme_font_size_override("font_size", 14)
+	close_btn.add_theme_font_size_override("font_size", 16)
 	close_btn.add_theme_stylebox_override("normal", _box_style(Color(0.97, 0.95, 0.91, 0.84), Color(0.58, 0.66, 0.62, 0.62), 8, 1, 6))
 	close_btn.add_theme_stylebox_override("hover", _box_style(Color(0.87, 0.94, 0.90, 0.92), Color(0.40, 0.60, 0.52, 0.74), 8, 1, 6))
 	for cname: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -336,7 +336,7 @@ func _build_ui() -> void:
 		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tb.custom_minimum_size.y = 38
 		tb.focus_mode = Control.FOCUS_ALL
-		tb.add_theme_font_size_override("font_size", 14)
+		tb.add_theme_font_size_override("font_size", 16)
 		var cap_ti := ti
 		tb.pressed.connect(func() -> void:
 			WuxiaUiSfx.play(self, "page_turn", -8.0)
@@ -372,7 +372,7 @@ func _build_ui() -> void:
 	j_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	j_btn.custom_minimum_size.y = 40
 	j_btn.focus_mode = Control.FOCUS_ALL
-	j_btn.add_theme_font_size_override("font_size", 15)
+	j_btn.add_theme_font_size_override("font_size", 17)
 	j_btn.add_theme_stylebox_override("normal", _box_style(CRIMSON, GOLD_BRIGHT, 6, 2, 7))
 	j_btn.add_theme_stylebox_override("hover", _box_style(CRIMSON.lightened(0.1), Color("#fff1b5"), 6, 2, 7))
 	for cname_j: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -386,7 +386,7 @@ func _build_ui() -> void:
 	m_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	m_btn.custom_minimum_size.y = 40
 	m_btn.focus_mode = Control.FOCUS_ALL
-	m_btn.add_theme_font_size_override("font_size", 14)
+	m_btn.add_theme_font_size_override("font_size", 16)
 	m_btn.add_theme_stylebox_override("normal", _box_style(Color("#7c3e18"), GOLD, 6, 2, 7))
 	m_btn.add_theme_stylebox_override("hover", _box_style(Color("#994d20"), GOLD_BRIGHT, 6, 2, 7))
 	for cname_m: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -399,7 +399,7 @@ func _build_ui() -> void:
 	c_btn.text = "先逛成都城"
 	c_btn.custom_minimum_size = Vector2(150, 40)
 	c_btn.focus_mode = Control.FOCUS_ALL
-	c_btn.add_theme_font_size_override("font_size", 14)
+	c_btn.add_theme_font_size_override("font_size", 16)
 	c_btn.add_theme_stylebox_override("normal", _box_style(Color("#26434a"), Color("#94d2bd"), 6, 2, 7))
 	c_btn.add_theme_stylebox_override("hover", _box_style(Color("#325861"), GOLD_BRIGHT, 6, 2, 7))
 	for cname_c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -449,14 +449,14 @@ func _build_info_card(cd: Dictionary, idx: int) -> PanelContainer:
 	pill.add_theme_stylebox_override("panel", _box_style(accent, GOLD_BRIGHT, 4, 1, 3))
 	var b_lbl := Label.new()
 	b_lbl.text = str(cd.get("badge", ""))
-	b_lbl.add_theme_font_size_override("font_size", 11)
+	b_lbl.add_theme_font_size_override("font_size", 13)
 	b_lbl.add_theme_color_override("font_color", Color("#fff8e4"))
 	pill.add_child(b_lbl)
 	title_col.add_child(pill)
 
 	var t_lbl := Label.new()
 	t_lbl.text = str(cd.get("title", ""))
-	t_lbl.add_theme_font_size_override("font_size", 15)
+	t_lbl.add_theme_font_size_override("font_size", 17)
 	t_lbl.add_theme_color_override("font_color", INK)
 	title_col.add_child(t_lbl)
 
@@ -473,7 +473,7 @@ func _build_info_card(cd: Dictionary, idx: int) -> PanelContainer:
 			var tl := Label.new()
 			tl.text = str(tg)
 			tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			tl.add_theme_font_size_override("font_size", 11)
+			tl.add_theme_font_size_override("font_size", 13)
 			tl.add_theme_color_override("font_color", INK)
 			tp.add_child(tl)
 			t_row.add_child(tp)
@@ -481,7 +481,7 @@ func _build_info_card(cd: Dictionary, idx: int) -> PanelContainer:
 	var body_l := Label.new()
 	body_l.text = str(cd.get("body", ""))
 	body_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body_l.add_theme_font_size_override("font_size", 12)
+	body_l.add_theme_font_size_override("font_size", 14)
 	body_l.add_theme_color_override("font_color", SUB_INK)
 	hb.add_child(body_l)
 	return card

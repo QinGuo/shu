@@ -91,7 +91,7 @@ func _build_header() -> PanelContainer:
 	row.add_child(journal)
 	row.add_child(_make_button("菜单", "CityMenuButton", _toggle_menu))
 	var status := _status_text if _status_is_error else _next_city_step()
-	rows.add_child(_make_label(status, 15, ERROR_RED if _status_is_error else MUTED_INK, true, "StatusLabel"))
+	rows.add_child(_make_label(status, 17, ERROR_RED if _status_is_error else MUTED_INK, true, "StatusLabel"))
 	return panel
 
 
@@ -210,7 +210,7 @@ func _build_city_menu() -> void:
 		actions.add_child(_make_button("保存", "SaveButton", _save_current, not _session.can_save()))
 		actions.add_child(_make_button("继续存档", "LoadButton", _menu_load, not _store.has_save(_current_pack())))
 		actions.add_child(_make_button("重新开始", "NewRunButton", _menu_restart))
-		body.add_child(_make_label(_status_text, 15, ERROR_RED if _status_is_error else TEAL, true))
+		body.add_child(_make_label(_status_text, 17, ERROR_RED if _status_is_error else TEAL, true))
 	var close := _make_button("合上", "HupaoJournalClose" if _journal_open else "CityMenuCloseButton", _toggle_menu)
 	close.focus_mode = Control.FOCUS_ALL
 	body.add_child(close)
@@ -218,9 +218,9 @@ func _build_city_menu() -> void:
 
 func _append_journal_entries(body: VBoxContainer, journal: Array) -> void:
 	if journal.is_empty():
-		body.add_child(_make_label("这一页还空着。", 16, MUTED_INK))
+		body.add_child(_make_label("这一页还空着。", 18, MUTED_INK))
 	for entry: Dictionary in journal.slice(maxi(0, journal.size() - 5)):
-		body.add_child(_make_label(entry.message, 16, INK, true))
+		body.add_child(_make_label(entry.message, 18, INK, true))
 
 
 func _input(event: InputEvent) -> void:

@@ -390,8 +390,8 @@ func setup(params: Dictionary) -> void:
 		hint_card.anchor_top = 0.0
 		hint_card.offset_left = -225.0
 		hint_card.offset_right = 225.0
-		hint_card.offset_top = 18.0
-		hint_card.offset_bottom = 52.0
+		hint_card.offset_top = 66.0
+		hint_card.offset_bottom = 100.0
 		hint_card.add_theme_stylebox_override("panel", _pill_style(Color(0.969, 0.941, 0.878, 0.94), Color("#c8933d")))
 		var h_row := HBoxContainer.new()
 		h_row.name = "NoviceStepGuideBanner"
@@ -415,14 +415,14 @@ func setup(params: Dictionary) -> void:
 				guide_msg = "第3步 · 点右上【支线录】直达双城总志，或推进至六月下山"
 		h_lbl.text = guide_msg
 		h_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		h_lbl.add_theme_font_size_override("font_size", 12)
+		h_lbl.add_theme_font_size_override("font_size", 14)
 		h_lbl.add_theme_color_override("font_color", Color("#2a221b"))
 		h_row.add_child(h_lbl)
 		var dis_b := Button.new()
 		dis_b.name = "NoviceGuideDismissBtn"
 		dis_b.text = "收起"
 		dis_b.custom_minimum_size = Vector2(44, 24)
-		dis_b.add_theme_font_size_override("font_size", 11)
+		dis_b.add_theme_font_size_override("font_size", 13)
 		dis_b.add_theme_stylebox_override("normal", _pill_style(Color("#ebe0cb"), GOLD))
 		dis_b.add_theme_color_override("font_color", INK)
 		dis_b.pressed.connect(func() -> void:
@@ -445,7 +445,7 @@ func setup(params: Dictionary) -> void:
 		sb_ban.offset_right = 255
 		sb_ban.offset_top = 18
 		sb_ban.offset_bottom = 58
-		sb_ban.add_theme_font_size_override("font_size", 13)
+		sb_ban.add_theme_font_size_override("font_size", 15)
 		sb_ban.add_theme_stylebox_override("normal", _pill_style(Color("#5c2614"), Color("#ffd87a")))
 		sb_ban.add_theme_stylebox_override("hover", _pill_style(Color("#78321b"), Color("#fff0a8")))
 		sb_ban.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -496,7 +496,7 @@ func _apply_responsive_layout() -> void:
 		var hw := minf(225.0, (vp.x - 16.0) * 0.5)
 		_day1_micro_hint.offset_left = -hw
 		_day1_micro_hint.offset_right = hw
-		var top_y := 88.0 if vp.x < 960.0 else 18.0
+		var top_y := 88.0 if vp.x < 960.0 else (72.0 if vp.x < 1560.0 else 18.0)
 		_day1_micro_hint.offset_top = top_y
 		_day1_micro_hint.offset_bottom = top_y + 34.0
 
@@ -594,9 +594,9 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	var top_r := HBoxContainer.new()
 	top_r.add_theme_constant_override("separation", 6)
 	pv.add_child(top_r)
-	var t_lbl := _lbl(_hero_title_text(), 13, Color("#4a3b2c"))
+	var t_lbl := _lbl(_hero_title_text(), 15, Color("#4a3b2c"))
 	top_r.add_child(t_lbl)
-	var style_lbl := _lbl("· " + str(_profile.get("style_name", "松风正剑")), 12, Color("#2b5c4b"), false, "StyleQuickLabel")
+	var style_lbl := _lbl("· " + str(_profile.get("style_name", "松风正剑")), 14, Color("#2b5c4b"), false, "StyleQuickLabel")
 	style_lbl.tooltip_text = "%s\n已习武学 %d/%d 式（%s）｜%s" % [
 		str(_profile.get("style_desc", "")),
 		int(_profile.get("unlocked_skill_count", 1)),
@@ -605,7 +605,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		str(_profile.get("next_skill_hint", "")),
 	]
 	top_r.add_child(style_lbl)
-	var g_lbl := _lbl("功体：" + str(_profile.get("gongti_name", "无名吐纳")), 12, Color("#45574f"), false, "GongtiQuickLabel")
+	var g_lbl := _lbl("功体：" + str(_profile.get("gongti_name", "无名吐纳")), 14, Color("#45574f"), false, "GongtiQuickLabel")
 	g_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	g_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top_r.add_child(g_lbl)
@@ -618,8 +618,8 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	var bot_r := HBoxContainer.new()
 	bot_r.add_theme_constant_override("separation", 10)
 	pv.add_child(bot_r)
-	bot_r.add_child(_lbl("江砚秋", 16, Color("#231b14")))
-	var sil_lbl := _lbl("钱文　%d 文" % int(st.get("silver", 0)), 13, Color("#5f4118"), false, "SilverLabel")
+	bot_r.add_child(_lbl("江砚秋", 18, Color("#231b14")))
+	var sil_lbl := _lbl("钱文  %d 文" % int(st.get("silver", 0)), 15, Color("#5f4118"), false, "SilverLabel")
 	sil_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sil_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	bot_r.add_child(sil_lbl)
@@ -640,7 +640,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	for ap: Array in [["听岚", "affinity_tinglan"], ["小棠", "affinity_xiaotang"], ["云舟", "affinity_yunzhou"]]:
 		var av := int(st.get(str(ap[1]), 0))
 		var mark := "★" if av >= 60 else "·"
-		var al := _lbl("%s%s%d" % [str(ap[0]), mark, av], 11, CINNABAR if av >= 60 else Color("#23372e"), false, "Affinity_" + str(ap[1]))
+		var al := _lbl("%s%s%d" % [str(ap[0]), mark, av], 13, CINNABAR if av >= 60 else Color("#23372e"), false, "Affinity_" + str(ap[1]))
 		aff_row.add_child(al)
 	sub_h.add_child(aff_row)
 
@@ -649,7 +649,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	qb.name = "LeftQuickBuildButton"
 	qb.text = ("经脉+%d" % avail_pts) if avail_pts > 0 else "行囊[K]"
 	qb.focus_mode = Control.FOCUS_ALL
-	qb.add_theme_font_size_override("font_size", 11)
+	qb.add_theme_font_size_override("font_size", 13)
 	var qb_tex: String = TEX_VERANDA_BTN_ADVANCE if avail_pts > 0 else TEX_VERANDA_BTN_OVERVIEW
 	qb.add_theme_stylebox_override("normal", _vtex_style(qb_tex, 14, 14, 8, 8, 9, 9, 2, 2))
 	qb.add_theme_stylebox_override("hover", _vtex_style(qb_tex, 14, 14, 8, 8, 9, 9, 2, 2, Color(1.06, 1.04, 0.96, 1.0)))
@@ -714,13 +714,13 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		j_hdr.add_theme_constant_override("separation", 6)
 		jv.add_child(j_hdr)
 		var j_hdr_txt := str(j_info.get("tracker_header", "◆ 完整江湖 · 第 %d/%d 章" % [ch_i, total_ch]))
-		var jhl := _lbl(j_hdr_txt, 14, Color("#261f18"))
+		var jhl := _lbl(j_hdr_txt, 16, Color("#261f18"))
 		jhl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		j_hdr.add_child(jhl)
 		var jcol_btn := Button.new()
 		jcol_btn.name = "JourneyCollapseButton"
 		jcol_btn.text = "展开" if slice_collapsed else "收起"
-		jcol_btn.add_theme_font_size_override("font_size", 11)
+		jcol_btn.add_theme_font_size_override("font_size", 13)
 		jcol_btn.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3))
 		jcol_btn.add_theme_color_override("font_color", Color("#2d241b"))
 		jcol_btn.pressed.connect(func() -> void:
@@ -732,7 +732,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		if not slice_collapsed:
 			var stepper := VisualWidgets.JourneyMiniStepper.new(j_info.get("chapters", []) as Array)
 			jv.add_child(stepper)
-			jv.add_child(_lbl(str(j_info.get("chapter_title", "")) + " · " + str(j_info.get("hint", "")), 13, Color("#443a2e"), true))
+			jv.add_child(_lbl(str(j_info.get("chapter_title", "")) + " · " + str(j_info.get("hint", "")), 15, Color("#443a2e"), true))
 			var jnext_lbl := str(j_info.get("next_action_label", ""))
 			var jnext_id := str(j_info.get("next_action_id", ""))
 			if not jnext_lbl.is_empty():
@@ -741,7 +741,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 				jb.text = jnext_lbl
 				jb.disabled = bool(params.get("input_locked", false))
 				jb.custom_minimum_size.y = 38
-				jb.add_theme_font_size_override("font_size", 14)
+				jb.add_theme_font_size_override("font_size", 16)
 				jb.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 12, 12, 5, 5))
 				jb.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 12, 12, 5, 5, Color(1.06, 1.05, 0.98, 1.0)))
 				jb.add_theme_color_override("font_color", Color("#193026"))
@@ -766,13 +766,13 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		sl_hdr.add_theme_constant_override("separation", 6)
 		sl_v.add_child(sl_hdr)
 		var act_i := mini(4, int(sl_info.get("act", 1)))
-		var hl := _lbl("◆ 四幕切片 · 第 %d/4 幕" % act_i, 12, Color("#261f18"))
+		var hl := _lbl("◆ 四幕切片 · 第 %d/4 幕" % act_i, 14, Color("#261f18"))
 		hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sl_hdr.add_child(hl)
 		var col_btn := Button.new()
 		col_btn.name = "SliceCollapseButton"
 		col_btn.text = "展开" if slice_collapsed else "收起"
-		col_btn.add_theme_font_size_override("font_size", 11)
+		col_btn.add_theme_font_size_override("font_size", 13)
 		col_btn.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3))
 		col_btn.add_theme_color_override("font_color", Color("#2d241b"))
 		col_btn.pressed.connect(func() -> void:
@@ -782,7 +782,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		)
 		sl_hdr.add_child(col_btn)
 		if not slice_collapsed:
-			sl_v.add_child(_lbl(str(sl_info.get("hint", "")), 12, Color("#443a2e"), true))
+			sl_v.add_child(_lbl(str(sl_info.get("hint", "")), 14, Color("#443a2e"), true))
 			var next_lbl := str(sl_info.get("next_action_label", ""))
 			var next_id := str(sl_info.get("next_action_id", ""))
 			if not next_lbl.is_empty():
@@ -790,7 +790,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 				sb.name = "SliceQuickAdvanceButton"
 				sb.text = next_lbl
 				sb.disabled = bool(params.get("input_locked", false))
-				sb.add_theme_font_size_override("font_size", 12)
+				sb.add_theme_font_size_override("font_size", 14)
 				sb.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 12, 12, 4, 4))
 				sb.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 12, 12, 4, 4, Color(1.06, 1.05, 0.98, 1.0)))
 				sb.add_theme_color_override("font_color", Color("#193026"))
@@ -819,14 +819,14 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		var m_hdr := HBoxContainer.new()
 		m_hdr.add_theme_constant_override("separation", 6)
 		mv.add_child(m_hdr)
-		var mh_lbl := _lbl("◆ %s（%d/%d）" % [str(m_meta["full_label"]), mini(max_t_m, m_turn), max_t_m], 13, Color("#251e17"))
+		var mh_lbl := _lbl("◆ %s（%d/%d）" % [str(m_meta["full_label"]), mini(max_t_m, m_turn), max_t_m], 15, Color("#251e17"))
 		mh_lbl.name = "MonthTurnTitleLabel"
 		mh_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		m_hdr.add_child(mh_lbl)
 		var mcol_btn := Button.new()
 		mcol_btn.name = "MonthTrackerCollapseBtn"
 		mcol_btn.text = "展开" if slice_collapsed else "收起"
-		mcol_btn.add_theme_font_size_override("font_size", 11)
+		mcol_btn.add_theme_font_size_override("font_size", 13)
 		mcol_btn.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3))
 		mcol_btn.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3, Color(1.04, 1.02, 0.96, 1.0)))
 		mcol_btn.add_theme_color_override("font_color", Color("#2c241b"))
@@ -855,13 +855,13 @@ func _build_top_left_hud(params: Dictionary) -> void:
 				sp.custom_minimum_size.y = 26
 				var stab_tex: String = TEX_VERANDA_SEASON_ACTIVE if cur_x else TEX_VERANDA_SEASON_NORMAL
 				sp.add_theme_stylebox_override("panel", _vtex_style(stab_tex, 10, 10, 3, 7, 6, 6, 3, 5))
-				var sl := _lbl("%s%s" % [xun_names[xi], seg_dots], 11, Color("#fffef4") if cur_x else Color("#352c22"))
+				var sl := _lbl("%s%s" % [xun_names[xi], seg_dots], 13, Color("#fffef4") if cur_x else Color("#352c22"))
 				sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				sp.add_child(sl)
 				seg_row.add_child(sp)
 
 			var m_mood := MonthDirector.mood_multiplier_info(mood)
-			mv.add_child(_lbl("心境：%s（%s）｜预告：%s" % [str(m_mood["tag"]), str(m_mood["pct"]), MonthDirector.next_milestone_hint(_state)], 11, Color("#4b4033"), true))
+			mv.add_child(_lbl("心境：%s（%s）｜预告：%s" % [str(m_mood["tag"]), str(m_mood["pct"]), MonthDirector.next_milestone_hint(_state)], 13, Color("#4b4033"), true))
 
 			var btn_row := HBoxContainer.new()
 			btn_row.add_theme_constant_override("separation", 6)
@@ -874,7 +874,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 			adv_b.custom_minimum_size.y = 32
 			var adv_label := ("推进下月 ▶" if m_turn < max_t_m else "岁终大考 · 结业 ▶") if is_yr_m else ("进入下一旬回 ▶" if m_turn < max_t_m else "月终大考 · 结业 ▶")
 			adv_b.text = adv_label + ("（精力不足）" if low_e else "")
-			adv_b.add_theme_font_size_override("font_size", 11)
+			adv_b.add_theme_font_size_override("font_size", 13)
 			var adv_mod := Color(1.06, 0.92, 0.78, 1.0) if low_e else Color.WHITE
 			adv_b.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 10, 10, 4, 4, adv_mod))
 			adv_b.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 10, 10, 4, 4, adv_mod.lightened(0.08)))
@@ -892,7 +892,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 			alm_b.disabled = locked_m
 			alm_b.custom_minimum_size = Vector2(82, 32)
 			alm_b.text = "年历总览" if is_yr_m else "旬历总览"
-			alm_b.add_theme_font_size_override("font_size", 11)
+			alm_b.add_theme_font_size_override("font_size", 13)
 			alm_b.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 8, 8, 4, 4))
 			alm_b.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 8, 8, 4, 4, Color(1.04, 1.02, 0.96, 1.0)))
 			alm_b.add_theme_color_override("font_color", Color("#2a2219"))
@@ -908,7 +908,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 					sb_b.disabled = locked_m
 					sb_b.custom_minimum_size.y = 28
 					sb_b.text = "◆ 今季心事：%s·%s (%d)" % [str(fb.get("speaker", "同门")), str(fb.get("title", "")), season_bonds.size()]
-					sb_b.add_theme_font_size_override("font_size", 11)
+					sb_b.add_theme_font_size_override("font_size", 13)
 					sb_b.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3, Color(1.02, 0.96, 0.88, 1.0)))
 					sb_b.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3, Color(1.06, 1.0, 0.92, 1.0)))
 					sb_b.add_theme_color_override("font_color", Color("#6d261a"))
@@ -971,7 +971,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 		qb.text = str(q_item[0])
 		qb.disabled = locked
 		qb.focus_mode = Control.FOCUS_ALL
-		qb.add_theme_font_size_override("font_size", 12)
+		qb.add_theme_font_size_override("font_size", 14)
 		_apply_bamboo_btn(qb, false)
 		if step1_dim and str(q_item[1]) == "HudQuickStrollButton":
 			qb.modulate.a = 0.72
@@ -991,7 +991,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 		btn.text = str(item[0])
 		btn.disabled = locked and str(item[1]) != "SystemMenuButton"
 		btn.focus_mode = Control.FOCUS_ALL
-		btn.add_theme_font_size_override("font_size", 13)
+		btn.add_theme_font_size_override("font_size", 15)
 		_apply_bamboo_btn(btn, str(item[1]) == "Chapter1BuildButton" and avail_pts > 0)
 		if step1_dim and str(item[1]) == "OpenCodexHeaderButton":
 			btn.modulate.a = 0.72
@@ -1067,7 +1067,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 		var cur_m_t := MonthDirector.current_turn(_state)
 		q_adv.text = ("推进下月 ▶" if cur_m_t < max_t_h else "岁终结业 ▶") if is_yr_h else ("推进旬回 ▶" if cur_m_t < max_t_h else "月终结业 ▶")
 		q_adv.disabled = locked
-		q_adv.add_theme_font_size_override("font_size", 11)
+		q_adv.add_theme_font_size_override("font_size", 13)
 		_apply_bamboo_btn(q_adv, cur_m_t >= max_t_h)
 		q_adv.pressed.connect(func() -> void: _invoke_cb("month_advance"))
 		sub_rack.add_child(q_adv)
@@ -1076,7 +1076,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 	disp_btn.name = "HudQuickDispatchButton"
 	disp_btn.text = "传书 %d/6" % done_d
 	disp_btn.disabled = locked
-	disp_btn.add_theme_font_size_override("font_size", 11)
+	disp_btn.add_theme_font_size_override("font_size", 13)
 	_apply_bamboo_btn(disp_btn, false)
 	disp_btn.pressed.connect(func() -> void: _open_popover("dispatch"))
 	sub_rack.add_child(disp_btn)
@@ -1086,7 +1086,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 	tod_hud_btn.name = "HudCycleTodButton"
 	tod_hud_btn.text = "%s · 候时" % str(tod_m["short"])
 	tod_hud_btn.disabled = locked
-	tod_hud_btn.add_theme_font_size_override("font_size", 11)
+	tod_hud_btn.add_theme_font_size_override("font_size", 13)
 	_apply_bamboo_btn(tod_hud_btn, false)
 	tod_hud_btn.pressed.connect(func() -> void: _invoke_cb("cycle_tod"))
 	sub_rack.add_child(tod_hud_btn)
@@ -1096,7 +1096,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 	scenic_btn.text = "赏景"
 	scenic_btn.tooltip_text = "隐去界面，静赏蜀山四季与案头微景"
 	scenic_btn.disabled = locked
-	scenic_btn.add_theme_font_size_override("font_size", 11)
+	scenic_btn.add_theme_font_size_override("font_size", 13)
 	_apply_bamboo_btn(scenic_btn, false)
 	scenic_btn.pressed.connect(func() -> void: _toggle_scenic_mode(true))
 	sub_rack.add_child(scenic_btn)
@@ -1190,7 +1190,7 @@ func _build_bottom_scroll(phase: String, params: Dictionary) -> void:
 	_sub_hover_pill.offset_bottom = -(BOTTOM_SCROLL_H + 8.0)
 	_sub_hover_pill.add_theme_stylebox_override("panel", _vtex_style(TEX_VERANDA_ATTR_TAG, 24, 24, 10, 10, 16, 16, 4, 4))
 	add_child(_sub_hover_pill)
-	_sub_hover_lbl = _lbl("", 12, Color("#22322b"))
+	_sub_hover_lbl = _lbl("", 14, Color("#22322b"))
 	_sub_hover_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_sub_hover_pill.add_child(_sub_hover_lbl)
 
@@ -1231,7 +1231,7 @@ func _build_stats_scroll_content() -> HBoxContainer:
 		var max_t_v := MonthDirector.max_turns(_state)
 		var m_m := MonthDirector.turn_meta_for_state(_state, m_t)
 		v_turn_txt = "%s%s\n第%d/%d%s" % [str(m_m["xun_name"]), str(m_m["sub_name"]), mini(max_t_v, m_t), max_t_v, ("月" if is_yr_v else "回")]
-	var v_turn := _lbl(v_turn_txt, 13, INK)
+	var v_turn := _lbl(v_turn_txt, 15, INK)
 	v_turn.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	v_turn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	meta_box.add_child(v_turn)
@@ -1292,12 +1292,12 @@ func _build_stats_scroll_content() -> HBoxContainer:
 		str(_profile.get("sword_name", "青松木剑")), ("+%d" % s_t) if s_t > 0 else "",
 		str(_profile.get("armor_name", "听雨青衫")), (" · " + set_txt) if set_txt != "未成套" else ""
 	], 12, INK))
-	summary_v.add_child(_lbl("经脉：%d / 6 穴 · 银：%d 文" % [lit_n, int(st.get("silver", 0))], 12, JADE))
+	summary_v.add_child(_lbl("经脉：%d / 6 穴 · 银：%d 文" % [lit_n, int(st.get("silver", 0))], 14, JADE))
 	if str(_state.get("phase", "ready")) == "ready":
 		var back_btn := Button.new()
 		back_btn.name = "BackToCommandScrollBtn"
 		back_btn.text = "收起属性 · 回到指令栏"
-		back_btn.add_theme_font_size_override("font_size", 11)
+		back_btn.add_theme_font_size_override("font_size", 13)
 		back_btn.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD))
 		back_btn.add_theme_color_override("font_color", Color("#fff9eb"))
 		back_btn.pressed.connect(func() -> void:
@@ -1319,7 +1319,7 @@ func _make_stat_scroll_group(vtitle: String, cols: Array) -> HBoxContainer:
 	vsep.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(vsep)
 
-	var gl := _lbl(vtitle, 12, CINNABAR)
+	var gl := _lbl(vtitle, 14, CINNABAR)
 	gl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	h.add_child(gl)
 
@@ -1692,14 +1692,14 @@ func _build_action_popovers(params: Dictionary) -> void:
 
 	var hdr := HBoxContainer.new()
 	pv.add_child(hdr)
-	_popover_title = _lbl("行动", 17, INK)
+	_popover_title = _lbl("行动", 19, INK)
 	_popover_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(_popover_title)
 
 	_popover_locked_btn = Button.new()
 	_popover_locked_btn.name = "ShowLockedActionsToggle"
 	_popover_locked_btn.text = "显示未解锁"
-	_popover_locked_btn.add_theme_font_size_override("font_size", 12)
+	_popover_locked_btn.add_theme_font_size_override("font_size", 14)
 	_popover_locked_btn.pressed.connect(func() -> void:
 		_show_locked = not _show_locked
 		_apply_popover_filter(open_popover_id)
@@ -1709,7 +1709,7 @@ func _build_action_popovers(params: Dictionary) -> void:
 	var xbtn := Button.new()
 	xbtn.name = "CloseActionPopoverButton"
 	xbtn.text = "合上"
-	xbtn.add_theme_font_size_override("font_size", 12)
+	xbtn.add_theme_font_size_override("font_size", 14)
 	xbtn.pressed.connect(_close_popover)
 	hdr.add_child(xbtn)
 
@@ -1745,7 +1745,7 @@ func _build_action_popovers(params: Dictionary) -> void:
 				var hint_strip := PanelContainer.new()
 				hint_strip.name = "MartialSkillHintBanner"
 				hint_strip.add_theme_stylebox_override("panel", _pill_style(Color(0.89, 0.94, 0.90, 0.94), JADE))
-				var h_lbl := _lbl("◆ 武学进展（已悟 %d / %d 式）：%s" % [unl_cnt, tot_cnt, next_sk_hint], 12, Color("#173b2f"), true)
+				var h_lbl := _lbl("◆ 武学进展（已悟 %d / %d 式）：%s" % [unl_cnt, tot_cnt, next_sk_hint], 14, Color("#173b2f"), true)
 				hint_strip.add_child(h_lbl)
 				cbox.add_child(hint_strip)
 			if MonthDirector.is_month_mode(_state):
@@ -1770,7 +1770,7 @@ func _build_action_popovers(params: Dictionary) -> void:
 			var ch2_b := Button.new()
 			ch2_b.name = "Ch2DirectFromScrollButton"
 			ch2_b.text = "★ 第二章 · 出蜀入江湖（成都 / 杭州 / 古剑坛 / 青城论剑塔）"
-			ch2_b.add_theme_font_size_override("font_size", 13)
+			ch2_b.add_theme_font_size_override("font_size", 15)
 			ch2_b.add_theme_stylebox_override("normal", _pill_style(Color("#2f4842"), GOLD))
 			ch2_b.add_theme_stylebox_override("hover", _pill_style(Color("#3d6158"), GOLD_BRIGHT))
 			ch2_b.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -1784,7 +1784,7 @@ func _build_action_popovers(params: Dictionary) -> void:
 				adv_r.disabled = locked_all
 				adv_r.custom_minimum_size.y = 38
 				adv_r.text = "★ 歇息入夜 · 推进下一旬回（回满精力 100 · 心情 +10）▶"
-				adv_r.add_theme_font_size_override("font_size", 12)
+				adv_r.add_theme_font_size_override("font_size", 14)
 				adv_r.add_theme_stylebox_override("normal", _pill_style(CINNABAR, GOLD_BRIGHT))
 				adv_r.add_theme_stylebox_override("hover", _pill_style(CINNABAR.lightened(0.08), GOLD_BRIGHT))
 				adv_r.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -1803,7 +1803,7 @@ func _build_action_popovers(params: Dictionary) -> void:
 			rest_free_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			rest_free_b.custom_minimum_size.y = 36
 			rest_free_b.text = "★ 静养回神（回满精力 100 · 不耗天数）"
-			rest_free_b.add_theme_font_size_override("font_size", 12)
+			rest_free_b.add_theme_font_size_override("font_size", 14)
 			rest_free_b.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD))
 			rest_free_b.add_theme_stylebox_override("hover", _pill_style(JADE.lightened(0.08), GOLD_BRIGHT))
 			rest_free_b.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -1815,7 +1815,7 @@ func _build_action_popovers(params: Dictionary) -> void:
 			slow_t_b.disabled = locked_all
 			slow_t_b.custom_minimum_size = Vector2(148, 36)
 			slow_t_b.text = "慢养模式：开" if slow_on_r else "慢养模式：关"
-			slow_t_b.add_theme_font_size_override("font_size", 12)
+			slow_t_b.add_theme_font_size_override("font_size", 14)
 			slow_t_b.add_theme_stylebox_override("normal", _pill_style(JADE if slow_on_r else Color("#4a3828"), GOLD))
 			slow_t_b.add_theme_color_override("font_color", Color("#fff8e4"))
 			slow_t_b.pressed.connect(func() -> void: _invoke_cb("toggle_slow_roam"))
@@ -1838,7 +1838,7 @@ func _build_action_popovers(params: Dictionary) -> void:
 				sub = str(a.get("reason", ""))
 			btn.text = title if sub.is_empty() else "%s\n%s" % [title, sub]
 			btn.custom_minimum_size.y = 58
-			btn.add_theme_font_size_override("font_size", 13)
+			btn.add_theme_font_size_override("font_size", 15)
 			btn.add_theme_stylebox_override("normal", _card_btn_style(enabled))
 			btn.add_theme_stylebox_override("hover", _card_btn_style(true, true))
 			btn.add_theme_stylebox_override("disabled", _card_btn_style(false))
@@ -1852,7 +1852,7 @@ func _build_action_popovers(params: Dictionary) -> void:
 			cbox.add_child(btn)
 
 		if list.is_empty() and cat_id != "travel":
-			cbox.add_child(_lbl("当前场景暂无可直接施展的此项行动。", 13, MUTED_INK, true))
+			cbox.add_child(_lbl("当前场景暂无可直接施展的此项行动。", 15, MUTED_INK, true))
 
 
 func _extract_action_pills(a: Dictionary) -> Array[Dictionary]:
@@ -1918,7 +1918,7 @@ func _attach_action_pills(btn: Button, a: Dictionary, enabled: bool) -> void:
 		var l := Label.new()
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		l.text = str(p["txt"])
-		l.add_theme_font_size_override("font_size", 11)
+		l.add_theme_font_size_override("font_size", 13)
 		l.add_theme_color_override("font_color", p["fg"] as Color)
 		chip.add_child(l)
 		row.add_child(chip)
@@ -1955,7 +1955,7 @@ func _populate_month_drills_box(cbox: VBoxContainer, locked_all: bool) -> void:
 	mbox.add_child(mv)
 	var cur_e := int(_stats().get("energy", 0))
 	var m_info := MonthDirector.mood_multiplier_info(int(_stats().get("mood", 60)))
-	mv.add_child(_lbl("◆ 旬历快捷修习（当前精力 %d ｜ %s %s · 可直接出画架涨功力）" % [cur_e, str(m_info["tag"]), str(m_info["pct"])], 12, GOLD_BRIGHT))
+	mv.add_child(_lbl("◆ 旬历快捷修习（当前精力 %d ｜ %s %s · 可直接出画架涨功力）" % [cur_e, str(m_info["tag"]), str(m_info["pct"])], 14, GOLD_BRIGHT))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 8)
@@ -1973,7 +1973,7 @@ func _populate_month_drills_box(cbox: VBoxContainer, locked_all: bool) -> void:
 		db.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		db.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		db.text = "%s\n%s" % [str(d["label"]), str(d["desc"]) if enough else ("精力不足（需 %d · 可点推进旬回）" % cost)]
-		db.add_theme_font_size_override("font_size", 11)
+		db.add_theme_font_size_override("font_size", 13)
 		db.add_theme_stylebox_override("normal", _card_btn_style(enough, true))
 		db.add_theme_stylebox_override("hover", _card_btn_style(true, true))
 		db.add_theme_stylebox_override("disabled", _card_btn_style(false))
@@ -1988,7 +1988,7 @@ func _populate_month_drills_box(cbox: VBoxContainer, locked_all: bool) -> void:
 	s_row.name = "MonthStyleSwitcherRow"
 	s_row.add_theme_constant_override("separation", 6)
 	mv.add_child(s_row)
-	s_row.add_child(_lbl("实战剑路：", 11, Color("#e8dcc4")))
+	s_row.add_child(_lbl("实战剑路：", 13, Color("#e8dcc4")))
 	var cur_st_id := str(_profile.get("style_id", "style_songfeng"))
 	for st_opt: Dictionary in Chapter1BuildSystem.SWORD_STYLES:
 		var opt_id := str(st_opt["id"])
@@ -2001,7 +2001,7 @@ func _populate_month_drills_box(cbox: VBoxContainer, locked_all: bool) -> void:
 		sb.disabled = locked_all or not opt_ok
 		sb.text = ("★ " if opt_act else "") + str(st_opt["name"]) + ("·" + str(st_opt["archetype"]) if opt_ok else "（未通）")
 		sb.tooltip_text = str(st_opt["effect_desc"]) if opt_ok else ("解锁途径：" + str(st_opt["unlock_desc"]))
-		sb.add_theme_font_size_override("font_size", 11)
+		sb.add_theme_font_size_override("font_size", 13)
 		sb.add_theme_stylebox_override("normal", _pill_style(Color("#366452") if opt_act else (Color("#3b2e22") if opt_ok else Color("#241e19")), GOLD_BRIGHT if opt_act else GOLD))
 		sb.add_theme_color_override("font_color", GOLD_BRIGHT if opt_act else (Color("#f7efd9") if opt_ok else Color("#857b6d")))
 		sb.pressed.connect(func() -> void:
@@ -2035,14 +2035,14 @@ func _populate_fellow_spar_box(cbox: VBoxContainer, locked_all: bool) -> void:
 	var hdr := HBoxContainer.new()
 	hdr.add_theme_constant_override("separation", 8)
 	vb.add_child(hdr)
-	var title_l := _lbl("◆ 同门切磋 · 实战印证（不耗精力与天数 · 涨情义与武学）", 13, GOLD_BRIGHT)
+	var title_l := _lbl("◆ 同门切磋 · 实战印证（不耗精力与天数 · 涨情义与武学）", 15, GOLD_BRIGHT)
 	title_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(title_l)
 	var won_f := 0
 	for fr: Dictionary in FELLOW_SPAR_ROSTER:
 		if bool(fl.get(str(fr["flag"]), false)):
 			won_f += 1
-	hdr.add_child(_lbl("已印证 %d/4 位" % won_f, 11, Color("#d9cfb8")))
+	hdr.add_child(_lbl("已印证 %d/4 位" % won_f, 13, Color("#d9cfb8")))
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
@@ -2065,7 +2065,7 @@ func _populate_fellow_spar_box(cbox: VBoxContainer, locked_all: bool) -> void:
 			str(fr2["stage_tag"]), aff_tag,
 			str(fr2["reward_tag"]), tag
 		]
-		fb.add_theme_font_size_override("font_size", 11)
+		fb.add_theme_font_size_override("font_size", 13)
 		var bg := JADE if fwon else Color("#27473e")
 		var brd := GOLD_BRIGHT if fwon else GOLD
 		fb.add_theme_stylebox_override("normal", _pill_style(bg, brd))
@@ -2107,10 +2107,10 @@ func _populate_tournament_box(cbox: VBoxContainer, locked_all: bool) -> void:
 	var hdr := HBoxContainer.new()
 	hdr.add_theme_constant_override("separation", 8)
 	vb.add_child(hdr)
-	var title_l := _lbl("◆ 蜀山演武小比 · 称号进阶（当前：%s）" % _hero_title_text(), 13, GOLD_BRIGHT)
+	var title_l := _lbl("◆ 蜀山演武小比 · 称号进阶（当前：%s）" % _hero_title_text(), 15, GOLD_BRIGHT)
 	title_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(title_l)
-	hdr.add_child(_lbl("已胜 %d/3 场 · 不耗精力与天数" % won_cnt, 11, Color("#d9cfb8")))
+	hdr.add_child(_lbl("已胜 %d/3 场 · 不耗精力与天数" % won_cnt, 13, Color("#d9cfb8")))
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
@@ -2130,7 +2130,7 @@ func _populate_tournament_box(cbox: VBoxContainer, locked_all: bool) -> void:
 		tb.disabled = locked_all or not unlocked
 		var tag := "★ 已胜出 · 再战练手" if won else ("▶ 出战演武" if unlocked else "未解锁（需胜上场）")
 		tb.text = "%s\n%s\n%s" % [str(tier["round_label"]), str(tier["reward_text"]), tag]
-		tb.add_theme_font_size_override("font_size", 11)
+		tb.add_theme_font_size_override("font_size", 13)
 		var bg := JADE if won else (Color("#5e361c") if unlocked else Color("#302822"))
 		var brd := GOLD_BRIGHT if won else (GOLD if unlocked else Color("#6e6250"))
 		tb.add_theme_stylebox_override("normal", _pill_style(bg, brd))
@@ -2151,7 +2151,7 @@ func _populate_tournament_box(cbox: VBoxContainer, locked_all: bool) -> void:
 		rbtn.custom_minimum_size.y = 32
 		rbtn.disabled = locked_all
 		rbtn.text = "★ 宿敌决战 · 松崖定锋（vs 青城陆沉舟 · 首胜 +150文 · 解锁天书「万剑归宗」）" + (" [已胜]" if rwon else "")
-		rbtn.add_theme_font_size_override("font_size", 11)
+		rbtn.add_theme_font_size_override("font_size", 13)
 		rbtn.add_theme_stylebox_override("normal", _pill_style(Color("#6b211f"), GOLD_BRIGHT))
 		rbtn.add_theme_stylebox_override("hover", _pill_style(Color("#872d2a"), Color("#fff0a8")))
 		rbtn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2168,7 +2168,7 @@ func _populate_tournament_box(cbox: VBoxContainer, locked_all: bool) -> void:
 	dbtn.custom_minimum_size.y = 32
 	dbtn.disabled = locked_all or not duo_unlocked
 	dbtn.text = "★ 终极试炼 · 松崖双璧（陆沉舟 & 谢清秋合战 · 首胜 +240文 · 称号「双璧破锋」）" + (" [已胜]" if dwon else ("" if duo_unlocked else " [需胜演武第一场或入下旬]"))
-	dbtn.add_theme_font_size_override("font_size", 11)
+	dbtn.add_theme_font_size_override("font_size", 13)
 	dbtn.add_theme_stylebox_override("normal", _pill_style(Color("#4c2334") if duo_unlocked else Color("#2a231e"), GOLD_BRIGHT if duo_unlocked else Color("#6e6250")))
 	dbtn.add_theme_stylebox_override("hover", _pill_style(Color("#693047"), Color("#fff0a8")))
 	dbtn.add_theme_stylebox_override("disabled", _pill_style(Color("#2a231e"), Color("#564c40")))
@@ -2195,7 +2195,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 	var hdr_bar := HBoxContainer.new()
 	hdr_bar.add_theme_constant_override("separation", 8)
 	box.add_child(hdr_bar)
-	var hdr_l := _lbl("◆ 蜀山五景 · %s（耗精力10 · 可候时蹲守同门与好物）" % str(tod_meta["tag"]), 12, JADE)
+	var hdr_l := _lbl("◆ 蜀山五景 · %s（耗精力10 · 可候时蹲守同门与好物）" % str(tod_meta["tag"]), 14, JADE)
 	hdr_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr_bar.add_child(hdr_l)
 	var tod_btn := Button.new()
@@ -2203,7 +2203,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 	tod_btn.disabled = locked_all
 	tod_btn.text = "候时切换（%s）" % str(tod_meta["short"])
 	tod_btn.custom_minimum_size = Vector2(118, 26)
-	tod_btn.add_theme_font_size_override("font_size", 11)
+	tod_btn.add_theme_font_size_override("font_size", 13)
 	tod_btn.add_theme_stylebox_override("normal", _pill_style(Color("#2a2621"), GOLD))
 	tod_btn.add_theme_stylebox_override("hover", _pill_style(Color("#3d362e"), GOLD_BRIGHT))
 	tod_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2216,7 +2216,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 	sr_toggle.disabled = locked_all
 	sr_toggle.text = "慢养：开" if slow_on_s else "慢养：关"
 	sr_toggle.custom_minimum_size = Vector2(82, 26)
-	sr_toggle.add_theme_font_size_override("font_size", 11)
+	sr_toggle.add_theme_font_size_override("font_size", 13)
 	sr_toggle.add_theme_stylebox_override("normal", _pill_style(JADE if slow_on_s else Color("#4a3828"), GOLD))
 	sr_toggle.add_theme_stylebox_override("hover", _pill_style((JADE if slow_on_s else Color("#4a3828")).lightened(0.08), GOLD_BRIGHT))
 	sr_toggle.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2228,7 +2228,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 	sr_rest.disabled = locked_all
 	sr_rest.text = "静养回神"
 	sr_rest.custom_minimum_size = Vector2(78, 26)
-	sr_rest.add_theme_font_size_override("font_size", 11)
+	sr_rest.add_theme_font_size_override("font_size", 13)
 	sr_rest.add_theme_stylebox_override("normal", _pill_style(Color("#2f5c4f"), GOLD_BRIGHT))
 	sr_rest.add_theme_stylebox_override("hover", _pill_style(Color("#3b7363"), GOLD_BRIGHT))
 	sr_rest.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2303,7 +2303,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 		bl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		bl.text = "天象·可遇" if is_tod_badge else (("支线·%d" % pending) if is_quest_badge else (("机缘×%d" % pending) if pending > 0 else "游历"))
-		bl.add_theme_font_size_override("font_size", 10)
+		bl.add_theme_font_size_override("font_size", 12)
 		bl.add_theme_color_override("font_color", Color("#fff8e4"))
 		badge.add_child(bl)
 		art_wrap.add_child(badge)
@@ -2315,13 +2315,13 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 		var nm_l := Label.new()
 		nm_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		nm_l.text = sname
-		nm_l.add_theme_font_size_override("font_size", 14)
+		nm_l.add_theme_font_size_override("font_size", 16)
 		nm_l.add_theme_color_override("font_color", INK)
 		tv.add_child(nm_l)
 		var ht_l := Label.new()
 		ht_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ht_l.text = hint
-		ht_l.add_theme_font_size_override("font_size", 11)
+		ht_l.add_theme_font_size_override("font_size", 13)
 		ht_l.add_theme_color_override("font_color", MUTED_INK)
 		tv.add_child(ht_l)
 
@@ -2337,7 +2337,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 	rand_btn.disabled = locked_all
 	rand_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rand_btn.custom_minimum_size.y = 32
-	rand_btn.add_theme_font_size_override("font_size", 12)
+	rand_btn.add_theme_font_size_override("font_size", 14)
 	rand_btn.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD))
 	rand_btn.add_theme_stylebox_override("hover", _pill_style(JADE.lightened(0.08), GOLD_BRIGHT))
 	rand_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2350,7 +2350,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 	ser_q_btn.text = ("★ 寻踪偶遇(%d)" % rem_ser) if rem_ser > 0 else "★ 旧闻已尽"
 	ser_q_btn.disabled = locked_all or rem_ser <= 0
 	ser_q_btn.custom_minimum_size = Vector2(126, 32)
-	ser_q_btn.add_theme_font_size_override("font_size", 11)
+	ser_q_btn.add_theme_font_size_override("font_size", 13)
 	ser_q_btn.add_theme_stylebox_override("normal", _pill_style(Color("#6b2b18"), GOLD_BRIGHT))
 	ser_q_btn.add_theme_stylebox_override("hover", _pill_style(Color("#873720"), Color("#fff0a8")))
 	ser_q_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2362,7 +2362,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 	mshop_btn.disabled = locked_all
 	mshop_btn.custom_minimum_size = Vector2(96, 32)
 	mshop_btn.text = "茶市铺面"
-	mshop_btn.add_theme_font_size_override("font_size", 11)
+	mshop_btn.add_theme_font_size_override("font_size", 13)
 	mshop_btn.add_theme_stylebox_override("normal", _pill_style(Color("#4c3219"), GOLD))
 	mshop_btn.add_theme_stylebox_override("hover", _pill_style(Color("#664422"), GOLD_BRIGHT))
 	mshop_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2374,7 +2374,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 	fshop_btn.disabled = locked_all
 	fshop_btn.custom_minimum_size = Vector2(86, 32)
 	fshop_btn.text = "云游宝铺"
-	fshop_btn.add_theme_font_size_override("font_size", 11)
+	fshop_btn.add_theme_font_size_override("font_size", 13)
 	fshop_btn.add_theme_stylebox_override("normal", _pill_style(Color("#5a2d1b"), GOLD_BRIGHT))
 	fshop_btn.add_theme_stylebox_override("hover", _pill_style(Color("#753c25"), Color("#fff0a8")))
 	fshop_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2402,7 +2402,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 		cb.custom_minimum_size = Vector2(154, 32)
 		var tag_s := " ★可赴约" if bond_ready else (" ★合击" if boosted else " · 寻访")
 		cb.text = "%s %d%s" % [cname, aff, tag_s]
-		cb.add_theme_font_size_override("font_size", 11)
+		cb.add_theme_font_size_override("font_size", 13)
 		cb.add_theme_stylebox_override("normal", _pill_style(Color("#f7dfd8") if bond_ready else (Color("#e8efe8") if boosted else Color("#ebe0c9")), CINNABAR if bond_ready else (JADE if boosted else Color("#b89d6b"))))
 		cb.add_theme_stylebox_override("hover", _pill_style(Color("#f6eedb"), GOLD))
 		cb.add_theme_color_override("font_color", INK)
@@ -2418,7 +2418,7 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 	row.add_theme_constant_override("h_separation", 8)
 	row.add_theme_constant_override("v_separation", 4)
 	box.add_child(row)
-	row.add_child(_lbl("今日山门见闻：", 12, JADE))
+	row.add_child(_lbl("今日山门见闻：", 14, JADE))
 	for e: Dictionary in (params.get("encounter_preview", []) as Array):
 		var chip := PanelContainer.new()
 		chip.add_theme_stylebox_override("panel", _pill_style(Color("#ebe0c9"), Color("#b89d6b")))
@@ -2433,12 +2433,12 @@ func _populate_stroll_header(cbox: VBoxContainer, params: Dictionary) -> void:
 			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 			h.add_child(tr)
-		h.add_child(_lbl("%s（%s）" % [str(e.get("who", "")), str(e.get("where", ""))], 11, INK))
+		h.add_child(_lbl("%s（%s）" % [str(e.get("who", "")), str(e.get("where", ""))], 13, INK))
 		row.add_child(chip)
 
 
 func _populate_arts_box(cbox: VBoxContainer, locked_all: bool) -> void:
-	cbox.add_child(_lbl("每次研习消耗 15 精力 · 胜出得 30 钱文并永久强化实战！", 13, MUTED_INK, true))
+	cbox.add_child(_lbl("每次研习消耗 15 精力 · 胜出得 30 钱文并永久强化实战！", 15, MUTED_INK, true))
 	var arts := GridContainer.new()
 	arts.name = "ArtsMinigameRow"
 	arts.columns = 3
@@ -2466,7 +2466,7 @@ func _populate_arts_box(cbox: VBoxContainer, locked_all: bool) -> void:
 		ab.disabled = locked_art
 		ab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		ab.custom_minimum_size.y = 58
-		ab.add_theme_font_size_override("font_size", 12)
+		ab.add_theme_font_size_override("font_size", 14)
 		ab.add_theme_stylebox_override("normal", _card_btn_style(not locked_art))
 		ab.add_theme_stylebox_override("hover", _card_btn_style(true, true))
 		ab.add_theme_stylebox_override("disabled", _card_btn_style(false))
@@ -2481,7 +2481,7 @@ func _populate_arts_box(cbox: VBoxContainer, locked_all: bool) -> void:
 	var inv_v := VBoxContainer.new()
 	inv_v.add_theme_constant_override("separation", 3)
 	inv_strip.add_child(inv_v)
-	inv_v.add_child(_lbl("◆ 技艺所得与行囊（炼剑/书画入剑心 [K] · 金鲤/茶礼可设席或卖茶市）", 11, JADE))
+	inv_v.add_child(_lbl("◆ 技艺所得与行囊（炼剑/书画入剑心 [K] · 金鲤/茶礼可设席或卖茶市）", 13, JADE))
 	var inv_grid := GridContainer.new()
 	inv_grid.columns = 3
 	inv_grid.add_theme_constant_override("h_separation", 8)
@@ -2489,7 +2489,7 @@ func _populate_arts_box(cbox: VBoxContainer, locked_all: bool) -> void:
 	inv_v.add_child(inv_grid)
 	for citem: Dictionary in Chapter1BuildSystem.craft_inventory_summary(flags):
 		var held := bool(citem.get("held", false))
-		inv_grid.add_child(_lbl("%s %s（%s）" % ["★" if held else "·", str(citem["name"]), str(citem["tag"])], 11, JADE if held else MUTED_INK))
+		inv_grid.add_child(_lbl("%s %s（%s）" % ["★" if held else "·", str(citem["name"]), str(citem["tag"])], 13, JADE if held else MUTED_INK))
 
 
 func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
@@ -2503,7 +2503,7 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 	var hdr_j := HBoxContainer.new()
 	hdr_j.add_theme_constant_override("separation", 8)
 	cbox.add_child(hdr_j)
-	var j_tit := _lbl("◆ 蜀山支线录（九条长线机缘 · 含宿敌线与天书心法）", 15, CINNABAR)
+	var j_tit := _lbl("◆ 蜀山支线录（九条长线机缘 · 含宿敌线与天书心法）", 17, CINNABAR)
 	j_tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr_j.add_child(j_tit)
 	var end_btn := Button.new()
@@ -2511,7 +2511,7 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 	end_btn.disabled = locked_all
 	end_btn.text = "★ 下山前夜 · 结局画卷"
 	end_btn.custom_minimum_size = Vector2(158, 28)
-	end_btn.add_theme_font_size_override("font_size", 11)
+	end_btn.add_theme_font_size_override("font_size", 13)
 	end_btn.add_theme_stylebox_override("normal", _pill_style(Color("#6b441b"), GOLD_BRIGHT))
 	end_btn.add_theme_stylebox_override("hover", _pill_style(Color("#8a5824"), Color("#fff0a8")))
 	end_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2529,7 +2529,7 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 	open_disp.disabled = locked_all
 	open_disp.text = "查看江湖传书（%d/6）" % done_d
 	open_disp.custom_minimum_size = Vector2(146, 28)
-	open_disp.add_theme_font_size_override("font_size", 11)
+	open_disp.add_theme_font_size_override("font_size", 13)
 	open_disp.add_theme_stylebox_override("normal", _pill_style(Color("#2b4b63"), GOLD))
 	open_disp.add_theme_stylebox_override("hover", _pill_style(Color("#38607e"), GOLD_BRIGHT))
 	open_disp.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2540,7 +2540,7 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 	var dc_title := "◆ 双城行旅追踪（2D 成都城 · 杭州城）"
 	if not dc_bonuses.is_empty():
 		dc_title += " ｜ 实战加成：" + " / ".join(dc_bonuses)
-	cbox.add_child(_lbl(dc_title, 15, Color("#245261"), true))
+	cbox.add_child(_lbl(dc_title, 17, Color("#245261"), true))
 	var city_box := VBoxContainer.new()
 	city_box.name = "DualCityQuestBox"
 	city_box.add_theme_constant_override("separation", 5)
@@ -2587,14 +2587,14 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 		dinfo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		dinfo.add_theme_constant_override("separation", 1)
 		drow.add_child(dinfo)
-		dinfo.add_child(_lbl(str(dc[1]), 12, JADE if dc_won else INK))
-		dinfo.add_child(_lbl(str(dc[3]), 11, MUTED_INK))
+		dinfo.add_child(_lbl(str(dc[1]), 14, JADE if dc_won else INK))
+		dinfo.add_child(_lbl(str(dc[3]), 13, MUTED_INK))
 		var cbtn := Button.new()
 		cbtn.name = "DualCityChronicleBtn_" + dc_id
 		cbtn.disabled = locked_all
 		cbtn.text = str(dc[5])
 		cbtn.custom_minimum_size = Vector2(72, 32)
-		cbtn.add_theme_font_size_override("font_size", 11)
+		cbtn.add_theme_font_size_override("font_size", 13)
 		cbtn.add_theme_stylebox_override("normal", _pill_style(Color("#7c271c"), GOLD))
 		cbtn.add_theme_stylebox_override("hover", _pill_style(Color("#993426"), GOLD_BRIGHT))
 		cbtn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2605,7 +2605,7 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 		dbtn.disabled = locked_all
 		dbtn.text = str(dc[2])
 		dbtn.custom_minimum_size = Vector2(74, 32)
-		dbtn.add_theme_font_size_override("font_size", 11)
+		dbtn.add_theme_font_size_override("font_size", 13)
 		dbtn.add_theme_stylebox_override("normal", _pill_style(Color("#245261"), GOLD))
 		dbtn.add_theme_stylebox_override("hover", _pill_style(Color("#306b7e"), GOLD_BRIGHT))
 		dbtn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2634,15 +2634,15 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 		info.add_theme_constant_override("separation", 2)
 		row.add_child(info)
 		var stage_tag := "★ 3/3 已圆满" if done else ("%d/3 进行中" % int(qp["done_steps"]) if act else "0/3 未启")
-		info.add_child(_lbl("%s　[%s]　·　奖：%s" % [str(qp["title"]), stage_tag, str(qp["reward_text"])], 13, JADE if done else (CINNABAR if act else INK)))
+		info.add_child(_lbl("%s  [%s]  ·  奖：%s" % [str(qp["title"]), stage_tag, str(qp["reward_text"])], 15, JADE if done else (CINNABAR if act else INK)))
 		if not done:
-			info.add_child(_lbl("下一步：%s — %s" % [str(qp["next_scene_name"]), str(qp["next_clue"])], 11, MUTED_INK, true))
+			info.add_child(_lbl("下一步：%s — %s" % [str(qp["next_scene_name"]), str(qp["next_clue"])], 13, MUTED_INK, true))
 			var go_b := Button.new()
 			go_b.name = "QuestGoBtn_" + qid
 			go_b.disabled = locked_all
 			go_b.text = "前往"
 			go_b.custom_minimum_size = Vector2(68, 34)
-			go_b.add_theme_font_size_override("font_size", 12)
+			go_b.add_theme_font_size_override("font_size", 14)
 			go_b.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD))
 			go_b.add_theme_stylebox_override("hover", _pill_style(JADE.lightened(0.08), GOLD_BRIGHT))
 			go_b.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2652,7 +2652,7 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 			row.add_child(go_b)
 
 	cbox.add_child(HSeparator.new())
-	cbox.add_child(_lbl("◆ 同门情义阶梯（40 / 60 / 80 三阶 · 赴约解锁被动与合击）", 15, JADE))
+	cbox.add_child(_lbl("◆ 同门情义阶梯（40 / 60 / 80 三阶 · 赴约解锁被动与合击）", 17, JADE))
 	var bond_box := VBoxContainer.new()
 	bond_box.name = "CompanionBondBox"
 	bond_box.add_theme_constant_override("separation", 5)
@@ -2677,19 +2677,19 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 		for t: Dictionary in (bp["tiers"] as Array):
 			badges.append("%d%s" % [int(t["threshold"]), "✓" if bool(t["done"]) else ("!" if bool(t["unlocked"]) else "·")])
 		var head_t := "%s（情义 %d · %s）" % [str(bp["name"]), int(bp["affinity"]), " / ".join(badges)]
-		binfo.add_child(_lbl(head_t, 12, JADE if b_done else (CINNABAR if ready else INK)))
+		binfo.add_child(_lbl(head_t, 14, JADE if b_done else (CINNABAR if ready else INK)))
 		if b_done:
-			binfo.add_child(_lbl("★ 三阶情义已全部圆满", 11, JADE))
+			binfo.add_child(_lbl("★ 三阶情义已全部圆满", 13, JADE))
 		else:
 			var sub_t := "下阶 %s（需 %d）：%s · 往%s" % [str(bp["next_title"]), int(bp["next_threshold"]), str(bp["next_reward"]), str(bp["next_scene_name"])]
-			binfo.add_child(_lbl(sub_t, 11, MUTED_INK, true))
+			binfo.add_child(_lbl(sub_t, 13, MUTED_INK, true))
 		if ready:
 			var bg := Button.new()
 			bg.name = "BondGoBtn_" + cid
 			bg.disabled = locked_all
 			bg.text = "赴约"
 			bg.custom_minimum_size = Vector2(68, 32)
-			bg.add_theme_font_size_override("font_size", 12)
+			bg.add_theme_font_size_override("font_size", 14)
 			bg.add_theme_stylebox_override("normal", _pill_style(CINNABAR, GOLD_BRIGHT))
 			bg.add_theme_stylebox_override("hover", _pill_style(CINNABAR.lightened(0.1), GOLD_BRIGHT))
 			bg.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2699,7 +2699,7 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 			brow.add_child(bg)
 
 	cbox.add_child(HSeparator.new())
-	cbox.add_child(_lbl("◆ 师门功课", 15, JADE))
+	cbox.add_child(_lbl("◆ 师门功课", 17, JADE))
 	for raw_g: Variant in goals:
 		if not (raw_g is Dictionary):
 			continue
@@ -2714,13 +2714,13 @@ func _populate_journal_box(cbox: VBoxContainer, params: Dictionary) -> void:
 		], 13, JADE if done else INK, true))
 
 	cbox.add_child(HSeparator.new())
-	cbox.add_child(_lbl("◆ 最近行旅札记", 15, CINNABAR))
+	cbox.add_child(_lbl("◆ 最近行旅札记", 17, CINNABAR))
 	var journal: Array = params.get("journal_lines", []) as Array
 	if journal.is_empty():
-		cbox.add_child(_lbl("落笔处仍是空白。", 13, MUTED_INK))
+		cbox.add_child(_lbl("落笔处仍是空白。", 15, MUTED_INK))
 	else:
 		for line_s: String in journal:
-			cbox.add_child(_lbl("  · " + line_s, 12, INK, true))
+			cbox.add_child(_lbl("  · " + line_s, 14, INK, true))
 
 
 func _populate_dispatch_box(cbox: VBoxContainer, params: Dictionary) -> void:
@@ -2729,7 +2729,7 @@ func _populate_dispatch_box(cbox: VBoxContainer, params: Dictionary) -> void:
 	var locked_all := bool(params.get("input_locked", false))
 	var state_proxy := {"stats": st, "flags": fl, "slot": int(_state.get("slot", _state.get("slot_index", 0)))}
 
-	cbox.add_child(_lbl("◆ 山门江湖传书（6 封山门与茶市委托 · 不耗天数随时接单）", 15, Color("#2b4b63")))
+	cbox.add_child(_lbl("◆ 山门江湖传书（6 封山门与茶市委托 · 不耗天数随时接单）", 17, Color("#2b4b63")))
 	var d_box := VBoxContainer.new()
 	d_box.name = "DispatchLogBox"
 	d_box.add_theme_constant_override("separation", 6)
@@ -2748,15 +2748,15 @@ func _populate_dispatch_box(cbox: VBoxContainer, params: Dictionary) -> void:
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		info.add_theme_constant_override("separation", 2)
 		row.add_child(info)
-		info.add_child(_lbl("%s　[%s]　·　%s" % [str(dp["title"]), "★ 已结案" if done else str(dp["scene_name"]), str(dp["reward_text"])], 13, JADE if done else INK))
-		info.add_child(_lbl(str(dp["summary"]), 11, MUTED_INK, true))
+		info.add_child(_lbl("%s  [%s]  ·  %s" % [str(dp["title"]), "★ 已结案" if done else str(dp["scene_name"]), str(dp["reward_text"])], 15, JADE if done else INK))
+		info.add_child(_lbl(str(dp["summary"]), 13, MUTED_INK, true))
 		if not done:
 			var db := Button.new()
 			db.name = "DispatchGoBtn_" + did
 			db.disabled = locked_all
 			db.text = "接单"
 			db.custom_minimum_size = Vector2(68, 34)
-			db.add_theme_font_size_override("font_size", 12)
+			db.add_theme_font_size_override("font_size", 14)
 			db.add_theme_stylebox_override("normal", _pill_style(Color("#2b4b63"), GOLD))
 			db.add_theme_stylebox_override("hover", _pill_style(Color("#38607e"), GOLD_BRIGHT))
 			db.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -2810,15 +2810,15 @@ func _build_training_easel(phase: String) -> void:
 		txt_v.add_theme_constant_override("separation", 2)
 		row.add_child(txt_v)
 		var scene_title := str({"courtyard": "听雨廊", "back_mountain": "后山练剑坪", "mountain_gate": "蜀山山门", "shanxia_town": "清溪集镇"}.get(str(_state.get("scene", "")), alabel))
-		txt_v.add_child(_lbl("◆ 踏入 · %s" % scene_title, 15, JADE))
-		txt_v.add_child(_lbl(msg, 13, INK, true))
+		txt_v.add_child(_lbl("◆ 踏入 · %s" % scene_title, 17, JADE))
+		txt_v.add_child(_lbl(msg, 15, INK, true))
 
 		var cont := Button.new()
 		cont.name = "ResultContinueButton"
 		cont.text = "继续游历"
 		cont.custom_minimum_size = Vector2(118, 36)
 		cont.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		cont.add_theme_font_size_override("font_size", 14)
+		cont.add_theme_font_size_override("font_size", 16)
 		cont.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD))
 		cont.add_theme_stylebox_override("hover", _pill_style(JADE.lightened(0.1), GOLD_BRIGHT))
 		cont.add_theme_color_override("font_color", Color("#fff9eb"))
@@ -2862,11 +2862,11 @@ func _build_training_easel(phase: String) -> void:
 	v.add_child(anim)
 
 	if not deltas.is_empty():
-		var dlbl := _lbl("  ".join(deltas), 14, CINNABAR, true)
+		var dlbl := _lbl("  ".join(deltas), 16, CINNABAR, true)
 		dlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(dlbl)
 
-	var mlbl := _lbl(msg if phase == "result" else "正在演练身法招式……", 14, INK, true)
+	var mlbl := _lbl(msg if phase == "result" else "正在演练身法招式……", 16, INK, true)
 	mlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(mlbl)
 
@@ -2876,7 +2876,7 @@ func _build_training_easel(phase: String) -> void:
 		cont.text = "收下回报，继续修行"
 		cont.custom_minimum_size = Vector2(210, 36)
 		cont.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		cont.add_theme_font_size_override("font_size", 14)
+		cont.add_theme_font_size_override("font_size", 16)
 		cont.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD))
 		cont.add_theme_stylebox_override("hover", _pill_style(JADE.lightened(0.1), GOLD_BRIGHT))
 		cont.add_theme_color_override("font_color", Color("#fff9eb"))
@@ -3087,11 +3087,11 @@ func _build_event_theater() -> void:
 	bv.add_child(hdr)
 	var sp_pill := PanelContainer.new()
 	sp_pill.add_theme_stylebox_override("panel", _pill_style(CINNABAR if not jiang_speaking else JADE, GOLD))
-	sp_pill.add_child(_lbl(speaker_name if not speaker_name.is_empty() else "江砚秋", 14, Color("#fff8e6")))
+	sp_pill.add_child(_lbl(speaker_name if not speaker_name.is_empty() else "江砚秋", 16, Color("#fff8e6")))
 	hdr.add_child(sp_pill)
-	hdr.add_child(_lbl(str(_event_view.get("title", "山居见闻")), 14, MUTED_INK))
+	hdr.add_child(_lbl(str(_event_view.get("title", "山居见闻")), 16, MUTED_INK))
 
-	var line_lbl := _lbl(txt_ev, 17, INK, true)
+	var line_lbl := _lbl(txt_ev, 19, INK, true)
 	line_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	bv.add_child(line_lbl)
 	var tw := _TypewriterRevealer.new()
@@ -3128,7 +3128,7 @@ func _build_event_theater() -> void:
 			cbtn.disabled = not en
 			cbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			cbtn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			cbtn.add_theme_font_size_override("font_size", 14)
+			cbtn.add_theme_font_size_override("font_size", 16)
 			cbtn.add_theme_stylebox_override("normal", _pill_style(JADE if en else Color("#8a7e6b"), GOLD))
 			cbtn.add_theme_stylebox_override("hover", _pill_style(JADE.lightened(0.1), GOLD_BRIGHT))
 			cbtn.add_theme_color_override("font_color", Color("#fff9eb"))
@@ -3146,7 +3146,7 @@ func _build_event_theater() -> void:
 		cancel_b.name = "DialogCancelButton"
 		cancel_b.text = "暂且告退"
 		cancel_b.custom_minimum_size.x = 102
-		cancel_b.add_theme_font_size_override("font_size", 13)
+		cancel_b.add_theme_font_size_override("font_size", 15)
 		cancel_b.pressed.connect(func() -> void: _invoke_cb("cancel_event"))
 		choice_wrap.add_child(cancel_b)
 	else:
@@ -3155,7 +3155,7 @@ func _build_event_theater() -> void:
 		cont_b.name = "DialogContinueButton"
 		cont_b.text = "继续 ▶" if node_type == "say" else "收起这段交谈"
 		cont_b.custom_minimum_size = Vector2(126, 34)
-		cont_b.add_theme_font_size_override("font_size", 14)
+		cont_b.add_theme_font_size_override("font_size", 16)
 		cont_b.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD))
 		cont_b.add_theme_stylebox_override("hover", _pill_style(JADE.lightened(0.1), GOLD_BRIGHT))
 		cont_b.add_theme_color_override("font_color", Color("#fff9eb"))
@@ -3177,7 +3177,7 @@ func _build_event_theater() -> void:
 		can_b.name = "DialogCancelButton"
 		can_b.text = "结束"
 		can_b.custom_minimum_size = Vector2(74, 34)
-		can_b.add_theme_font_size_override("font_size", 13)
+		can_b.add_theme_font_size_override("font_size", 15)
 		can_b.pressed.connect(func() -> void: _invoke_cb("cancel_event"))
 		btn_row.add_child(can_b)
 
@@ -3399,7 +3399,7 @@ func _build_desk_prop_hotspots() -> void:
 	_desk_toast_lbl = Label.new()
 	_desk_toast_lbl.name = "DeskPropToastLabel"
 	_desk_toast_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_desk_toast_lbl.add_theme_font_size_override("font_size", 13)
+	_desk_toast_lbl.add_theme_font_size_override("font_size", 15)
 	_desk_toast_lbl.add_theme_color_override("font_color", INK)
 	_desk_toast.add_child(_desk_toast_lbl)
 	add_child(_desk_toast)
@@ -3447,7 +3447,7 @@ func _toggle_scenic_mode(enable: bool) -> void:
 			_scenic_exit_btn.offset_right = -24
 			_scenic_exit_btn.offset_top = -56
 			_scenic_exit_btn.offset_bottom = -20
-			_scenic_exit_btn.add_theme_font_size_override("font_size", 13)
+			_scenic_exit_btn.add_theme_font_size_override("font_size", 15)
 			_scenic_exit_btn.add_theme_stylebox_override("normal", _pill_style(Color(0.14, 0.11, 0.09, 0.90), GOLD_BRIGHT))
 			_scenic_exit_btn.add_theme_stylebox_override("hover", _pill_style(Color(0.24, 0.18, 0.13, 0.96), GOLD_BRIGHT))
 			_scenic_exit_btn.add_theme_color_override("font_color", Color("#fff8e4"))

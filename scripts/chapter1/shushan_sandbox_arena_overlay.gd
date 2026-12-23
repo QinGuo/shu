@@ -82,7 +82,7 @@ func _btn(txt: String, node_name: String, cb: Callable, primary := false) -> But
 	b.name = node_name
 	b.text = txt
 	b.custom_minimum_size = Vector2(0, 36)
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", 15)
 	if primary:
 		b.add_theme_stylebox_override("normal", _style_box(CRIMSON, GOLD, 2, 7, 9))
 		b.add_theme_color_override("font_color", Color("#fff6de"))
@@ -98,7 +98,7 @@ func _sel_btn(txt: String, node_name: String, selected: bool, cb: Callable) -> B
 	b.name = node_name
 	b.text = ("★ " + txt) if selected else txt
 	b.custom_minimum_size = Vector2(0, 32)
-	b.add_theme_font_size_override("font_size", 12)
+	b.add_theme_font_size_override("font_size", 14)
 	b.add_theme_stylebox_override("normal", _style_box(JADE if selected else PAPER_CARD, GOLD if selected else Color("#b6a481"), 2 if selected else 1, 6, 8))
 	b.add_theme_color_override("font_color", Color("#fff6de") if selected else INK)
 	b.pressed.connect(cb)
@@ -137,7 +137,7 @@ func _rebuild() -> void:
 	var h_lbl := _lbl("自由演武沙盘 · 自选布阵开战", 24, INK, true)
 	h_lbl.name = "SandboxArenaTitle"
 	title_v.add_child(h_lbl)
-	title_v.add_child(_lbl("任择名景战场、同门搭档、敌手阵型与挑战词条，随时入阵试锋。", 12, JADE, true))
+	title_v.add_child(_lbl("任择名景战场、同门搭档、敌手阵型与挑战词条，随时入阵试锋。", 14, JADE, true))
 	hdr.add_child(title_v)
 	hdr.add_child(_btn("合上 [Esc]", "CloseSandboxArenaButton", func() -> void: closed.emit(), false))
 
@@ -158,7 +158,7 @@ func _rebuild() -> void:
 	var st_v := VBoxContainer.new()
 	st_v.add_theme_constant_override("separation", 6)
 	st_card.add_child(st_v)
-	st_v.add_child(_lbl("一、名景战场（%d 处地形玄机任选）" % Director.available_stages().size(), 15, INK))
+	st_v.add_child(_lbl("一、名景战场（%d 处地形玄机任选）" % Director.available_stages().size(), 17, INK))
 	var st_flow := HFlowContainer.new()
 	st_flow.add_theme_constant_override("h_separation", 6)
 	st_flow.add_theme_constant_override("v_separation", 5)
@@ -189,7 +189,7 @@ func _rebuild() -> void:
 	var cp_v := VBoxContainer.new()
 	cp_v.add_theme_constant_override("separation", 6)
 	cp_card.add_child(cp_v)
-	cp_v.add_child(_lbl("二、同行同门（合击协战）", 15, INK))
+	cp_v.add_child(_lbl("二、同行同门（合击协战）", 17, INK))
 	var cp_flow := HFlowContainer.new()
 	cp_flow.add_theme_constant_override("h_separation", 6)
 	cp_flow.add_theme_constant_override("v_separation", 5)
@@ -209,7 +209,7 @@ func _rebuild() -> void:
 	var sq_v := VBoxContainer.new()
 	sq_v.add_theme_constant_override("separation", 6)
 	sq_card.add_child(sq_v)
-	sq_v.add_child(_lbl("三、对阵敌众（%d 套守阵首领）" % Director.available_squads().size(), 15, CRIMSON))
+	sq_v.add_child(_lbl("三、对阵敌众（%d 套守阵首领）" % Director.available_squads().size(), 17, CRIMSON))
 	var sq_flow := HFlowContainer.new()
 	sq_flow.add_theme_constant_override("h_separation", 6)
 	sq_flow.add_theme_constant_override("v_separation", 5)
@@ -235,7 +235,7 @@ func _rebuild() -> void:
 	var md_v := VBoxContainer.new()
 	md_v.add_theme_constant_override("separation", 6)
 	md_card.add_child(md_v)
-	md_v.add_child(_lbl("四、试剑词条（规则变数）", 15, INK))
+	md_v.add_child(_lbl("四、试剑词条（规则变数）", 17, INK))
 	var md_flow := HFlowContainer.new()
 	md_flow.add_theme_constant_override("h_separation", 6)
 	md_flow.add_theme_constant_override("v_separation", 5)

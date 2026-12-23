@@ -76,7 +76,7 @@ func _btn(txt: String, nm: String, cb: Callable, primary := false, dis := false)
 	b.text = txt
 	b.disabled = dis
 	b.focus_mode = Control.FOCUS_ALL
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 16)
 	var bg := JADE if primary else PAPER_CARD
 	var br := GOLD if primary else Color("#9e8a66")
 	b.add_theme_stylebox_override("normal", _style_box(bg, br, 1, 5, 8))
@@ -132,7 +132,7 @@ func _rebuild() -> void:
 	comp_bar.name = "TowerCompanionBar"
 	comp_bar.add_theme_constant_override("separation", 8)
 	root.add_child(comp_bar)
-	var cl := _lbl("战前点将：", 13, INK)
+	var cl := _lbl("战前点将：", 15, INK)
 	cl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	comp_bar.add_child(cl)
 	var active_comp := str(_profile.get("companion_id", "tinglan"))
@@ -144,7 +144,7 @@ func _rebuild() -> void:
 		var cb_lbl := ("★ " + cname) if is_sel else (cname if unlocked_c else cname + "（未结识）")
 		var cb := _btn(cb_lbl, "TowerCompBtn_" + cid, func() -> void: companion_selected.emit(cid), is_sel, not unlocked_c)
 		cb.custom_minimum_size.y = 32
-		cb.add_theme_font_size_override("font_size", 13)
+		cb.add_theme_font_size_override("font_size", 15)
 		comp_bar.add_child(cb)
 
 	# Challenge Oaths Bar (toggleable before clearing floor 1)
@@ -155,7 +155,7 @@ func _rebuild() -> void:
 	oath_bar.name = "TowerOathBar"
 	oath_bar.add_theme_constant_override("separation", 6)
 	root.add_child(oath_bar)
-	var olbl := _lbl("试剑之约：", 13, CRIMSON)
+	var olbl := _lbl("试剑之约：", 15, CRIMSON)
 	olbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	oath_bar.add_child(olbl)
 	for odef: Dictionary in Director.OATHS:
@@ -163,12 +163,12 @@ func _rebuild() -> void:
 		var oon := oid in oaths_active
 		var ob := _btn(("★ " if oon else "") + str(odef["name"]), "TowerOathBtn_" + oid, func() -> void: oath_toggled.emit(oid), oon, oaths_locked)
 		ob.custom_minimum_size.y = 30
-		ob.add_theme_font_size_override("font_size", 12)
+		ob.add_theme_font_size_override("font_size", 14)
 		ob.tooltip_text = str(odef.get("desc", "")) + ("（战中不可改约）" if oaths_locked else "（登塔前可点选立约或解约）")
 		oath_bar.add_child(ob)
 	var mul := Director.silver_bonus_multiplier(_run)
 	if mul > 1.01:
-		var mlbl := _lbl("赏钱×%.2f" % mul, 13, JADE)
+		var mlbl := _lbl("赏钱×%.2f" % mul, 15, JADE)
 		mlbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		oath_bar.add_child(mlbl)
 
@@ -195,11 +195,11 @@ func _rebuild() -> void:
 		var vb := VBoxContainer.new()
 		vb.add_theme_constant_override("separation", 4)
 		fp.add_child(vb)
-		vb.add_child(_lbl(str(fdef["title"]), 15, INK, true))
-		vb.add_child(_lbl(str(fdef["place"]), 12, MUTED, true))
-		vb.add_child(_lbl("守关：" + str(fdef["enemies_desc"]), 12, CRIMSON, true))
+		vb.add_child(_lbl(str(fdef["title"]), 17, INK, true))
+		vb.add_child(_lbl(str(fdef["place"]), 14, MUTED, true))
+		vb.add_child(_lbl("守关：" + str(fdef["enemies_desc"]), 14, CRIMSON, true))
 		var st_txt := "★ 已破此层" if is_done else ("▶ 当前层" if is_cur else "待挑战")
-		vb.add_child(_lbl("%s · 赏 %d 钱" % [st_txt, int(fdef["silver"])], 12, JADE if is_done or is_cur else MUTED))
+		vb.add_child(_lbl("%s · 赏 %d 钱" % [st_txt, int(fdef["silver"])], 14, JADE if is_done or is_cur else MUTED))
 		floors_row.add_child(fp)
 
 	# Status + HP + active boons bar
@@ -220,7 +220,7 @@ func _rebuild() -> void:
 	sv.add_child(_lbl("当前承继气血：江砚秋 %d%% · %s %d%%    ｜    本局机缘（%d）：%s" % [
 		hero_pct, str(_profile.get("companion_unit_name", "沈听岚")), ally_pct, boons.size(), boon_summary
 	], 13, INK, true))
-	sv.add_child(_lbl(str(_run.get("last_note", "")), 13, JADE, true))
+	sv.add_child(_lbl(str(_run.get("last_note", "")), 15, JADE, true))
 	root.add_child(status_panel)
 
 	# Action area
@@ -233,7 +233,7 @@ func _rebuild() -> void:
 	act_scroll.add_child(act_box)
 
 	if pending_boon:
-		act_box.add_child(_lbl("江湖机缘 · 择一增益（本局可叠加生效）", 17, CRIMSON))
+		act_box.add_child(_lbl("江湖机缘 · 择一增益（本局可叠加生效）", 19, CRIMSON))
 		var brow := HBoxContainer.new()
 		brow.name = "TowerBoonChoicesRow"
 		brow.add_theme_constant_override("separation", 10)
@@ -249,8 +249,8 @@ func _rebuild() -> void:
 			var bvb := VBoxContainer.new()
 			bvb.add_theme_constant_override("separation", 6)
 			bp.add_child(bvb)
-			bvb.add_child(_lbl("◆ " + str(bdef["name"]), 16, INK))
-			bvb.add_child(_lbl(str(bdef["desc"]), 13, MUTED, true))
+			bvb.add_child(_lbl("◆ " + str(bdef["name"]), 18, INK))
+			bvb.add_child(_lbl(str(bdef["desc"]), 15, MUTED, true))
 			bvb.add_child(_btn("选定此机缘", "TowerBoonBtn_" + bid, func() -> void: boon_picked.emit(bid), true))
 			brow.add_child(bp)
 	elif completed:
@@ -261,9 +261,9 @@ func _rebuild() -> void:
 		svb.add_theme_constant_override("separation", 8)
 		scard.add_child(svb)
 		svb.add_child(_lbl("★ 登顶青城论剑塔！", 20, CRIMSON))
-		svb.add_child(_lbl("五层名宿与苍玄古剑灵尽数退避，你的江湖剑名已刻入《风物志》与二周目传录！", 14, INK, true))
+		svb.add_child(_lbl("五层名宿与苍玄古剑灵尽数退避，你的江湖剑名已刻入《风物志》与二周目传录！", 16, INK, true))
 		if not (_run.get("oaths", []) as Array).is_empty():
-			svb.add_child(_lbl("★ 立约登顶 · 获「青城破境剑」名号！", 14, JADE, true))
+			svb.add_child(_lbl("★ 立约登顶 · 获「青城破境剑」名号！", 16, JADE, true))
 		svb.add_child(_btn("开启新一轮登塔挑战", "TowerNewClimbButton", func() -> void: reset_run_requested.emit(), true))
 		act_box.add_child(scard)
 	elif defeated:
@@ -273,8 +273,8 @@ func _rebuild() -> void:
 		var dvb := VBoxContainer.new()
 		dvb.add_theme_constant_override("separation", 8)
 		dcard.add_child(dvb)
-		dvb.add_child(_lbl("止步第 %d 层 · 一时得失无妨，重整再上" % cur_floor, 18, CRIMSON))
-		dvb.add_child(_lbl("可在「剑心行囊 [K]」调整经脉与名剑、点将替换同门后重新登塔。", 14, INK, true))
+		dvb.add_child(_lbl("止步第 %d 层 · 一时得失无妨，重整再上" % cur_floor, 20, CRIMSON))
+		dvb.add_child(_lbl("可在「剑心行囊 [K]」调整经脉与名剑、点将替换同门后重新登塔。", 16, INK, true))
 		dvb.add_child(_btn("重新登塔", "TowerRetryButton", func() -> void: reset_run_requested.emit(), true))
 		act_box.add_child(dcard)
 	else:
@@ -284,15 +284,15 @@ func _rebuild() -> void:
 		var lvb := VBoxContainer.new()
 		lvb.add_theme_constant_override("separation", 8)
 		lcard.add_child(lvb)
-		lvb.add_child(_lbl("下一战：%s · %s" % [str(fcur["title"]), str(fcur["place"])], 18, JADE))
+		lvb.add_child(_lbl("下一战：%s · %s" % [str(fcur["title"]), str(fcur["place"])], 20, JADE))
 		var fq := str(fcur.get("quote", ""))
 		if not fq.is_empty():
 			var qcard := PanelContainer.new()
 			qcard.name = "TowerRivalQuoteCard"
 			qcard.add_theme_stylebox_override("panel", _style_box(Color("#f7efd9"), GOLD, 1, 6, 8))
-			qcard.add_child(_lbl("◆ 守关战书 · " + fq, 13, CRIMSON, true))
+			qcard.add_child(_lbl("◆ 守关战书 · " + fq, 15, CRIMSON, true))
 			lvb.add_child(qcard)
-		lvb.add_child(_lbl("对手阵势：%s    ｜    胜出赏格：%d 钱文 + 江湖机缘三选一" % [str(fcur["enemies_desc"]), int(fcur["silver"])], 14, INK, true))
+		lvb.add_child(_lbl("对手阵势：%s    ｜    胜出赏格：%d 钱文 + 江湖机缘三选一" % [str(fcur["enemies_desc"]), int(fcur["silver"])], 16, INK, true))
 		var lbtn := _btn("迎战第 %d 层 · %s" % [cur_floor, str(fcur["title"])], "TowerLaunchFloorButton", func() -> void: launch_floor_requested.emit(cur_floor), true)
 		lbtn.custom_minimum_size.y = 44
 		lvb.add_child(lbtn)
@@ -306,7 +306,7 @@ func _rebuild() -> void:
 	var avb := VBoxContainer.new()
 	avb.add_theme_constant_override("separation", 6)
 	apex_card.add_child(avb)
-	avb.add_child(_lbl("★ 论剑极境 · 六至七层绝顶试锋（天衡封剑 × 雁门北关）" if apex_unlocked else "◇ 论剑极境 · 第 6–7 层（破开第 5 层苍玄剑极后解锁，自由试武已开）", 15, CRIMSON if apex_unlocked else MUTED, true))
+	avb.add_child(_lbl("★ 论剑极境 · 六至七层绝顶试锋（天衡封剑 × 雁门北关）" if apex_unlocked else "◇ 论剑极境 · 第 6–7 层（破开第 5 层苍玄剑极后解锁，自由试武已开）", 17, CRIMSON if apex_unlocked else MUTED, true))
 	var apex_row := HBoxContainer.new()
 	apex_row.add_theme_constant_override("separation", 10)
 	avb.add_child(apex_row)
@@ -319,8 +319,8 @@ func _rebuild() -> void:
 		var ab_vb := VBoxContainer.new()
 		ab_vb.add_theme_constant_override("separation", 3)
 		ab_panel.add_child(ab_vb)
-		ab_vb.add_child(_lbl("%s%s · %s" % [("★ 已破 · " if a_done else ""), str(afdef["title"]), str(afdef["place"])], 14, JADE if a_done else INK, true))
-		ab_vb.add_child(_lbl("对阵：%s · 赏格 %d 钱" % [str(afdef["enemies_desc"]), int(afdef["silver"])], 12, MUTED, true))
+		ab_vb.add_child(_lbl("%s%s · %s" % [("★ 已破 · " if a_done else ""), str(afdef["title"]), str(afdef["place"])], 16, JADE if a_done else INK, true))
+		ab_vb.add_child(_lbl("对阵：%s · 赏格 %d 钱" % [str(afdef["enemies_desc"]), int(afdef["silver"])], 14, MUTED, true))
 		var ab_btn := _btn("再战第 %d 层" % afn if a_done else "迎战第 %d 层" % afn, "TowerLaunchApex%dBtn" % afn, func() -> void: launch_floor_requested.emit(afn), apex_unlocked and not a_done, not apex_unlocked)
 		ab_btn.custom_minimum_size.y = 32
 		ab_vb.add_child(ab_btn)
@@ -335,9 +335,9 @@ func _rebuild() -> void:
 	var hvb := VBoxContainer.new()
 	hvb.add_theme_constant_override("separation", 4)
 	hcard.add_child(hvb)
-	hvb.add_child(_lbl("◆ 青城论剑榜（历次登塔高分名录）", 14, INK))
+	hvb.add_child(_lbl("◆ 青城论剑榜（历次登塔高分名录）", 16, INK))
 	if hall_records.is_empty():
-		hvb.add_child(_lbl("暂未留名。破开任意一层即可载入本榜；立约登顶 5 层可冲刺宗师高分！", 12, MUTED, true))
+		hvb.add_child(_lbl("暂未留名。破开任意一层即可载入本榜；立约登顶 5 层可冲刺宗师高分！", 14, MUTED, true))
 	else:
 		for ri: int in range(hall_records.size()):
 			var rec: Dictionary = hall_records[ri]

@@ -521,7 +521,7 @@ func _build() -> void:
 	ord_hdr_pill.add_theme_stylebox_override("panel", _mist_style(XUAN_MIST, BRD_CELADON, 10, 1, 5.0, 5.0, 6.0, 6.0))
 	var ord_lbl := ord_hdr_pill.get_child(0) as Label
 	if ord_lbl != null:
-		ord_lbl.add_theme_font_size_override("font_size", 10)
+		ord_lbl.add_theme_font_size_override("font_size", 12)
 		ord_lbl.add_theme_constant_override("line_spacing", -3)
 		ord_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ord_lbl.add_theme_color_override("font_color", Color("#1c4538"))
@@ -561,7 +561,7 @@ func _build() -> void:
 	_auto_btn.text = "▶ 自动 [B]"
 	_auto_btn.custom_minimum_size = Vector2(84, 28)
 	_auto_btn.tooltip_text = "开启/暂停回合战棋自动托管，保留完整战棋界面与技能特效（快捷键 B）"
-	_auto_btn.add_theme_font_size_override("font_size", 12)
+	_auto_btn.add_theme_font_size_override("font_size", 14)
 	_apply_pill_btn_skin(_auto_btn, false)
 	_auto_btn.pressed.connect(func() -> void:
 		if controller != null and controller.has_method("toggle_auto_pilot"):
@@ -574,7 +574,7 @@ func _build() -> void:
 	_speed_btn.text = "0.5x 慢 [X]"
 	_speed_btn.custom_minimum_size = Vector2(92, 28)
 	_speed_btn.tooltip_text = "切换演武演出倍速（0.5x 慢速 / 1x 常速 / 2x 疾速 / 3x 极速 · 快捷键 X）"
-	_speed_btn.add_theme_font_size_override("font_size", 12)
+	_speed_btn.add_theme_font_size_override("font_size", 14)
 	_apply_pill_btn_skin(_speed_btn, false)
 	_speed_btn.pressed.connect(func() -> void:
 		if controller != null:
@@ -587,7 +587,7 @@ func _build() -> void:
 	_tools_toggle_btn.text = "◆ 战局"
 	_tools_toggle_btn.custom_minimum_size = Vector2(68, 28)
 	_tools_toggle_btn.tooltip_text = "展开危域 [T] · 战诀 [H] · 重开 [R] 战局工具"
-	_tools_toggle_btn.add_theme_font_size_override("font_size", 12)
+	_tools_toggle_btn.add_theme_font_size_override("font_size", 14)
 	_apply_pill_btn_skin(_tools_toggle_btn, false)
 	_tools_toggle_btn.pressed.connect(func() -> void:
 		if is_instance_valid(_tools_popover):
@@ -616,7 +616,7 @@ func _build() -> void:
 	_threat_btn.text = "危域 [T]"
 	_threat_btn.custom_minimum_size = Vector2(136, 30)
 	_threat_btn.tooltip_text = "高亮全体敌方下回合可攻击范围（快捷键 T）"
-	_threat_btn.add_theme_font_size_override("font_size", 12)
+	_threat_btn.add_theme_font_size_override("font_size", 14)
 	_apply_pill_btn_skin(_threat_btn, false)
 	_threat_btn.pressed.connect(func() -> void:
 		if is_instance_valid(_tools_popover):
@@ -631,7 +631,7 @@ func _build() -> void:
 	_help_btn.text = "战诀 [H]"
 	_help_btn.custom_minimum_size = Vector2(136, 30)
 	_help_btn.tooltip_text = "展开或收起战棋操作与招式要诀（快捷键 H）"
-	_help_btn.add_theme_font_size_override("font_size", 12)
+	_help_btn.add_theme_font_size_override("font_size", 14)
 	_apply_pill_btn_skin(_help_btn, false)
 	_help_btn.pressed.connect(func() -> void:
 		if is_instance_valid(_tools_popover):
@@ -645,7 +645,7 @@ func _build() -> void:
 	_restart_btn.text = "重开 [R]"
 	_restart_btn.custom_minimum_size = Vector2(136, 30)
 	_restart_btn.tooltip_text = "立即从首回合重新开打本场战局（快捷键 R）"
-	_restart_btn.add_theme_font_size_override("font_size", 12)
+	_restart_btn.add_theme_font_size_override("font_size", 14)
 	_apply_pill_btn_skin(_restart_btn, true, INK_VERMILION, INK_VERMILION)
 	_restart_btn.pressed.connect(func() -> void:
 		if is_instance_valid(_tools_popover):
@@ -691,7 +691,7 @@ func _build() -> void:
 		cam_btn.text = str(cam_spec[0])
 		cam_btn.focus_mode = Control.FOCUS_NONE
 		cam_btn.custom_minimum_size = Vector2(54, 28)
-		cam_btn.add_theme_font_size_override("font_size", 12)
+		cam_btn.add_theme_font_size_override("font_size", 14)
 		_apply_pill_btn_skin(cam_btn, false)
 		var cam_method := str(cam_spec[2])
 		var cam_arg: Variant = cam_spec[3]
@@ -910,7 +910,7 @@ func _build() -> void:
 			controller.call("undo_hero_move")
 	)
 	_undo_btn.custom_minimum_size = Vector2(68, 28)
-	_undo_btn.add_theme_font_size_override("font_size", 11)
+	_undo_btn.add_theme_font_size_override("font_size", 13)
 	_apply_pill_btn_skin(_undo_btn, false)
 	_util_row.add_child(_undo_btn)
 	_undo_turn_btn = _diamond_button("重拍", "HudUndoTurnButton", func() -> void:
@@ -918,7 +918,7 @@ func _build() -> void:
 			controller.call("undo_turn_snapshot")
 	)
 	_undo_turn_btn.custom_minimum_size = Vector2(56, 28)
-	_undo_turn_btn.add_theme_font_size_override("font_size", 11)
+	_undo_turn_btn.add_theme_font_size_override("font_size", 13)
 	_undo_turn_btn.tooltip_text = "回退至本回合起手状态重新走位出招（快捷键 Backspace / Shift+Z）"
 	_apply_pill_btn_skin(_undo_turn_btn, false)
 	_util_row.add_child(_undo_turn_btn)
@@ -927,7 +927,7 @@ func _build() -> void:
 			controller.call("_flip_active_hero_facing")
 	)
 	_facing_btn.custom_minimum_size = Vector2(68, 28)
-	_facing_btn.add_theme_font_size_override("font_size", 11)
+	_facing_btn.add_theme_font_size_override("font_size", 13)
 	_apply_pill_btn_skin(_facing_btn, false)
 	_util_row.add_child(_facing_btn)
 	_weapon_swap_btn = _diamond_button("换兵[E]", "HudWeaponSwapButton", func() -> void:
@@ -935,7 +935,7 @@ func _build() -> void:
 			controller.call("toggle_active_heroine_weapon")
 	)
 	_weapon_swap_btn.custom_minimum_size = Vector2(76, 28)
-	_weapon_swap_btn.add_theme_font_size_override("font_size", 11)
+	_weapon_swap_btn.add_theme_font_size_override("font_size", 13)
 	_weapon_swap_btn.tooltip_text = "切换当前女侠主战兵刃套路（快捷键 E）"
 	_weapon_swap_btn.visible = false
 	_apply_pill_btn_skin(_weapon_swap_btn, true)
@@ -945,7 +945,7 @@ func _build() -> void:
 		_elixir_menu.visible = not _elixir_menu.visible
 	)
 	_elixir_btn.custom_minimum_size = Vector2(200, 34)
-	_elixir_btn.add_theme_font_size_override("font_size", 12)
+	_elixir_btn.add_theme_font_size_override("font_size", 14)
 	_apply_scroll_btn_skin(_elixir_btn, false)
 	_action_box.add_child(_elixir_btn)
 	_meditate_btn = _diamond_button("调息 [Space]", "HudMeditateButton", func() -> void:
@@ -1010,7 +1010,7 @@ func _build() -> void:
 	g_close.text = "收起 [H]"
 	g_close.focus_mode = Control.FOCUS_NONE
 	g_close.custom_minimum_size = Vector2(76, 26)
-	g_close.add_theme_font_size_override("font_size", 12)
+	g_close.add_theme_font_size_override("font_size", 14)
 	_apply_pill_btn_skin(g_close, false)
 	g_close.pressed.connect(toggle_tactical_guide)
 	g_hdr.add_child(g_close)
@@ -1080,7 +1080,7 @@ func _build() -> void:
 	_coach_dismiss_btn.text = "不再提示"
 	_coach_dismiss_btn.focus_mode = Control.FOCUS_NONE
 	_coach_dismiss_btn.custom_minimum_size = Vector2(68, 24)
-	_coach_dismiss_btn.add_theme_font_size_override("font_size", 11)
+	_coach_dismiss_btn.add_theme_font_size_override("font_size", 13)
 	_apply_pill_btn_skin(_coach_dismiss_btn, false, INK_OCHRE, INK_VERMILION)
 	_coach_dismiss_btn.pressed.connect(func() -> void:
 		if controller != null and is_instance_valid(controller) and controller.has_method("dismiss_first_battle_coach"):
@@ -1468,7 +1468,7 @@ func _build() -> void:
 	dismiss_b.text = "观战复盘"
 	dismiss_b.focus_mode = Control.FOCUS_NONE
 	dismiss_b.custom_minimum_size = Vector2(114, 38)
-	dismiss_b.add_theme_font_size_override("font_size", 14)
+	dismiss_b.add_theme_font_size_override("font_size", 16)
 	_apply_scroll_btn_skin(dismiss_b, false)
 	dismiss_b.pressed.connect(hide_battle_settlement)
 	s_btn_row.add_child(dismiss_b)
@@ -1478,7 +1478,7 @@ func _build() -> void:
 	leave_b.text = "收剑结算"
 	leave_b.focus_mode = Control.FOCUS_NONE
 	leave_b.custom_minimum_size = Vector2(128, 38)
-	leave_b.add_theme_font_size_override("font_size", 15)
+	leave_b.add_theme_font_size_override("font_size", 17)
 	_apply_scroll_btn_skin(leave_b, true)
 	leave_b.pressed.connect(func() -> void:
 		hide_battle_settlement()
@@ -1492,7 +1492,7 @@ func _build() -> void:
 	rematch_b.text = "再战此局"
 	rematch_b.focus_mode = Control.FOCUS_NONE
 	rematch_b.custom_minimum_size = Vector2(110, 38)
-	rematch_b.add_theme_font_size_override("font_size", 14)
+	rematch_b.add_theme_font_size_override("font_size", 16)
 	_apply_pill_btn_skin(rematch_b, false)
 	rematch_b.pressed.connect(func() -> void:
 		hide_battle_settlement()
@@ -1506,7 +1506,7 @@ func _build() -> void:
 	build_rematch_b.text = "配装再战"
 	build_rematch_b.focus_mode = Control.FOCUS_NONE
 	build_rematch_b.custom_minimum_size = Vector2(110, 38)
-	build_rematch_b.add_theme_font_size_override("font_size", 14)
+	build_rematch_b.add_theme_font_size_override("font_size", 16)
 	_apply_pill_btn_skin(build_rematch_b, false)
 	build_rematch_b.pressed.connect(func() -> void:
 		hide_battle_settlement()
@@ -1581,7 +1581,7 @@ func _apply_responsive_hud() -> void:
 			_portrait_wrap.custom_minimum_size = Vector2(54, 54)
 		_hp_bar.custom_minimum_size = Vector2(72, 12)
 		_qi_bar.custom_minimum_size = Vector2(72, 12)
-		_name_lbl.add_theme_font_size_override("font_size", 14)
+		_name_lbl.add_theme_font_size_override("font_size", 16)
 		_action_box.offset_left = -(minf(142.0, vp_w * 0.37) if vp_w > 0.0 else 142.0)
 		_action_box.offset_right = -8
 		_action_box.offset_bottom = -132
@@ -1602,7 +1602,7 @@ func _apply_responsive_hud() -> void:
 			_portrait_wrap.custom_minimum_size = Vector2(64, 64)
 		_hp_bar.custom_minimum_size = Vector2(78, 12)
 		_qi_bar.custom_minimum_size = Vector2(78, 12)
-		_name_lbl.add_theme_font_size_override("font_size", 14)
+		_name_lbl.add_theme_font_size_override("font_size", 16)
 		_dock_panel.offset_top = -116
 		_dock_panel.offset_bottom = -8
 		_forecast_lbl.custom_minimum_size.x = minf(340.0, maxf(220.0, vp_w - 480.0))
@@ -1638,7 +1638,7 @@ func _apply_responsive_hud() -> void:
 			_portrait_wrap.custom_minimum_size = Vector2(74, 74)
 		_hp_bar.custom_minimum_size = Vector2(102, 12)
 		_qi_bar.custom_minimum_size = Vector2(102, 12)
-		_name_lbl.add_theme_font_size_override("font_size", 15)
+		_name_lbl.add_theme_font_size_override("font_size", 17)
 		_dock_panel.offset_top = -142
 		_dock_panel.offset_bottom = -10
 		_forecast_lbl.custom_minimum_size.x = 460
@@ -1679,13 +1679,13 @@ func _apply_responsive_hud() -> void:
 		if is_instance_valid(_dramatic_seal_box):
 			_dramatic_seal_box.custom_minimum_size = Vector2(34, 34) if portrait else (Vector2(38, 38) if narrow else Vector2(46, 46))
 		if is_instance_valid(_dramatic_seal_lbl):
-			_dramatic_seal_lbl.add_theme_font_size_override("font_size", 13 if portrait else (14 if narrow else 17))
+			_dramatic_seal_lbl.add_theme_font_size_override("font_size", 15 if portrait else (16 if narrow else 19))
 		if is_instance_valid(_dramatic_eyebrow_lbl):
-			_dramatic_eyebrow_lbl.add_theme_font_size_override("font_size", 10 if portrait else (10 if narrow else 12))
+			_dramatic_eyebrow_lbl.add_theme_font_size_override("font_size", 12 if portrait else (12 if narrow else 14))
 		if is_instance_valid(_dramatic_title_lbl):
-			_dramatic_title_lbl.add_theme_font_size_override("font_size", 17 if portrait else (19 if narrow else 25))
+			_dramatic_title_lbl.add_theme_font_size_override("font_size", 19 if portrait else (19 if narrow else 25))
 		if is_instance_valid(_dramatic_sub_lbl):
-			_dramatic_sub_lbl.add_theme_font_size_override("font_size", 10 if portrait else (11 if narrow else 13))
+			_dramatic_sub_lbl.add_theme_font_size_override("font_size", 12 if portrait else (13 if narrow else 15))
 		if is_instance_valid(_dramatic_brush_rule):
 			_dramatic_brush_rule.custom_minimum_size = Vector2(110, 2) if portrait else (Vector2(160, 2) if narrow else Vector2(240, 2))
 	if is_instance_valid(_cutin_panel):
@@ -2062,7 +2062,7 @@ func _diamond_button(txt: String, node_name: String, cb: Callable) -> Button:
 	b.text = "◆ " + txt
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(132, 36)
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 16)
 	_apply_pill_btn_skin(b, false)
 	b.pressed.connect(cb)
 	return b
@@ -2687,13 +2687,13 @@ func refresh() -> void:
 				var hrow := HBoxContainer.new()
 				hrow.name = "EnemyIntentRow_%d" % int(itd_e.get("index", idx_int))
 				hrow.add_theme_constant_override("separation", 5)
-				var e_av := TextureRect.new()
-				e_av.name = "IntentUnitAvatar"
-				e_av.custom_minimum_size = Vector2(24, 24)
-				e_av.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-				e_av.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 				var av_tex := _texture_for(e_id_i, e_mood, e_nm_i)
 				if av_tex != null:
+					var e_av := TextureRect.new()
+					e_av.name = "IntentUnitAvatar"
+					e_av.custom_minimum_size = Vector2(24, 24)
+					e_av.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+					e_av.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 					e_av.texture = av_tex
 					hrow.add_child(e_av)
 				if itd_e.has("mask_phase") and int(itd_e.get("mask_phase", -1)) >= 0:
@@ -2914,7 +2914,7 @@ func refresh() -> void:
 		p_style_btn.text = "切派[T]：" + style_short
 		p_style_btn.disabled = not player_turn
 		p_style_btn.custom_minimum_size = Vector2(106, 26)
-		p_style_btn.add_theme_font_size_override("font_size", 11)
+		p_style_btn.add_theme_font_size_override("font_size", 13)
 		_apply_pill_btn_skin(p_style_btn, true)
 		p_style_btn.pressed.connect(func() -> void:
 			if controller != null and controller.has_method("cycle_hero_sword_style"):
@@ -2928,7 +2928,7 @@ func refresh() -> void:
 		p_art_btn.text = "换招[V]：" + page_lbl
 		p_art_btn.disabled = not player_turn
 		p_art_btn.custom_minimum_size = Vector2(138, 26)
-		p_art_btn.add_theme_font_size_override("font_size", 11)
+		p_art_btn.add_theme_font_size_override("font_size", 13)
 		_apply_pill_btn_skin(p_art_btn, false)
 		p_art_btn.pressed.connect(func() -> void:
 			if controller != null and controller.has_method("cycle_hero_martial_page"):
@@ -2942,7 +2942,7 @@ func refresh() -> void:
 		p_qi_btn.text = "满气清冷[G]"
 		p_qi_btn.disabled = not player_turn
 		p_qi_btn.custom_minimum_size = Vector2(98, 26)
-		p_qi_btn.add_theme_font_size_override("font_size", 11)
+		p_qi_btn.add_theme_font_size_override("font_size", 13)
 		_apply_pill_btn_skin(p_qi_btn, false)
 		p_qi_btn.pressed.connect(func() -> void:
 			if controller != null and controller.has_method("refill_practice_qi"):
@@ -2957,7 +2957,7 @@ func refresh() -> void:
 		p_tier_btn.text = "换靶[N]：" + tier_lbl
 		p_tier_btn.disabled = not player_turn
 		p_tier_btn.custom_minimum_size = Vector2(138, 26)
-		p_tier_btn.add_theme_font_size_override("font_size", 11)
+		p_tier_btn.add_theme_font_size_override("font_size", 13)
 		_apply_pill_btn_skin(p_tier_btn, false)
 		p_tier_btn.pressed.connect(func() -> void:
 			if controller != null and controller.has_method("cycle_practice_tier"):
@@ -2972,7 +2972,7 @@ func refresh() -> void:
 		p_duet_btn.tooltip_text = "搭档自动站到砚秋身旁、真气充满，立即对射程内敌人施放双人合击"
 		p_duet_btn.disabled = not player_turn
 		p_duet_btn.custom_minimum_size = Vector2(104, 26)
-		p_duet_btn.add_theme_font_size_override("font_size", 11)
+		p_duet_btn.add_theme_font_size_override("font_size", 13)
 		_apply_pill_btn_skin(p_duet_btn, true)
 		p_duet_btn.pressed.connect(func() -> void:
 			if controller != null and controller.has_method("demo_duet_combo"):
@@ -2998,7 +2998,7 @@ func refresh() -> void:
 			ts_btn.disabled = not ts_usable
 			ts_btn.tooltip_text = str(td.get("desc", ""))
 			ts_btn.custom_minimum_size = Vector2(118, 26)
-			ts_btn.add_theme_font_size_override("font_size", 11)
+			ts_btn.add_theme_font_size_override("font_size", 13)
 			ts_btn.add_theme_stylebox_override("normal", _mist_style(IVORY_ACTIVE if ts_usable else GLASS_DISABLED, BRD_OCHRE if ts_usable else Color(0.58, 0.62, 0.58, 0.58), 10, 1, 6.0, 6.0, 3.0, 3.0))
 			ts_btn.add_theme_stylebox_override("hover", _mist_style(Color(1.0, 0.97, 0.89, 0.92), Color("#c49746"), 10, 2, 6.0, 6.0, 3.0, 3.0))
 			ts_btn.add_theme_stylebox_override("disabled", _mist_style(GLASS_DISABLED, Color(0.58, 0.62, 0.58, 0.58), 10, 1, 6.0, 6.0, 3.0, 3.0))
@@ -3050,7 +3050,7 @@ func refresh() -> void:
 		eb.text = "[%s]%s×%d" % [str(el.get("hk", "")), str(el.get("name", "")), cnt]
 		eb.disabled = cnt <= 0 or not player_turn
 		eb.focus_mode = Control.FOCUS_NONE
-		eb.add_theme_font_size_override("font_size", 12)
+		eb.add_theme_font_size_override("font_size", 14)
 		_apply_pill_btn_skin(eb, false)
 		var eid := str(el.get("id", ""))
 		eb.pressed.connect(func() -> void:
@@ -3181,7 +3181,7 @@ func _skill_slot(sk: Dictionary, player_turn: bool) -> Button:
 		hk_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hk_lbl.text = "[%s]" % hk_str
 		hk_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		hk_lbl.add_theme_font_size_override("font_size", 9 if _is_narrow else 10)
+		hk_lbl.add_theme_font_size_override("font_size", 11 if _is_narrow else 12)
 		hk_lbl.add_theme_color_override("font_color", Color("#85571a") if is_sel else (Color("#54645c") if is_usable else Color("#8b8e8a")))
 		col_v.add_child(hk_lbl)
 
@@ -3189,7 +3189,7 @@ func _skill_slot(sk: Dictionary, player_turn: bool) -> Button:
 	name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	name_l.text = short
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_l.add_theme_font_size_override("font_size", 12 if _is_narrow else 15)
+	name_l.add_theme_font_size_override("font_size", 14 if _is_narrow else 17)
 	name_l.add_theme_color_override("font_color", Color("#8a2f1d") if is_sel else (Color("#1a211d") if is_usable else Color("#7d7b74")))
 	name_l.add_theme_color_override("font_outline_color", Color(1.0, 0.99, 0.96, 0.55))
 	name_l.add_theme_constant_override("outline_size", 1)
@@ -3200,7 +3200,7 @@ func _skill_slot(sk: Dictionary, player_turn: bool) -> Button:
 	var sh_tag := str(sk.get("shape", "单"))
 	sub_l.text = "隔%d" % cd if cd > 0 else ("格挡态" if sh_tag == "格" else ("%s·%s" % [cost_txt, sh_tag]))
 	sub_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub_l.add_theme_font_size_override("font_size", 10 if _is_narrow else 11)
+	sub_l.add_theme_font_size_override("font_size", 12 if _is_narrow else 13)
 	var sub_col := Color("#8a8880") if not is_usable else (Color("#a63324") if cd > 0 else (Color("#18664e") if cost < 0 else Color("#664b20")))
 	sub_l.add_theme_color_override("font_color", sub_col)
 	col_v.add_child(sub_l)

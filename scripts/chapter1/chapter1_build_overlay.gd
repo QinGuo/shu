@@ -141,7 +141,7 @@ func _rebuild_layout() -> void:
 
 	var mode_tag := Label.new()
 	mode_tag.text = "山上习剑、药铺验货与同门见闻可化作实战修为" if not _free_practice else "试炼模式下全名剑、信物、药散与七式剑招已全数开放"
-	mode_tag.add_theme_font_size_override("font_size", 14)
+	mode_tag.add_theme_font_size_override("font_size", 16)
 	mode_tag.add_theme_color_override("font_color", MUTED)
 	mode_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header_row.add_child(mode_tag)
@@ -152,7 +152,7 @@ func _rebuild_layout() -> void:
 
 	_insight_lbl = Label.new()
 	_insight_lbl.name = "InsightPointsBadge"
-	_insight_lbl.add_theme_font_size_override("font_size", 16)
+	_insight_lbl.add_theme_font_size_override("font_size", 18)
 	_insight_lbl.add_theme_color_override("font_color", JADE)
 	header_row.add_child(_insight_lbl)
 
@@ -191,7 +191,7 @@ func _rebuild_layout() -> void:
 
 	var chart_title := Label.new()
 	chart_title.text = "◆ 周天剑心经脉图（点击穴位点亮）"
-	chart_title.add_theme_font_size_override("font_size", 16)
+	chart_title.add_theme_font_size_override("font_size", 18)
 	chart_title.add_theme_color_override("font_color", Color("#18503f"))
 	left_vbox.add_child(chart_title)
 
@@ -219,7 +219,7 @@ func _rebuild_layout() -> void:
 
 	_meridian_detail_lbl = Label.new()
 	_meridian_detail_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_meridian_detail_lbl.add_theme_font_size_override("font_size", 13)
+	_meridian_detail_lbl.add_theme_font_size_override("font_size", 15)
 	_meridian_detail_lbl.add_theme_color_override("font_color", INK)
 	detail_vbox.add_child(_meridian_detail_lbl)
 
@@ -252,7 +252,7 @@ func _rebuild_layout() -> void:
 		tb.name = "BuildTab_" + tid
 		tb.text = str(tp[1])
 		tb.custom_minimum_size = Vector2(98.0, 30.0)
-		tb.add_theme_font_size_override("font_size", 13)
+		tb.add_theme_font_size_override("font_size", 15)
 		tb.pressed.connect(func() -> void: _on_select_tab(tid))
 		tab_bar.add_child(tb)
 		_tab_buttons[tid] = tb
@@ -280,13 +280,13 @@ func _rebuild_layout() -> void:
 	_summary_lbl = Label.new()
 	_summary_lbl.name = "LiveCombatBuildSummaryLabel"
 	_summary_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_summary_lbl.add_theme_font_size_override("font_size", 14)
+	_summary_lbl.add_theme_font_size_override("font_size", 16)
 	_summary_lbl.add_theme_color_override("font_color", JADE)
 	bottom_vbox.add_child(_summary_lbl)
 
 	_feedback_lbl = Label.new()
 	_feedback_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_feedback_lbl.add_theme_font_size_override("font_size", 13)
+	_feedback_lbl.add_theme_font_size_override("font_size", 15)
 	_feedback_lbl.add_theme_color_override("font_color", MUTED)
 	bottom_vbox.add_child(_feedback_lbl)
 
@@ -305,13 +305,18 @@ func _apply_responsive_card() -> void:
 	var is_mobile := vp.x < 760.0
 	if is_instance_valid(_outer_card):
 		_outer_card.custom_minimum_size = Vector2(minf(1140.0, maxf(320.0, vp.x - 16.0)), minf(690.0, maxf(300.0, vp.y - 16.0)))
+		var vpad := 14.0 if vp.y < 780.0 else 44.0
+		_outer_card.add_theme_stylebox_override("panel", _book_card_style(false, false, 20, vpad))
 	if is_instance_valid(_left_panel):
 		_left_panel.visible = not is_mobile
 		var lw := 305.0 if vp.x < 1180.0 else 390.0
-		var lh := minf(540.0, maxf(220.0, vp.y - 120.0))
+		var lh := minf(540.0, maxf(220.0, vp.y - 250.0))
 		_left_panel.custom_minimum_size = Vector2(lw, lh)
+		var lpad := 12.0 if vp.y < 780.0 else 30.0
+		_left_panel.add_theme_stylebox_override("panel", _book_card_style(false, false, 12, lpad))
 	if is_instance_valid(_chart):
-		_chart.custom_minimum_size = Vector2(280.0 if vp.x < 1180.0 else 360.0, minf(355.0, maxf(180.0, vp.y - 260.0)))
+		var ch_h := minf(220.0 if vp.y < 780.0 else 340.0, maxf(130.0, vp.y - 380.0))
+		_chart.custom_minimum_size = Vector2(280.0 if vp.x < 1180.0 else 360.0, ch_h)
 	var col_2 := 1 if vp.x < 720.0 else 2
 	var col_3 := 1 if vp.x < 720.0 else 3
 	if is_instance_valid(_right_content):
@@ -456,7 +461,7 @@ func _build_equip_pane(flags: Dictionary, state: Dictionary, profile: Dictionary
 	var pb_hdr := Label.new()
 	pb_hdr.text = "◆ 一键流派配装（依已解锁神兵、护甲、信物、剑路、心法与四式自动优选整套）"
 	pb_hdr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	pb_hdr.add_theme_font_size_override("font_size", 12)
+	pb_hdr.add_theme_font_size_override("font_size", 14)
 	pb_hdr.add_theme_color_override("font_color", INK)
 	pb_vb.add_child(pb_hdr)
 
@@ -471,7 +476,7 @@ func _build_equip_pane(flags: Dictionary, state: Dictionary, profile: Dictionary
 		pbtn.text = "一键 · %s" % str(preset.get("name", ""))
 		pbtn.tooltip_text = str(preset.get("desc", ""))
 		pbtn.custom_minimum_size.y = 28.0
-		pbtn.add_theme_font_size_override("font_size", 12)
+		pbtn.add_theme_font_size_override("font_size", 14)
 		_style_btn(pbtn, false)
 		pbtn.pressed.connect(func() -> void: _on_apply_build_preset(pid))
 		pb_flow.add_child(pbtn)
@@ -521,19 +526,19 @@ func _build_equip_pane(flags: Dictionary, state: Dictionary, profile: Dictionary
 		var k_lbl := Label.new()
 		k_lbl.text = "%s · [%s]" % [stitle, str(rar.get("label", "凡品"))]
 		k_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		k_lbl.add_theme_font_size_override("font_size", 12)
+		k_lbl.add_theme_font_size_override("font_size", 14)
 		k_lbl.add_theme_color_override("font_color", Color(str(rar.get("color_hex", "#695f53"))))
 		top_r.add_child(k_lbl)
 
 		var lv_lbl := Label.new()
 		lv_lbl.text = "+%d 阶" % t_lv if t_lv > 0 else "未精炼"
-		lv_lbl.add_theme_font_size_override("font_size", 12)
+		lv_lbl.add_theme_font_size_override("font_size", 14)
 		lv_lbl.add_theme_color_override("font_color", CRIMSON if t_lv >= 3 else (JADE if t_lv > 0 else MUTED))
 		top_r.add_child(lv_lbl)
 
 		var name_l := Label.new()
 		name_l.text = str(imeta.get("name", "")) + ((" +%d" % t_lv) if t_lv > 0 else "")
-		name_l.add_theme_font_size_override("font_size", 16)
+		name_l.add_theme_font_size_override("font_size", 18)
 		name_l.add_theme_color_override("font_color", INK)
 		svb.add_child(name_l)
 
@@ -544,7 +549,7 @@ func _build_equip_pane(flags: Dictionary, state: Dictionary, profile: Dictionary
 			str(t_meta.get("effect_summary", "未精炼")) if t_lv > 0 else " · ".join(imeta.get("stat_tags", []) as Array)
 		]
 		sub_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		sub_l.add_theme_font_size_override("font_size", 11)
+		sub_l.add_theme_font_size_override("font_size", 13)
 		sub_l.add_theme_color_override("font_color", MUTED)
 		svb.add_child(sub_l)
 
@@ -568,7 +573,7 @@ func _build_equip_pane(flags: Dictionary, state: Dictionary, profile: Dictionary
 			tbtn.disabled = not can_t
 		tbtn.tooltip_text = str(t_meta["next_effect_desc"])
 		tbtn.custom_minimum_size.y = 26.0
-		tbtn.add_theme_font_size_override("font_size", 12)
+		tbtn.add_theme_font_size_override("font_size", 14)
 		_style_btn(tbtn, can_t and t_lv < max_lv)
 		var sk_cap := skind
 		tbtn.pressed.connect(func() -> void: _on_temper_slot(sk_cap))
@@ -615,14 +620,14 @@ func _build_equip_pane(flags: Dictionary, state: Dictionary, profile: Dictionary
 	var set_hdr_lbl := Label.new()
 	set_hdr_lbl.text = "\n".join(active_lines) if not active_lines.is_empty() else "◆ 套装共鸣：当前尚未成套（穿戴同流派 2 / 3 件即可开启套装加成）"
 	set_hdr_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	set_hdr_lbl.add_theme_font_size_override("font_size", 13)
+	set_hdr_lbl.add_theme_font_size_override("font_size", 15)
 	set_hdr_lbl.add_theme_color_override("font_color", JADE if not active_lines.is_empty() else INK)
 	set_vb.add_child(set_hdr_lbl)
 	if not hint_lines.is_empty():
 		var hint_lbl := Label.new()
 		hint_lbl.text = "配齐提示：" + " ｜ ".join(hint_lines)
 		hint_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hint_lbl.add_theme_font_size_override("font_size", 11)
+		hint_lbl.add_theme_font_size_override("font_size", 13)
 		hint_lbl.add_theme_color_override("font_color", MUTED)
 		set_vb.add_child(hint_lbl)
 
@@ -659,7 +664,7 @@ func _build_equip_pane(flags: Dictionary, state: Dictionary, profile: Dictionary
 	var ib_lbl := Label.new()
 	ib_lbl.text = "◆ 名剑炼锋剑印（成都/杭州铺面炼锋后可随时切换）" + (" ｜ 当前：%s（%s）" % [str(active_insc_meta.get("name", "")), str(active_insc_meta.get("effect_desc", ""))] if not active_insc_meta.is_empty() else " ｜ 当前：未佩剑印")
 	ib_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ib_lbl.add_theme_font_size_override("font_size", 12)
+	ib_lbl.add_theme_font_size_override("font_size", 14)
 	ib_lbl.add_theme_color_override("font_color", CRIMSON if not active_insc_meta.is_empty() else INK)
 	ib_vb.add_child(ib_lbl)
 	var ib_flow := HFlowContainer.new()
@@ -676,7 +681,7 @@ func _build_equip_pane(flags: Dictionary, state: Dictionary, profile: Dictionary
 		ib.disabled = not i_unlocked
 		ib.tooltip_text = str(insc.get("effect_desc", ""))
 		ib.custom_minimum_size.y = 26
-		ib.add_theme_font_size_override("font_size", 12)
+		ib.add_theme_font_size_override("font_size", 14)
 		_style_btn(ib, i_active)
 		ib.pressed.connect(func() -> void:
 			_on_equip_inscription("" if i_active else iid)
@@ -837,7 +842,7 @@ func _build_martial_pane(flags: Dictionary, state: Dictionary, profile: Dictiona
 	var next_hint_lbl := Label.new()
 	next_hint_lbl.name = "MartialProgressHintLabel"
 	next_hint_lbl.text = str(profile.get("next_skill_hint", ""))
-	next_hint_lbl.add_theme_font_size_override("font_size", 12)
+	next_hint_lbl.add_theme_font_size_override("font_size", 14)
 	next_hint_lbl.add_theme_color_override("font_color", CRIMSON if not _free_practice else JADE)
 	next_hint_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_martial_pane.add_child(next_hint_lbl)
@@ -896,14 +901,14 @@ func _build_persona_pane(flags: Dictionary, state: Dictionary, profile: Dictiona
 	var t_lbl := Label.new()
 	t_lbl.text = "一、侠客命格（六选一 · 随时切换或摇签改换）"
 	t_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t_lbl.add_theme_font_size_override("font_size", 15)
+	t_lbl.add_theme_font_size_override("font_size", 17)
 	t_lbl.add_theme_color_override("font_color", INK)
 	t_hdr.add_child(t_lbl)
 	var roll_btn := Button.new()
 	roll_btn.name = "RollTalentButton"
 	roll_btn.text = "摇签改命"
 	roll_btn.custom_minimum_size = Vector2(96.0, 26.0)
-	roll_btn.add_theme_font_size_override("font_size", 12)
+	roll_btn.add_theme_font_size_override("font_size", 14)
 	_style_btn(roll_btn, true)
 	roll_btn.pressed.connect(_on_roll_talent)
 	t_hdr.add_child(roll_btn)
@@ -964,9 +969,9 @@ func _build_persona_pane(flags: Dictionary, state: Dictionary, profile: Dictiona
 			var aff_lbl := Label.new()
 			aff_lbl.name = "AffinityLabel_" + cid
 			var combo_def: Dictionary = Chapter1BuildSystem.COMBO_SKILLS.get(cid, {})
-			aff_lbl.text = "情义 %d/100%s" % [aff, ("　·　合击「%s」已通" % str(combo_def.get("label", "")).replace("★", "")) if aff >= 60 else "　·　40启传兵 / 60解合击 / 80破境"]
+			aff_lbl.text = "情义 %d/100%s" % [aff, ("  ·  合击「%s」已通" % str(combo_def.get("label", "")).replace("★", "")) if aff >= 60 else "  ·  40启传兵 / 60解合击 / 80破境"]
 			aff_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			aff_lbl.add_theme_font_size_override("font_size", 11)
+			aff_lbl.add_theme_font_size_override("font_size", 13)
 			aff_lbl.add_theme_color_override("font_color", CRIMSON if aff >= 60 else MUTED)
 			cvb.add_child(aff_lbl)
 			var crel: Dictionary = cgrowth.get("relic", {}) as Dictionary
@@ -986,13 +991,13 @@ func _build_persona_pane(flags: Dictionary, state: Dictionary, profile: Dictiona
 				rbox.add_child(rvb)
 				var r_title := Label.new()
 				r_title.text = "%s 专属传兵 · %s [%s]" % [("★" if crel_ok else "◇"), str(crel.get("name", "")), ("已佩" if crel_ok else "未启")]
-				r_title.add_theme_font_size_override("font_size", 12)
+				r_title.add_theme_font_size_override("font_size", 14)
 				r_title.add_theme_color_override("font_color", JADE if crel_ok else INK)
 				rvb.add_child(r_title)
 				var r_eff := Label.new()
 				r_eff.text = str(crel.get("effect_desc", "")) if crel_ok else ("解锁：%s\n%s" % [str(crel.get("unlock_desc", "")), str(crel.get("effect_desc", ""))])
 				r_eff.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				r_eff.add_theme_font_size_override("font_size", 11)
+				r_eff.add_theme_font_size_override("font_size", 13)
 				r_eff.add_theme_color_override("font_color", INK if crel_ok else MUTED)
 				rvb.add_child(r_eff)
 				cvb.add_child(rbox)
@@ -1004,7 +1009,7 @@ func _build_persona_pane(flags: Dictionary, state: Dictionary, profile: Dictiona
 			gb.disabled = given or not has_gift
 			gb.tooltip_text = "城中行商可买竹叶青、雨前龙井、松烟墨；赠所好可得情义 +30，其余 +10。每位同门限收一次。"
 			gb.custom_minimum_size = Vector2(72.0, 26.0)
-			gb.add_theme_font_size_override("font_size", 12)
+			gb.add_theme_font_size_override("font_size", 14)
 			_style_btn(gb, false)
 			gb.pressed.connect(func() -> void: _on_give_gift(cid))
 			cvb.add_child(gb)
@@ -1019,7 +1024,7 @@ func _build_persona_pane(flags: Dictionary, state: Dictionary, profile: Dictiona
 					wb.text = "兵刃：纯双刀变式 ⇄ 枪刀" if w_cur == "blades" else "兵刃：双刀×长枪 ⇄ 纯双刀"
 					wb.tooltip_text = "切换祝红缨战中兵刃流派：双刀×红缨长枪（复合破防）或纯双刀变式（近战高爆）。战中亦随时可按 [E] 切换！"
 				wb.custom_minimum_size = Vector2(140.0, 26.0)
-				wb.add_theme_font_size_override("font_size", 11)
+				wb.add_theme_font_size_override("font_size", 13)
 				_style_btn(wb, true)
 				wb.pressed.connect(func() -> void:
 					var wres := Chapter1BuildSystem.toggle_heroine_weapon(_mutable_flags(), cid)
@@ -1041,7 +1046,7 @@ func _build_persona_pane(flags: Dictionary, state: Dictionary, profile: Dictiona
 				ob.disabled = not can_oath
 				ob.tooltip_text = str(oath_meta.get("awaken_desc", ""))
 				ob.custom_minimum_size.y = 28
-				ob.add_theme_font_size_override("font_size", 12)
+				ob.add_theme_font_size_override("font_size", 14)
 				_style_btn(ob, can_oath and not oath_done)
 				var oath_scene := str(oath_meta.get("scene_id", ""))
 				ob.pressed.connect(func() -> void: bond_drama_requested.emit(cid, oath_scene))
@@ -1073,14 +1078,14 @@ func _make_equip_card(slot_kind: String, meta: Dictionary, is_active: bool, is_u
 
 	var rtag := Label.new()
 	rtag.text = "[%s]" % str(rar.get("label", "凡品"))
-	rtag.add_theme_font_size_override("font_size", 12)
+	rtag.add_theme_font_size_override("font_size", 14)
 	rtag.add_theme_color_override("font_color", Color(str(rar.get("color_hex", "#695f53"))))
 	top.add_child(rtag)
 
 	var t_lbl := Label.new()
 	t_lbl.text = str(meta["name"])
 	t_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t_lbl.add_theme_font_size_override("font_size", 15)
+	t_lbl.add_theme_font_size_override("font_size", 17)
 	t_lbl.add_theme_color_override("font_color", JADE if is_active else INK)
 	top.add_child(t_lbl)
 
@@ -1089,7 +1094,7 @@ func _make_equip_card(slot_kind: String, meta: Dictionary, is_active: bool, is_u
 	b.text = btn_txt
 	b.disabled = not is_unlocked
 	b.custom_minimum_size = Vector2(82.0, 28.0)
-	b.add_theme_font_size_override("font_size", 12)
+	b.add_theme_font_size_override("font_size", 14)
 	if is_active or not is_unlocked:
 		_seal_btn_style(b, is_active, not is_unlocked)
 	else:
@@ -1105,14 +1110,14 @@ func _make_equip_card(slot_kind: String, meta: Dictionary, is_active: bool, is_u
 		" · ".join(tags_arr)
 	]
 	tag_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tag_line.add_theme_font_size_override("font_size", 11)
+	tag_line.add_theme_font_size_override("font_size", 13)
 	tag_line.add_theme_color_override("font_color", JADE if is_unlocked else MUTED)
 	vb.add_child(tag_line)
 
 	var eff := Label.new()
 	eff.text = str(meta["effect_desc"])
 	eff.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	eff.add_theme_font_size_override("font_size", 12)
+	eff.add_theme_font_size_override("font_size", 14)
 	eff.add_theme_color_override("font_color", INK if is_unlocked else MUTED)
 	vb.add_child(eff)
 
@@ -1121,7 +1126,7 @@ func _make_equip_card(slot_kind: String, meta: Dictionary, is_active: bool, is_u
 		var rp_lbl := Label.new()
 		rp_lbl.text = "★ 战中特技「%s」：%s" % [str(r_pas.get("name", "")), str(r_pas.get("desc", ""))]
 		rp_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		rp_lbl.add_theme_font_size_override("font_size", 11)
+		rp_lbl.add_theme_font_size_override("font_size", 13)
 		rp_lbl.add_theme_color_override("font_color", Color("#7c3812") if is_unlocked else MUTED)
 		vb.add_child(rp_lbl)
 
@@ -1135,7 +1140,7 @@ func _make_equip_card(slot_kind: String, meta: Dictionary, is_active: bool, is_u
 		if deltas.is_empty():
 			var eq_lbl := Label.new()
 			eq_lbl.text = "数值持平（特技不同）"
-			eq_lbl.add_theme_font_size_override("font_size", 11)
+			eq_lbl.add_theme_font_size_override("font_size", 13)
 			eq_lbl.add_theme_color_override("font_color", MUTED)
 			diff_row.add_child(eq_lbl)
 		else:
@@ -1154,7 +1159,7 @@ func _make_equip_card(slot_kind: String, meta: Dictionary, is_active: bool, is_u
 				dp.add_theme_stylebox_override("panel", ds)
 				var dl := Label.new()
 				dl.text = str(d.get("text", ""))
-				dl.add_theme_font_size_override("font_size", 11)
+				dl.add_theme_font_size_override("font_size", 13)
 				dl.add_theme_color_override("font_color", Color("#1a5c44") if pos else Color("#8f2522"))
 				dp.add_child(dl)
 				diff_row.add_child(dp)
@@ -1163,14 +1168,14 @@ func _make_equip_card(slot_kind: String, meta: Dictionary, is_active: bool, is_u
 		var st_only := Label.new()
 		st_only.text = "◆ 故事与偶遇专属（非市集可买）"
 		st_only.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		st_only.add_theme_font_size_override("font_size", 11)
+		st_only.add_theme_font_size_override("font_size", 13)
 		st_only.add_theme_color_override("font_color", CRIMSON)
 		vb.add_child(st_only)
 
 	var orig := Label.new()
 	orig.text = ("已解锁 · " if is_unlocked else "获取途径：") + str(meta["unlock_desc"])
 	orig.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	orig.add_theme_font_size_override("font_size", 11)
+	orig.add_theme_font_size_override("font_size", 13)
 	orig.add_theme_color_override("font_color", MUTED)
 	vb.add_child(orig)
 
@@ -1190,7 +1195,7 @@ func _make_equip_card(slot_kind: String, meta: Dictionary, is_active: bool, is_u
 func _add_section_header(parent: VBoxContainer, text: String) -> void:
 	var lbl := Label.new()
 	lbl.text = text
-	lbl.add_theme_font_size_override("font_size", 15)
+	lbl.add_theme_font_size_override("font_size", 17)
 	lbl.add_theme_color_override("font_color", INK)
 	parent.add_child(lbl)
 
@@ -1211,14 +1216,14 @@ func _make_item_card(title_txt: String, effect_txt: String, origin_txt: String, 
 	var t_lbl := Label.new()
 	t_lbl.text = title_txt
 	t_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t_lbl.add_theme_font_size_override("font_size", 15)
+	t_lbl.add_theme_font_size_override("font_size", 17)
 	t_lbl.add_theme_color_override("font_color", JADE if is_active else INK)
 	top.add_child(t_lbl)
 
 	if passive_badge:
 		var tag := Label.new()
 		tag.text = btn_txt
-		tag.add_theme_font_size_override("font_size", 12)
+		tag.add_theme_font_size_override("font_size", 14)
 		tag.add_theme_color_override("font_color", JADE if is_active else MUTED)
 		top.add_child(tag)
 	else:
@@ -1227,7 +1232,7 @@ func _make_item_card(title_txt: String, effect_txt: String, origin_txt: String, 
 		b.text = btn_txt
 		b.disabled = not is_unlocked
 		b.custom_minimum_size = Vector2(92.0, 28.0)
-		b.add_theme_font_size_override("font_size", 12)
+		b.add_theme_font_size_override("font_size", 14)
 		if is_active or not is_unlocked:
 			_seal_btn_style(b, is_active, not is_unlocked)
 		else:
@@ -1239,14 +1244,14 @@ func _make_item_card(title_txt: String, effect_txt: String, origin_txt: String, 
 	var eff := Label.new()
 	eff.text = effect_txt
 	eff.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	eff.add_theme_font_size_override("font_size", 13)
+	eff.add_theme_font_size_override("font_size", 15)
 	eff.add_theme_color_override("font_color", INK if is_unlocked else MUTED)
 	vb.add_child(eff)
 
 	var orig := Label.new()
 	orig.text = origin_txt
 	orig.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	orig.add_theme_font_size_override("font_size", 11)
+	orig.add_theme_font_size_override("font_size", 13)
 	orig.add_theme_color_override("font_color", MUTED)
 	vb.add_child(orig)
 

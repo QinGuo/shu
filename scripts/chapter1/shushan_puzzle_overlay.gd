@@ -77,7 +77,7 @@ func _btn(txt: String, nm: String, cb: Callable, primary := false) -> Button:
 	b.name = nm
 	b.text = txt
 	b.focus_mode = Control.FOCUS_ALL
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 16)
 	var bg := JADE if primary else PAPER_CARD
 	var br := GOLD if primary else Color("#9e8a66")
 	b.add_theme_stylebox_override("normal", _style_box(bg, br, 1, 5, 8))
@@ -120,7 +120,7 @@ func _rebuild() -> void:
 	title_v.add_theme_constant_override("separation", 2)
 	title_v.add_child(_lbl("蜀山残局谱 · 八局定格战棋", 25, INK))
 	var cleared_n := Director.cleared_count(_progress)
-	var prog_lbl := _lbl("已破残局 %d / %d 局 ｜ 限回合巧用破蓄碎盾、地形玄机与二阶合击破阵" % [cleared_n, Director.PUZZLES.size()], 13, JADE)
+	var prog_lbl := _lbl("已破残局 %d / %d 局 ｜ 限回合巧用破蓄碎盾、地形玄机与二阶合击破阵" % [cleared_n, Director.PUZZLES.size()], 15, JADE)
 	prog_lbl.name = "PuzzleProgressLabel"
 	title_v.add_child(prog_lbl)
 	hdr.add_child(title_v)
@@ -158,11 +158,11 @@ func _rebuild() -> void:
 		info.add_theme_constant_override("separation", 3)
 		row.add_child(info)
 
-		var top_line := "%s　｜　%s　｜　限 %d 回合" % [str(spec.get("title", "")), str(spec.get("stage_name", "")), r_lim]
-		info.add_child(_lbl(top_line, 16, INK))
-		info.add_child(_lbl("破局要诀：%s" % str(spec.get("hint", "")), 13, CRIMSON if not is_done else JADE, true))
+		var top_line := "%s  ｜  %s  ｜  限 %d 回合" % [str(spec.get("title", "")), str(spec.get("stage_name", "")), r_lim]
+		info.add_child(_lbl(top_line, 18, INK))
+		info.add_child(_lbl("破局要诀：%s" % str(spec.get("hint", "")), 15, CRIMSON if not is_done else JADE, true))
 		var rec_line := ("★ 已破局 · 最快 %d 回合" % best_r) if is_done else ("未破局 · 首破赏 %d 钱文" % reward)
-		info.add_child(_lbl(rec_line, 12, MUTED))
+		info.add_child(_lbl(rec_line, 14, MUTED))
 
 		var btn := _btn("再试此局" if is_done else "开启残局", "PuzzleLaunchBtn_" + pid, func() -> void:
 			launch_puzzle_requested.emit(pid)

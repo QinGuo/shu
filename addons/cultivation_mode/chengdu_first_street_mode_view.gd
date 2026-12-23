@@ -49,7 +49,7 @@ func _build_scene_column() -> Control:
 	row.add_child(_make_button("去面摊","NoodleStallStop",_go_to_noodle_stall))
 	if development_tools_enabled:
 		row.add_child(_make_button("人物动态", "EditNpcMotion", _open_npc_motion))
-	row.add_child(_make_label("绿：通行　黄：余量　红：阻挡" if _navigation_review.enabled else "街坊营生 · 近前看看",14,MUTED_INK,false,"CitizenLifeHint"))
+	row.add_child(_make_label("绿：通行  黄：余量  红：阻挡" if _navigation_review.enabled else "街坊营生 · 近前看看",14,MUTED_INK,false,"CitizenLifeHint"))
 	return column
 
 func _toggle_navigation_review() -> void:
@@ -60,7 +60,7 @@ func _toggle_navigation_review() -> void:
 	if button != null:
 		button.text = "通行范围：开" if _navigation_review.enabled else "通行范围：关"
 	var hint := ui_control("CitizenLifeHint") as Label
-	if hint != null: hint.text = "绿：通行　黄：余量　红：阻挡" if _navigation_review.enabled else "街坊营生 · 近前看看"
+	if hint != null: hint.text = "绿：通行  黄：余量  红：阻挡" if _navigation_review.enabled else "街坊营生 · 近前看看"
 
 func _layout_path() -> String:
 	return STREET_LAYOUT

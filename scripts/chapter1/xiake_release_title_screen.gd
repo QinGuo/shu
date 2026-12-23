@@ -344,7 +344,7 @@ func setup(ctx: Dictionary) -> void:
 	seal_btn.text = "蜀山"
 	seal_btn.focus_mode = Control.FOCUS_NONE
 	seal_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	seal_btn.add_theme_font_size_override("font_size", 13)
+	seal_btn.add_theme_font_size_override("font_size", 15)
 	seal_btn.add_theme_stylebox_override("normal", _panel_style(Color("#8c2d20"), Color("#c9a25e"), 3, 1, 7, 2))
 	seal_btn.add_theme_stylebox_override("hover", _panel_style(Color("#a13526"), GOLD_BRIGHT, 3, 1, 7, 2))
 	seal_btn.add_theme_stylebox_override("pressed", _panel_style(Color("#722318"), GOLD_BRIGHT, 3, 1, 7, 2))
@@ -352,7 +352,7 @@ func setup(ctx: Dictionary) -> void:
 		seal_btn.add_theme_color_override(cname, Color("#fff7e4"))
 	seal_btn.pressed.connect(_on_shushan_seal_tapped)
 	eyebrow_row.add_child(seal_btn)
-	eyebrow_row.add_child(_lbl("宋风水墨武侠 · 立体六角战棋", 14, SUMI_INK))
+	eyebrow_row.add_child(_lbl("宋风水墨武侠 · 立体六角战棋", 16, SUMI_INK))
 
 	var logo_tex := _load_art_tex(TITLE_LOGO_CALLIGRAPHY_PATH)
 	if logo_tex != null:
@@ -370,7 +370,7 @@ func setup(ctx: Dictionary) -> void:
 		main_title.name = "ReleaseMainTitle"
 		menu_col.add_child(main_title)
 
-	var sub_lbl := _lbl("一柄青锋入山门 · 四季养成 · 双城江湖", 15, SUMI_INK, true)
+	var sub_lbl := _lbl("一柄青锋入山门 · 四季养成 · 双城江湖", 17, SUMI_INK, true)
 	sub_lbl.add_theme_color_override("font_outline_color", Color(0.96, 0.93, 0.87, 0.65))
 	sub_lbl.add_theme_constant_override("outline_size", 1)
 	menu_col.add_child(sub_lbl)
@@ -380,7 +380,7 @@ func setup(ctx: Dictionary) -> void:
 		var tbadge := PanelContainer.new()
 		tbadge.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		tbadge.add_theme_stylebox_override("panel", _panel_style(Color(0.95, 0.90, 0.80, 0.92), VERMILION_INK, 4, 1, 9, 3))
-		tbadge.add_child(_lbl("◆ 江湖称号「%s」" % eq_title, 12, VERMILION_INK))
+		tbadge.add_child(_lbl("◆ 江湖称号「%s」" % eq_title, 14, VERMILION_INK))
 		menu_col.add_child(tbadge)
 
 	var has_cont := bool(ctx.get("has_continue", false))
@@ -394,7 +394,7 @@ func setup(ctx: Dictionary) -> void:
 	if not status_txt.is_empty():
 		var st_pill := PanelContainer.new()
 		st_pill.add_theme_stylebox_override("panel", _panel_style(Color(0.95, 0.92, 0.85, 0.90), Color("#9a8462"), 5, 1, 10, 5))
-		st_pill.add_child(_lbl(status_txt, 12, Color("#3a2d21"), true))
+		st_pill.add_child(_lbl(status_txt, 14, Color("#3a2d21"), true))
 		menu_col.add_child(st_pill)
 
 	var spacer_top := Control.new()
@@ -477,7 +477,7 @@ func setup(ctx: Dictionary) -> void:
 	top_bar.add_child(_scroll_btn("新手指南", "ReleaseGuideBtn", func() -> void: _invoke("on_open_guide"), false, 13, 34, true))
 
 	# 5. Bottom Peripheral Chrome: Warm Ink Version Left + Secret-Unlocked Park/Debug Right
-	var ver_lbl := _lbl("蜀道侠客行  发行版", 12, Color("#2a2219"))
+	var ver_lbl := _lbl("蜀道侠客行  发行版", 14, Color("#2a2219"))
 	ver_lbl.add_theme_color_override("font_outline_color", Color(0.96, 0.93, 0.86, 0.78))
 	ver_lbl.add_theme_constant_override("outline_size", 3)
 	ver_lbl.anchor_left = 0.048
@@ -643,12 +643,12 @@ func _build_onboarding_modal() -> void:
 	title_box.add_theme_constant_override("separation", 2)
 	hdr.add_child(title_box)
 	title_box.add_child(_lbl("启程引路 · 选择你的蜀山之路", 24, Color("#24201b")))
-	title_box.add_child(_lbl("先定主线篇章与手感预设，亦可随时在游戏内「系统设置」调整。", 13, Color("#4b5a52")))
+	title_box.add_child(_lbl("先定主线篇章与手感预设，亦可随时在游戏内「系统设置」调整。", 15, Color("#4b5a52")))
 	var cls_b := _btn("返回封面", "CloseOnboardingBtn", _close_onboarding_modal, Color("#e8dec8"), Color("#dfd0b2"), Color("#9a855c"), 1, Color("#2b261f"), 13, 36)
 	hdr.add_child(cls_b)
 
 	# Step 1: Select Adventure Path
-	root_v.add_child(_lbl("第一步 · 选择篇章", 15, Color("#74281f")))
+	root_v.add_child(_lbl("第一步 · 选择篇章", 17, Color("#74281f")))
 	var mode_row := HBoxContainer.new()
 	mode_row.add_theme_constant_override("separation", 12)
 	root_v.add_child(mode_row)
@@ -688,22 +688,22 @@ func _build_onboarding_modal() -> void:
 		var top_r := HBoxContainer.new()
 		top_r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(top_r)
-		var m_lbl := _lbl(str(m_spec[2]), 16, Color("#231f1a"))
+		var m_lbl := _lbl(str(m_spec[2]), 18, Color("#231f1a"))
 		m_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		top_r.add_child(m_lbl)
 		var pill := PanelContainer.new()
 		pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pill.add_theme_stylebox_override("panel", _panel_style(VERMILION if mode_id == "journey" else Color("#255849"), GOLD, 4, 1, 7, 2))
-		pill.add_child(_lbl(str(m_spec[3]), 11, CREAM_INK))
+		pill.add_child(_lbl(str(m_spec[3]), 13, CREAM_INK))
 		top_r.add_child(pill)
 
-		var d_lbl := _lbl(str(m_spec[4]), 12, Color("#49554d"), true)
+		var d_lbl := _lbl(str(m_spec[4]), 14, Color("#49554d"), true)
 		vb.add_child(d_lbl)
 		mode_row.add_child(mbtn)
 		_mode_cards[mode_id] = {"btn": mbtn, "title": m_lbl, "desc": d_lbl}
 
 	# Step 2: Difficulty & Battle Speed Presets
-	root_v.add_child(_lbl("第二步 · 启程手感预设（即时同步至系统设置）", 15, Color("#255849")))
+	root_v.add_child(_lbl("第二步 · 启程手感预设（即时同步至系统设置）", 17, Color("#255849")))
 	var preset_panel := PanelContainer.new()
 	preset_panel.add_theme_stylebox_override("panel", _panel_style(Color("#eee4ce"), Color("#c3ab7b"), 8, 1, 14, 12))
 	root_v.add_child(preset_panel)
@@ -714,7 +714,7 @@ func _build_onboarding_modal() -> void:
 	var diff_row := HBoxContainer.new()
 	diff_row.add_theme_constant_override("separation", 8)
 	pre_v.add_child(diff_row)
-	var dlbl := _lbl("江湖难度", 14, Color("#24201b"))
+	var dlbl := _lbl("江湖难度", 16, Color("#24201b"))
 	dlbl.custom_minimum_size.x = 76
 	diff_row.add_child(dlbl)
 	for did: String in DIFF_ORDER:
@@ -729,13 +729,13 @@ func _build_onboarding_modal() -> void:
 		diff_row.add_child(db)
 		_diff_buttons[did] = db
 
-	_diff_desc_lbl = _lbl("", 12, Color("#74281f"), true)
+	_diff_desc_lbl = _lbl("", 14, Color("#74281f"), true)
 	pre_v.add_child(_diff_desc_lbl)
 
 	var spd_row := HBoxContainer.new()
 	spd_row.add_theme_constant_override("separation", 8)
 	pre_v.add_child(spd_row)
-	var slbl := _lbl("战斗倍速", 14, Color("#24201b"))
+	var slbl := _lbl("战斗倍速", 16, Color("#24201b"))
 	slbl.custom_minimum_size.x = 76
 	spd_row.add_child(slbl)
 	for sp_item: Array in SPEED_OPTIONS:
@@ -760,9 +760,9 @@ func _build_onboarding_modal() -> void:
 	quick_card.add_child(q_row)
 	var q_tag := PanelContainer.new()
 	q_tag.add_theme_stylebox_override("panel", _panel_style(VERMILION, GOLD_BRIGHT, 1, 5, 8, 2))
-	q_tag.add_child(_lbl("操作速览", 12, CREAM_INK))
+	q_tag.add_child(_lbl("操作速览", 14, CREAM_INK))
 	q_row.add_child(q_tag)
-	var q_desc := _lbl("移动: WASD/点地  ·  招式: 1-6/圆盘  ·  行囊: K  ·  倍速: X (0.5x-3x)  ·  视角: 右键/QE", 12, Color("#3e3124"), true)
+	var q_desc := _lbl("移动: WASD/点地  ·  招式: 1-6/圆盘  ·  行囊: K  ·  倍速: X (0.5x-3x)  ·  视角: 右键/QE", 14, Color("#3e3124"), true)
 	q_desc.name = "OnboardingQuickControlsLabel"
 	q_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	q_row.add_child(q_desc)

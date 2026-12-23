@@ -212,7 +212,7 @@ func _append_journal_entries(body: VBoxContainer, journal: Array) -> void:
 	pages.add_theme_constant_override("separation", 10)
 	scroll.add_child(pages)
 	for index in range(journal.size() - 1, -1, -1):
-		pages.add_child(_make_label(journal[index].message, 16, INK, true))
+		pages.add_child(_make_label(journal[index].message, 18, INK, true))
 
 
 func _walk_hint() -> String:
@@ -533,7 +533,7 @@ func _show_resident(id: String, walker: Control) -> void:
 	_resident_card.add_child(content)
 	var heading := HBoxContainer.new()
 	content.add_child(heading)
-	var nameplate := _make_label("%s · %s" % [resident.name, resident.role], 18, CINNABAR)
+	var nameplate := _make_label("%s · %s" % [resident.name, resident.role], 20, CINNABAR)
 	nameplate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_child(nameplate)
 	var paper := _resident_card
@@ -541,7 +541,7 @@ func _show_resident(id: String, walker: Control) -> void:
 		walker.end_resident_conversation()
 		paper.queue_free()))
 	content.add_child(_make_label("「%s」" % resident.opening_line, 19, INK))
-	content.add_child(_make_label(resident.background, 16, MUTED_INK))
+	content.add_child(_make_label(resident.background, 18, MUTED_INK))
 
 
 func _install_north_show(walker: Control) -> void:
@@ -605,7 +605,7 @@ func _build_event_content(parent: VBoxContainer, state: Dictionary) -> void:
 	var title := _make_label(event.title, 19, CINNABAR, false)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_child(title)
-	heading.add_child(_make_label("林逋《山园小梅》", 15, MUTED_INK, false))
+	heading.add_child(_make_label("林逋《山园小梅》", 17, MUTED_INK, false))
 	parent.add_child(_make_label(event.text, 19, INK))
 	var preview := GushanAlbum.new()
 	parent.add_child(preview)
@@ -637,12 +637,12 @@ func _build_event_content(parent: VBoxContainer, state: Dictionary) -> void:
 	close.focus_mode = Control.FOCUS_ALL
 	row.add_child(close)
 	if not state.flags.gushan_bridge_seen:
-		parent.add_child(_make_label("到望桥处点「望石桥」，可解锁远景。", 14, MUTED_INK))
+		parent.add_child(_make_label("到望桥处点「望石桥」，可解锁远景。", 16, MUTED_INK))
 
 
 func _build_replica_study(parent: VBoxContainer, event: Dictionary) -> void:
 	parent.add_child(_make_label(event.title, 19, CINNABAR, false))
-	parent.add_child(_make_label(event.text, 17, INK))
+	parent.add_child(_make_label(event.text, 19, INK))
 	var sample := TextureRect.new()
 	sample.texture = REPLICA_SIDE
 	sample.custom_minimum_size.y = 218.0
@@ -685,7 +685,7 @@ func _build_replica_study(parent: VBoxContainer, event: Dictionary) -> void:
 
 func _build_snow_study(parent: VBoxContainer, event: Dictionary) -> void:
 	parent.add_child(_make_label(event.title, 19, CINNABAR, false))
-	parent.add_child(_make_label(event.text, 17, INK))
+	parent.add_child(_make_label(event.text, 19, INK))
 	var study := TextureRect.new()
 	study.texture = SNOW_STUDY
 	study.custom_minimum_size.y = 184.0
@@ -732,7 +732,7 @@ func _build_snow_study(parent: VBoxContainer, event: Dictionary) -> void:
 
 func _build_garden_frames(parent: VBoxContainer, event: Dictionary) -> void:
 	parent.add_child(_make_label(event.title, 19, CINNABAR, false))
-	parent.add_child(_make_label(event.text, 18, INK))
+	parent.add_child(_make_label(event.text, 20, INK))
 	var views := HBoxContainer.new()
 	views.add_theme_constant_override("separation", 12)
 	parent.add_child(views)
@@ -768,12 +768,12 @@ func _choose_landmark_option(option: String) -> void:
 
 
 func _build_qiantang_baskets(parent: VBoxContainer, state: Dictionary, event: Dictionary) -> void:
-	parent.add_child(_make_label(event.title, 18, CINNABAR, false))
-	parent.add_child(_make_label(event.text, 16, INK))
+	parent.add_child(_make_label(event.title, 20, CINNABAR, false))
+	parent.add_child(_make_label(event.text, 18, INK))
 	var baskets := HBoxContainer.new()
 	baskets.add_theme_constant_override("separation", 8)
 	parent.add_child(baskets)
-	var detail := _make_label("点一只篮子，看看提梁和篮盖。", 16, MUTED_INK)
+	var detail := _make_label("点一只篮子，看看提梁和篮盖。", 18, MUTED_INK)
 	parent.add_child(detail)
 	var controls := HBoxContainer.new()
 	controls.add_theme_constant_override("separation", 8)
@@ -879,7 +879,7 @@ func _build_city_menu() -> void:
 	var heading := HBoxContainer.new()
 	leaf.add_child(heading)
 	var album := GushanAlbum.new()
-	var title := _make_label("孤山题梅", 17, CINNABAR, false)
+	var title := _make_label("孤山题梅", 19, CINNABAR, false)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_child(title)
 	var group := ButtonGroup.new()
@@ -927,7 +927,7 @@ func _build_atlas(scene_info: Dictionary) -> void:
 		button.focus_mode = Control.FOCUS_ALL
 		button.custom_minimum_size.y = 32.0
 		tools.add_child(button)
-	var attribution := _make_label("地理数据 © OpenStreetMap", 12, MUTED_INK, false)
+	var attribution := _make_label("地理数据 © OpenStreetMap", 14, MUTED_INK, false)
 	attribution.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	attribution.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	attribution.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -946,9 +946,9 @@ func _build_atlas(scene_info: Dictionary) -> void:
 
 	_place_name = _make_label("", 23, INK)
 	body.add_child(_place_name)
-	_place_status = _make_label("", 14, TEAL, false)
+	_place_status = _make_label("", 16, TEAL, false)
 	body.add_child(_place_status)
-	_place_description = _make_label("", 16, MUTED_INK)
+	_place_description = _make_label("", 18, MUTED_INK)
 	body.add_child(_place_description)
 	_departure = _make_button("", "HangzhouDepart", _depart_selected_place)
 	_departure.focus_mode = Control.FOCUS_ALL
@@ -958,7 +958,7 @@ func _build_atlas(scene_info: Dictionary) -> void:
 	var filters := OptionButton.new()
 	_atlas_filters = filters
 	filters.name = "HangzhouMapFilter"
-	filters.add_theme_font_size_override("font_size", 16)
+	filters.add_theme_font_size_override("font_size", 18)
 	filters.add_theme_color_override("font_color", INK)
 	filters.add_theme_color_override("font_hover_color", INK)
 	filters.add_theme_color_override("font_pressed_color", INK)
@@ -1005,7 +1005,7 @@ func _build_atlas(scene_info: Dictionary) -> void:
 		swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		key.add_child(swatch)
-		key.add_child(_make_label(item[1], 13, MUTED_INK, false))
+		key.add_child(_make_label(item[1], 15, MUTED_INK, false))
 	_rebuild_atlas_directory()
 
 
@@ -1034,7 +1034,7 @@ func _rebuild_atlas_directory() -> void:
 			return _atlas_filter != 1 or _places[id].has("action"))
 		if ids.is_empty():
 			continue
-		_atlas_directory.add_child(_make_label(group.label, 15, TEAL, false))
+		_atlas_directory.add_child(_make_label(group.label, 17, TEAL, false))
 		var row := HFlowContainer.new()
 		row.add_theme_constant_override("h_separation", 6)
 		row.add_theme_constant_override("v_separation", 5)
@@ -1057,7 +1057,7 @@ func _make_atlas_marker(place: Dictionary) -> Button:
 	var marker := _make_button(str(place.short), "HangzhouPin_" + str(place.id), _select_place.bind(place.id))
 	marker.focus_mode = Control.FOCUS_ALL
 	marker.custom_minimum_size.y = 26.0
-	marker.add_theme_font_size_override("font_size", 14)
+	marker.add_theme_font_size_override("font_size", 16)
 	marker.add_theme_color_override("font_color", Color("#833b28") if place.has("action") else MUTED_INK)
 	marker.tooltip_text = str(place.name)
 	return marker

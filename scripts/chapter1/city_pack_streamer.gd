@@ -219,7 +219,7 @@ func _begin_stream(city_id: String, user_path: String, on_ready: Callable, on_ca
 
 	var sub := Label.new()
 	sub.text = "首次入城按需载入 2D 长卷与坊市风物分包，载入后本次游玩即可随时出入。"
-	sub.add_theme_font_size_override("font_size", 14)
+	sub.add_theme_font_size_override("font_size", 16)
 	sub.add_theme_color_override("font_color", MUTED)
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(sub)
@@ -244,7 +244,7 @@ func _begin_stream(city_id: String, user_path: String, on_ready: Callable, on_ca
 
 	_status_lbl = Label.new()
 	_status_lbl.text = "正在连接分包文件…"
-	_status_lbl.add_theme_font_size_override("font_size", 14)
+	_status_lbl.add_theme_font_size_override("font_size", 16)
 	_status_lbl.add_theme_color_override("font_color", JADE)
 	vb.add_child(_status_lbl)
 

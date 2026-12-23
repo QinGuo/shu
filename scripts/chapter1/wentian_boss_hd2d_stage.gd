@@ -55,7 +55,7 @@ func _build_sanctum_banner_ui() -> void:
 	_banner_panel.add_theme_stylebox_override("panel", box)
 	_banner_label = Label.new()
 	_banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_banner_label.add_theme_font_size_override("font_size", 18)
+	_banner_label.add_theme_font_size_override("font_size", 20)
 	_banner_label.add_theme_color_override("font_color", Color("#fff2c6"))
 	_banner_panel.add_child(_banner_label)
 	add_child(_banner_panel)

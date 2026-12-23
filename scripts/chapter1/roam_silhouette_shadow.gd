@@ -4,6 +4,7 @@ extends Control
 
 static var _park_shadow_shader: Shader
 static var _boot_pad_cache: Dictionary = {}
+static var global_shadow_taps: int = 12
 
 var sun_offset: Vector2 = Vector2(16.0, -5.5)
 var sun_rot: float = -0.18
@@ -50,6 +51,7 @@ uniform float contact_opacity = 0.76;
 uniform vec3 shadow_mul_rgb = vec3(0.54, 0.62, 0.72);
 uniform float wind_time = 0.0;
 uniform float wind_strength = 0.35;
+uniform int shadow_taps = 12;
 
 float samp_sprite_a(vec2 lu) {
 	if (lu.x < 0.0 || lu.x > 1.0 || lu.y < 0.0 || lu.y > 1.0) {
@@ -82,9 +84,14 @@ void fragment() {
 			float ign_rot = fract(52.9829189 * fract(dot(floor(FRAGCOORD.xy), vec2(0.06711056, 0.00583715)))) * 0.52;
 			float acc = 0.0;
 			float w_sum = 0.0;
+			int tap_n = clamp(shadow_taps, 4, 12);
+			float tap_nf = float(tap_n);
 			for (int i = 0; i < 12; i++) {
+				if (i >= tap_n) {
+					break;
+				}
 				float fi = float(i);
-				float r_i = sqrt((fi + 0.5) / 12.0);
+				float r_i = sqrt((fi + 0.5) / tap_nf);
 				float theta = fi * 2.39996323 + ign_rot;
 				vec2 off = vec2(cos(theta), sin(theta)) * (r_i * blur_uv);
 				float w = exp(-r_i * r_i * 1.35);
@@ -265,6 +272,7 @@ func sync_silhouette_region(
 	_sil_mat.set_shader_parameter("shadow_mul_rgb", Vector3(mul_rgb.r, mul_rgb.g, mul_rgb.b))
 	_sil_mat.set_shader_parameter("wind_time", w_time)
 	_sil_mat.set_shader_parameter("wind_strength", w_str)
+	_sil_mat.set_shader_parameter("shadow_taps", global_shadow_taps)
 
 	if not _has_sprite:
 		_has_sprite = true

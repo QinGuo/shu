@@ -77,7 +77,14 @@ func _sync_responsive_size() -> void:
 	var vp := get_viewport_rect().size if is_inside_tree() else Vector2.ZERO
 	if vp.x <= 0.0 or vp.y <= 0.0:
 		vp = size if (size.x > 0.0 and size.y > 0.0) else Vector2(1440.0, 900.0)
-	_frame.custom_minimum_size = Vector2(minf(1180.0, maxf(320.0, vp.x - 16.0)), minf(840.0, maxf(300.0, vp.y - 16.0)))
+	var narrow := (vp.x > 0.0 and vp.x < 720.0)
+	var compact_h := (vp.y > 0.0 and vp.y < 780.0)
+	var want_scroll := narrow or compact_h
+	var has_scroll := (_frame.find_child("Chapter2MobileScroll", true, false) != null)
+	if want_scroll != has_scroll:
+		_rebuild()
+		return
+	_frame.custom_minimum_size = Vector2(minf(1180.0, maxf(320.0, vp.x - 16.0)), minf(640.0 if compact_h else 840.0, maxf(300.0, vp.y - (80.0 if compact_h else 16.0))))
 
 
 func present(progress: Dictionary, profile: Dictionary, free_practice: bool, theme_res: Theme = null, flags: Dictionary = {}, last_won_stop := "", state_dict: Dictionary = {}) -> void:
@@ -120,7 +127,7 @@ func _btn(txt: String, nm: String, cb: Callable, primary := false, dis := false)
 	b.text = txt
 	b.disabled = dis
 	b.focus_mode = Control.FOCUS_ALL
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 16)
 	var bg := JADE if primary else PAPER_CARD
 	var br := GOLD if primary else Color("#9e8a66")
 	b.add_theme_stylebox_override("normal", _style_box(bg, br, 1, 5, 8))
@@ -147,8 +154,9 @@ func _rebuild() -> void:
 	if vp.x <= 0.0 or vp.y <= 0.0:
 		vp = size if (size.x > 0.0 and size.y > 0.0) else Vector2(1440.0, 900.0)
 	var narrow := (vp.x > 0.0 and vp.x < 720.0)
-	frame.custom_minimum_size = Vector2(minf(1180.0, maxf(320.0, vp.x - 16.0)), minf(840.0, maxf(340.0, vp.y - 16.0)))
-	frame.add_theme_stylebox_override("panel", _style_box(PAPER, GOLD, 2, 10, 12 if narrow else 16))
+	var compact_h := (vp.y > 0.0 and vp.y < 780.0)
+	frame.custom_minimum_size = Vector2(minf(1180.0, maxf(320.0, vp.x - 16.0)), minf(640.0 if compact_h else 840.0, maxf(340.0, vp.y - (80.0 if compact_h else 16.0))))
+	frame.add_theme_stylebox_override("panel", _style_box(PAPER, GOLD, 2, 10, 12 if (narrow or compact_h) else 16))
 	center.add_child(frame)
 
 	var root := VBoxContainer.new()
@@ -190,10 +198,10 @@ func _rebuild() -> void:
 		hdr_btns.add_child(hb)
 	hdr.add_child(hdr_btns)
 
-	_status_lbl = _lbl("择一处江湖地标启程试剑；连破三关即可解锁出蜀真结局。", 13, MUTED, true)
+	_status_lbl = _lbl("择一处江湖地标启程试剑；连破三关即可解锁出蜀真结局。", 15, MUTED, true)
 	root.add_child(_status_lbl)
 
-	var mobile_scroll := narrow or (vp.y > 0.0 and vp.y < 620.0)
+	var mobile_scroll := narrow or compact_h
 	var body: VBoxContainer = root
 	if mobile_scroll:
 		var outer_scroll := ScrollContainer.new()
@@ -230,7 +238,7 @@ func _rebuild() -> void:
 		var stage_done := bool(rms[1])
 		var chip_r := PanelContainer.new()
 		chip_r.add_theme_stylebox_override("panel", _style_box(Color("#274d40") if stage_done else PAPER_CARD, GOLD if stage_done else Color("#b6a481"), 1, 5, 4))
-		chip_r.add_child(_lbl(("★ " if stage_done else "◆ ") + str(rms[0]), 11, Color("#fff7dc") if stage_done else INK))
+		chip_r.add_child(_lbl(("★ " if stage_done else "◆ ") + str(rms[0]), 13, Color("#fff7dc") if stage_done else INK))
 		rm_row.add_child(chip_r)
 	var b_rm_th := _btn("定位天衡绝顶", "Ch2RoadmapJumpTianhengBtn", func() -> void:
 		_selected_stop_id = "ch2_tianheng_summit"
@@ -238,13 +246,13 @@ func _rebuild() -> void:
 		stop_selected.emit("ch2_tianheng_summit")
 	, false, false)
 	b_rm_th.custom_minimum_size.y = 26
-	b_rm_th.add_theme_font_size_override("font_size", 11)
+	b_rm_th.add_theme_font_size_override("font_size", 13)
 	rm_row.add_child(b_rm_th)
 	var b_rm_ch3 := _btn("前往第三章 →", "Ch2ProceedToCh3BannerBtn", func() -> void:
 		open_chapter3_requested.emit()
 	, cleared >= 3 or th_won_top, false)
 	b_rm_ch3.custom_minimum_size.y = 26
-	b_rm_ch3.add_theme_font_size_override("font_size", 11)
+	b_rm_ch3.add_theme_font_size_override("font_size", 13)
 	rm_row.add_child(b_rm_ch3)
 	var next_obj := "当前建议："
 	if cleared < 3:
@@ -257,7 +265,7 @@ func _rebuild() -> void:
 		next_obj += "三阵既胜，即赴第三章末尾「雁门北关赴援」四人并肩护守山河！"
 	else:
 		next_obj += "全线主线皆已通关！可回看群像演剧、登青城论剑塔或挑战全胜彩蛋。"
-	var next_obj_lbl := _lbl(next_obj, 11, JADE if th_won_top else CRIMSON, true)
+	var next_obj_lbl := _lbl(next_obj, 13, JADE if th_won_top else CRIMSON, true)
 	next_obj_lbl.name = "Ch2NextObjectiveLabel"
 	rm_v.add_child(next_obj_lbl)
 	body.add_child(roadmap_banner)
@@ -271,15 +279,15 @@ func _rebuild() -> void:
 	if honor_list.is_empty():
 		var chip0 := PanelContainer.new()
 		chip0.add_theme_stylebox_override("panel", _style_box(PAPER_CARD, Color("#b6a481"), 1, 5, 4))
-		chip0.add_child(_lbl("江湖名号：初出蜀山 · 待立清名", 11, MUTED))
+		chip0.add_child(_lbl("江湖名号：初出蜀山 · 待立清名", 13, MUTED))
 		title_rib.add_child(chip0)
 	else:
-		var lbl_h := _lbl("已立名号：", 12, INK)
+		var lbl_h := _lbl("已立名号：", 14, INK)
 		title_rib.add_child(lbl_h)
 		for ht: String in honor_list:
 			var hchip := PanelContainer.new()
 			hchip.add_theme_stylebox_override("panel", _style_box(Color("#2d5a4c"), GOLD, 1, 5, 4))
-			hchip.add_child(_lbl("★ " + ht, 11, Color("#fff7dc")))
+			hchip.add_child(_lbl("★ " + ht, 13, Color("#fff7dc")))
 			title_rib.add_child(hchip)
 	body.add_child(title_rib)
 
@@ -292,9 +300,9 @@ func _rebuild() -> void:
 		var yc_v := VBoxContainer.new()
 		yc_v.add_theme_constant_override("separation", 2)
 		yc_banner.add_child(yc_v)
-		yc_v.add_child(_lbl("%s　｜　%s" % [str(yc.get("headline", "")), str(yc.get("bonus_desc", ""))], 12, JADE, true))
+		yc_v.add_child(_lbl("%s  ｜  %s" % [str(yc.get("headline", "")), str(yc.get("bonus_desc", ""))], 14, JADE, true))
 		var b_map := yc.get("banter", {}) as Dictionary
-		var b_lbl := _lbl(str(b_map.get(active_comp, b_map.get("tinglan", ""))), 12, Color("#493927"), true)
+		var b_lbl := _lbl(str(b_map.get(active_comp, b_map.get("tinglan", ""))), 14, Color("#493927"), true)
 		b_lbl.name = "Ch2YearBanterLabel"
 		yc_v.add_child(b_lbl)
 		body.add_child(yc_banner)
@@ -305,7 +313,7 @@ func _rebuild() -> void:
 	comp_bar.add_theme_constant_override("h_separation", 8)
 	comp_bar.add_theme_constant_override("v_separation", 4)
 	body.add_child(comp_bar)
-	var comp_lbl := _lbl("战前点将：", 13, INK)
+	var comp_lbl := _lbl("战前点将：", 15, INK)
 	comp_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	comp_bar.add_child(comp_lbl)
 	for cmp: Dictionary in Chapter1BuildSystem.COMPANIONS:
@@ -316,7 +324,7 @@ func _rebuild() -> void:
 		var cb_lbl := ("★ " + cname) if is_sel else (cname if unlocked_c else cname + "（未结识）")
 		var cb := _btn(cb_lbl, "Ch2CompBtn_" + cid, func() -> void: companion_selected.emit(cid), is_sel, not unlocked_c)
 		cb.custom_minimum_size.y = 32
-		cb.add_theme_font_size_override("font_size", 13)
+		cb.add_theme_font_size_override("font_size", 15)
 		comp_bar.add_child(cb)
 
 	# Interactive Ink-Wash World Map (蜀山 -> 成都 -> 杭州 -> 江南古剑坛 + 青城论剑塔)
@@ -367,9 +375,9 @@ func _rebuild() -> void:
 		var vb := VBoxContainer.new()
 		vb.add_theme_constant_override("separation", 2)
 		p.add_child(vb)
-		vb.add_child(_lbl(str(st["title"]), 14, INK, true))
-		vb.add_child(_lbl("守关：%s  ·  %s" % [str(st["boss"]), str(st["place"])], 11, CRIMSON, true))
-		vb.add_child(_lbl("赏格：%s" % str(st["reward_desc"]), 11, JADE, true))
+		vb.add_child(_lbl(str(st["title"]), 16, INK, true))
+		vb.add_child(_lbl("守关：%s  ·  %s" % [str(st["boss"]), str(st["place"])], 13, CRIMSON, true))
+		vb.add_child(_lbl("赏格：%s" % str(st["reward_desc"]), 13, JADE, true))
 		var btn_txt := "★ 已破此关（可再战）" if won else ("查看行程与方略" if unlocked else "需先破成都、杭州两关")
 		var sb := _btn(btn_txt, "Ch2StopBtn_" + sid, func() -> void:
 			_selected_stop_id = sid
@@ -377,7 +385,7 @@ func _rebuild() -> void:
 			stop_selected.emit(sid)
 		, sel, not unlocked)
 		sb.custom_minimum_size.y = 30
-		sb.add_theme_font_size_override("font_size", 12)
+		sb.add_theme_font_size_override("font_size", 14)
 		vb.add_child(sb)
 		_cards_row.add_child(p)
 
@@ -398,15 +406,15 @@ func _rebuild() -> void:
 		var hvb := VBoxContainer.new()
 		hvb.add_theme_constant_override("separation", 2)
 		hp.add_child(hvb)
-		hvb.add_child(_lbl(str(hd["title"]), 13, CRIMSON, true))
-		hvb.add_child(_lbl("守关：%s  ·  %s" % [str(hd["boss"]), str(hd["reward_desc"])], 11, INK, true))
+		hvb.add_child(_lbl(str(hd["title"]), 15, CRIMSON, true))
+		hvb.add_child(_lbl("守关：%s  ·  %s" % [str(hd["boss"]), str(hd["reward_desc"])], 13, INK, true))
 		var hbtn := _btn("★ 已破相（可再战）" if hwon else "查看红颜合战 · 破相演武", "Ch2StopBtn_" + hsid, func() -> void:
 			_selected_stop_id = hsid
 			_rebuild()
 			stop_selected.emit(hsid)
 		, hsel, false)
 		hbtn.custom_minimum_size.y = 28
-		hbtn.add_theme_font_size_override("font_size", 12)
+		hbtn.add_theme_font_size_override("font_size", 14)
 		hvb.add_child(hbtn)
 		duet_row.add_child(hp)
 
@@ -422,8 +430,8 @@ func _rebuild() -> void:
 	var th_v := VBoxContainer.new()
 	th_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	th_v.add_theme_constant_override("separation", 1)
-	th_v.add_child(_lbl("★ 终局主线 · 天衡绝顶 · 归寂封剑" + ("（已破阵）" if th_won else ""), 13, CRIMSON))
-	th_v.add_child(_lbl("天衡尊者·萧止戈 × 残戏客·莫笑生 · 破除封剑大阵并揭开双煞终局真相（260 钱文 + 楚汐/红缨情义 +15）", 11, INK, true))
+	th_v.add_child(_lbl("★ 终局主线 · 天衡绝顶 · 归寂封剑" + ("（已破阵）" if th_won else ""), 15, CRIMSON))
+	th_v.add_child(_lbl("天衡尊者·萧止戈 × 残戏客·莫笑生 · 破除封剑大阵并揭开双煞终局真相（260 钱文 + 楚汐/红缨情义 +15）", 13, INK, true))
 	th_h.add_child(th_v)
 	var th_btn := _btn("★ 已破阵（可再战）" if th_won else "查看终局主线 · 决战天衡", "Ch2StopBtn_ch2_tianheng_summit", func() -> void:
 		_selected_stop_id = "ch2_tianheng_summit"
@@ -431,7 +439,7 @@ func _rebuild() -> void:
 		stop_selected.emit("ch2_tianheng_summit")
 	, th_sel, false)
 	th_btn.custom_minimum_size.y = 30
-	th_btn.add_theme_font_size_override("font_size", 12)
+	th_btn.add_theme_font_size_override("font_size", 14)
 	th_h.add_child(th_btn)
 	body.add_child(th_card)
 
@@ -457,14 +465,14 @@ func _rebuild() -> void:
 		var dv := VBoxContainer.new()
 		dv.add_theme_constant_override("separation", 6)
 		panel.add_child(dv)
-		dv.add_child(_lbl("%s · 战前见闻" % str(sel_stop["title"]), 17, JADE))
-		dv.add_child(_lbl(str(sel_stop["intro"]), 14, INK, true))
+		dv.add_child(_lbl("%s · 战前见闻" % str(sel_stop["title"]), 19, JADE))
+		dv.add_child(_lbl(str(sel_stop["intro"]), 16, INK, true))
 		for dlg_line: String in sel_stop.get("pre_dialogue", []):
-			dv.add_child(_lbl("  " + dlg_line, 13, Color("#4a3b2a"), true))
-		dv.add_child(_lbl(Director.companion_dialogue_note(_selected_stop_id, str(_profile.get("companion_id", "tinglan"))), 13, CRIMSON, true))
+			dv.add_child(_lbl("  " + dlg_line, 15, Color("#4a3b2a"), true))
+		dv.add_child(_lbl(Director.companion_dialogue_note(_selected_stop_id, str(_profile.get("companion_id", "tinglan"))), 15, CRIMSON, true))
 		var rel_react := Director.relic_reaction(_selected_stop_id, _profile)
 		if not rel_react.is_empty():
-			var rl := _lbl(rel_react, 13, Color("#7c3812"), true)
+			var rl := _lbl(rel_react, 15, Color("#7c3812"), true)
 			rl.name = "Chapter2RelicReactionLabel"
 			dv.add_child(rl)
 		var stop_cast_map := {
@@ -496,7 +504,7 @@ func _rebuild() -> void:
 				c_tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 				c_tr.texture = ActorCls.get_bust_expression_texture(str(cs[0]), str(cs[2]))
 				ch_b.add_child(c_tr)
-				var c_lb := _lbl(str(cs[1]), 12, INK)
+				var c_lb := _lbl(str(cs[1]), 14, INK)
 				c_lb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				ch_b.add_child(c_lb)
 				c_chip.add_child(ch_b)
@@ -574,7 +582,7 @@ func _rebuild() -> void:
 				cb.custom_minimum_size.y = 38
 				dv.add_child(cb)
 			else:
-				dv.add_child(_lbl("双城风物提示：" + str(city_boon.get("hint", "")), 12, MUTED, true))
+				dv.add_child(_lbl("双城风物提示：" + str(city_boon.get("hint", "")), 14, MUTED, true))
 		_detail_box.add_child(panel)
 
 	if not _last_won_stop.is_empty():
@@ -587,7 +595,7 @@ func _rebuild() -> void:
 			var pvb := VBoxContainer.new()
 			pvb.add_theme_constant_override("separation", 6)
 			post_card.add_child(pvb)
-			pvb.add_child(_lbl("★ 战果捷报 · %s" % str(won_stop.get("title", "")), 16, CRIMSON))
+			pvb.add_child(_lbl("★ 战果捷报 · %s" % str(won_stop.get("title", "")), 18, CRIMSON))
 			var loot_scroll := HBoxContainer.new()
 			loot_scroll.name = "Chapter2VictoryLootScroll"
 			loot_scroll.add_theme_constant_override("separation", 8)
@@ -601,10 +609,10 @@ func _rebuild() -> void:
 			]:
 				var chip := PanelContainer.new()
 				chip.add_theme_stylebox_override("panel", _style_box(Color("#2f584c"), GOLD, 1, 5, 5))
-				chip.add_child(_lbl(badge_t, 12, Color("#fff8e4")))
+				chip.add_child(_lbl(badge_t, 14, Color("#fff8e4")))
 				loot_scroll.add_child(chip)
 			for pl: Variant in post_lines:
-				pvb.add_child(_lbl(str(pl), 13, INK, true))
+				pvb.add_child(_lbl(str(pl), 15, INK, true))
 			var post_act_row := HBoxContainer.new()
 			post_act_row.add_theme_constant_override("separation", 10)
 			pvb.add_child(post_act_row)
@@ -641,8 +649,8 @@ func _rebuild() -> void:
 	var gv := VBoxContainer.new()
 	gv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gv.add_theme_constant_override("separation", 2)
-	gv.add_child(_lbl("★ 二周目 / 破关彩蛋 · 余观涛青松试剑" + ("（已胜出）" if g_won else ""), 15, JADE if guantao_open else MUTED))
-	gv.add_child(_lbl("通关任意周目或破开江湖任意一关即可解锁与余观涛师叔实战讨教。" if not guantao_open else "余观涛师叔已备好青松剑，随时可点击查看招式与接战。", 12, INK if guantao_open else MUTED, true))
+	gv.add_child(_lbl("★ 二周目 / 破关彩蛋 · 余观涛青松试剑" + ("（已胜出）" if g_won else ""), 17, JADE if guantao_open else MUTED))
+	gv.add_child(_lbl("通关任意周目或破开江湖任意一关即可解锁与余观涛师叔实战讨教。" if not guantao_open else "余观涛师叔已备好青松剑，随时可点击查看招式与接战。", 14, INK if guantao_open else MUTED, true))
 	gh.add_child(gv)
 	gh.add_child(_btn("查看切磋" if guantao_open else "尚未解锁", "Ch2StopBtn_ch2_ngplus_guantao", func() -> void:
 		_selected_stop_id = "ch2_ngplus_guantao"
@@ -661,7 +669,7 @@ func _rebuild() -> void:
 	var tv := VBoxContainer.new()
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tv.add_theme_constant_override("separation", 2)
-	tv.add_child(_lbl("◆ 重复挑战玩法 · 青城论剑塔（五层连战）", 15, CRIMSON))
+	tv.add_child(_lbl("◆ 重复挑战玩法 · 青城论剑塔（五层连战）", 17, CRIMSON))
 	tv.add_child(_lbl("连战成都、杭州、松院至苍玄古坛五层名宿，每破一层可三选一机缘增益；当前纪录：最高第 %d / 5 层 · 已登顶 %d 次。" % [
 		int(leg.get("tower_best_floor", 0)),
 		int(leg.get("tower_clears", 0)),
@@ -678,8 +686,8 @@ func _rebuild() -> void:
 		var evb := VBoxContainer.new()
 		evb.add_theme_constant_override("separation", 6)
 		ep_card.add_child(evb)
-		evb.add_child(_lbl("★ " + str(ep["title"]), 18, CRIMSON))
-		evb.add_child(_lbl(str(ep["line"]), 14, INK, true))
+		evb.add_child(_lbl("★ " + str(ep["title"]), 20, CRIMSON))
+		evb.add_child(_lbl(str(ep["line"]), 16, INK, true))
 		var to_ch3_b := _btn("★ 前往第三章 · 中原大会与雁门北关 →", "Ch2TrueEndingToCh3Btn", func() -> void:
 			open_chapter3_requested.emit()
 		, true, false)
@@ -745,7 +753,7 @@ class _JianghuInkWorldMap extends Control:
 			btn.offset_bottom = 24
 			var stamp := " [破]" if won else (" [锁]" if locked else "")
 			btn.text = str(p["title"]) + stamp
-			btn.add_theme_font_size_override("font_size", 12)
+			btn.add_theme_font_size_override("font_size", 14)
 			var st := StyleBoxFlat.new()
 			st.bg_color = Color("#2f584c") if pid == "_tower" else (Color("#dfece4") if won else (Color("#7c2f24") if sel else Color("#f7eed8")))
 			st.border_color = Color("#ffd573") if sel else (Color("#2d6355") if won else Color("#a68449"))

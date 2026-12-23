@@ -137,7 +137,7 @@ func _rebuild_ui() -> void:
 		mode_lbl.text = "当前收录：蜀山一年 · 第 %d / 12 月" % MonthDirector.current_turn(_state)
 	else:
 		mode_lbl.text = "当前收录：第 %d 日正篇见闻" % int(_state.get("day", 1))
-	mode_lbl.add_theme_font_size_override("font_size", 13)
+	mode_lbl.add_theme_font_size_override("font_size", 15)
 	mode_lbl.add_theme_color_override("font_color", MUTED)
 	mode_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hdr.add_child(mode_lbl)
@@ -335,7 +335,7 @@ func _populate_geography(flags: Dictionary) -> void:
 	var ms_hdr := Label.new()
 	ms_hdr.name = "CityMilestonesSection"
 	ms_hdr.text = "二、成都与杭州双城探索里程碑（已解锁 %d / %d）" % [CityExplorationMilestones.unlocked_count(CityExplorationMilestones.load_progress()), CityExplorationMilestones.MILESTONES.size()]
-	ms_hdr.add_theme_font_size_override("font_size", 16)
+	ms_hdr.add_theme_font_size_override("font_size", 18)
 	ms_hdr.add_theme_color_override("font_color", INK)
 	_body_vbox.add_child(ms_hdr)
 	var ms_prog := CityExplorationMilestones.load_progress()
@@ -359,7 +359,7 @@ func _populate_geography(flags: Dictionary) -> void:
 func _add_header(txt: String) -> void:
 	var l := Label.new()
 	l.text = txt
-	l.add_theme_font_size_override("font_size", 16)
+	l.add_theme_font_size_override("font_size", 18)
 	l.add_theme_color_override("font_color", INK)
 	_body_vbox.add_child(l)
 
@@ -405,7 +405,7 @@ func _add_card_grid(entries: Array, cols: int) -> void:
 		var tl := Label.new()
 		tl.text = title_t
 		tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tl.add_theme_font_size_override("font_size", 15)
+		tl.add_theme_font_size_override("font_size", 17)
 		tl.add_theme_color_override("font_color", JADE if lit else INK)
 		row.add_child(tl)
 
@@ -413,7 +413,7 @@ func _add_card_grid(entries: Array, cols: int) -> void:
 		badge_p.add_theme_stylebox_override("panel", VisualWidgets.make_panel_style(JADE if lit else Color("#ded2bc"), JADE if lit else BORDER, 4, 1, 3))
 		var badge := Label.new()
 		badge.text = "已见闻" if lit else "未涉足"
-		badge.add_theme_font_size_override("font_size", 11)
+		badge.add_theme_font_size_override("font_size", 13)
 		badge.add_theme_color_override("font_color", Color("#fff8e4") if lit else MUTED)
 		badge_p.add_child(badge)
 		row.add_child(badge_p)
@@ -421,7 +421,7 @@ func _add_card_grid(entries: Array, cols: int) -> void:
 		var dl := Label.new()
 		dl.text = desc_t
 		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		dl.add_theme_font_size_override("font_size", 13)
+		dl.add_theme_font_size_override("font_size", 15)
 		dl.add_theme_color_override("font_color", INK if lit else MUTED)
 		vb.add_child(dl)
 
@@ -519,7 +519,7 @@ func _populate_endings(flags: Dictionary) -> void:
 		var tl := Label.new()
 		tl.text = "【%s】%s" % [str(row_d.get("seal", "蜀山")), str(row_d.get("title", ""))]
 		tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tl.add_theme_font_size_override("font_size", 14)
+		tl.add_theme_font_size_override("font_size", 16)
 		tl.add_theme_color_override("font_color", JADE if unlocked else INK)
 		top_r.add_child(tl)
 
@@ -536,7 +536,7 @@ func _populate_endings(flags: Dictionary) -> void:
 		var dl := Label.new()
 		dl.text = sub_txt
 		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		dl.add_theme_font_size_override("font_size", 12)
+		dl.add_theme_font_size_override("font_size", 14)
 		dl.add_theme_color_override("font_color", INK if unlocked else MUTED)
 		vb.add_child(dl)
 
@@ -580,7 +580,7 @@ func _open_cg_lightbox(row_d: Dictionary) -> void:
 	var tl := Label.new()
 	tl.text = "结局画卷 · 【%s】%s%s" % [str(row_d.get("seal", "蜀山")), str(row_d.get("title", "")), ("" if unlocked else "（未解锁预览）")]
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tl.add_theme_font_size_override("font_size", 18)
+	tl.add_theme_font_size_override("font_size", 20)
 	tl.add_theme_color_override("font_color", INK)
 	hdr.add_child(tl)
 
@@ -611,7 +611,7 @@ func _open_cg_lightbox(row_d: Dictionary) -> void:
 	var cap := Label.new()
 	cap.text = "%s\n%s" % [str(row_d.get("poem", "")), str(row_d.get("epilogue", "")) if unlocked else ("解锁条件：" + str(row_d.get("req_desc", "")))]
 	cap.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	cap.add_theme_font_size_override("font_size", 14)
+	cap.add_theme_font_size_override("font_size", 16)
 	cap.add_theme_color_override("font_color", INK)
 	fv.add_child(cap)
 

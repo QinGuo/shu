@@ -105,6 +105,7 @@ var _city_lighting_id := ""
 var _city_time_phase := "day"
 static var _contact_shadow_shader_res: Shader = null
 static var _sun_shadow_shader_res: Shader = null
+static var global_shadow_taps: int = 12
 
 func setup(host: Node, actor_role: String, profile: Dictionary, at: Vector2) -> void:
 	stage = host
@@ -211,6 +212,7 @@ uniform vec2 sun_ground = vec2(0.40, -0.57);
 uniform float opacity = 0.42;
 uniform float penumbra_softness = 1.0;
 uniform vec3 shadow_rgb = vec3(0.10, 0.12, 0.18);
+uniform int shadow_taps = 12;
 
 void vertex() {
 	float h_frac = 1.0 - UV.y;
@@ -240,9 +242,14 @@ void fragment() {
 	float ign_rot = fract(52.9829189 * fract(dot(floor(FRAGCOORD.xy), vec2(0.06711056, 0.00583715)))) * 0.52;
 	float acc = 0.0;
 	float w_sum = 0.0;
+	int tap_n = clamp(shadow_taps, 4, 12);
+	float tap_nf = float(tap_n);
 	for (int i = 0; i < 12; i++) {
+		if (i >= tap_n) {
+			break;
+		}
 		float fi = float(i);
-		float r_i = sqrt((fi + 0.5) / 12.0);
+		float r_i = sqrt((fi + 0.5) / tap_nf);
 		float theta = fi * 2.39996323 + ign_rot;
 		float w = exp(-r_i * r_i * 1.35);
 		acc += samp_a(lu + vec2(cos(theta), sin(theta)) * (r_i * blur_uv)) * w;
@@ -336,6 +343,7 @@ func _apply_shadow_style_to_mat(sun_mat: ShaderMaterial) -> void:
 	sun_mat.set_shader_parameter("penumbra_softness", float(st["softness"]))
 	sun_mat.set_shader_parameter("shadow_rgb", st["rgb"] as Vector3)
 	sun_mat.set_shader_parameter("sun_ground", _stage_sun_ground())
+	sun_mat.set_shader_parameter("shadow_taps", global_shadow_taps)
 
 
 func _refresh_shadow_styles() -> void:
@@ -456,6 +464,7 @@ func _set_sheet_frame(spr: Sprite3D, sheet: Texture2D, idle: Texture2D, moving: 
 			bp = (LOCO_CELL.y - LOCO_FOOT_Y) / LOCO_CELL.y
 		sun_mat.set_shader_parameter("boot_pad", bp)
 		sun_mat.set_shader_parameter("sun_ground", _stage_sun_ground())
+		sun_mat.set_shader_parameter("shadow_taps", global_shadow_taps)
 
 
 func _apply_player_frame(moving: bool, dt: float) -> void:

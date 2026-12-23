@@ -4098,7 +4098,7 @@ func _build_ui(state: Dictionary) -> void:
 		pq_title.text = "%s · %s · %s" % [city_cn, raw_place, str(tod["tag"])]
 	else:
 		pq_title.text = "蜀山 · %s · %s" % [str(meta.get("name", "山门")), str(tod["tag"])]
-	pq_title.add_theme_font_size_override("font_size", 15)
+	pq_title.add_theme_font_size_override("font_size", 17)
 	pq_title.add_theme_color_override("font_color", Color("#fff4d8"))
 	pq_v.add_child(pq_title)
 	var pq_sub := Label.new()
@@ -4111,7 +4111,7 @@ func _build_ui(state: Dictionary) -> void:
 	else:
 		pq_sub.text = w_whisper if not w_whisper.is_empty() else str(meta.get("subtitle", ""))
 	pq_sub.clip_text = true
-	pq_sub.add_theme_font_size_override("font_size", 11)
+	pq_sub.add_theme_font_size_override("font_size", 13)
 	pq_sub.add_theme_color_override("font_color", Color("#d8c8aa"))
 	pq_v.add_child(pq_sub)
 
@@ -4122,7 +4122,7 @@ func _build_ui(state: Dictionary) -> void:
 	util_row.anchor_top = 0.0
 	util_row.offset_left = 20
 	util_row.offset_top = 92
-	util_row.offset_right = 278
+	util_row.offset_right = 360
 	util_row.offset_bottom = 480
 	util_row.add_theme_constant_override("separation", 5)
 	stage.add_child(util_row)
@@ -4134,7 +4134,7 @@ func _build_ui(state: Dictionary) -> void:
 		ub.tooltip_text = label_txt
 		ub.clip_text = true
 		ub.custom_minimum_size.y = 32
-		ub.add_theme_font_size_override("font_size", 12)
+		ub.add_theme_font_size_override("font_size", 14)
 		ub.add_theme_stylebox_override("normal", _pill_style(bg, brd))
 		ub.add_theme_stylebox_override("hover", _pill_style(bg.lightened(0.10), Color("#ffe29a")))
 		ub.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -4291,7 +4291,7 @@ func _build_ui(state: Dictionary) -> void:
 			cbtn.name = "CityStorySwitchBtn_" + ceid
 			cbtn.text = "%s%s" % [str(c_enc.get("place", "")).replace("成都 · ", "").replace("杭州 · ", ""), (" [已得]" if c_done else " ★")]
 			cbtn.custom_minimum_size = Vector2(138, 36)
-			cbtn.add_theme_font_size_override("font_size", 12)
+			cbtn.add_theme_font_size_override("font_size", 14)
 			cbtn.add_theme_stylebox_override("normal", _pill_style(CRIMSON if c_cur else Color(0.16, 0.13, 0.10, 0.88), Color("#ffe29a") if c_cur else GOLD))
 			cbtn.add_theme_stylebox_override("hover", _pill_style(CRIMSON.lightened(0.10) if c_cur else Color(0.25, 0.20, 0.15, 0.94), Color("#ffe29a")))
 			cbtn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -4311,7 +4311,7 @@ func _build_ui(state: Dictionary) -> void:
 			hbtn.name = "CityHeroineSwitchBtn_" + h_id
 			hbtn.text = ("★ %s · 终局重温" % h_name_cn) if bool(hp.get("truth_revealed", false)) else ("★ %s · 第%d/%d幕" % [h_name_cn, mini(h_tot_n, h_done_n + 1), h_tot_n])
 			hbtn.custom_minimum_size = Vector2(146, 36)
-			hbtn.add_theme_font_size_override("font_size", 12)
+			hbtn.add_theme_font_size_override("font_size", 14)
 			hbtn.add_theme_stylebox_override("normal", _pill_style(Color("#7a2e46") if h_is_cur else Color("#40212e"), Color("#ffe29a")))
 			hbtn.add_theme_stylebox_override("hover", _pill_style(Color("#933855"), Color("#ffe29a")))
 			hbtn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -4326,7 +4326,7 @@ func _build_ui(state: Dictionary) -> void:
 			xbtn.name = "CityStorySwitchBtn_" + x_eid
 			xbtn.text = "双城悬案 ★"
 			xbtn.custom_minimum_size = Vector2(118, 36)
-			xbtn.add_theme_font_size_override("font_size", 12)
+			xbtn.add_theme_font_size_override("font_size", 14)
 			xbtn.add_theme_stylebox_override("normal", _pill_style(Color("#6b2d44") if x_is_cur else Color("#36202a"), Color("#ffe29a")))
 			xbtn.add_theme_stylebox_override("hover", _pill_style(Color("#823855"), Color("#ffe29a")))
 			xbtn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -4352,7 +4352,7 @@ func _build_ui(state: Dictionary) -> void:
 			sb.name = "SceneSwitchBtn_" + sid
 			sb.text = "%s%s" % [str(sc["name"]), ("(%d)" % pending) if pending > 0 else ""]
 			sb.custom_minimum_size = Vector2(96, 36)
-			sb.add_theme_font_size_override("font_size", 12)
+			sb.add_theme_font_size_override("font_size", 14)
 			sb.add_theme_stylebox_override("normal", _pill_style(CRIMSON if is_cur else Color(0.16, 0.13, 0.10, 0.88), Color("#ffe29a") if is_cur else GOLD))
 			sb.add_theme_stylebox_override("hover", _pill_style(CRIMSON.lightened(0.10) if is_cur else Color(0.25, 0.20, 0.15, 0.94), Color("#ffe29a")))
 			sb.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -4444,7 +4444,7 @@ func _build_ui(state: Dictionary) -> void:
 	prop_btn.offset_right = 548.0
 	prop_btn.offset_top = 20.0
 	prop_btn.offset_bottom = 54.0
-	prop_btn.add_theme_font_size_override("font_size", 12)
+	prop_btn.add_theme_font_size_override("font_size", 14)
 	prop_btn.add_theme_stylebox_override("normal", _pill_style(Color(0.16, 0.13, 0.10, 0.86), GOLD))
 	prop_btn.add_theme_stylebox_override("hover", _pill_style(Color(0.25, 0.20, 0.14, 0.94), Color("#ffe49e")))
 	prop_btn.add_theme_color_override("font_color", Color("#fff4d8"))
@@ -4465,7 +4465,7 @@ func _build_ui(state: Dictionary) -> void:
 	toast_panel.add_theme_stylebox_override("panel", _pill_style(Color("#fbf5e6"), Color("#5d4224")))
 	var toast_lbl := Label.new()
 	toast_lbl.name = "StrollPropReactionLabel"
-	toast_lbl.add_theme_font_size_override("font_size", 12)
+	toast_lbl.add_theme_font_size_override("font_size", 14)
 	toast_lbl.add_theme_color_override("font_color", INK)
 	toast_lbl.clip_text = true
 	toast_panel.add_child(toast_lbl)
@@ -4505,7 +4505,7 @@ func _build_ui(state: Dictionary) -> void:
 	scenic_toggle_btn.offset_right = -24.0
 	scenic_toggle_btn.offset_top = 66.0
 	scenic_toggle_btn.offset_bottom = 96.0
-	scenic_toggle_btn.add_theme_font_size_override("font_size", 12)
+	scenic_toggle_btn.add_theme_font_size_override("font_size", 14)
 	scenic_toggle_btn.add_theme_stylebox_override("normal", _pill_style(Color("#26342e"), GOLD))
 	scenic_toggle_btn.add_theme_stylebox_override("hover", _pill_style(Color("#354a41"), Color("#ffe49e")))
 	scenic_toggle_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -4525,7 +4525,7 @@ func _build_ui(state: Dictionary) -> void:
 	_stroll_exit_scenic_btn.offset_right = -24.0
 	_stroll_exit_scenic_btn.offset_top = -54.0
 	_stroll_exit_scenic_btn.offset_bottom = -18.0
-	_stroll_exit_scenic_btn.add_theme_font_size_override("font_size", 12)
+	_stroll_exit_scenic_btn.add_theme_font_size_override("font_size", 14)
 	_stroll_exit_scenic_btn.add_theme_stylebox_override("normal", _pill_style(Color(0.14, 0.11, 0.09, 0.90), Color("#ffe49e")))
 	_stroll_exit_scenic_btn.add_theme_stylebox_override("hover", _pill_style(Color(0.24, 0.19, 0.14, 0.96), Color("#ffe49e")))
 	_stroll_exit_scenic_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -4588,8 +4588,8 @@ func _build_ui(state: Dictionary) -> void:
 	if not qid_now.is_empty():
 		_q_prefix = "【支线 · %s（第 %d/3 步）】" % [_quest_title_for(qid_now), int(_enc.get("quest_stage", 1))]
 	_place_text = str(_enc.get("place", "蜀山"))
-	_speaker_lbl.text = "%s%s　·　%s" % [_q_prefix, str(_enc.get("speaker", "山门故知")), _place_text]
-	_speaker_lbl.add_theme_font_size_override("font_size", 15)
+	_speaker_lbl.text = "%s%s  ·  %s" % [_q_prefix, str(_enc.get("speaker", "山门故知")), _place_text]
+	_speaker_lbl.add_theme_font_size_override("font_size", 17)
 	_speaker_lbl.add_theme_color_override("font_color", CRIMSON)
 	_speaker_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_speaker_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -4602,7 +4602,7 @@ func _build_ui(state: Dictionary) -> void:
 	_stroll_mood_lbl = Label.new()
 	_stroll_mood_lbl.name = "StrollSpeakerMoodLabel"
 	_stroll_mood_lbl.text = "微笑"
-	_stroll_mood_lbl.add_theme_font_size_override("font_size", 11)
+	_stroll_mood_lbl.add_theme_font_size_override("font_size", 13)
 	_stroll_mood_lbl.add_theme_color_override("font_color", JADE)
 	_stroll_mood_pill.add_child(_stroll_mood_lbl)
 	top_r.add_child(_stroll_mood_pill)
@@ -4611,7 +4611,7 @@ func _build_ui(state: Dictionary) -> void:
 	var s_now := BuildSystem.get_stat(state, "silver", _free)
 	var e_tag := Label.new()
 	e_tag.text = "精力 %d (-%d) · 钱文 %d" % [e_now, ENERGY_COST, s_now]
-	e_tag.add_theme_font_size_override("font_size", 13)
+	e_tag.add_theme_font_size_override("font_size", 15)
 	e_tag.add_theme_color_override("font_color", JADE if e_now >= ENERGY_COST else CRIMSON)
 	top_r.add_child(e_tag)
 
@@ -4624,7 +4624,7 @@ func _build_ui(state: Dictionary) -> void:
 	_bubble_lbl = Label.new()
 	_bubble_lbl.name = "StrollSpeechText"
 	_bubble_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_bubble_lbl.add_theme_font_size_override("font_size", 16)
+	_bubble_lbl.add_theme_font_size_override("font_size", 18)
 	_bubble_lbl.add_theme_color_override("font_color", INK)
 	_bubble_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_bubble_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -4644,7 +4644,7 @@ func _build_ui(state: Dictionary) -> void:
 	_next_beat_btn = Button.new()
 	_next_beat_btn.name = "StrollNextBeatButton"
 	_next_beat_btn.custom_minimum_size = Vector2(146, 30)
-	_next_beat_btn.add_theme_font_size_override("font_size", 12)
+	_next_beat_btn.add_theme_font_size_override("font_size", 14)
 	_next_beat_btn.add_theme_stylebox_override("normal", _pill_style(Color("#4c3219"), GOLD))
 	_next_beat_btn.add_theme_stylebox_override("hover", _pill_style(Color("#664422"), Color("#ffe29a")))
 	_next_beat_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -4655,7 +4655,7 @@ func _build_ui(state: Dictionary) -> void:
 	_close_btn.name = "StrollCloseButton"
 	_close_btn.text = "暂且告退 [Esc]"
 	_close_btn.custom_minimum_size = Vector2(148, 30)
-	_close_btn.add_theme_font_size_override("font_size", 13)
+	_close_btn.add_theme_font_size_override("font_size", 15)
 	_close_btn.add_theme_stylebox_override("normal", _pill_style(Color("#ebe0c8"), Color("#8e754f")))
 	_close_btn.add_theme_stylebox_override("hover", _pill_style(Color("#f7eed8"), GOLD))
 	_close_btn.add_theme_color_override("font_color", INK)
@@ -4697,7 +4697,7 @@ func _build_ui(state: Dictionary) -> void:
 		cb.set_meta("skill_check_passed", chk_ok)
 		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		cb.add_theme_font_size_override("font_size", 12 if has_three else 14)
+		cb.add_theme_font_size_override("font_size", 14 if has_three else 16)
 		if chk_has:
 			if chk_ok:
 				cb.add_theme_stylebox_override("normal", _pill_style(Color("#78521a"), Color("#ffe082")))
@@ -4795,14 +4795,14 @@ func _on_choice_pressed(choice_idx: int) -> void:
 			str(granted.get("name", "")),
 			("（%s套）" % set_n) if not set_n.is_empty() else ""
 		]
-		rt_lbl.add_theme_font_size_override("font_size", 15)
+		rt_lbl.add_theme_font_size_override("font_size", 17)
 		rt_lbl.add_theme_color_override("font_color", Color("#ffe79b"))
 		r_vb.add_child(rt_lbl)
 
 		var re_lbl := Label.new()
 		re_lbl.text = str(granted.get("effect_desc", ""))
 		re_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		re_lbl.add_theme_font_size_override("font_size", 12)
+		re_lbl.add_theme_font_size_override("font_size", 14)
 		re_lbl.add_theme_color_override("font_color", Color("#f8eccf"))
 		r_vb.add_child(re_lbl)
 
@@ -4812,7 +4812,7 @@ func _on_choice_pressed(choice_idx: int) -> void:
 		eq_btn.name = "QuickEquipRelicButton"
 		eq_btn.text = "★ 立即装备"
 		eq_btn.custom_minimum_size = Vector2(128, 40)
-		eq_btn.add_theme_font_size_override("font_size", 13)
+		eq_btn.add_theme_font_size_override("font_size", 15)
 		eq_btn.add_theme_stylebox_override("normal", _pill_style(Color("#24594a"), Color("#ffe082")))
 		eq_btn.add_theme_stylebox_override("hover", _pill_style(Color("#2f705d"), Color("#fff2b3")))
 		eq_btn.add_theme_color_override("font_color", Color("#fff9e6"))
@@ -5003,7 +5003,7 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		_bubble_box.set_tail_side(_active_beat_side)
 	if is_instance_valid(_speaker_lbl):
 		var sp_txt := str(b.get("speaker", str(_enc.get("speaker", "山门故知"))))
-		_speaker_lbl.text = "%s%s　·　%s" % [_q_prefix, sp_txt, _place_text]
+		_speaker_lbl.text = "%s%s  ·  %s" % [_q_prefix, sp_txt, _place_text]
 	var sp_cid := "jiang" if _active_beat_side == "left" else str(_enc.get("companion", "tinglan"))
 	_update_stroll_speaker_avatar(sp_cid, h_expr if _active_beat_side == "left" else n_expr)
 	if is_instance_valid(_bubble_lbl):

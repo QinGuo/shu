@@ -161,13 +161,13 @@ static func build_slice_tracker_card(state: Dictionary, locked: bool, on_step_ac
 	var title := Label.new()
 	title.text = "◆ 可玩切片 · 四幕指引"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.add_theme_font_size_override("font_size", 15)
+	title.add_theme_font_size_override("font_size", 17)
 	title.add_theme_color_override("font_color", JADE)
 	hdr.add_child(title)
 
 	var badge := Label.new()
 	badge.text = "已通关" if bool(info["all_done"]) else ("第 %d/4 幕" % mini(4, int(info["current_act"])))
-	badge.add_theme_font_size_override("font_size", 12)
+	badge.add_theme_font_size_override("font_size", 14)
 	badge.add_theme_color_override("font_color", CRIMSON if not bool(info["all_done"]) else GOLD)
 	hdr.add_child(badge)
 
@@ -177,7 +177,7 @@ static func build_slice_tracker_card(state: Dictionary, locked: bool, on_step_ac
 		var active := bool(act["active"])
 		var mark := "●" if done else ("▶" if active else "◇")
 		row.text = "%s %s·%s" % [mark, str(act["num"]), str(act["title"])]
-		row.add_theme_font_size_override("font_size", 12)
+		row.add_theme_font_size_override("font_size", 14)
 		if done:
 			row.add_theme_color_override("font_color", JADE)
 		elif active:
@@ -189,7 +189,7 @@ static func build_slice_tracker_card(state: Dictionary, locked: bool, on_step_ac
 	var hint_lbl := Label.new()
 	hint_lbl.text = str(info["hint"])
 	hint_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint_lbl.add_theme_font_size_override("font_size", 12)
+	hint_lbl.add_theme_font_size_override("font_size", 14)
 	hint_lbl.add_theme_color_override("font_color", INK)
 	vbox.add_child(hint_lbl)
 
@@ -200,7 +200,7 @@ static func build_slice_tracker_card(state: Dictionary, locked: bool, on_step_ac
 		btn.text = str(info["next_action_label"])
 		btn.disabled = locked
 		btn.custom_minimum_size.y = 32
-		btn.add_theme_font_size_override("font_size", 13)
+		btn.add_theme_font_size_override("font_size", 15)
 		var bs := StyleBoxFlat.new()
 		var is_climax := act_id in ["begin_courtyard_human_duel", "begin_wentian_boss_trial"]
 		bs.bg_color = CRIMSON if is_climax else JADE
@@ -251,7 +251,7 @@ static func build_finale_overlay(summary: Dictionary, profile: Dictionary, on_st
 
 	var sub := Label.new()
 	sub.text = "听雨受剑 · 问药修心 · 松院试锋 · 问天归真 —— 四幕剑道试炼已圆满收官"
-	sub.add_theme_font_size_override("font_size", 15)
+	sub.add_theme_font_size_override("font_size", 17)
 	sub.add_theme_color_override("font_color", JADE)
 	vbox.add_child(sub)
 
@@ -331,14 +331,14 @@ static func _add_finale_block(parent: VBoxContainer, heading: String, lines: Arr
 	p.add_child(vb)
 	var h := Label.new()
 	h.text = heading
-	h.add_theme_font_size_override("font_size", 16)
+	h.add_theme_font_size_override("font_size", 18)
 	h.add_theme_color_override("font_color", JADE)
 	vb.add_child(h)
 	for ln: Variant in lines:
 		var l := Label.new()
-		l.text = "• " + str(ln)
+		l.text = "· " + str(ln)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.add_theme_font_size_override("font_size", 14)
+		l.add_theme_font_size_override("font_size", 16)
 		l.add_theme_color_override("font_color", INK)
 		vb.add_child(l)
 	parent.add_child(p)

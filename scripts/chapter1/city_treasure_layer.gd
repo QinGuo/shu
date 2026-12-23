@@ -103,7 +103,7 @@ func setup(p_walker: Control, p_city: String, p_session: RefCounted, p_free: boo
 		b.text = "◆ 暗匣"
 		b.tooltip_text = str(e.get("label", ""))
 		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_font_size_override("font_size", 16)
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(0.36, 0.25, 0.08, 0.88)
 		sb.border_color = Color("#ffd978")
@@ -121,7 +121,7 @@ func setup(p_walker: Control, p_city: String, p_session: RefCounted, p_free: boo
 		_buttons[str(e["id"])] = b
 	_toast = Label.new()
 	_toast.name = "TreasureToast"
-	_toast.add_theme_font_size_override("font_size", 18)
+	_toast.add_theme_font_size_override("font_size", 20)
 	_toast.add_theme_color_override("font_color", Color("#fff3c4"))
 	_toast.add_theme_color_override("font_outline_color", Color("#3a2a10"))
 	_toast.add_theme_constant_override("outline_size", 6)

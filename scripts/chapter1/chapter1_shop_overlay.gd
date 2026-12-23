@@ -179,7 +179,7 @@ func _build() -> void:
 	var t := _lbl(str(data.get("title", "行商铺面")), 26, INK)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(t)
-	_balance_lbl = _lbl("", 17, Color("#8a6a24"))
+	_balance_lbl = _lbl("", 19, Color("#8a6a24"))
 	_balance_lbl.name = "ShopBalanceLabel"
 	hdr.add_child(_balance_lbl)
 	if city_id in ["shushan_market", "shushan_fair"]:
@@ -206,7 +206,7 @@ func _build() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 8)
 	shop_scroll.add_child(_list)
-	_feedback_lbl = _lbl("钱文可在宝匣、技艺与城中试剑中得来。", 14, JADE)
+	_feedback_lbl = _lbl("钱文可在宝匣、技艺与城中试剑中得来。", 16, JADE)
 	_feedback_lbl.name = "ShopFeedback"
 	_feedback_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(_feedback_lbl)
@@ -236,7 +236,7 @@ func _populate() -> void:
 		c.queue_free()
 	var flags := _flags_of(_session, _free)
 	var silver := BuildSystem.get_stat(_state_of(_session, _free), "silver", _free)
-	_balance_lbl.text = "身上钱文 %d 文　" % silver
+	_balance_lbl.text = "身上钱文 %d 文  " % silver
 	var data: Dictionary = shop_data().get(city_id, {})
 	for it_v: Variant in data.get("items", []):
 		var it: Dictionary = it_v
@@ -255,8 +255,8 @@ func _populate() -> void:
 		var info := VBoxContainer.new()
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(info)
-		info.add_child(_lbl("%s · %s" % [str(it.get("shop", "")), str(it.get("name", ""))], 17, INK))
-		info.add_child(_lbl(str(it.get("effect", "")), 13, MUTED))
+		info.add_child(_lbl("%s · %s" % [str(it.get("shop", "")), str(it.get("name", ""))], 19, INK))
+		info.add_child(_lbl(str(it.get("effect", "")), 15, MUTED))
 		var owned := bool(flags.get(str(it["flag"]), false))
 		var price := int(it.get("price", 0))
 		var b := Button.new()
@@ -288,7 +288,7 @@ func _populate() -> void:
 		var sv := HBoxContainer.new()
 		sv.add_theme_constant_override("separation", 10)
 		sell_card.add_child(sv)
-		var sl := _lbl("市集收货 · 售出技艺手艺所得：", 14, INK)
+		var sl := _lbl("市集收货 · 售出技艺手艺所得：", 16, INK)
 		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sv.add_child(sl)
 		for sp: Array in [
@@ -330,8 +330,8 @@ func _populate() -> void:
 		var cinfo := VBoxContainer.new()
 		cinfo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		ch.add_child(cinfo)
-		cinfo.add_child(_lbl("【%s限时好物】%s · %s" % [str(curio.get("tod_tag", "")), str(curio.get("shop", "")), str(curio.get("name", ""))], 16, CRIMSON))
-		cinfo.add_child(_lbl(str(curio.get("effect", "")) + "（使用「候时切换」可刷不同货摊）", 12, MUTED))
+		cinfo.add_child(_lbl("【%s限时好物】%s · %s" % [str(curio.get("tod_tag", "")), str(curio.get("shop", "")), str(curio.get("name", ""))], 18, CRIMSON))
+		cinfo.add_child(_lbl(str(curio.get("effect", "")) + "（使用「候时切换」可刷不同货摊）", 14, MUTED))
 		var cb := Button.new()
 		cb.name = "ShopBuyTodCurioButton"
 		cb.custom_minimum_size = Vector2(130, 40)
@@ -357,7 +357,7 @@ func _populate() -> void:
 		forge_sec.name = "ShopForgeSection"
 		forge_sec.add_theme_constant_override("separation", 6)
 		_list.add_child(forge_sec)
-		forge_sec.add_child(_lbl("◆ 名匠炼锋 · 兵刃剑印（炼成后可于剑心行囊随时切换）", 15, Color("#74281f")))
+		forge_sec.add_child(_lbl("◆ 名匠炼锋 · 兵刃剑印（炼成后可于剑心行囊随时切换）", 17, Color("#74281f")))
 		var cur_insc := BuildSystem.active_inscription_id(flags)
 		for insc: Dictionary in forge_inscs:
 			var iid := str(insc.get("id", ""))
@@ -379,8 +379,8 @@ func _populate() -> void:
 			var finfo := VBoxContainer.new()
 			finfo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			fh.add_child(finfo)
-			finfo.add_child(_lbl("%s · 「%s」" % [str(insc.get("city_name", "")), str(insc.get("name", ""))], 16, INK))
-			finfo.add_child(_lbl(str(insc.get("effect_desc", "")), 13, MUTED))
+			finfo.add_child(_lbl("%s · 「%s」" % [str(insc.get("city_name", "")), str(insc.get("name", ""))], 18, INK))
+			finfo.add_child(_lbl(str(insc.get("effect_desc", "")), 15, MUTED))
 			var fb := Button.new()
 			fb.name = "ForgeInscBtn_" + iid
 			fb.custom_minimum_size = Vector2(138, 38)
@@ -412,7 +412,7 @@ func _populate() -> void:
 		var ch_v := VBoxContainer.new()
 		ch_v.add_theme_constant_override("separation", 6)
 		ch_sec.add_child(ch_v)
-		ch_v.add_child(_lbl("◆ 城中比武台与江湖见闻", 15, CRIMSON))
+		ch_v.add_child(_lbl("◆ 城中比武台与江湖见闻", 17, CRIMSON))
 		var ch_row := HBoxContainer.new()
 		ch_row.add_theme_constant_override("separation", 10)
 		ch_v.add_child(ch_row)

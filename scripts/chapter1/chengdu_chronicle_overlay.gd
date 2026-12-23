@@ -85,7 +85,7 @@ func _btn(txt: String, node_name: String, bg: Color, border: Color, col: Color, 
 	b.name = node_name
 	b.text = txt
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", 15)
 	b.add_theme_color_override("font_color", col)
 	b.add_theme_stylebox_override("normal", _box(bg, border, 6, 1, 10, 5))
 	b.add_theme_stylebox_override("hover", _box(bg.lightened(0.08), border, 6, 1, 10, 5))
@@ -130,7 +130,7 @@ func _build() -> void:
 	_title_badge.name = "ChengduBashuTitleBadge"
 	_title_badge.visible = false
 	_title_badge.add_theme_stylebox_override("panel", _box(Color("#f7ebd0"), GOLD, 6, 1, 10, 4))
-	_title_badge.add_child(_lbl("称号：锦官寻芳客", 13, CRIMSON))
+	_title_badge.add_child(_lbl("称号：锦官寻芳客", 15, CRIMSON))
 	head.add_child(_title_badge)
 
 	_progress_lbl = _lbl("主线 0/5 · 支线 0/11 · 风物战 0/10", 12 if narrow else 14, JADE)
@@ -161,7 +161,7 @@ func _build() -> void:
 		)
 		tb.custom_minimum_size.y = 38 if narrow else 34
 		if narrow:
-			tb.add_theme_font_size_override("font_size", 12)
+			tb.add_theme_font_size_override("font_size", 14)
 		_tab_row.add_child(tb)
 		_tab_btns[tid] = tb
 
@@ -195,7 +195,7 @@ func _sync_responsive_size() -> void:
 	_win.offset_bottom = h * 0.5
 	if is_instance_valid(_title_lbl):
 		_title_lbl.text = "锦官成都总志" if narrow else "锦官成都总志 · 主线 / 支线 / 巴蜀风物"
-		_title_lbl.add_theme_font_size_override("font_size", 16 if narrow else 21)
+		_title_lbl.add_theme_font_size_override("font_size", 18 if narrow else 21)
 		_title_lbl.clip_text = narrow
 	if is_instance_valid(_progress_lbl):
 		_progress_lbl.visible = not narrow
@@ -203,7 +203,7 @@ func _sync_responsive_size() -> void:
 		_close_btn.text = "合上" if narrow else "关闭 (Esc)"
 		_close_btn.custom_minimum_size.y = 38 if narrow else 34
 	if is_instance_valid(_subtitle):
-		_subtitle.add_theme_font_size_override("font_size", 11 if narrow else 13)
+		_subtitle.add_theme_font_size_override("font_size", 13 if narrow else 15)
 	if _grid != null:
 		if _active_tab == "main":
 			_grid.columns = 1
@@ -263,7 +263,7 @@ func _render_active_tab() -> void:
 		var bg := CRIMSON if active else CARD
 		var border := GOLD if active else GOLD.darkened(0.2)
 		var fg := PAPER if active else INK
-		tb.add_theme_font_size_override("font_size", 11 if narrow_tabs else 13)
+		tb.add_theme_font_size_override("font_size", 13 if narrow_tabs else 15)
 		tb.add_theme_color_override("font_color", fg)
 		tb.add_theme_stylebox_override("normal", _box(bg, border, 6, 1, 8 if narrow_tabs else 12, 4 if narrow_tabs else 6))
 		tb.add_theme_stylebox_override("hover", _box(bg.lightened(0.08), border, 6, 1, 8 if narrow_tabs else 12, 4 if narrow_tabs else 6))
@@ -378,14 +378,14 @@ func _populate_bashu_views(all_ok: bool, stories_done: int, battles_won: int, to
 		var top := HBoxContainer.new()
 		top.add_theme_constant_override("separation", 6)
 		v.add_child(top)
-		var name_lbl := _lbl("第%s景 · %s" % [str(view.get("numeral", "")), str(view.get("name", vid))], 16, INK)
+		var name_lbl := _lbl("第%s景 · %s" % [str(view.get("numeral", "")), str(view.get("name", vid))], 18, INK)
 		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		top.add_child(name_lbl)
 		var tier_txt := "首领级" if str(view.get("tier", "")) == "boss_duel" else "水墨战"
-		top.add_child(_lbl("%s · 同行：%s" % [tier_txt, str(view.get("companion_name", "祝红缨"))], 12, CRIMSON if tier_txt == "首领级" else JADE))
+		top.add_child(_lbl("%s · 同行：%s" % [tier_txt, str(view.get("companion_name", "祝红缨"))], 14, CRIMSON if tier_txt == "首领级" else JADE))
 
-		v.add_child(_lbl("%s · 对手：%s" % [str(view.get("subtitle", "")), str(view.get("opponent_summary", ""))], 12, MUTED, true))
-		v.add_child(_lbl("剧情：%s   |   战棋：%s" % ["已观" if s_ok else "未观", "已胜" if b_ok else "未胜"], 12, JADE if both_ok else MUTED))
+		v.add_child(_lbl("%s · 对手：%s" % [str(view.get("subtitle", "")), str(view.get("opponent_summary", ""))], 14, MUTED, true))
+		v.add_child(_lbl("剧情：%s   |   战棋：%s" % ["已观" if s_ok else "未观", "已胜" if b_ok else "未胜"], 14, JADE if both_ok else MUTED))
 
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
@@ -434,13 +434,13 @@ func _populate_side_quests() -> void:
 		var top := HBoxContainer.new()
 		top.add_theme_constant_override("separation", 6)
 		v.add_child(top)
-		var title_lbl := _lbl(str(sq.get("title", sid)), 15, INK)
+		var title_lbl := _lbl(str(sq.get("title", sid)), 17, INK)
 		title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		top.add_child(title_lbl)
-		top.add_child(_lbl("[%s · %s]" % [str(sq.get("category", "支线")), "已竟" if done else "待探"], 12, JADE if done else CRIMSON))
+		top.add_child(_lbl("[%s · %s]" % [str(sq.get("category", "支线")), "已竟" if done else "待探"], 14, JADE if done else CRIMSON))
 
-		v.add_child(_lbl("%s · 同行：%s" % [str(sq.get("place", "")), str(sq.get("companion", ""))], 12, INDIGO))
-		v.add_child(_lbl(str(sq.get("summary", "")), 12, MUTED, true))
+		v.add_child(_lbl("%s · 同行：%s" % [str(sq.get("place", "")), str(sq.get("companion", ""))], 14, INDIGO))
+		v.add_child(_lbl(str(sq.get("summary", "")), 14, MUTED, true))
 
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)

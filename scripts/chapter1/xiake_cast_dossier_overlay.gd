@@ -882,7 +882,7 @@ func _lbl(txt: String, fs: int, col: Color, wrap := false) -> Label:
 func _make_fact_chip(fact_t: String) -> PanelContainer:
 	var fp := PanelContainer.new()
 	fp.add_theme_stylebox_override("panel", _style_box(CARD_BG, BORDER, 1, 5, 5))
-	fp.add_child(_lbl(fact_t, 12, INK))
+	fp.add_child(_lbl(fact_t, 14, INK))
 	return fp
 
 
@@ -959,7 +959,7 @@ func _rebuild_ui() -> void:
 		fb.text = str(pair[1])
 		fb.custom_minimum_size = Vector2(68.0 if compact else 88.0, 26.0 if compact else 32.0)
 		if compact:
-			fb.add_theme_font_size_override("font_size", 11)
+			fb.add_theme_font_size_override("font_size", 13)
 		fb.pressed.connect(func() -> void: _select_filter(gid))
 		f_row.add_child(fb)
 		_filter_buttons[gid] = fb
@@ -982,7 +982,7 @@ func _rebuild_ui() -> void:
 	cls_b.text = "合上 [Esc/P]"
 	cls_b.custom_minimum_size = Vector2(88.0 if compact else 106.0, 26.0 if compact else 32.0)
 	if compact:
-		cls_b.add_theme_font_size_override("font_size", 11)
+		cls_b.add_theme_font_size_override("font_size", 13)
 	_style_btn(cls_b, false)
 	cls_b.pressed.connect(func() -> void: closed.emit())
 	hdr.add_child(cls_b)
@@ -1073,7 +1073,7 @@ func _rebuild_ui() -> void:
 	_seal_lbl = Label.new()
 	_seal_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_seal_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_seal_lbl.add_theme_font_size_override("font_size", 11 if compact else 14)
+	_seal_lbl.add_theme_font_size_override("font_size", 13 if compact else 16)
 	_seal_lbl.add_theme_color_override("font_color", Color("#fff6e0"))
 	seal_box.add_child(_seal_lbl)
 
@@ -1098,7 +1098,7 @@ func _rebuild_ui() -> void:
 		eb.text = str(ep[1])
 		eb.focus_mode = Control.FOCUS_NONE
 		eb.custom_minimum_size = Vector2(40 if compact else 46, 22 if compact else 26)
-		eb.add_theme_font_size_override("font_size", 10 if compact else 11)
+		eb.add_theme_font_size_override("font_size", 12 if compact else 13)
 		eb.pressed.connect(func() -> void:
 			_portrait_expr = ekey
 			_refresh_portrait_expression()
@@ -1164,7 +1164,7 @@ func _populate_roster() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		var mark := "★" if met else "◇"
 		b.text = "%s %s\n   %s" % [mark, str(spec.get("name", "")), str(spec.get("title", ""))]
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 15)
 		b.pressed.connect(func() -> void:
 			_selected_id = cid
 			_refresh_roster_highlight()
@@ -1249,7 +1249,7 @@ func _refresh_detail() -> void:
 	hdr_r.add_child(name_l)
 	var met_chip := PanelContainer.new()
 	met_chip.add_theme_stylebox_override("panel", _style_box(JADE if met else Color("#d6cab2"), GOLD if met else BORDER, 1, 5, 5))
-	met_chip.add_child(_lbl("已结识" if met else "江湖待逢", 12, Color("#fff8e4") if met else MUTED))
+	met_chip.add_child(_lbl("已结识" if met else "江湖待逢", 14, Color("#fff8e4") if met else MUTED))
 	hdr_r.add_child(met_chip)
 
 	# Fact pills row
@@ -1264,14 +1264,14 @@ func _refresh_detail() -> void:
 	]:
 		var fp := PanelContainer.new()
 		fp.add_theme_stylebox_override("panel", _style_box(CARD_BG, BORDER, 1, 5, 5))
-		fp.add_child(_lbl(fact_t, 12, INK))
+		fp.add_child(_lbl(fact_t, 14, INK))
 		meta_row.add_child(fp)
 
 	# Quote Box
 	var q_box := PanelContainer.new()
 	q_box.name = "CastQuoteBox"
 	q_box.add_theme_stylebox_override("panel", _style_box(Color("#e8dec8"), GOLD, 1, 6, 10))
-	q_box.add_child(_lbl(str(spec.get("quote", "")), 14, CRIMSON, true))
+	q_box.add_child(_lbl(str(spec.get("quote", "")), 16, CRIMSON, true))
 	_detail_vbox.add_child(q_box)
 
 	# Dynamic Relationship / Growth Box
@@ -1304,7 +1304,7 @@ func _refresh_detail() -> void:
 	if cid == "jiang":
 		var prof := BuildSystem.compute_combat_profile(_state, _sandbox)
 		var ev_d := EndingGallery.evaluate_endings(_state, _sandbox)
-		dyn_v.add_child(_lbl("◆ 侠客实时修为与剑道总览", 13, JADE))
+		dyn_v.add_child(_lbl("◆ 侠客实时修为与剑道总览", 15, JADE))
 		dyn_v.add_child(_lbl("剑路「%s」 · 佩剑「%s」 · 剑术 %d · 修为 %d · 理解 %d · 已解锁结局 %d / %d" % [
 			str(prof.get("style_name", "松风正剑")),
 			str(prof.get("sword_name", "青松木剑")),
@@ -1319,7 +1319,7 @@ func _refresh_detail() -> void:
 		var h_tot := int(h_prog.get("total", 4))
 		var h_aff := int(h_prog.get("affinity", 0))
 		var gifts_h: Array = spec.get("gifts", []) as Array
-		dyn_v.add_child(_lbl("◆ 红颜羁绊与身世解密档案", 13, CRIMSON))
+		dyn_v.add_child(_lbl("◆ 红颜羁绊与身世解密档案", 15, CRIMSON))
 		dyn_v.add_child(_lbl("当前好感度 %d / 100 · 支线解密进度 %d / %d 幕 · 宿命真相：%s" % [
 			h_aff,
 			h_done,
@@ -1327,7 +1327,7 @@ func _refresh_detail() -> void:
 			"已完全揭晓" if bool(h_prog.get("truth_revealed", false)) else "层层迷雾待解",
 		], 13, INK, true))
 		if not gifts_h.is_empty():
-			dyn_v.add_child(_lbl("偏爱信物与风物：%s" % "、".join(gifts_h), 12, MUTED, true))
+			dyn_v.add_child(_lbl("偏爱信物与风物：%s" % "、".join(gifts_h), 14, MUTED, true))
 		var h_btn_row := HBoxContainer.new()
 		h_btn_row.add_theme_constant_override("separation", 8)
 		dyn_v.add_child(h_btn_row)
@@ -1359,19 +1359,19 @@ func _refresh_detail() -> void:
 		var yr_cnt := MonthDirector.completed_year_bond_count({"flags": flags}, comp_key)
 		var oath_ok := bool(flags.get("bond_oath_%s_done" % comp_key, false))
 		var gifts_arr: Array = spec.get("gifts", []) as Array
-		dyn_v.add_child(_lbl("◆ 同门实时情义档案", 13, JADE))
+		dyn_v.add_child(_lbl("◆ 同门实时情义档案", 15, JADE))
 		dyn_v.add_child(_lbl("当前情义 %d / 100 · 四季情义已成 %d / 4 幕 · 二阶同心合击：%s" % [
 			aff_v,
 			yr_cnt,
 			"已觉醒" if oath_ok else "待结契觉醒",
 		], 13, INK, true))
 		if not gifts_arr.is_empty():
-			dyn_v.add_child(_lbl("偏爱风物赠礼：%s" % "、".join(gifts_arr), 12, MUTED, true))
+			dyn_v.add_child(_lbl("偏爱风物赠礼：%s" % "、".join(gifts_arr), 14, MUTED, true))
 	else:
 		if is_villain:
 			var v_done := int(v_prog.get("completed", 0))
 			var v_tot := int(v_prog.get("total", 4))
-			dyn_v.add_child(_lbl("◆ 双煞暗线 · 四层剥茧解密档案", 13, CRIMSON))
+			dyn_v.add_child(_lbl("◆ 双煞暗线 · 四层剥茧解密档案", 15, CRIMSON))
 			dyn_v.add_child(_lbl("当前查案进度 %d / %d 层 · 终局反转：%s" % [
 				v_done,
 				v_tot,
@@ -1404,8 +1404,8 @@ func _refresh_detail() -> void:
 				v_btn_row.add_child(v_sp)
 		else:
 			var st_grp := str(spec.get("group", "rivals"))
-			dyn_v.add_child(_lbl("◆ 江湖际遇记录" if st_grp == "rivals" else "◆ 集镇故旧传闻", 13, JADE))
-			dyn_v.add_child(_lbl("当前状态：%s" % ("已于江湖或山门之中相逢留名" if met else "尚待后续行程之中相遇结识"), 13, INK, true))
+			dyn_v.add_child(_lbl("◆ 江湖际遇记录" if st_grp == "rivals" else "◆ 集镇故旧传闻", 15, JADE))
+			dyn_v.add_child(_lbl("当前状态：%s" % ("已于江湖或山门之中相逢留名" if met else "尚待后续行程之中相遇结识"), 15, INK, true))
 	_detail_vbox.add_child(dyn_box)
 
 	if is_villain:
@@ -1415,7 +1415,7 @@ func _refresh_detail() -> void:
 		var vmyst_v := VBoxContainer.new()
 		vmyst_v.add_theme_constant_override("separation", 5)
 		vmyst_box.add_child(vmyst_v)
-		vmyst_v.add_child(_lbl("◆ 四层剥茧推演台（表象 → 疑点 → 交锋 → 反转）", 13, CRIMSON))
+		vmyst_v.add_child(_lbl("◆ 四层剥茧推演台（表象 → 疑点 → 交锋 → 反转）", 15, CRIMSON))
 		var v_clues: Array = spec.get("mystery_clues", []) as Array
 		var v_done_cnt := int(v_prog.get("completed", 0))
 		for ci in v_clues.size():
@@ -1424,7 +1424,7 @@ func _refresh_detail() -> void:
 			var v_open := v_revealed or bool(flags.get(vflag, false)) or act_v <= v_done_cnt
 			var vtag := "[已查明]" if v_open else "[疑点未破]"
 			var vcol := JADE if v_open else MUTED
-			vmyst_v.add_child(_lbl("%s 伏笔%d：%s" % [vtag, act_v, str(v_clues[ci])], 12, vcol, true))
+			vmyst_v.add_child(_lbl("%s 伏笔%d：%s" % [vtag, act_v, str(v_clues[ci])], 14, vcol, true))
 		var v_act_row := HBoxContainer.new()
 		v_act_row.add_theme_constant_override("separation", 6)
 		vmyst_v.add_child(v_act_row)
@@ -1437,7 +1437,7 @@ func _refresh_detail() -> void:
 			var vabtn := Button.new()
 			vabtn.name = "CastVillainActBtn_%d" % act_idx
 			vabtn.custom_minimum_size = Vector2(92, 28)
-			vabtn.add_theme_font_size_override("font_size", 11)
+			vabtn.add_theme_font_size_override("font_size", 13)
 			vabtn.text = ("★ " if vdone_a else "") + v_act_titles[act_idx - 1]
 			vabtn.disabled = not vavail
 			_style_btn(vabtn, act_idx == mini(4, v_done_cnt + 1))
@@ -1456,7 +1456,7 @@ func _refresh_detail() -> void:
 		var myst_v := VBoxContainer.new()
 		myst_v.add_theme_constant_override("separation", 5)
 		myst_box.add_child(myst_v)
-		myst_v.add_child(_lbl("◆ 红颜身世推演台 · 四重悬念与四幕羁绊", 13, CRIMSON))
+		myst_v.add_child(_lbl("◆ 红颜身世推演台 · 四重悬念与四幕羁绊", 15, CRIMSON))
 		var h_clues: Array = spec.get("mystery_clues", []) as Array
 		var h_done_cnt := int(h_prog.get("completed", 0))
 		for ci in h_clues.size():
@@ -1465,7 +1465,7 @@ func _refresh_detail() -> void:
 			var clue_open := h_revealed or bool(flags.get(clue_flag, false)) or act_i <= h_done_cnt
 			var tag := "[已破解]" if clue_open else "[待探查]"
 			var c_col := JADE if clue_open else MUTED
-			myst_v.add_child(_lbl("%s 线索%d：%s" % [tag, act_i, str(h_clues[ci])], 12, c_col, true))
+			myst_v.add_child(_lbl("%s 线索%d：%s" % [tag, act_i, str(h_clues[ci])], 14, c_col, true))
 		var act_row := HBoxContainer.new()
 		act_row.add_theme_constant_override("separation", 6)
 		myst_v.add_child(act_row)
@@ -1478,7 +1478,7 @@ func _refresh_detail() -> void:
 			var abtn := Button.new()
 			abtn.name = "CastHeroineActBtn_%d" % act_idx
 			abtn.custom_minimum_size = Vector2(92, 28)
-			abtn.add_theme_font_size_override("font_size", 11)
+			abtn.add_theme_font_size_override("font_size", 13)
 			abtn.text = ("★ " if done_a else "") + act_titles[act_idx - 1]
 			abtn.disabled = not avail_a
 			_style_btn(abtn, act_idx == mini(4, h_done_cnt + 1))
@@ -1499,16 +1499,16 @@ func _refresh_detail() -> void:
 		var dp_v := VBoxContainer.new()
 		dp_v.add_theme_constant_override("separation", 5)
 		dp_card.add_child(dp_v)
-		dp_v.add_child(_lbl("◆ 角色深层档案 · 里外四象", 14, CRIMSON))
-		dp_v.add_child(_lbl("【表象】" + str(dp.get("surface", "")), 12, Color("#3a3127"), true))
+		dp_v.add_child(_lbl("◆ 角色深层档案 · 里外四象", 16, CRIMSON))
+		dp_v.add_child(_lbl("【表象】" + str(dp.get("surface", "")), 14, Color("#3a3127"), true))
 		var show_secret := _sandbox or not (is_heroine or is_villain) or arc_revealed
 		if show_secret:
-			dp_v.add_child(_lbl("【隐秘】" + str(dp.get("secret", "")), 12, Color("#6e3b24"), true))
+			dp_v.add_child(_lbl("【隐秘】" + str(dp.get("secret", "")), 14, Color("#6e3b24"), true))
 		else:
-			dp_v.add_child(_lbl("【隐秘】◇ 随主线推进或点击上方「先行剧透档案」揭晓", 12, MUTED, true))
-		dp_v.add_child(_lbl("【柔光】" + str(dp.get("beauty", "")), 12, JADE, true))
-		dp_v.add_child(_lbl("【暗影】" + str(dp.get("shadow", "")), 12, Color("#51453c"), true))
-		dp_v.add_child(_lbl("「同门/敌手旁观」" + str(dp.get("peer_quote", "")), 12, Color("#243f54"), true))
+			dp_v.add_child(_lbl("【隐秘】◇ 随主线推进或点击上方「先行剧透档案」揭晓", 14, MUTED, true))
+		dp_v.add_child(_lbl("【柔光】" + str(dp.get("beauty", "")), 14, JADE, true))
+		dp_v.add_child(_lbl("【暗影】" + str(dp.get("shadow", "")), 14, Color("#51453c"), true))
+		dp_v.add_child(_lbl("「同门/敌手旁观」" + str(dp.get("peer_quote", "")), 14, Color("#243f54"), true))
 		var ens_id := str(spec.get("ensemble_scene_id", ""))
 		var ens_id_2 := str(spec.get("ensemble_scene_id_2", ""))
 		if not ens_id.is_empty() or not ens_id_2.is_empty():
@@ -1523,7 +1523,7 @@ func _refresh_detail() -> void:
 				ebtn.text = str(spec.get("ensemble_scene_label", "▶ 回放群像合演剧场"))
 				ebtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				ebtn.custom_minimum_size = Vector2(180 if _layout_mode != "desktop" else 230, 32)
-				ebtn.add_theme_font_size_override("font_size", 12)
+				ebtn.add_theme_font_size_override("font_size", 14)
 				_style_btn(ebtn, true)
 				ebtn.pressed.connect(func() -> void:
 					WuxiaUiSfx.play(self, "seal_stamp", -6.0)
@@ -1536,7 +1536,7 @@ func _refresh_detail() -> void:
 				ebtn2.text = str(spec.get("ensemble_scene_label_2", "▶ 回放群像合演剧场"))
 				ebtn2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				ebtn2.custom_minimum_size = Vector2(180 if _layout_mode != "desktop" else 230, 32)
-				ebtn2.add_theme_font_size_override("font_size", 12)
+				ebtn2.add_theme_font_size_override("font_size", 14)
 				_style_btn(ebtn2, false)
 				ebtn2.pressed.connect(func() -> void:
 					WuxiaUiSfx.play(self, "seal_stamp", -6.0)
@@ -1546,13 +1546,13 @@ func _refresh_detail() -> void:
 		_detail_vbox.add_child(dp_card)
 
 	# Biography
-	_detail_vbox.add_child(_lbl("一、初见印象与人物小传", 15, INK))
-	_detail_vbox.add_child(_lbl(str(spec.get("bio", "")), 14, Color("#3a3127"), true))
+	_detail_vbox.add_child(_lbl("一、初见印象与人物小传", 17, INK))
+	_detail_vbox.add_child(_lbl(str(spec.get("bio", "")), 16, Color("#3a3127"), true))
 
 	# Mystery clues for heroines / villains
 	var clues: Array = spec.get("mystery_clues", []) as Array
 	if (is_heroine or is_villain) and not clues.is_empty():
-		_detail_vbox.add_child(_lbl("二、暗藏疑点 · 层层反常伏笔" if is_villain else "二、悬念留白 · 不合常理的细节", 15, CRIMSON))
+		_detail_vbox.add_child(_lbl("二、暗藏疑点 · 层层反常伏笔" if is_villain else "二、悬念留白 · 不合常理的细节", 17, CRIMSON))
 		var cl_box := PanelContainer.new()
 		cl_box.name = "CastVillainCluesBox" if is_villain else "CastHeroineCluesBox"
 		cl_box.add_theme_stylebox_override("panel", _style_box(Color("#f4ece2"), Color("#b88672"), 1, 6, 10))
@@ -1560,14 +1560,14 @@ func _refresh_detail() -> void:
 		cl_v.add_theme_constant_override("separation", 4)
 		cl_box.add_child(cl_v)
 		for ci in clues.size():
-			cl_v.add_child(_lbl("%d. %s" % [ci + 1, str(clues[ci])], 13, Color("#3b2923"), true))
+			cl_v.add_child(_lbl("%d. %s" % [ci + 1, str(clues[ci])], 15, Color("#3b2923"), true))
 		_detail_vbox.add_child(cl_box)
 
 	# Lore Beats
 	var beats: Array = spec.get("lore_beats", []) as Array
 	if not beats.is_empty():
 		var beats_hdr := "三、四层剥茧 · 暗线推进卷宗" if is_villain else ("三、步步相知 · 情感羁绊与解密" if is_heroine else "二、行旅往事与传闻")
-		_detail_vbox.add_child(_lbl(beats_hdr, 15, INK))
+		_detail_vbox.add_child(_lbl(beats_hdr, 17, INK))
 		for bt: Dictionary in beats:
 			var b_flag := str(bt.get("flag", ""))
 			var b_open := b_flag.is_empty() or (arc_revealed if (is_heroine or is_villain) else _sandbox) or bool(flags.get(b_flag, false)) or bool(Chapter2Director.load_progress().get(b_flag.replace("ch2_", ""), false))
@@ -1576,14 +1576,14 @@ func _refresh_detail() -> void:
 			var bv := VBoxContainer.new()
 			bv.add_theme_constant_override("separation", 2)
 			bp.add_child(bv)
-			bv.add_child(_lbl(("★ " if b_open else "◇ 迷雾未启 · ") + str(bt.get("title", "")), 13, JADE if b_open else MUTED))
+			bv.add_child(_lbl(("★ " if b_open else "◇ 迷雾未启 · ") + str(bt.get("title", "")), 15, JADE if b_open else MUTED))
 			var hidden_hint := "随主线双城交锋与四层暗线查探推进，层层揭开真相。" if is_villain else ("随好感度提升与对应城中邂逅推进，层层剥开这一幕过往。" if is_heroine else "待对应剧情或战局达成后收录这段往事。")
-			bv.add_child(_lbl(str(bt.get("text", "")) if b_open else hidden_hint, 12, INK if b_open else MUTED, true))
+			bv.add_child(_lbl(str(bt.get("text", "")) if b_open else hidden_hint, 14, INK if b_open else MUTED, true))
 			_detail_vbox.add_child(bp)
 
 	# Truth Reveal & Oath / Mirror Theme + CG Gallery
 	if is_heroine or is_villain:
-		_detail_vbox.add_child(_lbl("四、终局反转揭露与双煞剑心终问" if is_villain else "四、身世深层揭秘与终局誓言", 15, CRIMSON))
+		_detail_vbox.add_child(_lbl("四、终局反转揭露与双煞剑心终问" if is_villain else "四、身世深层揭秘与终局誓言", 17, CRIMSON))
 		var tr_box := PanelContainer.new()
 		tr_box.name = "CastVillainTruthBox" if is_villain else "CastHeroineTruthBox"
 		tr_box.add_theme_stylebox_override("panel", _style_box(Color("#efe4e6") if arc_revealed else CARD_BG, CRIMSON if arc_revealed else BORDER, 1, 6, 10))
@@ -1591,22 +1591,22 @@ func _refresh_detail() -> void:
 		tr_v.add_theme_constant_override("separation", 5)
 		tr_box.add_child(tr_v)
 		if arc_revealed:
-			tr_v.add_child(_lbl("★ 真实身份：" + str(spec.get("true_identity", "")), 13, CRIMSON, true))
-			tr_v.add_child(_lbl(str(spec.get("truth_detail", "")), 13, INK, true))
+			tr_v.add_child(_lbl("★ 真实身份：" + str(spec.get("true_identity", "")), 15, CRIMSON, true))
+			tr_v.add_child(_lbl(str(spec.get("truth_detail", "")), 15, INK, true))
 			if is_villain:
-				tr_v.add_child(_lbl(str(spec.get("mirror_theme", "")), 13, JADE, true))
+				tr_v.add_child(_lbl(str(spec.get("mirror_theme", "")), 15, JADE, true))
 			else:
-				tr_v.add_child(_lbl("◆ 终局誓言：" + str(spec.get("final_oath", "")), 13, JADE, true))
+				tr_v.add_child(_lbl("◆ 终局誓言：" + str(spec.get("final_oath", "")), 15, JADE, true))
 		else:
 			var prog_d := v_prog if is_villain else h_prog
-			tr_v.add_child(_lbl("◇ %s尚未散尽（已完成 %d / %d 层）" % ["双煞真相迷雾" if is_villain else "身世迷雾", int(prog_d.get("completed", 0)), int(prog_d.get("total", 4))], 13, MUTED))
+			tr_v.add_child(_lbl("◇ %s尚未散尽（已完成 %d / %d 层）" % ["双煞真相迷雾" if is_villain else "身世迷雾", int(prog_d.get("completed", 0)), int(prog_d.get("total", 4))], 15, MUTED))
 			var lock_txt := "需完成全部 4 层渐进查案或终局破面/封剑交锋，方能看清面具与铁剑下的真正面目。" if is_villain else "需在对应城市完成全部 4 幕渐进解密邂逅，方能层层剥开表象市井下的江湖宿命与终局誓言。"
-			tr_v.add_child(_lbl(lock_txt, 12, MUTED, true))
+			tr_v.add_child(_lbl(lock_txt, 14, MUTED, true))
 		_detail_vbox.add_child(tr_box)
 
 		var cgs: Array = spec.get("cg_gallery", []) as Array
 		if not cgs.is_empty():
-			_detail_vbox.add_child(_lbl("五、天衡对峙水墨画卷 CG" if is_villain else "五、双姝风物画卷 CG", 15, INK))
+			_detail_vbox.add_child(_lbl("五、天衡对峙水墨画卷 CG" if is_villain else "五、双姝风物画卷 CG", 17, INK))
 			var cg_row := HBoxContainer.new()
 			cg_row.add_theme_constant_override("separation", 8)
 			_detail_vbox.add_child(cg_row)
@@ -1628,7 +1628,7 @@ func _refresh_detail() -> void:
 				tr_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 				tr_img.custom_minimum_size = Vector2(210, 118)
 				cv.add_child(tr_img)
-				cv.add_child(_lbl(str(cgd.get("caption", "")), 11, MUTED, true))
+				cv.add_child(_lbl(str(cgd.get("caption", "")), 13, MUTED, true))
 				cg_row.add_child(card_c)
 
 

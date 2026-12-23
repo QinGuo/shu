@@ -233,6 +233,8 @@ def collect_closure(seeds: list[str], extra_dirs: list[str], exclude_files: set[
 def collect_split_closures() -> tuple[set[str], set[str], set[str], set[str], set[str]]:
     core = collect_closure(CORE_SEEDS, CORE_DIRS, exclude_files=CITY_CORE_EXCLUDES, exclude_prefixes=CORE_EXCLUDE_PREFIXES)
     core.add("assets/art/jiang_sword_cycle/idle/atlas-00.png")
+    core.add("assets/art/ending_cgs/cg_story_baishi.webp")
+    core.add("assets/art/ending_cgs/cg_story_ch0_teahouse_rain.webp")
     town_vol_pngs = {
         f.relative_to(ROOT).as_posix()
         for pref in TOWN_VOL_PREFIXES
@@ -1427,6 +1429,8 @@ self.addEventListener('fetch', (event) => {{
 \tif (url.origin !== location.origin) return;
 \t// Skip giant on-demand city packs in SW CacheStorage to avoid iOS Safari 50MB quota eviction.
 \tif (/(chengdu|hangzhou)\\.pck$/i.test(url.pathname)) return;
+\t// Skip external streaming voice packs and audition demo from SW CacheStorage.
+\tif (url.pathname.includes('/voices/') || url.pathname.includes('/tts_demo/')) return;
 \tif (url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {{
 \t\tevent.respondWith(
 \t\t\tfetch(req).then((resp) => {{
@@ -1482,6 +1486,13 @@ self.addEventListener('fetch', (event) => {{
     story_graph_src = ROOT / "docs" / "narrative_design" / "story_graph_audit.html"
     if story_graph_src.is_file():
         shutil.copy2(story_graph_src, web_dir / "story_graph.html")
+    # External streaming assets copied AFTER package_itch_release so itch ZIP stays lean & index.pck adds 0 KB.
+    voices_src = ROOT / ".local" / "voices"
+    if (voices_src / "manifest.json").is_file():
+        shutil.copytree(voices_src, web_dir / "voices", dirs_exist_ok=True)
+    tts_demo_src = ROOT / ".local" / "tts_demo"
+    if (tts_demo_src / "index.html").is_file():
+        shutil.copytree(tts_demo_src, web_dir / "tts_demo", dirs_exist_ok=True)
 
     raw_total = 0
     gz_total = 0

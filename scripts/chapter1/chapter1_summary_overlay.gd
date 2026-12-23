@@ -69,7 +69,7 @@ func present(summary: Dictionary) -> void:
 
 	var sub := Label.new()
 	sub.text = "行至第 %d 日 · 没有好坏之分，只记下你走过的蜀山与集镇。" % int(summary.get("day", 3))
-	sub.add_theme_font_size_override("font_size", 16)
+	sub.add_theme_font_size_override("font_size", 18)
 	sub.add_theme_color_override("font_color", MUTED)
 	body.add_child(sub)
 
@@ -209,9 +209,9 @@ func _add_section(parent: VBoxContainer, title: String, lines: Array) -> void:
 
 	for line: Variant in lines:
 		var lbl := Label.new()
-		lbl.text = "• " + str(line)
+		lbl.text = "· " + str(line)
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lbl.add_theme_font_size_override("font_size", 16)
+		lbl.add_theme_font_size_override("font_size", 18)
 		lbl.add_theme_color_override("font_color", INK)
 		col.add_child(lbl)
 

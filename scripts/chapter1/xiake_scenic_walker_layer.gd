@@ -143,7 +143,7 @@ func _build_prompt_pill() -> void:
 	_prompt_pill.visible = false
 	_prompt_pill.focus_mode = Control.FOCUS_NONE
 	_prompt_pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_prompt_pill.add_theme_font_size_override("font_size", 13)
+	_prompt_pill.add_theme_font_size_override("font_size", 15)
 	_prompt_pill.add_theme_color_override("font_color", INK_DARK)
 	_prompt_pill.add_theme_color_override("font_hover_color", ACCENT_CRIMSON)
 	var sb := StyleBoxFlat.new()

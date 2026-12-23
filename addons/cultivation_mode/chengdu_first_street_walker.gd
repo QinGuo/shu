@@ -78,7 +78,7 @@ func _gui_input(event: InputEvent) -> void:
 			if dynamic:
 				life.citizens.notice(str(person.id),player_position)
 				_stage.present_life(life)
-			feedback.emit(str(person.name) + " · " + str(person.occupation) + "　" + str(_stage.painted_citizens[str(person.id)].activity))
+			feedback.emit(str(person.name) + " · " + str(person.occupation) + "  " + str(_stage.painted_citizens[str(person.id)].activity))
 			accept_event()
 			return
 	super._gui_input(event)

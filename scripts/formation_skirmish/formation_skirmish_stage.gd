@@ -16,6 +16,7 @@ const ContactEffects := preload("res://scripts/formation_skirmish/formation_cont
 const FormationReview := preload("res://scripts/formation_skirmish/formation_review.gd")
 const JiangMotion := preload("res://scripts/formation_skirmish/jiang_combat_motion.gd")
 const BladeTrail := preload("res://scripts/formation_skirmish/jiang_blade_trail.gd")
+const WuxiaSettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
 const JIANG := preload("res://assets/art/sword_jiang/study.glb")
 const VALLEY := preload("res://assets/art/back_mountain_training/far.png")
 const VALLEY_MID := preload("res://assets/art/back_mountain_training/mid.png")
@@ -353,10 +354,15 @@ func _desired_viewport_render_scale() -> float:
 		var xf_scale := get_viewport().get_final_transform().get_scale()
 		base_scale = maxf(1.0, maxf(xf_scale.x, xf_scale.y))
 	var is_web := OS.has_feature("web")
-	var floor_s := 1.35 if is_web else 1.5
-	var max_s := 1.75 if is_web else 2.0
+	var cap := WuxiaSettingsStore.current_battle_vp_scale_cap()
+	var floor_s := minf(1.35 if is_web else 1.5, cap)
+	var max_s := minf(1.75 if is_web else 2.0, cap)
 	var max_dim := 2304.0 if is_web else 2880.0
-	var target := clampf(maxf(base_scale, floor_s), 1.0, max_s)
+	if cap <= 1.05:
+		max_dim = 1600.0 if is_web else 1920.0
+	elif cap <= 1.40:
+		max_dim = 1920.0 if is_web else 2304.0
+	var target := clampf(minf(maxf(base_scale, floor_s), cap), 1.0, max_s)
 	var max_side := maxf(size.x, size.y)
 	if max_side * target > max_dim:
 		target = maxf(1.0, max_dim / max_side)

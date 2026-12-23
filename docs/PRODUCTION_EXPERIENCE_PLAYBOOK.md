@@ -1,4 +1,4 @@
-# 《蜀 · 蜀山剑心录》全栈制作经验与工程避坑宝典（2026-12-19 更新）
+# 《蜀 · 蜀山剑心录》全栈制作经验与工程避坑宝典（2026-12-23 更新）
 
 本文档系统沉淀《蜀 · 蜀山剑心录》从四季庭院养成、双城长卷漫游、世纪公园全角色彩蛋到 14 座 3D HD-2D 实景战棋打磨全过程中总结出的**美术管线、空间遮挡、武侠叙事、战棋手感、WebGL2 工程红线与自动化验证方法论**。配合 [HD2D_BATTLE_STANDARD.md](HD2D_BATTLE_STANDARD.md) 与 [SHUSHAN_MILESTONE_SUMMARY.md](SHUSHAN_MILESTONE_SUMMARY.md) 共同使用。
 
@@ -116,3 +116,52 @@
 ### 4. 分层验证提速 47×：`< 9s` 快速冒烟 + `~7 min` 全量回归
 - 新增单实例快速冒烟门禁 [fast_smoke_test.gd](../tests/fast_smoke_test.gd)（只实例化 **1 次** `scenes/chapter1.tscn`，串联数据包/叙事/`SHU1:` 存档、4K/2× 资源尺寸、3D 战棋/14 关阴影/背向走跑、世纪公园、茶街、成杭城市场景 6 大模块），**`66 checks, 0 failures`** 仅需 **`~8.9s`**（提速约 47×）。
 - 日常改动先跑 `fast_smoke_test.gd` + 必要 `DISPLAY=:0` 实拍截图（`verify_clarity.gd` / `verify_shadows.gd` / `verify_park_shadows.gd` / `verify_roam_shadows.gd`）；版本收口再跑全量 [chapter1_full_e2e_test.gd](../tests/chapter1_full_e2e_test.gd)（当前 `1639 checks, 0 failures`）。
+
+---
+
+## 八、全主线/支线 + Web 字库 + 多分辨率跨容器 UI + 内存泄漏 `< 35s` 全栈审计与画质三档沉淀（2026-12-23）
+
+### 1. 4 层单实例 `< 35s` 全栈审计架构（复用技能 `godot-quest-and-ui-audit`）
+沉淀为独立审计脚本 [verify_all_quests_and_ui_audit.gd](../tests/verify_all_quests_and_ui_audit.gd) 与可复用技能 [godot-quest-and-ui-audit](../.agents/skills/godot-quest-and-ui-audit/SKILL.md)（同步安装至全局 `~/.gemini/config/skills/godot-quest-and-ui-audit/`），全程只实例化 **1 次** 主场景，约 **`32s`** 完成 `4,077` 项深度体检：
+1. **Layer 1（`~0.45s` 数据与剧情路由）**：全量核验 10 章外部 JSON（39 幕 × 4 旗标变体）、52 幕内部剧场、`4×3` 出身突围与 5 条 Ch0–Ch9 全路线结局判词、茶道 9 阶 38 动作、成杭双城十景/主幕/支线、奇遇、20 月度事件、Ch2 七站、Ch3 四站、8 棋局、7 层剑塔与每日试炼的脚本、配图与舞台引用完整性。
+2. **Layer 2（`~0.30s` Web 打包字库真值扫描）**：严格按 `index.pck` 实际打包的 8 套 `FontFile.has_char(cp)` 校验（剔除宿主机 `SystemFont` 回退带来的假阳性），扫描全部 `449` 个 `.gd / .json` 文件共 `2,665` 个唯一字符。
+3. **Layer 3（`~31s` 36 界面 × 3 分辨率跨容器 UI 与孤儿节点审计）**：在单实例下切换 **`1600×900`（4K 16:9）**、**`1440×900`（16:10 桌面）** 与 **`844×390`（移动横屏 `720p` 等比帧）** 共 `108` 次实机界面检查；结合 `ScrollContainer` / `clip_contents` 祖先有效裁剪区与顶层模态遮罩作用域，零误报检测 `OOB`、跨容器 `BTN_OVERLAP`、`FPS_OVERLAP`、`TEXT_SQUASH`、`TEXT_CLIP`、`TINY_BTN`、`BAD_TEXT` 及 `Performance.OBJECT_ORPHAN_NODE_COUNT`。
+4. **Layer 4（`DISPLAY=:0` 防 DPMS 假死硬件 OpenGL 实拍拼图）**：物理显示器处于休眠/省电时，`await RenderingServer.frame_post_draw` 会无限阻塞等待 X11 vsync；改为窗口化 + `RenderingServer.force_draw(true)` 后，瞬时在 `AMD Radeon 780M` OpenGL 上抓拍 51 张实机帧，并用 [stitch_contact_sheet.py](../.agents/skills/godot-quest-and-ui-audit/scripts/stitch_contact_sheet.py) 拼为 5 张 Contact Sheet 逐帧目视复核。
+
+### 2. 实战捕获并清零的 10 项真实隐患清单
+| 类别 | 位置 | 问题与根因 | 修复方案 |
+| :--- | :--- | :--- | :--- |
+| 剧情坏路径 | [chapter1_full_journey_director.gd](../scripts/chapter1/chapter1_full_journey_director.gd) | `story_ch3_finale` 误指不存在的 `battle_plates/plate_pine_cliff.webp` | 修正为 `stroll_scenes/stroll_pine_cliff.webp` |
+| Web 字库缺字 | [chapter1_chengdu_host_view.gd](../scripts/chapter1/chapter1_chengdu_host_view.gd)、[chapter1_hangzhou_host_view.gd](../scripts/chapter1/chapter1_hangzhou_host_view.gd) | 9 处按钮/提示使用了 Web 字体包未收录的 `▾ / ☾ / ⚔` | 替换为已收录的 `· / ◆ / ★`，实现 `2,665` 字符零缺字 |
+| 紧凑高溢出 | [chapter1_build_overlay.gd](../scripts/chapter1/chapter1_build_overlay.gd) | `844×390`（设计高 `720px`）下经脉图过高导致底部提示文字溢出至 `y=725` | `vp.y < 780` 时收紧上下边距（`20/18px`）并将经脉图限高 `260px` |
+| 名牌碰撞与裁边 | [century_park_stage.gd](../scripts/chapter1/century_park_stage.gd) | 世纪公园 NPC/灵兽头顶名牌在窄屏越界且相互重叠 | 增加全宽视口裁边保护与 3 轮纵向碰撞推挤 |
+| 列表溢出 | [chapter1_mode_view.gd](../scripts/chapter1/chapter1_mode_view.gd) | `TenStagesGrid` 在 `844×390` 下第 13–14 行溢出底边 | 外包 `TenStagesScroll`（`ScrollContainer`） |
+| 主线栏遮挡图钉 | [chapter1_hangzhou_host_view.gd](../scripts/chapter1/chapter1_hangzhou_host_view.gd) | `HangzhouMainQuestBar` 置于 `(18, 110)` 遮挡西湖运河与黄龙洞图钉 | 下移至左下缩放条上方（`offset_top=-104, offset_bottom=-52`） |
+| 快捷入图卡遮挡 | [xiake_song_grand_map_overlay.gd](../scripts/chapter1/xiake_song_grand_map_overlay.gd) | 大地图快捷入图卡仅 4 候选方位，仍压住青城图钉 | 扩展为 8 候选防重叠方位 |
+| 桌面宽屏提示遮挡 | [xiake_cultivation_stage.gd](../scripts/chapter1/xiake_cultivation_stage.gd) | `1440×900` 下首日微提示条压住顶栏 `HudQuickStrollButton` | 阈值改为 `top_y = 72.0 if vp.x < 1560.0 else 18.0` |
+| 浮标遮挡杭州底栏 | [chapter1_mode_view.gd](../scripts/chapter1/chapter1_mode_view.gd) | `LiveFpsHudBadge` 默认左下 `x=12` 覆盖杭州地图缩放/图幅按钮 | 增加 `_sync_fps_hud_badge_layout()`，杭州大地图打开时自适应右移至 `offset_left = 324` |
+| `CanvasItem` / `ObjectDB` 泄漏 | [wuxia_battle_hud.gd](../scripts/chapter1/wuxia_battle_hud.gd) | 无头像杂兵先 `TextureRect.new()` 创建 `IntentUnitAvatar` 再判空纹理，导致未入树孤儿节点退出泄漏 | 改为先取 `av_tex` 并判 `!= null` 后再实例化（用 `Node.print_orphan_nodes()` 秒级定位），进程退出 `0` 泄漏 |
+
+### 3. Mac mini 4K 三档软阴影画质与 `F3` 实时帧率浮标
+- 在 [wuxia_settings_store.gd](../scripts/chapter1/wuxia_settings_store.gd) 与 [wuxia_settings_overlay.gd](../scripts/chapter1/wuxia_settings_overlay.gd) 持久化三档画质配置：**全效高配**（12-tap 软阴影 / `2.0x` 战斗 SubViewport 上限）、**均衡标准**（6-tap / `1.35x`）、**轻快省电**（4-tap / `1.0x`），并在战斗顶栏 `◆ 设置` 中同步暴露切换按钮。
+- 实装 `[F3]` 快捷键开关的 `LiveFpsHudBadge`，实时显示 `FPS · ms · 画质档位(N采样)`；浮标默认贴左下安全角并随杭州底栏自动避让，零遮挡全端 36 处界面。
+
+### 4. 圆润字体（`ChillRoundGothic_Medium`）与舒适大字三档缩放
+- 通过 [rebuild_rounded_fonts.py](../tools/rebuild_rounded_fonts.py)（基于 SIL OFL 1.1 `ChillRoundGothic_Medium.otf`，开启 `hinting=1` 轻度微调与 `subpixel_positioning=1`）重建 11 套运行字库，将剧场对白抬升至 `20px`、选项 `18px`、基础主题 `19px`，并整体抬升全端 49 个界面共 867 处硬编码字号 `+2px`；同时在「系统设置」提供 `ui_font_scale` 三档实时缩放（**紧凑细腻 `960p` / 舒适大字 `900p` 默认 / 特大护眼 `810p`**）。
+- **去重保预算**：`ShuChapter1Serif.otf` 承载全量 `~2,823` 字形并集，而 `ShuCultivationEngineSerif.ttf` 严格按 `source-cultivation-engine.json` 裁剪至 `~1,116` 核心字形，避免在 `index.pck` 内双份重复存储导致紧凑包突破 `36.00 MB`。
+
+## 九、13 人黄金声纹双模型 TTS、包外零膨胀流式配音与场景底图纯空景规范（2026-12-23）
+
+### 1. 双模型本地 TTS 声纹一致性与反“夹子音”铸造体系
+- **Step 1（定音选角 · 避免短视频“夹子音”）**：使用 `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` 生成全角色棚录级胸混真声黄金母带（`.local/voice_bible/anchors/*.wav`，定版后 `chmod a-w` 只读封存；规格归档于 [voice_bible_v1.json](narrative_design/voice_bible_v1.json)）。标定台词须使用**句号结尾的平和陈述句**（禁用感叹号/问号，避免引擎自动拔高音调）。
+- **硬指标门控与 MBTI 情绪上限**：以 `librosa.pyin` 校验 `median_F0` 基频（**全女角 `< 248 Hz`** 杜绝动漫/夹子音，**全男角 `< 185 Hz`**），并为每个角色设定 MBTI 情绪护栏（如林楚汐 22 岁 INFP 锁定 `~206 Hz` 自然青年女真声，即使触及底线也不暴怒嘶吼；谢清秋按列传核实为 28 岁女性女中音 `~183 Hz`）。
+- **Step 2（全游戏一致克隆生产）**：使用 `openbmb/VoxCPM2` 可控声音克隆（`reference_wav_path` 锁死黄金母带音色 + `(control)` 情绪导演词）批量生成 `48 kHz` 实机台词与战斗喝声，确保同一角色跨全游戏章节音色高度统一。
+
+### 2. 包外零膨胀（`index.pck +0 KB`）流式语音接入
+- **解码格式铁律**：Godot 4.7 `AudioStreamOggVorbis.load_from_buffer()` 仅支持 **Ogg Vorbis（`ffmpeg -c:a libvorbis -q:a 3`）**，不支持 `libopus`。
+- **台词清洗与确定性索引**：[build_voice_slice.py](../tools/build_voice_slice.py) 自动剥离对话中的第三人称舞台提示，仅由角色朗读 `「...」` 引号对白（纯动作句交由说书旁白 `narrator`），并以 `md5(display_text.strip())[:12]` 作为 `manifest.json` 键名，天然覆盖全部 `origin_variants` 分支。
+- **Web 端流式播放器**：[wuxia_voice_streamer.gd](../scripts/chapter1/wuxia_voice_streamer.gd) 在 Web 端通过 `JavaScriptBridge` 解析完整基准 URL 且强制 `http.use_threads = false`；`sw.js` 排除 `/voices/` 与 `/tts_demo/` 以防 CacheStorage 膨胀；Headless 模式自动静默以保持 UI 审计 `0` 孤儿节点。同步实装「人声配音音量」（默认 `90%`）、「重听对白」按钮以及等语音播完再留 `0.65s` 气口翻页的「自动演剧」。
+
+### 3. 通用剧场/闲逛底图“纯空景（Empty Plate）”铁律与开局 CG 进首包
+- **严禁背景画死路人**：`assets/art/stroll_scenes/*.webp`（听雨回廊、百草药圃、翠竹凉亭、蜀山古街、松崖云海，以及新增的雨夜茶寮 `stroll_teahouse_rain.webp`）等叠加前景立绘的通用背景图，必须为 100% 无人的纯空景建筑山水；早期画死的写实比例白衣路人已通过百炼 `qwen-image-3.0-pro` 全部擦除并无缝修复。
+- **开局必看剧情 CG 纳入首包 + 异步立绘隐藏**：将 `cg_story_baishi.webp` 与 `cg_story_ch0_teahouse_rain.webp` 直接加入 [build_chapter1_web.py](../tools/build_chapter1_web.py) 的 `core` 集合，保证十章主线、七章江湖篇及一月/一年养成模式首帧即显示正确奉茶拜师 CG（紧凑档 `index.pck = 35.87 / 36.00 MB`）。同时在 [chapter1_story_theatre_overlay.gd](../scripts/chapter1/chapter1_story_theatre_overlay.gd) 与 [xiake_month_event_overlay.gd](../scripts/chapter1/xiake_month_event_overlay.gd) 的 `ensure_sword_arts_loaded` 回调中同步隐藏前景双人立绘槽并柔化雾层，防止后续章节异步 CG 就绪后出现立绘叠画。

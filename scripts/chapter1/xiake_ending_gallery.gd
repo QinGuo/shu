@@ -807,7 +807,7 @@ func _build_ui() -> void:
 	hdr_l.text = "蜀山 · 下山前夜与江湖结局画卷（已解锁 %d / %d 结局）" % [int(_eval_data.get("unlocked_count", 1)), ENDING_DEFS.size()]
 	hdr_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr_l.clip_text = true
-	hdr_l.add_theme_font_size_override("font_size", 16)
+	hdr_l.add_theme_font_size_override("font_size", 18)
 	hdr_l.add_theme_color_override("font_color", GOLD_BRIGHT)
 	top_bar.add_child(hdr_l)
 
@@ -915,7 +915,7 @@ func _build_ui() -> void:
 	bm.add_child(bv)
 
 	_speaker_lbl = Label.new()
-	_speaker_lbl.add_theme_font_size_override("font_size", 16)
+	_speaker_lbl.add_theme_font_size_override("font_size", 18)
 	_speaker_lbl.add_theme_color_override("font_color", CRIMSON)
 	bv.add_child(_speaker_lbl)
 
@@ -923,7 +923,7 @@ func _build_ui() -> void:
 	_banter_text_lbl.name = "EndingBanterText"
 	_banter_text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_banter_text_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_banter_text_lbl.add_theme_font_size_override("font_size", 17)
+	_banter_text_lbl.add_theme_font_size_override("font_size", 19)
 	_banter_text_lbl.add_theme_color_override("font_color", INK)
 	bv.add_child(_banter_text_lbl)
 
@@ -1028,7 +1028,7 @@ func _build_ui() -> void:
 	_ending_cg_seal_lbl = Label.new()
 	_ending_cg_seal_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_ending_cg_seal_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_ending_cg_seal_lbl.add_theme_font_size_override("font_size", 13)
+	_ending_cg_seal_lbl.add_theme_font_size_override("font_size", 15)
 	_ending_cg_seal_lbl.add_theme_color_override("font_color", Color("#fff6e0"))
 	seal_badge.add_child(_ending_cg_seal_lbl)
 
@@ -1036,7 +1036,7 @@ func _build_ui() -> void:
 	_primary_card_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_primary_card_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_primary_card_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_primary_card_lbl.add_theme_font_size_override("font_size", 16)
+	_primary_card_lbl.add_theme_font_size_override("font_size", 18)
 	_primary_card_lbl.add_theme_color_override("font_color", INK)
 	pri_row.add_child(_primary_card_lbl)
 
@@ -1049,7 +1049,7 @@ func _build_ui() -> void:
 	if j_badges.is_empty():
 		var b_lbl0 := Label.new()
 		b_lbl0.text = "行迹印记：初入江湖 · 行囊待添名器与双城印记"
-		b_lbl0.add_theme_font_size_override("font_size", 12)
+		b_lbl0.add_theme_font_size_override("font_size", 14)
 		b_lbl0.add_theme_color_override("font_color", MUTED)
 		badge_row.add_child(b_lbl0)
 	else:
@@ -1058,7 +1058,7 @@ func _build_ui() -> void:
 			bp.add_theme_stylebox_override("panel", _pill_style(Color("#274d40"), GOLD))
 			var bl := Label.new()
 			bl.text = str(jb)
-			bl.add_theme_font_size_override("font_size", 12)
+			bl.add_theme_font_size_override("font_size", 14)
 			bl.add_theme_color_override("font_color", Color("#fff6da"))
 			bp.add_child(bl)
 			badge_row.add_child(bp)
@@ -1088,7 +1088,7 @@ func _build_ui() -> void:
 		int(ach_sum.get("total", 0)),
 	]
 	chdr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	chdr.add_theme_font_size_override("font_size", 12)
+	chdr.add_theme_font_size_override("font_size", 14)
 	chdr.add_theme_color_override("font_color", JADE if np_done else INK)
 	cv.add_child(chdr)
 	var next_hint_txt := ""
@@ -1106,7 +1106,7 @@ func _build_ui() -> void:
 	next_hint.name = "EndingNextStepHintLabel"
 	next_hint.text = next_hint_txt
 	next_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	next_hint.add_theme_font_size_override("font_size", 11)
+	next_hint.add_theme_font_size_override("font_size", 13)
 	next_hint.add_theme_color_override("font_color", CRIMSON if not np_done else JADE)
 	cv.add_child(next_hint)
 	sv.add_child(comp_card)
@@ -1119,7 +1119,7 @@ func _build_ui() -> void:
 	var ens_hdr := Label.new()
 	ens_hdr.text = "群像释怀印："
 	ens_hdr.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	ens_hdr.add_theme_font_size_override("font_size", 12)
+	ens_hdr.add_theme_font_size_override("font_size", 14)
 	ens_hdr.add_theme_color_override("font_color", CRIMSON)
 	ens_row.add_child(ens_hdr)
 	var viewed_scenes: Array = AchDir.load_records().get("theatre_scenes_viewed", []) as Array
@@ -1131,7 +1131,7 @@ func _build_ui() -> void:
 		sbtn.name = "EndingEnsembleSealBtn_" + es_id
 		sbtn.text = ("★ " if seen_ok else "◇ ") + str(es_spec["seal"]) + " ▶"
 		sbtn.custom_minimum_size = Vector2(138, 28)
-		sbtn.add_theme_font_size_override("font_size", 12)
+		sbtn.add_theme_font_size_override("font_size", 14)
 		sbtn.add_theme_stylebox_override("normal", _pill_style(Color("#274d40") if seen_ok else Color("#352d24"), GOLD_BRIGHT if seen_ok else GOLD))
 		sbtn.add_theme_stylebox_override("hover", _pill_style(Color("#326453"), GOLD_BRIGHT))
 		sbtn.add_theme_color_override("font_color", Color("#fff6da") if seen_ok else Color("#d2c4a8"))
@@ -1149,7 +1149,7 @@ func _build_ui() -> void:
 	var clos_hdr := Label.new()
 	clos_hdr.text = "收束尾声："
 	clos_hdr.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	clos_hdr.add_theme_font_size_override("font_size", 12)
+	clos_hdr.add_theme_font_size_override("font_size", 14)
 	clos_hdr.add_theme_color_override("font_color", CRIMSON)
 	clos_row.add_child(clos_hdr)
 	for ce_d: Dictionary in CLOSURE_EPILOGUES:
@@ -1160,7 +1160,7 @@ func _build_ui() -> void:
 		cbtn.name = "EndingClosureBtn_" + ce_id
 		cbtn.text = ("★ " if ce_seen else "◆ ") + str(ce_d.get("label", "")) + " ▶"
 		cbtn.custom_minimum_size = Vector2(146, 28)
-		cbtn.add_theme_font_size_override("font_size", 12)
+		cbtn.add_theme_font_size_override("font_size", 14)
 		cbtn.add_theme_stylebox_override("normal", _pill_style(Color("#4c2327") if ce_seen else Color("#3a2b24"), GOLD_BRIGHT if ce_seen else GOLD))
 		cbtn.add_theme_stylebox_override("hover", _pill_style(Color("#662f34"), GOLD_BRIGHT))
 		cbtn.add_theme_color_override("font_color", Color("#fff6da") if ce_seen else Color("#d2c4a8"))
@@ -1191,7 +1191,7 @@ func _build_ui() -> void:
 			("★ 已达成" if unlocked else "未解锁条件：" + str(row_d["req_desc"])),
 			str(row_d["poem"]) if unlocked else "",
 		]
-		cb.add_theme_font_size_override("font_size", 13)
+		cb.add_theme_font_size_override("font_size", 15)
 		cb.pressed.connect(func() -> void:
 			_selected_ending_id = eid
 			_refresh_endings_panel()
@@ -1286,7 +1286,7 @@ func _build_cg_gallery_tab(stage: Control) -> void:
 	_cg_main_desc_lbl = Label.new()
 	_cg_main_desc_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_cg_main_desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_cg_main_desc_lbl.add_theme_font_size_override("font_size", 14)
+	_cg_main_desc_lbl.add_theme_font_size_override("font_size", 16)
 	_cg_main_desc_lbl.add_theme_color_override("font_color", MUTED)
 	info_col.add_child(_cg_main_desc_lbl)
 
@@ -1320,7 +1320,7 @@ func _build_cg_gallery_tab(stage: Control) -> void:
 		tb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		tb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		tb.text = "【%s】\n%s" % [str(spec["seal"]), str(spec["title"]).split(" · ")[0]]
-		tb.add_theme_font_size_override("font_size", 12)
+		tb.add_theme_font_size_override("font_size", 14)
 		tb.pressed.connect(func() -> void:
 			_selected_cg_id = cgid
 			_refresh_cg_gallery()
@@ -1353,7 +1353,7 @@ func _build_cg_gallery_tab(stage: Control) -> void:
 	_cg_lightbox_title = Label.new()
 	_cg_lightbox_title.anchor_left = 0.03
 	_cg_lightbox_title.anchor_top = 0.03
-	_cg_lightbox_title.add_theme_font_size_override("font_size", 18)
+	_cg_lightbox_title.add_theme_font_size_override("font_size", 20)
 	_cg_lightbox_title.add_theme_color_override("font_color", GOLD_BRIGHT)
 	lb_box.add_child(_cg_lightbox_title)
 
@@ -1486,7 +1486,7 @@ func _build_verdict_tab(stage: Control) -> void:
 	poem_lbl.name = "VerdictPoemLbl"
 	poem_lbl.text = str(_verdict_data.get("verdict_poem", ""))
 	poem_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	poem_lbl.add_theme_font_size_override("font_size", 15)
+	poem_lbl.add_theme_font_size_override("font_size", 17)
 	poem_lbl.add_theme_color_override("font_color", body_col)
 	vb.add_child(poem_lbl)
 
@@ -1517,13 +1517,13 @@ func _build_verdict_tab(stage: Control) -> void:
 		card.add_child(cb)
 		var hl := Label.new()
 		hl.text = str(pair[0])
-		hl.add_theme_font_size_override("font_size", 14)
+		hl.add_theme_font_size_override("font_size", 16)
 		hl.add_theme_color_override("font_color", title_col)
 		cb.add_child(hl)
 		var bl := Label.new()
 		bl.text = str(pair[1])
 		bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		bl.add_theme_font_size_override("font_size", 13)
+		bl.add_theme_font_size_override("font_size", 15)
 		bl.add_theme_color_override("font_color", body_col)
 		cb.add_child(bl)
 
@@ -1549,7 +1549,7 @@ func _build_verdict_tab(stage: Control) -> void:
 	_verdict_mbti_lbl.text = str(per_d.get("mbti_note", ""))
 	_verdict_mbti_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_verdict_mbti_lbl.visible = false
-	_verdict_mbti_lbl.add_theme_font_size_override("font_size", 13)
+	_verdict_mbti_lbl.add_theme_font_size_override("font_size", 15)
 	_verdict_mbti_lbl.add_theme_color_override("font_color", sub_col)
 	vb.add_child(_verdict_mbti_lbl)
 
@@ -1565,7 +1565,7 @@ func _build_verdict_tab(stage: Control) -> void:
 	hist_card.add_child(h_vb)
 	var h_hdr := Label.new()
 	h_hdr.text = "十三 · 历次通关判词留档"
-	h_hdr.add_theme_font_size_override("font_size", 14)
+	h_hdr.add_theme_font_size_override("font_size", 16)
 	h_hdr.add_theme_color_override("font_color", title_col)
 	h_vb.add_child(h_hdr)
 	var leg_d := NgPlus.load_legacy(_verdict_legacy_path if not _verdict_legacy_path.is_empty() else NgPlus.LEGACY_PATH)
@@ -1583,7 +1583,7 @@ func _build_verdict_tab(stage: Control) -> void:
 				extra_s += " · 剑心[%s]" % stance_s
 			if not rom_s.is_empty():
 				extra_s += " · %s" % rom_s
-			hist_lines.append("• 第%d次：%s · %s%s" % [
+			hist_lines.append("· 第%d次：%s · %s%s" % [
 				int(rec_h.get("run_seq", hi + 1)),
 				str(rec_h.get("ending_title", "")),
 				str(rec_h.get("persona_title", "")),
@@ -1593,7 +1593,7 @@ func _build_verdict_tab(stage: Control) -> void:
 	h_lbl.name = "VerdictHistoryTextLbl"
 	h_lbl.text = "\n".join(hist_lines) if not hist_lines.is_empty() else "本局为初开卷轴，通关第八／九章后将自动留存历次通关判词以供回望对比。"
 	h_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	h_lbl.add_theme_font_size_override("font_size", 13)
+	h_lbl.add_theme_font_size_override("font_size", 15)
 	h_lbl.add_theme_color_override("font_color", body_col)
 	h_vb.add_child(h_lbl)
 
@@ -1601,7 +1601,7 @@ func _build_verdict_tab(stage: Control) -> void:
 	insc_lbl.name = "VerdictClosingInscriptionLbl"
 	insc_lbl.text = str(_verdict_data.get("closing_inscription", "这是江砚秋的一生。\n也是你吗？"))
 	insc_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	insc_lbl.add_theme_font_size_override("font_size", 18)
+	insc_lbl.add_theme_font_size_override("font_size", 20)
 	insc_lbl.add_theme_color_override("font_color", title_col)
 	vb.add_child(insc_lbl)
 
@@ -1652,7 +1652,7 @@ func _apply_banter_beat(idx: int, play_sfx: bool) -> void:
 		_banter_scroll.tail_x_frac = float(BANTER_ACTOR_X.get(who_id, 0.50))
 		_banter_scroll.queue_redraw()
 	if is_instance_valid(_speaker_lbl):
-		_speaker_lbl.text = "下山前夜 · 听雨回廊夜茶　—　%s（%d / %d）" % [str(b.get("who_name", "江砚秋")), _beat_idx + 1, _banter_beats.size()]
+		_speaker_lbl.text = "下山前夜 · 听雨回廊夜茶  —  %s（%d / %d）" % [str(b.get("who_name", "江砚秋")), _beat_idx + 1, _banter_beats.size()]
 	if is_instance_valid(_banter_text_lbl):
 		_banter_text_lbl.text = str(b.get("text", ""))
 	if is_instance_valid(_next_beat_btn):
@@ -1688,7 +1688,7 @@ func _refresh_endings_panel() -> void:
 	if not selected.is_empty() and is_instance_valid(_primary_card_lbl):
 		var unlocked_sel := bool(selected.get("unlocked", false))
 		var pri_tag := "【本周目主线归宿】" if str(selected["id"]) == pri_id else ("【已达成结局分卷】" if unlocked_sel else "【未解锁结局分卷】")
-		_primary_card_lbl.text = "%s %s　　%s\n%s\n（解锁途径：%s）" % [
+		_primary_card_lbl.text = "%s %s    %s\n%s\n（解锁途径：%s）" % [
 			pri_tag,
 			str(selected["title"]),
 			str(selected["poem"]),

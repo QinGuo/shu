@@ -93,7 +93,7 @@ func _btn(txt: String, nm: String, cb: Callable, primary := false, dis := false)
 	b.text = txt
 	b.disabled = dis
 	b.focus_mode = Control.FOCUS_ALL
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", 15)
 	var bg := JADE if primary else PAPER_CARD
 	var br := GOLD if primary else Color("#9e8a66")
 	b.add_theme_stylebox_override("normal", _style_box(bg, br, 1, 5, 7))
@@ -187,13 +187,13 @@ func _rebuild() -> void:
 		var cv := VBoxContainer.new()
 		cv.add_theme_constant_override("separation", 3)
 		cheer_card.add_child(cv)
-		cv.add_child(_lbl("%s　｜　%s" % [str(yc3.get("title", "")), str(yc3.get("bonus_desc", ""))], 12, JADE, true))
-		cv.add_child(_lbl(str(yc3.get("cheer_line", "")), 13, Color("#493927"), true))
+		cv.add_child(_lbl("%s  ｜  %s" % [str(yc3.get("title", "")), str(yc3.get("bonus_desc", ""))], 14, JADE, true))
+		cv.add_child(_lbl(str(yc3.get("cheer_line", "")), 15, Color("#493927"), true))
 		root.add_child(cheer_card)
 
 	var dcity := CityMilestones.dual_city_tournament_bonus()
 	if bool(dcity.get("active", false)):
-		var dc_lbl := _lbl(str(dcity.get("desc", "")), 12, Color("#243f54"), true)
+		var dc_lbl := _lbl(str(dcity.get("desc", "")), 14, Color("#243f54"), true)
 		dc_lbl.name = "Ch3DualCityBonusLabel"
 		root.add_child(dc_lbl)
 
@@ -232,11 +232,11 @@ func _rebuild() -> void:
 		], 12 if narrow else 13, CRIMSON, true))
 		var t_rule := str(st.get("terrain_rule", ""))
 		if not t_rule.is_empty():
-			info.add_child(_lbl(t_rule, 11, JADE, true))
+			info.add_child(_lbl(t_rule, 13, JADE, true))
 		var r_disp := str(st.get("ringside_dispatch", ""))
 		if not r_disp.is_empty():
-			info.add_child(_lbl(r_disp, 11, Color("#514334"), true))
-		info.add_child(_lbl("破阵要诀：%s" % str(st["hint"]), 12, MUTED, true))
+			info.add_child(_lbl(r_disp, 13, Color("#514334"), true))
+		info.add_child(_lbl("破阵要诀：%s" % str(st["hint"]), 14, MUTED, true))
 		var cids: Array = st.get("cast_ids", []) as Array
 		if not cids.is_empty():
 			var strip := HFlowContainer.new()
@@ -290,8 +290,8 @@ func _rebuild() -> void:
 	], 12 if narrow else 13, INK, true))
 	var np_tr := str(np_st.get("terrain_rule", ""))
 	if not np_tr.is_empty():
-		np_info.add_child(_lbl(np_tr, 11, JADE, true))
-	np_info.add_child(_lbl("合战要诀：%s" % str(np_st["hint"]), 12, MUTED, true))
+		np_info.add_child(_lbl(np_tr, 13, JADE, true))
+	np_info.add_child(_lbl("合战要诀：%s" % str(np_st["hint"]), 14, MUTED, true))
 	var np_cids: Array = np_st.get("cast_ids", []) as Array
 	if not np_cids.is_empty():
 		var np_strip := HFlowContainer.new()
@@ -328,7 +328,7 @@ func _rebuild() -> void:
 	var sum_v := VBoxContainer.new()
 	sum_v.add_theme_constant_override("separation", 6)
 	sum_card.add_child(sum_v)
-	sum_v.add_child(_lbl("★ 蜀山江湖全篇总览 · 双城至北关" if np_won else "◆ 蜀山江湖主线历程总览", 15, CRIMSON if not np_won else JADE))
+	sum_v.add_child(_lbl("★ 蜀山江湖全篇总览 · 双城至北关" if np_won else "◆ 蜀山江湖主线历程总览", 17, CRIMSON if not np_won else JADE))
 	sum_v.add_child(_lbl("二章江湖三关：%d/3 ｜ 天衡绝顶：%s ｜ 中原三阵：%d/%d ｜ 雁门北关：%s ｜ 成就：%d/%d ｜ 已观群像幕：%d 幕" % [
 		ch2_cl,
 		"已破阵" if th_won_3 else "待决战",

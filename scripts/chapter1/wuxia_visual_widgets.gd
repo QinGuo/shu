@@ -121,12 +121,12 @@ static func build_combat_gauges(profile: Dictionary) -> HBoxContainer:
 		var k_lbl := Label.new()
 		k_lbl.text = str(sp[0])
 		k_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		k_lbl.add_theme_font_size_override("font_size", 11)
+		k_lbl.add_theme_font_size_override("font_size", 13)
 		k_lbl.add_theme_color_override("font_color", MUTED)
 		top.add_child(k_lbl)
 		var v_lbl := Label.new()
 		v_lbl.text = str(sp[1])
-		v_lbl.add_theme_font_size_override("font_size", 12)
+		v_lbl.add_theme_font_size_override("font_size", 14)
 		v_lbl.add_theme_color_override("font_color", sp[3] as Color)
 		top.add_child(v_lbl)
 		var mr := _MeterRect.new(float(sp[2]), sp[3] as Color)
@@ -557,7 +557,7 @@ class CollectionProgressBar extends PanelContainer:
 
 		var lbl := Label.new()
 		lbl.text = label_t
-		lbl.add_theme_font_size_override("font_size", 13)
+		lbl.add_theme_font_size_override("font_size", 15)
 		lbl.add_theme_color_override("font_color", INK)
 		hb.add_child(lbl)
 
@@ -570,7 +570,7 @@ class CollectionProgressBar extends PanelContainer:
 		var pct := int(round(ratio * 100.0))
 		var cnt_l := Label.new()
 		cnt_l.text = "%d / %d (%d%%)" % [lit_count, total_count, pct]
-		cnt_l.add_theme_font_size_override("font_size", 13)
+		cnt_l.add_theme_font_size_override("font_size", 15)
 		cnt_l.add_theme_color_override("font_color", accent)
 		hb.add_child(cnt_l)
 

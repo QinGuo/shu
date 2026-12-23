@@ -94,7 +94,7 @@ func _btn(txt: String, node_name: String, cb: Callable, primary := false) -> But
 	b.name = node_name
 	b.text = txt
 	b.custom_minimum_size = Vector2(0, 40)
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 16)
 	if primary:
 		b.add_theme_stylebox_override("normal", _style_box(CRIMSON, GOLD, 2, 7, 10))
 		b.add_theme_color_override("font_color", Color("#fff6de"))
@@ -182,14 +182,14 @@ func _rebuild() -> void:
 	var st_v := VBoxContainer.new()
 	st_v.add_theme_constant_override("separation", 4)
 	st_card.add_child(st_v)
-	st_v.add_child(_lbl("【今日名景战场】" + stage_name, 16, INK))
+	st_v.add_child(_lbl("【今日名景战场】" + stage_name, 18, INK))
 	st_v.add_child(_lbl("时辰天时：%s · %s ｜ 限 %d 回合决胜" % [
 		str(_spec.get("hour", "申时")),
 		str(_spec.get("weather_tag", "晴风清和")),
 		int(_spec.get("round_limit", 4)),
 	], 13, MUTED))
 	if not terrain.is_empty():
-		st_v.add_child(_lbl("地形玄机「%s」：%s" % [str(terrain.get("title", "")), str(terrain.get("short_rule", ""))], 13, JADE, true))
+		st_v.add_child(_lbl("地形玄机「%s」：%s" % [str(terrain.get("title", "")), str(terrain.get("short_rule", ""))], 15, JADE, true))
 
 	var mod_card := PanelContainer.new()
 	mod_card.name = "DailyTrialModifierCard"
@@ -199,8 +199,8 @@ func _rebuild() -> void:
 	var mod_v := VBoxContainer.new()
 	mod_v.add_theme_constant_override("separation", 4)
 	mod_card.add_child(mod_v)
-	mod_v.add_child(_lbl("【今日试剑词条】" + str(mod.get("title", "流风回气")), 16, CRIMSON))
-	mod_v.add_child(_lbl(str(mod.get("desc", "")), 13, INK, true))
+	mod_v.add_child(_lbl("【今日试剑词条】" + str(mod.get("title", "流风回气")), 18, CRIMSON))
+	mod_v.add_child(_lbl(str(mod.get("desc", "")), 15, INK, true))
 	mod_v.add_child(_lbl("同行同门：%s ｜ 首破赏银：%d 钱文" % [
 		str(_spec.get("companion_name", "沈听岚")),
 		int(_spec.get("reward_silver", 110)),
@@ -213,7 +213,7 @@ func _rebuild() -> void:
 	var sq_v := VBoxContainer.new()
 	sq_v.add_theme_constant_override("separation", 4)
 	squad_card.add_child(sq_v)
-	sq_v.add_child(_lbl("【今日守阵敌众】" + str(_spec.get("squad_title", "试剑守阵")), 15, INK))
+	sq_v.add_child(_lbl("【今日守阵敌众】" + str(_spec.get("squad_title", "试剑守阵")), 17, INK))
 	for eu: Variant in (_spec.get("enemies", []) as Array):
 		if not (eu is Dictionary):
 			continue
@@ -249,14 +249,14 @@ func _rebuild() -> void:
 			int(today_rec.get("rounds_used", 1)),
 		], 16, JADE if bool(today_rec.get("won", false)) else CRIMSON))
 	else:
-		rec_v.add_child(_lbl("今日尚未登榜：胜出可计「速度 + 余血 + 侧背/破招/地利」总计试剑积分！", 14, MUTED, true))
+		rec_v.add_child(_lbl("今日尚未登榜：胜出可计「速度 + 余血 + 侧背/破招/地利」总计试剑积分！", 16, MUTED, true))
 
 	var preview_txt := share_txt if not share_txt.is_empty() else "【每日蜀山试剑帖 %s｜待试剑】%s · 词条「%s」" % [
 		dkey,
 		stage_name,
 		str(mod.get("title", "")),
 	]
-	var share_lbl := _lbl(preview_txt, 13, INK, true)
+	var share_lbl := _lbl(preview_txt, 15, INK, true)
 	share_lbl.name = "DailyTrialSharePreview"
 	rec_v.add_child(share_lbl)
 

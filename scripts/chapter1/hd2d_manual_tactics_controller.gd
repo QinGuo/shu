@@ -29,6 +29,7 @@ signal restart_battle_requested
 signal practice_tier_cycle_requested(next_tier_id: String)
 
 const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
+const VoiceStreamer := preload("res://scripts/chapter1/wuxia_voice_streamer.gd")
 const SettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
 
@@ -228,6 +229,20 @@ var _turn_snapshot: Dictionary = {}
 var _turn_snapshot_dirty: bool = false
 
 var _unit_qi: Dictionary = {}
+var _last_bark_tick_by_unit: Dictionary = {}
+
+
+func _try_play_battle_voice(clip_id: String, unit_key: String = "", force: bool = false) -> void:
+	if clip_id.is_empty() or not is_instance_valid(_view):
+		return
+	var cur_tick := int(_battle.tick) if _battle != null else 0
+	if not force and not unit_key.is_empty():
+		var prev_tick := int(_last_bark_tick_by_unit.get(unit_key, -99))
+		if cur_tick - prev_tick < 2:
+			return
+	if not unit_key.is_empty():
+		_last_bark_tick_by_unit[unit_key] = cur_tick
+	VoiceStreamer.play_clip(_view, clip_id, 0.5)
 var _unit_facing: Dictionary = {}
 var _unit_cd: Dictionary = {}
 var _elixir_stock: Dictionary = {}
@@ -391,8 +406,8 @@ func _build_header_toggle_button() -> void:
 	_toggle_btn = Button.new()
 	_toggle_btn.name = "ToggleManualTacticsButton"
 	_toggle_btn.focus_mode = Control.FOCUS_ALL
-	_toggle_btn.tooltip_text = "切换交锋操作模式（快捷键 B）：\n• 手操战棋：每回合亲自走位六角格、调配真气施展武学、预判扇面直线范围与背袭暴击！\n• 自动推演：按阵法规则快速自动演武结算。"
-	_toggle_btn.add_theme_font_size_override("font_size", 14)
+	_toggle_btn.tooltip_text = "切换交锋操作模式（快捷键 B）：\n· 手操战棋：每回合亲自走位六角格、调配真气施展武学、预判扇面直线范围与背袭暴击！\n· 自动推演：按阵法规则快速自动演武结算。"
+	_toggle_btn.add_theme_font_size_override("font_size", 16)
 	_toggle_btn.pressed.connect(func() -> void: set_manual_mode(not manual_mode))
 	header.add_child(_toggle_btn)
 	header.move_child(_toggle_btn, leave_btn.get_index())
@@ -449,7 +464,7 @@ func _build_command_bar() -> void:
 
 	_hero_lbl = Label.new()
 	_hero_lbl.name = "ManualHeroStatusLabel"
-	_hero_lbl.add_theme_font_size_override("font_size", 15)
+	_hero_lbl.add_theme_font_size_override("font_size", 17)
 	_hero_lbl.add_theme_color_override("font_color", Color("#fff4d2"))
 	top_row.add_child(_hero_lbl)
 
@@ -470,7 +485,7 @@ func _build_command_bar() -> void:
 
 	_qi_lbl = Label.new()
 	_qi_lbl.name = "ManualQiLabel"
-	_qi_lbl.add_theme_font_size_override("font_size", 14)
+	_qi_lbl.add_theme_font_size_override("font_size", 16)
 	_qi_lbl.add_theme_color_override("font_color", Color("#8eeeff"))
 	top_row.add_child(_qi_lbl)
 
@@ -482,7 +497,7 @@ func _build_command_bar() -> void:
 	turn_face_btn.name = "ManualTurnFacingButton"
 	turn_face_btn.text = "[Q]旋身换向"
 	turn_face_btn.tooltip_text = "翻转当前侠客护身朝向，避免后背暴露受敌背袭！"
-	turn_face_btn.add_theme_font_size_override("font_size", 13)
+	turn_face_btn.add_theme_font_size_override("font_size", 15)
 	turn_face_btn.pressed.connect(_flip_active_hero_facing)
 	_style_sub_button(turn_face_btn, Color("#203630"), Color("#7ac4a8"))
 	top_row.add_child(turn_face_btn)
@@ -491,7 +506,7 @@ func _build_command_bar() -> void:
 	_wait_btn.name = "ManualEndHeroTurnButton"
 	_wait_btn.text = "[Space]调息(+25气)"
 	_wait_btn.tooltip_text = "收剑凝神恢复内力真气（贯通中庭穴可同步回血），结束当前角色行动。"
-	_wait_btn.add_theme_font_size_override("font_size", 13)
+	_wait_btn.add_theme_font_size_override("font_size", 15)
 	_wait_btn.pressed.connect(end_hero_turn_with_meditation)
 	_style_sub_button(_wait_btn, Color("#3a2e18"), Color("#e8c36b"))
 	top_row.add_child(_wait_btn)
@@ -504,7 +519,7 @@ func _build_command_bar() -> void:
 
 	_forecast_lbl = Label.new()
 	_forecast_lbl.name = "ManualForecastLabel"
-	_forecast_lbl.add_theme_font_size_override("font_size", 13)
+	_forecast_lbl.add_theme_font_size_override("font_size", 15)
 	_forecast_lbl.add_theme_color_override("font_color", Color("#cfe8dc"))
 	vbox.add_child(_forecast_lbl)
 
@@ -1346,6 +1361,19 @@ func _emit_battle_banter(key: String) -> void:
 	turn_state_changed.emit(line)
 	_record_highlight(line)
 	battle_banter_triggered.emit(str(spk.get("id", "jiang")), str(spk.get("name", "侠客")), line)
+	match key:
+		"mo_red_mask", "mo_ink_mask", "mo_cracked_chuxi":
+			_try_play_battle_voice("bark_moxiaosheng_phantom", "moxiaosheng", true)
+		"xiao_seal_array", "xiao_half_hp_tinglan":
+			_try_play_battle_voice("bark_xiaozhige_seal", "xiaozhige", true)
+		"north_pass_iron":
+			_try_play_battle_voice("bark_hongying_chihuang", "hongying", true)
+		"lu_chenzhou_awaken":
+			_try_play_battle_voice("bark_luchenzhou_awaken", "lu_chenzhou", true)
+		"xie_qingqiu_awaken":
+			_try_play_battle_voice("bark_xieqingqiu_awaken", "xie_qingqiu", true)
+		"guantao_awaken":
+			_try_play_battle_voice("bark_guantao_awaken", "guantao", true)
 
 
 func _emit_awakening_cutin(unit_idx: int) -> void:
@@ -1375,6 +1403,7 @@ func _emit_awakening_cutin(unit_idx: int) -> void:
 			title = "莫笑生 · 青城幻相"
 			sub = "「撕下画皮时，唱的不都是同一出荒唐戏！」 · 三面残影齐出，攻势诡变"
 			seal = "变脸"
+			_try_play_battle_voice("bark_moxiaosheng_phantom", "moxiaosheng", true)
 		"boss_xiaozhige":
 			u["sword_shield"] = maxi(int(u.get("sword_shield", 0)), 2)
 			u["charging"] = true
@@ -1402,17 +1431,21 @@ func _emit_awakening_cutin(unit_idx: int) -> void:
 			title = "沈听岚 · 听雨连剑"
 			sub = "「砚秋，接我这式听雨回锋！」 · 剑势清寒，连击逼近"
 			seal = "切磋"
+			_try_play_battle_voice("bark_tinglan_skill", "tinglan", true)
 		"fellow_xiaotang":
 			title = "唐小棠 · 灵针回春"
 			sub = "「可别小瞧药谷银针，看招！」 · 灵针点穴，气脉回升"
 			seal = "银针"
+			_try_play_battle_voice("bark_xiaotang_skill", "xiaotang", true)
 		"fellow_yunzhou":
 			title = "顾云舟 · 棋局破阵"
 			sub = "「棋眼已成，且试我墨竹点穴！」 · 阵势收束，步法加速"
 			seal = "棋眼"
+			_try_play_battle_voice("bark_yunzhou_skill", "yunzhou", true)
 		"fellow_guantao":
 			title = "余观涛 · 蜀山青松剑意"
 			sub = "「好小子，且接师叔一式青松破岳！」 · 剑势全开"
+			_try_play_battle_voice("bark_guantao_awaken", "guantao", true)
 			seal = "真传"
 	dramatic_cutin.emit("boss_awaken", uid, title, sub, seal)
 	combat_mood_triggered.emit(uid, uname, false, "fierce", "剑意觉醒", 1.7)
@@ -2268,7 +2301,7 @@ func _rebuild_skill_buttons() -> void:
 		ebtn.text = "[%s]%s×%d" % [str(el["hk"]), str(el["name"]), rem_c]
 		ebtn.tooltip_text = str(el["effect_desc"])
 		ebtn.disabled = rem_c <= 0
-		ebtn.add_theme_font_size_override("font_size", 12)
+		ebtn.add_theme_font_size_override("font_size", 14)
 		_style_sub_button(ebtn, Color("#3b2c16") if rem_c > 0 else Color("#242420"), Color("#f0c869") if rem_c > 0 else Color("#5e5e54"))
 		ebtn.pressed.connect(func() -> void: use_elixir(eid))
 		_skill_box.add_child(ebtn)
@@ -3452,6 +3485,7 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 		var s_title := "%s · %s" % [str(_build_profile.get("style_name", "松风正剑")), str(sk.get("label", "")).replace("★", "")]
 		dramatic_cutin.emit("style_sig", "jiang", s_title, str(sk.get("desc", "")), str(_build_profile.get("style_seal_text", "剑路")))
 		_play_stage_audio("cutin_gong", 0.8)
+		_try_play_battle_voice("bark_jiang_sig", "jiang", true)
 		if is_instance_valid(_stage) and _stage.has_method("play_dramatic_cutin_fx"):
 			_stage.call("play_dramatic_cutin_fx", _active_hero, "style_sig", sig_accent)
 	else:
@@ -3470,8 +3504,37 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 			_record_highlight("第%d合 · 施展绝学「%s」" % [maxi(1, int(_battle.tick)), str(sk.get("label", "")).replace("★", "")])
 			dramatic_cutin.emit("ultimate_art", uid_u, u_title, u_sub, u_seal)
 			_play_stage_audio(u_aud, u_vol)
+			match sk_id_u:
+				"chuxi_umb_yanyu":
+					_try_play_battle_voice("bark_chuxi_yanyu", "chuxi", true)
+				"chuxi_fan_gushan":
+					_try_play_battle_voice("bark_chuxi_gushan", "chuxi", true)
+				"hongying_spear_chihuang":
+					_try_play_battle_voice("bark_hongying_chihuang", "hongying", true)
+				"hongying_blades_liuhuo":
+					_try_play_battle_voice("bark_hongying_liuhuo", "hongying", true)
+				"xiao_ally_seal", "xiao_seal_array":
+					_try_play_battle_voice("bark_xiaozhige_seal", "xiaozhige", true)
+				"mo_ally_phantom", "mo_qingcheng_phantom":
+					_try_play_battle_voice("bark_moxiaosheng_phantom", "moxiaosheng", true)
+				"wentian_sever", "guiyuan_array", "jinglei_thunder":
+					_try_play_battle_voice("bark_jiang_ult", "jiang", true)
 			if is_instance_valid(_stage) and _stage.has_method("play_dramatic_cutin_fx"):
 				_stage.call("play_dramatic_cutin_fx", _active_hero, u_fx_mode, u_acc, u_hs)
+		elif sk_id_u != "basic_slash" and int(sk.get("qi", 0)) >= 15:
+			match uid_u:
+				"jiang", "hero":
+					_try_play_battle_voice("bark_jiang_sig", uid_u, false)
+				"tinglan", "fellow_tinglan":
+					_try_play_battle_voice("bark_tinglan_skill", uid_u, false)
+				"xiaotang", "fellow_xiaotang":
+					_try_play_battle_voice("bark_xiaotang_skill", uid_u, false)
+				"yunzhou", "fellow_yunzhou":
+					_try_play_battle_voice("bark_yunzhou_skill", uid_u, false)
+				"chuxi", "fellow_chuxi":
+					_try_play_battle_voice("bark_chuxi_gushan", uid_u, false)
+				"hongying", "fellow_hongying":
+					_try_play_battle_voice("bark_hongying_liuhuo", uid_u, false)
 	var cd_val := int(sk.get("cd", 0))
 	if cd_val > 0:
 		var tower_combo_heal := int(_build_profile.get("tower_combo_heal", 0))

@@ -76,7 +76,7 @@ func _btn(txt: String, nm: String, cb: Callable, active := false) -> Button:
 	b.name = nm
 	b.text = txt
 	b.focus_mode = Control.FOCUS_ALL
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", 15)
 	var bg := Color(0.86, 0.94, 0.90, 0.88) if active else Color(0.97, 0.95, 0.91, 0.82)
 	var br := Color(0.38, 0.59, 0.51, 0.76) if active else Color(0.58, 0.66, 0.62, 0.62)
 	var fg := Color("#143d30") if active else INK
@@ -124,12 +124,13 @@ func _rebuild() -> void:
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tv.add_theme_constant_override("separation", 2)
 	tv.add_child(_lbl("系统设置 · 声画与战棋手感", 24, INK))
-	tv.add_child(_lbl("所有选项即时保存，手机与桌面切换同样顺手。", 13, JADE))
+	tv.add_child(_lbl("所有选项即时保存，手机与桌面切换同样顺手。", 15, JADE))
 	hdr.add_child(tv)
 	hdr.add_child(_btn("恢复默认声画", "SettingsResetAudioBtn", func() -> void:
 		var def_st := Store.defaults()
 		var cur_st := Store.load_settings()
 		cur_st["music_volume"] = float(def_st["music_volume"])
+		cur_st["voice_volume"] = float(def_st["voice_volume"])
 		cur_st["sfx_volume"] = float(def_st["sfx_volume"])
 		cur_st["ambient_volume"] = float(def_st["ambient_volume"])
 		_settings = Store.save_settings(cur_st)
@@ -159,13 +160,32 @@ func _rebuild() -> void:
 	var mhdr := HBoxContainer.new()
 	mhdr.add_theme_constant_override("separation", 8)
 	mv.add_child(mhdr)
-	var mlbl := _lbl("◆ 清音配乐音量：%d%%" % roundi(mvol * 100.0), 15, INK)
+	var mlbl := _lbl("◆ 清音配乐音量：%d%%" % roundi(mvol * 100.0), 17, INK)
 	mlbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mhdr.add_child(mlbl)
 	for mp: Array in [[0.0, "静音", "mute"], [0.4, "40%", "40"], [0.85, "85%", "85"], [1.0, "100%", "100"]]:
 		var pv := float(mp[0])
 		var active_m := absf(mvol - pv) < 0.06
 		mhdr.add_child(_btn(str(mp[1]), "MusicPresetBtn_" + str(mp[2]), func() -> void: _apply_update("music_volume", pv), active_m))
+
+	# 1b. Voice Acting Volume
+	var vvol := float(_settings.get("voice_volume", 0.90))
+	var vcard := PanelContainer.new()
+	vcard.add_theme_stylebox_override("panel", _style_box(PAPER_CARD, GOLD, 1, 7, 10))
+	list.add_child(vcard)
+	var vv := VBoxContainer.new()
+	vv.add_theme_constant_override("separation", 6)
+	vcard.add_child(vv)
+	var vhdr := HBoxContainer.new()
+	vhdr.add_theme_constant_override("separation", 8)
+	vv.add_child(vhdr)
+	var vlbl := _lbl("◆ 人声配音音量：%d%%" % roundi(vvol * 100.0), 17, INK)
+	vlbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vhdr.add_child(vlbl)
+	for vp_it: Array in [[0.0, "静音", "mute"], [0.5, "50%", "50"], [0.9, "90%", "90"], [1.0, "100%", "100"]]:
+		var pv_v := float(vp_it[0])
+		var active_v := absf(vvol - pv_v) < 0.06
+		vhdr.add_child(_btn(str(vp_it[1]), "VoicePresetBtn_" + str(vp_it[2]), func() -> void: _apply_update("voice_volume", pv_v), active_v))
 
 	# 2. SFX Volume
 	var svol := float(_settings.get("sfx_volume", 0.85))
@@ -178,7 +198,7 @@ func _rebuild() -> void:
 	var shdr := HBoxContainer.new()
 	shdr.add_theme_constant_override("separation", 8)
 	sv.add_child(shdr)
-	var slbl := _lbl("◆ 金铁打击与界面音效：%d%%" % roundi(svol * 100.0), 15, INK)
+	var slbl := _lbl("◆ 金铁打击与界面音效：%d%%" % roundi(svol * 100.0), 17, INK)
 	slbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	shdr.add_child(slbl)
 	for sp: Array in [[0.0, "静音", "mute"], [0.4, "40%", "40"], [0.85, "85%", "85"], [1.0, "100%", "100"]]:
@@ -197,7 +217,7 @@ func _rebuild() -> void:
 	var ahdr := HBoxContainer.new()
 	ahdr.add_theme_constant_override("separation", 8)
 	av.add_child(ahdr)
-	var albl := _lbl("◆ 环境雨风声景音量：%d%%" % roundi(avol * 100.0), 15, INK)
+	var albl := _lbl("◆ 环境雨风声景音量：%d%%" % roundi(avol * 100.0), 17, INK)
 	albl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ahdr.add_child(albl)
 	for ap: Array in [[0.0, "静音", "mute"], [0.4, "40%", "40"], [0.75, "75%", "75"], [1.0, "100%", "100"]]:
@@ -213,7 +233,7 @@ func _rebuild() -> void:
 	var sp_row := HBoxContainer.new()
 	sp_row.add_theme_constant_override("separation", 10)
 	spd_card.add_child(sp_row)
-	var spl := _lbl("◆ 战棋默认演武倍速（入阵自动应用）", 15, INK)
+	var spl := _lbl("◆ 战棋默认演武倍速（入阵自动应用）", 17, INK)
 	spl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sp_row.add_child(spl)
 	sp_row.add_child(_btn("0.5x 慢速", "SpeedBtn_05x", func() -> void: _apply_update("default_speed", 0.5), dspd < 0.75))
@@ -229,7 +249,7 @@ func _rebuild() -> void:
 	var dv := VBoxContainer.new()
 	dv.add_theme_constant_override("separation", 6)
 	diff_card.add_child(dv)
-	dv.add_child(_lbl("◆ 江湖试剑难度（对战即时生效，残局保持定格）", 15, INK))
+	dv.add_child(_lbl("◆ 江湖试剑难度（对战即时生效，残局保持定格）", 17, INK))
 	var d_row := HBoxContainer.new()
 	d_row.add_theme_constant_override("separation", 8)
 	dv.add_child(d_row)
@@ -240,7 +260,7 @@ func _rebuild() -> void:
 		db.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		d_row.add_child(db)
 	var active_meta := Store.difficulty_meta(cur_diff)
-	dv.add_child(_lbl("当前效果：%s" % str(active_meta.get("desc", "")), 12, CRIMSON))
+	dv.add_child(_lbl("当前效果：%s" % str(active_meta.get("desc", "")), 14, CRIMSON))
 
 	# 5. Touch & Compact HUD Toggles
 	var touch_on := bool(_settings.get("touch_inspect", true))
@@ -255,7 +275,7 @@ func _rebuild() -> void:
 	var t_row := HBoxContainer.new()
 	t_row.add_theme_constant_override("separation", 10)
 	uxv.add_child(t_row)
-	var tl := _lbl("◆ 点按格位查看：轻点空地利格或射程外敌手可切换规则/意图详情", 14, INK, true)
+	var tl := _lbl("◆ 点按格位查看：轻点空地利格或射程外敌手可切换规则/意图详情", 16, INK, true)
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t_row.add_child(tl)
 	t_row.add_child(_btn("已开启" if touch_on else "已关闭", "TouchInspectToggleBtn", func() -> void: _apply_update("touch_inspect", not touch_on), touch_on))
@@ -263,7 +283,7 @@ func _rebuild() -> void:
 	var tc_row := HBoxContainer.new()
 	tc_row.add_theme_constant_override("separation", 10)
 	uxv.add_child(tc_row)
-	var tcl := _lbl("◆ 触屏防误点二次确认：首点预览落点与伤害，再点同一格确认执行", 14, INK, true)
+	var tcl := _lbl("◆ 触屏防误点二次确认：首点预览落点与伤害，再点同一格确认执行", 16, INK, true)
 	tcl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tc_row.add_child(tcl)
 	tc_row.add_child(_btn("已开启" if confirm_on else "已关闭", "TouchConfirmToggleBtn", func() -> void: _apply_update("touch_confirm_tap", not confirm_on), confirm_on))
@@ -271,7 +291,7 @@ func _rebuild() -> void:
 	var c_row := HBoxContainer.new()
 	c_row.add_theme_constant_override("separation", 10)
 	uxv.add_child(c_row)
-	var cl := _lbl("◆ 精简小屏界面：手机或小窗口游玩时收窄战棋立绘卡与招式栏", 14, INK, true)
+	var cl := _lbl("◆ 精简小屏界面：手机或小窗口游玩时收窄战棋立绘卡与招式栏", 16, INK, true)
 	cl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	c_row.add_child(cl)
 	c_row.add_child(_btn("精简模式" if compact_on else "标准宽松", "CompactHudToggleBtn", func() -> void: _apply_update("compact_hud", not compact_on), compact_on))
@@ -286,7 +306,7 @@ func _rebuild() -> void:
 	var gv := VBoxContainer.new()
 	gv.add_theme_constant_override("separation", 6)
 	gfx_card.add_child(gv)
-	gv.add_child(_lbl("◆ 画面与特效档位（影响前景视差、微雾与粒子密度）", 15, INK))
+	gv.add_child(_lbl("◆ 画面与阴影档位（实时切换软阴影采样、超采样与环境粒子）", 17, INK))
 	var g_row := HBoxContainer.new()
 	g_row.add_theme_constant_override("separation", 8)
 	gv.add_child(g_row)
@@ -297,7 +317,38 @@ func _rebuild() -> void:
 		gb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		g_row.add_child(gb)
 	var g_prof := Store.graphics_profile(cur_gfx)
-	gv.add_child(_lbl("当前方案：%s" % str(g_prof.get("desc", "")), 12, JADE))
+	gv.add_child(_lbl("当前方案：%s" % str(g_prof.get("desc", "")), 14, JADE))
+	var fps_on := bool(_settings.get("show_fps", false))
+	var fps_row := HBoxContainer.new()
+	fps_row.add_theme_constant_override("separation", 10)
+	gv.add_child(fps_row)
+	var fps_lbl := _lbl("实时帧率浮标：左下角显示帧率、帧耗时与阴影档位（快捷键 F3）", 15, INK, true)
+	fps_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fps_row.add_child(fps_lbl)
+	fps_row.add_child(_btn("已开启" if fps_on else "已关闭", "ShowFpsToggleBtn", func() -> void: _apply_update("show_fps", not fps_on), fps_on))
+
+	# 7. UI Font Scale Preset
+	var cur_fs := str(_settings.get("ui_font_scale", "comfort"))
+	if not Store.FONT_SCALE_PRESETS.has(cur_fs):
+		cur_fs = "comfort"
+	var fs_card := PanelContainer.new()
+	fs_card.add_theme_stylebox_override("panel", _style_box(PAPER_CARD, GOLD, 1, 7, 10))
+	list.add_child(fs_card)
+	var fsv := VBoxContainer.new()
+	fsv.add_theme_constant_override("separation", 6)
+	fs_card.add_child(fsv)
+	fsv.add_child(_lbl("◆ 圆润字号与界面比例（桌面 4K 即时缩放，手机横屏自动适配）", 17, INK))
+	var fs_row := HBoxContainer.new()
+	fs_row.add_theme_constant_override("separation", 8)
+	fsv.add_child(fs_row)
+	for fid: String in ["compact", "comfort", "large"]:
+		var fmeta: Dictionary = Store.FONT_SCALE_PRESETS[fid]
+		var is_f := (cur_fs == fid)
+		var fb := _btn(str(fmeta["label"]), "FontScaleBtn_" + fid, func() -> void: _apply_update("ui_font_scale", fid), is_f)
+		fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fs_row.add_child(fb)
+	var f_prof := Store.font_scale_profile(cur_fs)
+	fsv.add_child(_lbl("当前档位：%s" % str(f_prof.get("desc", "")), 14, JADE))
 
 
 func _unhandled_input(event: InputEvent) -> void:

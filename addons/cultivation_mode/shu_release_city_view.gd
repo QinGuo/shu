@@ -297,7 +297,7 @@ func _build_district_surface(scene_id: String, scene_info: Dictionary, state: Di
 			Vector2(698, 605) if signed else Vector2(691, 632), -0.034 if signed else -0.14, signed)
 	if scene_id == "chengdu_market" and state.flags.get("scale_note_closed", false):
 		var public_display: bool = state.flags.scale_note_public
-		_set_district_paper(walker, "ScaleNotice", "先称空匣" if public_display else "匣重　货重",
+		_set_district_paper(walker, "ScaleNotice", "先称空匣" if public_display else "匣重  货重",
 			Vector2(374, 509) if public_display else Vector2(438, 545), -0.032 if public_display else -0.06, public_display)
 
 
@@ -344,7 +344,7 @@ func _build_chrome() -> void:
 	var time_row := HBoxContainer.new()
 	time_row.add_theme_constant_override("separation", 8)
 	_hud_clock.add_child(time_row)
-	time_row.add_child(_make_label(stamp, 16, INK, false, "CityClockLabel"))
+	time_row.add_child(_make_label(stamp, 18, INK, false, "CityClockLabel"))
 	time_row.add_child(Book.tea_level(state.stats.energy, _current_pack().rules.stats))
 	_hud_clock.tooltip_text = _clock_and_location_text()
 	_add_chrome(_hud_clock)
@@ -367,7 +367,7 @@ func _build_chrome() -> void:
 
 	_toast = _paper("CityFeedback")
 	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_toast.add_child(_make_label(_toast_text, 16, INK, false, "StatusLabel"))
+	_toast.add_child(_make_label(_toast_text, 18, INK, false, "StatusLabel"))
 	_add_chrome(_toast)
 	_toast.visible = _toast_left > 0 and ready and _sheet.is_empty()
 	_sync_responsive_sizes()
@@ -554,7 +554,7 @@ func _build_chart_content(content: VBoxContainer) -> void:
 		_build_district_chart(content, scene_id)
 		return
 	content.add_child(_make_button("看全城图", "CityDistrictChart", _switch_chart.bind(true)))
-	content.add_child(_make_label("朱点是你所在。沿街走过的地方，可从舆图直达。", 16, MUTED_INK))
+	content.add_child(_make_label("朱点是你所在。沿街走过的地方，可从舆图直达。", 18, MUTED_INK))
 	var stops: Dictionary = _session.chengdu_chart_stops()
 	_chart_columns = BoxContainer.new()
 	_chart_columns.add_theme_constant_override("separation", 16)
@@ -574,7 +574,7 @@ func _build_chart_content(content: VBoxContainer) -> void:
 			continue
 		var row := HBoxContainer.new()
 		destinations.add_child(row)
-		var label := _make_label(stop.label, 17, INK)
+		var label := _make_label(stop.label, 19, INK)
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(label)
 		var at_stop: bool = _town_walker.player_position.distance_to(Travel.point(stop.point)) <= 2.0
@@ -680,13 +680,13 @@ func _run_journey_action(id: String) -> void:
 
 func _build_journal_content(content: VBoxContainer) -> void:
 	var state := _snapshot()
-	content.add_child(_make_label("接下来", 18, CINNABAR, false))
-	content.add_child(_make_label(_next_city_step(), 17, INK, true, "CityJournalNext"))
+	content.add_child(_make_label("接下来", 20, CINNABAR, false))
+	content.add_child(_make_label(_next_city_step(), 19, INK, true, "CityJournalNext"))
 	content.add_child(HSeparator.new())
-	content.add_child(_make_label("街巷回报", 18, CINNABAR, false))
+	content.add_child(_make_label("街巷回报", 20, CINNABAR, false))
 	var readout: String = chapter_view.city_growth_hud_text()
 	if not readout.is_empty():
-		content.add_child(_make_label(readout, 16, TEAL, true, "CityGrowthReadout"))
+		content.add_child(_make_label(readout, 18, TEAL, true, "CityGrowthReadout"))
 	var all_receipts: Array = state.journal
 	var shown := 0
 	for index in range(all_receipts.size() - 1, -1, -1):
@@ -697,15 +697,15 @@ func _build_journal_content(content: VBoxContainer) -> void:
 			continue
 		if receipt.has("interaction_id") and receipt.get("delta", {}).get("slots", 0) == 0 and receipt.get("delta", {}).get("stats", {}).is_empty() and before == after and not _is_resident_note(receipt) and not _is_district_note(receipt):
 			continue # Approaching a speaker is recorded, but their settled choices carry the useful details.
-		content.add_child(_make_label(str(receipt.get("message", "")), 16, INK, true, "CityJournalReceipt_" + str(shown)))
-		content.add_child(_make_label(_receipt_summary(receipt), 15, TEAL))
+		content.add_child(_make_label(str(receipt.get("message", "")), 18, INK, true, "CityJournalReceipt_" + str(shown)))
+		content.add_child(_make_label(_receipt_summary(receipt), 17, TEAL))
 		shown += 1
 		if shown >= 6:
 			break
 	if shown == 0:
-		content.add_child(_make_label("这一页还空着。", 16, MUTED_INK))
+		content.add_child(_make_label("这一页还空着。", 18, MUTED_INK))
 	content.add_child(HSeparator.new())
-	content.add_child(_make_label("点石路或用方向键／WASD 行走。按住、双击石路，或按住 Shift 小跑。靠近后可点人物与物件，也可用 Tab 选中、回车确认。", 15, MUTED_INK))
+	content.add_child(_make_label("点石路或用方向键／WASD 行走。按住、双击石路，或按住 Shift 小跑。靠近后可点人物与物件，也可用 Tab 选中、回车确认。", 17, MUTED_INK))
 
 
 func _is_resident_note(receipt: Dictionary) -> bool:
@@ -951,9 +951,9 @@ func _build_menu_content(content: VBoxContainer) -> void:
 		preferences.add_child(_make_button(_voice_toggle_text(), "VoiceToggleButton", _toggle_voice))
 	preferences.add_child(_make_button("景动" if _dynamic else "静景", "SouthgateMotion", _toggle_motion))
 	if not _status_text.is_empty():
-		content.add_child(_make_label(_status_text, 15, ERROR_RED if _status_is_error else TEAL))
+		content.add_child(_make_label(_status_text, 17, ERROR_RED if _status_is_error else TEAL))
 	if not _voice_warning.is_empty():
-		content.add_child(_make_label(_voice_warning, 14, CINNABAR))
+		content.add_child(_make_label(_voice_warning, 16, CINNABAR))
 
 
 func _menu_load() -> void:
@@ -1106,7 +1106,7 @@ func _build_event_content(parent: VBoxContainer, state: Dictionary) -> void:
 	var line: Dictionary = _session.event_view()
 	var event_id: String = line.get("event_id", "")
 	if event_id in ["bench_visit", "wharf_visit", "city_ink_study"] or _district_story_events.has(event_id) or (event_id.begins_with("street_herb_apprentice") and state.flags.get("tally_carried", false)):
-		parent.add_child(_make_label(str(line.get("speaker_name", "药铺")), 15, TEAL, false))
+		parent.add_child(_make_label(str(line.get("speaker_name", "药铺")), 17, TEAL, false))
 	super._build_event_content(parent, state)
 	if line.get("type", "") != "choice":
 		return

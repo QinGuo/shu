@@ -507,19 +507,19 @@ func _build_hud() -> void:
 	top_row.add_theme_constant_override("separation", 8)
 	pv.add_child(top_row)
 
-	var tag_lbl := _make_label("两盏茶 · 漫游", 11, PAPER_CARD, false)
+	var tag_lbl := _make_label("两盏茶 · 漫游", 13, PAPER_CARD, false)
 	var tag_box := PanelContainer.new()
 	tag_box.add_theme_stylebox_override("panel", _song_style(ACCENT_TEAL, BORDER_GOLD, 4, 1, 7, 2))
 	tag_box.add_child(tag_lbl)
 	top_row.add_child(tag_box)
 
-	_place_title_lbl = _make_label("问天峰 · 剑台", 18, INK_DARK, false)
+	_place_title_lbl = _make_label("问天峰 · 剑台", 20, INK_DARK, false)
 	top_row.add_child(_place_title_lbl)
 
-	_place_stage_lbl = _make_label("", 13, ACCENT_CRIMSON, false)
+	_place_stage_lbl = _make_label("", 15, ACCENT_CRIMSON, false)
 	pv.add_child(_place_stage_lbl)
 
-	_place_hint_lbl = _make_label("点击地面漫步 · 点击名牌走近查看 · WASD/E 交互", 11, INK_MUTED, false)
+	_place_hint_lbl = _make_label("点击地面漫步 · 点击名牌走近查看 · WASD/E 交互", 13, INK_MUTED, false)
 	pv.add_child(_place_hint_lbl)
 
 	# Top-right compact utility pills
@@ -561,7 +561,7 @@ func _build_hud() -> void:
 	jv.add_theme_constant_override("separation", 6)
 	_journal_drawer.add_child(jv)
 	var j_hdr := HBoxContainer.new()
-	var j_title := _make_label("《两盏茶》 · 行止与札记", 15, INK_DARK, false)
+	var j_title := _make_label("《两盏茶》 · 行止与札记", 17, INK_DARK, false)
 	j_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	j_hdr.add_child(j_title)
 	var j_close := _make_pill_button("收起", "TeaJournalCloseBtn", _on_toggle_journal)
@@ -590,7 +590,7 @@ func _build_hud() -> void:
 	_status_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_status_pill.add_theme_stylebox_override("panel", _song_style(Color(0.98, 0.95, 0.88, 0.94), BORDER_GOLD, 6, 1, 12, 6))
 	_hud_layer.add_child(_status_pill)
-	_status_lbl = _make_label("", 13, INK_DARK, true)
+	_status_lbl = _make_label("", 15, INK_DARK, true)
 	_status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status_pill.add_child(_status_lbl)
 
@@ -653,18 +653,18 @@ func _build_hud() -> void:
 	header_row.add_theme_constant_override("separation", 8)
 	iv.add_child(header_row)
 
-	_inspect_title = _make_label("", 18, INK_DARK, false, "ObjectTitle")
+	_inspect_title = _make_label("", 20, INK_DARK, false, "ObjectTitle")
 	_inspect_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header_row.add_child(_inspect_title)
 
-	_inspect_badge = _make_label("", 12, ACCENT_TEAL, false)
+	_inspect_badge = _make_label("", 14, ACCENT_TEAL, false)
 	header_row.add_child(_inspect_badge)
 
 	var close_btn := _make_pill_button("收起 [Esc]", "ObjectCloseButton", _close_inspect_panel)
 	close_btn.custom_minimum_size = Vector2(92.0, 30.0)
 	header_row.add_child(close_btn)
 
-	_inspect_body = _make_label("", 14, INK_DARK, true, "ObjectDescription")
+	_inspect_body = _make_label("", 16, INK_DARK, true, "ObjectDescription")
 	_inspect_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	iv.add_child(_inspect_body)
 
@@ -850,7 +850,7 @@ func _create_hotspot_pill(key: String, text_val: String, world_pt: Vector2, on_c
 	btn.text = text_val
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_font_size_override("font_size", 15)
 	var tc := INK_MUTED if muted else INK_DARK
 	btn.add_theme_color_override("font_color", tc)
 	btn.add_theme_color_override("font_hover_color", ACCENT_CRIMSON)
@@ -894,7 +894,7 @@ func _refresh_hud() -> void:
 		child.queue_free()
 	var stages: Array = _quest.get("stages", []) as Array
 	if not stages.is_empty():
-		_journal_list.add_child(_make_label("当前线索进度：", 12, ACCENT_TEAL, false))
+		_journal_list.add_child(_make_label("当前线索进度：", 14, ACCENT_TEAL, false))
 		for st: Variant in stages:
 			if not (st is Dictionary):
 				continue
@@ -903,13 +903,13 @@ func _refresh_hud() -> void:
 			var cur := bool(sd.get("current", false))
 			var mark := "✓ " if done else ("◆ " if cur else "· ")
 			var col := ACCENT_TEAL if done else (ACCENT_CRIMSON if cur else INK_MUTED)
-			_journal_list.add_child(_make_label(mark + str(sd.get("label", "")), 12, col, true))
+			_journal_list.add_child(_make_label(mark + str(sd.get("label", "")), 14, col, true))
 	if not _journal_lines.is_empty():
 		var sep := HSeparator.new()
 		_journal_list.add_child(sep)
-		_journal_list.add_child(_make_label("近期札记：", 12, ACCENT_TEAL, false))
+		_journal_list.add_child(_make_label("近期札记：", 14, ACCENT_TEAL, false))
 		for line: String in _journal_lines:
-			_journal_list.add_child(_make_label("· " + line, 12, INK_DARK, true))
+			_journal_list.add_child(_make_label("· " + line, 14, INK_DARK, true))
 
 	if not _status_message.is_empty() and _selected_object.is_empty() and _npc_speech.is_empty():
 		_status_lbl.text = _status_message
@@ -1599,7 +1599,7 @@ func _make_pill_button(text_val: String, ctrl_name: String, cb: Callable) -> But
 	btn.text = text_val
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	btn.focus_mode = Control.FOCUS_ALL
-	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_font_size_override("font_size", 15)
 	btn.add_theme_color_override("font_color", INK_DARK)
 	btn.add_theme_color_override("font_hover_color", ACCENT_CRIMSON)
 	btn.add_theme_color_override("font_pressed_color", INK_DARK)

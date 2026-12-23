@@ -10,6 +10,7 @@ signal closed
 const Director := preload("res://scripts/chapter1/chapter1_full_journey_director.gd")
 const ActorCls := preload("res://scripts/chapter1/xiake_character_actor.gd")
 const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
+const WuxiaVoiceStreamer := preload("res://scripts/chapter1/wuxia_voice_streamer.gd")
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
 const CityPackStreamerCls := preload("res://scripts/chapter1/city_pack_streamer.gd")
 
@@ -70,6 +71,7 @@ var _typing_done: bool = true
 var _fx_shake_t: float = 0.0
 var _chosen_idx: int = -1
 var _in_choice_reaction: bool = false
+var _voice_auto_elapsed: float = 0.0
 
 
 func _init() -> void:
@@ -88,6 +90,7 @@ func open_scene(scene_id: String, theme_res: Theme = null, story_flags: Dictiona
 	_scene_def = Director.get_story_scene(scene_id, story_flags)
 	_beats = (_scene_def.get("beats", []) as Array).duplicate(true)
 	_beat_idx = 0
+	WuxiaVoiceStreamer.prefetch_manifest(self)
 	_chosen_idx = -1
 	_in_choice_reaction = false
 	if theme_res != null:
@@ -119,6 +122,8 @@ static func resolve_backdrop_path(requested_path: String) -> String:
 		return "res://assets/art/stroll_scenes/stroll_bamboo_pavilion.webp"
 	if "herb" in low:
 		return "res://assets/art/stroll_scenes/stroll_herb_valley.webp"
+	if "teahouse" in low:
+		return "res://assets/art/stroll_scenes/stroll_teahouse_rain.webp"
 	if "cangxuan" in low or "tianheng" in low or "wentian" in low or "north_pass" in low or "pine" in low or "qingcheng" in low:
 		return "res://assets/art/stroll_scenes/stroll_pine_cliff.webp"
 	return "res://assets/art/stroll_scenes/stroll_corridor.webp"
@@ -207,6 +212,13 @@ func _build_ui() -> void:
 					_has_story_cg = true
 					if is_instance_valid(shade):
 						shade.color = Color(0.08, 0.07, 0.06, 0.14)
+					if is_instance_valid(_hero_slot):
+						_hero_slot.visible = false
+					if is_instance_valid(_npc_slot):
+						_npc_slot.visible = false
+					var mist_n := stage.get_node_or_null("StoryForegroundMist")
+					if is_instance_valid(mist_n) and mist_n is CanvasItem:
+						(mist_n as CanvasItem).visible = false
 		)
 
 	_fx_flash_rect = ColorRect.new()
@@ -237,12 +249,12 @@ func _build_ui() -> void:
 	ch_lbl.text = "【%s】%s" % [str(_scene_def.get("chapter", "")), str(_scene_def.get("title", ""))]
 	ch_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ch_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	ch_lbl.add_theme_font_size_override("font_size", 18)
+	ch_lbl.add_theme_font_size_override("font_size", 20)
 	ch_lbl.add_theme_color_override("font_color", GOLD_BRIGHT)
 	trow.add_child(ch_lbl)
 
 	_step_lbl = Label.new()
-	_step_lbl.add_theme_font_size_override("font_size", 13)
+	_step_lbl.add_theme_font_size_override("font_size", 15)
 	_step_lbl.add_theme_color_override("font_color", Color("#efe5d0"))
 	trow.add_child(_step_lbl)
 
@@ -250,7 +262,7 @@ func _build_ui() -> void:
 	_auto_btn.name = "StoryAutoPlayButton"
 	_auto_btn.text = "自动演剧：关"
 	_auto_btn.focus_mode = Control.FOCUS_NONE
-	_auto_btn.add_theme_font_size_override("font_size", 13)
+	_auto_btn.add_theme_font_size_override("font_size", 15)
 	_auto_btn.add_theme_stylebox_override("normal", _pill_style(Color("#25372f"), GOLD))
 	_auto_btn.add_theme_color_override("font_color", Color("#fff6da"))
 	_auto_btn.pressed.connect(_toggle_auto_play)
@@ -260,7 +272,7 @@ func _build_ui() -> void:
 	_history_btn.name = "StoryHistoryButton"
 	_history_btn.text = "对白回看"
 	_history_btn.focus_mode = Control.FOCUS_NONE
-	_history_btn.add_theme_font_size_override("font_size", 13)
+	_history_btn.add_theme_font_size_override("font_size", 15)
 	_history_btn.add_theme_stylebox_override("normal", _pill_style(Color("#2a2c38"), GOLD))
 	_history_btn.add_theme_color_override("font_color", Color("#fff6da"))
 	_history_btn.pressed.connect(_open_history_panel)
@@ -272,7 +284,7 @@ func _build_ui() -> void:
 		skip_b.name = "StorySkipButton"
 		skip_b.text = "略过此幕 ▶"
 		skip_b.focus_mode = Control.FOCUS_NONE
-		skip_b.add_theme_font_size_override("font_size", 13)
+		skip_b.add_theme_font_size_override("font_size", 15)
 		skip_b.add_theme_stylebox_override("normal", _pill_style(Color("#36261d"), GOLD))
 		skip_b.add_theme_color_override("font_color", Color("#fff6da"))
 		skip_b.pressed.connect(func() -> void: _emit_finish(_chosen_idx if _chosen_idx >= 0 else -1))
@@ -394,7 +406,7 @@ func _build_ui() -> void:
 	sp_pill.add_theme_stylebox_override("panel", sp_st)
 	_speaker_lbl = Label.new()
 	_speaker_lbl.name = "StorySpeakerLabel"
-	_speaker_lbl.add_theme_font_size_override("font_size", 14)
+	_speaker_lbl.add_theme_font_size_override("font_size", 18)
 	_speaker_lbl.add_theme_color_override("font_color", Color("#fff8e6"))
 	sp_pill.add_child(_speaker_lbl)
 	hdr.add_child(sp_pill)
@@ -405,7 +417,7 @@ func _build_ui() -> void:
 	_speaker_mood_pill.add_theme_stylebox_override("panel", _pill_style(Color("#e8f2ed"), JADE))
 	_speaker_mood_lbl = Label.new()
 	_speaker_mood_lbl.name = "StorySpeakerMoodLabel"
-	_speaker_mood_lbl.add_theme_font_size_override("font_size", 12)
+	_speaker_mood_lbl.add_theme_font_size_override("font_size", 14)
 	_speaker_mood_lbl.add_theme_color_override("font_color", JADE)
 	_speaker_mood_pill.add_child(_speaker_mood_lbl)
 	hdr.add_child(_speaker_mood_pill)
@@ -421,7 +433,7 @@ func _build_ui() -> void:
 	_text_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_text_lbl.add_theme_font_size_override("font_size", 16)
+	_text_lbl.add_theme_font_size_override("font_size", 20)
 	_text_lbl.add_theme_color_override("font_color", INK)
 	txt_scroll.add_child(_text_lbl)
 
@@ -466,13 +478,13 @@ func _build_ui() -> void:
 	var htitle := Label.new()
 	htitle.text = "前情对白回看"
 	htitle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	htitle.add_theme_font_size_override("font_size", 18)
+	htitle.add_theme_font_size_override("font_size", 20)
 	htitle.add_theme_color_override("font_color", CRIMSON)
 	htop.add_child(htitle)
 	var hclose := Button.new()
 	hclose.name = "StoryHistoryCloseBtn"
 	hclose.text = "收起回看"
-	hclose.add_theme_font_size_override("font_size", 13)
+	hclose.add_theme_font_size_override("font_size", 15)
 	hclose.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD))
 	hclose.add_theme_color_override("font_color", Color("#fff9ea"))
 	hclose.pressed.connect(func() -> void:
@@ -536,9 +548,9 @@ func _apply_responsive_layout() -> void:
 		_dlg_scroll.offset_top = -(dh_c + 8.0)
 		_dlg_scroll.offset_bottom = -8.0
 		if is_instance_valid(_text_lbl):
-			_text_lbl.add_theme_font_size_override("font_size", 14)
+			_text_lbl.add_theme_font_size_override("font_size", 16)
 		if is_instance_valid(_speaker_lbl):
-			_speaker_lbl.add_theme_font_size_override("font_size", 14)
+			_speaker_lbl.add_theme_font_size_override("font_size", 15)
 		if is_instance_valid(_top_bar):
 			_top_bar.offset_top = 8.0
 			_top_bar.offset_bottom = 50.0
@@ -558,7 +570,7 @@ func _apply_responsive_layout() -> void:
 		if is_instance_valid(_step_lbl):
 			_step_lbl.visible = true
 		var scroll_c := clampf(_choice_scroll_target_h * 0.65, 96.0, maxf(96.0, dh_c - 104.0))
-		_sync_choice_buttons_layout(_choice_columns_for(_choice_count, false), 14, 54.0, scroll_c)
+		_sync_choice_buttons_layout(_choice_columns_for(_choice_count, false), 16, 54.0, scroll_c)
 	elif is_narrow_port:
 		var dh_n := 210.0 if _active_dock_h <= 170.0 else minf(vp.y * 0.52, maxf(260.0, _active_dock_h))
 		_dlg_scroll.offset_left = 14.0
@@ -572,17 +584,17 @@ func _apply_responsive_layout() -> void:
 			_dlg_margin.add_theme_constant_override("margin_right", 14)
 			_dlg_margin.add_theme_constant_override("margin_top", 18)
 		if is_instance_valid(_text_lbl):
-			_text_lbl.add_theme_font_size_override("font_size", 14)
+			_text_lbl.add_theme_font_size_override("font_size", 16)
 		if is_instance_valid(_speaker_lbl):
-			_speaker_lbl.add_theme_font_size_override("font_size", 13)
+			_speaker_lbl.add_theme_font_size_override("font_size", 15)
 		if is_instance_valid(_top_bar):
 			_top_bar.offset_top = 10.0
 			_top_bar.offset_bottom = 54.0
 		if is_instance_valid(_ch_lbl):
-			_ch_lbl.add_theme_font_size_override("font_size", 13)
+			_ch_lbl.add_theme_font_size_override("font_size", 15)
 		for tb_m: Button in [_auto_btn, _history_btn, _skip_btn]:
 			if is_instance_valid(tb_m):
-				tb_m.add_theme_font_size_override("font_size", 11)
+				tb_m.add_theme_font_size_override("font_size", 13)
 		if is_instance_valid(_hero_slot):
 			_hero_slot.offset_top = 60.0
 			_hero_slot.offset_bottom = -(dh_n + 14.0)
@@ -597,9 +609,9 @@ func _apply_responsive_layout() -> void:
 		if is_instance_valid(_step_lbl):
 			_step_lbl.visible = false
 		var scroll_p := clampf(_choice_scroll_target_h, 120.0, maxf(120.0, dh_n - 120.0))
-		_sync_choice_buttons_layout(_choice_columns_for(_choice_count, true), 14, 54.0, scroll_p)
+		_sync_choice_buttons_layout(_choice_columns_for(_choice_count, true), 16, 54.0, scroll_p)
 	else:
-		var dh := maxf(168.0, _active_dock_h)
+		var dh := maxf(184.0, _active_dock_h)
 		_dlg_scroll.offset_left = 52.0
 		_dlg_scroll.offset_right = -52.0
 		_dlg_scroll.offset_top = -(dh + 14.0)
@@ -609,17 +621,17 @@ func _apply_responsive_layout() -> void:
 			_dlg_margin.add_theme_constant_override("margin_right", 28)
 			_dlg_margin.add_theme_constant_override("margin_top", 24)
 		if is_instance_valid(_text_lbl):
-			_text_lbl.add_theme_font_size_override("font_size", 17)
+			_text_lbl.add_theme_font_size_override("font_size", 20)
 		if is_instance_valid(_speaker_lbl):
-			_speaker_lbl.add_theme_font_size_override("font_size", 15)
+			_speaker_lbl.add_theme_font_size_override("font_size", 18)
 		if is_instance_valid(_top_bar):
 			_top_bar.offset_top = 18.0
 			_top_bar.offset_bottom = 66.0
 		if is_instance_valid(_ch_lbl):
-			_ch_lbl.add_theme_font_size_override("font_size", 18)
+			_ch_lbl.add_theme_font_size_override("font_size", 20)
 		for tb_d: Button in [_auto_btn, _history_btn, _skip_btn]:
 			if is_instance_valid(tb_d):
-				tb_d.add_theme_font_size_override("font_size", 13)
+				tb_d.add_theme_font_size_override("font_size", 15)
 		if is_instance_valid(_hero_slot):
 			_hero_slot.offset_top = 74.0
 			_hero_slot.offset_bottom = -(dh + 16.0)
@@ -635,8 +647,8 @@ func _apply_responsive_layout() -> void:
 			_dlg_avatar_rect.custom_minimum_size = Vector2(42, 42)
 		if is_instance_valid(_step_lbl):
 			_step_lbl.visible = true
-		var btn_h_d := 66.0 if _choice_count >= 3 else 68.0
-		_sync_choice_buttons_layout(_choice_columns_for(_choice_count, false), 16, btn_h_d, _choice_scroll_target_h)
+		var btn_h_d := 70.0 if _choice_count >= 3 else 72.0
+		_sync_choice_buttons_layout(_choice_columns_for(_choice_count, false), 18, btn_h_d, _choice_scroll_target_h)
 
 
 func _infer_env_lighting() -> Dictionary:
@@ -713,13 +725,13 @@ func _open_history_panel() -> void:
 	for entry: Dictionary in _history_lines:
 		var sp := Label.new()
 		sp.text = "【%s】" % str(entry.get("speaker", "旁白"))
-		sp.add_theme_font_size_override("font_size", 14)
+		sp.add_theme_font_size_override("font_size", 16)
 		sp.add_theme_color_override("font_color", CRIMSON if str(entry.get("speaker", "")) != "江砚秋" else JADE)
 		_history_list.add_child(sp)
 		var bd := Label.new()
 		bd.text = str(entry.get("text", ""))
 		bd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		bd.add_theme_font_size_override("font_size", 14)
+		bd.add_theme_font_size_override("font_size", 16)
 		bd.add_theme_color_override("font_color", INK)
 		_history_list.add_child(bd)
 	_history_panel.visible = true
@@ -756,7 +768,11 @@ func _process(delta: float) -> void:
 	if _auto_play and _typing_done and not (is_instance_valid(_history_panel) and _history_panel.visible):
 		var is_last := (_beat_idx >= _beats.size() - 1)
 		if not is_last:
-			_auto_timer += delta
+			_voice_auto_elapsed += delta
+			if WuxiaVoiceStreamer.is_busy_on(self) and _voice_auto_elapsed < 22.0:
+				_auto_timer = 2.55
+			else:
+				_auto_timer += delta
 			if _auto_timer >= 3.2:
 				_auto_timer = 0.0
 				_apply_beat(_beat_idx + 1, true)
@@ -857,14 +873,14 @@ func _show_early_ending_confirm(early_def: Dictionary) -> void:
 
 	var h := Label.new()
 	h.text = "人生分岔 · 是否就此止步？"
-	h.add_theme_font_size_override("font_size", 19)
+	h.add_theme_font_size_override("font_size", 21)
 	h.add_theme_color_override("font_color", CRIMSON)
 	vb.add_child(h)
 
 	var q := Label.new()
 	q.text = str(early_def.get("confirm_text", "真要做出此番抉择吗？"))
 	q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	q.add_theme_font_size_override("font_size", 15)
+	q.add_theme_font_size_override("font_size", 17)
 	q.add_theme_color_override("font_color", INK)
 	vb.add_child(q)
 
@@ -877,7 +893,7 @@ func _show_early_ending_confirm(early_def: Dictionary) -> void:
 	cancel_b.name = "EarlyEndingCancelBtn"
 	cancel_b.text = "再想想，留在此处"
 	cancel_b.custom_minimum_size = Vector2(150, 38)
-	cancel_b.add_theme_font_size_override("font_size", 13)
+	cancel_b.add_theme_font_size_override("font_size", 15)
 	cancel_b.add_theme_stylebox_override("normal", _pill_style(Color("#2d443c"), GOLD))
 	cancel_b.add_theme_color_override("font_color", Color("#fff9ea"))
 	cancel_b.pressed.connect(_clear_early_modals)
@@ -887,7 +903,7 @@ func _show_early_ending_confirm(early_def: Dictionary) -> void:
 	ok_b.name = "EarlyEndingConfirmBtn"
 	ok_b.text = "确定如此抉择"
 	ok_b.custom_minimum_size = Vector2(150, 38)
-	ok_b.add_theme_font_size_override("font_size", 13)
+	ok_b.add_theme_font_size_override("font_size", 15)
 	ok_b.add_theme_stylebox_override("normal", _pill_style(CRIMSON, GOLD_BRIGHT))
 	ok_b.add_theme_color_override("font_color", Color("#fff9ea"))
 	var cap_def := early_def.duplicate(true)
@@ -930,26 +946,26 @@ func _show_early_ending_card(early_def: Dictionary) -> void:
 	var t_lbl := Label.new()
 	t_lbl.text = title_txt
 	t_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t_lbl.add_theme_font_size_override("font_size", 22)
+	t_lbl.add_theme_font_size_override("font_size", 24)
 	t_lbl.add_theme_color_override("font_color", CRIMSON)
 	top.add_child(t_lbl)
 	var seal := Label.new()
 	seal.text = "【印记 · %s】" % str(early_def.get("seal_name", "人生一叹"))
-	seal.add_theme_font_size_override("font_size", 13)
+	seal.add_theme_font_size_override("font_size", 15)
 	seal.add_theme_color_override("font_color", JADE)
 	top.add_child(seal)
 
 	var body := Label.new()
 	body.text = str(early_def.get("epilogue_text", ""))
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_theme_font_size_override("font_size", 15)
+	body.add_theme_font_size_override("font_size", 17)
 	body.add_theme_color_override("font_color", INK)
 	vb.add_child(body)
 
 	var note := Label.new()
 	note.text = "此段结局印记已收入江湖画卷；可随时回溯方才那一念，继续走上蜀山正篇。"
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	note.add_theme_font_size_override("font_size", 12)
+	note.add_theme_font_size_override("font_size", 14)
 	note.add_theme_color_override("font_color", Color("#546058"))
 	vb.add_child(note)
 
@@ -960,7 +976,7 @@ func _show_early_ending_card(early_def: Dictionary) -> void:
 	rw_b.name = "EarlyEndingRewindBtn"
 	rw_b.text = "回溯至刚才的抉择 · 继续正篇"
 	rw_b.custom_minimum_size = Vector2(240, 40)
-	rw_b.add_theme_font_size_override("font_size", 14)
+	rw_b.add_theme_font_size_override("font_size", 16)
 	rw_b.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD_BRIGHT))
 	rw_b.add_theme_color_override("font_color", Color("#fff9ea"))
 	rw_b.pressed.connect(func() -> void:
@@ -1038,6 +1054,7 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		return
 	_beat_idx = clampi(idx, 0, _beats.size() - 1)
 	_auto_timer = 0.0
+	_voice_auto_elapsed = 0.0
 	var b: Dictionary = _beats[_beat_idx] as Dictionary
 	var npc_id := str(b.get("npc_id", "mentor"))
 	_ensure_npc_actor(npc_id)
@@ -1127,6 +1144,7 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		_dlg_scroll.tail_side = "none" if (kind == "narration" or kind == "monologue") else ("left" if spk == "江砚秋" else "right")
 		_dlg_scroll.queue_redraw()
 
+	var has_voice := WuxiaVoiceStreamer.has_voice_for_text(body_txt)
 	if showing_choices:
 		_choices_scroll.visible = true
 		_choices_box.visible = true
@@ -1139,8 +1157,8 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 			cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			cb.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			cb.custom_minimum_size.y = 66 if three_plus_choices else 68
-			cb.add_theme_font_size_override("font_size", 16)
+			cb.custom_minimum_size.y = 70 if three_plus_choices else 72
+			cb.add_theme_font_size_override("font_size", 18)
 			cb.add_theme_stylebox_override("normal", _choice_pill_style(JADE if ci == 0 else Color("#243f54"), GOLD_BRIGHT if ci == 0 else GOLD))
 			cb.add_theme_stylebox_override("hover", _choice_pill_style(JADE.lightened(0.12), GOLD_BRIGHT))
 			cb.add_theme_color_override("font_color", Color("#fffaf0"))
@@ -1151,11 +1169,23 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		_choices_scroll.visible = false
 		_choices_box.visible = false
 		_action_row.visible = true
+		if has_voice:
+			var rv_last := Button.new()
+			rv_last.name = "StoryReplayVoiceBtn"
+			rv_last.text = "重听对白"
+			rv_last.custom_minimum_size = Vector2(96, 34)
+			rv_last.add_theme_font_size_override("font_size", 15)
+			rv_last.add_theme_stylebox_override("normal", _pill_style(Color("#25372f"), GOLD))
+			rv_last.add_theme_stylebox_override("hover", _pill_style(JADE, GOLD_BRIGHT))
+			rv_last.add_theme_color_override("font_color", Color("#fff9ea"))
+			var cap_txt_l := body_txt
+			rv_last.pressed.connect(func() -> void: WuxiaVoiceStreamer.play_for_text(self, cap_txt_l))
+			_action_row.add_child(rv_last)
 		var fb := Button.new()
 		fb.name = "StoryFinishButton"
 		fb.text = str(_scene_def.get("finish_label", "启程继续 ▶"))
 		fb.custom_minimum_size = Vector2(210, 34)
-		fb.add_theme_font_size_override("font_size", 14)
+		fb.add_theme_font_size_override("font_size", 16)
 		fb.add_theme_stylebox_override("normal", _pill_style(CRIMSON, GOLD_BRIGHT))
 		fb.add_theme_stylebox_override("hover", _pill_style(CRIMSON.lightened(0.12), GOLD_BRIGHT))
 		fb.add_theme_color_override("font_color", Color("#fff9ea"))
@@ -1165,11 +1195,23 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		_choices_scroll.visible = false
 		_choices_box.visible = false
 		_action_row.visible = true
+		if has_voice:
+			var rv := Button.new()
+			rv.name = "StoryReplayVoiceBtn"
+			rv.text = "重听对白"
+			rv.custom_minimum_size = Vector2(96, 34)
+			rv.add_theme_font_size_override("font_size", 15)
+			rv.add_theme_stylebox_override("normal", _pill_style(Color("#25372f"), GOLD))
+			rv.add_theme_stylebox_override("hover", _pill_style(JADE, GOLD_BRIGHT))
+			rv.add_theme_color_override("font_color", Color("#fff9ea"))
+			var cap_txt := body_txt
+			rv.pressed.connect(func() -> void: WuxiaVoiceStreamer.play_for_text(self, cap_txt))
+			_action_row.add_child(rv)
 		var nb := Button.new()
 		nb.name = "StoryNextBeatButton"
 		nb.text = "下句对白 ▶ [空格]"
 		nb.custom_minimum_size = Vector2(168, 34)
-		nb.add_theme_font_size_override("font_size", 13)
+		nb.add_theme_font_size_override("font_size", 15)
 		nb.add_theme_stylebox_override("normal", _pill_style(JADE, GOLD_BRIGHT))
 		nb.add_theme_stylebox_override("hover", _pill_style(JADE.lightened(0.12), GOLD_BRIGHT))
 		nb.add_theme_color_override("font_color", Color("#fff9ea"))
@@ -1178,11 +1220,17 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 
 	_apply_responsive_layout()
 
-	if play_sfx:
+	var voiced_now := WuxiaVoiceStreamer.play_for_text(self, body_txt)
+	if play_sfx and not voiced_now:
 		_play_speaker_cue(spk, npc_id, str(b.get("npc_emote", "sparkle")))
 
 
+func _exit_tree() -> void:
+	WuxiaVoiceStreamer.stop_on(self)
+
+
 func _emit_finish(choice_idx: int) -> void:
+	WuxiaVoiceStreamer.stop_on(self)
 	WuxiaUiSfx.play(self, "page_turn", -6.0)
 	scene_completed.emit(_scene_id, choice_idx)
 

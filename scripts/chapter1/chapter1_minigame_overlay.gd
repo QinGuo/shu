@@ -360,7 +360,7 @@ func _build_frame() -> void:
 	brow.add_theme_constant_override("separation", 10)
 	bm.add_child(brow)
 
-	var sub_l := _lbl(str(SUBTITLE_BY_KIND.get(kind, "蜀山六艺 · 潜心修习")), 14, Color("#fff6dc"))
+	var sub_l := _lbl(str(SUBTITLE_BY_KIND.get(kind, "蜀山六艺 · 潜心修习")), 16, Color("#fff6dc"))
 	sub_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sub_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	brow.add_child(sub_l)
@@ -371,10 +371,10 @@ func _build_frame() -> void:
 	_combo_badge.add_theme_stylebox_override("panel", _box_style(Color("#25453b"), GOLD, 1, 5, 6))
 	brow.add_child(_combo_badge)
 
-	_combo_lbl = _lbl("初试身手", 13, Color("#fff7dc"))
+	_combo_lbl = _lbl("初试身手", 15, Color("#fff7dc"))
 	_combo_badge.add_child(_combo_lbl)
 
-	_status_lbl = _lbl("", 15, JADE)
+	_status_lbl = _lbl("", 17, JADE)
 	_status_lbl.name = "MinigameStatus"
 	_status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_body.add_child(_status_lbl)
@@ -413,7 +413,7 @@ func _btn(t: String, nm: String, cb: Callable, primary := false) -> Button:
 	b.name = nm
 	b.text = t
 	b.custom_minimum_size = Vector2(110, 40)
-	b.add_theme_font_size_override("font_size", 16)
+	b.add_theme_font_size_override("font_size", 18)
 	_style_button(b, primary)
 	b.pressed.connect(cb)
 	return b
@@ -425,7 +425,7 @@ func _start_herb() -> void:
 	_picked.clear()
 	_time_left = 11.0 if _tier >= 2 else 15.0
 	_running = true
-	_body.add_child(_lbl("药方：「%s」 —— %s" % [str(_recipe["name"]), str(_recipe["hint"])], 17, CRIMSON))
+	_body.add_child(_lbl("药方：「%s」 —— %s" % [str(_recipe["name"]), str(_recipe["hint"])], 19, CRIMSON))
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 10)
@@ -466,7 +466,7 @@ func _toggle_herb(h: String) -> void:
 
 
 func _update_herb_status() -> void:
-	_status_lbl.text = "已选 %d/3：%s　·　余 %d 秒" % [_picked.size(), "、".join(_picked), ceili(_time_left)]
+	_status_lbl.text = "已选 %d/3：%s  ·  余 %d 秒" % [_picked.size(), "、".join(_picked), ceili(_time_left)]
 
 
 func _submit_herb() -> void:
@@ -483,7 +483,7 @@ func _start_tea() -> void:
 	_tea_tries = 0
 	_running = true
 	WuxiaUiSfx.play(self, "water_splash", -7.0)
-	_body.add_child(_lbl(("精进要求：指针须三次全中金区窄带！" if _tier >= 2 else "观察茶汤「初开→鱼目→汤花」，看准指针落进中间金区时点茶（空格/点击），三次中两次即成！"), 15, MUTED))
+	_body.add_child(_lbl(("精进要求：指针须三次全中金区窄带！" if _tier >= 2 else "观察茶汤「初开→鱼目→汤花」，看准指针落进中间金区时点茶（空格/点击），三次中两次即成！"), 17, MUTED))
 	_tea_bar = _TeaBowlCanvas.new()
 	_tea_bar.name = "TeaGauge"
 	_tea_bar.custom_minimum_size = Vector2(640, 150)
@@ -537,7 +537,7 @@ func _show_question() -> void:
 	box.name = "SwordQuestionBox"
 	box.add_theme_constant_override("separation", 8)
 	_body.add_child(box)
-	var ql := _lbl("第 %d/5 题　%s" % [_q_index + 1, str(q["q"])], 18, INK)
+	var ql := _lbl("第 %d/5 题  %s" % [_q_index + 1, str(q["q"])], 20, INK)
 	ql.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(ql)
 	var order := [0, 1, 2]
@@ -568,7 +568,7 @@ func _start_forge() -> void:
 	_tea_hits = 0
 	_tea_tries = 0
 	_running = true
-	_body.add_child(_lbl(("精进要求：三锤须全中火候窄区！" if _tier >= 2 else "趁游标落入中央金黄区间时「落锤打铁」（空格/点击），火花四溅三锤中两锤即成！"), 15, MUTED))
+	_body.add_child(_lbl(("精进要求：三锤须全中火候窄区！" if _tier >= 2 else "趁游标落入中央金黄区间时「落锤打铁」（空格/点击），火花四溅三锤中两锤即成！"), 17, MUTED))
 	_tea_bar = _ForgeAnvilCanvas.new()
 	_tea_bar.name = "ForgeGauge"
 	_tea_bar.custom_minimum_size = Vector2(640, 160)
@@ -610,7 +610,7 @@ func _start_fishing() -> void:
 	_time_left = 16.0 if _tier >= 2 else 18.0
 	_running = true
 	WuxiaUiSfx.play(self, "water_splash", -7.0)
-	_body.add_child(_lbl("长按「收线牵鲤」或按住【空格】拉近金色锦鲤！注意顶栏鱼线拉力：大鱼翻浪发力时请松手泄力。", 14, MUTED))
+	_body.add_child(_lbl("长按「收线牵鲤」或按住【空格】拉近金色锦鲤！注意顶栏鱼线拉力：大鱼翻浪发力时请松手泄力。", 16, MUTED))
 	_fish_canvas = _FishingStreamCanvas.new()
 	_fish_canvas.name = "FishingStreamCanvas"
 	_fish_canvas.custom_minimum_size = Vector2(640, 195)
@@ -619,7 +619,7 @@ func _start_fishing() -> void:
 	reel_b.name = "FishingReelButton"
 	reel_b.text = "按住收线牵鲤（空格 / 长按左键）"
 	reel_b.custom_minimum_size = Vector2(320, 42)
-	reel_b.add_theme_font_size_override("font_size", 15)
+	reel_b.add_theme_font_size_override("font_size", 17)
 	_style_button(reel_b, true)
 	reel_b.button_down.connect(func() -> void: _fish_reeling = true)
 	reel_b.button_up.connect(func() -> void: _fish_reeling = false)
@@ -653,7 +653,7 @@ func _show_calligraphy_prompt() -> void:
 	box.name = "CalligraphyQuestionBox"
 	box.add_theme_constant_override("separation", 8)
 	_body.add_child(box)
-	var ql := _lbl("第 %d/3 帖　%s" % [_q_index + 1, str(q["q"])], 18, INK)
+	var ql := _lbl("第 %d/3 帖  %s" % [_q_index + 1, str(q["q"])], 20, INK)
 	ql.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(ql)
 	var order := [0, 1, 2]

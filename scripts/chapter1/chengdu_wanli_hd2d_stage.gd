@@ -78,7 +78,7 @@ func _build_banner() -> void:
 	_banner_panel.add_theme_stylebox_override("panel", box)
 	_banner_label = Label.new()
 	_banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_banner_label.add_theme_font_size_override("font_size", 16)
+	_banner_label.add_theme_font_size_override("font_size", 18)
 	_banner_label.add_theme_color_override("font_color", Color("#fff2dc"))
 	_banner_panel.add_child(_banner_label)
 	add_child(_banner_panel)

@@ -311,7 +311,7 @@ func _inject_chengdu_hud_buttons() -> void:
 	tools.move_child(exit_btn, insert_at)
 	insert_at += 1
 
-	var more_btn: Button = _city_view.call("_make_button", "更多 ▾", "ChengduMoreToolsButton", func() -> void:
+	var more_btn: Button = _city_view.call("_make_button", "更多 ·", "ChengduMoreToolsButton", func() -> void:
 		if is_instance_valid(_more_tools_popover):
 			_more_tools_popover.visible = not _more_tools_popover.visible
 	, false) as Button
@@ -360,7 +360,7 @@ func _sync_responsive_city_chrome() -> void:
 	var vp := get_viewport().get_visible_rect().size
 	if vp.x <= 0.0:
 		return
-	var compact := vp.x < 1040.0
+	var compact := vp.x < 1520.0
 	if is_instance_valid(_city_view):
 		var tools := _city_view.get("_hud_tools") as HBoxContainer
 		if tools != null and is_instance_valid(_more_tools_box) and is_instance_valid(_more_tools_btn):
@@ -481,7 +481,7 @@ func city_growth_hud_text() -> String:
 		clues.append(str(clue.get("label", "")))
 	if not clues.is_empty():
 		parts.append("见闻 · " + "、".join(clues))
-	return "　".join(parts)
+	return "  ".join(parts)
 
 
 func _next_step() -> String:
@@ -554,10 +554,10 @@ func _refresh_night_ensemble_prompt() -> void:
 	var prompt_txt := ""
 	if not ("story_ensemble_wanli_scabbard" in viewed):
 		target_sid = "story_ensemble_wanli_scabbard"
-		prompt_txt = "☾ 锦里雪夜炉火亮起 · 初遇《万里桥典鞘换酒》 ▶"
+		prompt_txt = "◆ 锦里雪夜炉火亮起 · 初遇《万里桥典鞘换酒》 ▶"
 	elif not ("story_ensemble_qingcheng_embers" in viewed):
 		target_sid = "story_ensemble_qingcheng_embers"
-		prompt_txt = "☾ 蜀山夜雨旧卷重提 · 初遇《青城残火夜》 ▶"
+		prompt_txt = "◆ 蜀山夜雨旧卷重提 · 初遇《青城残火夜》 ▶"
 	if target_sid.is_empty():
 		return
 	var fl := _snapshot().get("flags", {}) as Dictionary
@@ -589,14 +589,14 @@ func _refresh_night_ensemble_prompt() -> void:
 	trigger_b.name = "ChengduNightEnsembleTriggerBtn"
 	trigger_b.text = prompt_txt
 	trigger_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	trigger_b.add_theme_font_size_override("font_size", 12)
+	trigger_b.add_theme_font_size_override("font_size", 14)
 	trigger_b.add_theme_color_override("font_color", Color("#ffe7a3"))
 	trigger_b.pressed.connect(func() -> void: ensemble_story_requested.emit(target_sid))
 	row.add_child(trigger_b)
 	var skip_b := Button.new()
 	skip_b.name = "ChengduNightEnsembleSkipBtn"
 	skip_b.text = "暂缓"
-	skip_b.add_theme_font_size_override("font_size", 11)
+	skip_b.add_theme_font_size_override("font_size", 13)
 	skip_b.pressed.connect(func() -> void:
 		_night_prompt_dismissed = true
 		_refresh_night_ensemble_prompt()
@@ -694,7 +694,7 @@ func _refresh_chengdu_main_quest_bar() -> void:
 		info_l.text = "%s %d/%d 已圆满 · 支线 %d/%d · 巴蜀风物 %d/10" % [bar_tag, m_done, m_tot, s_done, s_tot, int(sum.get("both_done", 0))]
 	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info_l.add_theme_font_size_override("font_size", 12 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 13)
+	info_l.add_theme_font_size_override("font_size", 14 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 15)
 	info_l.add_theme_color_override("font_color", Color("#2a2016"))
 	row.add_child(info_l)
 
@@ -764,7 +764,7 @@ func _refresh_bashu_spot_banner() -> void:
 	info_l.text = "◆ 巴蜀风物 · %s（剧情%s · 试剑%s）" % [vname, "✓" if s_done else "未阅", "✓" if b_done else "未破"]
 	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info_l.add_theme_font_size_override("font_size", 12 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 13)
+	info_l.add_theme_font_size_override("font_size", 14 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 15)
 	info_l.add_theme_color_override("font_color", Color("#2a2016"))
 	row.add_child(info_l)
 
@@ -774,7 +774,7 @@ func _refresh_bashu_spot_banner() -> void:
 	s_btn.add_theme_color_override("font_color", Color("#1e5b47"))
 	row.add_child(s_btn)
 
-	var b_btn := _make_button("⚔ 本景试剑", "BashuSpotBattleBtn", func() -> void:
+	var b_btn := _make_button("★ 本景试剑", "BashuSpotBattleBtn", func() -> void:
 		bashu_battle_requested.emit(vid)
 	, false)
 	b_btn.add_theme_color_override("font_color", Color("#8a281d"))

@@ -17,6 +17,9 @@ const SaveOverlayCls := preload("res://scripts/chapter1/chapter1_save_overlay.gd
 const StandeeCls := preload("res://scripts/chapter1/hd2d_standee_fighter.gd")
 const MotionCls := preload("res://scripts/chapter1/wuxia_character_motion.gd")
 const ScenicCls := preload("res://scripts/chapter1/wuxia_scenic_battle_stage.gd")
+const SettingsStoreCls := preload("res://scripts/chapter1/wuxia_settings_store.gd")
+const RoamShadowCls := preload("res://scripts/chapter1/roam_silhouette_shadow.gd")
+const ChengduActorCls := preload("res://addons/cultivation_mode/chengdu_actor.gd")
 
 const TIME_BUDGET_SEC := 30.0
 
@@ -42,6 +45,7 @@ func _run() -> void:
 
 	var pack := _mod_pack_narrative_and_save()
 	_mod_art_and_atlas_invariants()
+	_mod_web_font_glyphs_for_gfx_hud()
 	if not pack.is_empty():
 		await _mod_chapter1_battle_and_park()
 	await _mod_tea_street_roam()
@@ -105,6 +109,8 @@ func _mod_art_and_atlas_invariants() -> void:
 	_check_tex_dim("res://assets/art/battle_plates/plate_shushan_courtyard.webp", 2560, 1440)
 	_check_tex_dim("res://assets/art/battle_plates/plate_century_music_square.webp", 2560, 1440)
 	_check_tex_dim("res://assets/art/ending_cgs/cg_story_villains_showdown.webp", 2560, 1440)
+	_check_tex_dim("res://assets/art/ending_cgs/cg_story_baishi.webp", 2560, 1440)
+	_check_tex_dim("res://assets/art/stroll_scenes/stroll_teahouse_rain.webp", 2560, 1440)
 	_check_tex_dim("res://assets/art/chapter1_cast/busts/jiang_smile.webp", 1024, 1024)
 	_check_tex_dim("res://assets/art/xiake_ui/century_park_bg.webp", 3200, 1280)
 
@@ -233,6 +239,33 @@ func _mod_chapter1_battle_and_park() -> void:
 		stg.call("switch_scenic_stage", "stage_autumn_arena")
 		await process_frame
 		_check(str(stg.get("scenic_stage_id")) == "stage_autumn_arena", "Switched scenic battle stage to stage_autumn_arena")
+
+		# Verify BattleSettingsDrawer controls & live 12/6/4-tap shadow tier + viewport scale cap switching
+		var orig_st := SettingsStoreCls.load_settings()
+		_check(fv != null and fv.find_child("BattleGfxTierButton", true, false) != null and fv.find_child("BattleFpsToggleButton", true, false) != null,
+			"BattleSettingsDrawer mounts BattleGfxTierButton & BattleFpsToggleButton")
+		var fps_badge := lib.find_child("LiveFpsHudBadge", true, false) as Control
+		_check(fps_badge != null and not fps_badge.visible, "LiveFpsHudBadge exists and defaults hidden")
+
+		var bal_st := SettingsStoreCls.set_val("graphics_quality", "balanced")
+		lib.call("_on_settings_changed", bal_st)
+		var bal_scale := float(stg.call("_desired_viewport_render_scale"))
+		_check(StandeeCls.global_shadow_taps == 6 and RoamShadowCls.global_shadow_taps == 6 and ChengduActorCls.global_shadow_taps == 6 and bal_scale <= 1.36,
+			"balanced tier switches shadows to 6-tap & vp scale <= 1.36 (got %.2f)" % bal_scale)
+
+		var lite_st := SettingsStoreCls.set_val("graphics_quality", "lite")
+		lite_st["show_fps"] = true
+		lite_st = SettingsStoreCls.save_settings(lite_st)
+		lib.call("_on_settings_changed", lite_st)
+		var lite_scale := float(stg.call("_desired_viewport_render_scale"))
+		_check(StandeeCls.global_shadow_taps == 4 and RoamShadowCls.global_shadow_taps == 4 and ChengduActorCls.global_shadow_taps == 4 and lite_scale <= 1.01 and fps_badge != null and fps_badge.visible,
+			"lite tier switches shadows to 4-tap, vp scale <= 1.01 (got %.2f) & shows LiveFpsHudBadge" % lite_scale)
+
+		var restored_st := SettingsStoreCls.save_settings(orig_st)
+		lib.call("_on_settings_changed", restored_st)
+		_check(StandeeCls.global_shadow_taps == 12 and float(stg.call("_desired_viewport_render_scale")) >= 1.49,
+			"Restoring default settings restores 12-tap shadows & >=1.5x battle supersampling")
+
 		lib.call("_close_formation")
 		await process_frame
 	print("  [MOD 3 3D battle/standees/shadows] %d ms" % (Time.get_ticks_msec() - t_b))
@@ -385,3 +418,62 @@ func _mod_city_actor_locomotion() -> void:
 	host.queue_free()
 	await process_frame
 	print("  [MOD 6 City actor 2x/shadows] %d ms" % (Time.get_ticks_msec() - t0))
+
+
+func _mod_web_font_glyphs_for_gfx_hud() -> void:
+	var t0 := Time.get_ticks_msec()
+	var web_fonts: Array[FontFile] = []
+	for fp_str: String in [
+		"res://assets/fonts/ShuCultivationEngineSerif.ttf",
+		"res://assets/fonts/ShuChapter1Serif.otf",
+		"res://assets/fonts/ShuCultivationSwordSerif.ttf",
+		"res://assets/fonts/ShuDemoSerif.ttf",
+		"res://assets/fonts/ShuDialogueLabSerif.ttf",
+		"res://assets/fonts/ShuHangzhouSerif.ttf",
+		"res://assets/fonts/ShuChengduDistrictSerif.ttf",
+		"res://assets/fonts/ShuFirstJourneySerif.ttf",
+	]:
+		var wf := load(fp_str) as FontFile
+		if wf != null:
+			web_fonts.append(wf)
+	var sample_chars := "画面与阴影档位（实时切换软阴影采样、超采样与环境粒子）12采样物理软阴影、1.5倍超采样、前景视差与完整粒子6采样轻量软阴影、1.35倍超采样，4K大屏更稳帧4采样精简软阴影、原生1倍画面，关闭前景视差与多余粒子实时帧率浮标：左下角显示帧率、帧耗时与阴影档位（快捷键 F3）画质：全效高配均衡顺滑省电轻盈帧率浮标：开关已开启已关闭60 FPS · 16.7ms[]圆润字号与界面比例（桌面 4K 即时缩放，手机横屏自动适配）紧凑细腻舒适大字特大护眼设计高 960px，视野更广，适合小屏近看900px + 全端圆润大字（推荐默认）810px，文字与面板再放大 11%，4K 远坐更省力当前档位：人声配音音量重听对白"
+	var missing_glyphs: Array[String] = []
+	for i in sample_chars.length():
+		var cp := sample_chars.unicode_at(i)
+		var has_web := false
+		for wf2 in web_fonts:
+			if wf2.has_char(cp):
+				has_web = true
+				break
+		if not has_web:
+			var ch := sample_chars.substr(i, 1)
+			if not missing_glyphs.has(ch):
+				missing_glyphs.append(ch)
+	_check(missing_glyphs.is_empty(),
+		"Web-bundled FontFiles cover 100%% of new gfx/shadow/FPS/font-scale UI glyphs (missing: %s)" % ",".join(missing_glyphs))
+	var fs_presets: Dictionary = WuxiaSettingsStore.FONT_SCALE_PRESETS
+	_check(fs_presets.has("compact") and fs_presets.has("comfort") and fs_presets.has("large")
+		and int(WuxiaSettingsStore.font_scale_profile("comfort").get("desktop_design_h", 0)) == 900,
+		"WuxiaSettingsStore exposes compact/comfort/large rounded font scale presets")
+	var sett_ov := WuxiaSettingsOverlay.new()
+	sett_ov.open_settings(null)
+	_check(sett_ov.find_child("FontScaleBtn_comfort", true, false) != null
+		and sett_ov.find_child("FontScaleBtn_large", true, false) != null
+		and sett_ov.find_child("FontScaleBtn_compact", true, false) != null,
+		"WuxiaSettingsOverlay renders all 3 font scale preset buttons")
+	_check(is_equal_approx(float(WuxiaSettingsStore.defaults().get("voice_volume", -1.0)), 0.90)
+		and sett_ov.find_child("VoicePresetBtn_90", true, false) != null
+		and sett_ov.find_child("VoicePresetBtn_mute", true, false) != null,
+		"WuxiaSettingsStore & Overlay expose voice_volume default=0.90 and presets")
+	sett_ov.free()
+	var vs := preload("res://scripts/chapter1/wuxia_voice_streamer.gd")
+	var local_vdir := ProjectSettings.globalize_path("res://.local/voices")
+	if FileAccess.file_exists(local_vdir.path_join("manifest.json")):
+		vs.prefetch_manifest(null)
+		var ch0_line := "秋末夜雨砸在青石镇外的茅草茶寮檐角，溪水涨得老高。油灯底下只剩一只缺口的粗瓷碗，一位青衫老丈按着左肋坐在角落，袖口浸着暗红，呼吸却还稳。"
+		_check(vs.has_voice_for_text(ch0_line), "WuxiaVoiceStreamer resolves Chapter 0 Beat 0 voice clip")
+		var bark_p := local_vdir.path_join("bark_jiang_sig.ogg")
+		if FileAccess.file_exists(bark_p):
+			var st_bark := AudioStreamOggVorbis.load_from_buffer(FileAccess.get_file_as_bytes(bark_p))
+			_check(st_bark != null and st_bark.get_length() > 0.5, "bark_jiang_sig.ogg decodes via AudioStreamOggVorbis (>0.5s)")
+	print("  [MOD 2b gfx/FPS Web font glyphs] %d ms" % (Time.get_ticks_msec() - t0))

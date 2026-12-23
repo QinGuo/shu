@@ -9,7 +9,7 @@ const VoicePlayerScript = preload("res://addons/cultivation_mode/voice_player.gd
 
 const CATALOG_PATH := "res://games/catalog.json"
 const FONT_PATH := "res://assets/fonts/ShuCultivationEngineSerif.ttf"
-const BASE_FONT_SIZE := 17
+const BASE_FONT_SIZE := 19
 
 const INK := Color("#302d28")
 const MUTED_INK := Color("#6b6257")
@@ -510,7 +510,7 @@ func _set_presentation_error(reason: String, recovery: bool) -> void:
 			_presentation_phase_label.text = "动作已结算，画面尚未完成：%s" % message
 			var panel_content := _presentation_phase_label.get_parent() as VBoxContainer
 			if panel_content != null and panel_content.get_node_or_null("PresentationRecoveryError") == null:
-				panel_content.add_child(_make_label(message, 14, ERROR_RED, true, "PresentationRecoveryError"))
+				panel_content.add_child(_make_label(message, 16, ERROR_RED, true, "PresentationRecoveryError"))
 
 
 func _build_header() -> PanelContainer:
@@ -531,13 +531,13 @@ func _build_header() -> PanelContainer:
 	title_column.add_theme_constant_override("separation", 0)
 	top_row.add_child(title_column)
 	var eyebrow := "养成引擎 %s · 内容库" % edition_label if _view_mode == "library" else ("养成引擎 %s · 物件支线" % edition_label if _is_quest_active() else "养成引擎 %s · 固定场景" % edition_label)
-	title_column.add_child(_make_label(eyebrow, 14, MUTED_INK, false, "HeaderContext"))
+	title_column.add_child(_make_label(eyebrow, 16, MUTED_INK, false, "HeaderContext"))
 	var title_text := "选择一段新旅程" if _view_mode == "library" else _current_title()
 	title_column.add_child(_make_label(title_text, 26, INK, false, "HeaderTitle"))
 	if _view_mode == "game" and _session != null:
 		var performing := _is_performing()
 		var clock_label := _clock_and_location_text()
-		top_row.add_child(_make_label(clock_label, 16, TEAL, false))
+		top_row.add_child(_make_label(clock_label, 18, TEAL, false))
 		var library_button := _make_button("切换篇章", "SwitchPackButton", Callable(self, "_show_library"), performing)
 		library_button.custom_minimum_size.x = 78
 		top_row.add_child(library_button)
@@ -562,8 +562,8 @@ func _build_header() -> PanelContainer:
 	elif _session != null:
 		var return_button := _make_button("回到当前修行", "ReturnToSessionButton", Callable(self, "_return_to_session"), _is_performing() or not _confirmation.is_empty())
 		top_row.add_child(return_button)
-	content.add_child(_make_label(_status_text, 14, ERROR_RED if _status_is_error else MUTED_INK, true, "StatusLabel"))
-	_voice_warning_label = _make_label(_voice_warning, 12, CINNABAR, true, "VoiceWarningLabel")
+	content.add_child(_make_label(_status_text, 16, ERROR_RED if _status_is_error else MUTED_INK, true, "StatusLabel"))
+	_voice_warning_label = _make_label(_voice_warning, 14, CINNABAR, true, "VoiceWarningLabel")
 	_voice_warning_label.visible = _view_mode == "game" and not _voice_warning.is_empty()
 	content.add_child(_voice_warning_label)
 	return header
@@ -581,7 +581,7 @@ func _build_library_view() -> Control:
 	intro_content.add_theme_constant_override("separation", 4)
 	intro.add_child(intro_content)
 	intro_content.add_child(_make_label("两种生活，同一套养成规则引擎。", 21, INK, true))
-	intro_content.add_child(_make_label("可从新局开始，也可读取本机存档；切换篇章时，尚未保存的进度会先询问。", 15, MUTED_INK, true))
+	intro_content.add_child(_make_label("可从新局开始，也可读取本机存档；切换篇章时，尚未保存的进度会先询问。", 17, MUTED_INK, true))
 	if _confirmation.is_empty():
 		page.add_child(intro)
 	else:
@@ -605,7 +605,7 @@ func _build_library_view() -> Control:
 	if _catalog.is_empty():
 		var empty := PanelContainer.new()
 		empty.add_theme_stylebox_override("panel", _panel_style(PAPER_LIGHT, BORDER, 8, 1))
-		empty.add_child(_make_label("内容目录尚未就绪。请稍后再来。", 18, MUTED_INK, true))
+		empty.add_child(_make_label("内容目录尚未就绪。请稍后再来。", 20, MUTED_INK, true))
 		grid.add_child(empty)
 	return page
 
@@ -632,7 +632,7 @@ func _build_pack_card(index: int) -> PanelContainer:
 	select_button.add_theme_font_size_override("font_size", 21)
 	select_button.tooltip_text = "选择《%s》" % title
 	contents.add_child(select_button)
-	contents.add_child(_make_label(subtitle, 15, MUTED_INK, true))
+	contents.add_child(_make_label(subtitle, 17, MUTED_INK, true))
 	if valid:
 		var scene_catalog: Dictionary = pack.get("scenes", {})
 		var starting_scene: Dictionary = scene_catalog.get(pack.get("initial_scene", ""), {})
@@ -646,12 +646,12 @@ func _build_pack_card(index: int) -> PanelContainer:
 			cover.custom_minimum_size.y = 180
 			cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			contents.add_child(cover)
-		contents.add_child(_make_label(str(pack.get("description", "")), 15, INK, true))
+		contents.add_child(_make_label(str(pack.get("description", "")), 17, INK, true))
 		var footer := HBoxContainer.new()
 		footer.add_theme_constant_override("separation", 8)
 		contents.add_child(footer)
 		var save_hint := "已有本机存档" if bool(_store.call("has_save", pack)) else "尚无本机存档"
-		var save_hint_label := _make_label(save_hint, 14, TEAL if save_hint.begins_with("已有") else MUTED_INK, false)
+		var save_hint_label := _make_label(save_hint, 16, TEAL if save_hint.begins_with("已有") else MUTED_INK, false)
 		save_hint_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		footer.add_child(save_hint_label)
 		var action_row := HBoxContainer.new()
@@ -666,7 +666,7 @@ func _build_pack_card(index: int) -> PanelContainer:
 		continue_button.tooltip_text = "读取此篇章的本机存档" if not continue_button.disabled else "这个篇章还没有本机存档。"
 		action_row.add_child(continue_button)
 	else:
-		contents.add_child(_make_label("检查讯息：%s" % str(entry.get("error", "篇章无法载入。")), 14, ERROR_RED, true))
+		contents.add_child(_make_label("检查讯息：%s" % str(entry.get("error", "篇章无法载入。")), 16, ERROR_RED, true))
 	return card
 
 
@@ -731,7 +731,7 @@ func _build_quest_column(quest: Dictionary) -> Control:
 		var action := _available_action(rest_action_id)
 		var rest_panel := _titled_panel("支线内歇息", "QuestRestPanel")
 		var rest_body := _panel_body(rest_panel)
-		rest_body.add_child(_make_label(str(action.get("description", "暂歇片刻，再继续查看。")), 14, MUTED_INK, true))
+		rest_body.add_child(_make_label(str(action.get("description", "暂歇片刻，再继续查看。")), 16, MUTED_INK, true))
 		var rest_details := _action_preview_text(action) if not action.is_empty() else "依照本篇章的歇息规则恢复精力。"
 		var rest_button := _make_button(
 			"歇息片刻 · %s" % rest_details,
@@ -762,11 +762,11 @@ func _build_quest_column(quest: Dictionary) -> Control:
 func _build_quest_progress_panel(quest: Dictionary) -> PanelContainer:
 	var panel := _titled_panel(str(quest.get("title", "当前支线")), "QuestProgressPanel")
 	var body := _panel_body(panel)
-	body.add_child(_make_label("当前阶段 · %s" % str(quest.get("stage_label", "继续调查")), 15, INK, true))
+	body.add_child(_make_label("当前阶段 · %s" % str(quest.get("stage_label", "继续调查")), 17, INK, true))
 	var completed_stages: Variant = quest.get("completed_stages", [])
 	var stage_count: int = (completed_stages as Array).size() if completed_stages is Array else 0
 	var progress_text := "已查看 %d / %d 件物件 · 完成 %d 个阶段" % [int(quest.get("seen", 0)), int(quest.get("total", 0)), stage_count]
-	body.add_child(_make_label(progress_text, 14, MUTED_INK, true))
+	body.add_child(_make_label(progress_text, 16, MUTED_INK, true))
 	var total := maxi(1, int(quest.get("total", 0)))
 	var progress := ProgressBar.new()
 	progress.name = "QuestObjectProgress"
@@ -784,7 +784,7 @@ func _build_quest_progress_panel(quest: Dictionary) -> PanelContainer:
 			var boundary := PanelContainer.new()
 			boundary.name = "QuestBoundaryNotice"
 			boundary.add_theme_stylebox_override("panel", _panel_style(Color("#f3ead7"), BORDER, 5, 1, 9))
-			boundary.add_child(_make_label(boundary_text, 14, MUTED_INK, true))
+			boundary.add_child(_make_label(boundary_text, 16, MUTED_INK, true))
 			body.add_child(boundary)
 	return panel
 
@@ -795,14 +795,14 @@ func _build_quest_receipt_panel() -> PanelContainer:
 	var state := _snapshot()
 	var receipt: Dictionary = state.get("last_result", {})
 	if bool(receipt.get("ok", false)):
-		body.add_child(_make_label(str(receipt.get("action_label", "物件调查")), 14, TEAL, false))
-		body.add_child(_make_label(str(receipt.get("message", "这一刻已记入札记。")), 15, INK, true))
-		body.add_child(_make_label(_receipt_summary(receipt), 13, MUTED_INK, true))
+		body.add_child(_make_label(str(receipt.get("action_label", "物件调查")), 16, TEAL, false))
+		body.add_child(_make_label(str(receipt.get("message", "这一刻已记入札记。")), 17, INK, true))
+		body.add_child(_make_label(_receipt_summary(receipt), 15, MUTED_INK, true))
 		var journal: Variant = state.get("journal", [])
 		if journal is Array and not (journal as Array).is_empty():
-			body.add_child(_make_label(_journal_text((journal as Array)[(journal as Array).size() - 1]), 13, MUTED_INK, true))
+			body.add_child(_make_label(_journal_text((journal as Array)[(journal as Array).size() - 1]), 15, MUTED_INK, true))
 	else:
-		body.add_child(_make_label("查看与阅读会直接留在札记中。", 14, MUTED_INK, true))
+		body.add_child(_make_label("查看与阅读会直接留在札记中。", 16, MUTED_INK, true))
 	return panel
 
 
@@ -828,7 +828,7 @@ func _build_stats_panel() -> PanelContainer:
 	var stat_definitions: Array = rules.get("stats", [])
 	var state_stats: Dictionary = state.get("stats", {})
 	if stat_definitions.is_empty():
-		rows.add_child(_make_label("尚未设置人物状态。", 15, MUTED_INK, true))
+		rows.add_child(_make_label("尚未设置人物状态。", 17, MUTED_INK, true))
 	for raw_stat in stat_definitions:
 		if not raw_stat is Dictionary:
 			continue
@@ -842,8 +842,8 @@ func _build_stats_panel() -> PanelContainer:
 		rows.add_child(stat_row)
 		var title_row := HBoxContainer.new()
 		stat_row.add_child(title_row)
-		title_row.add_child(_make_label(str(stat.get("label", stat_id)), 16, INK, false))
-		var value_label := _make_label("%s / %s" % [_format_number(value), _format_number(maximum)], 15, MUTED_INK, false)
+		title_row.add_child(_make_label(str(stat.get("label", stat_id)), 18, INK, false))
+		var value_label := _make_label("%s / %s" % [_format_number(value), _format_number(maximum)], 17, MUTED_INK, false)
 		value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		value_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		title_row.add_child(value_label)
@@ -877,7 +877,7 @@ func _build_goals_panel() -> PanelContainer:
 	var stats: Dictionary = state.get("stats", {})
 	var flags: Dictionary = state.get("flags", {})
 	if goals.is_empty():
-		body.add_child(_make_label("暂无特别目标，依照自己的节奏修行。", 15, MUTED_INK, true))
+		body.add_child(_make_label("暂无特别目标，依照自己的节奏修行。", 17, MUTED_INK, true))
 	for raw_goal in goals:
 		if not raw_goal is Dictionary:
 			continue
@@ -891,10 +891,10 @@ func _build_goals_panel() -> PanelContainer:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 4)
 		body.add_child(row)
-		var goal_text := _make_label(goal_label, 15, INK, true)
+		var goal_text := _make_label(goal_label, 17, INK, true)
 		goal_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(goal_text)
-		row.add_child(_make_label(detail, 14, TEAL if done else MUTED_INK, false))
+		row.add_child(_make_label(detail, 16, TEAL if done else MUTED_INK, false))
 		if not done and target > 0:
 			var progress := ProgressBar.new()
 			progress.name = "GoalProgress_%s" % _safe_name(str(goal.get("id", "goal")))
@@ -934,12 +934,12 @@ func _build_journal_panel() -> PanelContainer:
 		if hidden_operation_id.is_empty() or not item_value is Dictionary or str((item_value as Dictionary).get("operation_id", "")) != hidden_operation_id:
 			visible_indices.append(index)
 	if visible_indices.is_empty():
-		entries_box.add_child(_make_label("落笔处仍是空白。", 14, MUTED_INK, true))
+		entries_box.add_child(_make_label("落笔处仍是空白。", 16, MUTED_INK, true))
 	else:
 		var start := maxi(0, visible_indices.size() - 8)
 		for list_index in range(visible_indices.size() - 1, start - 1, -1):
 			var item: Variant = journal[visible_indices[list_index]]
-			var journal_label := _make_label(_journal_text(item), 14, INK, true)
+			var journal_label := _make_label(_journal_text(item), 16, INK, true)
 			journal_label.custom_minimum_size.y = 34
 			entries_box.add_child(journal_label)
 	return panel
@@ -958,7 +958,7 @@ func _build_scene_column() -> Control:
 	var scene_title := _make_label(str(scene_info.get("label", "眼前景致")), 21, INK, false)
 	scene_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scene_heading.add_child(scene_title)
-	scene_heading.add_child(_make_label("点击物件查看" if _is_quest_active() else "固定场景 · 按行动缓缓向前", 14, MUTED_INK, false))
+	scene_heading.add_child(_make_label("点击物件查看" if _is_quest_active() else "固定场景 · 按行动缓缓向前", 16, MUTED_INK, false))
 	_scene_panel = PanelContainer.new()
 	_scene_panel.name = "ScenePanel"
 	_register_control(_scene_panel)
@@ -974,7 +974,7 @@ func _build_scene_column() -> Control:
 	_scene_surface.resized.connect(_layout_scene_actors)
 	_scene_panel.add_child(_scene_surface)
 	_build_scene_surface(scene_info)
-	_scene_description = _make_label(str(scene_info.get("description", "")), 15, MUTED_INK, true, "SceneDescription")
+	_scene_description = _make_label(str(scene_info.get("description", "")), 17, MUTED_INK, true, "SceneDescription")
 	_scene_description.custom_minimum_size.y = 32
 	column.add_child(_scene_description)
 	column.add_child(_build_phase_panel())
@@ -1024,7 +1024,7 @@ func _build_scene_surface(scene_info: Dictionary) -> void:
 	corner.name = "SceneNameCard"
 	corner.position = Vector2(12, 12)
 	corner.add_theme_stylebox_override("panel", _panel_style(Color(0.97, 0.93, 0.84, 0.90), _scene_accent(scene_info), 5, 1))
-	var corner_label := _make_label(str(scene_info.get("label", "眼前景致")), 14, INK, false)
+	var corner_label := _make_label(str(scene_info.get("label", "眼前景致")), 16, INK, false)
 	corner.add_child(corner_label)
 	_scene_surface.add_child(corner)
 	var characters: Dictionary = _current_pack().get("characters", {})
@@ -1121,7 +1121,7 @@ func _build_quest_objects() -> void:
 				button.add_child(prop)
 		else:
 			button.text = str(object.get("label", "物件"))
-			button.add_theme_font_size_override("font_size", 12)
+			button.add_theme_font_size_override("font_size", 14)
 		var marker := _make_label("✓" if bool(object.get("inspected", false)) else "·", 16 if bool(object.get("inspected", false)) else 20, TEAL if bool(object.get("inspected", false)) else Color("#776c5b"), false)
 		marker.name = "ObjectMarker_%s" % _safe_control_name(object_id)
 		marker.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -1161,7 +1161,7 @@ func _build_object_popover() -> void:
 	panel.add_child(outer)
 	var title_row := HBoxContainer.new()
 	outer.add_child(title_row)
-	var title := _make_label(str(object.get("label", "物件")), 18, INK, false)
+	var title := _make_label(str(object.get("label", "物件")), 20, INK, false)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title_row.add_child(title)
 	title_row.add_child(_make_button("收起", "ObjectCloseButton", Callable(self, "_close_object_popover")))
@@ -1176,11 +1176,11 @@ func _build_object_popover() -> void:
 	contents.add_theme_constant_override("separation", 7)
 	scroll.add_child(contents)
 	var description := _selected_object_description if not _selected_object_description.is_empty() else str(object.get("description", ""))
-	contents.add_child(_make_label(description, 15, INK, true, "ObjectDescription"))
+	contents.add_child(_make_label(description, 17, INK, true, "ObjectDescription"))
 	if bool(object.get("inspected", false)):
-		contents.add_child(_make_label("已查看 · 可再次阅读", 12, MUTED_INK, false))
+		contents.add_child(_make_label("已查看 · 可再次阅读", 14, MUTED_INK, false))
 	if _selected_object_repeat:
-		contents.add_child(_make_label("再看不消耗精力或时辰。", 12, MUTED_INK, false))
+		contents.add_child(_make_label("再看不消耗精力或时辰。", 14, MUTED_INK, false))
 	var actions_value: Variant = object.get("actions", [])
 	if actions_value is Array:
 		for raw_action in actions_value as Array:
@@ -1207,7 +1207,7 @@ func _build_object_popover() -> void:
 			action_button.tooltip_text = str(action.get("reason", action.get("description", "")))
 			contents.add_child(action_button)
 	if actions_value is Array and (actions_value as Array).is_empty():
-		contents.add_child(_make_label("查看内容已留在札记中。", 13, MUTED_INK, true))
+		contents.add_child(_make_label("查看内容已留在札记中。", 15, MUTED_INK, true))
 	_object_popover.custom_minimum_size = Vector2(260, 188)
 	_object_popover.size = Vector2(300, 220)
 	call_deferred("_layout_object_popover")
@@ -1447,8 +1447,8 @@ func _add_text_character_card(character_id: String, character: Dictionary, card_
 		panel.custom_minimum_size = Vector2(card_width, card_height)
 		panel.add_theme_stylebox_override("panel", _panel_style(Color(0.97, 0.93, 0.84, 0.93), BORDER, 5, 1))
 		var card_content := VBoxContainer.new()
-		card_content.add_child(_make_label(str(character.get("name", character_id)), 15, INK, false))
-		card_content.add_child(_make_label(str(character.get("role", "在场人物")), 12, MUTED_INK, false))
+		card_content.add_child(_make_label(str(character.get("name", character_id)), 17, INK, false))
+		card_content.add_child(_make_label(str(character.get("role", "在场人物")), 14, MUTED_INK, false))
 		panel.add_child(card_content)
 		card = panel
 	card.position = Vector2(14 + float(card_index) * (card_width + 10.0), 0)
@@ -1647,29 +1647,29 @@ func _build_phase_panel() -> PanelContainer:
 	var phase := str(state.get("phase", "ready"))
 	if _is_quest_active():
 		var receipt: Dictionary = state.get("last_result", {})
-		content.add_child(_make_label("支线仍在继续", 17, TEAL, false))
+		content.add_child(_make_label("支线仍在继续", 19, TEAL, false))
 		if bool(receipt.get("ok", false)):
-			content.add_child(_make_label(str(receipt.get("message", "线索已留在札记。")), 14, MUTED_INK, true))
+			content.add_child(_make_label(str(receipt.get("message", "线索已留在札记。")), 16, MUTED_INK, true))
 		else:
-			content.add_child(_make_label("点击场景中的物件，直接查看线索。", 14, MUTED_INK, true))
+			content.add_child(_make_label("点击场景中的物件，直接查看线索。", 16, MUTED_INK, true))
 	elif phase == "event":
 		_build_event_content(content, state)
 	elif phase == "result":
 		_build_result_content(content, state)
 	elif phase == "performing":
 		var receipt: Dictionary = state.get("last_result", {})
-		content.add_child(_make_label("%s · 演练" % str(receipt.get("action_label", "动作")), 17, TEAL, false))
-		_presentation_phase_label = _make_label("准备载入动作……", 15, INK, true, "PresentationPhaseLabel")
+		content.add_child(_make_label("%s · 演练" % str(receipt.get("action_label", "动作")), 19, TEAL, false))
+		_presentation_phase_label = _make_label("准备载入动作……", 17, INK, true, "PresentationPhaseLabel")
 		content.add_child(_presentation_phase_label)
 		if not _presentation_error.is_empty():
-			content.add_child(_make_label(_presentation_error, 14, ERROR_RED, true, "PresentationRecoveryError"))
+			content.add_child(_make_label(_presentation_error, 16, ERROR_RED, true, "PresentationRecoveryError"))
 	else:
-		content.add_child(_make_label("继续行动", 17, TEAL, false))
+		content.add_child(_make_label("继续行动", 19, TEAL, false))
 		var last_result: Dictionary = state.get("last_result", {})
 		if bool(last_result.get("ok", false)):
-			content.add_child(_make_label(str(last_result.get("message", "")), 14, MUTED_INK, true))
+			content.add_child(_make_label(str(last_result.get("message", "")), 16, MUTED_INK, true))
 		else:
-			content.add_child(_make_label("从右侧选择行动，眼前景物与人物状态会随之改变。", 14, MUTED_INK, true))
+			content.add_child(_make_label("从右侧选择行动，眼前景物与人物状态会随之改变。", 16, MUTED_INK, true))
 	return panel
 
 
@@ -1679,11 +1679,11 @@ func _build_event_content(parent: VBoxContainer, state: Dictionary) -> void:
 	var event_title := str(event_view.get("title", "一段交谈"))
 	var speaker_name := str(event_view.get("speaker_name", ""))
 	var line := str(event_view.get("text", ""))
-	parent.add_child(_make_label(event_title, 17, CINNABAR, false))
+	parent.add_child(_make_label(event_title, 19, CINNABAR, false))
 	if not speaker_name.is_empty():
-		parent.add_child(_make_label(speaker_name, 14, TEAL, false))
+		parent.add_child(_make_label(speaker_name, 16, TEAL, false))
 	if node_type == "say" or node_type == "end":
-		parent.add_child(_make_label(line, 16, INK, true))
+		parent.add_child(_make_label(line, 18, INK, true))
 		var controls := HBoxContainer.new()
 		controls.add_theme_constant_override("separation", 8)
 		parent.add_child(controls)
@@ -1731,15 +1731,15 @@ func _build_event_content(parent: VBoxContainer, state: Dictionary) -> void:
 			cancel_button.custom_minimum_size.x = 112
 			choice_row.add_child(cancel_button)
 	else:
-		parent.add_child(_make_label(line if not line.is_empty() else "交谈仍在继续。", 15, INK, true))
+		parent.add_child(_make_label(line if not line.is_empty() else "交谈仍在继续。", 17, INK, true))
 		parent.add_child(_make_button("收起", "DialogCancelButton", Callable(self, "_cancel_event")))
 	var last_result: Dictionary = state.get("last_result", {})
 	if bool(last_result.get("ok", false)):
-		parent.add_child(_make_label("本次行动：%s" % _receipt_summary(last_result), 13, MUTED_INK, true))
+		parent.add_child(_make_label("本次行动：%s" % _receipt_summary(last_result), 15, MUTED_INK, true))
 
 
 func _build_choice_prompt(parent: VBoxContainer, event_view: Dictionary) -> void:
-	parent.add_child(_make_label(str(event_view.get("text", "")), 16, INK, true))
+	parent.add_child(_make_label(str(event_view.get("text", "")), 18, INK, true))
 
 
 func _choice_option_label(option: Dictionary) -> String:
@@ -1752,9 +1752,9 @@ func _show_choice_cancel(_event_view: Dictionary) -> bool:
 
 func _build_result_content(parent: VBoxContainer, state: Dictionary) -> void:
 	var receipt: Dictionary = state.get("last_result", {})
-	parent.add_child(_make_label("行动回报", 18, CINNABAR, false))
-	parent.add_child(_make_label(str(receipt.get("message", "这一刻已记入行旅。")), 16, INK, true))
-	parent.add_child(_make_label(_receipt_summary(receipt), 15, TEAL, true))
+	parent.add_child(_make_label("行动回报", 20, CINNABAR, false))
+	parent.add_child(_make_label(str(receipt.get("message", "这一刻已记入行旅。")), 18, INK, true))
+	parent.add_child(_make_label(_receipt_summary(receipt), 17, TEAL, true))
 	var continue_button := _make_button("收下回报，继续修行", "ResultContinueButton", Callable(self, "_acknowledge_result"))
 	continue_button.custom_minimum_size.x = 200
 	parent.add_child(continue_button)
@@ -1784,7 +1784,7 @@ func _build_action_column() -> Control:
 	var current_day := int(state.day)
 	var ready := str(state.phase) == "ready"
 	if available.is_empty():
-		list.add_child(_make_label("此处暂时没有可执行的行动。", 14, MUTED_INK, true))
+		list.add_child(_make_label("此处暂时没有可执行的行动。", 16, MUTED_INK, true))
 	for raw_action in available:
 		if not raw_action is Dictionary:
 			continue
@@ -1815,9 +1815,9 @@ func _build_action_column() -> Control:
 	note_content.add_theme_constant_override("separation", 4)
 	_panel_body(local_note).add_child(note_content)
 	var persistent := OS.is_userfs_persistent()
-	note_content.add_child(_make_label("本机文件存档 · %s" % ("可持久保存" if persistent else "临时文件系统"), 14, TEAL if persistent else CINNABAR, true))
+	note_content.add_child(_make_label("本机文件存档 · %s" % ("可持久保存" if persistent else "临时文件系统"), 16, TEAL if persistent else CINNABAR, true))
 	var has_save := bool(_store.call("has_save", _current_pack()))
-	note_content.add_child(_make_label("已有本机存档" if has_save else "尚未保存这一篇章", 14, MUTED_INK, true))
+	note_content.add_child(_make_label("已有本机存档" if has_save else "尚未保存这一篇章", 16, MUTED_INK, true))
 	column.add_child(local_note)
 	return column
 
@@ -1829,8 +1829,8 @@ func _build_confirmation_panel(node_name: String) -> PanelContainer:
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 7)
 	panel.add_child(content)
-	content.add_child(_make_label("需要确认", 16, CINNABAR, false))
-	content.add_child(_make_label(str(_confirmation.get("message", "继续此操作？")), 14, INK, true))
+	content.add_child(_make_label("需要确认", 18, CINNABAR, false))
+	content.add_child(_make_label(str(_confirmation.get("message", "继续此操作？")), 16, INK, true))
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 8)
 	content.add_child(buttons)
@@ -1852,7 +1852,7 @@ func _titled_panel(title: String, node_name: String) -> PanelContainer:
 	box.name = "%sContent" % node_name
 	box.add_theme_constant_override("separation", 7)
 	panel.add_child(box)
-	box.add_child(_make_label(title, 17, TEAL, false))
+	box.add_child(_make_label(title, 19, TEAL, false))
 	return panel
 
 
@@ -1869,7 +1869,7 @@ func _make_button(text: String, node_name: String, callback: Callable = Callable
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_filter = Control.MOUSE_FILTER_STOP
 	button.custom_minimum_size.y = maxf(button.custom_minimum_size.y, 40.0)
-	button.add_theme_font_size_override("font_size", 16)
+	button.add_theme_font_size_override("font_size", 18)
 	button.add_theme_color_override("font_color", INK)
 	button.add_theme_color_override("font_hover_color", INK)
 	button.add_theme_color_override("font_pressed_color", INK)

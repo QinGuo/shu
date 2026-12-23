@@ -465,9 +465,9 @@ func _apply_responsive_layout() -> void:
 	if is_instance_valid(_boss_title_lbl):
 		_boss_title_lbl.add_theme_font_size_override("font_size", 20 if portrait else (24 if narrow else 30))
 	if is_instance_valid(_boss_versus_lbl):
-		_boss_versus_lbl.add_theme_font_size_override("font_size", 12 if portrait else (14 if narrow else 16))
+		_boss_versus_lbl.add_theme_font_size_override("font_size", 14 if portrait else (16 if narrow else 18))
 	if is_instance_valid(_boss_terrain_lbl):
-		_boss_terrain_lbl.add_theme_font_size_override("font_size", 11 if portrait else 13)
+		_boss_terrain_lbl.add_theme_font_size_override("font_size", 13 if portrait else 15)
 	if is_instance_valid(_boss_rule):
 		_boss_rule.custom_minimum_size = Vector2(180, 2) if portrait else (Vector2(240, 2) if narrow else Vector2(320, 2))
 	if is_instance_valid(_plaque_title_lbl):

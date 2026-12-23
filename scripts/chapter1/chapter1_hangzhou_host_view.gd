@@ -229,7 +229,7 @@ func _build_header() -> PanelContainer:
 
 			_hz_tools_row = row
 			if row.find_child("HangzhouMoreToolsButton", true, false) == null:
-				var more_btn := _make_button("更多 ▾", "HangzhouMoreToolsButton", func() -> void:
+				var more_btn := _make_button("更多 ·", "HangzhouMoreToolsButton", func() -> void:
 					if is_instance_valid(_more_tools_popover):
 						_more_tools_popover.visible = not _more_tools_popover.visible
 				, false)
@@ -378,10 +378,10 @@ func _refresh_night_ensemble_prompt() -> void:
 	var prompt_txt := ""
 	if not ("story_ensemble_secret_keepers" in viewed):
 		target_sid = "story_ensemble_secret_keepers"
-		prompt_txt = "☾ 西湖雨夜竹斋灯影 · 初遇《藏经斋夜捉暗手》 ▶"
+		prompt_txt = "◆ 西湖雨夜竹斋灯影 · 初遇《藏经斋夜捉暗手》 ▶"
 	elif not ("story_ensemble_umbrella_and_wine" in viewed):
 		target_sid = "story_ensemble_umbrella_and_wine"
-		prompt_txt = "☾ 西湖雨阁茶酒生温 · 初遇《听雨伞与红缨酒》 ▶"
+		prompt_txt = "◆ 西湖雨阁茶酒生温 · 初遇《听雨伞与红缨酒》 ▶"
 	if target_sid.is_empty():
 		return
 	if not (_infer_city_time_phase() in ["dusk", "night", "rain"]):
@@ -411,14 +411,14 @@ func _refresh_night_ensemble_prompt() -> void:
 	trigger_b.name = "HangzhouNightEnsembleTriggerBtn"
 	trigger_b.text = prompt_txt
 	trigger_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	trigger_b.add_theme_font_size_override("font_size", 12)
+	trigger_b.add_theme_font_size_override("font_size", 14)
 	trigger_b.add_theme_color_override("font_color", Color("#ffe7a3"))
 	trigger_b.pressed.connect(func() -> void: ensemble_story_requested.emit(target_sid))
 	row.add_child(trigger_b)
 	var skip_b := Button.new()
 	skip_b.name = "HangzhouNightEnsembleSkipBtn"
 	skip_b.text = "暂缓"
-	skip_b.add_theme_font_size_override("font_size", 11)
+	skip_b.add_theme_font_size_override("font_size", 13)
 	skip_b.pressed.connect(func() -> void:
 		_night_prompt_dismissed = true
 		_refresh_night_ensemble_prompt()
@@ -496,12 +496,12 @@ func _refresh_hangzhou_main_quest_bar() -> void:
 	p.name = "HangzhouMainQuestBar"
 	p.anchor_left = 0.0
 	p.anchor_right = 0.0
-	p.anchor_top = 0.0
-	p.anchor_bottom = 0.0
+	p.anchor_top = 1.0
+	p.anchor_bottom = 1.0
 	p.offset_left = 18
-	p.offset_right = 640
-	p.offset_top = 110
-	p.offset_bottom = 160
+	p.offset_right = 620
+	p.offset_top = -104
+	p.offset_bottom = -52
 	p.z_index = 42
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color(0.97, 0.94, 0.86, 0.94)
@@ -525,7 +525,7 @@ func _refresh_hangzhou_main_quest_bar() -> void:
 		info_l.text = "%s %d/%d 已圆满 · 支线 %d/%d · 十景 %d/10" % [bar_tag, m_done, m_tot, s_done, s_tot, int(sum.get("both_done", 0))]
 	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info_l.add_theme_font_size_override("font_size", 12 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 13)
+	info_l.add_theme_font_size_override("font_size", 14 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 15)
 	info_l.add_theme_color_override("font_color", Color("#2a2016"))
 	row.add_child(info_l)
 
@@ -595,7 +595,7 @@ func _refresh_westlake_spot_banner() -> void:
 	info_l.text = "◆ 西湖十景 · %s（剧情%s · 试剑%s）" % [vname, "✓" if s_done else "未阅", "✓" if b_done else "未破"]
 	info_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info_l.add_theme_font_size_override("font_size", 12 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 13)
+	info_l.add_theme_font_size_override("font_size", 14 if (get_viewport() != null and get_viewport().get_visible_rect().size.x < 720.0) else 15)
 	info_l.add_theme_color_override("font_color", Color("#2a2016"))
 	row.add_child(info_l)
 
@@ -605,7 +605,7 @@ func _refresh_westlake_spot_banner() -> void:
 	s_btn.add_theme_color_override("font_color", Color("#1e5b47"))
 	row.add_child(s_btn)
 
-	var b_btn := _make_button("⚔ 本景试剑", "WestLakeSpotBattleBtn", func() -> void:
+	var b_btn := _make_button("★ 本景试剑", "WestLakeSpotBattleBtn", func() -> void:
 		westlake_battle_requested.emit(vid)
 	, false)
 	b_btn.add_theme_color_override("font_color", Color("#8a281d"))
@@ -663,14 +663,14 @@ func _refresh_atlas_ten_view_box() -> void:
 
 	var t_lbl := Label.new()
 	t_lbl.text = "◆ 西湖十景 · %s（剧情%s · 试剑%s）" % [vname, "✓" if s_done else "未阅", "✓" if b_done else "未破"]
-	t_lbl.add_theme_font_size_override("font_size", 13)
+	t_lbl.add_theme_font_size_override("font_size", 15)
 	t_lbl.add_theme_color_override("font_color", Color("#7d2e20"))
 	t_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(t_lbl)
 
 	var sub_lbl := Label.new()
 	sub_lbl.text = "同行：%s · %s" % [comp_n, opp]
-	sub_lbl.add_theme_font_size_override("font_size", 12)
+	sub_lbl.add_theme_font_size_override("font_size", 14)
 	sub_lbl.add_theme_color_override("font_color", Color("#4e4236"))
 	sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(sub_lbl)
@@ -686,7 +686,7 @@ func _refresh_atlas_ten_view_box() -> void:
 	s_btn.add_theme_color_override("font_color", Color("#1e5b47"))
 	btn_row.add_child(s_btn)
 
-	var b_btn := _make_button("⚔ 本景试剑", "HangzhouAtlasTenViewBattleBtn", func() -> void:
+	var b_btn := _make_button("★ 本景试剑", "HangzhouAtlasTenViewBattleBtn", func() -> void:
 		westlake_battle_requested.emit(vid)
 	, false)
 	b_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL

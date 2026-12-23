@@ -333,7 +333,7 @@ func _rebuild_ui() -> void:
 	if not is_mobile_narrow:
 		var sub := Label.new()
 		sub.text = "支持多卷本机存读及「SHU1:」存档码跨设备接续"
-		sub.add_theme_font_size_override("font_size", 14)
+		sub.add_theme_font_size_override("font_size", 16)
 		sub.add_theme_color_override("font_color", MUTED)
 		sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		header.add_child(sub)
@@ -386,7 +386,7 @@ func _rebuild_ui() -> void:
 
 	var ctitle := Label.new()
 	ctitle.text = "便携存档码（复制后可贴入任意浏览器或新版本续玩）"
-	ctitle.add_theme_font_size_override("font_size", 15)
+	ctitle.add_theme_font_size_override("font_size", 17)
 	ctitle.add_theme_color_override("font_color", INK)
 	cv.add_child(ctitle)
 
@@ -434,7 +434,7 @@ func _rebuild_ui() -> void:
 	_feedback_lbl = Label.new()
 	_feedback_lbl.name = "SaveOverlayFeedback"
 	_feedback_lbl.text = _feedback_text
-	_feedback_lbl.add_theme_font_size_override("font_size", 14)
+	_feedback_lbl.add_theme_font_size_override("font_size", 16)
 	_feedback_lbl.add_theme_color_override("font_color", JADE)
 	_feedback_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root_vbox.add_child(_feedback_lbl)
@@ -473,7 +473,7 @@ func _populate_slots() -> void:
 
 		var t_lbl := Label.new()
 		t_lbl.text = SLOT_TITLES[i - 1]
-		t_lbl.add_theme_font_size_override("font_size", 17)
+		t_lbl.add_theme_font_size_override("font_size", 19)
 		t_lbl.add_theme_color_override("font_color", INK)
 		info_v.add_child(t_lbl)
 
@@ -512,7 +512,7 @@ func _populate_slots() -> void:
 		else:
 			d_lbl.text = "空卷 —— 尚未存入任何行旅进度。"
 			d_lbl.add_theme_color_override("font_color", MUTED)
-		d_lbl.add_theme_font_size_override("font_size", 13)
+		d_lbl.add_theme_font_size_override("font_size", 15)
 		d_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		info_v.add_child(d_lbl)
 

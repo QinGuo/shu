@@ -52,7 +52,11 @@ const SwordTowerOverlay := preload("res://scripts/chapter1/sword_tower_overlay.g
 const ShushanPuzzleDirector := preload("res://scripts/chapter1/shushan_puzzle_director.gd")
 const ShushanPuzzleOverlay := preload("res://scripts/chapter1/shushan_puzzle_overlay.gd")
 const WuxiaSettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
+const WuxiaVoiceStreamer := preload("res://scripts/chapter1/wuxia_voice_streamer.gd")
 const WuxiaSettingsOverlay := preload("res://scripts/chapter1/wuxia_settings_overlay.gd")
+const Hd2dStandeeFighter := preload("res://scripts/chapter1/hd2d_standee_fighter.gd")
+const RoamSilhouetteShadow := preload("res://scripts/chapter1/roam_silhouette_shadow.gd")
+const ChengduActor := preload("res://addons/cultivation_mode/chengdu_actor.gd")
 const ShushanAchievementsDirector := preload("res://scripts/chapter1/shushan_achievements_director.gd")
 const ShushanAchievementsOverlay := preload("res://scripts/chapter1/shushan_achievements_overlay.gd")
 const Chapter3AssemblyDirector := preload("res://scripts/chapter1/chapter3_assembly_director.gd")
@@ -148,6 +152,8 @@ var _puzzle_overlay: ShushanPuzzleOverlay
 var _daily_trial_overlay: Control
 var _sandbox_arena_overlay: Control
 var _settings_overlay: WuxiaSettingsOverlay
+var _fps_hud_badge: PanelContainer = null
+var _fps_hud_label: Label = null
 var _achievements_overlay: ShushanAchievementsOverlay
 var _ch3_overlay: Chapter3AssemblyOverlay
 var _last_battle_launch: Dictionary = {}
@@ -286,6 +292,8 @@ func _ready() -> void:
 	add_child(_ambient_soundscape)
 	var init_st: Dictionary = WuxiaSettingsStore.load_settings()
 	_ambient_soundscape.apply_volume_linear(float(init_st.get("ambient_volume", 0.75)))
+	_ensure_fps_hud_badge()
+	_sync_graphics_settings(init_st)
 
 	var city_poll := Timer.new()
 	city_poll.name = "CityTreasurePoll"
@@ -296,10 +304,15 @@ func _ready() -> void:
 
 	super._ready()
 	call_deferred("_prefetch_sword_arts_web")
+	call_deferred("_prefetch_voice_manifest_web")
 
 
 func _prefetch_sword_arts_web() -> void:
 	CityPackStreamer.prefetch_sword_arts_pack(self)
+
+
+func _prefetch_voice_manifest_web() -> void:
+	WuxiaVoiceStreamer.prefetch_manifest(self)
 
 
 func _make_theme() -> Theme:
@@ -323,8 +336,8 @@ func _make_theme() -> Theme:
 					fallbacks.append(f)
 		var sys_font := SystemFont.new()
 		sys_font.font_names = PackedStringArray([
-			"Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC",
-			"Songti SC", "PingFang SC", "Microsoft YaHei", "serif",
+			"PingFang SC", "Hiragino Maru Gothic ProN", "Noto Sans CJK SC",
+			"Source Han Sans SC", "Microsoft YaHei", "sans-serif",
 		])
 		fallbacks.append(sys_font)
 		composite.fallbacks = fallbacks
@@ -453,9 +466,10 @@ func _render() -> void:
 
 
 func _raise_active_overlays() -> void:
-	for ov: Variant in [_century_park_stage, _summary_overlay, _ch2_overlay, _tower_overlay, _puzzle_overlay, _daily_trial_overlay, _sandbox_arena_overlay, _ch3_overlay, _achievements_overlay, _settings_overlay, _ending_gallery_overlay, _stroll_overlay, _minigame_overlay, _build_overlay, _codex_overlay, _song_grand_map_overlay, _cast_dossier_overlay, _save_overlay, _westlake_ten_views_overlay, _chengdu_chronicle_overlay, _slice_finale_overlay, _battle_report_overlay, _month_graduation_overlay, _legacy_hall_overlay, _month_almanac_overlay, _month_drill_overlay, _month_event_overlay, _story_theatre_overlay, _promise_camp_stage, _home_guide_overlay]:
+	for ov: Variant in [_century_park_stage, _summary_overlay, _ch2_overlay, _tower_overlay, _puzzle_overlay, _daily_trial_overlay, _sandbox_arena_overlay, _ch3_overlay, _achievements_overlay, _settings_overlay, _ending_gallery_overlay, _stroll_overlay, _minigame_overlay, _build_overlay, _codex_overlay, _song_grand_map_overlay, _cast_dossier_overlay, _save_overlay, _westlake_ten_views_overlay, _chengdu_chronicle_overlay, _slice_finale_overlay, _battle_report_overlay, _month_graduation_overlay, _legacy_hall_overlay, _month_almanac_overlay, _month_drill_overlay, _month_event_overlay, _story_theatre_overlay, _promise_camp_stage, _home_guide_overlay, _fps_hud_badge]:
 		if ov is Control and is_instance_valid(ov) and (ov as Control).get_parent() == self:
 			move_child(ov as Control, -1)
+	_sync_fps_hud_badge_layout()
 
 
 func _mount_release_title_screen() -> void:
@@ -538,7 +552,7 @@ func _build_header() -> PanelContainer:
 		var sub_badge := Label.new()
 		sub_badge.name = "LibraryHeaderSubtitle"
 		sub_badge.text = "完整江湖 · 蜀山×双城×战棋"
-		sub_badge.add_theme_font_size_override("font_size", 13)
+		sub_badge.add_theme_font_size_override("font_size", 15)
 		sub_badge.add_theme_color_override("font_color", Color("#336255"))
 		sub_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		top_row.add_theme_constant_override("separation", 5)
@@ -548,7 +562,7 @@ func _build_header() -> PanelContainer:
 			var eq_hdr_p := PanelContainer.new()
 			eq_hdr_p.name = "EquippedTitleHeaderBadge"
 			eq_hdr_p.add_theme_stylebox_override("panel", _panel_style(Color("#7a271d"), Color("#d8b666"), 6, 1, 5))
-			var eq_hdr_l := _make_label("「%s」" % eq_hdr_t, 12, Color("#fff3cf"), false)
+			var eq_hdr_l := _make_label("「%s」" % eq_hdr_t, 14, Color("#fff3cf"), false)
 			eq_hdr_p.add_child(eq_hdr_l)
 			top_row.add_child(eq_hdr_p)
 
@@ -556,7 +570,7 @@ func _build_header() -> PanelContainer:
 		var rel_back_btn := _make_button("← 返回发行首页", "ReturnToReleaseTitleButton", func() -> void: _set_title_debug_mode(false), lib_locked)
 		rel_back_btn.focus_mode = Control.FOCUS_ALL
 		rel_back_btn.custom_minimum_size.y = 34
-		rel_back_btn.add_theme_font_size_override("font_size", 13)
+		rel_back_btn.add_theme_font_size_override("font_size", 15)
 		rel_back_btn.add_theme_stylebox_override("normal", _panel_style(Color("#74281f"), Color("#ffd678"), 5, 1, 8))
 		rel_back_btn.add_theme_stylebox_override("hover", _panel_style(Color("#8f3328"), Color("#ffe596"), 5, 1, 8))
 		for rcn: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -571,13 +585,13 @@ func _build_header() -> PanelContainer:
 			var m_lib_btn := _make_button(_music_director.music_button_label(), "LibraryMusicToggle", _on_toggle_music, lib_locked)
 			m_lib_btn.focus_mode = Control.FOCUS_ALL
 			m_lib_btn.custom_minimum_size.y = 32
-			m_lib_btn.add_theme_font_size_override("font_size", 13)
+			m_lib_btn.add_theme_font_size_override("font_size", 15)
 			top_row.add_child(m_lib_btn)
 
 		var g_lib_btn := _make_button("新手引导[H]", "OpenHomeGuideHeaderButton", func() -> void: _open_home_guide(0), lib_locked)
 		g_lib_btn.focus_mode = Control.FOCUS_ALL
 		g_lib_btn.custom_minimum_size.y = 32
-		g_lib_btn.add_theme_font_size_override("font_size", 13)
+		g_lib_btn.add_theme_font_size_override("font_size", 15)
 		g_lib_btn.add_theme_stylebox_override("normal", _panel_style(Color("#255849"), Color("#d8b666"), 5, 1, 6))
 		g_lib_btn.add_theme_stylebox_override("hover", _panel_style(Color("#31705d"), Color("#ffe596"), 5, 1, 6))
 		for gcn: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -587,32 +601,32 @@ func _build_header() -> PanelContainer:
 		var b_lib_btn := _make_button("剑心配装[K]", "LibraryBuildHeaderButton", func() -> void: _open_build_overlay(true), lib_locked)
 		b_lib_btn.focus_mode = Control.FOCUS_ALL
 		b_lib_btn.custom_minimum_size.y = 32
-		b_lib_btn.add_theme_font_size_override("font_size", 13)
+		b_lib_btn.add_theme_font_size_override("font_size", 15)
 		top_row.add_child(b_lib_btn)
 
 		var c_lib_btn := _make_button("风物志[J]", "OpenCodexHeaderButton", _open_codex_overlay, lib_locked)
 		c_lib_btn.focus_mode = Control.FOCUS_ALL
 		c_lib_btn.custom_minimum_size.y = 32
-		c_lib_btn.add_theme_font_size_override("font_size", 13)
+		c_lib_btn.add_theme_font_size_override("font_size", 15)
 		top_row.add_child(c_lib_btn)
 
 		var cast_lib_btn := _make_button("人物志[P]", "OpenCastDossierButton", func() -> void: _open_cast_dossier_overlay(), lib_locked)
 		cast_lib_btn.focus_mode = Control.FOCUS_ALL
 		cast_lib_btn.custom_minimum_size.y = 32
-		cast_lib_btn.add_theme_font_size_override("font_size", 13)
+		cast_lib_btn.add_theme_font_size_override("font_size", 15)
 		top_row.add_child(cast_lib_btn)
 
 		var map_lib_btn := _make_button("山河舆图", "OpenSongGrandMapHeaderButton", func() -> void: _open_song_grand_map_overlay(), lib_locked)
 		map_lib_btn.focus_mode = Control.FOCUS_ALL
 		map_lib_btn.custom_minimum_size.y = 32
-		map_lib_btn.add_theme_font_size_override("font_size", 13)
+		map_lib_btn.add_theme_font_size_override("font_size", 15)
 		map_lib_btn.tooltip_text = "展开手绘×写实宋代山河大地图，总览蜀山、成都、三峡与临安并一键启程"
 		top_row.add_child(map_lib_btn)
 
 		var park_lib_btn := _make_button("世纪公园", "OpenCenturyParkHeaderButton", _open_century_park, lib_locked)
 		park_lib_btn.focus_mode = Control.FOCUS_ALL
 		park_lib_btn.custom_minimum_size.y = 32
-		park_lib_btn.add_theme_font_size_override("font_size", 13)
+		park_lib_btn.add_theme_font_size_override("font_size", 15)
 		park_lib_btn.add_theme_stylebox_override("normal", _panel_style(Color("#1f5a47"), Color("#d8b666"), 5, 1, 7))
 		park_lib_btn.add_theme_stylebox_override("hover", _panel_style(Color("#277059"), Color("#ffe596"), 5, 1, 7))
 		for pcn: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -622,26 +636,26 @@ func _build_header() -> PanelContainer:
 		var s_lib_btn := _make_button("存档簿[F5]", "OpenSaveBookHeaderButton", _open_save_overlay, lib_locked)
 		s_lib_btn.focus_mode = Control.FOCUS_ALL
 		s_lib_btn.custom_minimum_size.y = 32
-		s_lib_btn.add_theme_font_size_override("font_size", 13)
+		s_lib_btn.add_theme_font_size_override("font_size", 15)
 		top_row.add_child(s_lib_btn)
 
 		var ach_lib_btn := _make_button("功业碑", "OpenAchievementsHeaderButton", _open_achievements_overlay, lib_locked)
 		ach_lib_btn.focus_mode = Control.FOCUS_ALL
 		ach_lib_btn.custom_minimum_size.y = 32
-		ach_lib_btn.add_theme_font_size_override("font_size", 13)
+		ach_lib_btn.add_theme_font_size_override("font_size", 15)
 		top_row.add_child(ach_lib_btn)
 
 		var set_lib_btn := _make_button("设置", "OpenSettingsHeaderButton", _open_settings_overlay, lib_locked)
 		set_lib_btn.focus_mode = Control.FOCUS_ALL
 		set_lib_btn.custom_minimum_size.y = 32
-		set_lib_btn.add_theme_font_size_override("font_size", 13)
+		set_lib_btn.add_theme_font_size_override("font_size", 15)
 		top_row.add_child(set_lib_btn)
 
 		if _catalog.size() > 1:
 			var cat_btn := _make_button("旧版篇章", "LibraryCatalogHeaderButton", _open_chapter_catalog.bind(true), lib_locked)
 			cat_btn.focus_mode = Control.FOCUS_ALL
 			cat_btn.custom_minimum_size.y = 32
-			cat_btn.add_theme_font_size_override("font_size", 13)
+			cat_btn.add_theme_font_size_override("font_size", 15)
 			top_row.add_child(cat_btn)
 		return header
 
@@ -703,7 +717,7 @@ func _build_header() -> PanelContainer:
 	top_row.add_theme_constant_override("separation", 5)
 	for hchild: Node in top_row.get_children():
 		if hchild is Button:
-			(hchild as Button).add_theme_font_size_override("font_size", 14)
+			(hchild as Button).add_theme_font_size_override("font_size", 16)
 	_declutter_header(top_row)
 	header.custom_minimum_size.y = 66
 	return header
@@ -724,7 +738,7 @@ func _declutter_header(top_row: HBoxContainer) -> void:
 	for ch2: Node in top_row.get_children():
 		if ch2 is Label:
 			(ch2 as Label).add_theme_color_override("font_color", Color("#8a392c"))
-			(ch2 as Label).add_theme_font_size_override("font_size", 16)
+			(ch2 as Label).add_theme_font_size_override("font_size", 18)
 			(ch2 as Label).text = "◆ " + (ch2 as Label).text
 			(ch2 as Label).name = "LanternClockLabel"
 			break
@@ -736,7 +750,7 @@ func _declutter_header(top_row: HBoxContainer) -> void:
 	for pair: Array in [["精力", "energy", Color("#5B9B91")], ["心情", "mood", Color("#D08A5A")]]:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 4)
-		var lbl := _make_label("%s %d" % [str(pair[0]), int(state.get("stats", {}).get(str(pair[1]), 0))], 13, INK, false)
+		var lbl := _make_label("%s %d" % [str(pair[0]), int(state.get("stats", {}).get(str(pair[1]), 0))], 15, INK, false)
 		lbl.custom_minimum_size.x = 58
 		row.add_child(lbl)
 		var bar := ProgressBar.new()
@@ -778,7 +792,7 @@ func _declutter_header(top_row: HBoxContainer) -> void:
 	var dv := VBoxContainer.new()
 	dv.add_theme_constant_override("separation", 5)
 	drawer.add_child(dv)
-	dv.add_child(_make_label("系统菜单 · Esc 合上", 15, TEAL, false))
+	dv.add_child(_make_label("系统菜单 · Esc 合上", 17, TEAL, false))
 	for b: Button in moved:
 		b.reparent(dv, false)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -787,7 +801,7 @@ func _declutter_header(top_row: HBoxContainer) -> void:
 
 	var gear := _make_button("◆ 菜单", "SystemMenuButton", _toggle_system_menu)
 	gear.focus_mode = Control.FOCUS_ALL
-	gear.add_theme_font_size_override("font_size", 14)
+	gear.add_theme_font_size_override("font_size", 16)
 	gear.tooltip_text = "存读档、新开局、切换篇章、天色/雨声/清音、三日行记、今日行程、剑谱与江湖志"
 	top_row.add_child(gear)
 	if _system_menu_open:
@@ -931,14 +945,14 @@ func _build_library_view() -> Control:
 	wtxt_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	wtxt_v.add_theme_constant_override("separation", 3)
 	whbox.add_child(wtxt_v)
-	wtxt_v.add_child(_make_label(welcome_title, 15, Color("#ffd97d"), false))
-	var wbody_l := _make_label(welcome_body, 12, Color("#f2f6ef"), true)
+	wtxt_v.add_child(_make_label(welcome_title, 17, Color("#ffd97d"), false))
+	var wbody_l := _make_label(welcome_body, 14, Color("#f2f6ef"), true)
 	wtxt_v.add_child(wbody_l)
 
 	var guide_open_btn := _make_button("★ 新手玩法指南 ▶", "OpenHomeGuideButton", func() -> void: _open_home_guide(0), not _confirmation.is_empty())
 	guide_open_btn.custom_minimum_size = Vector2(160, 42)
 	guide_open_btn.focus_mode = Control.FOCUS_ALL
-	guide_open_btn.add_theme_font_size_override("font_size", 14)
+	guide_open_btn.add_theme_font_size_override("font_size", 16)
 	guide_open_btn.add_theme_stylebox_override("normal", _panel_style(Color("#255849"), Color("#ffe082"), 6, 2, 8))
 	guide_open_btn.add_theme_stylebox_override("hover", _panel_style(Color("#31705d"), Color("#fff2b2"), 6, 2, 8))
 	for wcn: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -974,10 +988,10 @@ func _build_library_view() -> Control:
 	var r_hdr := HBoxContainer.new()
 	r_hdr.add_theme_constant_override("separation", 8)
 	rvbox.add_child(r_hdr)
-	var r1 := _make_label("◆ 完整江湖七章一览 · 从拜入蜀山到双城终战", 13, Color("#f2d488"), false)
+	var r1 := _make_label("◆ 完整江湖七章一览 · 从拜入蜀山到双城终战", 15, Color("#f2d488"), false)
 	r1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	r_hdr.add_child(r1)
-	r_hdr.add_child(_make_label("点击站点查看对应指南", 11, Color("#b9d6c6"), false))
+	r_hdr.add_child(_make_label("点击站点查看对应指南", 13, Color("#b9d6c6"), false))
 
 	var station_row := HBoxContainer.new()
 	station_row.add_theme_constant_override("separation", 8)
@@ -1031,7 +1045,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 		elif int(leg.get("clears", 0)) > 0:
 			leg_txt = " · ★已通关%d周目(可继承%d文)" % [int(leg.get("clears", 0)), int(leg.get("carry_silver", 0))]
 		copy_lbl.text = "2D 水墨山居与成都·杭州双城长卷 × 3D 立体六角战棋 · 完整七章江湖版" + leg_txt
-		copy_lbl.add_theme_font_size_override("font_size", 14)
+		copy_lbl.add_theme_font_size_override("font_size", 16)
 		copy_lbl.add_theme_color_override("font_color", Color("#336255"))
 
 	# Remove expanding spacer so our structured 4-tier layout never pushes items off-screen
@@ -1061,10 +1075,10 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	sc_vbox.add_child(sc_hdr)
 	var rec_pill := PanelContainer.new()
 	rec_pill.add_theme_stylebox_override("panel", _panel_style(Color("#74281f"), Color("#ffd678"), 4, 1, 3))
-	var rec_lbl := _make_label("★ 新手首推 · 完整主线", 11, Color("#fff8e4"), false)
+	var rec_lbl := _make_label("★ 新手首推 · 完整主线", 13, Color("#fff8e4"), false)
 	rec_pill.add_child(rec_lbl)
 	sc_hdr.add_child(rec_pill)
-	var sc_hint := _make_label("点下方红金按钮即从拜师起步", 11, Color("#255849"), false)
+	var sc_hint := _make_label("点下方红金按钮即从拜师起步", 13, Color("#255849"), false)
 	sc_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	sc_hdr.add_child(sc_hint)
@@ -1094,16 +1108,16 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 			itr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			itr.custom_minimum_size = Vector2(18, 18)
 			t_hb.add_child(itr)
-		t_hb.add_child(_make_label(str(trail_steps[ti][1]), 12, Color("#2a221b"), false))
+		t_hb.add_child(_make_label(str(trail_steps[ti][1]), 14, Color("#2a221b"), false))
 		trail_row.add_child(t_pill)
 		if ti < trail_steps.size() - 1:
-			var arr := _make_label("→", 13, Color("#8a3529"), false)
+			var arr := _make_label("→", 15, Color("#8a3529"), false)
 			trail_row.add_child(arr)
 
 	var hero_journey_btn := _make_button("★ 开启完整江湖 · 蜀山拜师 → 成都 → 杭州（全七章）", "StartFullJourneyButton", _request_full_journey_start, locked)
 	hero_journey_btn.focus_mode = Control.FOCUS_ALL
 	hero_journey_btn.custom_minimum_size.y = 40
-	hero_journey_btn.add_theme_font_size_override("font_size", 15)
+	hero_journey_btn.add_theme_font_size_override("font_size", 17)
 	var hero_box := StyleBoxFlat.new()
 	hero_box.bg_color = Color("#74281f")
 	hero_box.border_color = Color("#ffd678")
@@ -1126,13 +1140,13 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 		cont_btn.reparent(sub_campaign_row, false)
 		cont_btn.text = "继续存档"
 		cont_btn.custom_minimum_size.y = 33
-		cont_btn.add_theme_font_size_override("font_size", 12)
+		cont_btn.add_theme_font_size_override("font_size", 14)
 		cont_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	var hero_slice_btn := _make_button("四幕快速切片", "StartPlayableSliceButton", _request_playable_slice_start, locked)
 	hero_slice_btn.focus_mode = Control.FOCUS_ALL
 	hero_slice_btn.custom_minimum_size.y = 33
-	hero_slice_btn.add_theme_font_size_override("font_size", 12)
+	hero_slice_btn.add_theme_font_size_override("font_size", 14)
 	hero_slice_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hero_slice_btn.add_theme_stylebox_override("normal", _panel_style(Color("#3a5a52"), Color("#8ac0aa"), 5, 1, 5))
 	hero_slice_btn.add_theme_stylebox_override("hover", _panel_style(Color("#476e64"), Color("#ffe596"), 5, 1, 5))
@@ -1143,7 +1157,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var prologue_slice_btn := _make_button("★ 序章纵切 (Ch0-Ch1)", "StartPrologueSliceButton", _request_prologue_slice_start, locked)
 	prologue_slice_btn.focus_mode = Control.FOCUS_ALL
 	prologue_slice_btn.custom_minimum_size.y = 33
-	prologue_slice_btn.add_theme_font_size_override("font_size", 12)
+	prologue_slice_btn.add_theme_font_size_override("font_size", 14)
 	prologue_slice_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	prologue_slice_btn.add_theme_stylebox_override("normal", _panel_style(Color("#255849"), Color("#d8b668"), 5, 1, 5))
 	prologue_slice_btn.add_theme_stylebox_override("hover", _panel_style(Color("#2f6e5b"), Color("#ffe596"), 5, 1, 5))
@@ -1155,7 +1169,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 		start_btn.reparent(sub_campaign_row, false)
 		start_btn.text = "三日自由山居"
 		start_btn.custom_minimum_size.y = 33
-		start_btn.add_theme_font_size_override("font_size", 12)
+		start_btn.add_theme_font_size_override("font_size", 14)
 		start_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var st_normal := _panel_style(Color("#2f594d"), Color("#2f594d"), 5, 1, 5)
 		var st_hover := _panel_style(Color("#3b6e60"), Color("#3b6e60"), 5, 1, 5)
@@ -1165,7 +1179,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 			start_btn.add_theme_color_override(cname2, Color("#f7f2e6"))
 	if save_lbl != null:
 		save_lbl.reparent(sc_vbox, false)
-		save_lbl.add_theme_font_size_override("font_size", 12)
+		save_lbl.add_theme_font_size_override("font_size", 14)
 
 	actions.add_child(slice_card)
 	actions.move_child(slice_card, 2)
@@ -1177,7 +1191,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var sh_v := VBoxContainer.new()
 	sh_v.add_theme_constant_override("separation", 5)
 	shushan_card.add_child(sh_v)
-	var sh_desc := _make_label("蜀山养成世界 · 四季十二月完整剧情 / 支线 / 传书 / 切磋茶市", 12, Color("#23493e"), true)
+	var sh_desc := _make_label("蜀山养成世界 · 四季十二月完整剧情 / 支线 / 传书 / 切磋茶市", 14, Color("#23493e"), true)
 	sh_v.add_child(sh_desc)
 	var m_start_row := HBoxContainer.new()
 	m_start_row.add_theme_constant_override("separation", 6)
@@ -1186,7 +1200,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var y_start_btn := _make_button("★ 蜀山一年养成（四季十二月剧情）", "StartYearCultivationButton", _request_year_cultivation_start, locked)
 	y_start_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	y_start_btn.custom_minimum_size.y = 38
-	y_start_btn.add_theme_font_size_override("font_size", 13)
+	y_start_btn.add_theme_font_size_override("font_size", 15)
 	var m_norm := _panel_style(Color("#7c3e18"), Color("#ffd678"), 6, 2, 6)
 	var m_hov := _panel_style(Color("#994d20"), Color("#ffe69c"), 6, 2, 6)
 	y_start_btn.add_theme_stylebox_override("normal", m_norm)
@@ -1198,7 +1212,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var m_start_btn := _make_button("一月快养", "StartMonthCultivationButton", _request_month_cultivation_start, locked)
 	m_start_btn.tooltip_text = "体验霜秋一月九旬紧凑养成"
 	m_start_btn.custom_minimum_size = Vector2(88, 38)
-	m_start_btn.add_theme_font_size_override("font_size", 12)
+	m_start_btn.add_theme_font_size_override("font_size", 14)
 	m_start_btn.add_theme_stylebox_override("normal", _panel_style(Color("#543b1e"), Color("#ffd678"), 6, 1, 5))
 	m_start_btn.add_theme_stylebox_override("hover", _panel_style(Color("#6b4c28"), Color("#ffe69c"), 6, 1, 5))
 	for mcn: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -1207,7 +1221,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 
 	var leg_btn := _make_button("◆ 功业录", "OpenLegacyHallButton", func() -> void: _open_legacy_hall(), locked)
 	leg_btn.custom_minimum_size = Vector2(84, 38)
-	leg_btn.add_theme_font_size_override("font_size", 12)
+	leg_btn.add_theme_font_size_override("font_size", 14)
 	leg_btn.add_theme_stylebox_override("normal", _panel_style(Color("#3a2b1c"), Color("#ffd678"), 6, 2, 6))
 	leg_btn.add_theme_stylebox_override("hover", _panel_style(Color("#543d27"), Color("#ffe69c"), 6, 2, 6))
 	for lcn: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -1256,7 +1270,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var rs_row := HBoxContainer.new()
 	rs_row.add_theme_constant_override("separation", 6)
 	route_strip.add_child(rs_row)
-	rs_row.add_child(_make_label("新手速览：", 11, Color("#4a3b2a"), false))
+	rs_row.add_child(_make_label("新手速览：", 13, Color("#4a3b2a"), false))
 	for step_spec: Array in [
 		[0, "1.游玩路线"],
 		[1, "2.核心操作"],
@@ -1268,7 +1282,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 		sp_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sp_btn.custom_minimum_size.y = 22
 		sp_btn.focus_mode = Control.FOCUS_ALL
-		sp_btn.add_theme_font_size_override("font_size", 11)
+		sp_btn.add_theme_font_size_override("font_size", 13)
 		sp_btn.add_theme_stylebox_override("normal", _panel_style(Color("#f7f1e3"), Color("#b89c64"), 4, 1, 2))
 		sp_btn.add_theme_stylebox_override("hover", _panel_style(Color("#fff9ea"), Color("#8a3529"), 4, 1, 2))
 		for sbc: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -1279,10 +1293,10 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 
 	# Tier 2: Dual 2D Cities Direct Entry (Chengdu & Hangzhou)
 	var city_hdr := HBoxContainer.new()
-	var c_title := _make_label("双城行旅 · 二维长卷漫游", 16, INK, false)
+	var c_title := _make_label("双城行旅 · 二维长卷漫游", 18, INK, false)
 	c_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	city_hdr.add_child(c_title)
-	city_hdr.add_child(_make_label("2D 名城百人风物 · 战棋直连", 12, TEAL, false))
+	city_hdr.add_child(_make_label("2D 名城百人风物 · 战棋直连", 14, TEAL, false))
 	actions.add_child(city_hdr)
 	actions.move_child(city_hdr, route_strip.get_index() + 1)
 
@@ -1319,7 +1333,7 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 			tbtn.text = "◆ 自由试炼 / 首领单关 / 四阵演练（收起）" if trials_drawer.visible else "◆ 自由试炼 / 首领单关 / 四阵演练（展开） ▶"
 	, locked)
 	trials_toggle.custom_minimum_size.y = 34
-	trials_toggle.add_theme_font_size_override("font_size", 13)
+	trials_toggle.add_theme_font_size_override("font_size", 15)
 	trials_toggle.add_theme_stylebox_override("normal", _panel_style(Color("#ebe1cc"), Color("#9a855c"), 5, 1, 6))
 	trials_toggle.add_theme_stylebox_override("hover", _panel_style(Color("#f4ebd7"), Color("#b88e42"), 5, 1, 6))
 	trials_toggle.add_theme_color_override("font_color", Color("#4a3b2a"))
@@ -1340,10 +1354,10 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	trials_scroll.add_child(trials_inner)
 
 	var direct_hdr := HBoxContainer.new()
-	var d_title := _make_label("核心模块独立直达", 15, INK, false)
+	var d_title := _make_label("核心模块独立直达", 17, INK, false)
 	d_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	direct_hdr.add_child(d_title)
-	direct_hdr.add_child(_make_label("试炼全开 · 即点即玩", 12, TEAL, false))
+	direct_hdr.add_child(_make_label("试炼全开 · 即点即玩", 14, TEAL, false))
 	trials_inner.add_child(direct_hdr)
 
 	var featured_grid := GridContainer.new()
@@ -1459,12 +1473,12 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	var prac_title := actions.find_child("PracticeCoverTitle", true, false) as Label
 	if prac_title != null:
 		prac_title.text = "四阵演练"
-		prac_title.add_theme_font_size_override("font_size", 15)
+		prac_title.add_theme_font_size_override("font_size", 17)
 		var prac_heading := prac_title.get_parent()
 		if prac_heading is HBoxContainer and prac_heading != actions:
 			for hc: Node in prac_heading.get_children():
 				if hc is Label and hc != prac_title:
-					(hc as Label).add_theme_font_size_override("font_size", 12)
+					(hc as Label).add_theme_font_size_override("font_size", 14)
 			prac_heading.reparent(trials_inner, false)
 		else:
 			prac_title.reparent(trials_inner, false)
@@ -1489,10 +1503,10 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 							if art is TextureRect:
 								art.custom_minimum_size.y = 40
 							if vb.get_child(1) is Label:
-								(vb.get_child(1) as Label).add_theme_font_size_override("font_size", 14)
+								(vb.get_child(1) as Label).add_theme_font_size_override("font_size", 16)
 							if vb.get_child(2) is Label:
 								var h_lbl := vb.get_child(2) as Label
-								h_lbl.add_theme_font_size_override("font_size", 11)
+								h_lbl.add_theme_font_size_override("font_size", 13)
 								h_lbl.clip_text = true
 	if not locked:
 		hero_journey_btn.call_deferred("grab_focus")
@@ -1530,7 +1544,7 @@ func _attach_btn_visual(btn: Button, icon_path: String, title_t: String, sub_t: 
 
 	var t_lbl := Label.new()
 	t_lbl.text = title_t
-	t_lbl.add_theme_font_size_override("font_size", 13)
+	t_lbl.add_theme_font_size_override("font_size", 15)
 	t_lbl.add_theme_color_override("font_color", title_col)
 	t_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(t_lbl)
@@ -1539,7 +1553,7 @@ func _attach_btn_visual(btn: Button, icon_path: String, title_t: String, sub_t: 
 		var s_lbl := Label.new()
 		s_lbl.text = sub_t
 		s_lbl.clip_text = true
-		s_lbl.add_theme_font_size_override("font_size", 11)
+		s_lbl.add_theme_font_size_override("font_size", 13)
 		s_lbl.add_theme_color_override("font_color", sub_col)
 		s_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(s_lbl)
@@ -1554,7 +1568,7 @@ func _make_direct_feature_btn(title_t: String, sub_t: String, node_name: String,
 	btn.focus_mode = Control.FOCUS_ALL
 	btn.custom_minimum_size = Vector2(240, 48)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_font_size_override("font_size", 15)
 	var st := StyleBoxFlat.new()
 	st.bg_color = bg
 	st.border_color = border
@@ -2017,7 +2031,7 @@ func _decorate_standard_battle_view(view: Control) -> void:
 	weather_btn.text = "[N]%s" % init_lbl
 	weather_btn.focus_mode = Control.FOCUS_ALL
 	weather_btn.tooltip_text = "实时切换战场时辰与天气光影：辰时晨光 / 申时残阳长影 / 酉时夜雨灯火湿石（快捷键 N）"
-	weather_btn.add_theme_font_size_override("font_size", 14)
+	weather_btn.add_theme_font_size_override("font_size", 16)
 	weather_btn.add_theme_color_override("font_color", Color("#eef6ff"))
 	var w_box := StyleBoxFlat.new()
 	w_box.bg_color = Color("#1b2a4a") if init_preset == "night_rain" else (Color("#543122") if init_preset == "sunset_glow" else Color("#243d4d"))
@@ -2057,8 +2071,8 @@ func _decorate_standard_battle_view(view: Control) -> void:
 	cam_reset_btn.name = "ResetCourtyardCameraButton"
 	cam_reset_btn.text = "视角复位"
 	cam_reset_btn.focus_mode = Control.FOCUS_ALL
-	cam_reset_btn.tooltip_text = "自由运镜：\n• 平移视角：W A S D / 方向键 / 鼠标左键拖动\n• 旋转与高低：鼠标右键(或中键)拖动 / [ ] 或 U O 旋转 / Shift+方向键\n• 远近缩放：鼠标滑轮 / 双指缩放 / + - 键\n• 一键复位：点击此按钮 / Backspace / Home / 双击中键"
-	cam_reset_btn.add_theme_font_size_override("font_size", 14)
+	cam_reset_btn.tooltip_text = "自由运镜：\n· 平移视角：W A S D / 方向键 / 鼠标左键拖动\n· 旋转与高低：鼠标右键(或中键)拖动 / [ ] 或 U O 旋转 / Shift+方向键\n· 远近缩放：鼠标滑轮 / 双指缩放 / + - 键\n· 一键复位：点击此按钮 / Backspace / Home / 双击中键"
+	cam_reset_btn.add_theme_font_size_override("font_size", 16)
 	cam_reset_btn.add_theme_color_override("font_color", Color("#e5f4ec"))
 	var cam_box := StyleBoxFlat.new()
 	cam_box.bg_color = Color("#243832")
@@ -2092,7 +2106,7 @@ func _decorate_standard_battle_view(view: Control) -> void:
 	toggle.text = "2D/3D"
 	toggle.focus_mode = Control.FOCUS_ALL
 	toggle.tooltip_text = "实时切换人物表现：HD-2D 立体浮雕立绘 / 3D 模型对比"
-	toggle.add_theme_font_size_override("font_size", 14)
+	toggle.add_theme_font_size_override("font_size", 16)
 	toggle.add_theme_color_override("font_color", Color("#f2e7ce"))
 	var box := StyleBoxFlat.new()
 	box.bg_color = Color("#27473c")
@@ -2157,7 +2171,7 @@ func _attach_battle_music_and_manual_tactics(view: Control, header: Node, leave_
 		build_b.text = "[K]配装"
 		build_b.focus_mode = Control.FOCUS_ALL
 		build_b.tooltip_text = "战前打开「剑心·行囊」调配周天经脉、名剑信物与四式剑匣（开战前实时生效）"
-		build_b.add_theme_font_size_override("font_size", 13)
+		build_b.add_theme_font_size_override("font_size", 15)
 		build_b.add_theme_color_override("font_color", Color("#184738"))
 		build_b.add_theme_color_override("font_hover_color", Color("#103227"))
 		build_b.add_theme_color_override("font_pressed_color", Color("#103227"))
@@ -2194,7 +2208,7 @@ func _attach_battle_music_and_manual_tactics(view: Control, header: Node, leave_
 		m_btn.text = _music_director.music_button_label()
 		m_btn.focus_mode = Control.FOCUS_ALL
 		m_btn.tooltip_text = "切换战场山门清音竹鼓动态曲声"
-		m_btn.add_theme_font_size_override("font_size", 14)
+		m_btn.add_theme_font_size_override("font_size", 16)
 		m_btn.add_theme_color_override("font_color", Color("#f7ecd0"))
 		var mbox := StyleBoxFlat.new()
 		mbox.bg_color = Color("#36281c")
@@ -2357,7 +2371,7 @@ func _build_battle_settings_drawer(view: Control, header: Node, leave_btn: Butto
 	drawer.add_child(vb)
 	var ttl := Label.new()
 	ttl.text = "战场设置"
-	ttl.add_theme_font_size_override("font_size", 15)
+	ttl.add_theme_font_size_override("font_size", 17)
 	ttl.add_theme_color_override("font_color", Color("#5c4318"))
 	vb.add_child(ttl)
 	var make_light_pill := func(bg: Color, brd: Color, rad := 12, bw := 1, px := 11, py := 4) -> StyleBoxFlat:
@@ -2401,12 +2415,36 @@ func _build_battle_settings_drawer(view: Control, header: Node, leave_btn: Butto
 				move_bar.visible = on
 		)
 		vb.add_child(mv_btn)
+	var gfx_btn := Button.new()
+	gfx_btn.name = "BattleGfxTierButton"
+	gfx_btn.focus_mode = Control.FOCUS_NONE
+	gfx_btn.add_theme_font_size_override("font_size", 15)
+	var cur_gfx := WuxiaSettingsStore.graphics_profile()
+	gfx_btn.text = "画质：%s（%d采样）" % [str(cur_gfx.get("label", "全效高配")), int(cur_gfx.get("shadow_taps", 12))]
+	apply_light_pill.call(gfx_btn, Color(0.96, 0.94, 0.90, 0.80), Color(0.58, 0.66, 0.62, 0.58), Color("#1f2e28"), Color(0.87, 0.94, 0.90, 0.90), Color(0.40, 0.60, 0.52, 0.72), Color("#122a22"), 8, 1, 10, 5)
+	gfx_btn.pressed.connect(func() -> void:
+		var new_st := WuxiaSettingsStore.cycle_graphics_quality()
+		_on_settings_changed(new_st)
+	)
+	vb.add_child(gfx_btn)
+	var fps_btn := Button.new()
+	fps_btn.name = "BattleFpsToggleButton"
+	fps_btn.focus_mode = Control.FOCUS_NONE
+	fps_btn.add_theme_font_size_override("font_size", 15)
+	fps_btn.text = "帧率浮标：%s [F3]" % ("开" if bool(WuxiaSettingsStore.get_val("show_fps", false)) else "关")
+	apply_light_pill.call(fps_btn, Color(0.96, 0.94, 0.90, 0.80), Color(0.58, 0.66, 0.62, 0.58), Color("#1f2e28"), Color(0.87, 0.94, 0.90, 0.90), Color(0.40, 0.60, 0.52, 0.72), Color("#122a22"), 8, 1, 10, 5)
+	fps_btn.pressed.connect(func() -> void:
+		var cur_f := bool(WuxiaSettingsStore.get_val("show_fps", false))
+		var new_st := WuxiaSettingsStore.set_val("show_fps", not cur_f)
+		_on_settings_changed(new_st)
+	)
+	vb.add_child(fps_btn)
 	view.add_child(drawer)
 	var gear := Button.new()
 	gear.name = "BattleSettingsButton"
 	gear.text = "◆ 设置"
 	gear.focus_mode = Control.FOCUS_NONE
-	gear.add_theme_font_size_override("font_size", 13)
+	gear.add_theme_font_size_override("font_size", 15)
 	apply_light_pill.call(gear, Color(0.97, 0.95, 0.91, 0.76), Color(0.58, 0.66, 0.62, 0.62), Color("#1d4236"), Color(0.88, 0.95, 0.91, 0.88), Color(0.40, 0.60, 0.52, 0.74), Color("#122a22"), 12, 1, 11, 4)
 	apply_light_pill.call(leave_btn, Color(0.97, 0.91, 0.89, 0.78), Color(0.78, 0.56, 0.50, 0.66), Color("#7d2e22"), Color(0.98, 0.86, 0.83, 0.88), Color(0.77, 0.41, 0.34, 0.76), Color("#631f16"), 12, 1, 11, 4)
 	gear.pressed.connect(func() -> void:
@@ -2418,7 +2456,7 @@ func _build_battle_settings_drawer(view: Control, header: Node, leave_btn: Butto
 		var auto_mode_btn := Button.new()
 		auto_mode_btn.name = "BattleAutoModeButton"
 		auto_mode_btn.focus_mode = Control.FOCUS_NONE
-		auto_mode_btn.add_theme_font_size_override("font_size", 13)
+		auto_mode_btn.add_theme_font_size_override("font_size", 15)
 		var sync_auto_btn := func(is_auto_pilot: bool) -> void:
 			if not is_instance_valid(auto_mode_btn):
 				return
@@ -2451,7 +2489,7 @@ func _build_battle_settings_drawer(view: Control, header: Node, leave_btn: Butto
 	leave_btn.text = "← 返廊" if (_view_mode == "game" and _session != null) else "← 返回"
 	leave_btn.focus_mode = Control.FOCUS_NONE
 	leave_btn.tooltip_text = "退出战场（快捷键 Esc）"
-	leave_btn.add_theme_font_size_override("font_size", 13)
+	leave_btn.add_theme_font_size_override("font_size", 15)
 
 
 func _close_formation() -> void:
@@ -2463,6 +2501,7 @@ func _close_formation() -> void:
 			_screen.hide()
 		_active_city_host.show()
 		_fade_in_control(_active_city_host, 0.22)
+		_raise_active_overlays()
 	elif is_instance_valid(_tower_overlay):
 		_tower_overlay.show()
 		_fade_in_control(_tower_overlay, 0.22)
@@ -2526,7 +2565,7 @@ func _open_courtyard_human_view(board: WoodenSession.WoodenFormation, formal: bo
 func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.WoodenFormation, start_showcase := false) -> void:
 	if view._deployment_goal != null:
 		view._deployment_goal.text = "WASD/右键运镜" if start_showcase else "%d 拍破阵 · 右键运镜" % board.beat_limit
-		view._deployment_goal.add_theme_font_size_override("font_size", 13)
+		view._deployment_goal.add_theme_font_size_override("font_size", 15)
 		view._deployment_goal.clip_text = true
 		view._deployment_goal.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var stage := view._field as CourtyardHumanStage
@@ -2540,7 +2579,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 		auto_btn.text = "▶ 自动连演"
 		auto_btn.focus_mode = Control.FOCUS_ALL
 		auto_btn.tooltip_text = "自动轮播全部 HD-2D 招式与六角战格（也可随时点下方任意招式立即单发！）"
-		auto_btn.add_theme_font_size_override("font_size", 14)
+		auto_btn.add_theme_font_size_override("font_size", 16)
 		auto_btn.add_theme_color_override("font_color", Color("#fff6d6"))
 		var demo_box := StyleBoxFlat.new()
 		demo_box.bg_color = Color("#4a381d")
@@ -2578,7 +2617,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 		cycle_btn.text = "[M]自动变招:开" if init_cycle else "[M]锁定单招"
 		cycle_btn.focus_mode = Control.FOCUS_ALL
 		cycle_btn.tooltip_text = "开启后，实战中每拍根据距离与战况自动轮换不同剑法与大招（快捷键 M；随时点招式仍可插队指定下一招！）"
-		cycle_btn.add_theme_font_size_override("font_size", 14)
+		cycle_btn.add_theme_font_size_override("font_size", 16)
 		cycle_btn.add_theme_color_override("font_color", Color("#eafff5"))
 		var cyc_box := StyleBoxFlat.new()
 		cyc_box.bg_color = Color("#1f4d3d") if init_cycle else Color("#353834")
@@ -2610,7 +2649,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 		weather_btn.text = "[N]辰时·晨光"
 		weather_btn.focus_mode = Control.FOCUS_ALL
 		weather_btn.tooltip_text = "实时切换松院时辰与天气光影：辰时晨光 / 申时残阳长影 / 酉时夜雨灯火湿石（快捷键 N）"
-		weather_btn.add_theme_font_size_override("font_size", 14)
+		weather_btn.add_theme_font_size_override("font_size", 16)
 		weather_btn.add_theme_color_override("font_color", Color("#eef6ff"))
 		var w_box := StyleBoxFlat.new()
 		w_box.bg_color = Color("#243d4d")
@@ -2653,8 +2692,8 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 		cam_reset_btn.name = "ResetCourtyardCameraButton"
 		cam_reset_btn.text = "视角复位"
 		cam_reset_btn.focus_mode = Control.FOCUS_ALL
-		cam_reset_btn.tooltip_text = "自由运镜：\n• 平移视角：W A S D / 方向键 / 鼠标左键拖动\n• 旋转与高低：鼠标右键(或中键)拖动 / [ ] 或 U O 旋转 / Shift+方向键\n• 远近缩放：鼠标滑轮 / 双指缩放 / + - 键\n• 一键复位：点击此按钮 / Backspace / Home / 双击中键"
-		cam_reset_btn.add_theme_font_size_override("font_size", 14)
+		cam_reset_btn.tooltip_text = "自由运镜：\n· 平移视角：W A S D / 方向键 / 鼠标左键拖动\n· 旋转与高低：鼠标右键(或中键)拖动 / [ ] 或 U O 旋转 / Shift+方向键\n· 远近缩放：鼠标滑轮 / 双指缩放 / + - 键\n· 一键复位：点击此按钮 / Backspace / Home / 双击中键"
+		cam_reset_btn.add_theme_font_size_override("font_size", 16)
 		cam_reset_btn.add_theme_color_override("font_color", Color("#e5f4ec"))
 		var cam_box := StyleBoxFlat.new()
 		cam_box.bg_color = Color("#243832")
@@ -2687,7 +2726,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 		toggle.text = "2D/3D"
 		toggle.focus_mode = Control.FOCUS_ALL
 		toggle.tooltip_text = "实时切换松院人物表现：HD-2D 纸片立绘 / 3D 模型对比"
-		toggle.add_theme_font_size_override("font_size", 14)
+		toggle.add_theme_font_size_override("font_size", 16)
 		toggle.add_theme_color_override("font_color", Color("#f2e7ce"))
 		var box := StyleBoxFlat.new()
 		box.bg_color = Color("#27473c")
@@ -2769,7 +2808,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 
 	var jiang_row := HBoxContainer.new()
 	jiang_row.add_theme_constant_override("separation", 5)
-	var jiang_title := _make_label("◆砚秋剑招", 13, Color("#b7ead4"), false)
+	var jiang_title := _make_label("◆砚秋剑招", 15, Color("#b7ead4"), false)
 	jiang_title.custom_minimum_size.x = 72
 	jiang_row.add_child(jiang_title)
 	var jiang_pills := HFlowContainer.new()
@@ -2781,7 +2820,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 
 	var tinglan_row := HBoxContainer.new()
 	tinglan_row.add_theme_constant_override("separation", 5)
-	var tinglan_title := _make_label("◇%s武学" % str((board.units[1] as Dictionary).get("short_name", "听岚")) if board.units.size() > 1 else "◇同门武学", 13, Color("#8eeeff"), false)
+	var tinglan_title := _make_label("◇%s武学" % str((board.units[1] as Dictionary).get("short_name", "听岚")) if board.units.size() > 1 else "◇同门武学", 15, Color("#8eeeff"), false)
 	tinglan_title.name = "CompanionMovesTitle"
 	tinglan_title.custom_minimum_size.x = 72
 	tinglan_row.add_child(tinglan_title)
@@ -2794,7 +2833,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 
 	var rival_row := HBoxContainer.new()
 	rival_row.add_theme_constant_override("separation", 5)
-	var rival_title := _make_label("◆棍刀武学", 13, Color("#ffbe78"), false)
+	var rival_title := _make_label("◆棍刀武学", 15, Color("#ffbe78"), false)
 	rival_title.custom_minimum_size.x = 72
 	rival_row.add_child(rival_title)
 	var rival_pills := HFlowContainer.new()
@@ -2805,7 +2844,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 	vbox.add_child(rival_row)
 	rival_row.visible = start_showcase
 
-	var desc_lbl := _make_label("", 12, Color("#e4decb"), true, "CourtyardMoveDesc")
+	var desc_lbl := _make_label("", 14, Color("#e4decb"), true, "CourtyardMoveDesc")
 	vbox.add_child(desc_lbl)
 
 	var rival_specs: Array[Dictionary] = [
@@ -2876,7 +2915,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 		btn.text = ("[%s]%s" % [hk, str(skill.label)]) if not hk.is_empty() else str(skill.label)
 		btn.tooltip_text = str(skill.get("description", ""))
 		btn.focus_mode = Control.FOCUS_ALL
-		btn.add_theme_font_size_override("font_size", 12)
+		btn.add_theme_font_size_override("font_size", 14)
 		btn.add_theme_stylebox_override("hover", pill_hover)
 		var trigger_j := func() -> void:
 			active_showcase_id[0] = fid
@@ -2913,7 +2952,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 			cbtn.text = ("[%s]%s" % [chk, str(cskill.label)]) if not chk.is_empty() else str(cskill.label)
 			cbtn.tooltip_text = str(cskill.get("description", ""))
 			cbtn.focus_mode = Control.FOCUS_ALL
-			cbtn.add_theme_font_size_override("font_size", 12)
+			cbtn.add_theme_font_size_override("font_size", 14)
 			cbtn.add_theme_stylebox_override("hover", pill_hover)
 			var trigger_c := func() -> void:
 				active_showcase_id[0] = cid
@@ -2942,7 +2981,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 		rbtn.text = "[%s]%s" % [rhk, str(rspec.label)]
 		rbtn.tooltip_text = str(rspec.desc)
 		rbtn.focus_mode = Control.FOCUS_ALL
-		rbtn.add_theme_font_size_override("font_size", 12)
+		rbtn.add_theme_font_size_override("font_size", 14)
 		rbtn.add_theme_stylebox_override("hover", pill_hover)
 		var trigger_r := func() -> void:
 			active_showcase_id[0] = rid
@@ -3033,7 +3072,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 			wbtn.name = "JiangMove_wentian_sever_illusion"
 			wbtn.text = "★问天归真剑"
 			wbtn.tooltip_text = "【问天传承绝学】万载剑意贯霄轰落，直接震碎护体剑罡并破招！"
-			wbtn.add_theme_font_size_override("font_size", 12)
+			wbtn.add_theme_font_size_override("font_size", 14)
 			wbtn.add_theme_stylebox_override("normal", pill_ult)
 			wbtn.add_theme_stylebox_override("hover", pill_hover)
 			wbtn.add_theme_color_override("font_color", Color("#ffe596"))
@@ -4013,11 +4052,107 @@ func _close_settings_overlay() -> void:
 	_raise_active_overlays()
 
 
+func _ensure_fps_hud_badge() -> void:
+	if is_instance_valid(_fps_hud_badge):
+		return
+	var badge := PanelContainer.new()
+	badge.name = "LiveFpsHudBadge"
+	badge.visible = false
+	badge.z_index = 96
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.anchor_left = 0.0
+	badge.anchor_right = 0.0
+	badge.anchor_top = 1.0
+	badge.anchor_bottom = 1.0
+	badge.grow_horizontal = Control.GROW_DIRECTION_END
+	badge.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	badge.offset_left = 12
+	badge.offset_right = 0
+	badge.offset_top = 0
+	badge.offset_bottom = -8
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.10, 0.13, 0.12, 0.78)
+	style.border_color = Color(0.77, 0.59, 0.27, 0.62)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(8)
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	style.content_margin_top = 4
+	style.content_margin_bottom = 4
+	badge.add_theme_stylebox_override("panel", style)
+	var lbl := Label.new()
+	lbl.name = "LiveFpsHudLabel"
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lbl.add_theme_font_size_override("font_size", 14)
+	lbl.add_theme_color_override("font_color", Color("#e8f0ea"))
+	lbl.text = "60 FPS · 16.7ms · 全效高配(12采样)"
+	badge.add_child(lbl)
+	add_child(badge)
+	_fps_hud_badge = badge
+	_fps_hud_label = lbl
+	var tmr := Timer.new()
+	tmr.name = "FpsHudRefreshTimer"
+	tmr.wait_time = 0.25
+	tmr.autostart = true
+	tmr.timeout.connect(_refresh_fps_hud_badge)
+	add_child(tmr)
+
+
+func _sync_fps_hud_badge_layout() -> void:
+	if not is_instance_valid(_fps_hud_badge):
+		return
+	var hz_map_open := is_instance_valid(_active_city_host) and _active_city_host.visible and _active_city_id == "hangzhou" and not is_instance_valid(_formation)
+	var left_x := 12
+	if hz_map_open:
+		var out_btn := _active_city_host.find_child("HangzhouMapOutskirts", true, false) as Control
+		if out_btn != null and out_btn.is_visible_in_tree() and out_btn.size.x > 0.0:
+			left_x = maxi(348, int(ceil(out_btn.get_global_rect().end.x)) + 14)
+		else:
+			left_x = 372
+	_fps_hud_badge.offset_left = left_x
+
+
+func _refresh_fps_hud_badge() -> void:
+	_sync_fps_hud_badge_layout()
+	if not is_instance_valid(_fps_hud_badge) or not _fps_hud_badge.visible or not is_instance_valid(_fps_hud_label):
+		return
+	var fps_i := maxi(1, roundi(Engine.get_frames_per_second()))
+	var ms_f := 1000.0 / float(fps_i)
+	var gfx := WuxiaSettingsStore.graphics_profile()
+	_fps_hud_label.text = "%d FPS · %.1fms · %s(%d采样)" % [fps_i, ms_f, str(gfx.get("label", "全效高配")), int(gfx.get("shadow_taps", 12))]
+
+
+func _sync_graphics_settings(st: Dictionary) -> void:
+	var gfx := WuxiaSettingsStore.graphics_profile(str(st.get("graphics_quality", "high")))
+	var taps := clampi(int(gfx.get("shadow_taps", 12)), 4, 12)
+	Hd2dStandeeFighter.global_shadow_taps = taps
+	RoamSilhouetteShadow.global_shadow_taps = taps
+	ChengduActor.global_shadow_taps = taps
+	if is_instance_valid(_fps_hud_badge):
+		_fps_hud_badge.visible = bool(st.get("show_fps", false))
+		_refresh_fps_hud_badge()
+		_raise_active_overlays()
+	_apply_compact_landscape_scale()
+	if is_instance_valid(_formation):
+		var field_ctl := _formation.get("_field") as Control
+		if field_ctl != null and field_ctl.has_method("_fit"):
+			field_ctl.call("_fit")
+		var gfx_btn := _formation.find_child("BattleGfxTierButton", true, false) as Button
+		if gfx_btn != null:
+			gfx_btn.text = "画质：%s（%d采样）" % [str(gfx.get("label", "全效高配")), taps]
+		var fps_btn := _formation.find_child("BattleFpsToggleButton", true, false) as Button
+		if fps_btn != null:
+			fps_btn.text = "帧率浮标：%s [F3]" % ("开" if bool(st.get("show_fps", false)) else "关")
+
+
 func _on_settings_changed(st: Dictionary) -> void:
 	if _music_director != null and _music_director.has_method("apply_volume_linear"):
 		_music_director.apply_volume_linear(float(st.get("music_volume", 0.85)))
 	if _ambient_soundscape != null and _ambient_soundscape.has_method("apply_volume_linear"):
 		_ambient_soundscape.apply_volume_linear(float(st.get("ambient_volume", 0.75)))
+	WuxiaVoiceStreamer.refresh_volume_on(self)
+	if is_instance_valid(_story_theatre_overlay):
+		WuxiaVoiceStreamer.refresh_volume_on(_story_theatre_overlay)
 	if is_instance_valid(_stroll_overlay) and _stroll_overlay.has_method("_refresh_current_ui"):
 		_stroll_overlay.call("_refresh_current_ui")
 	if is_instance_valid(_xiake_stage):
@@ -4034,6 +4169,7 @@ func _on_settings_changed(st: Dictionary) -> void:
 		var m_ctrl := _formation.find_child("Hd2dManualTacticsController", true, false)
 		if m_ctrl != null and m_ctrl.has_method("set_battle_speed"):
 			m_ctrl.call("set_battle_speed", float(st.get("default_speed", 0.5)))
+	_sync_graphics_settings(st)
 
 
 func _open_achievements_overlay() -> void:
@@ -4816,13 +4952,17 @@ func _apply_compact_landscape_scale() -> void:
 	var compact := wants_compact_landscape(css)
 	# Size the 720-tall frame to the screen's own aspect (KEEP never letterboxes then);
 	# runtime EXPAND switches were observed to keep the old 16:9 attach rect on Web.
-	var want_size := DESKTOP_DESIGN_SIZE
+	var fs_prof := WuxiaSettingsStore.font_scale_profile()
+	var desk_h := clampi(int(fs_prof.get("desktop_design_h", 900)), 760, 1080)
+	var desk_w := int(round(float(desk_h) * 1.6))
+	var desk_size := Vector2i(desk_w, desk_h)
+	var want_size := desk_size
 	if compact:
 		var aspect_w := int(round(float(COMPACT_LANDSCAPE_SIZE.y) * css.x / maxf(css.y, 1.0)))
 		want_size = Vector2i(maxi(COMPACT_LANDSCAPE_SIZE.x, aspect_w), COMPACT_LANDSCAPE_SIZE.y)
 	elif css.y >= 560.0 and css.x > css.y * 1.62:
-		var wide_w := clampi(int(round(float(DESKTOP_DESIGN_SIZE.y) * css.x / maxf(css.y, 1.0))), DESKTOP_DESIGN_SIZE.x, 1760)
-		want_size = Vector2i(wide_w, DESKTOP_DESIGN_SIZE.y)
+		var wide_w := clampi(int(round(float(desk_h) * css.x / maxf(css.y, 1.0))), desk_w, int(round(float(desk_h) * 1.96)))
+		want_size = Vector2i(wide_w, desk_h)
 	var want_aspect := Window.CONTENT_SCALE_ASPECT_KEEP
 	if win.content_scale_size != want_size:
 		win.content_scale_size = want_size
@@ -5044,7 +5184,7 @@ func _build_stats_panel() -> PanelContainer:
 	for pair2: Array in [["修为", "cultivation", Color("#C98254")], ["理解", "understanding", Color("#8B79A2")], ["剑术", "sword", Color("#B5653F")]]:
 		var v := int(st.get(str(pair2[1]), 0))
 		rows.add_child(_stat_bar_row(str(pair2[0]), v, 100, pair2[2], "%d · %s" % [v, Chapter1BuildSystem.realm_label(v)], "StatProgress_" + str(pair2[1]), true))
-	var silver_lbl := _make_label("钱文　%d 文" % int(st.get("silver", 0)), 14, Color("#8a6a24"), false, "SilverLabel")
+	var silver_lbl := _make_label("钱文  %d 文" % int(st.get("silver", 0)), 16, Color("#8a6a24"), false, "SilverLabel")
 	rows.add_child(silver_lbl)
 	var aff_row := HBoxContainer.new()
 	aff_row.name = "AffinityRow"
@@ -5052,7 +5192,7 @@ func _build_stats_panel() -> PanelContainer:
 	for ap: Array in [["听岚", "affinity_tinglan"], ["小棠", "affinity_xiaotang"], ["云舟", "affinity_yunzhou"]]:
 		var av := int(st.get(str(ap[1]), 0))
 		var hearts := "★" if av >= 60 else "·"
-		var al := _make_label("%s%s%d" % [str(ap[0]), hearts, av], 12, Color("#a0423a") if av >= 60 else MUTED_INK, false, "Affinity_" + str(ap[1]))
+		var al := _make_label("%s%s%d" % [str(ap[0]), hearts, av], 14, Color("#a0423a") if av >= 60 else MUTED_INK, false, "Affinity_" + str(ap[1]))
 		al.tooltip_text = "同门情义 · 达 60 可解锁双人合击" 
 		aff_row.add_child(al)
 	rows.add_child(aff_row)
@@ -5064,8 +5204,8 @@ func _stat_bar_row(title: String, value: int, maximum: int, color: Color, value_
 	box.add_theme_constant_override("separation", 1)
 	var tr := HBoxContainer.new()
 	box.add_child(tr)
-	tr.add_child(_make_label(title, 14, INK, false))
-	var vl := _make_label(value_text, 12, MUTED_INK, false)
+	tr.add_child(_make_label(title, 16, INK, false))
+	var vl := _make_label(value_text, 14, MUTED_INK, false)
 	vl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	vl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tr.add_child(vl)
@@ -5175,9 +5315,9 @@ func _build_shanxia_town_view() -> Control:
 	pv.add_child(prow)
 	var ptag := PanelContainer.new()
 	ptag.add_theme_stylebox_override("panel", _panel_style(Color("#255849"), Color("#c8933d"), 4, 1, 5))
-	ptag.add_child(_make_label("山下行旅 · 漫游", 11, Color(0.97, 0.94, 0.88, 1.0), false))
+	ptag.add_child(_make_label("山下行旅 · 漫游", 13, Color(0.97, 0.94, 0.88, 1.0), false))
 	prow.add_child(ptag)
-	prow.add_child(_make_label("山下镇 · 渡口旧案", 18, INK, false))
+	prow.add_child(_make_label("山下镇 · 渡口旧案", 20, INK, false))
 
 	var case_txt := "街口商铺与乡邻走动 · 可寻何守船打听渡口旧单"
 	if bool(flags.get("ferry_case_resolved", false)):
@@ -5190,8 +5330,8 @@ func _build_shanxia_town_view() -> Control:
 		if not bool(flags.get("ferry_clue_book", false)): clues.append("核笔迹")
 		if not bool(flags.get("ferry_clue_herbs", false)): clues.append("验药材")
 		case_txt = "渡口线索 %d/3 · 待查：%s" % [ch1.ferry_clues_count(), " / ".join(clues) if not clues.is_empty() else "回找何守船对证"]
-	pv.add_child(_make_label(case_txt, 13, Color("#8a3529"), false))
-	pv.add_child(_make_label("点石路漫步 · 走近商铺、乡邻或返山石阶互动", 11, MUTED_INK, false))
+	pv.add_child(_make_label(case_txt, 15, Color("#8a3529"), false))
+	pv.add_child(_make_label("点石路漫步 · 走近商铺、乡邻或返山石阶互动", 13, MUTED_INK, false))
 
 	# Top-right Utility Pills & Slide-over Journal Drawer
 	var ubar := HBoxContainer.new()
@@ -5530,7 +5670,7 @@ func _post_render_cultivation(state: Dictionary) -> void:
 	var prof := Chapter1BuildSystem.compute_combat_profile(state, false)
 	var qbox := _screen.find_child("BuildQuickSummaryBox", true, false) as VBoxContainer
 	if qbox != null and qbox.get_node_or_null("GongtiQuickLabel") == null:
-		var gl := _make_label("功体：%s" % str(prof.get("gongti_name", "")), 12, Color("#8a392c"), true, "GongtiQuickLabel")
+		var gl := _make_label("功体：%s" % str(prof.get("gongti_name", "")), 14, Color("#8a392c"), true, "GongtiQuickLabel")
 		qbox.add_child(gl)
 		qbox.move_child(gl, 1)
 	if str(state.get("phase", "")) == "ready" and not _is_quest_active():
@@ -5574,7 +5714,7 @@ func _inject_idle_encounter_box(state: Dictionary) -> void:
 	content.add_child(box)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	row.add_child(_make_label("今日闲逛可遇", 13, TEAL, false))
+	row.add_child(_make_label("今日闲逛可遇", 15, TEAL, false))
 	box.add_child(row)
 	for e: Dictionary in _encounter_preview(state):
 		var chip := HBoxContainer.new()
@@ -5587,7 +5727,7 @@ func _inject_idle_encounter_box(state: Dictionary) -> void:
 			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 			chip.add_child(tr)
-		var cl := _make_label("%s（%s）" % [str(e.get("who", "")), str(e.get("where", ""))], 12, INK, false)
+		var cl := _make_label("%s（%s）" % [str(e.get("who", "")), str(e.get("where", ""))], 14, INK, false)
 		chip.add_child(cl)
 		row.add_child(chip)
 	var flags: Dictionary = state.get("flags", {})
@@ -5595,7 +5735,7 @@ func _inject_idle_encounter_box(state: Dictionary) -> void:
 	arts.name = "ArtsMinigameRow"
 	arts.add_theme_constant_override("separation", 6)
 	box.add_child(arts)
-	arts.add_child(_make_label("技艺 ·", 13, TEAL, false))
+	arts.add_child(_make_label("技艺 ·", 15, TEAL, false))
 	for a: Array in [["herb", "辨药"], ["tea", "点茶"], ["sword", "拆招"], ["forge", "炼剑"], ["calligraphy", "书画"], ["fishing", "捕鲤"]]:
 		var done := bool(flags.get("art_%s_done" % str(a[0]), false))
 		var won := bool(flags.get("art_%s_won" % str(a[0]), false))
@@ -5604,7 +5744,7 @@ func _inject_idle_encounter_box(state: Dictionary) -> void:
 		var locked_art := master or (done and not won)
 		var ab := _make_button(txt, "ArtMinigame_" + str(a[0]), _open_minigame.bind(str(a[0]), false), locked_art or _input_busy or _is_performing())
 		ab.custom_minimum_size = Vector2(92, 28)
-		ab.add_theme_font_size_override("font_size", 12)
+		ab.add_theme_font_size_override("font_size", 14)
 		arts.add_child(ab)
 
 
@@ -5640,7 +5780,7 @@ func _regroup_action_list(state: Dictionary) -> void:
 				_apply_action_filter()
 			)
 			tb.custom_minimum_size = Vector2(52, 30)
-			tb.add_theme_font_size_override("font_size", 13)
+			tb.add_theme_font_size_override("font_size", 15)
 			tabs.add_child(tb)
 		body.add_child(tabs)
 		body.move_child(tabs, scroll.get_index())
@@ -5671,7 +5811,7 @@ func _regroup_action_list(state: Dictionary) -> void:
 			_apply_action_filter()
 		)
 		tg.custom_minimum_size.y = 30
-		tg.add_theme_font_size_override("font_size", 13)
+		tg.add_theme_font_size_override("font_size", 15)
 		list.add_child(tg)
 	_apply_action_filter()
 
@@ -6373,7 +6513,7 @@ func _inject_left_build_summary_card(state: Dictionary) -> void:
 		str(prof.get("charm_name", "听雨竹牌")),
 		(" 【%s】" % set_t) if set_t != "未成套" else "",
 	]
-	line1.add_theme_font_size_override("font_size", 13)
+	line1.add_theme_font_size_override("font_size", 15)
 	line1.add_theme_color_override("font_color", Color("#2f5c4f"))
 	line1.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(line1)
@@ -6383,7 +6523,7 @@ func _inject_left_build_summary_card(state: Dictionary) -> void:
 		lit_arr.size(), int(prof.get("bonus_hp", 0)), int(prof.get("bonus_power", 0)),
 		int(prof.get("damage_reduction", 0)), int(prof.get("move_range", 2)), int(prof.get("total_elixirs", 1))
 	]
-	line2.add_theme_font_size_override("font_size", 12)
+	line2.add_theme_font_size_override("font_size", 14)
 	line2.add_theme_color_override("font_color", Color("#655b4e"))
 	line2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(line2)
@@ -6395,7 +6535,7 @@ func _inject_left_build_summary_card(state: Dictionary) -> void:
 		_input_busy or _is_performing()
 	)
 	open_btn.custom_minimum_size.y = 32
-	open_btn.add_theme_font_size_override("font_size", 13)
+	open_btn.add_theme_font_size_override("font_size", 15)
 	box.add_child(open_btn)
 
 
@@ -6470,9 +6610,17 @@ func _on_build_changed_live(msg: String, is_free: bool) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		var ke := event as InputEventKey
+		if ke.keycode == KEY_F3 and not ke.ctrl_pressed and not ke.alt_pressed:
+			var cur_fps := bool(WuxiaSettingsStore.get_val("show_fps", false))
+			var new_st := WuxiaSettingsStore.set_val("show_fps", not cur_fps)
+			_on_settings_changed(new_st)
+			if is_instance_valid(_settings_overlay) and _settings_overlay.visible:
+				_settings_overlay.open_settings(_theme_resource)
+			get_viewport().set_input_as_handled()
+			return
 		if _is_story_modal_blocking():
 			return
-		var ke := event as InputEventKey
 		if ke.keycode == KEY_H and not ke.ctrl_pressed and not ke.alt_pressed and _view_mode == "library":
 			if is_instance_valid(_home_guide_overlay):
 				_close_home_guide()
@@ -7047,6 +7195,7 @@ func _mount_loaded_city_host(city_id: String, from_campaign: bool) -> void:
 	_sync_hangzhou_quest_ui()
 	_sync_chengdu_quest_ui()
 	_sync_music_suite()
+	_raise_active_overlays()
 	_play_ink_transition("锦官行旅 · 成都城" if city_id == "chengdu" else "临安行旅 · 杭州城")
 	if city_id == "hangzhou" and _open_westlake_overlay_after_city_load:
 		_open_westlake_overlay_after_city_load = false
@@ -7144,15 +7293,15 @@ func _mount_city_companion_banner(host: Control, city_id: String, from_campaign:
 	hbox.add_child(vb)
 
 	var hl := Label.new()
-	hl.text = "%s　｜　%s" % [str(cnote.get("headline", "")), str(cnote.get("bonus_desc", ""))]
-	hl.add_theme_font_size_override("font_size", 12)
+	hl.text = "%s  ｜  %s" % [str(cnote.get("headline", "")), str(cnote.get("bonus_desc", ""))]
+	hl.add_theme_font_size_override("font_size", 14)
 	hl.add_theme_color_override("font_color", Color("#2d6355"))
 	vb.add_child(hl)
 
 	var bl := Label.new()
 	bl.text = str(cnote.get("banter", ""))
 	bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	bl.add_theme_font_size_override("font_size", 13)
+	bl.add_theme_font_size_override("font_size", 15)
 	bl.add_theme_color_override("font_color", Color("#2c241c"))
 	vb.add_child(bl)
 
@@ -7190,6 +7339,7 @@ func _close_city_host(city_id: String = "", summary: Dictionary = {}) -> void:
 	_city_from_campaign = false
 	if is_instance_valid(_screen):
 		_screen.show()
+	_raise_active_overlays()
 	var msg_parts: Array[String] = []
 	if was_campaign and _session is Chapter1Session and not city_id.is_empty():
 		var msg := (_session as Chapter1Session).record_city_return(city_id, summary)
@@ -7931,7 +8081,7 @@ func _open_ten_stages_gallery() -> void:
 		var ttl := _make_label("十景演武台 · 十座匠心 3D 战境", 22, Color("#f7dc88"), false)
 		ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hdr.add_child(ttl)
-		hdr.add_child(_make_label("全系 3D 琉璃屋檐 / 青石法线 / 水云着色器实景演武", 13, Color("#9ec8b6"), false))
+		hdr.add_child(_make_label("全系 3D 琉璃屋檐 / 青石法线 / 水云着色器实景演武", 15, Color("#9ec8b6"), false))
 		var close_b := Button.new()
 		close_b.name = "CloseTenStagesGalleryBtn"
 		close_b.text = "返回封面"
@@ -7939,13 +8089,21 @@ func _open_ten_stages_gallery() -> void:
 		close_b.pressed.connect(func() -> void: ov.hide())
 		hdr.add_child(close_b)
 
+		var g_scroll := ScrollContainer.new()
+		g_scroll.name = "TenStagesScroll"
+		g_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		g_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		g_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		root.add_child(g_scroll)
+
 		var grid := GridContainer.new()
 		grid.name = "TenStagesGrid"
 		grid.columns = 2
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		grid.add_theme_constant_override("h_separation", 12)
 		grid.add_theme_constant_override("v_separation", 10)
-		root.add_child(grid)
+		g_scroll.add_child(grid)
 
 		for idx in WuxiaScenicBattleStage.STAGE_CATALOG.size():
 			var item: Dictionary = WuxiaScenicBattleStage.STAGE_CATALOG[idx]
@@ -7977,12 +8135,12 @@ func _open_ten_stages_gallery() -> void:
 			var top_row := HBoxContainer.new()
 			top_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			vb.add_child(top_row)
-			var n_lbl := _make_label("%02d. %s" % [idx + 1, sname], 16, acc.lightened(0.18), false)
+			var n_lbl := _make_label("%02d. %s" % [idx + 1, sname], 18, acc.lightened(0.18), false)
 			n_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			top_row.add_child(n_lbl)
-			top_row.add_child(_make_label("[%s · %s]" % [reg, wtag], 12, Color("#dfd6ba"), false))
+			top_row.add_child(_make_label("[%s · %s]" % [reg, wtag], 14, Color("#dfd6ba"), false))
 
-			var s_lbl := _make_label(sub + "    ▶ 入阵试剑", 13, Color("#c9d5cd"), false)
+			var s_lbl := _make_label(sub + "    ▶ 入阵试剑", 15, Color("#c9d5cd"), false)
 			s_lbl.clip_text = true
 			vb.add_child(s_lbl)
 
@@ -8065,7 +8223,7 @@ func _mount_scenic_terrain_and_tour_ui(view: WoodenView, scenic: WuxiaScenicBatt
 	dep_panel.offset_left = 14.0
 	dep_panel.offset_top = 46.0
 	view.add_child(dep_panel)
-	var dep_lbl := _make_label("", 13, Color("#aef8e2"), false)
+	var dep_lbl := _make_label("", 15, Color("#aef8e2"), false)
 	dep_lbl.name = "DeploymentTerrainLabel"
 	dep_panel.add_child(dep_lbl)
 
@@ -8112,14 +8270,14 @@ func _mount_scenic_terrain_and_tour_ui(view: WoodenView, scenic: WuxiaScenicBatt
 		prev_btn.name = "ScenicPrevStageBtn"
 		prev_btn.text = "← 上一景"
 		prev_btn.focus_mode = Control.FOCUS_NONE
-		prev_btn.add_theme_font_size_override("font_size", 13)
+		prev_btn.add_theme_font_size_override("font_size", 15)
 		prev_btn.add_theme_color_override("font_color", Color("#1c4738"))
 		prev_btn.add_theme_color_override("font_hover_color", Color("#102f25"))
 		prev_btn.add_theme_stylebox_override("normal", _panel_style(Color(0.97, 0.95, 0.91, 0.78), Color(0.58, 0.66, 0.62, 0.62), 10, 1, 4))
 		prev_btn.add_theme_stylebox_override("hover", _panel_style(Color(0.87, 0.94, 0.90, 0.88), Color(0.40, 0.60, 0.52, 0.74), 10, 1, 4))
 		row.add_child(prev_btn)
 
-		tour_lbl = _make_label("", 13, Color("#6e4f1d"), false)
+		tour_lbl = _make_label("", 15, Color("#6e4f1d"), false)
 		tour_lbl.name = "ScenicStageTitleLbl"
 		row.add_child(tour_lbl)
 
@@ -8127,7 +8285,7 @@ func _mount_scenic_terrain_and_tour_ui(view: WoodenView, scenic: WuxiaScenicBatt
 		next_btn.name = "ScenicNextStageBtn"
 		next_btn.text = "下一景 ▶"
 		next_btn.focus_mode = Control.FOCUS_NONE
-		next_btn.add_theme_font_size_override("font_size", 13)
+		next_btn.add_theme_font_size_override("font_size", 15)
 		next_btn.add_theme_color_override("font_color", Color("#1c4738"))
 		next_btn.add_theme_color_override("font_hover_color", Color("#102f25"))
 		next_btn.add_theme_stylebox_override("normal", _panel_style(Color(0.97, 0.95, 0.91, 0.78), Color(0.58, 0.66, 0.62, 0.62), 10, 1, 4))
@@ -8138,7 +8296,7 @@ func _mount_scenic_terrain_and_tour_ui(view: WoodenView, scenic: WuxiaScenicBatt
 		weather_q.name = "ScenicWeatherQuickBtn"
 		weather_q.text = "换时辰"
 		weather_q.focus_mode = Control.FOCUS_NONE
-		weather_q.add_theme_font_size_override("font_size", 13)
+		weather_q.add_theme_font_size_override("font_size", 15)
 		weather_q.add_theme_color_override("font_color", Color("#1c4738"))
 		weather_q.add_theme_color_override("font_hover_color", Color("#102f25"))
 		weather_q.add_theme_stylebox_override("normal", _panel_style(Color(0.88, 0.95, 0.91, 0.82), Color(0.46, 0.65, 0.57, 0.70), 10, 1, 4))

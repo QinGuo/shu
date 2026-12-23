@@ -1722,7 +1722,7 @@ static func give_specific_gift(state: Dictionary, comp_id: String, gift_flag: St
 	var nv := add_stat(state, companion_affinity_key(comp_id), gain, free_practice or state.is_empty())
 	var nm := "沈听岚" if comp_id == "tinglan" else ("唐小棠" if comp_id == "xiaotang" else "顾云舟")
 	var extra := "（正合心意！心喜不已）" if reaction == "love" else ("（微微皱眉，似乎并不太喜此味……）" if reaction == "dislike" else "（欢喜收下。）")
-	var combo_tip := "　双人合击已解锁！" if nv >= 60 else ""
+	var combo_tip := "  双人合击已解锁！" if nv >= 60 else ""
 	return {"ok": true, "gain": gain, "affinity": nv, "reaction": reaction, "message": "赠给%s「%s」%s，情义 +%d → %d。%s" % [nm, str(pick["name"]), extra, gain, nv, combo_tip]}
 
 

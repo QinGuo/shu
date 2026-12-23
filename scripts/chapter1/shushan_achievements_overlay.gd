@@ -166,7 +166,7 @@ func _rebuild() -> void:
 	ng_strip.add_theme_stylebox_override("panel", _style_box(PAPER_CARD, GOLD, 1, 6, 8))
 	root.add_child(ng_strip)
 	var ng_prev := NgPlus.build_inheritance_preview(_legacy_path)
-	var ng_lbl := _lbl(str(ng_prev.get("summary_line", "")), 12, JADE if bool(ng_prev.get("has_any", false)) else MUTED, true)
+	var ng_lbl := _lbl(str(ng_prev.get("summary_line", "")), 14, JADE if bool(ng_prev.get("has_any", false)) else MUTED, true)
 	ng_lbl.name = "NgPlusPreviewLabel"
 	ng_strip.add_child(ng_lbl)
 
@@ -200,20 +200,20 @@ func _rebuild() -> void:
 		card.add_child(cv)
 		var top_r := HBoxContainer.new()
 		cv.add_child(top_r)
-		var tl := _lbl(("★ " if ok else "◇ ") + str(it.get("title", "")), 16, JADE if ok else INK)
+		var tl := _lbl(("★ " if ok else "◇ ") + str(it.get("title", "")), 18, JADE if ok else INK)
 		tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		top_r.add_child(tl)
-		top_r.add_child(_lbl("已佩戴" if is_eq else ("已立碑" if ok else "未达成"), 12, Color("#8a392c") if is_eq else (JADE if ok else MUTED)))
-		cv.add_child(_lbl(str(it.get("desc", "")), 13, INK if ok else MUTED, true))
+		top_r.add_child(_lbl("已佩戴" if is_eq else ("已立碑" if ok else "未达成"), 14, Color("#8a392c") if is_eq else (JADE if ok else MUTED)))
+		cv.add_child(_lbl(str(it.get("desc", "")), 15, INK if ok else MUTED, true))
 		var foot_r := HBoxContainer.new()
 		foot_r.add_theme_constant_override("separation", 8)
 		cv.add_child(foot_r)
-		var rw_lbl := _lbl(str(it.get("reward", "")), 12, Color("#8a392c") if ok else MUTED)
+		var rw_lbl := _lbl(str(it.get("reward", "")), 14, Color("#8a392c") if ok else MUTED)
 		rw_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		foot_r.add_child(rw_lbl)
 		var prog_txt := str(it.get("progress_text", ""))
 		if not ok and not prog_txt.is_empty():
-			var pr_lbl := _lbl(prog_txt, 11, JADE)
+			var pr_lbl := _lbl(prog_txt, 13, JADE)
 			pr_lbl.name = "AchProgress_" + aid
 			foot_r.add_child(pr_lbl)
 		if ok:
@@ -221,7 +221,7 @@ func _rebuild() -> void:
 			eq_btn.name = "EquipTitleBtn_" + aid
 			eq_btn.text = "★ 卸下称号" if is_eq else "佩戴此称号"
 			eq_btn.custom_minimum_size = Vector2(96, 26)
-			eq_btn.add_theme_font_size_override("font_size", 11)
+			eq_btn.add_theme_font_size_override("font_size", 13)
 			eq_btn.add_theme_stylebox_override("normal", _style_box(Color(0.97, 0.90, 0.88, 0.86) if is_eq else Color(0.86, 0.94, 0.90, 0.88), Color(0.77, 0.41, 0.34, 0.70) if is_eq else Color(0.38, 0.59, 0.51, 0.76), 1, 6, 4))
 			eq_btn.add_theme_stylebox_override("hover", _style_box(Color(0.98, 0.85, 0.82, 0.94) if is_eq else Color(0.80, 0.91, 0.86, 0.95), GOLD, 1, 6, 4))
 			var eq_fg := Color("#8c2d20") if is_eq else Color("#143d30")

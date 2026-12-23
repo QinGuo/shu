@@ -747,11 +747,11 @@ static func execute_drill(session: RefCounted, drill_id: String) -> Dictionary:
 
 	var deltas_txt := " · ".join(parts)
 	var t_suffix := "（命格契合额外加成！）" if has_t_bonus else ""
-	var st_suffix := ("　★ 参透新剑路「%s」！" % unlocked_style) if not unlocked_style.is_empty() else ""
+	var st_suffix := ("  ★ 参透新剑路「%s」！" % unlocked_style) if not unlocked_style.is_empty() else ""
 	var skill_names: Array[String] = []
 	for nl: Dictionary in newly_learned:
 		skill_names.append("「%s」" % str(nl.get("label", "")))
-	var sk_suffix := ("　★ 习得新武学：%s！" % "、".join(skill_names)) if not skill_names.is_empty() else ""
+	var sk_suffix := ("  ★ 习得新武学：%s！" % "、".join(skill_names)) if not skill_names.is_empty() else ""
 	var ser_enc := StrollEncounters.roll_serendipity_encounter(state, "", false, false)
 	var ser_suffix := (" ｜ ★ 偶感灵机：《%s》！" % str(ser_enc.get("speaker", ""))) if not ser_enc.is_empty() else ""
 	var msg := "%s【%s %s】：%s%s%s%s%s" % [str(spec["label"]), str(m_info["tag"]), str(m_info["pct"]), deltas_txt, t_suffix, st_suffix, sk_suffix, ser_suffix]

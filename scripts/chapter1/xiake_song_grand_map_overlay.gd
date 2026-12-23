@@ -536,11 +536,11 @@ func _build_ui() -> void:
 
 	var seal := PanelContainer.new()
 	seal.add_theme_stylebox_override("panel", _style(CRIMSON, Color("#e4c37b"), 1, 4, 8, 3))
-	seal.add_child(_lbl("宋图", 13, Color("#fff7e4")))
+	seal.add_child(_lbl("宋图", 15, Color("#fff7e4")))
 	hdr.add_child(seal)
 
 	hdr.add_child(_lbl("山河舆图 · 宋境九州", 20, INK))
-	hdr.add_child(_lbl("青绿手绘 × 写实地形", 12, MUTED))
+	hdr.add_child(_lbl("青绿手绘 × 写实地形", 14, MUTED))
 
 	for r: Dictionary in REGIONS:
 		var rid := str(r.get("id", ""))
@@ -669,11 +669,11 @@ func _build_ui() -> void:
 	var mc_row := HBoxContainer.new()
 	mc_row.add_theme_constant_override("separation", 6)
 	map_ctrl_bar.add_child(mc_row)
-	mc_row.add_child(_lbl("点击地标选定 · 再点或按「进入」直达场景 · 拖动漫览", 11, INK))
+	mc_row.add_child(_lbl("点击地标选定 · 再点或按「进入」直达场景 · 拖动漫览", 13, INK))
 	mc_row.add_child(_btn("放大 +", "SongMapZoomInBtn", func() -> void: _adjust_zoom(0.25), false, 11, 24))
 	mc_row.add_child(_btn("缩小 -", "SongMapZoomOutBtn", func() -> void: _adjust_zoom(-0.25), false, 11, 24))
 	mc_row.add_child(_btn("复位全图", "SongMapResetViewBtn", func() -> void: focus_region("all"), false, 11, 24))
-	_zoom_lbl = _lbl("1.0x", 11, CRIMSON)
+	_zoom_lbl = _lbl("1.0x", 13, CRIMSON)
 	mc_row.add_child(_zoom_lbl)
 
 	# Clue Wall Drawer ("江湖密卷 · 戏本与北境急报")
@@ -694,7 +694,7 @@ func _build_ui() -> void:
 	_clue_wall_panel.add_child(cw_v)
 	var cw_hdr := HBoxContainer.new()
 	cw_v.add_child(cw_hdr)
-	var cw_t := _lbl("◆ 江湖密卷 · 戏本与北境急报 (%d/6)" % _clue_collected_count(), 14, CRIMSON)
+	var cw_t := _lbl("◆ 江湖密卷 · 戏本与北境急报 (%d/6)" % _clue_collected_count(), 16, CRIMSON)
 	cw_t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cw_hdr.add_child(cw_t)
 	cw_hdr.add_child(_btn("收起", "GrandMapClueWallCloseBtn", func() -> void: toggle_clue_wall(), false, 11, 24))
@@ -715,8 +715,8 @@ func _build_ui() -> void:
 		var cp_v := VBoxContainer.new()
 		cp_v.add_theme_constant_override("separation", 2)
 		cp.add_child(cp_v)
-		cp_v.add_child(_lbl("%s %s · %s" % ["[已获]" if got else "[未破]", str(item.get("title", "")), str(item.get("source", ""))], 12, JADE if got else CRIMSON))
-		cp_v.add_child(_lbl(str(item.get("excerpt", "")) if got else "随双城暗线、红颜解密与天衡终战推进自动收录此物。", 11, INK if got else MUTED, true))
+		cp_v.add_child(_lbl("%s %s · %s" % ["[已获]" if got else "[未破]", str(item.get("title", "")), str(item.get("source", ""))], 14, JADE if got else CRIMSON))
+		cp_v.add_child(_lbl(str(item.get("excerpt", "")) if got else "随双城暗线、红颜解密与天衡终战推进自动收录此物。", 13, INK if got else MUTED, true))
 		cw_list.add_child(cp)
 
 	# 3. Right Side Lore & Travel Scroll Card
@@ -749,7 +749,7 @@ func _make_pin_button(lm: Dictionary) -> Button:
 	b.text = "● " + str(lm.get("short", lm.get("name", "")))
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.add_theme_font_size_override("font_size", 12)
+	b.add_theme_font_size_override("font_size", 14)
 	b.add_theme_stylebox_override("normal", _style(Color(0.97, 0.94, 0.87, 0.94), accent, 2, 10, 8, 3))
 	b.add_theme_stylebox_override("hover", _style(Color("#fff2d4"), CRIMSON, 2, 10, 8, 3))
 	for cn: String in ["font_color", "font_hover_color", "font_pressed_color"]:
@@ -839,23 +839,23 @@ func _rebuild_lore_card(lm: Dictionary) -> void:
 	var seal := PanelContainer.new()
 	var acc: Color = lm.get("accent", JADE) as Color
 	seal.add_theme_stylebox_override("panel", _style(acc, Color("#e4c37b"), 1, 5, 9, 4))
-	seal.add_child(_lbl(str(lm.get("seal", "宋")), 14, Color("#fff8e4")))
+	seal.add_child(_lbl(str(lm.get("seal", "宋")), 16, Color("#fff8e4")))
 	top_row.add_child(seal)
 
 	var title_v := VBoxContainer.new()
 	title_v.add_theme_constant_override("separation", 2)
-	title_v.add_child(_lbl(str(lm.get("name", "")), 18, INK))
-	title_v.add_child(_lbl(str(lm.get("prefecture", "")), 12, CRIMSON))
+	title_v.add_child(_lbl(str(lm.get("name", "")), 20, INK))
+	title_v.add_child(_lbl(str(lm.get("prefecture", "")), 14, CRIMSON))
 	top_row.add_child(title_v)
 
 	var terrain_pill := PanelContainer.new()
 	terrain_pill.add_theme_stylebox_override("panel", _style(Color(0.93, 0.90, 0.82, 0.92), Color("#b49a6d"), 1, 6, 8, 4))
-	terrain_pill.add_child(_lbl("◆ 形胜：" + str(lm.get("terrain_note", "")), 12, INK, true))
+	terrain_pill.add_child(_lbl("◆ 形胜：" + str(lm.get("terrain_note", "")), 14, INK, true))
 	_lore_scroll_box.add_child(terrain_pill)
 
 	var lore_box := PanelContainer.new()
 	lore_box.add_theme_stylebox_override("panel", _style(Color(0.99, 0.98, 0.95, 0.95), Color("#cbb994"), 1, 7, 10, 8))
-	lore_box.add_child(_lbl(str(lm.get("lore", "")), 13, INK, true))
+	lore_box.add_child(_lbl(str(lm.get("lore", "")), 15, INK, true))
 	_lore_scroll_box.add_child(lore_box)
 
 	var lid_cur := str(lm.get("id", ""))
@@ -871,7 +871,7 @@ func _rebuild_lore_card(lm: Dictionary) -> void:
 
 	var chars: Array = lm.get("chars", []) as Array
 	if not chars.is_empty():
-		_lore_scroll_box.add_child(_lbl("◆ 驻留人物（点击查看人物志）", 12, MUTED))
+		_lore_scroll_box.add_child(_lbl("◆ 驻留人物（点击查看人物志）", 14, MUTED))
 		var char_flow := HFlowContainer.new()
 		char_flow.add_theme_constant_override("h_separation", 6)
 		char_flow.add_theme_constant_override("v_separation", 6)
@@ -911,7 +911,7 @@ func _rebuild_lore_card(lm: Dictionary) -> void:
 		sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_lore_scroll_box.add_child(sb)
 
-	var quick_list_lbl := _lbl("◆ 宋境九州地标速览", 12, MUTED)
+	var quick_list_lbl := _lbl("◆ 宋境九州地标速览", 14, MUTED)
 	_lore_scroll_box.add_child(quick_list_lbl)
 	var ql_grid := GridContainer.new()
 	ql_grid.columns = 2
@@ -1049,6 +1049,10 @@ func _relayout_map_stage() -> void:
 			Vector2(dot_p.x + 26.0, dot_p.y - 2.0),
 			Vector2(dot_p.x - csz.x * 0.5, dot_p.y - csz.y - 44.0),
 			Vector2(dot_p.x - csz.x - 26.0, dot_p.y - 2.0),
+			Vector2(dot_p.x - csz.x * 0.5, dot_p.y + 44.0),
+			Vector2(dot_p.x - csz.x * 0.5, dot_p.y - csz.y - 78.0),
+			Vector2(dot_p.x + 48.0, dot_p.y + 24.0),
+			Vector2(dot_p.x - csz.x - 42.0, dot_p.y + 24.0),
 		]
 		var chosen := Vector2(clampf(candidates[0].x, 8.0, max_cx), clampf(candidates[0].y, 8.0, max_cy))
 		var best_overlap := INF

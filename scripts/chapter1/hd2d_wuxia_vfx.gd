@@ -389,7 +389,7 @@ func _build_cutin_overlay(ui_parent: Control) -> void:
 	vbox.add_child(top_row)
 
 	_cutin_badge = Label.new()
-	_cutin_badge.add_theme_font_size_override("font_size", 13)
+	_cutin_badge.add_theme_font_size_override("font_size", 15)
 	_cutin_badge.add_theme_color_override("font_color", Color("#ffd97d"))
 	top_row.add_child(_cutin_badge)
 
@@ -399,7 +399,7 @@ func _build_cutin_overlay(ui_parent: Control) -> void:
 	top_row.add_child(_cutin_title)
 
 	_cutin_sub = Label.new()
-	_cutin_sub.add_theme_font_size_override("font_size", 13)
+	_cutin_sub.add_theme_font_size_override("font_size", 15)
 	_cutin_sub.add_theme_color_override("font_color", Color("#b8e6d4"))
 	vbox.add_child(_cutin_sub)
 

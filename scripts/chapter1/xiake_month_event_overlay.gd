@@ -13,6 +13,7 @@ const SeasonalWeather := preload("res://scripts/chapter1/xiake_seasonal_weather.
 const ScenicLivingLayer := preload("res://scripts/chapter1/xiake_scenic_living_layer.gd")
 const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
 const EndingGalleryScript := preload("res://scripts/chapter1/xiake_ending_gallery.gd")
+const CityPackStreamerCls := preload("res://scripts/chapter1/city_pack_streamer.gd")
 
 const TEX_LU := preload("res://assets/art/chapter1_cast/enemy_lu_chenzhou.webp")
 const TEX_XIE := preload("res://assets/art/chapter1_cast/enemy_xie_qingqiu.webp")
@@ -174,7 +175,7 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 	var seal_p := PanelContainer.new()
 	var is_yr := MonthDirector.is_year_mode(state)
 	seal_p.add_theme_stylebox_override("panel", _panel_style(CINNABAR, GOLD_BRIGHT, 6, 1, 5))
-	seal_p.add_child(_lbl("年历大事" if is_yr else "旬历大事", 13, Color("#fff8e4")))
+	seal_p.add_child(_lbl("年历大事" if is_yr else "旬历大事", 15, Color("#fff8e4")))
 	th.add_child(seal_p)
 	var title_l := _lbl("%s  ·  %s" % [str(_spec.get("badge", "")), str(_spec.get("title", ""))], 19, GOLD_BRIGHT)
 	title_l.name = "MonthEventTitleLabel"
@@ -182,7 +183,7 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 	th.add_child(title_l)
 	var t_num := MonthDirector.current_turn(state)
 	var max_num := MonthDirector.max_turns(state)
-	th.add_child(_lbl("第 %d / %d %s" % [t_num, max_num, ("月" if MonthDirector.is_year_mode(state) else "旬回")], 14, Color("#f2e5c6")))
+	th.add_child(_lbl("第 %d / %d %s" % [t_num, max_num, ("月" if MonthDirector.is_year_mode(state) else "旬回")], 16, Color("#f2e5c6")))
 
 	# Pointed Rounded Cloud Speech Bubble right below top ribbon
 	var speaker_txt := str(_spec.get("speaker", "蜀山师长"))
@@ -265,6 +266,21 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 	mist_strip.offset_bottom = 0
 	stage_layer.add_child(mist_strip)
 
+	if not cg_path.is_empty() and not has_story_cg:
+		var bg_rect_ref := root_ctrl.get_node_or_null("MonthEventBgRect") as TextureRect
+		CityPackStreamerCls.ensure_sword_arts_loaded(self, func() -> void:
+			if is_instance_valid(self) and is_instance_valid(bg_rect_ref) and ResourceLoader.exists(cg_path):
+				var cg_tex := load(cg_path) as Texture2D
+				if cg_tex != null:
+					bg_rect_ref.texture = cg_tex
+					if is_instance_valid(shade):
+						shade.color = Color(0.05, 0.04, 0.03, 0.14)
+					if is_instance_valid(stage_layer):
+						stage_layer.visible = false
+					if is_instance_valid(mist_strip):
+						mist_strip.modulate.a = 0.53
+		)
+
 	# Bottom-docked Song-paper Speech Strip pointing upward toward active speaker
 	_speech_bubble = _EventCloudBubble.new()
 	_speech_bubble.name = "MonthEventSpeechBubble"
@@ -312,17 +328,17 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 	var bub_hdr := HBoxContainer.new()
 	bub_hdr.add_theme_constant_override("separation", 6)
 	bub_v.add_child(bub_hdr)
-	_bubble_speaker_lbl = _lbl("【%s】" % speaker_txt, 14, CINNABAR)
+	_bubble_speaker_lbl = _lbl("【%s】" % speaker_txt, 16, CINNABAR)
 	bub_hdr.add_child(_bubble_speaker_lbl)
 	_bubble_mood_pill = PanelContainer.new()
 	_bubble_mood_pill.name = "MonthEventSpeakerMoodPill"
 	_bubble_mood_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_bubble_mood_pill.add_theme_stylebox_override("panel", _panel_style(Color("#e6f2ec"), JADE, 6, 1, 3))
-	_bubble_mood_lbl = _lbl("微笑", 11, JADE)
+	_bubble_mood_lbl = _lbl("微笑", 13, JADE)
 	_bubble_mood_lbl.name = "MonthEventSpeakerMoodLabel"
 	_bubble_mood_pill.add_child(_bubble_mood_lbl)
 	bub_hdr.add_child(_bubble_mood_pill)
-	_bubble_text_lbl = _lbl(str(_spec.get("line", "")), 14, INK, true)
+	_bubble_text_lbl = _lbl(str(_spec.get("line", "")), 16, INK, true)
 	bub_v.add_child(_bubble_text_lbl)
 	var open_expr := "neutral"
 	for av_o: Variant in (_spec.get("actors", []) as Array):
@@ -358,7 +374,7 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 	dv.add_theme_constant_override("separation", 3)
 	dlg_box.add_child(dv)
 
-	_prompt_hdr_lbl = _lbl("◆ 年历定志（记入蜀山年历 · 即刻映入下方墨笔属性卷轴）" if is_yr else "◆ 旬历定志（记入霜秋月 · 即刻映入下方墨笔属性卷轴）", 12, MUTED)
+	_prompt_hdr_lbl = _lbl("◆ 年历定志（记入蜀山年历 · 即刻映入下方墨笔属性卷轴）" if is_yr else "◆ 旬历定志（记入霜秋月 · 即刻映入下方墨笔属性卷轴）", 14, MUTED)
 	dv.add_child(_prompt_hdr_lbl)
 
 	_choice_box = VBoxContainer.new()
@@ -374,7 +390,7 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 		cb.text = "%d. %s" % [ci + 1, str(cd.get("label", "决定"))]
 		cb.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		cb.custom_minimum_size.y = 29
-		cb.add_theme_font_size_override("font_size", 13)
+		cb.add_theme_font_size_override("font_size", 15)
 		cb.add_theme_stylebox_override("normal", _panel_style(Color("#ece1c8"), GOLD, 6, 1, 6))
 		cb.add_theme_stylebox_override("hover", _panel_style(JADE, GOLD_BRIGHT, 6, 2, 6))
 		cb.add_theme_color_override("font_color", INK)
@@ -387,7 +403,7 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 	_reply_box.visible = false
 	_reply_box.add_theme_constant_override("separation", 6)
 	dv.add_child(_reply_box)
-	_reply_lbl = _lbl("", 14, JADE, true)
+	_reply_lbl = _lbl("", 16, JADE, true)
 	_reply_lbl.name = "MonthEventReplyLabel"
 	_reply_box.add_child(_reply_lbl)
 	_continue_btn = Button.new()
@@ -395,7 +411,7 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 	_continue_btn.text = "记入年历 · 继续修习" if is_yr else "记入旬历 · 继续修习"
 	_continue_btn.custom_minimum_size = Vector2(240, 38)
 	_continue_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
-	_continue_btn.add_theme_font_size_override("font_size", 14)
+	_continue_btn.add_theme_font_size_override("font_size", 16)
 	_continue_btn.add_theme_stylebox_override("normal", _panel_style(JADE, GOLD_BRIGHT, 6, 2, 8))
 	_continue_btn.add_theme_stylebox_override("hover", _panel_style(JADE.lightened(0.08), GOLD_BRIGHT, 6, 2, 8))
 	_continue_btn.add_theme_color_override("font_color", Color("#fff8e4"))
@@ -567,7 +583,7 @@ static func build_almanac_overlay(
 	hdr.add_child(h_title)
 	var m_pill := PanelContainer.new()
 	m_pill.add_theme_stylebox_override("panel", _panel_style(m_info["color"] as Color, GOLD_BRIGHT, 6, 1, 5))
-	m_pill.add_child(_lbl("心境：%s（修习 %s）" % [str(m_info["tag"]), str(m_info["pct"])], 12, Color("#fff8e4")))
+	m_pill.add_child(_lbl("心境：%s（修习 %s）" % [str(m_info["tag"]), str(m_info["pct"])], 14, Color("#fff8e4")))
 	hdr.add_child(m_pill)
 	var xbtn := Button.new()
 	xbtn.name = "CloseMonthAlmanacBtn"
@@ -677,10 +693,10 @@ static func build_drill_result_overlay(drill_res: Dictionary, theme_res: Theme, 
 
 	var hdr := HBoxContainer.new()
 	vb.add_child(hdr)
-	var t_l := _lbl("◆ %s" % str(drill_res.get("label", "蜀山修习")), 17, CINNABAR)
+	var t_l := _lbl("◆ %s" % str(drill_res.get("label", "蜀山修习")), 19, CINNABAR)
 	t_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(t_l)
-	hdr.add_child(_lbl(str(drill_res.get("mood_tag", "")), 12, JADE))
+	hdr.add_child(_lbl(str(drill_res.get("mood_tag", "")), 14, JADE))
 
 	var easel_kind := str(drill_res.get("easel", "sword"))
 	var easel_tex: Texture2D = TEX_EASEL_SWORD
@@ -695,7 +711,7 @@ static func build_drill_result_overlay(drill_res: Dictionary, theme_res: Theme, 
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	vb.add_child(tr)
 
-	var dl := _lbl(str(drill_res.get("deltas_text", "")), 14, INK, true)
+	var dl := _lbl(str(drill_res.get("deltas_text", "")), 16, INK, true)
 	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(dl)
 
@@ -704,7 +720,7 @@ static func build_drill_result_overlay(drill_res: Dictionary, theme_res: Theme, 
 		var st_p := PanelContainer.new()
 		st_p.name = "DrillUnlockedStyleBadge"
 		st_p.add_theme_stylebox_override("panel", _panel_style(Color("#362612"), GOLD_BRIGHT, 6, 1, 6))
-		var st_l := _lbl("★ 参透新剑路「%s」（可于「习武」或「剑心」切换入阵）" % new_st, 12, GOLD_BRIGHT, true)
+		var st_l := _lbl("★ 参透新剑路「%s」（可于「习武」或「剑心」切换入阵）" % new_st, 14, GOLD_BRIGHT, true)
 		st_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		st_p.add_child(st_l)
 		vb.add_child(st_p)
@@ -725,7 +741,7 @@ static func build_drill_result_overlay(drill_res: Dictionary, theme_res: Theme, 
 			var sk_p := PanelContainer.new()
 			sk_p.name = "DrillUnlockedSkillBadge"
 			sk_p.add_theme_stylebox_override("panel", _panel_style(Color("#3a1b16"), GOLD_BRIGHT, 6, 1, 7))
-			var sk_l := _lbl("\n".join(sk_lines), 12, GOLD_BRIGHT, true)
+			var sk_l := _lbl("\n".join(sk_lines), 14, GOLD_BRIGHT, true)
 			sk_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			sk_p.add_child(sk_l)
 			vb.add_child(sk_p)
@@ -789,7 +805,7 @@ static func build_graduation_overlay(
 
 	var seal_p := PanelContainer.new()
 	seal_p.add_theme_stylebox_override("panel", _panel_style(CINNABAR, GOLD_BRIGHT, 6, 2, 6))
-	seal_p.add_child(_lbl("结业总评", 14, Color("#fff8e4")))
+	seal_p.add_child(_lbl("结业总评", 16, Color("#fff8e4")))
 	hdr.add_child(seal_p)
 
 	var hdr_mid := VBoxContainer.new()
@@ -798,7 +814,7 @@ static func build_graduation_overlay(
 	hdr.add_child(hdr_mid)
 	var is_yr_grad := bool(grad.get("is_year_mode", false))
 	hdr_mid.add_child(_lbl("◆ 蜀山一年 · 四季十二月岁终结业总评" if is_yr_grad else "◆ 蜀山霜秋月 · 一月养成结业考评卷轴", 22, INK))
-	hdr_mid.add_child(_lbl("总评称号：%s" % str(grad.get("overall_title", "")), 14, CINNABAR))
+	hdr_mid.add_child(_lbl("总评称号：%s" % str(grad.get("overall_title", "")), 16, CINNABAR))
 
 	var grade_box := PanelContainer.new()
 	grade_box.add_theme_stylebox_override("panel", _panel_style(Color("#2a1d14"), GOLD_BRIGHT, 8, 2, 8))
@@ -808,7 +824,7 @@ static func build_graduation_overlay(
 	var g_lbl := _lbl(str(grad.get("overall_grade", "甲")), 24, GOLD_BRIGHT)
 	g_lbl.name = "GradOverallGradeLabel"
 	g_row.add_child(g_lbl)
-	g_row.add_child(_lbl("总评 %d / 100" % int(grad.get("total_score", 0)), 14, Color("#fff4d4")))
+	g_row.add_child(_lbl("总评 %d / 100" % int(grad.get("total_score", 0)), 16, Color("#fff4d4")))
 	hdr.add_child(grade_box)
 
 	# Profile Strip: Title + Sword Style + Dual-City Relics
@@ -856,12 +872,12 @@ static func build_graduation_overlay(
 
 		var ch := HBoxContainer.new()
 		cv.add_child(ch)
-		var dn := _lbl(str(dd.get("name", "")), 18, INK)
+		var dn := _lbl(str(dd.get("name", "")), 20, INK)
 		dn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		ch.add_child(dn)
 		var gp := PanelContainer.new()
 		gp.add_theme_stylebox_override("panel", _panel_style(d_col, GOLD_BRIGHT, 6, 1, 4))
-		gp.add_child(_lbl(str(dd.get("grade", "良")), 14, Color("#fff8e4")))
+		gp.add_child(_lbl(str(dd.get("grade", "良")), 16, Color("#fff8e4")))
 		ch.add_child(gp)
 
 		var pb := ProgressBar.new()
@@ -879,8 +895,8 @@ static func build_graduation_overlay(
 		pb.add_theme_stylebox_override("fill", pfg)
 		cv.add_child(pb)
 
-		cv.add_child(_lbl("评分 %d / 100" % d_score, 13, d_col))
-		cv.add_child(_lbl(str(dd.get("detail", "")), 12, MUTED, true))
+		cv.add_child(_lbl("评分 %d / 100" % d_score, 15, d_col))
+		cv.add_child(_lbl(str(dd.get("detail", "")), 14, MUTED, true))
 
 	if is_yr_grad:
 		var chron: Dictionary = grad.get("year_chronicle", {}) as Dictionary
@@ -892,7 +908,7 @@ static func build_graduation_overlay(
 			var ch_v := VBoxContainer.new()
 			ch_v.add_theme_constant_override("separation", 4)
 			ch_card.add_child(ch_v)
-			ch_v.add_child(_lbl("◆ 蜀山一年大事记  ｜  %s" % str(chron.get("highlights", "")), 12, CINNABAR, true))
+			ch_v.add_child(_lbl("◆ 蜀山一年大事记  ｜  %s" % str(chron.get("highlights", "")), 14, CINNABAR, true))
 			var c_row := HBoxContainer.new()
 			c_row.add_theme_constant_override("separation", 8)
 			ch_v.add_child(c_row)
@@ -924,13 +940,13 @@ static func build_graduation_overlay(
 	ev_box.add_child(e_hdr)
 	var e_seal := PanelContainer.new()
 	e_seal.add_theme_stylebox_override("panel", _panel_style(CINNABAR, GOLD_BRIGHT, 5, 1, 4))
-	e_seal.add_child(_lbl(str(primary.get("seal", "出蜀")), 13, Color("#fff8e4")))
+	e_seal.add_child(_lbl(str(primary.get("seal", "出蜀")), 15, Color("#fff8e4")))
 	e_hdr.add_child(e_seal)
-	var e_title := _lbl("已定格主线结局：%s" % str(primary.get("title", "青衫出蜀 · 初入江湖")), 16, GOLD_BRIGHT)
+	var e_title := _lbl("已定格主线结局：%s" % str(primary.get("title", "青衫出蜀 · 初入江湖")), 18, GOLD_BRIGHT)
 	e_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	e_hdr.add_child(e_title)
-	e_hdr.add_child(_lbl("本月累计解锁 %d / 8 重结局" % int(ev_data.get("unlocked_count", 1)), 13, Color("#bfe2d2")))
-	ev_box.add_child(_lbl("%s  %s" % [str(primary.get("poem", "")), str(primary.get("epilogue", ""))], 13, Color("#f2e8d4"), true))
+	e_hdr.add_child(_lbl("本月累计解锁 %d / 8 重结局" % int(ev_data.get("unlocked_count", 1)), 15, Color("#bfe2d2")))
+	ev_box.add_child(_lbl("%s  %s" % [str(primary.get("poem", "")), str(primary.get("epilogue", ""))], 15, Color("#f2e8d4"), true))
 
 	if not legacy_info.is_empty():
 		var leg_strip := PanelContainer.new()
@@ -1049,7 +1065,7 @@ static func build_legacy_hall_overlay(
 	var seal_txt := "宗师" if m_master_clears > 0 else ("传承" if m_clears > 0 else "初卷")
 	var seal_p := PanelContainer.new()
 	seal_p.add_theme_stylebox_override("panel", _panel_style(CINNABAR if m_master_clears > 0 else JADE, GOLD_BRIGHT, 6, 2, 6))
-	seal_p.add_child(_lbl(seal_txt, 15, Color("#fff8e4")))
+	seal_p.add_child(_lbl(seal_txt, 17, Color("#fff8e4")))
 	hdr.add_child(seal_p)
 
 	var hdr_col := VBoxContainer.new()
@@ -1065,7 +1081,7 @@ static func build_legacy_hall_overlay(
 			(best_grade if not best_grade.is_empty() else "良"),
 			u_endings.size(),
 		]
-	hdr_col.add_child(_lbl(sub_txt, 12, MUTED))
+	hdr_col.add_child(_lbl(sub_txt, 14, MUTED))
 
 	# Carryover Perks & Master Mode Toggle Strip
 	var master_pref := bool(legacy.get("master_mode_pref", false))
@@ -1087,7 +1103,7 @@ static func build_legacy_hall_overlay(
 	var pk_msg := "下周目起步继承：钱文 +%d 文 · 周天感悟 +1 · 继承剑路「%s」" % [carry_sil, style_inherit_txt]
 	if m_clears <= 0 and int(legacy.get("clears", 0)) <= 0:
 		pk_msg = "完成一局「蜀山一月养成」即可开启二周目传承（钱文/感悟/剑路）。现在也可提前开关宗师试剑！"
-	var pk_lbl := _lbl(pk_msg, 13, INK, true)
+	var pk_lbl := _lbl(pk_msg, 15, INK, true)
 	pk_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	pk_row.add_child(pk_lbl)
 
@@ -1115,7 +1131,7 @@ static func build_legacy_hall_overlay(
 	var ev := VBoxContainer.new()
 	ev.add_theme_constant_override("separation", 6)
 	end_panel.add_child(ev)
-	ev.add_child(_lbl("◆ 八大江湖结局收集（%d / 8）" % u_endings.size(), 14, INK))
+	ev.add_child(_lbl("◆ 八大江湖结局收集（%d / 8）" % u_endings.size(), 16, INK))
 	var e_grid := GridContainer.new()
 	e_grid.columns = 2
 	e_grid.add_theme_constant_override("h_separation", 6)
@@ -1132,9 +1148,9 @@ static func build_legacy_hall_overlay(
 		ec.add_child(e_row)
 		var tag_p := PanelContainer.new()
 		tag_p.add_theme_stylebox_override("panel", _panel_style(JADE if got else Color("#8f8474"), GOLD, 4, 1, 3))
-		tag_p.add_child(_lbl(str(ed.get("seal", "")), 11, Color("#fff8e4")))
+		tag_p.add_child(_lbl(str(ed.get("seal", "")), 13, Color("#fff8e4")))
 		e_row.add_child(tag_p)
-		var et_l := _lbl(("%s · %s" % [str(ed.get("title", "")).split(" · ")[0], "★已录" if got else "未录"]), 12, INK if got else MUTED)
+		var et_l := _lbl(("%s · %s" % [str(ed.get("title", "")).split(" · ")[0], "★已录" if got else "未录"]), 14, INK if got else MUTED)
 		et_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		e_row.add_child(et_l)
 		e_grid.add_child(ec)
@@ -1147,7 +1163,7 @@ static func build_legacy_hall_overlay(
 	var hv := VBoxContainer.new()
 	hv.add_theme_constant_override("separation", 6)
 	hist_panel.add_child(hv)
-	hv.add_child(_lbl("◆ 里程碑与历次霜秋考评纪录", 14, INK))
+	hv.add_child(_lbl("◆ 里程碑与历次霜秋考评纪录", 16, INK))
 
 	var ms_row := HFlowContainer.new()
 	ms_row.add_theme_constant_override("h_separation", 6)
@@ -1162,12 +1178,12 @@ static func build_legacy_hall_overlay(
 		var ms_p := PanelContainer.new()
 		var ms_on := bool(ms_item[1])
 		ms_p.add_theme_stylebox_override("panel", _panel_style(JADE if ms_on else Color("#dfd5c1"), GOLD if ms_on else Color("#a7987c"), 5, 1, 4))
-		ms_p.add_child(_lbl(("★ " if ms_on else "") + str(ms_item[0]), 11, Color("#fff8e4") if ms_on else MUTED))
+		ms_p.add_child(_lbl(("★ " if ms_on else "") + str(ms_item[0]), 13, Color("#fff8e4") if ms_on else MUTED))
 		ms_row.add_child(ms_p)
 
 	var runs: Array = legacy.get("legacy_runs", []) as Array
 	if runs.is_empty():
-		hv.add_child(_lbl("暂无结业纪录。通完一次九回霜秋月即可在此留下历次评定榜单。", 12, MUTED, true))
+		hv.add_child(_lbl("暂无结业纪录。通完一次九回霜秋月即可在此留下历次评定榜单。", 14, MUTED, true))
 	else:
 		var idx_r := 1
 		for r_v: Variant in runs:
@@ -1253,19 +1269,19 @@ static func build_battle_report_overlay(report: Dictionary, theme_res: Theme, on
 
 	var seal_p := PanelContainer.new()
 	seal_p.add_theme_stylebox_override("panel", _panel_style(JADE if won else CINNABAR, GOLD_BRIGHT, 6, 2, 6))
-	seal_p.add_child(_lbl("大胜" if won else "切磋", 15, Color("#fff8e4")))
+	seal_p.add_child(_lbl("大胜" if won else "切磋", 17, Color("#fff8e4")))
 	hdr.add_child(seal_p)
 
 	var t_col := VBoxContainer.new()
 	t_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(t_col)
-	t_col.add_child(_lbl(str(report.get("battle_title", "蜀山演武战报")), 18, INK))
-	t_col.add_child(_lbl("月历战后简报 · 剑心进境已同步回写", 12, MUTED))
+	t_col.add_child(_lbl(str(report.get("battle_title", "蜀山演武战报")), 20, INK))
+	t_col.add_child(_lbl("月历战后简报 · 剑心进境已同步回写", 14, MUTED))
 
 	var acc_col := Color(str(report.get("style_accent_hex", "#66e2b4")))
 	var st_badge := PanelContainer.new()
 	st_badge.add_theme_stylebox_override("panel", _panel_style(Color("#241b14"), acc_col, 7, 2, 7))
-	st_badge.add_child(_lbl("%s · %s" % [str(report.get("style_name", "松风正剑")), str(report.get("style_archetype", "稳守反击"))], 13, acc_col))
+	st_badge.add_child(_lbl("%s · %s" % [str(report.get("style_name", "松风正剑")), str(report.get("style_archetype", "稳守反击"))], 15, acc_col))
 	hdr.add_child(st_badge)
 
 	var stat_row := HBoxContainer.new()
@@ -1284,8 +1300,8 @@ static func build_battle_report_overlay(report: Dictionary, theme_res: Theme, on
 		var cv := VBoxContainer.new()
 		cv.add_theme_constant_override("separation", 4)
 		cp.add_child(cv)
-		cv.add_child(_lbl(str(cs[0]), 12, MUTED))
-		cv.add_child(_lbl(str(cs[1]), 16, cs[2] as Color))
+		cv.add_child(_lbl(str(cs[0]), 14, MUTED))
+		cv.add_child(_lbl(str(cs[1]), 18, cs[2] as Color))
 
 	var rew_p := PanelContainer.new()
 	rew_p.add_theme_stylebox_override("panel", _panel_style(Color("#ece1c9"), Color("#b2955e"), 8, 1, 10))
@@ -1293,7 +1309,7 @@ static func build_battle_report_overlay(report: Dictionary, theme_res: Theme, on
 	var rew_v := VBoxContainer.new()
 	rew_v.add_theme_constant_override("separation", 5)
 	rew_p.add_child(rew_v)
-	var rew_l := _lbl(str(report.get("reward_text", "战后已记入山门功课。")), 13, INK, true)
+	var rew_l := _lbl(str(report.get("reward_text", "战后已记入山门功课。")), 15, INK, true)
 	rew_v.add_child(rew_l)
 	var hl_arr: Array = report.get("highlights", []) as Array
 	var hl_box := VBoxContainer.new()
@@ -1304,12 +1320,12 @@ static func build_battle_report_overlay(report: Dictionary, theme_res: Theme, on
 		int(report.get("combo_casts", 0)),
 		int(report.get("terrain_procs", 0)),
 	]
-	hl_box.add_child(_lbl(hl_hdr, 12, JADE, true))
+	hl_box.add_child(_lbl(hl_hdr, 14, JADE, true))
 	if hl_arr.is_empty():
-		hl_box.add_child(_lbl("· 稳扎稳打收剑归鞘，步法沉凝。", 12, MUTED, true))
+		hl_box.add_child(_lbl("· 稳扎稳打收剑归鞘，步法沉凝。", 14, MUTED, true))
 	else:
 		for hl_item: Variant in hl_arr:
-			hl_box.add_child(_lbl("· " + str(hl_item), 12, INK, true))
+			hl_box.add_child(_lbl("· " + str(hl_item), 14, INK, true))
 	rew_v.add_child(hl_box)
 	vb.add_child(rew_p)
 
@@ -1498,7 +1514,7 @@ class _EventStatsScrollBar extends Control:
 		else:
 			var tm := MonthDirector.turn_meta(turn_num)
 			t_lbl.text = "%s\n第%d/9回" % [str(tm["xun_name"]) + str(tm["sub_name"]), mini(9, turn_num)]
-		t_lbl.add_theme_font_size_override("font_size", 12)
+		t_lbl.add_theme_font_size_override("font_size", 14)
 		t_lbl.add_theme_color_override("font_color", Color("#2a221b"))
 		t_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_inner.add_child(t_lbl)
@@ -1525,7 +1541,7 @@ class _EventStatsScrollBar extends Control:
 			_inner.add_child(vsep)
 			var gl := Label.new()
 			gl.text = str(grp[0])
-			gl.add_theme_font_size_override("font_size", 11)
+			gl.add_theme_font_size_override("font_size", 13)
 			gl.add_theme_color_override("font_color", Color("#9a3529"))
 			_inner.add_child(gl)
 			for cspec: Array in (grp[1] as Array):
@@ -1550,6 +1566,6 @@ class _EventStatsScrollBar extends Control:
 		var sil_d := (sil_v - int(pre_stats.get("silver", sil_v))) if not pre_stats.is_empty() else 0
 		var s_lbl := Label.new()
 		s_lbl.text = "钱文 %d 文" % sil_v + (("（+%d）" % sil_d) if sil_d > 0 else "")
-		s_lbl.add_theme_font_size_override("font_size", 13)
+		s_lbl.add_theme_font_size_override("font_size", 15)
 		s_lbl.add_theme_color_override("font_color", Color("#9a3529") if sil_d > 0 else Color("#2d6355"))
 		_inner.add_child(s_lbl)

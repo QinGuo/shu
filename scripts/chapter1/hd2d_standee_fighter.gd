@@ -131,6 +131,7 @@ static var _blade_glint_shader: Shader
 static var _planar_refl_shader: Shader
 static var _atlas_cache: Dictionary = {}
 static var _boot_pad_cache: Dictionary = {}
+static var global_shadow_taps: int = 12
 
 var _century_cd_enabled := false
 var _blade_glint_inst: MeshInstance3D = null
@@ -1093,6 +1094,7 @@ uniform float wind_time = 0.0;
 uniform float wind_gust = 0.35;
 uniform float lunge_shear = 0.0;
 uniform float boot_pad = 0.0;
+uniform int shadow_taps = 12;
 
 varying vec2 v_plate_uv;
 
@@ -1138,9 +1140,14 @@ void fragment() {
 
 	float acc = 0.0;
 	float w_sum = 0.0;
+	int tap_n = clamp(shadow_taps, 4, 12);
+	float tap_nf = float(tap_n);
 	for (int i = 0; i < 12; i++) {
+		if (i >= tap_n) {
+			break;
+		}
 		float fi = float(i);
-		float r_i = sqrt((fi + 0.5) / 12.0);
+		float r_i = sqrt((fi + 0.5) / tap_nf);
 		float theta = fi * 2.39996323 + ign_rot;
 		vec2 off = vec2(cos(theta), sin(theta)) * (r_i * blur_uv);
 		float w = exp(-r_i * r_i * 1.35);
@@ -1186,6 +1193,7 @@ void fragment() {
 	_sun_shadow_mat.set_shader_parameter("penumbra_softness", _sun_shadow_softness)
 	_sun_shadow_mat.set_shader_parameter("shadow_mul_tint", Vector3(_sun_shadow_mul_tint.r, _sun_shadow_mul_tint.g, _sun_shadow_mul_tint.b))
 	_sun_shadow_mat.set_shader_parameter("opacity", _sun_shadow_opacity)
+	_sun_shadow_mat.set_shader_parameter("shadow_taps", global_shadow_taps)
 
 	_sun_shadow_inst = MeshInstance3D.new()
 	_sun_shadow_inst.name = "StandeeSunShadow"
@@ -1651,6 +1659,7 @@ func _sync_3d_ground_shadow_and_eaves(delta: float) -> void:
 		_sun_shadow_mat.set_shader_parameter("shadow_dir", eff_dir)
 		_sun_shadow_mat.set_shader_parameter("direct_occlusion", eff_occ)
 		_sun_shadow_mat.set_shader_parameter("opacity", clampf(_sun_shadow_opacity, 0.14, 0.86))
+		_sun_shadow_mat.set_shader_parameter("shadow_taps", global_shadow_taps)
 	if _shadow_mat != null:
 		_shadow_mat.set_shader_parameter("air_lift", air_y)
 		_shadow_mat.set_shader_parameter("opacity", clampf(0.68 * (1.0 - air_y * 0.42), 0.18, 0.68))

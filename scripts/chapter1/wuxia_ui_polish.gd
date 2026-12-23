@@ -183,7 +183,7 @@ class _LivePortraitCard extends PanelContainer:
 			var lbl := Label.new()
 			lbl.text = char_name
 			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			lbl.add_theme_font_size_override("font_size", 13)
+			lbl.add_theme_font_size_override("font_size", 15)
 			lbl.add_theme_color_override("font_color", Color("#f8ecc8"))
 			badge.add_child(lbl)
 			clip.add_child(badge)

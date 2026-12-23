@@ -986,7 +986,7 @@ const STORY_SCENES: Dictionary = {
 	"story_ch3_finale": {
 		"chapter": "终篇 · 当代剑首",
 		"title": "青松云海 · 蜀山名动天下",
-		"backdrop": "res://assets/art/battle_plates/plate_pine_cliff.webp",
+		"backdrop": "res://assets/art/stroll_scenes/stroll_pine_cliff.webp",
 		"allow_skip": true,
 		"beats": [
 			{
@@ -3694,14 +3694,14 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 	var tl := Label.new()
 	tl.text = str(info.get("title", "主线行程"))
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tl.add_theme_font_size_override("font_size", 15)
+	tl.add_theme_font_size_override("font_size", 17)
 	tl.add_theme_color_override("font_color", Color("#ffe29a"))
 	top_r.add_child(tl)
 
 	var steps_txt := " · ".join(info.get("steps", []) as Array)
 	var sl := Label.new()
 	sl.text = steps_txt
-	sl.add_theme_font_size_override("font_size", 13)
+	sl.add_theme_font_size_override("font_size", 15)
 	sl.add_theme_color_override("font_color", Color("#f2e8d2"))
 	vb.add_child(sl)
 
@@ -3711,7 +3711,7 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 		hl.name = "BannerHeroineHint"
 		hl.text = "◆ " + heroine_hint
 		hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hl.add_theme_font_size_override("font_size", 12)
+		hl.add_theme_font_size_override("font_size", 14)
 		hl.add_theme_color_override("font_color", Color("#f6b8c8") if is_hangzhou else Color("#ffb27a"))
 		vb.add_child(hl)
 		panel.offset_top -= 24
@@ -3724,7 +3724,7 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 	sb.name = "BannerCityStoryBtn"
 	sb.text = "★ 城中偶遇"
 	sb.custom_minimum_size = Vector2(114, 36)
-	sb.add_theme_font_size_override("font_size", 13)
+	sb.add_theme_font_size_override("font_size", 15)
 	var ss := StyleBoxFlat.new()
 	ss.bg_color = Color("#2f6356")
 	ss.border_color = Color("#d8b668")
@@ -3751,7 +3751,7 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 		nb.text = str(info.get("next_label", "前往主线战斗 ▶"))
 		nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nb.custom_minimum_size.y = 36
-		nb.add_theme_font_size_override("font_size", 14)
+		nb.add_theme_font_size_override("font_size", 16)
 		var ns := StyleBoxFlat.new()
 		ns.bg_color = Color("#74281f")
 		ns.border_color = Color("#ffe29a")

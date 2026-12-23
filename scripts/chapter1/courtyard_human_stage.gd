@@ -3483,7 +3483,7 @@ func _update_tags() -> void:
 			hb.add_child(icon_r)
 			var mlbl := Label.new()
 			mlbl.name = "MaskLabel"
-			mlbl.add_theme_font_size_override("font_size", 11)
+			mlbl.add_theme_font_size_override("font_size", 13)
 			hb.add_child(mlbl)
 			card.add_child(hb)
 			add_child(card)
@@ -3568,7 +3568,7 @@ func _update_tags() -> void:
 			p_lbl.name = "DamagePreview_%d" % pi
 			p_lbl.z_index = 6
 			p_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			p_lbl.add_theme_font_size_override("font_size", 13)
+			p_lbl.add_theme_font_size_override("font_size", 15)
 			add_child(p_lbl)
 			_damage_preview_labels[pi] = p_lbl
 		var prev_txt := str(_damage_preview_map[pi])

@@ -748,14 +748,14 @@ func _build_ui() -> void:
 		b_sb.set_corner_radius_all(8)
 		btn.add_theme_stylebox_override("normal", b_sb)
 		btn.add_theme_color_override("font_color", Color("#F4EFE6"))
-		btn.add_theme_font_size_override("font_size", 14)
+		btn.add_theme_font_size_override("font_size", 16)
 		btn.pressed.connect(open_corner_dialogue.bind(cid))
 		_arena_layer.add_child(btn)
 
 		var badge := Label.new()
 		badge.name = "CampCornerBadge_%s" % cid
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		badge.add_theme_font_size_override("font_size", 12)
+		badge.add_theme_font_size_override("font_size", 14)
 		badge.position = Vector2(0, -22)
 		badge.custom_minimum_size = Vector2(172, 20)
 		btn.add_child(badge)
@@ -780,7 +780,7 @@ func _build_ui() -> void:
 	solo_sb.set_corner_radius_all(8)
 	_solo_btn.add_theme_stylebox_override("normal", solo_sb)
 	_solo_btn.add_theme_color_override("font_color", Color("#E2E8F0"))
-	_solo_btn.add_theme_font_size_override("font_size", 13)
+	_solo_btn.add_theme_font_size_override("font_size", 15)
 	_solo_btn.pressed.connect(confirm_solo)
 	_arena_layer.add_child(_solo_btn)
 
@@ -809,14 +809,14 @@ func _build_ui() -> void:
 
 	var title_lbl := Label.new()
 	title_lbl.text = "第七章正线终幕 · 【承诺场 · 绝顶雪阶下】"
-	title_lbl.add_theme_font_size_override("font_size", 18)
+	title_lbl.add_theme_font_size_override("font_size", 20)
 	title_lbl.add_theme_color_override("font_color", Color("#F5E9C9"))
 	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr_row.add_child(title_lbl)
 
 	_timer_lbl = Label.new()
 	_timer_lbl.name = "CampTimerLbl"
-	_timer_lbl.add_theme_font_size_override("font_size", 16)
+	_timer_lbl.add_theme_font_size_override("font_size", 18)
 	_timer_lbl.add_theme_color_override("font_color", Color("#FFD166"))
 	hdr_row.add_child(_timer_lbl)
 
@@ -837,7 +837,7 @@ func _build_ui() -> void:
 	top_vb.add_child(_timer_bar)
 
 	_relic_lbl = Label.new()
-	_relic_lbl.add_theme_font_size_override("font_size", 13)
+	_relic_lbl.add_theme_font_size_override("font_size", 15)
 	_relic_lbl.add_theme_color_override("font_color", Color("#CBD5E1"))
 	top_vb.add_child(_relic_lbl)
 
@@ -849,7 +849,7 @@ func _build_ui() -> void:
 	top_vb.add_child(_sandbox_bar)
 	var pre_lbl := Label.new()
 	pre_lbl.text = "分支预设测试："
-	pre_lbl.add_theme_font_size_override("font_size", 12)
+	pre_lbl.add_theme_font_size_override("font_size", 14)
 	pre_lbl.add_theme_color_override("font_color", Color("#94A3B8"))
 	_sandbox_bar.add_child(pre_lbl)
 	var presets: Array[Dictionary] = [
@@ -861,7 +861,7 @@ func _build_ui() -> void:
 	for pr: Dictionary in presets:
 		var pb := Button.new()
 		pb.text = str(pr["label"])
-		pb.add_theme_font_size_override("font_size", 12)
+		pb.add_theme_font_size_override("font_size", 14)
 		var pt: Dictionary = (pr["patch"] as Dictionary).duplicate()
 		pt["active"] = true
 		pb.pressed.connect(func() -> void: present(pt, true))
@@ -883,7 +883,7 @@ func _build_ui() -> void:
 	_hint_lbl = Label.new()
 	_hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_hint_lbl.add_theme_font_size_override("font_size", 14)
+	_hint_lbl.add_theme_font_size_override("font_size", 16)
 	_hint_lbl.add_theme_color_override("font_color", Color("#E2E8F0"))
 	bot_bar.add_child(_hint_lbl)
 
@@ -925,7 +925,7 @@ func _build_ui() -> void:
 	d_right.add_child(_dialog_title)
 
 	_dialog_status = Label.new()
-	_dialog_status.add_theme_font_size_override("font_size", 14)
+	_dialog_status.add_theme_font_size_override("font_size", 16)
 	_dialog_status.add_theme_color_override("font_color", Color("#93C5FD"))
 	d_right.add_child(_dialog_status)
 
@@ -943,14 +943,14 @@ func _build_ui() -> void:
 	_dialog_accept_btn = Button.new()
 	_dialog_accept_btn.name = "PromiseConfirmBtn"
 	_dialog_accept_btn.custom_minimum_size = Vector2(220, 44)
-	_dialog_accept_btn.add_theme_font_size_override("font_size", 15)
+	_dialog_accept_btn.add_theme_font_size_override("font_size", 17)
 	_dialog_accept_btn.pressed.connect(func() -> void: confirm_handover(_dialogue_open_corner))
 	d_btns.add_child(_dialog_accept_btn)
 
 	_dialog_decline_btn = Button.new()
 	_dialog_decline_btn.name = "PromiseDeclineBtn"
 	_dialog_decline_btn.custom_minimum_size = Vector2(180, 44)
-	_dialog_decline_btn.add_theme_font_size_override("font_size", 14)
+	_dialog_decline_btn.add_theme_font_size_override("font_size", 16)
 	_dialog_decline_btn.pressed.connect(_close_corner_dialogue)
 	d_btns.add_child(_dialog_decline_btn)
 
@@ -978,7 +978,7 @@ func _build_ui() -> void:
 	_epilogue_body = Label.new()
 	_epilogue_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_epilogue_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_epilogue_body.add_theme_font_size_override("font_size", 15)
+	_epilogue_body.add_theme_font_size_override("font_size", 17)
 	_epilogue_body.add_theme_color_override("font_color", Color("#E8EDF5"))
 	ep_vb.add_child(_epilogue_body)
 
