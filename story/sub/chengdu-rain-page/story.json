@@ -1,0 +1,569 @@
+{
+  "title": "一页雨痕",
+  "credit": "《蜀》原创成都支线",
+  "historical_reference": "https://www.cddfct.cn/",
+  "historical_context": "取材于唐宋成都罗城和城西青羊、浣花一带。祠前为宋式演绎，故事中的修门记、纸页和邻里为虚构。",
+  "characters": {
+    "shao_li": {
+      "name": "邵砾",
+      "role": "大西门石工",
+      "portrait": ""
+    },
+    "qin_rui": {
+      "name": "秦芮",
+      "role": "大西门补漆工",
+      "portrait": ""
+    },
+    "yan_shuying": {
+      "name": "晏疏影",
+      "role": "青羊肆纸衣匠",
+      "portrait": ""
+    },
+    "rong_biao": {
+      "name": "荣标",
+      "role": "青羊肆磨剪人",
+      "portrait": ""
+    },
+    "zhi_ling": {
+      "name": "迟菱",
+      "role": "百花潭理叶人",
+      "portrait": ""
+    },
+    "lu_xiaohuan": {
+      "name": "卢小环",
+      "role": "百花潭调弦人",
+      "portrait": ""
+    },
+    "liu_zhiheng": {
+      "name": "柳知衡",
+      "role": "祠前抄书人",
+      "portrait": ""
+    },
+    "zheng_manchun": {
+      "name": "郑满春",
+      "role": "祠前看院人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "shao_li": {
+      "background": "记得城墙上哪一角最后干透。看晚归的人绕坑，就会先把剩石块都堆到背墙面。",
+      "opening_line": "听脚下的响，闷一声便绕过去。",
+      "work": "巡城砖、搬散石、给过门人留落脚处"
+    },
+    "qin_rui": {
+      "background": "手上总算不清银钱，可只凭旧门上一点色就认得出是哪家的漆。",
+      "opening_line": "这块颜色还湿，贴墙的袖子收一收。",
+      "work": "试漆色、整理木牌、回屋檐收刷子"
+    },
+    "yan_shuying": {
+      "background": "年轻时想拜剪刀师傅，先学会拿自己的旧褂练手。现在旧布外面照样收得整齐。",
+      "opening_line": "线是新换的，布还是你那一件。",
+      "work": "裁纸封、缝布夹、在摊前晾夹子"
+    },
+    "rong_biao": {
+      "background": "一把短剪曾传给女儿，借出去就没收回，他后来才知道她靠它换了一个正经活。",
+      "opening_line": "剪子别试在袖口，试在我这张旧纸上。",
+      "work": "磨剪脚、收皮片、往摊边送修好的剪"
+    },
+    "zhi_ling": {
+      "background": "自家是种菜的，来池边做工以后才知道同一双手也能给人留一处清凉。",
+      "opening_line": "这边水深一点，你站在石缝外头。",
+      "work": "挑叶、翻纸、沿水边收干纸"
+    },
+    "lu_xiaohuan": {
+      "background": "琴囊一直保留祖母缝的旧角，她为怕弦潮总住两边有风的地方。",
+      "opening_line": "一根弦回了潮，安静一会儿就听得出。",
+      "work": "试松紧、收弦轴、顺岸听水"
+    },
+    "liu_zhiheng": {
+      "background": "新来时先抄了一张街巷图给自己认路。后来发现看不清的问路人比读者多，转抄了大字版。",
+      "opening_line": "图在雨里看不清，你记住池边那一面。",
+      "work": "压卷角、抄短札、往廊下收旧字"
+    },
+    "zheng_manchun": {
+      "background": "每回树结果总先把靠巷口的矮枝绑起来，给抬布架的人让出肩膀的位置。",
+      "opening_line": "别踩那片亮石，猫刚打翻半盏水。",
+      "work": "收竹夹、整理纸页、给来人让出长凳"
+    }
+  },
+  "flags": {
+    "rain_page_collected": false,
+    "rain_page_protected": false,
+    "rain_page_traced": false,
+    "rain_page_dry": false,
+    "rain_page_closed": false,
+    "rain_page_posted": false
+  },
+  "actions": {
+    "rain_page_gate": {
+      "label": "捡起门脚湿纸",
+      "description": "捡起门脚湿纸",
+      "scenes": [
+        "chengdu_west_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "rain_page_collected": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "rain_page_gate",
+      "target_scene": "",
+      "result": "邵砾在修砖旁压住一张被雨打湿的纸。",
+      "character": "shao_li"
+    },
+    "rain_page_collect": {
+      "label": "带湿纸找晏疏影",
+      "description": "带湿纸找晏疏影",
+      "scenes": [
+        "chengdu_west_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "rain_page_collected": false
+        }
+      },
+      "set_flags": {
+        "rain_page_collected": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "邵砾交出近年换砖的记纸。三行名字沾了水，折角渗出一道洇痕。青羊肆的晏疏影能替它做纸夹。",
+      "character": "shao_li"
+    },
+    "rain_page_paper": {
+      "label": "选一张衬纸",
+      "description": "选一张衬纸",
+      "scenes": [
+        "chengdu_qingyang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "rain_page_collected": true,
+          "rain_page_protected": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "rain_page_paper",
+      "target_scene": "",
+      "result": "晏疏影在灯下看湿纸边缘的水路。",
+      "character": "yan_shuying"
+    },
+    "rain_page_edge": {
+      "label": "沿水边另摹一条线",
+      "description": "沿水边另摹一条线",
+      "scenes": [
+        "chengdu_qingyang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "rain_page_collected": true,
+          "rain_page_protected": false
+        }
+      },
+      "set_flags": {
+        "rain_page_protected": true,
+        "rain_page_traced": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "晏疏影给湿纸加了松边的纸夹，在托纸上勾出水边。到百花潭请迟菱把纸托干。",
+      "character": "yan_shuying"
+    },
+    "rain_page_blank": {
+      "label": "留白，先保住原纸",
+      "description": "留白，先保住原纸",
+      "scenes": [
+        "chengdu_qingyang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "rain_page_collected": true,
+          "rain_page_protected": false
+        }
+      },
+      "set_flags": {
+        "rain_page_protected": true,
+        "rain_page_traced": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "晏疏影用素纸给原页留出空框，纸背垫软布。到百花潭请迟菱把纸托干。",
+      "character": "yan_shuying"
+    },
+    "rain_page_drying": {
+      "label": "把纸放上晒架",
+      "description": "把纸放上晒架",
+      "scenes": [
+        "chengdu_baihua"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "rain_page_protected": true,
+          "rain_page_dry": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "rain_page_drying",
+      "target_scene": "",
+      "result": "迟菱把湿纸夹移到溪边背风的纸架上。",
+      "character": "zhi_ling"
+    },
+    "rain_page_support": {
+      "label": "托底平摊，揭开湿布",
+      "description": "托底平摊，揭开湿布",
+      "scenes": [
+        "chengdu_baihua"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "rain_page_protected": true,
+          "rain_page_dry": false
+        }
+      },
+      "set_flags": {
+        "rain_page_dry": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "迟菱把垫布从背后一点点揭开。纸最浅的一笔仍在，读得出「十六，辛家先到」。到祠前请柳知衡保存这页修门记。",
+      "character": "zhi_ling"
+    },
+    "rain_page_finish": {
+      "label": "安放修门记",
+      "description": "安放修门记",
+      "scenes": [
+        "chengdu_wuhou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "rain_page_dry": true,
+          "rain_page_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "rain_page_finish",
+      "target_scene": "",
+      "result": "柳知衡擦净小案，把那页修门记接了过来。",
+      "character": "liu_zhiheng"
+    },
+    "rain_page_posting": {
+      "label": "抄一页摆在廊下",
+      "description": "抄一页摆在廊下",
+      "scenes": [
+        "chengdu_wuhou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "rain_page_dry": true,
+          "rain_page_closed": false
+        }
+      },
+      "set_flags": {
+        "rain_page_closed": true,
+        "rain_page_posted": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "柳知衡逐户抄下这次修门的人名，把副页放在廊下可翻处。原页和仍能看出的雨边一并收进匣子。",
+      "character": "liu_zhiheng"
+    },
+    "rain_page_album": {
+      "label": "夹进簿子留给邻里传看",
+      "description": "夹进簿子留给邻里传看",
+      "scenes": [
+        "chengdu_wuhou"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "rain_page_dry": true,
+          "rain_page_closed": false
+        }
+      },
+      "set_flags": {
+        "rain_page_closed": true,
+        "rain_page_posted": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "郑满春给修门记备了一只布夹，柳知衡留了下一页空白，往后换砖的邻里还能接着记。",
+      "character": "liu_zhiheng"
+    }
+  },
+  "events": {
+    "rain_page_gate": {
+      "title": "一页雨痕",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "choice",
+          "speaker": "shao_li",
+          "text": "这是城西换砖的记纸。秦芮怕夯土时弄脏，压到门脚，昨晚却被雨钻进去。三户人都来帮过忙，纸上最浅的那一行，偏是第一个来的人。",
+          "options": [
+            {
+              "id": "collect",
+              "label": "把湿纸托起来，去青羊肆",
+              "next": "done",
+              "action": "rain_page_collect",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先在墙边看看",
+              "next": "wait",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "done": {
+          "type": "end",
+          "text": "邵砾用两块薄木片夹住纸边，让它先在手上平着。"
+        },
+        "wait": {
+          "type": "end",
+          "text": "邵砾用一枚小砖压住翘起的角。"
+        }
+      }
+    },
+    "rain_page_paper": {
+      "title": "青羊肆 · 湿纸入夹",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "choice",
+          "speaker": "yan_shuying",
+          "text": "浸水的边正缩回去，别按。你可以在下面另摹一道水边，把雨到哪里也留下。或许就给原页留个空框，连洇开的位置都不去碰。",
+          "options": [
+            {
+              "id": "edge",
+              "label": "在托纸摹下雨痕",
+              "next": "edge",
+              "action": "rain_page_edge",
+              "conditions": {}
+            },
+            {
+              "id": "blank",
+              "label": "留白，只托原页",
+              "next": "blank",
+              "action": "rain_page_blank",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "再想想怎么留",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "edge": {
+          "type": "end",
+          "text": "她描完一段就把托纸换到旁边，免得墨落在原页上。"
+        },
+        "blank": {
+          "type": "end",
+          "text": "她把托纸的边压进布夹，最浅的一行先留在当中。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "晏疏影把纸夹撑开，等你折回来。"
+        }
+      }
+    },
+    "rain_page_drying": {
+      "title": "百花潭 · 三笔还在",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "zhi_ling",
+          "text": "我在晒叶的架上留了半面下风。纸骨还软，湿布贴得紧。别急着捏角，你先照我说的把它托住。",
+          "next": "hold"
+        },
+        "hold": {
+          "type": "choice",
+          "speaker": "zhi_ling",
+          "text": "往上一提会扯动纸角。要怎么让湿布离开这一页？",
+          "options": [
+            {
+              "id": "support",
+              "label": "托住底，再揭湿布",
+              "next": "supported",
+              "action": "rain_page_support",
+              "conditions": {}
+            },
+            {
+              "id": "pull",
+              "label": "捏住一角直接提",
+              "next": "torn",
+              "action": "",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "放在架上缓一缓",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "torn": {
+          "type": "say",
+          "speaker": "zhi_ling",
+          "text": "停一下。湿布还牵着一角，手再往上纸就容易跟着裂。让它贴着托纸平放，揭布时才好托住。",
+          "next": "safe"
+        },
+        "safe": {
+          "type": "end",
+          "text": "迟菱把托纸挪平，让你再试。"
+        },
+        "supported": {
+          "type": "end",
+          "text": "卢小环替你按住架脚，最淡的字随着水色退下显出来。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "迟菱将纸移到风小的一面。"
+        }
+      }
+    },
+    "rain_page_finish": {
+      "title": "祠前 · 一页雨痕",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "choice",
+          "speaker": "liu_zhiheng",
+          "text": "三户都还认得清，先到的名字也在。可以抄一页摆出去，下次从西门回来的人都能翻。也可以随原页进簿，给这三家传看，再留一页给以后补城砖的人。",
+          "options": [
+            {
+              "id": "posting",
+              "label": "抄一页摆在廊下",
+              "next": "posted",
+              "action": "rain_page_posting",
+              "conditions": {}
+            },
+            {
+              "id": "album",
+              "label": "夹进簿里，下一页留白",
+              "next": "book",
+              "action": "rain_page_album",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "让街坊先商量",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "posted": {
+          "type": "end",
+          "text": "柳知衡把副页让到廊边，把纸上第一行留得比平时宽些。"
+        },
+        "book": {
+          "type": "end",
+          "text": "郑满春在布夹上缝一道窄边，翻到空白张便能摸得出来。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "柳知衡把短札夹在掌下替你守一会儿。"
+        }
+      }
+    }
+  },
+  "stops": {
+    "rain_page_gate": {
+      "scene": "chengdu_west_gate",
+      "label": "邵砾 · 捡起门脚湿纸"
+    },
+    "rain_page_paper": {
+      "scene": "chengdu_qingyang",
+      "label": "晏疏影 · 选一张衬纸"
+    },
+    "rain_page_drying": {
+      "scene": "chengdu_baihua",
+      "label": "迟菱 · 把纸放上晒架"
+    },
+    "rain_page_finish": {
+      "scene": "chengdu_wuhou",
+      "label": "柳知衡 · 安放修门记"
+    }
+  }
+}

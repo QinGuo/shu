@@ -1,0 +1,42 @@
+{
+  "title": "同门先手",
+  "kind": "可选同门养成支线",
+  "status": "本机实施候选",
+  "cast": ["player_yanqiu", "disciple_tinglan"],
+  "previous": "shanxia-companion-drill/story.json",
+  "introductions": {
+    "root": "听岚绕过木匣。「你在这里站得住，我从外侧抢一步。」",
+    "stride": "听岚踏住旧脚印。「出去那一步你比我快。这里我守。」"
+  },
+  "events": {
+    "partner_opening": {
+      "title": "同门先手",
+      "start": "offer",
+      "nodes": {
+        "offer": {
+          "type": "choice",
+          "speaker": "disciple_tinglan",
+          "text": "听岚划了条短线。「一内一外。听见衣袖响，就知道头一步往哪儿落。」",
+          "options": [
+            {"id": "practice_partner_opening", "label": "陪听岚合一遍起手", "action": "learn_partner_opening", "next": "finish", "conditions": {}},
+            {"id": "partner_opening_later", "label": "今日先做别的事", "action": "", "next": "later", "conditions": {}}
+          ]
+        },
+        "finish": {
+          "type": "end",
+          "speaker": "disciple_tinglan",
+          "text": "最后一次，两柄木剑一前一后出鞘，从头到尾没碰着。听岚把木匣提回石阶边。「下回一起进场，就从这一步起。」"
+        },
+        "later": {
+          "type": "end",
+          "speaker": "disciple_tinglan",
+          "text": "听岚用脚把短线拨平。「好。你哪天有空，再叫我来。」"
+        }
+      }
+    }
+  },
+  "result_lines": {
+    "open_partner_opening": "沈听岚把木匣搬到两道旧脚印之间。",
+    "learn_partner_opening": "两人把不同的起手合在一处，收剑时各有一步空处可退。"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "scene": {
+    "hangzhou_liangzhu_dream": {
+      "label": "良渚一梦 · 史前水泽",
+      "description": "沿稻田边的土路走，看水从哪里漫上堤脚。",
+      "background": "res://assets/art/hangzhou_liangzhu_dream/dawn-terrace.webp",
+      "accent": "#567569",
+      "present": [
+        "player_yanqiu",
+        "dao_sheng"
+      ],
+      "actors": []
+    }
+  },
+  "characters": {
+    "dao_sheng": {
+      "name": "稻生",
+      "role": "泽边种稻人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "dao_sheng": {
+      "name": "稻生",
+      "role": "泽边种稻人",
+      "background": "小时候跟阿母在浅泽插秧，背上的苇席是她教他编的。前一晚起了风，他把旧席卷在背上，打算趁天亮前去看堤脚。",
+      "opening_line": "我阿母说，脚下的土先发凉，水才跟着来。你也去水口踩一踩？"
+    }
+  },
+  "initial_flags": {
+    "liangzhu_replica_understood": false,
+    "liangzhu_dream_water_seen": false,
+    "liangzhu_dream_helped": false
+  },
+  "activities": {
+    "liangzhu_enter_dream": {
+      "label": "入梦",
+      "description": "在仿琮案旁小坐。",
+      "result": "砚秋的手还搭在案沿。再抬眼，泽边已经有人在喊收稻了。",
+      "scenes": [
+        "hangzhou_liangzhu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liangzhu_replica_understood": true
+        }
+      },
+      "set_flags": {
+        "liangzhu_dream_water_seen": false,
+        "liangzhu_dream_helped": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_liangzhu_dream",
+      "target_entry": "dream_start"
+    },
+    "liangzhu_dream_watch_water": {
+      "label": "察水口",
+      "description": "看浅水流向与堤脚。",
+      "result": "水沿芦根往东淌，一到缺口便卷起浑泥。离水最近的两只稻篮还搁在低处。",
+      "scenes": [
+        "hangzhou_liangzhu_dream"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "liangzhu_dream_water_seen": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_dream_open_task": {
+      "label": "搭把手",
+      "description": "和稻生商量先处理哪一头。",
+      "result": "稻生从肩上卸下苇席。",
+      "scenes": [
+        "hangzhou_liangzhu_dream"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "liangzhu_dream_water_seen": true,
+          "liangzhu_dream_helped": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "liangzhu_dream_rising_water"
+    },
+    "liangzhu_dream_keep_bank": {
+      "label": "梦里护堤",
+      "description": "用苇席和湿泥压住缺口。",
+      "result": "砚秋把苇席铺在缺口，用泥压实两头。脚下的浑水慢了下来，稻生已把两篮稻挪到了高处。",
+      "scenes": [
+        "hangzhou_liangzhu_dream"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "liangzhu_dream_helped": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_dream_move_rice": {
+      "label": "梦里抬稻",
+      "description": "把低处的稻篮抬上干地。",
+      "result": "砚秋把两篮稻抬上干地，篮底还沾着湿泥。回头时，稻生正用苇席和湿泥压住缺口。",
+      "scenes": [
+        "hangzhou_liangzhu_dream"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "liangzhu_dream_helped": true
+      },
+      "once_key": "",
+      "bonuses": []
+    },
+    "liangzhu_dream_wake": {
+      "label": "醒来",
+      "description": "沿土路走回棚前。",
+      "result": "砚秋在仿琮案边醒来。陆青禾还在棚外晾坯，砚秋趁梦没散，翻开手札。",
+      "scenes": [
+        "hangzhou_liangzhu_dream"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "target_scene": "hangzhou_liangzhu",
+      "target_entry": "dream_shed"
+    }
+  },
+  "events": {
+    "liangzhu_dream_rising_water": {
+      "title": "堤脚涨水",
+      "start": "choose",
+      "nodes": {
+        "choose": {
+          "type": "choice",
+          "speaker": "dao_sheng",
+          "text": "水贴着堤脚爬，靠水的稻篮也快湿了。你先搭把手，我去做另一件。",
+          "options": [
+            {
+              "id": "bank",
+              "label": "先护堤",
+              "action": "liangzhu_dream_keep_bank",
+              "next": "bank",
+              "conditions": {}
+            },
+            {
+              "id": "rice",
+              "label": "先抬稻篮",
+              "action": "liangzhu_dream_move_rice",
+              "next": "rice",
+              "conditions": {}
+            },
+            {
+              "id": "later",
+              "label": "我再看看",
+              "action": "",
+              "next": "later",
+              "conditions": {}
+            }
+          ]
+        },
+        "bank": {
+          "type": "end",
+          "text": "苇席上的水缓了。稻生隔着土路扬起沾泥的两只手。"
+        },
+        "rice": {
+          "type": "end",
+          "text": "最后一只篓子落在干土上，里头的稻粒沙沙地响。"
+        },
+        "later": {
+          "type": "end",
+          "text": "稻生把苇席放在脚边，等砚秋看清水的来路。"
+        }
+      }
+    }
+  }
+}

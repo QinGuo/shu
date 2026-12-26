@@ -1,0 +1,920 @@
+{
+  "schema_version": 1,
+  "id": "town_tea_two_notes",
+  "title": "茶钱两记",
+  "status": "2026-11-06 原创可玩候选，待试玩；不是已批准最终剧情",
+  "authorship": "Codex，按用户批准的茶街短事件方向原创；不复制参考游戏文本。",
+  "scope": "同一茶街、掌柜与坐客，两条线索、两种合理处理、返山反馈与重访；不加入医药、护送、战斗、硬性期限或额外人物。",
+  "premise": "一盏茶二文，先欠后付；掌柜把欠记与收款写在同页，湿痕模糊收字与销欠短划。两人没有恶意，逐笔核整页或耐心复述顺序都能查清。",
+  "rules": {
+    "reading": "走路、查看、阅读和交谈不额外计时；两线索读完结束节点才登记。",
+    "ledger_route": "重抄并核整页花1时辰，0精力；为核对期间同时照应铺务留出时间，不用现实等待表示。",
+    "listen_route": "已接受师傅调息后可用；把已听到的普通话语按顺序复述，请当事人自己补全，0时辰，不是超常听力。",
+    "resolution": "两路线互斥，一次结算，无金钱、道德值或额外属性奖励。",
+    "interruption": "可在各次交谈间保存、返山或继续修炼；未读完的线索不登记，已处理结果不回滚。"
+  },
+  "characters": {
+    "player_yanqiu": {
+      "name": "江砚秋",
+      "role": "入门弟子",
+      "portrait": "res://assets/art/v2/jiang-yanqiu-v2.png"
+    },
+    "mentor_zhixian": {
+      "name": "叶知闲",
+      "role": "掌门与生活导师",
+      "portrait": "res://assets/art/v2/ye-zhixian-v2.png"
+    },
+    "errand_tea_seller": {
+      "name": "茶铺掌柜",
+      "role": "把账记清，也把话说开",
+      "portrait": ""
+    },
+    "errand_tea_patron": {
+      "name": "灰衣茶客",
+      "role": "在门前歇脚的熟客",
+      "portrait": ""
+    }
+  },
+  "initial_flags": {
+    "errand_started": false,
+    "errand_ledger_seen": false,
+    "errand_patron_heard": false,
+    "errand_resolved": false,
+    "errand_route_ledger": false,
+    "errand_route_listen": false,
+    "errand_reported": false
+  },
+  "events": {
+    "errand_seller_hub": {
+      "title": "茶钱两记 · 柜前",
+      "start": "hub",
+      "nodes": {
+        "hub": {
+          "type": "choice",
+          "speaker": "errand_tea_seller",
+          "text": "账簿还摊在柜边，杯子也有了落处。你想先说哪一件？",
+          "options": [
+            {
+              "id": "inspect_ledger",
+              "label": "看看受潮的账角（免费）",
+              "next": "ledger_01",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_resolved": false
+                }
+              }
+            },
+            {
+              "id": "discuss_methods",
+              "label": "商量怎样把这两笔核清",
+              "next": "methods",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_ledger_seen": true,
+                  "errand_patron_heard": true,
+                  "errand_resolved": false
+                }
+              }
+            },
+            {
+              "id": "afterwards",
+              "label": "问问后来记账可还顺当",
+              "next": "revisit",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_resolved": true
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "先在街上走走",
+              "next": "leave",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {}
+              }
+            }
+          ]
+        },
+        "ledger_01": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "方才擦桌，水沿着抹布滴下来，偏偏落在这页边上。上头、下头都像是“茶，二文”，他却说只坐过这一回。",
+          "next": "ledger_02"
+        },
+        "ledger_02": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "长凳上那位客人？",
+          "next": "ledger_03"
+        },
+        "ledger_03": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "嗯。他常来，倒不是赖这两文。我也怕自己忙中记岔了，收两回钱，往后还怎么请人坐。",
+          "next": "ledger_04"
+        },
+        "ledger_04": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "我能看看这两行吗？只看与他这盏茶有关的地方。",
+          "next": "ledger_05"
+        },
+        "ledger_05": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "你看。第一行靠边，第二行往里收了一字。平日欠着的、后来收回的，我都顺手写在这页上，省得翻来翻去。",
+          "next": "ledger_06"
+        },
+        "ledger_06": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "第二行前面有一团淡墨，像是一个字化开了。第一行末尾还有半截短划，没接到边。",
+          "next": "ledger_07"
+        },
+        "ledger_07": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "是。原来写了什么，如今光凭字形，我也不敢硬认。抹布一沾，轻的几笔就糊了。",
+          "next": "ledger_08"
+        },
+        "ledger_08": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "这里写了两次“二”，可还不能说他喝了两盏，或者付了两次。得把每一笔在记什么弄明白。",
+          "next": "ledger_09"
+        },
+        "ledger_09": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "这话稳妥。他还坐在门前，你听听他的记性。我忙着照应炉子，有些先后，兴许真记混了。",
+          "next": "ledger_10"
+        },
+        "ledger_10": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "我先不替哪边下结论。看过账，再听他把经过说完。",
+          "next": "ledger_end"
+        },
+        "ledger_end": {
+          "type": "end",
+          "text": "所见已记：账角有两行“茶二”，第二行前一字和第一行末尾短划被水晕开；掌柜把欠记与收款写在同页。两行数字本身不能证明买了两盏。到门前长凳旁听听茶客。",
+          "set_flags": {
+            "errand_ledger_seen": true
+          }
+        },
+        "methods": {
+          "type": "choice",
+          "speaker": "player_yanqiu",
+          "text": "账角看过了，茶客的经过也听全了。核清以后不再向他收一次；还差把理由说明白。",
+          "options": [
+            {
+              "id": "ledger_route",
+              "label": "逐笔核整页（1时辰 · 不扣精力）",
+              "next": "ledger_route_01",
+              "action": "errand_reconcile_ledger",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_ledger_seen": true,
+                  "errand_patron_heard": true,
+                  "errand_resolved": false
+                }
+              }
+            },
+            {
+              "id": "listen_route",
+              "label": "先听完，再复述（已随师调息 · 交谈不计时）",
+              "next": "listen_route_01",
+              "action": "errand_recall_sequence",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_ledger_seen": true,
+                  "errand_patron_heard": true,
+                  "mentor_lesson_accepted": true,
+                  "errand_resolved": false
+                }
+              }
+            },
+            {
+              "id": "think_later",
+              "label": "先想想，稍后再来",
+              "next": "leave",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {}
+              }
+            }
+          ]
+        },
+        "ledger_route_01": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "先别认那团糊墨。我帮你把这半页另抄一遍，应当收的写一边，已经收进匣里的写一边。",
+          "next": "ledger_route_02"
+        },
+        "ledger_route_02": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "也好。我得照应炉子，你慢慢对；有一笔不明白便叫我，不用替我猜。",
+          "next": "ledger_route_03"
+        },
+        "ledger_route_03": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "这一盏原先欠二文，后来实收也是二文。应收与实收相抵，便清了。若把两行都算成新开的茶，钱匣反倒对不上。",
+          "next": "ledger_route_04"
+        },
+        "ledger_route_04": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "对上了。第二行本来是“收茶二”，第一行那截短划是我销欠的记号。一个被水化开，一个没划到底。",
+          "next": "ledger_route_05"
+        },
+        "ledger_route_05": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "重抄这一遍，前后的几笔也都接得上。以后把欠记和实收分开，少靠一小划认事。",
+          "next": "ledger_route_06"
+        },
+        "ledger_route_06": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "我在新页上分两栏。你的茶账清了，也劳你陪着核这么久。",
+          "next": "ledger_route_07"
+        },
+        "ledger_route_07": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "清楚就好。我方才只顾说没添第二盏，若早点说出何时付的钱，也省些工夫。",
+          "next": "ledger_route_08"
+        },
+        "ledger_route_08": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "两边都记得一半，添起来才是一整笔。今日多坐一会儿，换明日少费口舌。",
+          "next": "ledger_route_09"
+        },
+        "ledger_route_09": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "往后你再来，瞧瞧我这两栏还乱不乱。",
+          "next": "resolved_end"
+        },
+        "listen_route_01": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "师父让我调息时，我总想赶着说下一句。今日也差点只听见“二文”就去争谁记错。容我先把两位的话接起来。",
+          "next": "listen_route_02"
+        },
+        "listen_route_02": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "你坐下时说先记着这一盏；掌柜记了“茶二”。后来你请他添热水，正好从袖里摸出零钱，把前头欠的二文付了。是这样吗？",
+          "next": "listen_route_03"
+        },
+        "listen_route_03": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "是，我那时还说了句“添水不添茶”。只顾回味这句话，刚才倒把同时付钱的事说在后头了。",
+          "next": "listen_route_04"
+        },
+        "listen_route_04": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "我接钱时，也回过一句“收下，前头那盏清了”。然后才添水。对，我是在第二行补记收款。",
+          "next": "listen_route_05"
+        },
+        "listen_route_05": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "那第二行记的是把欠钱收回来，不是再卖一盏。第一行欠二，第二行收二，两件事各记一次，合起来恰好结清。",
+          "next": "listen_route_06"
+        },
+        "listen_route_06": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "是“收茶二”。我想起下笔时那句“收下”了。字糊了，话还接得上。",
+          "next": "listen_route_07"
+        },
+        "listen_route_07": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "我也想明白了：你问的是这行钱怎么记，我答的却是喝没喝第二盏。越答越像两回事。",
+          "next": "listen_route_08"
+        },
+        "listen_route_08": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "以后收下钱，我当面把“这一盏已结”说全，也请客人应一声。字可以晾干，话可别只说半截。",
+          "next": "listen_route_09"
+        },
+        "listen_route_09": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "不必谁比谁记性好。先让一句话落稳，再接下一句，就省得替旁人抢着说了。",
+          "next": "resolved_end"
+        },
+        "resolved_end": {
+          "type": "end",
+          "text": "茶钱终于核清，柜前的两个人都松了口气。你把经过记在札记里，回山时可以与师父说说；下次路过，也不妨问问他们后来怎样记账。"
+        },
+        "revisit": {
+          "type": "choice",
+          "speaker": "errand_tea_seller",
+          "text": "账已经清了。你问的是后来哪一件？",
+          "options": [
+            {
+              "id": "ledger_followup",
+              "label": "看看新账页的两栏",
+              "next": "ledger_after_01",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_route_ledger": true
+                }
+              }
+            },
+            {
+              "id": "listen_followup",
+              "label": "问问收茶钱时的那句话",
+              "next": "listen_after_01",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_route_listen": true
+                }
+              }
+            },
+            {
+              "id": "leave_after",
+              "label": "不打扰了",
+              "next": "leave",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {}
+              }
+            }
+          ]
+        },
+        "ledger_after_01": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "瞧，左边应收，右边实收。今日再忙，我也留着空隙，不把两笔挤成一团。",
+          "next": "ledger_after_02"
+        },
+        "ledger_after_02": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "那位茶客这一盏呢？",
+          "next": "ledger_after_03"
+        },
+        "ledger_after_03": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "两边相抵，已清。你上回陪我重抄的工夫，倒替往后的我省了心。",
+          "next": "after_end"
+        },
+        "listen_after_01": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "刚才收钱，我说了“这一盏已结”，他也应了“前头那盏”。两边一接，才往下忙。",
+          "next": "listen_after_02"
+        },
+        "listen_after_02": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "听着多了半句话。",
+          "next": "listen_after_03"
+        },
+        "listen_after_03": {
+          "type": "say",
+          "speaker": "errand_tea_seller",
+          "text": "多半句，不多一场误会。你教我这法子，我记着。",
+          "next": "after_end"
+        },
+        "after_end": {
+          "type": "end",
+          "text": "掌柜记着你上回帮忙的办法，与你说笑两句，又去照应炉火。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "你离开柜前。已读完的所见与已做的处理保留；想继续时，走近掌柜或门前茶客即可。"
+        }
+      }
+    },
+    "errand_patron_hub": {
+      "title": "茶钱两记 · 长凳旁",
+      "start": "hub",
+      "nodes": {
+        "hub": {
+          "type": "choice",
+          "speaker": "errand_tea_patron",
+          "text": "灰衣茶客把杯子搁稳，往凳边让了让。你站在外侧，正好听他说话。",
+          "options": [
+            {
+              "id": "hear_account",
+              "label": "听他说说这一盏茶（免费）",
+              "next": "account_01",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_resolved": false
+                }
+              }
+            },
+            {
+              "id": "afterwards",
+              "label": "问问后来付茶钱的事",
+              "next": "revisit",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_resolved": true
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "先告辞",
+              "next": "leave",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {}
+              }
+            }
+          ]
+        },
+        "account_01": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "我就坐了这一回。掌柜问“茶钱两笔，对不对”，我一听“两笔”，便以为他算了两盏。",
+          "next": "account_02"
+        },
+        "account_02": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "从你坐下的时候说起吧。不急着论对错，我想听听中间还做过什么。",
+          "next": "account_03"
+        },
+        "account_03": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "刚来时零钱压在袖底，懒得翻，便说这盏先记着。后来杯里凉了，我请他添些热水。",
+          "next": "account_04"
+        },
+        "account_04": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "添水的时候，你付钱了吗？",
+          "next": "account_05"
+        },
+        "account_05": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "付了。我正好把零钱摸出来，二文放到他手上。可我没再点茶，只添水。铺里续水原不另收钱。",
+          "next": "account_06"
+        },
+        "account_06": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "他拿到钱，先做了什么？",
+          "next": "account_07"
+        },
+        "account_07": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "收进匣里，说了句话，又提笔写了一行，才拎壶给我添水。我忙着扶杯，没看清那行字。",
+          "next": "account_08"
+        },
+        "account_08": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "他说的原话，你还记得吗？",
+          "next": "account_09"
+        },
+        "account_09": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "只记得有“前头那盏”，开头似乎是“收下”。我没追着听，心里想着水别倒满，烫手。",
+          "next": "account_10"
+        },
+        "account_10": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "所以你记得先让他记账，后来交过二文；没再点第二盏。他写第二行之前，已经把钱收了。",
+          "next": "account_11"
+        },
+        "account_11": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "没错。我也不说他存心多收，只怕大家各顾着手上的活，把一句话听成半句。你跟他慢慢讲，我就在这儿。",
+          "next": "account_end"
+        },
+        "account_end": {
+          "type": "end",
+          "text": "说法已记：茶客先欠一盏二文，添免费热水时交了二文；掌柜收钱后才写第二行，并说到“前头那盏”。这来自茶客回忆，还需与账角及掌柜的解释互相核对。回柜前商量处理。",
+          "set_flags": {
+            "errand_patron_heard": true
+          }
+        },
+        "revisit": {
+          "type": "choice",
+          "speaker": "errand_tea_patron",
+          "text": "他掂了掂袖里的零钱，笑着摇头。你提起后来怎样结账。",
+          "options": [
+            {
+              "id": "ledger_followup",
+              "label": "问问新账页可好认",
+              "next": "ledger_after_01",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_route_ledger": true
+                }
+              }
+            },
+            {
+              "id": "listen_followup",
+              "label": "问问那句“这一盏已结”",
+              "next": "listen_after_01",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_route_listen": true
+                }
+              }
+            },
+            {
+              "id": "leave_after",
+              "label": "让他继续喝茶",
+              "next": "leave",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {}
+              }
+            }
+          ]
+        },
+        "ledger_after_01": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "如今看一眼两栏，就知道哪笔欠着，哪笔已经清了。方才我付钱，他还转过账簿让我看。",
+          "next": "ledger_after_02"
+        },
+        "ledger_after_02": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "不必再从糊墨里猜了。",
+          "next": "ledger_after_03"
+        },
+        "ledger_after_03": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "是。那天你没嫌两文钱的小事费工夫，这份耐心，我领情。",
+          "next": "after_end"
+        },
+        "listen_after_01": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "方才他一说“这一盏已结”，我便回“前头那盏”。钱和话都接住了，再喝也踏实。",
+          "next": "listen_after_02"
+        },
+        "listen_after_02": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "这回没顾着杯沿，把后半句漏掉？",
+          "next": "listen_after_03"
+        },
+        "listen_after_03": {
+          "type": "say",
+          "speaker": "errand_tea_patron",
+          "text": "没漏。也让他把话说完——我才发现，平日自己也抢得很快。",
+          "next": "after_end"
+        },
+        "after_end": {
+          "type": "end",
+          "text": "茶客朝柜前点点头，安心端起了杯子。茶钱虽小，两个人如今都说得明白了。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "茶客继续歇脚。已听完的说法保留，随时可以回柜前；若还没听完，稍后仍可再问。"
+        }
+      }
+    },
+    "errand_mentor_report": {
+      "title": "茶钱两记 · 回廊",
+      "start": "report_choice",
+      "nodes": {
+        "report_choice": {
+          "type": "choice",
+          "speaker": "mentor_zhixian",
+          "text": "下山这一趟，遇上什么让你记住的小事？",
+          "options": [
+            {
+              "id": "report_ledger",
+              "label": "说说逐笔核账的经过",
+              "next": "ledger_report_01",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_route_ledger": true,
+                  "errand_reported": false
+                }
+              }
+            },
+            {
+              "id": "report_listen",
+              "label": "说说先听完再复述的经过",
+              "next": "listen_report_01",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {
+                  "errand_route_listen": true,
+                  "errand_reported": false
+                }
+              }
+            },
+            {
+              "id": "later",
+              "label": "稍后再与师父说",
+              "next": "later_end",
+              "action": "",
+              "conditions": {
+                "stats_gte": {},
+                "flags": {}
+              }
+            }
+          ]
+        },
+        "ledger_report_01": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "茶铺两笔相似的字，差点当成两盏茶。我陪掌柜把半页账重抄了一遍，应收、实收分开，才看清一笔是欠记，一笔是还清。",
+          "next": "ledger_report_02"
+        },
+        "ledger_report_02": {
+          "type": "say",
+          "speaker": "mentor_zhixian",
+          "text": "花了些工夫？",
+          "next": "ledger_report_03"
+        },
+        "ledger_report_03": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "花了一时辰。他要照应炉子，我一笔笔对，不敢替看不清的字乱补。茶客也一直等着。",
+          "next": "ledger_report_04"
+        },
+        "ledger_report_04": {
+          "type": "say",
+          "speaker": "mentor_zhixian",
+          "text": "肯为小事把来龙去脉查实，是个好习惯。还有什么，能让下一回少费这份工夫？",
+          "next": "ledger_report_05"
+        },
+        "ledger_report_05": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "掌柜分了两栏。茶客也说，早些把付钱的先后讲清，就不会只争喝了几盏。",
+          "next": "ledger_report_06"
+        },
+        "ledger_report_06": {
+          "type": "say",
+          "speaker": "mentor_zhixian",
+          "text": "嗯。查清今日，也替明日留个明白。剑要收得稳，做完的事也要让人接得住。",
+          "next": "ledger_report_07"
+        },
+        "ledger_report_07": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "我原以为下山要办什么大事才算长进。这回带回来的，不过是别替一团糊墨抢着下断语。",
+          "next": "report_end"
+        },
+        "listen_report_01": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "茶铺那页账有些湿，两个人各记得半段。我差点急着分谁对谁错，忽然想起您让我先把气息放稳。",
+          "next": "listen_report_02"
+        },
+        "listen_report_02": {
+          "type": "say",
+          "speaker": "mentor_zhixian",
+          "text": "于是呢？",
+          "next": "listen_report_03"
+        },
+        "listen_report_03": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "我把听来的话按先后说了一遍，请他们补全。原来先欠二文，后来付二文；两行字记的是一盏茶的两件事。",
+          "next": "listen_report_04"
+        },
+        "listen_report_04": {
+          "type": "say",
+          "speaker": "mentor_zhixian",
+          "text": "你替他们记起来了？",
+          "next": "listen_report_05"
+        },
+        "listen_report_05": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "不是。我只把说话的地方让出来。掌柜自己记起收钱时说过什么，茶客也接上了没听完的后半句。",
+          "next": "listen_report_06"
+        },
+        "listen_report_06": {
+          "type": "say",
+          "speaker": "mentor_zhixian",
+          "text": "这就好。慢半步，不是叫你什么事都拖慢；是该听的还没听全时，别先拿自己的话盖住。",
+          "next": "listen_report_07"
+        },
+        "listen_report_07": {
+          "type": "say",
+          "speaker": "player_yanqiu",
+          "text": "他们约好以后收钱时当面说“这一盏已结”。那半句话没有多花时辰，倒省了重抄整页的工夫。",
+          "next": "listen_report_08"
+        },
+        "listen_report_08": {
+          "type": "say",
+          "speaker": "mentor_zhixian",
+          "text": "带着这份从容再去练剑。至于茶铺里的人，哪日路过，你听听他们后来怎么说。",
+          "next": "report_end"
+        },
+        "report_end": {
+          "type": "end",
+          "text": "你把茶街这趟小事说完，廊下雨声仍旧。师父让你记住今日的体会，得闲再去茶铺看看，也该继续练自己的剑了。",
+          "set_flags": {
+            "errand_reported": true
+          }
+        },
+        "later_end": {
+          "type": "end",
+          "text": "茶钱的结果已经保留，稍后仍可向师父说起；这次交谈不额外计时。"
+        }
+      }
+    }
+  },
+  "actions": {
+    "errand_talk_seller": {
+      "label": "与掌柜说话",
+      "description": "走近掌柜，免费查看账角或商量处理办法。",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "errand_started": true,
+        "town_tea_greeted": true,
+        "town_observed": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "errand_seller_hub",
+      "target_scene": "",
+      "result": "你在柜前停下，等掌柜把手里的杯子放稳。",
+      "character": "errand_tea_seller"
+    },
+    "errand_talk_patron": {
+      "label": "听茶客说说",
+      "description": "走到长凳旁免费交谈；听完才记下他所说的经过。",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {}
+      },
+      "set_flags": {
+        "errand_started": true,
+        "town_observed": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "errand_patron_hub",
+      "target_scene": "",
+      "result": "你在长凳外侧停步，向茶客打了声招呼。",
+      "character": "errand_tea_patron"
+    },
+    "errand_reconcile_ledger": {
+      "label": "逐笔核清整页",
+      "description": "协助掌柜重抄受潮的半页账，逐项对照实收与未收；花1时辰，不扣精力。",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 1,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "errand_ledger_seen": true,
+          "errand_patron_heard": true,
+          "errand_resolved": false
+        }
+      },
+      "set_flags": {
+        "errand_resolved": true,
+        "errand_route_ledger": true
+      },
+      "once_key": "errand_resolved",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "你花1时辰帮掌柜重抄并核对受潮的整页。茶客先欠二文、后来付二文，第二笔是收款，不能再向他收一次。掌柜改用分开的“应收／实收”两栏。",
+      "character": ""
+    },
+    "errand_recall_sequence": {
+      "label": "先听完，再复述次序",
+      "description": "想起师父让你先稳住气息的练习，耐心复述两人刚才各说一半的经过；交谈不额外计时，不扣精力。",
+      "scenes": [
+        "shanxia_town"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "errand_ledger_seen": true,
+          "errand_patron_heard": true,
+          "mentor_lesson_accepted": true,
+          "errand_resolved": false
+        }
+      },
+      "set_flags": {
+        "errand_resolved": true,
+        "errand_route_listen": true
+      },
+      "once_key": "errand_resolved",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "你把两人的话按先后复述完整，确认茶客先欠二文、后来付二文。第二笔记的是收款。两人约好以后当面说清“这一盏已结”；交谈不额外计时。",
+      "character": ""
+    },
+    "report_errand": {
+      "label": "说说茶铺那两笔账",
+      "description": "茶钱已经核清，回廊向师父说说你采用的办法；免费交流，不影响原有练剑复命。",
+      "scenes": [
+        "tingyu_corridor"
+      ],
+      "menu": true,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "errand_resolved": true,
+          "errand_reported": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "errand_mentor_report",
+      "target_scene": "",
+      "result": "你在廊下坐定，想起茶铺里那两行相似的字。",
+      "character": "mentor_zhixian"
+    }
+  },
+  "entry_text": {
+    "title": "茶钱两记",
+    "subtitle": "一页湿账，两个人的记性",
+    "description": "先到茶铺看账角，再听长凳上的茶客说完。两处所见都有了，选一种办法把两笔茶钱核清，再回山与师父聊聊。普通行走、阅读与交谈不额外计时；逐笔核整页花1时辰。",
+    "town_description": "掌柜正在整理受潮的账页。先走近他看看账角，再去门前长凳旁听茶客说说；了解两边后回掌柜处商量办法。普通行走、查看与交谈免费。",
+    "corridor_description": "叶知闲在廊下。可照常听教与练剑，也可下山到茶铺看看；城里那页湿账若已理清，回来向师父说说。往返各花1时辰。",
+    "arrival_result": "你花一时辰来到集镇。茶铺掌柜正摊开一页受潮的账，门前茶客也朝那边望了一眼。先走近掌柜看看账角，再到长凳旁听听茶客；查看与交谈不额外计时。"
+  }
+}

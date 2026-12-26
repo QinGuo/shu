@@ -1,0 +1,182 @@
+{
+  "chapter": "归廊记行",
+  "scene": "tingyu_corridor",
+  "characters": [
+    "江砚秋",
+    "叶知闲"
+  ],
+  "note": "城镇小案的可选收束，已有四种下山结果各有一段归廊回应。",
+  "activities": {
+    "open_journey_home_bridge": {
+      "label": "归廊记行",
+      "description": "与叶知闲回顾这趟下山，记下所经之事。",
+      "result": "叶知闲推来一册摊开的江湖志。"
+    },
+    "open_journey_home_relay": {
+      "label": "归廊记行",
+      "description": "与叶知闲回顾这趟下山，记下所经之事。",
+      "result": "叶知闲推来一册摊开的江湖志。"
+    },
+    "open_journey_home_road": {
+      "label": "归廊记行",
+      "description": "与叶知闲回顾这趟下山，记下所经之事。",
+      "result": "叶知闲推来一册摊开的江湖志。"
+    },
+    "open_journey_home_tray": {
+      "label": "归廊记行",
+      "description": "与叶知闲回顾这趟下山，记下所经之事。",
+      "result": "叶知闲推来一册摊开的江湖志。"
+    },
+    "inscribe_journey": {
+      "label": "归廊记行",
+      "description": "将这趟下山经过记入江湖志。",
+      "result": "这一程已记入江湖志。"
+    }
+  },
+  "events": {
+    "journey_home_bridge": {
+      "title": "石桥交割",
+      "summary": "江砚秋与沈听岚守住药篓，完成了石桥交割。",
+      "start": "question",
+      "nodes": {
+        "question": {
+          "type": "choice",
+          "speaker": "mentor_zhixian",
+          "text": "桥头那枚木签我已收好。你想想，那会儿是怎样一边看着来路，一边护住脚旁的药篓？",
+          "options": [
+            {
+              "id": "write_journey_entry",
+              "label": "记入江湖志",
+              "next": "inscribed",
+              "action": "inscribe_journey",
+              "conditions": {}
+            },
+            {
+              "id": "journey_later",
+              "label": "改日再写",
+              "next": "later",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "inscribed": {
+          "type": "end",
+          "text": "砚秋在「石桥」二字旁画下药篓落地的位置。"
+        },
+        "later": {
+          "type": "end",
+          "text": "叶知闲把江湖志留在桌上，等砚秋有空再写。"
+        }
+      }
+    },
+    "journey_home_relay": {
+      "title": "隔日补运",
+      "summary": "江砚秋与沈听岚首趟撤回，隔日重走石桥后交割。",
+      "start": "question",
+      "nodes": {
+        "question": {
+          "type": "choice",
+          "speaker": "mentor_zhixian",
+          "text": "第二趟你们换了站法。把头一回和这一回都写下来，日后翻看，才能看出哪一步改得好。",
+          "options": [
+            {
+              "id": "write_journey_entry",
+              "label": "记入江湖志",
+              "next": "inscribed",
+              "action": "inscribe_journey",
+              "conditions": {}
+            },
+            {
+              "id": "journey_later",
+              "label": "改日再写",
+              "next": "later",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "inscribed": {
+          "type": "end",
+          "text": "砚秋把两次上桥后的站位画在相邻的两页上。"
+        },
+        "later": {
+          "type": "end",
+          "text": "叶知闲把江湖志留在桌上，等砚秋有空再写。"
+        }
+      }
+    },
+    "journey_home_road": {
+      "title": "官道转递",
+      "summary": "药篓已交给行栈转走官道，对岸签收仍待回报。",
+      "start": "question",
+      "nodes": {
+        "question": {
+          "type": "choice",
+          "speaker": "mentor_zhixian",
+          "text": "行栈肯接后半段。你把交给谁写清，签收那一栏留给收货的人。",
+          "options": [
+            {
+              "id": "write_journey_entry",
+              "label": "记入江湖志",
+              "next": "inscribed",
+              "action": "inscribe_journey",
+              "conditions": {}
+            },
+            {
+              "id": "journey_later",
+              "label": "改日再写",
+              "next": "later",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "inscribed": {
+          "type": "end",
+          "text": "砚秋记下接手的是行栈，在签收处留了一行空白。"
+        },
+        "later": {
+          "type": "end",
+          "text": "叶知闲把江湖志留在桌上，等砚秋有空再写。"
+        }
+      }
+    },
+    "journey_home_tray": {
+      "title": "街西还匾",
+      "summary": "午时验货已经错过，江砚秋替苏阿禾把空竹匾还给了罗松年。",
+      "start": "question",
+      "nodes": {
+        "question": {
+          "type": "choice",
+          "speaker": "mentor_zhixian",
+          "text": "午时没赶上，空匾却送到了。罗师傅在街西哪一家，你趁还记得，写在页边吧。",
+          "options": [
+            {
+              "id": "write_journey_entry",
+              "label": "记入江湖志",
+              "next": "inscribed",
+              "action": "inscribe_journey",
+              "conditions": {}
+            },
+            {
+              "id": "journey_later",
+              "label": "改日再写",
+              "next": "later",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "inscribed": {
+          "type": "end",
+          "text": "砚秋顺着记忆画到街西，在罗松年的摊前圈了一个小点。"
+        },
+        "later": {
+          "type": "end",
+          "text": "叶知闲把江湖志留在桌上，等砚秋有空再写。"
+        }
+      }
+    }
+  }
+}

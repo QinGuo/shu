@@ -1,0 +1,813 @@
+{
+  "title": "城北与西郊",
+  "titles": [
+    "一寸水痕",
+    "桥柱旁的空纸",
+    "一页春水"
+  ],
+  "credit": "《蜀》原创人物及事件。历史地标取材见各来源。",
+  "historical_context": "游戏引用的升仙桥题柱为旧志流传，场景没有把今驷马桥当成宋代遗构。净因寺园池、昭觉寺与草堂按历史方位疏落布置。抄诗、记水和送客笺为虚构。",
+  "historical_reference": [
+    "https://detail.youzan.com/show/goods?alias=3nizsh1m2nnbr&from_source=gbox_seo",
+    "https://www.chnmuseum.cn/yj/xscg/xslw/201812/t20181224_36626.shtml",
+    "https://ctext.org/wiki.pl?chapter=400587&if=en&remap=gb",
+    "https://www.cuhk.edu.hk/ics/journal/articles/v21p023.pdf",
+    "https://m.thepaper.cn/newsDetail_forward_28679057",
+    "https://www.cddfct.cn/go-c11.htm",
+    "https://www.cddfct.cn/go-c114.htm",
+    "https://www.shidianguji.com/book/SBCK133/chapter/SBCK133_938"
+  ],
+  "characters": {
+    "tao_kanxi": {
+      "name": "陶勘溪",
+      "role": "墙脚量砖人",
+      "portrait": ""
+    },
+    "wei_lucheng": {
+      "name": "韦露澄",
+      "role": "净因寺护园人",
+      "portrait": ""
+    },
+    "wen_nanbai": {
+      "name": "温南白",
+      "role": "桥头代写送客笺",
+      "portrait": ""
+    },
+    "shi_tinghong": {
+      "name": "释听宏",
+      "role": "昭觉寺录客沙弥",
+      "portrait": ""
+    },
+    "qiao_qingfang": {
+      "name": "乔晴芳",
+      "role": "观前理笺人",
+      "portrait": ""
+    },
+    "ren_suiying": {
+      "name": "任穗影",
+      "role": "浣花溪洗衣人",
+      "portrait": ""
+    },
+    "jing_yitang": {
+      "name": "井一棠",
+      "role": "草堂抄诗人",
+      "portrait": ""
+    },
+    "mao_yin": {
+      "name": "毛隐",
+      "role": "草堂扫席人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "tao_kanxi": {
+      "background": "父亲一遇涨水便往墙边摆尺。他现在量砖总会留一只手，帮后面的人扶过湿滑地。",
+      "opening_line": "往下找最浅的划痕，上一场雨留的字还在。",
+      "work": "看砖尺、沿北垣巡看水痕"
+    },
+    "wei_lucheng": {
+      "background": "她儿时把木筛丢进池里，隔天在砖沟出口捡回。后来笃信每一件小物都有一条水路。",
+      "opening_line": "水拐弯会抛下一点浮皮，你顺它去找。",
+      "work": "清筛、看池深、巡视园门"
+    },
+    "wen_nanbai": {
+      "background": "他的第一封远行家书没有写出城的时刻，后来总替不会写的人多留一小截空纸。",
+      "opening_line": "送客的话可以很短，最紧的一件先说。",
+      "work": "认桥旧柱、代写短笺、整理木板"
+    },
+    "shi_tinghong": {
+      "background": "他进寺时没写清从哪条路来，被前辈留在门外重新辨方向。从此喜欢问人怎么走到这里。",
+      "opening_line": "写个来处吧，新来的小沙弥可以照这个来认你。",
+      "work": "收客笺、午后洒扫石道、记来路"
+    },
+    "qiao_qingfang": {
+      "background": "她常留出两张没写编号的笺，一张给急着去溪边的人，一张给每天最后才来的人。",
+      "opening_line": "风一起，纸就先告诉你它从哪里来。",
+      "work": "试风、理木笺、从影壁到台阶往返"
+    },
+    "ren_suiying": {
+      "background": "年少在溪里看到过天上白鸟的倒影，把它当成了雪，后来能单凭水纹认出哪里会淹袖口。",
+      "opening_line": "从水里读天，得先从倒过来的字开始。",
+      "work": "洗布、测水、沿汀边收布头"
+    },
+    "jing_yitang": {
+      "background": "他抄诗很快，初抄《客至》时却没从头到尾看一回实景。后来每到一个地方，等眼睛看足再提笔。",
+      "opening_line": "有人来抄字，也有人只想找块能看水的空地。",
+      "work": "抄诗、晒笺、上竹径会客"
+    },
+    "mao_yin": {
+      "background": "年轻赶船时听见岸上有人背诗，天快黑仍停船听完。现在他在客人进门前给窗台留一点光。",
+      "opening_line": "从茅檐看出去，读一行就停一停。",
+      "work": "拂席、扫竹叶、给借纸人铺案"
+    }
+  },
+  "stops": {
+    "outskirt_drain_start": {
+      "scene": "chengdu_northwall",
+      "label": "陶勘溪 · 比墙脚的两道水痕"
+    },
+    "outskirt_drain_see": {
+      "scene": "chengdu_jingyin",
+      "label": "到干砖边看水线"
+    },
+    "outskirt_drain_end": {
+      "scene": "chengdu_jingyin",
+      "label": "韦露澄 · 把干砖口的水线告诉韦露澄"
+    },
+    "outskirt_letter_start": {
+      "scene": "chengdu_shengxian",
+      "label": "温南白 · 听温南白说桥头旧事"
+    },
+    "outskirt_letter_end": {
+      "scene": "chengdu_zhaojue",
+      "label": "释听宏 · 交给释听宏半张送客笺"
+    },
+    "outskirt_poem_start": {
+      "scene": "chengdu_huanhua",
+      "label": "任穗影 · 分辨水上和水里的倒影"
+    },
+    "outskirt_poem_end": {
+      "scene": "chengdu_caotang",
+      "label": "井一棠 · 与井一棠校一页《客至》"
+    }
+  },
+  "actions": {
+    "outskirt_drain_start": {
+      "label": "比墙脚的两道水痕",
+      "description": "比墙脚的两道水痕",
+      "scenes": [
+        "chengdu_northwall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_drain_started": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "outskirt_drain_start",
+      "target_scene": "",
+      "result": "墙上的深线是旧雨，最下边浅线才是今天留下的。我看新水绕到寺园去了。记住这道浅线，到园里的干砖边比一比？",
+      "character": "tao_kanxi"
+    },
+    "outskirt_drain_start_note": {
+      "label": "记墙脚的浅线",
+      "description": "记墙脚的浅线",
+      "scenes": [
+        "chengdu_northwall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_drain_started": false
+        }
+      },
+      "set_flags": {
+        "out_drain_started": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "陶勘溪让你沿墙向西，到净因寺园林看排水沟的干砖口。",
+      "character": "tao_kanxi"
+    },
+    "outskirt_drain_see": {
+      "label": "到干砖边看水线",
+      "description": "到干砖边看水线",
+      "scenes": [
+        "chengdu_jingyin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_drain_started": true,
+          "out_drain_evidence": false
+        }
+      },
+      "set_flags": {
+        "out_drain_evidence": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "浅线和砖上湿边齐平，水已经往园池去了。土边的深痕原先在旧水位上。",
+      "character": ""
+    },
+    "outskirt_drain_end": {
+      "label": "把干砖口的水线告诉韦露澄",
+      "description": "把干砖口的水线告诉韦露澄",
+      "scenes": [
+        "chengdu_jingyin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_drain_evidence": true,
+          "out_drain_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "outskirt_drain_end",
+      "target_scene": "",
+      "result": "新水从砖口入园，雨大时也会折回墙脚。要留一条白尺在这儿，给过路的人也能看见，还是让园里把两种水位都登记在一本薄册里？",
+      "character": "wei_lucheng"
+    },
+    "outskirt_drain_end_mark": {
+      "label": "在干砖旁留白尺",
+      "description": "在干砖旁留白尺",
+      "scenes": [
+        "chengdu_jingyin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_drain_evidence": true,
+          "out_drain_closed": false
+        }
+      },
+      "set_flags": {
+        "out_drain_closed": true,
+        "out_drain_marked": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "白尺插在干砖边，浅迹一露出来便有人叫韦露澄去看。",
+      "character": "wei_lucheng"
+    },
+    "outskirt_drain_end_book": {
+      "label": "按日期记两道水线",
+      "description": "按日期记两道水线",
+      "scenes": [
+        "chengdu_jingyin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_drain_evidence": true,
+          "out_drain_closed": false
+        }
+      },
+      "set_flags": {
+        "out_drain_closed": true,
+        "out_drain_marked": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "韦露澄把新旧水线各画一笔，留薄册给园里轮值的人对照。",
+      "character": "wei_lucheng"
+    },
+    "outskirt_letter_start": {
+      "label": "听温南白说桥头旧事",
+      "description": "听温南白说桥头旧事",
+      "scenes": [
+        "chengdu_shengxian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_letter_started": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "outskirt_letter_start",
+      "target_scene": "",
+      "result": "桥头人爱谈相如题柱。传到我手里的说法有好几种。我在送客笺上只写了今日出门，剩下半张，想托昭觉寺替远行人收好。",
+      "character": "wen_nanbai"
+    },
+    "outskirt_letter_start_take": {
+      "label": "接过空了一半的送客笺",
+      "description": "接过空了一半的送客笺",
+      "scenes": [
+        "chengdu_shengxian"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_letter_started": false
+        }
+      },
+      "set_flags": {
+        "out_letter_started": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "温南白请你将半张空笺送到昭觉寺山门，请释听宏放到候客处。",
+      "character": "wen_nanbai"
+    },
+    "outskirt_letter_end": {
+      "label": "交给释听宏半张送客笺",
+      "description": "交给释听宏半张送客笺",
+      "scenes": [
+        "chengdu_zhaojue"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_letter_started": true,
+          "out_letter_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "outskirt_letter_end",
+      "target_scene": "",
+      "result": "我看见半张有字，另一半空着。可以分成几片，留给来的旅人各取一张。也可以整张夹在门册后，等送笺人的朋友亲自添一句。",
+      "character": "shi_tinghong"
+    },
+    "outskirt_letter_end_share": {
+      "label": "分作几片留给远客",
+      "description": "分作几片留给远客",
+      "scenes": [
+        "chengdu_zhaojue"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_letter_started": true,
+          "out_letter_closed": false
+        }
+      },
+      "set_flags": {
+        "out_letter_closed": true,
+        "out_letter_shared": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "释听宏在山门候客石旁搁了可取的笺片，留言夹里留出整齐的空位。",
+      "character": "shi_tinghong"
+    },
+    "outskirt_letter_end_whole": {
+      "label": "整张夹进来路门册",
+      "description": "整张夹进来路门册",
+      "scenes": [
+        "chengdu_zhaojue"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_letter_started": true,
+          "out_letter_closed": false
+        }
+      },
+      "set_flags": {
+        "out_letter_closed": true,
+        "out_letter_shared": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "半张空纸和温南白的送客原话留在同一册。来认路的人翻到它，仍能看见那一大块空白。",
+      "character": "shi_tinghong"
+    },
+    "outskirt_poem_start": {
+      "label": "分辨水上和水里的倒影",
+      "description": "分辨水上和水里的倒影",
+      "scenes": [
+        "chengdu_huanhua"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_poem_started": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "outskirt_poem_start",
+      "target_scene": "",
+      "result": "竹枝横过岸边，影子在水里却向另一头。井一棠抄《客至》时总问我怎么看诗里的春水。你若真从溪边过来，就能把这件小事说给他听。",
+      "character": "ren_suiying"
+    },
+    "outskirt_poem_start_know": {
+      "label": "记下倒影和溪流的不同",
+      "description": "记下倒影和溪流的不同",
+      "scenes": [
+        "chengdu_huanhua"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_poem_started": false
+        }
+      },
+      "set_flags": {
+        "out_poem_started": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "沿溪去草堂，把岸边倒影的去向告诉井一棠。",
+      "character": "ren_suiying"
+    },
+    "outskirt_poem_end": {
+      "label": "与井一棠校一页《客至》",
+      "description": "与井一棠校一页《客至》",
+      "scenes": [
+        "chengdu_caotang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_poem_started": true,
+          "out_poem_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "outskirt_poem_end",
+      "target_scene": "",
+      "result": "杜甫写「舍南舍北皆春水，但见群鸥日日来」。刚才我只顾把字排满。第一张抄出来了，下一张留诗给过路读，还是只留题名，让人自己写在溪边看见的东西？",
+      "character": "jing_yitang"
+    },
+    "outskirt_poem_end_poem": {
+      "label": "留下两行诗给来人读",
+      "description": "留下两行诗给来人读",
+      "scenes": [
+        "chengdu_caotang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_poem_started": true,
+          "out_poem_closed": false
+        }
+      },
+      "set_flags": {
+        "out_poem_closed": true,
+        "out_poem_copied": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "井一棠把两行诗压在窗沿，毛隐把看纸的位置朝溪边让了半步。",
+      "character": "jing_yitang"
+    },
+    "outskirt_poem_end_blank": {
+      "label": "留题名和一大片空白",
+      "description": "留题名和一大片空白",
+      "scenes": [
+        "chengdu_caotang"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "out_poem_started": true,
+          "out_poem_closed": false
+        }
+      },
+      "set_flags": {
+        "out_poem_closed": true,
+        "out_poem_copied": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "井一棠翻起空页。沿溪回来的人各记水、草、竹影中的一样。",
+      "character": "jing_yitang"
+    }
+  },
+  "events": {
+    "outskirt_drain_start": {
+      "title": "一寸水痕",
+      "start": "choose",
+      "nodes": {
+        "note": {
+          "type": "end",
+          "text": "他把尺拨到背面，朝寺园指了一下。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "他点了点头，把刚说到的那一页先放在桌边。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "tao_kanxi",
+          "text": "墙上的深线是旧雨，最下边浅线才是今天留下的。我看新水绕到寺园去了。记住这道浅线，到园里的干砖边比一比？",
+          "options": [
+            {
+              "id": "note",
+              "label": "记墙脚的浅线",
+              "next": "note",
+              "action": "outskirt_drain_start_note",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "outskirt_drain_end": {
+      "title": "一寸水痕",
+      "start": "choose",
+      "nodes": {
+        "mark": {
+          "type": "end",
+          "text": "她把白尺擦了一遍，转到砖拐角朝外的一面。"
+        },
+        "book": {
+          "type": "end",
+          "text": "她留出一行空白，等下一次雨后再记。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "她把手边的东西收稳，让你先沿小路走。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "wei_lucheng",
+          "text": "新水从砖口入园，雨大时也会折回墙脚。要留一条白尺在这儿，给过路的人也能看见，还是让园里把两种水位都登记在一本薄册里？",
+          "options": [
+            {
+              "id": "mark",
+              "label": "在干砖旁留白尺",
+              "next": "mark",
+              "action": "outskirt_drain_end_mark",
+              "conditions": {}
+            },
+            {
+              "id": "book",
+              "label": "按日期记两道水线",
+              "next": "book",
+              "action": "outskirt_drain_end_book",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "outskirt_letter_start": {
+      "title": "桥柱旁的空纸",
+      "start": "choose",
+      "nodes": {
+        "take": {
+          "type": "end",
+          "text": "他压住纸角时说，代写的人最难学会留白。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "他点了点头，把刚说到的那一页先放在桌边。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "wen_nanbai",
+          "text": "桥头人爱谈相如题柱。传到我手里的说法有好几种。我在送客笺上只写了今日出门，剩下半张，想托昭觉寺替远行人收好。",
+          "options": [
+            {
+              "id": "take",
+              "label": "接过空了一半的送客笺",
+              "next": "take",
+              "action": "outskirt_letter_start_take",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "outskirt_letter_end": {
+      "title": "桥柱旁的空纸",
+      "start": "choose",
+      "nodes": {
+        "share": {
+          "type": "end",
+          "text": "他把一片纸推给刚上山的人。"
+        },
+        "whole": {
+          "type": "end",
+          "text": "释听宏用长签压住锐角，不叫它折起来。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "他点了点头，把刚说到的那一页先放在桌边。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "shi_tinghong",
+          "text": "我看见半张有字，另一半空着。可以分成几片，留给来的旅人各取一张。也可以整张夹在门册后，等送笺人的朋友亲自添一句。",
+          "options": [
+            {
+              "id": "share",
+              "label": "分作几片留给远客",
+              "next": "share",
+              "action": "outskirt_letter_end_share",
+              "conditions": {}
+            },
+            {
+              "id": "whole",
+              "label": "整张夹进来路门册",
+              "next": "whole",
+              "action": "outskirt_letter_end_whole",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "outskirt_poem_start": {
+      "title": "一页春水",
+      "start": "choose",
+      "nodes": {
+        "know": {
+          "type": "end",
+          "text": "她在溪石后试一小截竹枝，风和水各带它动了一回。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "她把手边的东西收稳，让你先沿小路走。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "ren_suiying",
+          "text": "竹枝横过岸边，影子在水里却向另一头。井一棠抄《客至》时总问我怎么看诗里的春水。你若真从溪边过来，就能把这件小事说给他听。",
+          "options": [
+            {
+              "id": "know",
+              "label": "记下倒影和溪流的不同",
+              "next": "know",
+              "action": "outskirt_poem_start_know",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "outskirt_poem_end": {
+      "title": "一页春水",
+      "start": "choose",
+      "nodes": {
+        "poem": {
+          "type": "end",
+          "text": "有人读到群鸥，念完便回身往溪岸看。"
+        },
+        "blank": {
+          "type": "end",
+          "text": "毛隐放了两支细笔，说等上一人的墨先干。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "她把手边的东西收稳，让你先沿小路走。"
+        },
+        "choose": {
+          "type": "choice",
+          "speaker": "jing_yitang",
+          "text": "杜甫写「舍南舍北皆春水，但见群鸥日日来」。刚才我只顾把字排满。第一张抄出来了，下一张留诗给过路读，还是只留题名，让人自己写在溪边看见的东西？",
+          "options": [
+            {
+              "id": "poem",
+              "label": "留下两行诗给来人读",
+              "next": "poem",
+              "action": "outskirt_poem_end_poem",
+              "conditions": {}
+            },
+            {
+              "id": "blank",
+              "label": "留题名和一大片空白",
+              "next": "blank",
+              "action": "outskirt_poem_end_blank",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再来",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    }
+  },
+  "flags": {
+    "out_drain_started": false,
+    "out_drain_evidence": false,
+    "out_drain_closed": false,
+    "out_drain_marked": false,
+    "out_letter_started": false,
+    "out_letter_closed": false,
+    "out_letter_shared": false,
+    "out_poem_started": false,
+    "out_poem_closed": false,
+    "out_poem_copied": false
+  }
+}

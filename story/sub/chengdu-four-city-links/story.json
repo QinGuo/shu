@@ -1,0 +1,611 @@
+{
+  "title": "两条来路",
+  "titles": [
+    "桥上听见曲",
+    "墙脚的缺笔"
+  ],
+  "credit": "《蜀》原创成都支线",
+  "historical_reference": "https://www.cdmuseum.com/xinwen/202011/1691.html",
+  "historical_context": "富春坊街巷以江南馆街唐宋坊市为参照，通锦桥以西北罗城壁为参照。东御街画面是宋式假想查字场，汉碑与早期州学的关联是一项推测。游戏中所抄的维修标记、人物和板眼均为原创。",
+  "characters": {
+    "feng_bo": {
+      "name": "冯伯",
+      "role": "桥上过客",
+      "portrait": ""
+    },
+    "luo_qian": {
+      "name": "罗浅",
+      "role": "桥上试灯的染匠",
+      "portrait": ""
+    },
+    "song_zhujin": {
+      "name": "宋竹锦",
+      "role": "富春坊练拍板的人",
+      "portrait": ""
+    },
+    "jiang_wan": {
+      "name": "蒋晚",
+      "role": "富春坊蜜饯摊主",
+      "portrait": ""
+    },
+    "he_zhen": {
+      "name": "何真",
+      "role": "通锦桥补瓦工",
+      "portrait": ""
+    },
+    "chen_lubo": {
+      "name": "陈露柏",
+      "role": "通锦桥看水人",
+      "portrait": ""
+    },
+    "qin_xiaoman": {
+      "name": "秦小满",
+      "role": "到东御街抄旧字的旁听生",
+      "portrait": ""
+    },
+    "sun_wu": {
+      "name": "孙杼",
+      "role": "来东御街修抄案的木工",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "feng_bo": {
+      "background": "记性不好后给每趟买药的路加一项标记，走到药筛一定绕开晒得最干的那堆。",
+      "opening_line": "我走回去的时候会数桥桩。到了第四根，卖梅子的便该收担了。",
+      "work": "过桥买药、在临水一侧数路桩"
+    },
+    "luo_qian": {
+      "background": "年轻时把两锅色相近的丝混挂，后来用最晒人的一处架子看正反两面。",
+      "opening_line": "过桥带着灯，拐到背风面再看丝，青黄最容易在水色里看错。",
+      "work": "整理染绳、试灯下丝色、去柳岸送样"
+    },
+    "song_zhujin": {
+      "background": "把脚下的线头拾进陶罐，攒到能编一根绳时送给第一次来学织的人。",
+      "opening_line": "两片板我系得松些，响起来才有长短。",
+      "work": "练板、修板绳、到檐侧听回声"
+    },
+    "jiang_wan": {
+      "background": "年轻时货被雨浸，就把剩下的青梅熬成第一罐蜜饯。如今每年留一罐给备伞人。",
+      "opening_line": "酸的在里边，甜的留给刚哭过的。",
+      "work": "收果盒、挪托盘、短时去檐下听曲"
+    },
+    "he_zhen": {
+      "background": "早年落雨替邻人搭棚，最怕有人走过去时听不见自己在揭瓦，后来上屋必先敲梯。",
+      "opening_line": "听见三声再过。那是我已经放下瓦了。",
+      "work": "替墙侧小檐补瓦、试罐接水、给路过人让脚"
+    },
+    "chen_lubo": {
+      "background": "大雨之后常从荷根里捞回小物，每捡到一样就在长椅边写一张无人认领的纸。",
+      "opening_line": "水往沟里回时，你会先见草尖低一寸。",
+      "work": "看出水口、排石、在堤脚拾回落物"
+    },
+    "qin_xiaoman": {
+      "background": "她和递信的小满同名，怕被邻里认错，每张纸头先写一个小小的「秦」。",
+      "opening_line": "你若叫小满，先告诉我找的是哪一个。",
+      "work": "抄字、校缺笔、回小院递纸"
+    },
+    "sun_wu": {
+      "background": "自家本种桑，春天修织机，秋天修农具。一听脚踏的一声偏响就知道木楔松了。",
+      "opening_line": "案子晃一线，纸上就多一道斜痕。",
+      "work": "定桌楔、稍平案脚、递刻痕样片"
+    }
+  },
+  "flags": {
+    "beat_note_learned": false,
+    "beat_note_closed": false,
+    "beat_note_public": false,
+    "stone_note_ready": false,
+    "stone_note_closed": false,
+    "stone_note_cautious": false
+  },
+  "actions": {
+    "beat_note_start": {
+      "label": "试学三下板眼",
+      "description": "试学三下板眼",
+      "scenes": [
+        "chengdu_fuchun"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "beat_note_learned": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "beat_note_start",
+      "target_scene": "",
+      "result": "宋竹锦翻开板绳，露出两颗浅结和一颗深结。",
+      "character": "song_zhujin"
+    },
+    "beat_note_learn": {
+      "label": "记住轻、轻、重",
+      "description": "记住轻、轻、重",
+      "scenes": [
+        "chengdu_fuchun"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "beat_note_learned": false
+        }
+      },
+      "set_flags": {
+        "beat_note_learned": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "宋竹锦在板绳下夹一张短签。轻、轻、重，最后一声压住余音。到万里桥找冯伯试这个节奏。",
+      "character": "song_zhujin"
+    },
+    "beat_note_bridge": {
+      "label": "对板绳上的三声",
+      "description": "对板绳上的三声",
+      "scenes": [
+        "chengdu_wanli"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "beat_note_learned": true,
+          "beat_note_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "beat_note_bridge",
+      "target_scene": "",
+      "result": "冯伯站在桥侧，摊开手上的空纸。",
+      "character": "feng_bo"
+    },
+    "beat_note_public": {
+      "label": "桥边合练三下",
+      "description": "桥边合练三下",
+      "scenes": [
+        "chengdu_wanli"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "beat_note_learned": true,
+          "beat_note_closed": false
+        }
+      },
+      "set_flags": {
+        "beat_note_closed": true,
+        "beat_note_public": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "冯伯在下桥一侧教小孙子用手指打出轻、轻、重。桥侧留了一块三道刻痕的短木。",
+      "character": "feng_bo"
+    },
+    "beat_note_pocket": {
+      "label": "把板眼折进纸里",
+      "description": "把板眼折进纸里",
+      "scenes": [
+        "chengdu_wanli"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "beat_note_learned": true,
+          "beat_note_closed": false
+        }
+      },
+      "set_flags": {
+        "beat_note_closed": true,
+        "beat_note_public": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "冯伯和罗浅用三个折角记下轻、轻、重。旧木板放回桥头，便于后来的人自己翻看。",
+      "character": "feng_bo"
+    },
+    "stone_note_yard": {
+      "label": "核缺掉的一笔",
+      "description": "核缺掉的一笔",
+      "scenes": [
+        "chengdu_dongyu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "stone_note_ready": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "stone_note_yard",
+      "target_scene": "",
+      "result": "秦小满把纸上不清楚的一栏指给你。",
+      "character": "qin_xiaoman"
+    },
+    "stone_note_label": {
+      "label": "圈出缺笔，记下出处",
+      "description": "圈出缺笔，记下出处",
+      "scenes": [
+        "chengdu_dongyu"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "stone_note_ready": false
+        }
+      },
+      "set_flags": {
+        "stone_note_ready": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "秦小满圈出漫漶处，写明字样出自东御街边的旧样片。拿去通锦桥找何真比对。",
+      "character": "qin_xiaoman"
+    },
+    "stone_note_wall": {
+      "label": "比对城砖上的刻痕",
+      "description": "比对城砖上的刻痕",
+      "scenes": [
+        "chengdu_tongjin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "stone_note_ready": true,
+          "stone_note_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "stone_note_wall",
+      "target_scene": "",
+      "result": "何真把两道接缝和旧样片分开摆。",
+      "character": "he_zhen"
+    },
+    "stone_note_cautious": {
+      "label": "给原样标上待考",
+      "description": "给原样标上待考",
+      "scenes": [
+        "chengdu_tongjin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "stone_note_ready": true,
+          "stone_note_closed": false
+        }
+      },
+      "set_flags": {
+        "stone_note_closed": true,
+        "stone_note_cautious": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "何真把旧样和仿样分别挂有「原样待考」「新写试读」的签。旁人能对照着看哪道尚未认准。",
+      "character": "he_zhen"
+    },
+    "stone_note_practice": {
+      "label": "留出练习片，原样留空",
+      "description": "留出练习片，原样留空",
+      "scenes": [
+        "chengdu_tongjin"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "stone_note_ready": true,
+          "stone_note_closed": false
+        }
+      },
+      "set_flags": {
+        "stone_note_closed": true,
+        "stone_note_cautious": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "何真把原样收回，另外磨平一片砖给孩子试笔。原样纸仍保留那个空圈。",
+      "character": "he_zhen"
+    }
+  },
+  "events": {
+    "beat_note_start": {
+      "title": "桥上听见曲",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "song_zhujin",
+          "text": "冯伯说桥上风大，只还能认出我敲板的最后一声。他小孙子也想学。我先敲给你看，头两下擦过板边，第三下落在面上。",
+          "next": "guess"
+        },
+        "guess": {
+          "type": "choice",
+          "speaker": "song_zhujin",
+          "text": "板绳头有三颗结。从细头数，前两颗都浅，第三颗才深。你愿意带这句过去吗？",
+          "options": [
+            {
+              "id": "learn",
+              "label": "记住轻、轻、重",
+              "next": "done",
+              "action": "beat_note_learn",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先听人唱曲",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "done": {
+          "type": "end",
+          "text": "宋竹锦把扣绳又多系一匝，让它过风口也不松。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "宋竹锦用板轻敲一下，把绳绕回掌里。"
+        }
+      }
+    },
+    "beat_note_bridge": {
+      "title": "万里桥 · 听三下",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "choice",
+          "speaker": "feng_bo",
+          "text": "风从桥口灌过来，我只听准了一声。是最先那一下重，还是最后一下重？",
+          "options": [
+            {
+              "id": "right",
+              "label": "敲轻、轻、重",
+              "next": "settle",
+              "action": "",
+              "conditions": {}
+            },
+            {
+              "id": "wrong",
+              "label": "敲重、轻、轻",
+              "next": "check",
+              "action": "",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "绕到背风面再听",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "check": {
+          "type": "say",
+          "speaker": "feng_bo",
+          "text": "头一下刚抬手时，桥上的人还听不清。你顺板绳从细头再数，深结仍在末尾。",
+          "next": "wait"
+        },
+        "wait": {
+          "type": "end",
+          "text": "冯伯待风小下来，等你再敲。"
+        },
+        "settle": {
+          "type": "choice",
+          "speaker": "feng_bo",
+          "text": "这回第三下听出来了。孩子若在桥侧和我敲一回，就会记得末一下。也能留下折角纸，让他回家自己认。你选哪样？",
+          "options": [
+            {
+              "id": "public",
+              "label": "到桥侧合练三下",
+              "next": "public",
+              "action": "beat_note_public",
+              "conditions": {}
+            },
+            {
+              "id": "pocket",
+              "label": "折角记下，带回去看",
+              "next": "pocket",
+              "action": "beat_note_pocket",
+              "conditions": {}
+            },
+            {
+              "id": "later",
+              "label": "回头再议",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "public": {
+          "type": "end",
+          "text": "三记落在下桥的一侧，罗浅把灯叩在桌上帮他数拍。"
+        },
+        "pocket": {
+          "type": "end",
+          "text": "冯伯将折角纸轻轻压在袋口，还露出最深的一道折。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "冯伯把前面的路让出来。"
+        }
+      }
+    },
+    "stone_note_yard": {
+      "title": "墙脚的缺笔",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "choice",
+          "speaker": "qin_xiaoman",
+          "text": "孙杼修抄案时找到一块旧样片，缺的是哪一笔谁都说不准。我能圈出来，也能按我见过的写法补上去。可拿去问通锦桥的何真，她见过城砖上的旧记号。",
+          "options": [
+            {
+              "id": "label",
+              "label": "圈住缺笔，带去认出处",
+              "next": "done",
+              "action": "stone_note_label",
+              "conditions": {}
+            },
+            {
+              "id": "guess",
+              "label": "替缺笔补一道",
+              "next": "warn",
+              "action": "",
+              "conditions": {}
+            },
+            {
+              "id": "later",
+              "label": "先看看墙脚",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "warn": {
+          "type": "say",
+          "speaker": "qin_xiaoman",
+          "text": "猜来的笔若和旧样叠在一起，来翻的人就分不开了。我先把空处给你留着。",
+          "next": "leave"
+        },
+        "done": {
+          "type": "end",
+          "text": "秦小满在缺处点了一个空圈，另起一行记下在哪里发现的。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "秦小满把抄纸反压在案上，等你再来。"
+        }
+      }
+    },
+    "stone_note_wall": {
+      "title": "通锦桥 · 比看两道痕",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "he_zhen",
+          "text": "墙脚的旧砖只有一道浅刻。旁边是我后来试的线，深，而且沿着砖边绕过去。抄纸上原来有空圈的那处，不能用旁边的来替。",
+          "next": "settle"
+        },
+        "settle": {
+          "type": "choice",
+          "speaker": "he_zhen",
+          "text": "我们可并排摆原样和仿样，各系不同的签。也能收好原样，留下新的空砖让人临写。哪样方便来的人？",
+          "options": [
+            {
+              "id": "cautious",
+              "label": "原样待考，仿样另签",
+              "next": "cautious",
+              "action": "stone_note_cautious",
+              "conditions": {}
+            },
+            {
+              "id": "practice",
+              "label": "空砖供临写，原样留存",
+              "next": "practice",
+              "action": "stone_note_practice",
+              "conditions": {}
+            },
+            {
+              "id": "later",
+              "label": "把两块砖先收回",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "cautious": {
+          "type": "end",
+          "text": "陈露柏把两张签移到背风面，中间空了一个拳头宽。"
+        },
+        "practice": {
+          "type": "end",
+          "text": "何真用手背摸过新砖，让秦小满先在它边上试一笔。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "何真用布包好两块砖。"
+        }
+      }
+    }
+  },
+  "stops": {
+    "beat_note_start": {
+      "scene": "chengdu_fuchun",
+      "label": "宋竹锦 · 试学三下板眼"
+    },
+    "beat_note_bridge": {
+      "scene": "chengdu_wanli",
+      "label": "冯伯 · 对板绳上的三声"
+    },
+    "stone_note_yard": {
+      "scene": "chengdu_dongyu",
+      "label": "秦小满 · 核缺掉的一笔"
+    },
+    "stone_note_wall": {
+      "scene": "chengdu_tongjin",
+      "label": "何真 · 比对城砖上的刻痕"
+    }
+  }
+}

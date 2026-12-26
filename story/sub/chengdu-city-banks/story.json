@@ -1,0 +1,1342 @@
+{
+  "title": "成都东埠与西坡",
+  "titles": [
+    "借街一尺",
+    "桥埠的旧结",
+    "半页桃红",
+    "把两种声音带回家"
+  ],
+  "credit": "《蜀》原创人物与事件。以考古、成都城市史和博物馆研究为取材。",
+  "historical_context": "今街名用于方位。永陵乐伎是取材来源，玩家在陵外比对市间摹图，画像与故事为创作。薛涛是唐人，游戏中的宋代居民只谈旧诗和纪念地。",
+  "historical_reference": [
+    "https://ejournal.press.ntu.edu.tw/index.php?act=Article%2Fpdf%2F9178%2Fdownload",
+    "https://aj.xhu.edu.cn/xhdxxbzskb/cn/article/pdf/preview/10.19642/j.issn.1672-8505.2010.05.007.pdf",
+    "https://archives.scu.edu.cn/info/1015/3828.htm",
+    "https://zh.wikisource.org/wiki/成都市人民政府关于公布成都市第八批市级文物保护单位及保护范围的通知",
+    "https://cssn.cn/kgxc/kgxc_kgsb/202207/t20220728_5431241.shtml",
+    "https://www.dpm.org.cn/study_detail/100199.html",
+    "https://cdmuseum.com/xinwen/202011/1485.html"
+  ],
+  "characters": {
+    "yan_wanxi": {
+      "name": "颜晚溪",
+      "role": "沿街理路人",
+      "portrait": ""
+    },
+    "dong_shixin": {
+      "name": "董石辛",
+      "role": "售砖人",
+      "portrait": ""
+    },
+    "bai_zhihe": {
+      "name": "白知禾",
+      "role": "拼砖匠",
+      "portrait": ""
+    },
+    "bai_shuyu": {
+      "name": "白书鱼",
+      "role": "理旧砖的孩子",
+      "portrait": ""
+    },
+    "geng_louming": {
+      "name": "耿漏明",
+      "role": "大东门守门人",
+      "portrait": ""
+    },
+    "he_qiaogu": {
+      "name": "何巧姑",
+      "role": "城门边卖水人",
+      "portrait": ""
+    },
+    "dai_hengbo": {
+      "name": "戴横波",
+      "role": "锦江桥牵缆人",
+      "portrait": ""
+    },
+    "nie_luqin": {
+      "name": "聂芦琴",
+      "role": "编芦浮子人",
+      "portrait": ""
+    },
+    "shen_jianhong": {
+      "name": "沈笺红",
+      "role": "江边试色人",
+      "portrait": ""
+    },
+    "mu_qiong": {
+      "name": "穆琼",
+      "role": "替人校笺的小吏",
+      "portrait": ""
+    },
+    "tan_tonghe": {
+      "name": "谭通河",
+      "role": "渠边管事",
+      "portrait": ""
+    },
+    "ning_baitang": {
+      "name": "宁白棠",
+      "role": "卖陶盏人",
+      "portrait": ""
+    },
+    "luo_qingsheng": {
+      "name": "罗磬生",
+      "role": "石作院核声人",
+      "portrait": ""
+    },
+    "cheng_shiqi": {
+      "name": "程石七",
+      "role": "刻石莲的匠人",
+      "portrait": ""
+    },
+    "yun_huayin": {
+      "name": "云画音",
+      "role": "在西门一带走场的琵琶手",
+      "portrait": ""
+    },
+    "yan_tingyuan": {
+      "name": "晏庭远",
+      "role": "陵外巡径人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "yan_wanxi": {
+      "background": "幼时跟着挑茶担的姨母过街，记得每家铺前让出来的那一步。",
+      "opening_line": "递给人一寸好走的路，比口头说三尺有用。",
+      "work": "挪凳，比较车辙，沿沟察街"
+    },
+    "dong_shixin": {
+      "background": "个子矮，搬砖很稳。每剩半块完整的砖，他都给补街的人留着。",
+      "opening_line": "缝边磨圆了，补起来省一趟石锤。",
+      "work": "从外摊到砖廊理货"
+    },
+    "bai_zhihe": {
+      "background": "原来替人补窑门，多年前给一辆手车划破袖子，后来为巷口画了一道私量。",
+      "opening_line": "你空手走过容易，推动一车柴再想一回。",
+      "work": "清砖缝，丈门槛，往返巷口"
+    },
+    "bai_shuyu": {
+      "background": "用半砖压住自己学写的两行大字，认砖比认字熟。",
+      "opening_line": "半块能抵一块用，得先找齐口。",
+      "work": "捡齐半砖，递笤帚，绕铺沿找样"
+    },
+    "geng_louming": {
+      "background": "记熟了巷里卖粥人的清早行步，听一声车响就知道快慢。",
+      "opening_line": "城门里都认字不假，渡口还有人识结比识字快。",
+      "work": "查门，理过桥纸签，在墙门与缓坡往返"
+    },
+    "he_qiaogu": {
+      "background": "当年从远县赶场口干，借了陌生人半壶水。现在把小茶杯也借给赶车人。",
+      "opening_line": "你杯口有豁？转到另一面倒就不漏。",
+      "work": "摆水壶，候开门，进出檐阴"
+    },
+    "dai_hengbo": {
+      "background": "舟工教他听过岸人的嗓音，再听水响。早晨嗓门小的客人，他往往第一个听见。",
+      "opening_line": "石环上那两处磨亮的地方，是两条船让出来的。",
+      "work": "查系缆石，理路标，沿桥埠候船"
+    },
+    "nie_luqin": {
+      "background": "第一次把芦茎收得太细，漂进桥拱下面。第二次在乡里收齐了草，挑好粗头才肯下水。",
+      "opening_line": "草轻，水里的线反倒好认。",
+      "work": "挑草茎，分浮子，沿埠子交货"
+    },
+    "shen_jianhong": {
+      "background": "她原想整篮笺都染一样红。遇到来讨一张素笺的少年才知道，浓色会压住他写诊方的小字。",
+      "opening_line": "同一页色在亮处和阴处各有一副脸。",
+      "work": "松夹晾纸，迎光看色，沿竹汀取清水"
+    },
+    "mu_qiong": {
+      "background": "记得半句薛涛旧诗却老写错字。她不肯凭记忆添字，宁愿留一格等人指正。",
+      "opening_line": "先把笔落在浅处，我再替你读。",
+      "work": "晒试纸，校字，绕竹帘护笺"
+    },
+    "tan_tonghe": {
+      "background": "修渠曾把旧砖混到新砖堆里。认出带窑火印的老砖以后，每日空手巡一圈。",
+      "opening_line": "听见过脚的砖盖响，就挪到边上看。",
+      "work": "查旧渠石盖，从仓墙到渠口巡看"
+    },
+    "ning_baitang": {
+      "background": "每次出窑都留一对略矮的盏，她小时候总够不着高桌上的水。",
+      "opening_line": "手湿也握得住的盏，临路最好用。",
+      "work": "擦盏，摆在平砖，往返仓廊"
+    },
+    "luo_qingsheng": {
+      "background": "做铃老是先听声长短，给石匠当助手才会用手比大小。他想学会把声音写成别人能懂的形状。",
+      "opening_line": "一面石纹也未必只留住一种声音。",
+      "work": "擦檐铃，翻图，沿院试音"
+    },
+    "cheng_shiqi": {
+      "background": "慢手，少有人催。刻完半圈莲瓣后，总把废石给第一天学换凿的人练。",
+      "opening_line": "木凿练熟了再换铁，手上不会乱。",
+      "work": "敲样石，拓花样，沿院边找略干的砖"
+    },
+    "yun_huayin": {
+      "background": "祖母曾学诸般旧曲，晚年记得旋律，有几样乐器却叫不上名。她替后来人留图，先问哪种知道得确实。",
+      "opening_line": "先看乐器抱在哪里，从字上认还要等一等。",
+      "work": "试弦，辨旧画，挪小棚外的旧凳"
+    },
+    "yan_tingyuan": {
+      "background": "以前在园子替客人收杖，有人五年后还来寻他借过的一只旧竹杖。他现在认脚步比认脸快。",
+      "opening_line": "坐在背风处也能听见一两声，你借凳就好。",
+      "work": "清松针，沿小棚取凳，巡封土外路"
+    }
+  },
+  "stops": {
+    "banks_street_start": {
+      "scene": "chengdu_jiangnan",
+      "label": "颜晚溪 · 看被挤到墙角的板车"
+    },
+    "banks_street_compare": {
+      "scene": "chengdu_kejia",
+      "label": "白知禾 · 试齐沟砖与门槛砖"
+    },
+    "banks_street_end": {
+      "scene": "chengdu_jiangnan",
+      "label": "颜晚溪 · 商量留在地上的那一尺"
+    },
+    "banks_rope_start": {
+      "scene": "chengdu_great_east_gate",
+      "label": "耿漏明 · 认门牌上的一弯旧绳"
+    },
+    "banks_rope_stone": {
+      "scene": "chengdu_jinjiang_bridge",
+      "label": "看系缆石内侧"
+    },
+    "banks_rope_end": {
+      "scene": "chengdu_jinjiang_bridge",
+      "label": "戴横波 · 说说该怎样让渡客认路"
+    },
+    "banks_paper_start": {
+      "scene": "chengdu_xue_river",
+      "label": "沈笺红 · 接两张未写字的试笺"
+    },
+    "banks_paper_shade": {
+      "scene": "chengdu_xue_river",
+      "label": "在竹影下比两张纸"
+    },
+    "banks_paper_sun": {
+      "scene": "chengdu_jinjiang_bridge",
+      "label": "借河面反光看试笺"
+    },
+    "banks_paper_end": {
+      "scene": "chengdu_xue_river",
+      "label": "沈笺红 · 定下晾架上的留白"
+    },
+    "banks_music_start": {
+      "scene": "chengdu_tongren",
+      "label": "罗磬生 · 展开两幅长辈留下的摹图"
+    },
+    "banks_music_pipa": {
+      "scene": "chengdu_yongling",
+      "label": "辨横抱的曲项琵琶"
+    },
+    "banks_music_pipe": {
+      "scene": "chengdu_yongling",
+      "label": "辨成排的箫管"
+    },
+    "banks_music_end": {
+      "scene": "chengdu_yongling",
+      "label": "云画音 · 商量给来学曲的人留哪幅图"
+    }
+  },
+  "actions": {
+    "banks_street_start": {
+      "label": "看被挤到墙角的板车",
+      "description": "看被挤到墙角的板车",
+      "scenes": [
+        "chengdu_jiangnan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_street_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "banks_street_start",
+      "target_scene": "",
+      "result": "我把凳脚收了，车还是撞这块砖。推车的人不能跨沟。你到正科甲巷找白知禾，看看她是怎么把砖面留给同一辆车的。",
+      "character": "yan_wanxi"
+    },
+    "banks_street_start_go": {
+      "label": "沿巷去看白知禾试路",
+      "description": "沿巷去看白知禾试路",
+      "scenes": [
+        "chengdu_jiangnan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_street_open": false
+        }
+      },
+      "set_flags": {
+        "banks_street_open": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "颜晚溪把车轮下一指宽的印迹指给你，看过后去正科甲巷找白知禾。",
+      "character": "yan_wanxi"
+    },
+    "banks_street_compare": {
+      "label": "试齐沟砖与门槛砖",
+      "description": "试齐沟砖与门槛砖",
+      "scenes": [
+        "chengdu_kejia"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_street_open": true,
+          "banks_street_seen": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "banks_street_compare",
+      "target_scene": "",
+      "result": "推车时别看前轮，后轮才会扫到摊脚。你看看右手这块整砖，沿它给人一点回身地。",
+      "character": "bai_zhihe"
+    },
+    "banks_street_compare_line": {
+      "label": "沿整砖看后轮的弧",
+      "description": "沿整砖看后轮的弧",
+      "scenes": [
+        "chengdu_kejia"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_street_open": true,
+          "banks_street_seen": false
+        }
+      },
+      "set_flags": {
+        "banks_street_seen": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "白知禾让你看见后轮如何绕过门槛，再回江南馆街坊和颜晚溪商量。",
+      "character": "bai_zhihe"
+    },
+    "banks_street_end": {
+      "label": "商量留在地上的那一尺",
+      "description": "商量留在地上的那一尺",
+      "scenes": [
+        "chengdu_jiangnan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_street_seen": true,
+          "banks_street_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "banks_street_end",
+      "target_scene": "",
+      "result": "凳子挪得动，砖沟就在那里。要沿这排砖留根短栏给大家认，还是挂一块轮值牌，请两边摊子每早试推一次？",
+      "character": "yan_wanxi"
+    },
+    "banks_street_end_rail": {
+      "label": "沿整砖留一截短栏",
+      "description": "沿整砖留一截短栏",
+      "scenes": [
+        "chengdu_jiangnan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_street_seen": true,
+          "banks_street_closed": false
+        }
+      },
+      "set_flags": {
+        "banks_street_closed": true,
+        "banks_street_rail": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "颜晚溪沿整砖摆了指路用的短栏，把它朝向车尾会扫到的地方。",
+      "character": "yan_wanxi"
+    },
+    "banks_street_end_shift": {
+      "label": "挂轮值牌，请各铺试路",
+      "description": "挂轮值牌，请各铺试路",
+      "scenes": [
+        "chengdu_jiangnan"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_street_seen": true,
+          "banks_street_closed": false
+        }
+      },
+      "set_flags": {
+        "banks_street_closed": true,
+        "banks_street_rail": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "两边摊子轮流推空车，轮值牌下记了最容易被占住的那一尺。",
+      "character": "yan_wanxi"
+    },
+    "banks_rope_start": {
+      "label": "认门牌上的一弯旧绳",
+      "description": "认门牌上的一弯旧绳",
+      "scenes": [
+        "chengdu_great_east_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_rope_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "banks_rope_start",
+      "target_scene": "",
+      "result": "看这条旧结。照字认路的人过了门就忘了，戴横波在桥埠上靠手摸便知道哪边能等船。你到岸下试摸那把旧绳，听他说说。",
+      "character": "geng_louming"
+    },
+    "banks_rope_start_trace": {
+      "label": "记下环内的绳痕",
+      "description": "记下环内的绳痕",
+      "scenes": [
+        "chengdu_great_east_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_rope_open": false
+        }
+      },
+      "set_flags": {
+        "banks_rope_open": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "沿墙走向小东门，再到锦江桥埠比对旧绳和磨亮的石环。",
+      "character": "geng_louming"
+    },
+    "banks_rope_stone": {
+      "label": "看系缆石内侧",
+      "description": "看系缆石内侧",
+      "scenes": [
+        "chengdu_jinjiang_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_rope_open": true,
+          "banks_rope_seen": false
+        }
+      },
+      "set_flags": {
+        "banks_rope_seen": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "石环内侧细道一道高一道低。入夜时手摸内侧，就能辨认上方的回头结。",
+      "character": ""
+    },
+    "banks_rope_end": {
+      "label": "说说该怎样让渡客认路",
+      "description": "说说该怎样让渡客认路",
+      "scenes": [
+        "chengdu_jinjiang_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_rope_seen": true,
+          "banks_rope_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "banks_rope_end",
+      "target_scene": "",
+      "result": "外乡客头一回过桥，岸上人夜里认路。要给夜渡留一根可摸的双结，还是在引桥旁画清楚一张绳图？",
+      "character": "dai_hengbo"
+    },
+    "banks_rope_end_knot": {
+      "label": "保留能摸到的双结",
+      "description": "保留能摸到的双结",
+      "scenes": [
+        "chengdu_jinjiang_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_rope_seen": true,
+          "banks_rope_closed": false
+        }
+      },
+      "set_flags": {
+        "banks_rope_closed": true,
+        "banks_rope_knot": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "回头结打在埠边触手可及处，戴横波用掌心捋了一遍才把绳头收稳。",
+      "character": "dai_hengbo"
+    },
+    "banks_rope_end_board": {
+      "label": "把双结画在引桥木牌上",
+      "description": "把双结画在引桥木牌上",
+      "scenes": [
+        "chengdu_jinjiang_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_rope_seen": true,
+          "banks_rope_closed": false
+        }
+      },
+      "set_flags": {
+        "banks_rope_closed": true,
+        "banks_rope_knot": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "戴横波照你的试法画了内侧外侧两张小图，引桥一侧可边走边看。",
+      "character": "dai_hengbo"
+    },
+    "banks_paper_start": {
+      "label": "接两张未写字的试笺",
+      "description": "接两张未写字的试笺",
+      "scenes": [
+        "chengdu_xue_river"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_paper_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "banks_paper_start",
+      "target_scene": "",
+      "result": "都说旧日女校书善诗。我手头只有这两张新笺，一浓一浅。你替我在竹影和天光下各比一回，想想谁会拿来写细字。",
+      "character": "shen_jianhong"
+    },
+    "banks_paper_start_sample": {
+      "label": "接过浓笺与浅笺",
+      "description": "接过浓笺与浅笺",
+      "scenes": [
+        "chengdu_xue_river"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_paper_open": false
+        }
+      },
+      "set_flags": {
+        "banks_paper_open": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "在竹汀看阴影，在锦江桥埠借河面反光看笺。两处看毕，再来找沈笺红。",
+      "character": "shen_jianhong"
+    },
+    "banks_paper_shade": {
+      "label": "在竹影下比两张纸",
+      "description": "在竹影下比两张纸",
+      "scenes": [
+        "chengdu_xue_river"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_paper_open": true,
+          "banks_paper_shaded": false
+        }
+      },
+      "set_flags": {
+        "banks_paper_shaded": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "浓红一半落在暗处，淡纸仍能分出两笔。背光时字边的纸白比大红更清楚。",
+      "character": ""
+    },
+    "banks_paper_sun": {
+      "label": "借河面反光看试笺",
+      "description": "借河面反光看试笺",
+      "scenes": [
+        "chengdu_jinjiang_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_paper_open": true,
+          "banks_paper_sunned": false
+        }
+      },
+      "set_flags": {
+        "banks_paper_sunned": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "水光移到纸边时，浓色很清楚，薄的那一面仍足以写密密的小字。",
+      "character": ""
+    },
+    "banks_paper_end": {
+      "label": "定下晾架上的留白",
+      "description": "定下晾架上的留白",
+      "scenes": [
+        "chengdu_xue_river"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_paper_shaded": true,
+          "banks_paper_sunned": true,
+          "banks_paper_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "banks_paper_end",
+      "target_scene": "",
+      "result": "认过两处光，你替我留下一叠细字可写的淡笺，还是把一浓一浅成对挂给后来的学徒自己比？",
+      "character": "shen_jianhong"
+    },
+    "banks_paper_end_pale": {
+      "label": "给求字的人留一叠淡笺",
+      "description": "给求字的人留一叠淡笺",
+      "scenes": [
+        "chengdu_xue_river"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_paper_shaded": true,
+          "banks_paper_sunned": true,
+          "banks_paper_closed": false
+        }
+      },
+      "set_flags": {
+        "banks_paper_closed": true,
+        "banks_paper_pale": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "沈笺红匀出一叠淡纸，穆琼只在最上面写了一个细字。",
+      "character": "shen_jianhong"
+    },
+    "banks_paper_end_pair": {
+      "label": "在晾架样笺册成对保留",
+      "description": "在晾架样笺册成对保留",
+      "scenes": [
+        "chengdu_xue_river"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_paper_shaded": true,
+          "banks_paper_sunned": true,
+          "banks_paper_closed": false
+        }
+      },
+      "set_flags": {
+        "banks_paper_closed": true,
+        "banks_paper_pale": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "沈笺红用两只竹夹把浓淡各夹一张，等后来人在背光的一侧再亲自比一回。",
+      "character": "shen_jianhong"
+    },
+    "banks_music_start": {
+      "label": "展开两幅长辈留下的摹图",
+      "description": "展开两幅长辈留下的摹图",
+      "scenes": [
+        "chengdu_tongren"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_music_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "banks_music_start",
+      "target_scene": "",
+      "result": "这张有人横抱一件乐器，另一张看不清前面有几管。云画音在永陵外小棚等我，你先替我问问画能看出什么。",
+      "character": "luo_qingsheng"
+    },
+    "banks_music_start_carry": {
+      "label": "借走两份摹图去陵外",
+      "description": "借走两份摹图去陵外",
+      "scenes": [
+        "chengdu_tongren"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_music_open": false
+        }
+      },
+      "set_flags": {
+        "banks_music_open": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "从石作院出西郊到永陵外径，辨抱着的琴和手边的管。",
+      "character": "luo_qingsheng"
+    },
+    "banks_music_pipa": {
+      "label": "辨横抱的曲项琵琶",
+      "description": "辨横抱的曲项琵琶",
+      "scenes": [
+        "chengdu_yongling"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_music_open": true,
+          "banks_music_pipa": false
+        }
+      },
+      "set_flags": {
+        "banks_music_pipa": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "图上乐工一手托住琴颈，一手靠在曲项琵琶的弦旁。两手并不端在同一高度。",
+      "character": ""
+    },
+    "banks_music_pipe": {
+      "label": "辨成排的箫管",
+      "description": "辨成排的箫管",
+      "scenes": [
+        "chengdu_yongling"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_music_open": true,
+          "banks_music_pipe": false
+        }
+      },
+      "set_flags": {
+        "banks_music_pipe": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "另一张图里，数根短管排在掌中，和琵琶的弦不同。磨掉的那一角留下空白。",
+      "character": ""
+    },
+    "banks_music_end": {
+      "label": "商量给来学曲的人留哪幅图",
+      "description": "商量给来学曲的人留哪幅图",
+      "scenes": [
+        "chengdu_yongling"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_music_pipa": true,
+          "banks_music_pipe": true,
+          "banks_music_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "banks_music_end",
+      "target_scene": "",
+      "result": "两样都认出来了。可在棚里并排留图，也可以先写一页最清楚的琵琶样，让初学的人带走，少翻一张费眼的纸。",
+      "character": "yun_huayin"
+    },
+    "banks_music_end_both": {
+      "label": "在小棚并排留两幅图",
+      "description": "在小棚并排留两幅图",
+      "scenes": [
+        "chengdu_yongling"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_music_pipa": true,
+          "banks_music_pipe": true,
+          "banks_music_closed": false
+        }
+      },
+      "set_flags": {
+        "banks_music_closed": true,
+        "banks_music_both": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "云画音让两张图并排，墨线淡的排箫画下多压了一根薄木。",
+      "character": "yun_huayin"
+    },
+    "banks_music_end_one": {
+      "label": "先留可带走的琵琶单页",
+      "description": "先留可带走的琵琶单页",
+      "scenes": [
+        "chengdu_yongling"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "banks_music_pipa": true,
+          "banks_music_pipe": true,
+          "banks_music_closed": false
+        }
+      },
+      "set_flags": {
+        "banks_music_closed": true,
+        "banks_music_both": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "琵琶单页折好放小棚，排箫旧图仍夹在薄木里等补，云画音把这件事记到手札。",
+      "character": "yun_huayin"
+    }
+  },
+  "events": {
+    "banks_street_start": {
+      "title": "借街一尺",
+      "start": "offer",
+      "nodes": {
+        "go": {
+          "type": "end",
+          "text": "她站到路边，等那辆车把尾巴也拐过去。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "手边的事还在原处，过一会儿可以回来接着谈。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "yan_wanxi",
+          "text": "我把凳脚收了，车还是撞这块砖。推车的人不能跨沟。你到正科甲巷找白知禾，看看她是怎么把砖面留给同一辆车的。",
+          "options": [
+            {
+              "id": "go",
+              "label": "沿巷去看白知禾试路",
+              "next": "go",
+              "action": "banks_street_start_go",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "去街上走走",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "banks_street_compare": {
+      "title": "借街一尺",
+      "start": "offer",
+      "nodes": {
+        "line": {
+          "type": "end",
+          "text": "她拢过衣袖，在砖上留了一道浅粉线。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "手边的事还在原处，过一会儿可以回来接着谈。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "bai_zhihe",
+          "text": "推车时别看前轮，后轮才会扫到摊脚。你看看右手这块整砖，沿它给人一点回身地。",
+          "options": [
+            {
+              "id": "line",
+              "label": "沿整砖看后轮的弧",
+              "next": "line",
+              "action": "banks_street_compare_line",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "去街上走走",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "banks_street_end": {
+      "title": "借街一尺",
+      "start": "offer",
+      "nodes": {
+        "rail": {
+          "type": "end",
+          "text": "明晚打烊时，她会站到栏外和人说话。"
+        },
+        "shift": {
+          "type": "end",
+          "text": "颜晚溪把白知禾的试路记一并夹在牌后。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "手边的事还在原处，过一会儿可以回来接着谈。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "yan_wanxi",
+          "text": "凳子挪得动，砖沟就在那里。要沿这排砖留根短栏给大家认，还是挂一块轮值牌，请两边摊子每早试推一次？",
+          "options": [
+            {
+              "id": "rail",
+              "label": "沿整砖留一截短栏",
+              "next": "rail",
+              "action": "banks_street_end_rail",
+              "conditions": {}
+            },
+            {
+              "id": "shift",
+              "label": "挂轮值牌，请各铺试路",
+              "next": "shift",
+              "action": "banks_street_end_shift",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "去街上走走",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "banks_rope_start": {
+      "title": "桥埠的旧结",
+      "start": "offer",
+      "nodes": {
+        "trace": {
+          "type": "end",
+          "text": "耿漏明松开手，留你再看一回结背。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "手边的事还在原处，过一会儿可以回来接着谈。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "geng_louming",
+          "text": "看这条旧结。照字认路的人过了门就忘了，戴横波在桥埠上靠手摸便知道哪边能等船。你到岸下试摸那把旧绳，听他说说。",
+          "options": [
+            {
+              "id": "trace",
+              "label": "记下环内的绳痕",
+              "next": "trace",
+              "action": "banks_rope_start_trace",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "去街上走走",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "banks_rope_end": {
+      "title": "桥埠的旧结",
+      "start": "offer",
+      "nodes": {
+        "knot": {
+          "type": "end",
+          "text": "天暗以后，等船的人会摸到两处短结。"
+        },
+        "board": {
+          "type": "end",
+          "text": "有生客先看牌，再去找系缆石。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "手边的事还在原处，过一会儿可以回来接着谈。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "dai_hengbo",
+          "text": "外乡客头一回过桥，岸上人夜里认路。要给夜渡留一根可摸的双结，还是在引桥旁画清楚一张绳图？",
+          "options": [
+            {
+              "id": "knot",
+              "label": "保留能摸到的双结",
+              "next": "knot",
+              "action": "banks_rope_end_knot",
+              "conditions": {}
+            },
+            {
+              "id": "board",
+              "label": "把双结画在引桥木牌上",
+              "next": "board",
+              "action": "banks_rope_end_board",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "去街上走走",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "banks_paper_start": {
+      "title": "半页桃红",
+      "start": "offer",
+      "nodes": {
+        "sample": {
+          "type": "end",
+          "text": "她从竹夹里抽纸，拈着没有染透的一端。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "手边的事还在原处，过一会儿可以回来接着谈。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "shen_jianhong",
+          "text": "都说旧日女校书善诗。我手头只有这两张新笺，一浓一浅。你替我在竹影和天光下各比一回，想想谁会拿来写细字。",
+          "options": [
+            {
+              "id": "sample",
+              "label": "接过浓笺与浅笺",
+              "next": "sample",
+              "action": "banks_paper_start_sample",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "去街上走走",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "banks_paper_end": {
+      "title": "半页桃红",
+      "start": "offer",
+      "nodes": {
+        "pale": {
+          "type": "end",
+          "text": "抄书人伸手取笺时，能看清纸边那一线没浸透的白。"
+        },
+        "pair": {
+          "type": "end",
+          "text": "涂深还是涂浅，试纸的人都有地方落笔。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "手边的事还在原处，过一会儿可以回来接着谈。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "shen_jianhong",
+          "text": "认过两处光，你替我留下一叠细字可写的淡笺，还是把一浓一浅成对挂给后来的学徒自己比？",
+          "options": [
+            {
+              "id": "pale",
+              "label": "给求字的人留一叠淡笺",
+              "next": "pale",
+              "action": "banks_paper_end_pale",
+              "conditions": {}
+            },
+            {
+              "id": "pair",
+              "label": "在晾架样笺册成对保留",
+              "next": "pair",
+              "action": "banks_paper_end_pair",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "去街上走走",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "banks_music_start": {
+      "title": "把两种声音带回家",
+      "start": "offer",
+      "nodes": {
+        "carry": {
+          "type": "end",
+          "text": "罗磬生在两张纸中间垫了一片薄木。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "手边的事还在原处，过一会儿可以回来接着谈。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "luo_qingsheng",
+          "text": "这张有人横抱一件乐器，另一张看不清前面有几管。云画音在永陵外小棚等我，你先替我问问画能看出什么。",
+          "options": [
+            {
+              "id": "carry",
+              "label": "借走两份摹图去陵外",
+              "next": "carry",
+              "action": "banks_music_start_carry",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "去街上走走",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "banks_music_end": {
+      "title": "把两种声音带回家",
+      "start": "offer",
+      "nodes": {
+        "both": {
+          "type": "end",
+          "text": "后来人能在同一把凳子上看弦和管。"
+        },
+        "one": {
+          "type": "end",
+          "text": "她朝光看了一回纸纹，把那处模糊原样留着。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "手边的事还在原处，过一会儿可以回来接着谈。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "yun_huayin",
+          "text": "两样都认出来了。可在棚里并排留图，也可以先写一页最清楚的琵琶样，让初学的人带走，少翻一张费眼的纸。",
+          "options": [
+            {
+              "id": "both",
+              "label": "在小棚并排留两幅图",
+              "next": "both",
+              "action": "banks_music_end_both",
+              "conditions": {}
+            },
+            {
+              "id": "one",
+              "label": "先留可带走的琵琶单页",
+              "next": "one",
+              "action": "banks_music_end_one",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "去街上走走",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    }
+  },
+  "flags": {
+    "banks_street_open": false,
+    "banks_street_seen": false,
+    "banks_street_closed": false,
+    "banks_street_rail": false,
+    "banks_rope_open": false,
+    "banks_rope_seen": false,
+    "banks_rope_closed": false,
+    "banks_rope_knot": false,
+    "banks_paper_open": false,
+    "banks_paper_shaded": false,
+    "banks_paper_sunned": false,
+    "banks_paper_closed": false,
+    "banks_paper_pale": false,
+    "banks_music_open": false,
+    "banks_music_pipa": false,
+    "banks_music_pipe": false,
+    "banks_music_closed": false,
+    "banks_music_both": false
+  }
+}

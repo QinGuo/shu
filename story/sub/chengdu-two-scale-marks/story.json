@@ -1,0 +1,583 @@
+{
+  "title": "秤上两枚星",
+  "credit": "《蜀》原创成都支线",
+  "historical_reference": "https://cdmuseum.com/xinwen/202011/1950.html",
+  "historical_context": "大慈寺香药市与文翁兴学传统用于地点取材。匣记、借用书舍练笔的交接单和街坊均为游戏虚构。",
+  "characters": {
+    "xia_song": {
+      "name": "夏松",
+      "role": "竹秤匠",
+      "portrait": ""
+    },
+    "tan_mingsong": {
+      "name": "谭明松",
+      "role": "街市传牌人",
+      "portrait": ""
+    },
+    "zheng_hu": {
+      "name": "郑槐",
+      "role": "做药匣的木匠",
+      "portrait": ""
+    },
+    "wen_bing": {
+      "name": "温冰",
+      "role": "香纸商",
+      "portrait": ""
+    },
+    "xu_zhonghe": {
+      "name": "徐重禾",
+      "role": "替学生裁纸",
+      "portrait": ""
+    },
+    "yang_zhihuan": {
+      "name": "杨执缓",
+      "role": "管砚台的老生",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "xia_song": {
+      "background": "父亲的旧秤只敢留在柜底。自己做的总要请最爱挑毛病的人试过才敢卖。",
+      "opening_line": "你从第二颗星试。第一颗谁都会看。",
+      "work": "验秤、削秤星、回摊找竹"
+    },
+    "tan_mingsong": {
+      "background": "脚伤后从脚夫改传摊位牌。记得各家年长者耳背在哪边，问牌总绕到能听见的那面。",
+      "opening_line": "你从朱篷底下过，风口那边木牌容易跳。",
+      "work": "查位牌、巡篷绳、找夏松验秤"
+    },
+    "zheng_hu": {
+      "background": "老匣用过湿木，胀起来打不开，后来将匣盖改成能拆洗，街坊用久了都愿找他修。",
+      "opening_line": "你先合一回，不夹纸我才算做好。",
+      "work": "削匣盖、验木纹、给药摊换匣"
+    },
+    "wen_bing": {
+      "background": "家里原印书签，后来一半纸供寺前香摊，一半仍留给写信的人。",
+      "opening_line": "短的给我留下，你写一行也够使。",
+      "work": "裁纸、送纸、收拾纸篓"
+    },
+    "xu_zhonghe": {
+      "background": "把剩纸裁成窄签交给不敢进门的学童，让他们从写自己的名字开始。",
+      "opening_line": "这张有墨渍，翻过来还写得下一题。",
+      "work": "裁纸、晾墨样、送卷"
+    },
+    "yang_zhihuan": {
+      "background": "识字慢，教人慢也很有耐心。见学生磨坏墨锭不笑，先示范手要放多低。",
+      "opening_line": "手跟着砚心走，一圈就够了。",
+      "work": "归砚、去井边洗手、示范磨墨"
+    }
+  },
+  "flags": {
+    "scale_note_open": false,
+    "scale_note_box": false,
+    "scale_note_paper": false,
+    "scale_note_closed": false,
+    "scale_note_public": false
+  },
+  "stops": {
+    "scale_note_intro": {
+      "scene": "chengdu_market",
+      "label": "夏松 · 问竹秤"
+    },
+    "scale_note_box_open": {
+      "scene": "chengdu_temple",
+      "label": "郑槐 · 试空匣"
+    },
+    "scale_note_paper_open": {
+      "scene": "chengdu_academy",
+      "label": "徐重禾 · 比交接单"
+    },
+    "scale_note_finish": {
+      "scene": "chengdu_market",
+      "label": "夏松 · 复核两枚秤星"
+    }
+  },
+  "actions": {
+    "scale_note_intro": {
+      "label": "问竹秤",
+      "description": "问竹秤",
+      "scenes": [
+        "chengdu_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "scale_note_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "scale_note_intro",
+      "target_scene": "",
+      "result": "夏松把秤绳另挽了一个结。",
+      "character": "xia_song"
+    },
+    "scale_note_accept": {
+      "label": "查清空匣和原单",
+      "description": "查清空匣和原单",
+      "scenes": [
+        "chengdu_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "scale_note_open": false
+        }
+      },
+      "set_flags": {
+        "scale_note_open": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "夏松请你去大慈寺药市找郑槐试空匣，再去文翁石室找徐重禾看原单。两处可换顺序。",
+      "character": "xia_song"
+    },
+    "scale_note_box_open": {
+      "label": "试空匣",
+      "description": "试空匣",
+      "scenes": [
+        "chengdu_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "scale_note_open": true,
+          "scale_note_closed": false,
+          "scale_note_box": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "scale_note_box_open",
+      "target_scene": "",
+      "result": "郑槐并排摆好两只空匣。",
+      "character": "zheng_hu"
+    },
+    "scale_note_weigh_box": {
+      "label": "记下空匣相差两格",
+      "description": "记下空匣相差两格",
+      "scenes": [
+        "chengdu_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "scale_note_open": true,
+          "scale_note_closed": false,
+          "scale_note_box": false
+        }
+      },
+      "set_flags": {
+        "scale_note_box": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "郑槐换下轻旧匣，挂上有内衬的新空匣。秤砣移了整整两格。",
+      "character": "zheng_hu"
+    },
+    "scale_note_paper_open": {
+      "label": "比交接单",
+      "description": "比交接单",
+      "scenes": [
+        "chengdu_academy"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "scale_note_open": true,
+          "scale_note_closed": false,
+          "scale_note_paper": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "scale_note_paper_open",
+      "target_scene": "",
+      "result": "徐重禾把夹在习字纸里的两张单摊开。",
+      "character": "xu_zhonghe"
+    },
+    "scale_note_read_paper": {
+      "label": "抄下原单的「连匣」",
+      "description": "抄下原单的「连匣」",
+      "scenes": [
+        "chengdu_academy"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "scale_note_open": true,
+          "scale_note_closed": false,
+          "scale_note_paper": false
+        }
+      },
+      "set_flags": {
+        "scale_note_paper": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "徐重禾找出的原单写着「连匣」，市街拿的是省去这两字的抄件。原单是在换匣之前写的。",
+      "character": "xu_zhonghe"
+    },
+    "scale_note_finish": {
+      "label": "复核两枚秤星",
+      "description": "复核两枚秤星",
+      "scenes": [
+        "chengdu_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "scale_note_open": true,
+          "scale_note_closed": false,
+          "scale_note_box": true,
+          "scale_note_paper": true
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "scale_note_finish",
+      "target_scene": "",
+      "result": "夏松比过新旧空匣，又读了抄回来的两字。",
+      "character": "xia_song"
+    },
+    "scale_note_public": {
+      "label": "在市口示范先称空匣",
+      "description": "在市口示范先称空匣",
+      "scenes": [
+        "chengdu_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "scale_note_open": true,
+          "scale_note_closed": false,
+          "scale_note_box": true,
+          "scale_note_paper": true
+        }
+      },
+      "set_flags": {
+        "scale_note_closed": true,
+        "scale_note_public": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "夏松当众先挂空匣，再挂有货的匣。谭明松把「先称空匣」木牌挂到市口，围观的人轮流接秤。",
+      "character": "xia_song"
+    },
+    "scale_note_private": {
+      "label": "在交接单分列匣重和货重",
+      "description": "在交接单分列匣重和货重",
+      "scenes": [
+        "chengdu_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "scale_note_open": true,
+          "scale_note_closed": false,
+          "scale_note_box": true,
+          "scale_note_paper": true
+        }
+      },
+      "set_flags": {
+        "scale_note_closed": true,
+        "scale_note_public": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "夏松与送货人分别复核匣重和货重。谭明松把分列的副样压在柜前，两边各带走一份。",
+      "character": "xia_song"
+    }
+  },
+  "events": {
+    "scale_note_intro": {
+      "title": "秤上两枚星",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "choice",
+          "speaker": "xia_song",
+          "text": "一匣香料送到市街，徒弟照单一秤，竟和纸上差两格。街坊说我的秤偏了。我想知道那一笔，究竟连不连匣。",
+          "options": [
+            {
+              "id": "help",
+              "label": "去试空匣、看原单",
+              "action": "scale_note_accept",
+              "next": "done",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再问",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "done": {
+          "type": "end",
+          "text": "夏松把两道星位指给你看，报了药市的郑槐和石室的徐重禾。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "他松开秤绳，竹秤轻轻碰了一下柜沿。"
+        }
+      }
+    },
+    "scale_note_box_open": {
+      "title": "大慈寺药市 · 两只空匣",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "zheng_hu",
+          "text": "出发时用旧匣。温冰见它夹纸，怕路上散包，托我换上有内衬的新匣。你先摇一摇，都空着。",
+          "next": "compare"
+        },
+        "compare": {
+          "type": "choice",
+          "speaker": "zheng_hu",
+          "text": "两只空匣同系一根绳，旧匣平在这颗星。换新匣，秤砣要移到哪儿？",
+          "options": [
+            {
+              "id": "test",
+              "label": "移砣，直到秤杆平",
+              "action": "scale_note_weigh_box",
+              "next": "done",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先不试",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "done": {
+          "type": "end",
+          "text": "砣往外挪了两格，秤杆才平。郑槐用手指敲敲匣底的内衬。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "郑槐把两只空匣分开放回铺前。"
+        }
+      }
+    },
+    "scale_note_paper_open": {
+      "title": "文翁石室 · 少了两字",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "choice",
+          "speaker": "xu_zhonghe",
+          "text": "传牌人借这里的桌子抄单。这张边上有一滴墨，是他抄完送出去的。你看看，原单末行左边比抄件多了什么？",
+          "options": [
+            {
+              "id": "mark",
+              "label": "看两张单的末行",
+              "action": "",
+              "next": "read",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先压回纸下",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "read": {
+          "type": "say",
+          "speaker": "xu_zhonghe",
+          "text": "「连匣」。抄件一连两笔越过了这两个小字。出发前称的那一回，用的还是旧匣。",
+          "next": "copy"
+        },
+        "copy": {
+          "type": "choice",
+          "speaker": "xu_zhonghe",
+          "text": "杨先生已把原单从学生的草纸里挑出来了。你抄这一行，我留着原件。",
+          "options": [
+            {
+              "id": "copy",
+              "label": "抄清「连匣」两字",
+              "action": "scale_note_read_paper",
+              "next": "done",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "稍后再抄",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "done": {
+          "type": "end",
+          "text": "徐重禾让你把墨吹干，再沿单上的旧折叠好。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "徐重禾用空砚压住了纸角。"
+        }
+      }
+    },
+    "scale_note_finish": {
+      "title": "城中市街 · 竹秤复核",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "choice",
+          "speaker": "xia_song",
+          "text": "空匣恰好差两格。原单写的是「连匣」，现在又换了匣。要让两边知道货重一样，该怎样称？",
+          "options": [
+            {
+              "id": "tare",
+              "label": "各自扣去空匣的分量",
+              "action": "",
+              "next": "resolve",
+              "conditions": {}
+            },
+            {
+              "id": "whole",
+              "label": "把两只装货的匣直接比",
+              "action": "",
+              "next": "retry",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "容我再想想",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "retry": {
+          "type": "say",
+          "speaker": "xia_song",
+          "text": "那样连新匣的内衬也一起算作货了。先把各自的空匣称出来，再同装货的分量相比。",
+          "next": "retry_choice"
+        },
+        "retry_choice": {
+          "type": "choice",
+          "speaker": "xia_song",
+          "text": "咱们先找空匣在秤上的那颗星？",
+          "options": [
+            {
+              "id": "tare",
+              "label": "称空匣，再核货重",
+              "action": "",
+              "next": "resolve",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "容我再想想",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "resolve": {
+          "type": "choice",
+          "speaker": "xia_song",
+          "text": "两边的货重对上了。谭明松愿意当众给大家示范，也愿意带两张改好的交接单去请双方复核。你帮我们挑一样。",
+          "options": [
+            {
+              "id": "public",
+              "label": "在市口示范先称空匣",
+              "action": "scale_note_public",
+              "next": "public",
+              "conditions": {}
+            },
+            {
+              "id": "private",
+              "label": "在交接单分列匣重和货重",
+              "action": "scale_note_private",
+              "next": "private",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "等双方商量好再定",
+              "action": "",
+              "next": "leave",
+              "conditions": {}
+            }
+          ]
+        },
+        "public": {
+          "type": "end",
+          "text": "夏松把秤递给先前抱怨的那个人。他称完空匣，还给下一个人留了手扶秤杆。"
+        },
+        "private": {
+          "type": "end",
+          "text": "谭明松在两张单上划出同样宽的栏，再把改后的副样压到柜前，方便取用。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "夏松把两张单留在秤盘里，等你回来。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1024 @@
+{
+  "title": "成都城南水路",
+  "titles": [
+    "庙前两道水痕",
+    "留船的信号"
+  ],
+  "credit": "《蜀》原创互动与对白。陆游为历史人物。",
+  "historical_context": "陆游《成都府江渎庙碑》记庙南临江，旧志载江渎池在庙前，笮桥在万里桥上游，芳华楼在合江亭畔，板桥滩在合江亭下游。地图为历史约址。庙前水记、末船事件、两处游线与各人物对白为创作。",
+  "historical_reference": [
+    "https://wkxb.sicnu.edu.cn/Publish/201608/20160829081619796.pdf",
+    "https://ctext.org/wiki.pl?chapter=698643&if=gb&remap=gb",
+    "https://www.shidianguji.com/book/HY0654/chapter/1klc86qwz7vve",
+    "https://www.shidianguji.com/book/NGJ89241199900506798353/chapter/1lup2nz3m2jb3",
+    "https://www.shidianguji.com/book/7482039257507299347/chapter/1lgzbrnjrihhl",
+    "https://zh.wikisource.org/zh-hans/%E5%9B%9B%E5%B7%9D%E9%80%9A%E5%BF%97_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B723"
+  ],
+  "characters": {
+    "bao_qiyun": {
+      "name": "鲍七云",
+      "role": "编缆妇",
+      "portrait": ""
+    },
+    "cao_xingci": {
+      "name": "曹行次",
+      "role": "守门递牌人",
+      "portrait": ""
+    },
+    "ke_zhuanshi": {
+      "name": "柯转石",
+      "role": "看笮桥人",
+      "portrait": ""
+    },
+    "he_shuangli": {
+      "name": "何双栗",
+      "role": "背篓脚夫",
+      "portrait": ""
+    },
+    "lu_you": {
+      "name": "陆游",
+      "role": "南宋诗人",
+      "portrait": ""
+    },
+    "huo_mingyu": {
+      "name": "霍明妪",
+      "role": "江渎庙护院人",
+      "portrait": ""
+    },
+    "rong_qiaozhen": {
+      "name": "容巧真",
+      "role": "莲池看水人",
+      "portrait": ""
+    },
+    "xiao_weisheng": {
+      "name": "肖苇生",
+      "role": "修池栅的篾工",
+      "portrait": ""
+    },
+    "meng_yunzhi": {
+      "name": "孟蕴枝",
+      "role": "芳华楼守灯人",
+      "portrait": ""
+    },
+    "jiang_tingmo": {
+      "name": "蒋听墨",
+      "role": "楼下代写行简人",
+      "portrait": ""
+    },
+    "peng_shiyuan": {
+      "name": "彭石缓",
+      "role": "板桥滩掌篙人",
+      "portrait": ""
+    },
+    "shi_manniang": {
+      "name": "施满娘",
+      "role": "滩头理绳人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "bao_qiyun": {
+      "background": "家里从前种麻，连着两年收成薄。她跟船户学拧竹篾，如今专挑耐湿的细篾留给桥上。",
+      "opening_line": "缆结打得快的时候，我总要多瞧一眼最里头的扣。",
+      "work": "巡缆架、拣篾，走到门脚阴处补绳"
+    },
+    "cao_xingci": {
+      "background": "脚伤耽误过一程急件，康复后在门边替过客明写方向，给识字少的人再画一个弯。",
+      "opening_line": "过门往左能下桥。拿我的牌认路，别拿它认水。",
+      "work": "沿城门递路牌，回歇脚石上点数"
+    },
+    "ke_zhuanshi": {
+      "background": "小时候担盐过桥，怕桥摆便学着听缆声。他带过的见习守桥人已经换了三拨。",
+      "opening_line": "前后两岸都能上桥，过窄处可得让肩。",
+      "work": "巡上桥处、摸锚木、回缆桩抬眼看桥"
+    },
+    "he_shuangli": {
+      "background": "替家里送筐进城攒过私房钱。后来学会把大小筐合着背，回程总留一手搀同路的老人。",
+      "opening_line": "挑肩走急了像赌一步。木板响过再迈，走得反倒稳。",
+      "work": "把柳筐背到岸道，折回桥头空篓处"
+    },
+    "lu_you": {
+      "background": "南宋诗人陆游曾在成都生活，撰有《成都府江渎庙碑》，记述庙的位置和重修。庙前相遇与对话为《蜀》创作。",
+      "opening_line": "手里这份稿写庙的旧事。池水今天高几寸，要到岸上看。",
+      "work": "沿庭阶核对旧记，回石碑旁理稿"
+    },
+    "huo_mingyu": {
+      "background": "早年跟亲家渡过一回急水。她护院以后，习惯给借瓢的人留一刻，听他们把岸边的事讲完。",
+      "opening_line": "昨夜来借灯的人说水高。我今早见的石阶倒都干了。",
+      "work": "沿庭前扫阶，去水瓮边洗瓢"
+    },
+    "rong_qiaozhen": {
+      "background": "母亲留给她一只量莲藕的碗，她在碗沿刻了浅记，拿它比水颜色和有没有新泥。",
+      "opening_line": "白印是白印，泥是泥。你先把手指放在石上看看。",
+      "work": "查池口木栅、沿石阶看昨日到今日的水线"
+    },
+    "xiao_weisheng": {
+      "background": "小时候只会编直篓，到了池旁才学会顺着水草倒去的方向下篾。",
+      "opening_line": "旧栅容易误缠。解前头，还是先托后头，都得留一只手扶着。",
+      "work": "往返栅岸和工具窝，收积草、束细篾"
+    },
+    "meng_yunzhi": {
+      "background": "兄长常顺江去卖短绢，让她想出挂低灯招待昏时到的人。她会把风大的那盏移开。",
+      "opening_line": "靠水最清亮的一盏是客路灯。要叫船等，那得另外说。",
+      "work": "沿塔台检油罩、走到台角试风"
+    },
+    "jiang_tingmo": {
+      "background": "给人写了三年家书才搭船出城一回。如今遇到第一次下峡的客，总多写一行上岸记号。",
+      "opening_line": "脚程写得再细，艇靠哪边还要问掌篙的人。",
+      "work": "从楼脚案到岸阶交信，回檐下晒字"
+    },
+    "peng_shiyuan": {
+      "background": "少年随着姨父下峡，在回水里折过一支好篙。此后总先留一个能退艇的绳位。",
+      "opening_line": "顺水推一丈容易，回头再靠一寸才看功夫。",
+      "work": "从高缆桩走到滩脚辨回水，再去干绳架"
+    },
+    "shi_manniang": {
+      "background": "丈夫连年在远路行船，她靠替返程客洗绳过活，会从湿绳的泥嗅出船靠的是哪一湾。",
+      "opening_line": "绳给谁系的很少能看出来，刚离水却容易认。",
+      "work": "看滩石水痕、摊晾麻绳、回岸道取绳头"
+    }
+  },
+  "stops": {
+    "south_water_pool_start": {
+      "scene": "chengdu_jiangdu_temple",
+      "label": "陆游 · 庙前的两道水痕"
+    },
+    "south_water_pool_rubbing": {
+      "scene": "chengdu_jiangdu_temple",
+      "label": "翻旧水记拓片"
+    },
+    "south_water_pool_trace": {
+      "scene": "chengdu_jiangdu_pool",
+      "label": "比石阶上干白的盐印与新泥"
+    },
+    "south_water_pool_judge": {
+      "scene": "chengdu_jiangdu_pool",
+      "label": "容巧真 · 为今早的水记落笔"
+    },
+    "south_water_pool_end": {
+      "scene": "chengdu_jiangdu_temple",
+      "label": "霍明妪 · 给下一次涨水留记"
+    },
+    "south_water_boat_start": {
+      "scene": "chengdu_zuo_gate",
+      "label": "鲍七云 · 一段松绳该给谁"
+    },
+    "south_water_boat_rope": {
+      "scene": "chengdu_zuo_bridge",
+      "label": "对照桥头缆结"
+    },
+    "south_water_boat_light": {
+      "scene": "chengdu_fanghua",
+      "label": "看楼前低灯和靠岸灯的位置"
+    },
+    "south_water_boat_mud": {
+      "scene": "chengdu_banqiao",
+      "label": "从滩脚看两处缆桩"
+    },
+    "south_water_boat_judge": {
+      "scene": "chengdu_banqiao",
+      "label": "彭石缓 · 试给尾班找等船位"
+    },
+    "south_water_boat_end": {
+      "scene": "chengdu_banqiao",
+      "label": "施满娘 · 给迟到的人留什么"
+    }
+  },
+  "flags": {
+    "south_water_pool_open": false,
+    "south_water_pool_rubbing": false,
+    "south_water_pool_trace": false,
+    "south_water_pool_identified": false,
+    "south_water_pool_closed": false,
+    "south_water_pool_public": false,
+    "south_water_boat_open": false,
+    "south_water_boat_rope": false,
+    "south_water_boat_light": false,
+    "south_water_boat_mud": false,
+    "south_water_boat_taught": false,
+    "south_water_boat_closed": false,
+    "south_water_boat_post": false
+  },
+  "actions": {
+    "south_water_pool_start": {
+      "label": "庙前的两道水痕",
+      "description": "庙前的两道水痕",
+      "scenes": [
+        "chengdu_jiangdu_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_pool_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "south_water_pool_start",
+      "target_scene": "",
+      "result": "庙里有人想把石上的白印抄进今日水记。霍明妪说昨夜水只到下阶。愿替我比一比旧拓与池岸么？先看看庙里的旧拓，再沿台阶去问容巧真。",
+      "character": "lu_you"
+    },
+    "south_water_pool_start_go": {
+      "label": "去看旧拓和池岸",
+      "description": "去看旧拓和池岸",
+      "scenes": [
+        "chengdu_jiangdu_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_pool_open": false
+        }
+      },
+      "set_flags": {
+        "south_water_pool_open": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "陆游把今日水记压在碑稿旁，留出了写日期的地方。",
+      "character": "lu_you"
+    },
+    "south_water_pool_rubbing": {
+      "label": "翻旧水记拓片",
+      "description": "翻旧水记拓片",
+      "scenes": [
+        "chengdu_jiangdu_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_pool_open": true,
+          "south_water_pool_rubbing": false
+        }
+      },
+      "set_flags": {
+        "south_water_pool_rubbing": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "旧拓角上有上年的日期。上阶白线早在这张拓片上，下阶留下的是三道刻纹，拓片上还没有新泥。",
+      "character": ""
+    },
+    "south_water_pool_trace": {
+      "label": "比石阶上干白的盐印与新泥",
+      "description": "比石阶上干白的盐印与新泥",
+      "scenes": [
+        "chengdu_jiangdu_pool"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_pool_open": true,
+          "south_water_pool_trace": false
+        }
+      },
+      "set_flags": {
+        "south_water_pool_trace": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "下阶苔边蹭出湿泥，刚倒伏的水草尖还绿。上一阶的白印结得硬，轻擦时掉下干粉。",
+      "character": ""
+    },
+    "south_water_pool_judge": {
+      "label": "为今早的水记落笔",
+      "description": "为今早的水记落笔",
+      "scenes": [
+        "chengdu_jiangdu_pool"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_pool_rubbing": true,
+          "south_water_pool_trace": true,
+          "south_water_pool_identified": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "south_water_pool_judge",
+      "target_scene": "",
+      "result": "上边那道白得清楚，下边只薄贴一层泥。你愿意记哪一道，再回庙里解释？",
+      "character": "rong_qiaozhen"
+    },
+    "south_water_pool_judge_white": {
+      "label": "顺着最高一道白印记",
+      "description": "顺着最高一道白印记",
+      "scenes": [
+        "chengdu_jiangdu_pool"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_pool_rubbing": true,
+          "south_water_pool_trace": true,
+          "south_water_pool_identified": false
+        }
+      },
+      "set_flags": {
+        "south_water_pool_identified": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "容巧真掰开水草，让你摸白痕下的干粉。旧拓早已有这一道，刚退的水留下的是下阶的湿泥。",
+      "character": "rong_qiaozhen"
+    },
+    "south_water_pool_judge_mud": {
+      "label": "记下阶的新泥和倒伏草线",
+      "description": "记下阶的新泥和倒伏草线",
+      "scenes": [
+        "chengdu_jiangdu_pool"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_pool_rubbing": true,
+          "south_water_pool_trace": true,
+          "south_water_pool_identified": false
+        }
+      },
+      "set_flags": {
+        "south_water_pool_identified": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "容巧真沿着湿边指了一圈。几处草尖方向一致，和昨夜退水的方向对得上。",
+      "character": "rong_qiaozhen"
+    },
+    "south_water_pool_end": {
+      "label": "给下一次涨水留记",
+      "description": "给下一次涨水留记",
+      "scenes": [
+        "chengdu_jiangdu_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_pool_identified": true,
+          "south_water_pool_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "south_water_pool_end",
+      "target_scene": "",
+      "result": "今天的水到了下阶。今后可以在院口摆双层水尺，让早来的人自己比，也可以让每夜巡阶的人当面报水，写进檐下的有日水册。你愿把白印和今天的水痕放在哪里？",
+      "character": "huo_mingyu"
+    },
+    "south_water_pool_end_gauge": {
+      "label": "院口立水尺，旧痕与今线分两格",
+      "description": "院口立水尺，旧痕与今线分两格",
+      "scenes": [
+        "chengdu_jiangdu_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_pool_identified": true,
+          "south_water_pool_closed": false
+        }
+      },
+      "set_flags": {
+        "south_water_pool_closed": true,
+        "south_water_pool_public": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "霍明妪用两色篾条夹住一高一低两道水记。来取水的人在门外便能看。",
+      "character": "huo_mingyu"
+    },
+    "south_water_pool_end_book": {
+      "label": "把拓片留在檐下，逐夜写有日水册",
+      "description": "把拓片留在檐下，逐夜写有日水册",
+      "scenes": [
+        "chengdu_jiangdu_temple"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_pool_identified": true,
+          "south_water_pool_closed": false
+        }
+      },
+      "set_flags": {
+        "south_water_pool_closed": true,
+        "south_water_pool_public": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "霍明妪把旧拓压在册底，头一页留给今日新泥，下面写着值夜人的名字。",
+      "character": "huo_mingyu"
+    },
+    "south_water_boat_start": {
+      "label": "一段松绳该给谁",
+      "description": "一段松绳该给谁",
+      "scenes": [
+        "chengdu_zuo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "south_water_boat_start",
+      "target_scene": "",
+      "result": "有三户还在西岸，我想叫板桥滩的尾船再等一刻。守桥人知道怎样看绳结，芳华楼有人看灯，到了板桥滩还得看看今日真实水势。愿替我把这件事跑通么？",
+      "character": "bao_qiyun"
+    },
+    "south_water_boat_start_go": {
+      "label": "先下笮桥看缆",
+      "description": "先下笮桥看缆",
+      "scenes": [
+        "chengdu_zuo_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_open": false
+        }
+      },
+      "set_flags": {
+        "south_water_boat_open": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "鲍七云把一圈干绳挂高了些，让急着过门的人不用跨过去。",
+      "character": "bao_qiyun"
+    },
+    "south_water_boat_rope": {
+      "label": "对照桥头缆结",
+      "description": "对照桥头缆结",
+      "scenes": [
+        "chengdu_zuo_bridge"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_open": true,
+          "south_water_boat_rope": false
+        }
+      },
+      "set_flags": {
+        "south_water_boat_rope": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "桥头的双结让缆固定在锚木上；尾船要临时再等，先备好一把拔了短销就能松的活绳，免得无处退。",
+      "character": ""
+    },
+    "south_water_boat_light": {
+      "label": "看楼前低灯和靠岸灯的位置",
+      "description": "看楼前低灯和靠岸灯的位置",
+      "scenes": [
+        "chengdu_fanghua"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_open": true,
+          "south_water_boat_light": false
+        }
+      },
+      "set_flags": {
+        "south_water_boat_light": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "低灯朝台阶，领路给下楼的客人。靠岸灯的位置更高，河面两头都能认见；孟蕴枝当场试给你看。",
+      "character": ""
+    },
+    "south_water_boat_mud": {
+      "label": "从滩脚看两处缆桩",
+      "description": "从滩脚看两处缆桩",
+      "scenes": [
+        "chengdu_banqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_open": true,
+          "south_water_boat_mud": false
+        }
+      },
+      "set_flags": {
+        "south_water_boat_mud": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "最直的滩脚下有新翻出的白石，早班船的细绳在浅水擦毛了。上边靠里那根桩下，水线完整，旁边还留了够船掉头的回水。",
+      "character": ""
+    },
+    "south_water_boat_judge": {
+      "label": "试给尾班找等船位",
+      "description": "试给尾班找等船位",
+      "scenes": [
+        "chengdu_banqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_rope": true,
+          "south_water_boat_light": true,
+          "south_water_boat_mud": true,
+          "south_water_boat_taught": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "south_water_boat_judge",
+      "target_scene": "",
+      "result": "尾船可以拐进来歇一刻。滩脚看起来近，上面那根桩不挡水。你拿今日的证据给我指一处。",
+      "character": "peng_shiyuan"
+    },
+    "south_water_boat_judge_shoal": {
+      "label": "顺着最短的滩脚进",
+      "description": "顺着最短的滩脚进",
+      "scenes": [
+        "chengdu_banqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_rope": true,
+          "south_water_boat_light": true,
+          "south_water_boat_mud": true,
+          "south_water_boat_taught": false
+        }
+      },
+      "set_flags": {
+        "south_water_boat_taught": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "彭石缓把篙搭到新露出的白石边。远看方便，船底进来先碰石，等的人还得涉水。",
+      "character": "peng_shiyuan"
+    },
+    "south_water_boat_judge_eddy": {
+      "label": "入上面的回水，用活绳候船",
+      "description": "入上面的回水，用活绳候船",
+      "scenes": [
+        "chengdu_banqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_rope": true,
+          "south_water_boat_light": true,
+          "south_water_boat_mud": true,
+          "south_water_boat_taught": false
+        }
+      },
+      "set_flags": {
+        "south_water_boat_taught": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "彭石缓试了活绳的长度。船尾能转出去，从楼里那盏高灯的方向也能认回水。",
+      "character": "peng_shiyuan"
+    },
+    "south_water_boat_end": {
+      "label": "给迟到的人留什么",
+      "description": "给迟到的人留什么",
+      "scenes": [
+        "chengdu_banqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_taught": true,
+          "south_water_boat_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "south_water_boat_end",
+      "target_scene": "",
+      "result": "停船的河弯说清了。我能在高桩上挂双结路签，等最后一户自己来认。也能请楼上把靠岸灯转向回水，托代笔人一路问有没有走丢的。哪样帮得上这三户？",
+      "character": "shi_manniang"
+    },
+    "south_water_boat_end_post": {
+      "label": "高桩留双结路签",
+      "description": "高桩留双结路签",
+      "scenes": [
+        "chengdu_banqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_taught": true,
+          "south_water_boat_closed": false
+        }
+      },
+      "set_flags": {
+        "south_water_boat_closed": true,
+        "south_water_boat_post": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "施满娘把双结绑在高桩的干处。第一户到时先摸桩上的结，再回头招呼另一户。",
+      "character": "shi_manniang"
+    },
+    "south_water_boat_end_lamp": {
+      "label": "转亮靠岸灯，沿路接人",
+      "description": "转亮靠岸灯，沿路接人",
+      "scenes": [
+        "chengdu_banqiao"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "south_water_boat_taught": true,
+          "south_water_boat_closed": false
+        }
+      },
+      "set_flags": {
+        "south_water_boat_closed": true,
+        "south_water_boat_post": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "施满娘给楼上回了信。灯面朝回水，蒋听墨下楼等回来的三户走到一起。",
+      "character": "shi_manniang"
+    }
+  },
+  "events": {
+    "south_water_pool_start": {
+      "title": "庙前两道水痕",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "go": {
+          "type": "end",
+          "text": "竹简空着一列，等你带回眼下的水位。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "lu_you",
+          "text": "庙里有人想把石上的白印抄进今日水记。霍明妪说昨夜水只到下阶。愿替我比一比旧拓与池岸么？先看看庙里的旧拓，再沿台阶去问容巧真。",
+          "options": [
+            {
+              "id": "go",
+              "label": "去看旧拓和池岸",
+              "next": "go",
+              "action": "south_water_pool_start_go",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "south_water_pool_judge": {
+      "title": "庙前两道水痕",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "white": {
+          "type": "end",
+          "text": "她把水记翻回空白处，等你重新辨认。"
+        },
+        "mud": {
+          "type": "end",
+          "text": "她在今天的日期旁画了一道短线，让你带回庙。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "rong_qiaozhen",
+          "text": "上边那道白得清楚，下边只薄贴一层泥。你愿意记哪一道，再回庙里解释？",
+          "options": [
+            {
+              "id": "white",
+              "label": "顺着最高一道白印记",
+              "next": "white",
+              "action": "south_water_pool_judge_white",
+              "conditions": {}
+            },
+            {
+              "id": "mud",
+              "label": "记下阶的新泥和倒伏草线",
+              "next": "mud",
+              "action": "south_water_pool_judge_mud",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "south_water_pool_end": {
+      "title": "庙前两道水痕",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "gauge": {
+          "type": "end",
+          "text": "一阵风过，空白处还有足够的地方添明日的水线。"
+        },
+        "book": {
+          "type": "end",
+          "text": "明晚她会把册交到巡视的人手里，一面交一面说水从哪里退。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "huo_mingyu",
+          "text": "今天的水到了下阶。今后可以在院口摆双层水尺，让早来的人自己比，也可以让每夜巡阶的人当面报水，写进檐下的有日水册。你愿把白印和今天的水痕放在哪里？",
+          "options": [
+            {
+              "id": "gauge",
+              "label": "院口立水尺，旧痕与今线分两格",
+              "next": "gauge",
+              "action": "south_water_pool_end_gauge",
+              "conditions": {}
+            },
+            {
+              "id": "book",
+              "label": "把拓片留在檐下，逐夜写有日水册",
+              "next": "book",
+              "action": "south_water_pool_end_book",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "south_water_boat_start": {
+      "title": "留船的信号",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "go": {
+          "type": "end",
+          "text": "她在门脚等还没赶来的人。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "bao_qiyun",
+          "text": "有三户还在西岸，我想叫板桥滩的尾船再等一刻。守桥人知道怎样看绳结，芳华楼有人看灯，到了板桥滩还得看看今日真实水势。愿替我把这件事跑通么？",
+          "options": [
+            {
+              "id": "go",
+              "label": "先下笮桥看缆",
+              "next": "go",
+              "action": "south_water_boat_start_go",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "south_water_boat_judge": {
+      "title": "留船的信号",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "shoal": {
+          "type": "end",
+          "text": "篙还在他手上，可以再试上头那处。"
+        },
+        "eddy": {
+          "type": "end",
+          "text": "他在干岸留了一个能让背篓人落脚的口。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "peng_shiyuan",
+          "text": "尾船可以拐进来歇一刻。滩脚看起来近，上面那根桩不挡水。你拿今日的证据给我指一处。",
+          "options": [
+            {
+              "id": "shoal",
+              "label": "顺着最短的滩脚进",
+              "next": "shoal",
+              "action": "south_water_boat_judge_shoal",
+              "conditions": {}
+            },
+            {
+              "id": "eddy",
+              "label": "入上面的回水，用活绳候船",
+              "next": "eddy",
+              "action": "south_water_boat_judge_eddy",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "south_water_boat_end": {
+      "title": "留船的信号",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "post": {
+          "type": "end",
+          "text": "最后一户带来一只微湿的笼子，船家留了足够放稳的位置。"
+        },
+        "lamp": {
+          "type": "end",
+          "text": "末船松绳时，三户都已上船，灯还亮在背后。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "shi_manniang",
+          "text": "停船的河弯说清了。我能在高桩上挂双结路签，等最后一户自己来认。也能请楼上把靠岸灯转向回水，托代笔人一路问有没有走丢的。哪样帮得上这三户？",
+          "options": [
+            {
+              "id": "post",
+              "label": "高桩留双结路签",
+              "next": "post",
+              "action": "south_water_boat_end_post",
+              "conditions": {}
+            },
+            {
+              "id": "lamp",
+              "label": "转亮靠岸灯，沿路接人",
+              "next": "lamp",
+              "action": "south_water_boat_end_lamp",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    }
+  }
+}

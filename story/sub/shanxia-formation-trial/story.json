@@ -1,0 +1,39 @@
+{
+  "chapter": "后山破阵",
+  "scene": "back_mountain",
+  "characters": [
+    "江砚秋",
+    "沈听岚"
+  ],
+  "activity": {
+    "begin_formation_trial": {
+      "label": "与听岚闯木人阵",
+      "description": "四回合内让三具木人停下。收场共一时辰，初胜得八点修为。",
+      "result": "江砚秋与沈听岚在木人阵前分头站定。"
+    },
+    "formation_trial_pass": {
+      "label": "后山破阵 · 得胜",
+      "description": "记下首次破阵。",
+      "result": "最后一具木人停了下来。两人从松木栅向南走了一趟，重看方才各自经过的路。"
+    },
+    "formation_trial_close": {
+      "label": "后山破阵 · 收剑",
+      "description": "记下本轮试阵。",
+      "result": "两人退回木人阵外，重新架好松木栅。下回还可进阵。"
+    }
+  },
+  "presentation": {
+    "title": "后山破阵",
+    "goal": "四回合内让三具木人停下",
+    "win": "木人阵已破",
+    "loss": "木人阵收场",
+    "exit": "暂且收剑",
+    "return": "记入札记",
+    "obstacle": "山石",
+    "open_log": "松木栅挡住中路，基础剑式可破栅，南面也有一条路。四回合内让三具木人停下。",
+    "win_log": "三具木人都停住了。",
+    "defeat_log": "两人都已无力接招，退回木人阵外。",
+    "timeout_log": "四回合已到，余下的木人仍在运转。",
+    "exit_log": "两人收剑退出木人阵。"
+  }
+}

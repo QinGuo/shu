@@ -7,7 +7,7 @@
 - 主开发机：X1 Lite，Fedora 44 KDE 原生 Linux，实际用户 `x1-lite`，当前执行 shell 为 Bash；未发现 PowerShell。
 - 《蜀》主工作副本（Canonical Path）：`/home/x1-lite/Work/agy/games/shu`（原 `/home/x1-lite/games/shu` 副本已于 2026-12-16 合并并删除；下方早期交接步骤中提及的旧路径为历史记录），`origin` 为 `https://github.com/QinGuo/shu.git`（任何来自 X1 Lite 的项目统一推送至 `https://github.com/QinGuo`，旧 `jggagi/shu` 远端已弃用）。
 - 本次全历史 clone 的初始基线：`main` / `391689938173e3dc9d8d59fd6d4531a13a5c7e16`，已含 Mac 快照 `bf2afa5` 和原远端 `7ef9ec1`。初始工作区干净；原文档及城镇分支 `codex/x1-shu-integration-plan` 已通过 PR #13 合并并删除，此处仅保留来源快照。
-- 《承平》独立参考副本：`/home/x1-lite/games/chengping`，`codex/vertical-slice` / `a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6`，版本 `0.3.5-alpha`；本轮 fetch 后与同名远端分支一致，工作区干净。
+- 单目录统一结构（2026-12-25 收敛完成）：本机仅保留 `/home/x1-lite/Work/agy/games/shu` 一个游戏工作目录。原独立 `sub` 仓库的全部 35 组支线原稿已合入本仓库 `story/sub/` 并移除外部副本；原《承平》本地参考副本（`0.3.5-alpha`，`codex/vertical-slice` / `a4a6c1cc1ed9ab4ad7d49291bc8b8d7222c9f6c6`）已删除本地目录，需要溯源时查阅远端 `https://github.com/QinGuo/chengping.git`。
 - `origin/main` 是唯一源码基准，主工作副本当前使用 `main` 并跟踪 `origin/main`。后续需要临时功能分支时从最新远端 `main` 建立 `codex/` 分支，获授权合并后删除并回到 `main`；上面的 SHA 是来源快照，不是要求永久停留的版本。已有修改或分叉先审阅，不能强制重置。`gh-pages` 只保留既有公开试玩产物，不能作为开发起点。
 - Mac mini 停止《蜀》的后续编辑、构建和功能开发，仅保留既有源码、制作源工程、素材中间件、QA 和存档；可继续作为访问 X1 桌面的客户端。Windows 保留为目标平台，实际验收另行执行。
 

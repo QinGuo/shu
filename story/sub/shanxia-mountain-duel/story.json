@@ -1,0 +1,39 @@
+{
+  "chapter": "剑坪切磋",
+  "scene": "back_mountain",
+  "characters": [
+    "江砚秋",
+    "沈听岚"
+  ],
+  "activity": {
+    "begin_mountain_duel": {
+      "label": "与听岚切磋",
+      "description": "四回合内让听岚收剑。切磋与收场共一时辰，取胜得六点剑术。",
+      "result": "江砚秋与沈听岚各站到剑坪一端。"
+    },
+    "mountain_duel_pass": {
+      "label": "剑坪切磋 · 得胜",
+      "description": "记下首次取胜。",
+      "result": "沈听岚收剑让出半步。两人在剑坪上回走一遍方才出招的步子。"
+    },
+    "mountain_duel_close": {
+      "label": "剑坪切磋 · 收剑",
+      "description": "记下本轮切磋。",
+      "result": "江砚秋收剑退回剑坪边。这趟切磋记入札记，改日还可再试。"
+    }
+  },
+  "presentation": {
+    "title": "剑坪切磋",
+    "goal": "四回合内让沈听岚收剑",
+    "win": "切磋得胜",
+    "loss": "双方收剑",
+    "exit": "暂且收剑",
+    "return": "收下回报",
+    "obstacle": "剑坪石",
+    "open_log": "听岚的剑势指向直线。可从侧面近身，也可出招后移步。",
+    "win_log": "听岚已收剑，这一回江砚秋得胜。",
+    "defeat_log": "江砚秋已无力再接一招，只得收剑。",
+    "timeout_log": "约定的四回合已到，两人各自收剑。",
+    "exit_log": "江砚秋示意停手，两人退回剑坪两端。"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "chapter": "阵后问剑",
+  "scene": "tingyu_corridor",
+  "characters": [
+    "江砚秋",
+    "叶知闲"
+  ],
+  "note": "可选养成小事，发生在首次后山破阵之后。两种复盘说法适用于任意实际取胜路线。",
+  "activity": {
+    "open_formation_debrief": {
+      "label": "阵后问剑",
+      "description": "先听师父问起木人阵，可择一项复盘，或改日再谈。",
+      "result": "叶知闲在听雨廊摊开木人阵图。"
+    },
+    "debrief_blade": {
+      "label": "阵后问剑 · 开阵",
+      "description": "跟叶知闲复盘劈栅之后的落脚与退路。",
+      "result": "江砚秋沿中路推演出剑和退步。"
+    },
+    "debrief_team": {
+      "label": "阵后问剑 · 接应",
+      "description": "跟叶知闲复盘同门从两路接应的时机。",
+      "result": "江砚秋把自己的落脚与听岚的时机放在一张阵图上看。"
+    }
+  },
+  "event": {
+    "title": "阵后问剑",
+    "start": "question",
+    "nodes": {
+      "question": {
+        "type": "choice",
+        "speaker": "mentor_zhixian",
+        "text": "听岚把木人阵画在纸上。我看了两遍。那阵里，你最想重走哪一步？",
+        "options": [
+          {
+            "id": "study_blade",
+            "label": "复盘开阵",
+            "next": "blade",
+            "action": "debrief_blade",
+            "conditions": {}
+          },
+          {
+            "id": "study_team",
+            "label": "复盘接应",
+            "next": "team",
+            "action": "debrief_team",
+            "conditions": {}
+          },
+          {
+            "id": "debrief_later",
+            "label": "改日再谈",
+            "next": "later",
+            "action": "",
+            "conditions": {}
+          }
+        ]
+      },
+      "blade": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "出了剑，脚还得能走。下回站到松木栅前，先找剑落下以后能退的那一格。",
+        "next": "blade_end"
+      },
+      "team": {
+        "type": "say",
+        "speaker": "mentor_zhixian",
+        "text": "想一想听岚的脚步。她要从南面过来，你踏进中路的那一步就可以缓一缓。",
+        "next": "team_end"
+      },
+      "blade_end": {
+        "type": "end",
+        "text": "江砚秋在阵图上补了一个退步的记号。"
+      },
+      "team_end": {
+        "type": "end",
+        "text": "江砚秋换了一支笔，沿山石画出听岚可走的路。"
+      },
+      "later": {
+        "type": "end",
+        "text": "叶知闲把阵图压在砚台边，示意江砚秋有空再来。"
+      }
+    }
+  }
+}

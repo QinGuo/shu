@@ -1,0 +1,69 @@
+{
+  "title": "匾脚旧印",
+  "kind": "可选街坊调查",
+  "status": "本机实施候选",
+  "previous": "shanxia-evening-tray/story.json",
+  "cast": [
+    "player_yanqiu",
+    "luo_songnian",
+    "su_ahe"
+  ],
+  "events": {
+    "tray_mark_verdict": {
+      "title": "匾脚旧印",
+      "start": "decide",
+      "nodes": {
+        "decide": {
+          "type": "choice",
+          "speaker": "luo_songnian",
+          "text": "你再看看。长印旁这道短横，正挨着补过的竹篾。能说明白，就把归处写清楚。拿不准，匾可以先搁我这里。",
+          "options": [
+            {
+              "id": "explain_tray_mark",
+              "label": "对照记载，把旧匾送回药铺",
+              "action": "explain_tray_mark",
+              "next": "explained",
+              "conditions": {}
+            },
+            {
+              "id": "hold_tray_mark",
+              "label": "留在街西等人来认",
+              "action": "hold_tray_mark",
+              "next": "held",
+              "conditions": {}
+            },
+            {
+              "id": "think_tray_mark",
+              "label": "再去看看",
+              "action": "",
+              "next": "later",
+              "conditions": {}
+            }
+          ]
+        },
+        "explained": {
+          "type": "end",
+          "text": "罗松年在「两道」旁添了一行小字。砚秋抱匾走去药铺时，特意让补过的那边朝上。"
+        },
+        "held": {
+          "type": "end",
+          "text": "罗松年翻了个面，把匾放到看得见的地方。「若有人来找，我就先请他说说匾脚。」"
+        },
+        "later": {
+          "type": "end",
+          "text": "旧匾仍扣在柜上。罗松年拍掉指尖的竹屑，等砚秋回来说话。"
+        }
+      }
+    }
+  },
+  "result_lines": {
+    "ask_tray_mark": "罗松年翻过一只旧匾。匾脚上一道长纹，旁边有一短横。他说，街口借匾簿抄成了「两道」，照簿应送去茶棚，可这道短横不像是借印。旧匾仍留在他的摊上。",
+    "read_tray_mark_board": "街口木牌下挂着借匾记。茶棚借的是两道等长的平行刻印，归还时按印认匾。记末添了一行字：「短划留给补竹处，不入借印。」",
+    "hear_tray_mark_ahe": "苏阿禾指了指柜边空着的位置。「药铺那只匾只有一道长印。上回裂了一根竹篾，罗师傅就在裂缝旁划了短横，免得接手的人漏看。」",
+    "open_tray_mark_verdict": "罗松年把竹匾扣在柜上，等砚秋开口。",
+    "explain_tray_mark": "砚秋把借匾记和苏阿禾的话对在一起，认出短横是修补记号。他和罗松年另写一条说明，将旧匾送回药铺。",
+    "hold_tray_mark": "砚秋和罗松年只记下匾的存放处。旧匾平放在街西，等知情的人来核认。",
+    "read_tray_mark_explained": "苏阿禾把旧匾立回柜脚。「借印照旧抄，修补写在旁边。这回谁翻簿子都能看清了。」",
+    "read_tray_mark_held": "罗松年把旧匾翻过来，指着旁边的纸条。「我只写了它在这儿。真有人来认，还要请他自己说出匾脚的印子。」"
+  }
+}

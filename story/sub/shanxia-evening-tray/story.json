@@ -1,0 +1,136 @@
+{
+  "chapter": "收簿之后",
+  "scene": "shanxia_town",
+  "characters": [
+    "江砚秋",
+    "苏阿禾",
+    "罗松年"
+  ],
+  "note": "午时验货错过后的独立街坊差事。空匾已空，原来那趟验货与护药仍结束。",
+  "activities": {
+    "open_evening_tray": {
+      "label": "问起空竹匾",
+      "description": "收簿后问苏阿禾还有什么事。",
+      "result": "药铺柜脚靠着一只空竹匾。"
+    },
+    "accept_empty_tray": {
+      "label": "接下空竹匾",
+      "description": "替苏阿禾把空匾送到西边罗松年的摊子。",
+      "result": "江砚秋接下苏阿禾递来的空竹匾。"
+    },
+    "open_empty_tray_handoff": {
+      "label": "见罗松年 · 还匾",
+      "description": "问罗松年空匾该放在哪儿。",
+      "result": "罗松年掀开摊边铺着的布。"
+    },
+    "return_empty_tray": {
+      "label": "交还空匾",
+      "description": "把空匾交还给罗松年。",
+      "result": "空匾已交还给罗松年。"
+    },
+    "study_empty_tray_knot": {
+      "label": "交还空匾 · 学扣绳",
+      "description": "交还空匾，并留一时辰跟罗松年学扣绳。",
+      "result": "空匾已还。江砚秋跟罗松年学了一次收绳。"
+    },
+    "read_evening_tray_pending": {
+      "label": "苏阿禾 · 等候还匾",
+      "description": "问苏阿禾罗松年的位置。",
+      "result": "苏阿禾往西边指了指。罗松年的摊子就在街角。"
+    },
+    "read_evening_tray_thanks": {
+      "label": "苏阿禾 · 空匾已还",
+      "description": "把交还结果告诉苏阿禾。",
+      "result": "苏阿禾听说匾已归还，把柜脚空出来的位置扫了扫。"
+    }
+  },
+  "events": {
+    "evening_tray_offer": {
+      "title": "收簿之后",
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "type": "choice",
+          "speaker": "su_ahe",
+          "text": "验货簿已经收了。罗师傅留下这只空竹匾，说要换一道绳。你若往西边走，愿替我把它带过去吗？",
+          "options": [
+            {
+              "id": "take_empty_tray",
+              "label": "接下空竹匾",
+              "next": "accepted",
+              "action": "accept_empty_tray",
+              "conditions": {}
+            },
+            {
+              "id": "leave_empty_tray",
+              "label": "改日再说",
+              "next": "later",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "accepted": {
+          "type": "end",
+          "text": "苏阿禾捏住松绳，把匾托到江砚秋手里。罗松年的摊子在西边。"
+        },
+        "later": {
+          "type": "end",
+          "text": "苏阿禾把空匾靠回柜脚。"
+        }
+      }
+    },
+    "evening_tray_return": {
+      "title": "罗师傅的空匾",
+      "start": "handoff",
+      "nodes": {
+        "handoff": {
+          "type": "choice",
+          "speaker": "luo_songnian",
+          "text": "这只匾我认得，匾脚磨出一道白印。先放在这儿吧。你若有空，我正好教你怎么收这道绳。",
+          "options": [
+            {
+              "id": "hand_over_tray",
+              "label": "交还空匾",
+              "next": "returned",
+              "action": "return_empty_tray",
+              "conditions": {}
+            },
+            {
+              "id": "learn_tray_knot",
+              "label": "留下学扣绳",
+              "next": "lesson",
+              "action": "study_empty_tray_knot",
+              "conditions": {}
+            },
+            {
+              "id": "return_later",
+              "label": "稍后再来",
+              "next": "later",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "returned": {
+          "type": "end",
+          "text": "罗松年将空匾翻过来晾着，抬手向江砚秋道谢。"
+        },
+        "lesson": {
+          "type": "say",
+          "speaker": "luo_songnian",
+          "text": "一手压着绳根，另一手留一指余地，最后再收紧。你们手里握剑时，兴许也能试试这点余地。",
+          "next": "learned"
+        },
+        "learned": {
+          "type": "end",
+          "text": "江砚秋回想方才掌中的松紧，打算在下一趟练剑时试一试。"
+        },
+        "later": {
+          "type": "end",
+          "text": "江砚秋把空匾重新扶稳，等有空再来。"
+        }
+      }
+    }
+  }
+}

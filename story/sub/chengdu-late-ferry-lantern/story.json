@@ -1,0 +1,459 @@
+{
+  "title": "给晚船留盏灯",
+  "credit": "《蜀》原创成都支线",
+  "historical_reference": "https://cdmuseum.com/xinwen/202108/2402.html",
+  "historical_context": "玉局观重九药市、小东门的相对方位和两江会流均有史料背景。路签、试灯和人物经历为游戏原创。",
+  "characters": {
+    "bai_wenyu": {
+      "name": "白汶鱼",
+      "role": "给祖母送花的人",
+      "portrait": ""
+    },
+    "yuan_shan": {
+      "name": "袁颤",
+      "role": "玉局观扫阶人",
+      "portrait": ""
+    },
+    "hua_ziwen": {
+      "name": "华子稳",
+      "role": "小东门抄更牌人",
+      "portrait": ""
+    },
+    "pei_shu": {
+      "name": "裴蔬",
+      "role": "小东门换篓人",
+      "portrait": ""
+    },
+    "chao_qing": {
+      "name": "晁青",
+      "role": "合江亭点灯人",
+      "portrait": ""
+    },
+    "fu_yan": {
+      "name": "傅砚",
+      "role": "画船的人",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "bai_wenyu": {
+      "background": "她家的小杯被孩子摔裂，就和小芙约定只买倒挂不掉花瓣的材种。",
+      "opening_line": "这枝往下吊着也好看，我祖母就喜欢这样。",
+      "work": "挑菊、裁路签，在玉局观花摊和石阶之间递花"
+    },
+    "yuan_shan": {
+      "background": "幼时怕扫阶惊跑觅食的雀，学会用扫帚在石上先轻碰三下，再扫落叶。",
+      "opening_line": "过阶请走亮的一边，阴面还湿。",
+      "work": "理落叶、晾扫帚、给花摊留过道"
+    },
+    "hua_ziwen": {
+      "background": "小时候差点按上一夜的更牌敲错时辰，从此每天上岗先把当天的牌换一遍。",
+      "opening_line": "你的灯还亮。我这块牌倒该换了。",
+      "work": "换更牌、校时间、端灯回班"
+    },
+    "pei_shu": {
+      "background": "布货沾过泥，她改用翻面就能沥水的竹篓做衬。客人拿完货会把空篓还她。",
+      "opening_line": "空篓口朝下。这一篓还等个回头客。",
+      "work": "收还空篓，往返门洞与临河岔路"
+    },
+    "chao_qing": {
+      "background": "学艺那年不识水性，靠看过岸的人手上举灯找方向。如今灯火总留到末船系稳。",
+      "opening_line": "我还留着一盏，你数第三根桩。",
+      "work": "试灯、走石阶看水、归还灯油壶"
+    },
+    "fu_yan": {
+      "background": "少年时不敢划船，就把来去的桨画在纸上。如今常用半幅空纸记船身在水上的位置。",
+      "opening_line": "找船最省笔墨的画法，是把水先留出来。",
+      "work": "在合江亭画桨影、借纸、看风向"
+    }
+  },
+  "flags": {
+    "ferry_light_marked": false,
+    "ferry_light_knot": false,
+    "ferry_light_tested": false,
+    "ferry_light_closed": false,
+    "ferry_light_pillar": false
+  },
+  "stops": {
+    "ferry_light_intro": {
+      "scene": "chengdu_yuju",
+      "label": "白汶鱼 · 给晚船做路签"
+    },
+    "ferry_light_gate": {
+      "scene": "chengdu_east_gate",
+      "label": "华子稳 · 试照两处亮点"
+    },
+    "ferry_light_finish": {
+      "scene": "chengdu_heji",
+      "label": "晁青 · 安顿晚船的灯"
+    }
+  },
+  "actions": {
+    "ferry_light_intro": {
+      "label": "给晚船做路签",
+      "description": "给晚船做路签",
+      "scenes": [
+        "chengdu_yuju"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "ferry_light_marked": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "ferry_light_intro",
+      "target_scene": "",
+      "result": "白汶鱼拿出一截晾干的菊花纸。",
+      "character": "bai_wenyu"
+    },
+    "ferry_light_cut": {
+      "label": "剪两边作燕尾",
+      "description": "剪两边作燕尾",
+      "scenes": [
+        "chengdu_yuju"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "ferry_light_marked": false
+        }
+      },
+      "set_flags": {
+        "ferry_light_marked": true,
+        "ferry_light_knot": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "白汶鱼剪出燕尾签。归来的船认燕尾，祖母在上岸后沿相同的记号找到她。去小东门试灯。",
+      "character": "bai_wenyu"
+    },
+    "ferry_light_knot": {
+      "label": "系一对挨着的结",
+      "description": "系一对挨着的结",
+      "scenes": [
+        "chengdu_yuju"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "ferry_light_marked": false
+        }
+      },
+      "set_flags": {
+        "ferry_light_marked": true,
+        "ferry_light_knot": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "白汶鱼打了挨着的两个结，祖母摸到就知道这条绳是自家留的。去小东门试灯。",
+      "character": "bai_wenyu"
+    },
+    "ferry_light_gate": {
+      "label": "试照两处亮点",
+      "description": "试照两处亮点",
+      "scenes": [
+        "chengdu_east_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "ferry_light_marked": true,
+          "ferry_light_tested": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "ferry_light_gate",
+      "target_scene": "",
+      "result": "华子稳把两处能挂灯的地方指出给你。",
+      "character": "hua_ziwen"
+    },
+    "ferry_light_raise": {
+      "label": "试高处的柱眼",
+      "description": "试高处的柱眼",
+      "scenes": [
+        "chengdu_east_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "ferry_light_marked": true,
+          "ferry_light_tested": false
+        }
+      },
+      "set_flags": {
+        "ferry_light_tested": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "华子稳罩着灯从低桩试到高处柱眼。矮桩的亮被篷边遮住，高处隔着一段水仍清楚。到合江亭把试灯结果告诉晁青。",
+      "character": "hua_ziwen"
+    },
+    "ferry_light_finish": {
+      "label": "安顿晚船的灯",
+      "description": "安顿晚船的灯",
+      "scenes": [
+        "chengdu_heji"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "ferry_light_marked": true,
+          "ferry_light_tested": true,
+          "ferry_light_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "ferry_light_finish",
+      "target_scene": "",
+      "result": "晁青接过菊记，又听你说了隔篷试灯。",
+      "character": "chao_qing"
+    },
+    "ferry_light_pillar": {
+      "label": "把灯挂在亭柱高处",
+      "description": "把灯挂在亭柱高处",
+      "scenes": [
+        "chengdu_heji"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "ferry_light_marked": true,
+          "ferry_light_tested": true,
+          "ferry_light_closed": false
+        }
+      },
+      "set_flags": {
+        "ferry_light_closed": true,
+        "ferry_light_pillar": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "晁青把灯挂在迎船的高柱眼，记号系在上岸伸手可及处。白汶鱼把另一份留在菊篮上，等祖母认得出来。",
+      "character": "chao_qing"
+    },
+    "ferry_light_hand": {
+      "label": "去上阶迎船，亲手举灯",
+      "description": "去上阶迎船，亲手举灯",
+      "scenes": [
+        "chengdu_heji"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "ferry_light_marked": true,
+          "ferry_light_tested": true,
+          "ferry_light_closed": false
+        }
+      },
+      "set_flags": {
+        "ferry_light_closed": true,
+        "ferry_light_pillar": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "晁青与白汶鱼约好站在上阶迎船，一人提灯，一人接手。傅砚把迎船的位置用墨在亭下指给后来人。",
+      "character": "chao_qing"
+    }
+  },
+  "events": {
+    "ferry_light_intro": {
+      "title": "给晚船留盏灯",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "choice",
+          "speaker": "bai_wenyu",
+          "text": "祖母搭晚船来。两江口有两处停船，她第一次在合江亭下。我拿了菊花，把记号留给晁青，让她从船上一眼认出来。祖母眼睛不好，灯下太暗时也得有法子认。",
+          "options": [
+            {
+              "id": "cut",
+              "label": "剪燕尾，灯下看纸边",
+              "next": "cut_done",
+              "action": "ferry_light_cut",
+              "conditions": {}
+            },
+            {
+              "id": "knot",
+              "label": "系双结，上岸摸绳头",
+              "next": "knot_done",
+              "action": "ferry_light_knot",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先看看药市",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "cut_done": {
+          "type": "end",
+          "text": "她把一张燕尾签穿上绳，另一张留在自己的菊篮上。"
+        },
+        "knot_done": {
+          "type": "end",
+          "text": "她让你闭眼也摸一回。两颗绳结挨着，和系船索的单结不同。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "白汶鱼把菊花移到阴凉的石阶上。"
+        }
+      }
+    },
+    "ferry_light_gate": {
+      "title": "小东门 · 隔着船篷试灯",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "say",
+          "speaker": "hua_ziwen",
+          "text": "裴蔬拿空篓给我垫成一截篷沿。你从垫沿底下往回看，低石桩前刚好挤着一线影。高一些，能从篷侧看过去。",
+          "next": "light"
+        },
+        "light": {
+          "type": "choice",
+          "speaker": "hua_ziwen",
+          "text": "让船在转弯之前就能认出哪一处下船。灯要试在哪儿？",
+          "options": [
+            {
+              "id": "low",
+              "label": "贴着矮石桩试照",
+              "next": "low_done",
+              "action": "",
+              "conditions": {}
+            },
+            {
+              "id": "high",
+              "label": "举到柱眼的高度",
+              "next": "high_done",
+              "action": "ferry_light_raise",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "等抄完这一张牌",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "high_done": {
+          "type": "end",
+          "text": "亮点从篓沿上露了出来。裴蔬把拦水的竹篓翻回去，给过门的人让出路。"
+        },
+        "low_done": {
+          "type": "say",
+          "speaker": "hua_ziwen",
+          "text": "你看篓沿另一头。半颗亮点被遮住，船离岸远时只会更难认。把灯举高些，再试一次。",
+          "next": "low_exit"
+        },
+        "leave": {
+          "type": "end",
+          "text": "华子稳把灯罩带回檐下。"
+        },
+        "low_exit": {
+          "type": "end",
+          "text": "华子稳把试灯的地方指给你。"
+        }
+      }
+    },
+    "ferry_light_finish": {
+      "title": "合江亭 · 给晚船留盏灯",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "type": "choice",
+          "speaker": "chao_qing",
+          "text": "从水上看得见高处。若把灯挂亭柱，后来每一艘晚船都认这点亮。也能由我上石阶，等她的船露出篷尖，再亲手举起来，第一眼便看见岸上有人等。",
+          "options": [
+            {
+              "id": "pillar",
+              "label": "挂灯，让后来船也认得",
+              "next": "pillar_done",
+              "action": "ferry_light_pillar",
+              "conditions": {}
+            },
+            {
+              "id": "hand",
+              "label": "上阶举灯，先迎这一船",
+              "next": "hand_done",
+              "action": "ferry_light_hand",
+              "conditions": {}
+            },
+            {
+              "id": "later",
+              "label": "让她们先商量",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        },
+        "pillar_done": {
+          "type": "end",
+          "text": "晁青让来换灯油的邻里都站到岸上一指。亭柱下多了一处人人都记得的亮。"
+        },
+        "hand_done": {
+          "type": "end",
+          "text": "晁青在上阶试举一回；傅砚在纸上画出第一眼能看见灯的位置，让归来的船一靠就知道有人等。"
+        },
+        "leave": {
+          "type": "end",
+          "text": "晁青把灯留在亭下避风，等你回来再挂。"
+        }
+      }
+    }
+  }
+}

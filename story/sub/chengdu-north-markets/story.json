@@ -1,0 +1,1008 @@
+{
+  "title": "成都北门与蚕市",
+  "titles": [
+    "三篮过门",
+    "一纸两头"
+  ],
+  "credit": "《蜀》原创人物与事件。历史取材来自成都城门、唐宋蜀地庙市与交子研究。",
+  "historical_context": "通真观取学射山一带的宋代上巳蚕市。净众寺抄纸的沿革用于院景，确切院址与布局按游线演绎。交子柜是城内交换场景，剧情中的两联、角色和凭据是原创游戏设计。",
+  "historical_reference": [
+    "https://aj.xhu.edu.cn/xhdxxbzskb/cn/article/pdf/preview/10.19642/j.issn.1672-8505.2010.05.007.pdf",
+    "https://sungshih.asiademo.com/wp-content/uploads/2020/01/%E8%A8%B1%E5%87%B1%E7%BF%94%E3%80%88%E5%94%90%E5%AE%8B%E8%9C%80%E5%9C%B0%E5%BB%9F%E5%B8%82%E7%9A%84%E5%AE%97%E6%95%99%E7%A9%BA%E9%96%93%E2%80%94%E2%80%94_%E4%BB%A5%E4%B8%89%E6%9C%88%E4%B8%89%E6%97%A5%E8%A0%B6%E5%B8%82%E7%82%BA%E4%BE%8B%E3%80%89.pdf",
+    "https://www.cnfin.com/cmjj-lb/detail/20240116/4000793_1.html",
+    "https://journal.scu.edu.cn/info/1109/14453.htm",
+    "https://www.nopss.gov.cn/BIG5/n1/2023/0911/c219544-40075019.html"
+  ],
+  "characters": {
+    "yan_henggu": {
+      "name": "阎衡谷",
+      "role": "北门验担人",
+      "portrait": ""
+    },
+    "qiu_xiche": {
+      "name": "邱细车",
+      "role": "北门挑担妇",
+      "portrait": ""
+    },
+    "luo_sangzhi": {
+      "name": "罗桑枝",
+      "role": "蚕市采桑人",
+      "portrait": ""
+    },
+    "fu_xiran": {
+      "name": "傅洗染",
+      "role": "蚕市分篓学徒",
+      "portrait": ""
+    },
+    "du_jiqiu": {
+      "name": "杜霁秋",
+      "role": "抄纸院老纸匠",
+      "portrait": ""
+    },
+    "wu_sufen": {
+      "name": "伍素分",
+      "role": "纸院晾纸人",
+      "portrait": ""
+    },
+    "qiao_hongqian": {
+      "name": "乔红签",
+      "role": "市街交子柜账房",
+      "portrait": ""
+    },
+    "lai_hesheng": {
+      "name": "赖合生",
+      "role": "柜前交割学徒",
+      "portrait": ""
+    }
+  },
+  "resident_profiles": {
+    "yan_henggu": {
+      "background": "父亲替驮队补箩时摔伤过手，他接班后总留心箩底与雨布。",
+      "opening_line": "一担算几篮可以慢慢数，热气闷了一路可要先放出去。",
+      "work": "沿北门石道查担，往棚边记脚程"
+    },
+    "qiu_xiche": {
+      "background": "家里两架担子以前分轻重，女儿走远路后，她特地做了一架可拆的扁担。",
+      "opening_line": "一条街让不让挑担的人过，走的比看的知道。",
+      "work": "归拢草棚下的空篓，往返门脚"
+    },
+    "luo_sangzhi": {
+      "background": "她领着三个小户共用一处桑园，每回进市都替最晚到的人先留一张春秤。",
+      "opening_line": "散买能挑得细，合在一篮要先说清谁能验。",
+      "work": "挑桑枝，到篓席与叶案记录进货"
+    },
+    "fu_xiran": {
+      "background": "早年在染坊没学成，凭记得住陌生人的篮纹，在蚕市转做替人看篓。",
+      "opening_line": "三家同刻一个斜口，只靠这一道刻痕容易认错。",
+      "work": "走在凉处、篓口与叶案之间"
+    },
+    "du_jiqiu": {
+      "background": "年轻时抄过一批赶夜交货的纸，湿气压坏了半叠。如今他给初学人留慢晒的架。",
+      "opening_line": "折得齐不代表照样领钱，还得问两端是谁落的笔。",
+      "work": "沿纸架验干纸，从木槽边接过网帘"
+    },
+    "wu_sufen": {
+      "background": "夫家染布，她学会先看布边卷得向哪侧。到纸院以后，她用同样的眼力认纸边的干湿。",
+      "opening_line": "透光能见纸纹，落在账里的字要问记账的人。",
+      "work": "挑样、移竹夹，在两排晒架口来回"
+    },
+    "qiao_hongqian": {
+      "background": "从替父亲背铁钱到独掌账桌。她把家中募来的小额兑付排在同一册，愿意当面向客人解释。",
+      "opening_line": "打着柜上的号，还要翻账核给哪一户。",
+      "work": "柜前迎人，轮到柜台理清待兑凭据"
+    },
+    "lai_hesheng": {
+      "background": "小时候用麻线给姐姐串铁钱，今日算得细，却常把账里的简称读成纸上的姓名。",
+      "opening_line": "你要点的是绳上真钱，还是柜里账上的钱？",
+      "work": "搬钱串、理空匣，在前柜和铺柱间走动"
+    }
+  },
+  "stops": {
+    "north_trade_silk_start": {
+      "scene": "chengdu_north_gate",
+      "label": "阎衡谷 · 一担三篮"
+    },
+    "north_trade_silk_ticket": {
+      "scene": "chengdu_north_gate",
+      "label": "看湿牒上的三道细墨"
+    },
+    "north_trade_silk_basket": {
+      "scene": "chengdu_silk_market",
+      "label": "翻看借来的旧篓编口"
+    },
+    "north_trade_silk_judge": {
+      "scene": "chengdu_silk_market",
+      "label": "傅洗染 · 当面核这三篮"
+    },
+    "north_trade_silk_end": {
+      "scene": "chengdu_silk_market",
+      "label": "罗桑枝 · 定下交篮的次序"
+    },
+    "north_trade_cash_start": {
+      "scene": "chengdu_jiaozi_stall",
+      "label": "乔红签 · 柜上两张纸"
+    },
+    "north_trade_cash_ledger": {
+      "scene": "chengdu_jiaozi_stall",
+      "label": "翻柜侧存交的木册"
+    },
+    "north_trade_cash_sample": {
+      "scene": "chengdu_paper_court",
+      "label": "杜霁秋 · 问哪半联交给客"
+    },
+    "north_trade_cash_judge": {
+      "scene": "chengdu_jiaozi_stall",
+      "label": "赖合生 · 柜前辨两联"
+    },
+    "north_trade_cash_end": {
+      "scene": "chengdu_jiaozi_stall",
+      "label": "乔红签 · 给后来人留核对办法"
+    }
+  },
+  "flags": {
+    "north_trade_silk_open": false,
+    "north_trade_silk_list": false,
+    "north_trade_silk_weave": false,
+    "north_trade_silk_identified": false,
+    "north_trade_silk_closed": false,
+    "north_trade_silk_common": false,
+    "north_trade_cash_open": false,
+    "north_trade_cash_ledger": false,
+    "north_trade_cash_example": false,
+    "north_trade_cash_identified": false,
+    "north_trade_cash_closed": false,
+    "north_trade_cash_public": false
+  },
+  "actions": {
+    "north_trade_silk_start": {
+      "label": "一担三篮",
+      "description": "一担三篮",
+      "scenes": [
+        "chengdu_north_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_silk_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "north_trade_silk_start",
+      "target_scene": "",
+      "result": "过门的牒只写了一担。罗娘子说是三家的蚕种，等篓里的雾气散开才能交割。你看看门边的旧牒，再去通真观外问问早到的那几户。",
+      "character": "yan_henggu"
+    },
+    "north_trade_silk_start_go": {
+      "label": "接下这趟核篮的事",
+      "description": "接下这趟核篮的事",
+      "scenes": [
+        "chengdu_north_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_silk_open": false
+        }
+      },
+      "set_flags": {
+        "north_trade_silk_open": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "阎衡谷把湿担子先挪到庇雨处，给你指了北郊上路的方向。",
+      "character": "yan_henggu"
+    },
+    "north_trade_silk_ticket": {
+      "label": "看湿牒上的三道细墨",
+      "description": "看湿牒上的三道细墨",
+      "scenes": [
+        "chengdu_north_gate"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_silk_open": true,
+          "north_trade_silk_list": false
+        }
+      },
+      "set_flags": {
+        "north_trade_silk_list": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "从湿牒背面还能认出三道细墨。牒头的一担写的是脚夫肩上的担子，细墨才记了三家分开的篮账。",
+      "character": ""
+    },
+    "north_trade_silk_basket": {
+      "label": "翻看借来的旧篓编口",
+      "description": "翻看借来的旧篓编口",
+      "scenes": [
+        "chengdu_silk_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_silk_open": true,
+          "north_trade_silk_weave": false
+        }
+      },
+      "set_flags": {
+        "north_trade_silk_weave": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "两只旧篓的编口完全一样，是把公用的篓借来周转。傅洗染把第三只放过来，篓纹也是一样。",
+      "character": ""
+    },
+    "north_trade_silk_judge": {
+      "label": "当面核这三篮",
+      "description": "当面核这三篮",
+      "scenes": [
+        "chengdu_silk_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_silk_list": true,
+          "north_trade_silk_weave": true,
+          "north_trade_silk_identified": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "north_trade_silk_judge",
+      "target_scene": "",
+      "result": "三只篓是同一人编的，牒上却只写了一担。给买种的人解释，这批蚕种该按什么交割？",
+      "character": "fu_xiran"
+    },
+    "north_trade_silk_judge_guess": {
+      "label": "按篓的编口认作一家的",
+      "description": "按篓的编口认作一家的",
+      "scenes": [
+        "chengdu_silk_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_silk_list": true,
+          "north_trade_silk_weave": true,
+          "north_trade_silk_identified": false
+        }
+      },
+      "set_flags": {
+        "north_trade_silk_identified": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "傅洗染并起三个篓口。篓是共用的，要分蚕种还得看湿牒背面的三道户记。",
+      "character": "fu_xiran"
+    },
+    "north_trade_silk_judge_count": {
+      "label": "照牒背三道户记分别核验",
+      "description": "照牒背三道户记分别核验",
+      "scenes": [
+        "chengdu_silk_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_silk_list": true,
+          "north_trade_silk_weave": true,
+          "north_trade_silk_identified": false
+        }
+      },
+      "set_flags": {
+        "north_trade_silk_identified": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "傅洗染用三片不同的桑叶压住三页，从中认出留给迟到那户的一页。",
+      "character": "fu_xiran"
+    },
+    "north_trade_silk_end": {
+      "label": "定下交篮的次序",
+      "description": "定下交篮的次序",
+      "scenes": [
+        "chengdu_silk_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_silk_identified": true,
+          "north_trade_silk_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "north_trade_silk_end",
+      "target_scene": "",
+      "result": "三户认清了。可以在凉篓席立一张合验牌，等第三家到齐，也可以给三家留私签，今日各来各验。你想给迟到的人留哪一种凭据？",
+      "character": "luo_sangzhi"
+    },
+    "north_trade_silk_end_common": {
+      "label": "等齐三户，到凉篓席合验",
+      "description": "等齐三户，到凉篓席合验",
+      "scenes": [
+        "chengdu_silk_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_silk_identified": true,
+          "north_trade_silk_closed": false
+        }
+      },
+      "set_flags": {
+        "north_trade_silk_closed": true,
+        "north_trade_silk_common": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "罗桑枝把三页压在凉席合验牌下，托旁人照看，迟到的可当场对三份。",
+      "character": "luo_sangzhi"
+    },
+    "north_trade_silk_end_separate": {
+      "label": "分户挂私签，由各家验看",
+      "description": "分户挂私签，由各家验看",
+      "scenes": [
+        "chengdu_silk_market"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_silk_identified": true,
+          "north_trade_silk_closed": false
+        }
+      },
+      "set_flags": {
+        "north_trade_silk_closed": true,
+        "north_trade_silk_common": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "罗桑枝把三份页折开各系一角，第三家即使散市才到，也能认属自己那只篮。",
+      "character": "luo_sangzhi"
+    },
+    "north_trade_cash_start": {
+      "label": "柜上两张纸",
+      "description": "柜上两张纸",
+      "scenes": [
+        "chengdu_jiaozi_stall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_open": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "north_trade_cash_start",
+      "target_scene": "",
+      "result": "有客拿纸来兑钱。两张写的数一样，穿绳的孔也差不多，可柜里只收过这一笔。翻柜旁的木册，再去净众寺抄纸院问杜师傅什么样的纸会留在哪里。",
+      "character": "qiao_hongqian"
+    },
+    "north_trade_cash_start_go": {
+      "label": "去问这一笔钱怎么对",
+      "description": "去问这一笔钱怎么对",
+      "scenes": [
+        "chengdu_jiaozi_stall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_open": false
+        }
+      },
+      "set_flags": {
+        "north_trade_cash_open": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "乔红签用钱串压住两张纸。她不愿只看纸色就让等了半日的人白跑。",
+      "character": "qiao_hongqian"
+    },
+    "north_trade_cash_ledger": {
+      "label": "翻柜侧存交的木册",
+      "description": "翻柜侧存交的木册",
+      "scenes": [
+        "chengdu_jiaozi_stall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_open": true,
+          "north_trade_cash_ledger": false
+        }
+      },
+      "set_flags": {
+        "north_trade_cash_ledger": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "木册只列了一笔存钱。左栏写交给原主的号，右栏写自留底稿。两栏是同次交割留下的两联。",
+      "character": ""
+    },
+    "north_trade_cash_sample": {
+      "label": "问哪半联交给客",
+      "description": "问哪半联交给客",
+      "scenes": [
+        "chengdu_paper_court"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_open": true,
+          "north_trade_cash_example": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "north_trade_cash_sample",
+      "target_scene": "",
+      "result": "这一叠是练手的无字样纸。你平举来瞧，两张生纸连斜折都差不多，能不能兑，要回去查实账号和两联的验记。",
+      "character": "du_jiqiu"
+    },
+    "north_trade_cash_sample_sample": {
+      "label": "带走一对不署名的纸样",
+      "description": "带走一对不署名的纸样",
+      "scenes": [
+        "chengdu_paper_court"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_open": true,
+          "north_trade_cash_example": false
+        }
+      },
+      "set_flags": {
+        "north_trade_cash_example": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "杜霁秋给你两张空样。一张有双折，一张有单折，旧纸可以重折，纸痕只能教人记住怎样找账。",
+      "character": "du_jiqiu"
+    },
+    "north_trade_cash_judge": {
+      "label": "柜前辨两联",
+      "description": "柜前辨两联",
+      "scenes": [
+        "chengdu_jiaozi_stall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_ledger": true,
+          "north_trade_cash_example": true,
+          "north_trade_cash_identified": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "north_trade_cash_judge",
+      "target_scene": "",
+      "result": "我见湿纸往左卷的多。两张都写一贯，我给客人按纸纹兑现钱，还是先对木册右栏的验记？",
+      "character": "lai_hesheng"
+    },
+    "north_trade_cash_judge_grain": {
+      "label": "让纸纹决定哪张能兑",
+      "description": "让纸纹决定哪张能兑",
+      "scenes": [
+        "chengdu_jiaozi_stall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_ledger": true,
+          "north_trade_cash_example": true,
+          "north_trade_cash_identified": false
+        }
+      },
+      "set_flags": {
+        "north_trade_cash_identified": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "两张纸同出一院，纸纹一样。木册只留一笔存交，要用账号和留底验记来认两联。",
+      "character": "lai_hesheng"
+    },
+    "north_trade_cash_judge_entry": {
+      "label": "核账号和留底验记，再认领钱联",
+      "description": "核账号和留底验记，再认领钱联",
+      "scenes": [
+        "chengdu_jiaozi_stall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_ledger": true,
+          "north_trade_cash_example": true,
+          "north_trade_cash_identified": false
+        }
+      },
+      "set_flags": {
+        "north_trade_cash_identified": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "赖合生把右栏验记与留底联对上，顺着同一笔账找回左栏的领钱联。",
+      "character": "lai_hesheng"
+    },
+    "north_trade_cash_end": {
+      "label": "给后来人留核对办法",
+      "description": "给后来人留核对办法",
+      "scenes": [
+        "chengdu_jiaozi_stall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_identified": true,
+          "north_trade_cash_closed": false
+        }
+      },
+      "set_flags": {},
+      "once_key": "",
+      "bonuses": [],
+      "event": "north_trade_cash_end",
+      "target_scene": "",
+      "result": "客人认了要领的那联。怕还有人拿纸样闹误会，你愿意让我在外柜贴一张空联示意，还是让账房在柜内替每户留一份装签？",
+      "character": "qiao_hongqian"
+    },
+    "north_trade_cash_end_public": {
+      "label": "外柜张贴空联，教人先核账",
+      "description": "外柜张贴空联，教人先核账",
+      "scenes": [
+        "chengdu_jiaozi_stall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_identified": true,
+          "north_trade_cash_closed": false
+        }
+      },
+      "set_flags": {
+        "north_trade_cash_closed": true,
+        "north_trade_cash_public": true
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "乔红签请合生贴上两张空联，只标领钱联与柜底联。客人的账号和姓名仍留在木册里。",
+      "character": "qiao_hongqian"
+    },
+    "north_trade_cash_end_private": {
+      "label": "内柜收装签，领钱当面查",
+      "description": "内柜收装签，领钱当面查",
+      "scenes": [
+        "chengdu_jiaozi_stall"
+      ],
+      "menu": false,
+      "duration": 0,
+      "costs": {},
+      "gains": {},
+      "conditions": {
+        "stats_gte": {},
+        "flags": {
+          "north_trade_cash_identified": true,
+          "north_trade_cash_closed": false
+        }
+      },
+      "set_flags": {
+        "north_trade_cash_closed": true,
+        "north_trade_cash_public": false
+      },
+      "once_key": "",
+      "bonuses": [],
+      "event": "",
+      "target_scene": "",
+      "result": "乔红签把练手纸反扣留样，把已核过的交割塞进一只小木匣。下回遇到不清楚的，她说会请户主进柜一起看。",
+      "character": "qiao_hongqian"
+    }
+  },
+  "events": {
+    "north_trade_silk_start": {
+      "title": "三篮过门",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "go": {
+          "type": "end",
+          "text": "背担的人空出一条石道，又把肩带往紧里收了一寸。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "yan_henggu",
+          "text": "过门的牒只写了一担。罗娘子说是三家的蚕种，等篓里的雾气散开才能交割。你看看门边的旧牒，再去通真观外问问早到的那几户。",
+          "options": [
+            {
+              "id": "go",
+              "label": "接下这趟核篮的事",
+              "next": "go",
+              "action": "north_trade_silk_start_go",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "north_trade_silk_judge": {
+      "title": "三篮过门",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "guess": {
+          "type": "end",
+          "text": "你还有机会拿细墨给他看。"
+        },
+        "count": {
+          "type": "end",
+          "text": "记账时，他把一担写在脚程下，把三户写在蚕种下。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "fu_xiran",
+          "text": "三只篓是同一人编的，牒上却只写了一担。给买种的人解释，这批蚕种该按什么交割？",
+          "options": [
+            {
+              "id": "guess",
+              "label": "按篓的编口认作一家的",
+              "next": "guess",
+              "action": "north_trade_silk_judge_guess",
+              "conditions": {}
+            },
+            {
+              "id": "count",
+              "label": "照牒背三道户记分别核验",
+              "next": "count",
+              "action": "north_trade_silk_judge_count",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "north_trade_silk_end": {
+      "title": "三篮过门",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "common": {
+          "type": "end",
+          "text": "三片叶在凉处排成一列，留待后来的人认。"
+        },
+        "separate": {
+          "type": "end",
+          "text": "最后那只篮挪到树荫里，私签用竹丝束紧。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "luo_sangzhi",
+          "text": "三户认清了。可以在凉篓席立一张合验牌，等第三家到齐，也可以给三家留私签，今日各来各验。你想给迟到的人留哪一种凭据？",
+          "options": [
+            {
+              "id": "common",
+              "label": "等齐三户，到凉篓席合验",
+              "next": "common",
+              "action": "north_trade_silk_end_common",
+              "conditions": {}
+            },
+            {
+              "id": "separate",
+              "label": "分户挂私签，由各家验看",
+              "next": "separate",
+              "action": "north_trade_silk_end_separate",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "north_trade_cash_start": {
+      "title": "一纸两头",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "go": {
+          "type": "end",
+          "text": "柜上的钱串沉下去，两张纸都留在桌上。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "qiao_hongqian",
+          "text": "有客拿纸来兑钱。两张写的数一样，穿绳的孔也差不多，可柜里只收过这一笔。翻柜旁的木册，再去净众寺抄纸院问杜师傅什么样的纸会留在哪里。",
+          "options": [
+            {
+              "id": "go",
+              "label": "去问这一笔钱怎么对",
+              "next": "go",
+              "action": "north_trade_cash_start_go",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "north_trade_cash_sample": {
+      "title": "一纸两头",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "sample": {
+          "type": "end",
+          "text": "太阳透过两张纸，在帘头照出同样长的一小块白。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "du_jiqiu",
+          "text": "这一叠是练手的无字样纸。你平举来瞧，两张生纸连斜折都差不多，能不能兑，要回去查实账号和两联的验记。",
+          "options": [
+            {
+              "id": "sample",
+              "label": "带走一对不署名的纸样",
+              "next": "sample",
+              "action": "north_trade_cash_sample_sample",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "north_trade_cash_judge": {
+      "title": "一纸两头",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "grain": {
+          "type": "end",
+          "text": "你可以换个办法，拿两联去对账。"
+        },
+        "entry": {
+          "type": "end",
+          "text": "柜里把一笔钱往前推，只等账房选交割办法。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "lai_hesheng",
+          "text": "我见湿纸往左卷的多。两张都写一贯，我给客人按纸纹兑现钱，还是先对木册右栏的验记？",
+          "options": [
+            {
+              "id": "grain",
+              "label": "让纸纹决定哪张能兑",
+              "next": "grain",
+              "action": "north_trade_cash_judge_grain",
+              "conditions": {}
+            },
+            {
+              "id": "entry",
+              "label": "核账号和留底验记，再认领钱联",
+              "next": "entry",
+              "action": "north_trade_cash_judge_entry",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    },
+    "north_trade_cash_end": {
+      "title": "一纸两头",
+      "start": "offer",
+      "nodes": {
+        "leave": {
+          "type": "end",
+          "text": "手边的东西都还在，想好了可以回来。"
+        },
+        "public": {
+          "type": "end",
+          "text": "有人走过外柜，停一息把两处题签都看全了。"
+        },
+        "private": {
+          "type": "end",
+          "text": "合生把木匣移出钱串压过的那道湿印。"
+        },
+        "offer": {
+          "type": "choice",
+          "speaker": "qiao_hongqian",
+          "text": "客人认了要领的那联。怕还有人拿纸样闹误会，你愿意让我在外柜贴一张空联示意，还是让账房在柜内替每户留一份装签？",
+          "options": [
+            {
+              "id": "public",
+              "label": "外柜张贴空联，教人先核账",
+              "next": "public",
+              "action": "north_trade_cash_end_public",
+              "conditions": {}
+            },
+            {
+              "id": "private",
+              "label": "内柜收装签，领钱当面查",
+              "next": "private",
+              "action": "north_trade_cash_end_private",
+              "conditions": {}
+            },
+            {
+              "id": "leave",
+              "label": "先出去看看",
+              "next": "leave",
+              "action": "",
+              "conditions": {}
+            }
+          ]
+        }
+      }
+    }
+  }
+}
