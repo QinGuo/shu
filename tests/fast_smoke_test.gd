@@ -47,6 +47,7 @@ func _run() -> void:
 	_mod_art_and_atlas_invariants()
 	await _mod_web_font_glyphs_for_gfx_hud()
 	if not pack.is_empty():
+		_mod_mainline_15_scenic_integration(pack)
 		await _mod_chapter1_battle_and_park()
 	await _mod_tea_street_roam()
 	await _mod_city_actor_locomotion()
@@ -588,3 +589,59 @@ func _mod_web_font_glyphs_for_gfx_hud() -> void:
 		"WuxiaJianxinPosterOverlay renders caption and headless 1080x1440 PNG cleanly")
 	pov.free()
 	print("  [MOD 2b gfx/FPS Web font glyphs] %d ms" % (Time.get_ticks_msec() - t0))
+
+
+func _mod_mainline_15_scenic_integration(pack: Dictionary) -> void:
+	var t0 := Time.get_ticks_msec()
+	var JourneyCls := preload("res://scripts/chapter1/chapter1_full_journey_director.gd")
+	var Ch2Cls := preload("res://scripts/chapter1/chapter2_director.gd")
+	var StreamerCls := preload("res://scripts/chapter1/city_pack_streamer.gd")
+	var init_fl: Dictionary = pack.get("initial_flags", {}) as Dictionary
+	var expected_flags := [
+		"spar_cangjing_pavilion_won", "spar_jianzhong_cliff_won", "spar_waterfall_pool_won", "spar_snow_stargaze_won", "spar_alchemy_court_won",
+		"bashu_view_brocade_guild_won", "bashu_view_wuhou_shrine_won", "bashu_view_dufu_caotang_won", "bashu_view_qingyang_palace_won", "bashu_view_xue_tao_river_won",
+		"westlake_view_lotus_yard_won", "westlake_view_autumn_moon_won", "westlake_view_huagang_won", "westlake_view_leifeng_won", "westlake_view_three_pools_won",
+	]
+	var all_fl_ok := true
+	for fk: String in expected_flags:
+		if not init_fl.has(fk):
+			all_fl_ok = false
+	_check(all_fl_ok, "All 15 mainline scenic victory flags declared in game.json initial_flags")
+
+	var plate_map_ok := true
+	for stg_id: String in StreamerCls.NEW_SCENIC_PLATE_PACK.keys():
+		var spec: Dictionary = StreamerCls.NEW_SCENIC_PLATE_PACK[stg_id] as Dictionary
+		var fake_path := "res://assets/art/" + "battle_plates/" + str(spec.get("file", ""))
+		if str(StreamerCls.stage_id_for_plate_path(fake_path)) != stg_id:
+			plate_map_ok = false
+	_check(StreamerCls.NEW_SCENIC_PLATE_PACK.size() == 15 and plate_map_ok, "CityPackStreamer.stage_id_for_plate_path maps all 15 sub-pack plates")
+
+	var st1 := {"scene": "tingyu_corridor", "stats": {}, "counts": {}, "flags": {"campaign_ten_chapter": true, "ch0_completed": true}}
+	var j1 := JourneyCls.compute_status(st1)
+	var st4 := {"scene": "tingyu_corridor", "stats": {}, "counts": {}, "flags": {"campaign_ten_chapter": true, "ch0_completed": true, "journey_initiated": true, "courtyard_human_won": true, "ch2_workshop_resolved": true, "wentian_boss_won": true, "journey_departed_shushan": true, "bashu_view_wuhou_shrine_won": true}}
+	var j4 := JourneyCls.compute_status(st4)
+	var st9 := {"scene": "tingyu_corridor", "stats": {}, "counts": {}, "flags": {"campaign_ten_chapter": true, "ch0_completed": true, "journey_initiated": true, "courtyard_human_won": true, "ch2_workshop_resolved": true, "wentian_boss_won": true, "journey_departed_shushan": true, "ch2_chengdu_won": true, "journey_chengdu_cleared": true, "ch2_hangzhou_won": true, "journey_hangzhou_cleared": true, "ch2_altar_won": true, "ch6_l5_firepit_done": true, "ch2_tianheng_summit_won": true, "ch7_resolution_done": true, "ch3_north_pass_won": true, "ch8_north_pass_settled": true}}
+	var j9 := JourneyCls.compute_status(st9)
+	_check((j1.get("shushan_scenic_nodes", []) as Array).size() == 2
+		and (j9.get("shushan_scenic_nodes", []) as Array).size() == 5
+		and ((j4.get("chengdu_banner", {}) as Dictionary).get("scenic_nodes", []) as Array).size() == 5
+		and ((j4.get("hangzhou_banner", {}) as Dictionary).get("scenic_nodes", []) as Array).size() == 5
+		and int((j4.get("scenic_progress", {}) as Dictionary).get("chengdu", 0)) == 1,
+		"10-ch JourneyDirector wires Shushan (Ch1=2, Ch9=5), Chengdu (5), Hangzhou (5) scenic nodes & per-save progress")
+
+	_check(Ch2Cls.scenic_chain_for_stop("ch2_chengdu_arena").size() == 5
+		and Ch2Cls.scenic_chain_for_stop("ch2_hangzhou_pavilion").size() == 5
+		and Ch2Cls.scenic_chain_for_stop("ch2_ngplus_guantao").size() == 5,
+		"Chapter2Director links 5-stage scenic chains for Chengdu, Hangzhou & Shushan")
+
+	var all_ch_txt := ""
+	for ci in range(1, 10):
+		var cp: String = str(ChapterLoaderCls.CHAPTER_PATHS.get("ch%02d" % ci, ""))
+		if not cp.is_empty():
+			all_ch_txt += FileAccess.get_file_as_string(cp)
+	var missing_cast: Array[String] = []
+	for cname: String in ["司徒清墨", "厉苍崖", "苍澜客", "赤松子", "花千络", "裴清辞", "柳千盏", "沈秋水"]:
+		if not (cname in all_ch_txt):
+			missing_cast.append(cname)
+	_check(missing_cast.is_empty(), "Ch01-Ch09 mainline JSON weaves all 8 new characters (missing: %s)" % ",".join(missing_cast))
+	print("  [MOD 2c mainline 15-stage integration] %d ms" % (Time.get_ticks_msec() - t0))

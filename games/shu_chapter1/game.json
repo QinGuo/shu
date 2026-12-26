@@ -538,7 +538,22 @@
     "ch5_l4_letter_done": false,
     "ch5_yunzhou_map_done": false,
     "ch6_s3_old_fire_seen": false,
-    "ch6_l5_firepit_done": false
+    "ch6_l5_firepit_done": false,
+    "spar_cangjing_pavilion_won": false,
+    "spar_jianzhong_cliff_won": false,
+    "spar_waterfall_pool_won": false,
+    "spar_snow_stargaze_won": false,
+    "spar_alchemy_court_won": false,
+    "bashu_view_brocade_guild_won": false,
+    "bashu_view_wuhou_shrine_won": false,
+    "bashu_view_dufu_caotang_won": false,
+    "bashu_view_qingyang_palace_won": false,
+    "bashu_view_xue_tao_river_won": false,
+    "westlake_view_lotus_yard_won": false,
+    "westlake_view_autumn_moon_won": false,
+    "westlake_view_huagang_won": false,
+    "westlake_view_leifeng_won": false,
+    "westlake_view_three_pools_won": false
   },
   "theme": {
     "accent": "#397C78",

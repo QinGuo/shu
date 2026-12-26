@@ -3264,6 +3264,13 @@ func _open_chapter2_overlay(from_campaign: bool) -> void:
 	ov.open_puzzles_requested.connect(_open_puzzle_overlay)
 	ov.open_daily_trial_requested.connect(_open_daily_trial_overlay)
 	ov.open_chapter3_requested.connect(_open_chapter3_overlay)
+	ov.open_scenic_stage_requested.connect(func(stage_id: String) -> void:
+		if _ch2_from_campaign and _session != null:
+			_city_from_campaign = true
+		if is_instance_valid(_ch2_overlay):
+			_ch2_overlay.hide()
+		open_scenic_stage_story_and_battle(stage_id)
+	)
 	ov.open_build_requested.connect(func() -> void: _open_build_overlay(not _ch2_from_campaign))
 	ov.closed.connect(_close_chapter2_overlay)
 	_raise_active_overlays()
@@ -3288,14 +3295,17 @@ func _launch_ch2_battle(stop_id: String, boon_id: String) -> void:
 	if board == null:
 		_set_status("无法开启第二章「出蜀入江湖」关卡战局。", true)
 		return
+	var stage_id := Chapter2Director.stage_id_for_stop(stop_id)
+	var scenic_id := WuxiaScenicBattleStage.stage_id_for_battle(stop_id)
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_ch2_battle(stop_id, boon_id))
+		return
 	_last_battle_launch = {"kind": "ch2", "stop_id": stop_id, "boon_id": boon_id, "is_free": free_p}
 	_human_duel_formal = not free_p
 	var view := WoodenView.new()
 	view.name = "Chapter2Battle"
 	_configure_wooden_view(view)
 	_configure_formation_presentation(view)
-	var stage_id := Chapter2Director.stage_id_for_stop(stop_id)
-	var scenic_id := WuxiaScenicBattleStage.stage_id_for_battle(stop_id)
 	_apply_scenic_stage_to_view(view, scenic_id)
 	view.courtyard_hour = str(WuxiaScenicBattleStage.catalog_entry(scenic_id).get("hour", "申时"))
 	view.setup(board)
@@ -4325,6 +4335,9 @@ func _launch_ch3_battle(stop_id: String, use_rec_comp := true) -> void:
 		return
 	var spec := Chapter3AssemblyDirector.find_stop(stop_id)
 	var scenic_id := str(spec.get("stage_id", WuxiaScenicBattleStage.stage_id_for_battle(stop_id)))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_ch3_battle(stop_id, use_rec_comp))
+		return
 	_last_battle_launch = {"kind": "ch3", "stop_id": stop_id, "use_rec_comp": use_rec_comp, "is_free": is_free}
 	_human_duel_formal = not is_free
 	var view := WoodenView.new()
@@ -4739,6 +4752,21 @@ func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) ->
 	_close_story_theatre()
 	_close_system_menu_if_open()
 	_xiake_open_popover = ""
+	var st_flags: Dictionary = {}
+	if _view_mode == "game" and _session != null:
+		var snap := _snapshot()
+		st_flags = (snap.get("flags", {}) as Dictionary).duplicate()
+	if not _pending_westlake_backdrop.is_empty():
+		st_flags["_westlake_backdrop_override"] = _pending_westlake_backdrop
+	if not _pending_bashu_backdrop.is_empty():
+		st_flags["_bashu_backdrop_override"] = _pending_bashu_backdrop
+	var peek_sc := Chapter1FullJourneyDirector.get_story_scene(scene_id, st_flags)
+	var peek_plate_sid := CityPackStreamer.stage_id_for_plate_path(str(peek_sc.get("backdrop", "")))
+	if not peek_plate_sid.is_empty() and not CityPackStreamer.is_stage_plate_ready(peek_plate_sid):
+		CityPackStreamer.ensure_stage_plate_loaded(self, peek_plate_sid, _theme_resource, func() -> void: _open_story_theatre(scene_id, on_done_cb))
+		return
+	_pending_westlake_backdrop = ""
+	_pending_bashu_backdrop = ""
 	var ov := Chapter1StoryTheatreOverlay.new()
 	if _theme_resource != null:
 		ov.theme = _theme_resource
@@ -4759,16 +4787,6 @@ func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) ->
 			ch1_ee.save_narrative_sidecar()
 	)
 	ov.closed.connect(_close_story_theatre)
-	var st_flags: Dictionary = {}
-	if _view_mode == "game" and _session != null:
-		var snap := _snapshot()
-		st_flags = (snap.get("flags", {}) as Dictionary).duplicate()
-	if not _pending_westlake_backdrop.is_empty():
-		st_flags["_westlake_backdrop_override"] = _pending_westlake_backdrop
-		_pending_westlake_backdrop = ""
-	if not _pending_bashu_backdrop.is_empty():
-		st_flags["_bashu_backdrop_override"] = _pending_bashu_backdrop
-		_pending_bashu_backdrop = ""
 	var ch1_ctx := _session as Chapter1Session
 	if ch1_ctx != null and ch1_ctx.persona_state != null:
 		var p_ev_st: Dictionary = ch1_ctx.persona_state.call("evaluate") as Dictionary
@@ -4776,7 +4794,7 @@ func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) ->
 	ov.open_scene(scene_id, _theme_resource, st_flags)
 	_raise_active_overlays()
 	_sync_music_suite()
-	_play_ink_transition(str(Chapter1FullJourneyDirector.get_story_scene(scene_id, st_flags).get("title", "演剧入卷")))
+	_play_ink_transition(str(peek_sc.get("title", "演剧入卷")))
 
 
 func _close_story_theatre() -> void:
@@ -5027,6 +5045,10 @@ func _on_journey_advance(action_id: String) -> void:
 		return
 	var ch1 := _session as Chapter1Session
 	if ch1 == null:
+		return
+	if action_id.begins_with("_journey_scenic_story:"):
+		var target_stg := action_id.trim_prefix("_journey_scenic_story:")
+		open_scenic_stage_story_and_battle(target_stg)
 		return
 	var cur_fl: Dictionary = ch1.state.get("flags", {}) as Dictionary
 	var is_ten_ch := bool(cur_fl.get("ch0_completed", false)) or bool(cur_fl.get("campaign_ten_chapter", false))
@@ -7304,11 +7326,12 @@ func _mount_city_companion_banner(host: Control, city_id: String, from_campaign:
 		pill.anchor_right = 0.0
 		pill.anchor_top = 1.0
 		pill.anchor_bottom = 1.0
-		pill.offset_left = 14
-		pill.offset_right = 468
-		pill.offset_bottom = -206 if city_id == "hangzhou" else -170
+		pill.offset_left = 482
+		pill.offset_right = 916
+		pill.offset_bottom = -52 if city_id == "hangzhou" else -16
 		pill.offset_top = pill.offset_bottom - 82
 		pill.z_index = 39
+		pill.size = Vector2(434, 82)
 	else:
 		pill.anchor_left = 0.02
 		pill.anchor_top = 0.77 if city_id == "hangzhou" else 0.84
@@ -7337,6 +7360,11 @@ func _mount_city_companion_banner(host: Control, city_id: String, from_campaign:
 	hl.text = "%s  ｜  %s" % [str(cnote.get("headline", "")), str(cnote.get("bonus_desc", ""))]
 	hl.add_theme_font_size_override("font_size", 14)
 	hl.add_theme_color_override("font_color", Color("#2d6355"))
+	hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if from_campaign:
+		hl.clip_text = true
+		hl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		hl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	vb.add_child(hl)
 
 	var bl := Label.new()
@@ -7491,9 +7519,16 @@ func _on_shushan_spar_closed(view: WoodenView, board: WoodenSession.WoodenFormat
 			var cname := "唐小棠" if aff_tgt == "xiaotang" else ("顾云舟" if aff_tgt == "yunzhou" else "沈听岚")
 			aff_desc = "%s情义 +%d" % [cname, aff_gain]
 		else:
-			var comp := Chapter1BuildSystem.active_companion_id(flags)
+			var comp := str(spec.get("companion_id", ""))
+			if comp.is_empty():
+				comp = Chapter1BuildSystem.active_companion_id(flags)
 			Chapter1BuildSystem.add_stat(st, Chapter1BuildSystem.companion_affinity_key(comp), aff_gain, is_free or st.is_empty())
 			aff_desc = "同行情义 +%d" % aff_gain
+		if first_win and not is_free and _session is Chapter1Session and (_session as Chapter1Session).chronicle_ledger != null:
+			if spar_id in ["spar_cangjing_pavilion", "spar_jianzhong_cliff", "spar_waterfall_pool", "spar_snow_stargaze", "spar_alchemy_court"]:
+				var ch_num := 1 if spar_id in ["spar_cangjing_pavilion", "spar_alchemy_court"] else (2 if spar_id in ["spar_jianzhong_cliff", "spar_waterfall_pool"] else 3)
+				(_session as Chapter1Session).chronicle_ledger.call("record", "ev_scenic_" + spar_id, ch_num, "蜀山秘境", "胜出「%s」。" % str(spec.get("title", spar_id)), {"spar_id": spar_id})
+				(_session as Chapter1Session).save_narrative_sidecar()
 		Chapter1BuildSystem.add_stat(st, "silver", silver_gain, is_free or st.is_empty())
 		if first_win:
 			var stat_k := str(spec.get("stat", "sword"))
@@ -7521,6 +7556,12 @@ func _on_shushan_spar_closed(view: WoodenView, board: WoodenSession.WoodenFormat
 	var show_month_rep := (not is_free) and _session != null and XiakeMonthDirector.is_month_mode(_snapshot()) and not str(board.outcome).is_empty()
 	var settlement_seen := bool(view.get_meta("_settlement_seen_by_player", false))
 	_close_formation()
+	if is_instance_valid(_ch2_overlay) and not is_instance_valid(_active_city_host):
+		_ch2_overlay.show()
+		var st_sh2 := _snapshot() if (not is_free and _session != null) else {}
+		var fl_sh2: Dictionary = st_sh2.get("flags", {}) if (not is_free and _session != null) else Chapter1BuildSystem.get_sandbox_flags()
+		_ch2_overlay.present(Chapter2Director.load_progress(), Chapter1BuildSystem.compute_combat_profile(st_sh2, is_free), is_free, _theme_resource, fl_sh2, "", st_sh2)
+		_raise_active_overlays()
 	if show_month_rep and not settlement_seen and not report_data.is_empty():
 		report_data["battle_title"] = str(spec.get("title", "蜀山演武"))
 		report_data["won"] = won_s
@@ -7728,6 +7769,10 @@ func _open_westlake_view_story(view_id: String, backdrop_path: String = "") -> v
 	var item := WestLakeTenViewsDirector.view_by_id(view_id)
 	if item.is_empty():
 		return
+	var scenic_id := str(item.get("stage_id", "stage_hangzhou_westlake"))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _open_westlake_view_story(view_id, backdrop_path))
+		return
 	_close_westlake_ten_views_overlay()
 	var bd := backdrop_path.strip_edges()
 	if bd.is_empty() and is_instance_valid(_active_city_host) and _active_city_host.has_method("resolve_scene_backdrop"):
@@ -7828,6 +7873,14 @@ func _on_westlake_view_battle_closed(view: WoodenView, board: WoodenSession.Wood
 		else:
 			_reward_battle_win(is_free, 20)
 			_set_status("再胜西湖十景「%s」试剑（20 钱文）！" % str(item.get("name", "")), false)
+		if not is_free and _session is Chapter1Session:
+			var hz_fl: Dictionary = (_session as Chapter1Session).state.get("flags", {}) as Dictionary
+			var hz_fk := "westlake_view_" + view_id + "_won"
+			if hz_fl.has(hz_fk):
+				hz_fl[hz_fk] = true
+			if bool(rec.get("first_time", false)) and (_session as Chapter1Session).chronicle_ledger != null:
+				(_session as Chapter1Session).chronicle_ledger.call("record", "ev_scenic_hz_" + view_id, 5, "西湖十景", "胜出「%s」。" % str(item.get("name", view_id)), {"view_id": view_id})
+				(_session as Chapter1Session).save_narrative_sidecar()
 		if not is_free and _store != null and _session != null and bool(_session.call("can_save")):
 			_store.call("save_session", _session)
 		if view_id == "three_pools":
@@ -7837,6 +7890,14 @@ func _on_westlake_view_battle_closed(view: WoodenView, board: WoodenSession.Wood
 		_active_city_host.show()
 		if _active_city_host.has_method("_render"):
 			_active_city_host.call("_render")
+		_sync_city_journey_banner()
+	elif is_instance_valid(_ch2_overlay):
+		_ch2_overlay.show()
+		var st_hz2 := _snapshot() if (not is_free and _session != null) else {}
+		var fl_hz2: Dictionary = st_hz2.get("flags", {}) if (not is_free and _session != null) else Chapter1BuildSystem.get_sandbox_flags()
+		_ch2_overlay.present(Chapter2Director.load_progress(), Chapter1BuildSystem.compute_combat_profile(st_hz2, is_free), is_free, _theme_resource, fl_hz2, "", st_hz2)
+		_raise_active_overlays()
+	_render()
 	_sync_hangzhou_quest_ui()
 
 
@@ -7982,6 +8043,10 @@ func _open_bashu_view_story(view_id: String, backdrop_path: String = "") -> void
 	var item := ChengduBashuViewsDirector.view_by_id(view_id)
 	if item.is_empty():
 		return
+	var scenic_id := str(item.get("stage_id", "stage_chengdu_wanli"))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _open_bashu_view_story(view_id, backdrop_path))
+		return
 	_close_chengdu_chronicle_overlay()
 	var bd := backdrop_path.strip_edges()
 	if bd.is_empty() and is_instance_valid(_active_city_host) and _active_city_host.has_method("resolve_scene_backdrop"):
@@ -8077,6 +8142,14 @@ func _on_bashu_view_battle_closed(view: WoodenView, board: WoodenSession.WoodenF
 		else:
 			_reward_battle_win(is_free, 20)
 			_set_status("再胜巴蜀十景「%s」试剑（20 钱文）！" % str(item.get("name", "")), false)
+		if not is_free and _session is Chapter1Session:
+			var cd_fl: Dictionary = (_session as Chapter1Session).state.get("flags", {}) as Dictionary
+			var cd_fk := "bashu_view_" + view_id + "_won"
+			if cd_fl.has(cd_fk):
+				cd_fl[cd_fk] = true
+			if bool(rec.get("first_time", false)) and (_session as Chapter1Session).chronicle_ledger != null:
+				(_session as Chapter1Session).chronicle_ledger.call("record", "ev_scenic_cd_" + view_id, 4, "巴蜀十景", "胜出「%s」。" % str(item.get("name", view_id)), {"view_id": view_id})
+				(_session as Chapter1Session).save_narrative_sidecar()
 		if not is_free and _store != null and _session != null and bool(_session.call("can_save")):
 			_store.call("save_session", _session)
 		if view_id == "wuhou_shrine":
@@ -8086,6 +8159,14 @@ func _on_bashu_view_battle_closed(view: WoodenView, board: WoodenSession.WoodenF
 		_active_city_host.show()
 		if _active_city_host.has_method("_render"):
 			_active_city_host.call("_render")
+		_sync_city_journey_banner()
+	elif is_instance_valid(_ch2_overlay):
+		_ch2_overlay.show()
+		var st_cd2 := _snapshot() if (not is_free and _session != null) else {}
+		var fl_cd2: Dictionary = st_cd2.get("flags", {}) if (not is_free and _session != null) else Chapter1BuildSystem.get_sandbox_flags()
+		_ch2_overlay.present(Chapter2Director.load_progress(), Chapter1BuildSystem.compute_combat_profile(st_cd2, is_free), is_free, _theme_resource, fl_cd2, "", st_cd2)
+		_raise_active_overlays()
+	_render()
 	_sync_chengdu_quest_ui()
 
 

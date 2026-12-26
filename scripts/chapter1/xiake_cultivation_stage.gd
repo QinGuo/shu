@@ -747,6 +747,31 @@ func _build_top_left_hud(params: Dictionary) -> void:
 				jb.add_theme_color_override("font_color", Color("#193026"))
 				jb.pressed.connect(func() -> void: _invoke_cb("journey_advance", [jnext_id]))
 				jv.add_child(jb)
+			var sh_nodes: Array = j_info.get("shushan_scenic_nodes", []) as Array
+			if not sh_nodes.is_empty():
+				var sc_row := HFlowContainer.new()
+				sc_row.name = "JourneyScenicRow"
+				sc_row.add_theme_constant_override("h_separation", 4)
+				sc_row.add_theme_constant_override("v_separation", 4)
+				for sn_v: Variant in sh_nodes:
+					if not (sn_v is Dictionary):
+						continue
+					var sn := sn_v as Dictionary
+					var sn_done := bool(sn.get("done", false))
+					var sn_id := str(sn.get("stage_id", ""))
+					var sn_act := str(sn.get("action_id", "_journey_scenic_story:" + sn_id))
+					var sb := Button.new()
+					sb.name = "JourneyScenicBtn_" + sn_id
+					sb.text = ("%s%s" % ["●" if sn_done else "◇", str(sn.get("short", ""))])
+					sb.tooltip_text = "蜀山秘境 · %s（含交互剧情与名宿对战）" % str(sn.get("title", ""))
+					sb.disabled = bool(params.get("input_locked", false))
+					sb.custom_minimum_size = Vector2(62, 26)
+					sb.add_theme_font_size_override("font_size", 13)
+					sb.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 10, 10, 6, 6, 6, 6, 2, 2, Color(0.84, 0.98, 0.88, 1.0) if sn_done else Color.WHITE))
+					sb.add_theme_color_override("font_color", Color("#1e4e3a") if sn_done else Color("#3c2e1f"))
+					sb.pressed.connect(func() -> void: _invoke_cb("journey_advance", [sn_act]))
+					sc_row.add_child(sb)
+				jv.add_child(sc_row)
 
 	# Optional collapsible 4-Act Slice Tracker Card neatly below gourd
 	if is_slice and str(_state.get("phase", "")) == "ready":

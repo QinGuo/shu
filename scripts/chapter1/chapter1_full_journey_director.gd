@@ -3524,6 +3524,64 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 	return d
 
 
+const MAINLINE_SCENIC_STAGES: Dictionary = {
+	"shushan": [
+		{"stage_id": "stage_shushan_cangjing", "short": "藏经", "title": "藏经松阁", "flag": "spar_cangjing_pavilion_won", "chapters": [1, 9]},
+		{"stage_id": "stage_shushan_alchemy", "short": "丹霞", "title": "丹霞炼炉坪", "flag": "spar_alchemy_court_won", "chapters": [1, 3, 9]},
+		{"stage_id": "stage_shushan_jianzhong", "short": "剑陵", "title": "剑陵断崖", "flag": "spar_jianzhong_cliff_won", "chapters": [2, 9]},
+		{"stage_id": "stage_shushan_waterfall", "short": "飞瀑", "title": "飞瀑洗剑潭", "flag": "spar_waterfall_pool_won", "chapters": [2, 3, 9]},
+		{"stage_id": "stage_shushan_snow_peak", "short": "观星", "title": "瑶雪观星台", "flag": "spar_snow_stargaze_won", "chapters": [3, 9]},
+	],
+	"chengdu": [
+		{"stage_id": "stage_chengdu_brocade", "short": "蜀锦", "title": "蜀锦织坊", "flag": "bashu_view_brocade_guild_won", "view_id": "brocade_guild"},
+		{"stage_id": "stage_chengdu_wuhou", "short": "武侯", "title": "武侯祠", "flag": "bashu_view_wuhou_shrine_won", "view_id": "wuhou_shrine"},
+		{"stage_id": "stage_chengdu_caotang", "short": "草堂", "title": "杜甫草堂", "flag": "bashu_view_dufu_caotang_won", "view_id": "dufu_caotang"},
+		{"stage_id": "stage_chengdu_qingyang", "short": "青羊", "title": "青羊宫", "flag": "bashu_view_qingyang_palace_won", "view_id": "qingyang_palace"},
+		{"stage_id": "stage_chengdu_xuetao", "short": "薛涛", "title": "薛涛竹汀", "flag": "bashu_view_xue_tao_river_won", "view_id": "xue_tao_river"},
+	],
+	"hangzhou": [
+		{"stage_id": "stage_hangzhou_lotus_yard", "short": "曲院", "title": "曲院风荷", "flag": "westlake_view_lotus_yard_won", "view_id": "lotus_yard"},
+		{"stage_id": "stage_hangzhou_autumn_moon", "short": "秋月", "title": "平湖秋月", "flag": "westlake_view_autumn_moon_won", "view_id": "autumn_moon"},
+		{"stage_id": "stage_hangzhou_huagang", "short": "花港", "title": "花港观鱼", "flag": "westlake_view_huagang_won", "view_id": "huagang"},
+		{"stage_id": "stage_hangzhou_leifeng", "short": "雷峰", "title": "雷峰夕照", "flag": "westlake_view_leifeng_won", "view_id": "leifeng"},
+		{"stage_id": "stage_hangzhou_three_pools", "short": "三潭", "title": "三潭印月", "flag": "westlake_view_three_pools_won", "view_id": "three_pools"},
+	],
+}
+
+
+static func scenic_nodes_for_region(region: String, flags: Dictionary, chapter_idx: int = -1) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var arr: Array = MAINLINE_SCENIC_STAGES.get(region, []) as Array
+	for item_v: Variant in arr:
+		if not (item_v is Dictionary):
+			continue
+		var item := item_v as Dictionary
+		if chapter_idx >= 0 and item.has("chapters"):
+			var chs: Array = item.get("chapters", []) as Array
+			if not (chapter_idx in chs):
+				continue
+		var copy := item.duplicate(true)
+		var fk := str(copy.get("flag", ""))
+		copy["done"] = bool(flags.get(fk, false)) if not fk.is_empty() else false
+		copy["action_id"] = "_journey_scenic_story:" + str(copy.get("stage_id", ""))
+		out.append(copy)
+	return out
+
+
+static func scenic_progress_summary(flags: Dictionary) -> Dictionary:
+	var counts := {"shushan": 0, "chengdu": 0, "hangzhou": 0}
+	var total := 0
+	var cleared := 0
+	for reg: String in ["shushan", "chengdu", "hangzhou"]:
+		var nodes := scenic_nodes_for_region(reg, flags, -1)
+		for nd: Dictionary in nodes:
+			total += 1
+			if bool(nd.get("done", false)):
+				cleared += 1
+				counts[reg] = int(counts[reg]) + 1
+	return {"cleared": cleared, "total": total, "shushan": counts["shushan"], "chengdu": counts["chengdu"], "hangzhou": counts["hangzhou"]}
+
+
 static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, stats: Dictionary, scene_id: String, drills: int) -> Dictionary:
 	var ch0_done := bool(flags.get("ch0_completed", false))
 	var ch1_done := ch0_done and bool(flags.get("journey_initiated", false))
@@ -3713,19 +3771,25 @@ static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, s
 		hz_next_lbl = "★ 第六章 · 苍玄古坛 ▶"
 
 	var ch_meta := TEN_CHAPTERS[cur_ch]
+	var sc_prog := scenic_progress_summary(flags)
+	var sh_nodes := scenic_nodes_for_region("shushan", flags, cur_ch)
+	var cd_nodes := scenic_nodes_for_region("chengdu", flags, -1)
+	var hz_nodes := scenic_nodes_for_region("hangzhou", flags, -1)
 	return {
 		"chapter": cur_ch,
 		"total_chapters": 10,
 		"ten_chapter_mode": true,
-		"tracker_header": "◆ 十章主线 · 第%s章" % str(ch_meta["num"]),
+		"tracker_header": "◆ 十章主线 · 第%s章（境%d/%d）" % [str(ch_meta["num"]), int(sc_prog["cleared"]), int(sc_prog["total"])],
 		"chapter_title": "第%s章 · %s" % [str(ch_meta["num"]), str(ch_meta["title"])],
 		"all_done": ch9_done,
 		"chapters": rows,
 		"hint": hint,
 		"next_action_id": next_id,
 		"next_action_label": next_lbl,
+		"shushan_scenic_nodes": sh_nodes,
+		"scenic_progress": sc_prog,
 		"chengdu_banner": {
-			"title": "主线第四章 · 锦官行旅（成都）",
+			"title": "主线第四章 · 锦官行旅（成都 · 五境%d/5）" % int(sc_prog["chengdu"]),
 			"steps": [
 				"%s 万里桥护船" % ("●" if cd_escort else "◇"),
 				"%s 暗账与战陆沉舟" % ("●" if cd_duel else "◇"),
@@ -3736,9 +3800,10 @@ static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, s
 			"heroine_hint": "" if cd_heroine else "推进「暗账与战陆沉舟」即可结识祝红缨，亦可先在城中逛醉仙居。",
 			"next_id": cd_next_id,
 			"next_label": cd_next_lbl,
+			"scenic_nodes": cd_nodes,
 		},
 		"hangzhou_banner": {
-			"title": "主线第五章 · 临安寻剑（杭州）",
+			"title": "主线第五章 · 临安寻剑（杭州 · 五境%d/5）" % int(sc_prog["hangzhou"]),
 			"steps": [
 				"%s 断桥试剑" % ("●" if hz_trial else "◇"),
 				"%s 孤山与战谢清秋" % ("●" if hz_duel else "◇"),
@@ -3749,6 +3814,7 @@ static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, s
 			"heroine_hint": "" if hz_heroine else "推进「孤山与战谢清秋」即可结识林楚汐，亦可先赴听雨阁一探。",
 			"next_id": hz_next_id,
 			"next_label": hz_next_lbl,
+			"scenic_nodes": hz_nodes,
 		},
 	}
 
@@ -3894,6 +3960,9 @@ static func compute_status(state: Dictionary) -> Dictionary:
 		hz_next_id = "_journey_finale_battle"
 		hz_next_lbl = "★ 苍玄古坛终战 ▶"
 
+	var sc_prog7 := scenic_progress_summary(flags)
+	var cd_nodes7 := scenic_nodes_for_region("chengdu", flags, -1)
+	var hz_nodes7 := scenic_nodes_for_region("hangzhou", flags, -1)
 	return {
 		"chapter": cur_ch,
 		"chapter_title": "第 %s 章 · %s" % [str(CHAPTERS[cur_ch - 1]["num"]), str(CHAPTERS[cur_ch - 1]["title"])],
@@ -3902,8 +3971,10 @@ static func compute_status(state: Dictionary) -> Dictionary:
 		"hint": hint,
 		"next_action_id": next_id,
 		"next_action_label": next_lbl,
+		"shushan_scenic_nodes": scenic_nodes_for_region("shushan", flags, cur_ch if cur_ch <= 3 else (9 if cur_ch == 7 else -1)),
+		"scenic_progress": sc_prog7,
 		"chengdu_banner": {
-			"title": "主线第四章 · 锦官行旅（成都）",
+			"title": "主线第四章 · 锦官行旅（成都 · 五境%d/5）" % int(sc_prog7["chengdu"]),
 			"steps": [
 				"%s 城中偶遇 · 红缨" % ("●" if cd_story else "◇"),
 				"%s 万里桥护船" % ("●" if cd_escort else "◇"),
@@ -3914,9 +3985,10 @@ static func compute_status(state: Dictionary) -> Dictionary:
 			"heroine_hint": "" if cd_heroine else "锦里醉仙居的火辣女掌柜似乎在等你——点「★ 城中偶遇」结识祝红缨。",
 			"next_id": cd_next_id,
 			"next_label": cd_next_lbl,
+			"scenic_nodes": cd_nodes7,
 		},
 		"hangzhou_banner": {
-			"title": "主线第五章 · 临安寻剑（杭州）",
+			"title": "主线第五章 · 临安寻剑（杭州 · 五境%d/5）" % int(sc_prog7["hangzhou"]),
 			"steps": [
 				"%s 城中偶遇 · 楚汐" % ("●" if hz_story else "◇"),
 				"%s 断桥试剑" % ("●" if hz_trial else "◇"),
@@ -3927,6 +3999,7 @@ static func compute_status(state: Dictionary) -> Dictionary:
 			"heroine_hint": "" if hz_heroine else "西湖听雨阁的撑伞少女正在雨中抄书——点「★ 城中偶遇」结识林楚汐。",
 			"next_id": hz_next_id,
 			"next_label": hz_next_lbl,
+			"scenic_nodes": hz_nodes7,
 		},
 	}
 
@@ -4121,5 +4194,40 @@ static func build_city_campaign_banner(info: Dictionary, is_hangzhou: bool, on_s
 				on_action.call(next_id)
 		)
 		btn_r.add_child(nb)
+
+	var sc_nodes: Array = info.get("scenic_nodes", []) as Array
+	if not sc_nodes.is_empty():
+		var sc_row := HBoxContainer.new()
+		sc_row.name = "BannerScenicNodesRow"
+		sc_row.add_theme_constant_override("separation", 5)
+		vb.add_child(sc_row)
+		for sn_v: Variant in sc_nodes:
+			if not (sn_v is Dictionary):
+				continue
+			var sn := sn_v as Dictionary
+			var sn_done := bool(sn.get("done", false))
+			var sn_id := str(sn.get("stage_id", ""))
+			var sn_act := str(sn.get("action_id", "_journey_scenic_story:" + sn_id))
+			var chip := Button.new()
+			chip.name = "BannerScenicBtn_" + sn_id
+			chip.text = ("%s%s" % ["●" if sn_done else "◇", str(sn.get("short", ""))])
+			chip.tooltip_text = "%s · 点击体验剧情与实战" % str(sn.get("title", ""))
+			chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			chip.custom_minimum_size = Vector2(72, 28)
+			chip.add_theme_font_size_override("font_size", 13)
+			var cs := StyleBoxFlat.new()
+			cs.bg_color = Color("#1e463a") if sn_done else Color("#242019")
+			cs.border_color = Color("#9ad6b5") if sn_done else Color("#9e8453")
+			cs.set_border_width_all(1)
+			cs.set_corner_radius_all(4)
+			cs.set_content_margin_all(3)
+			chip.add_theme_stylebox_override("normal", cs)
+			chip.add_theme_color_override("font_color", Color("#d7ffe5") if sn_done else Color("#f4e8ca"))
+			chip.pressed.connect(func() -> void:
+				if on_action.is_valid():
+					on_action.call(sn_act)
+			)
+			sc_row.add_child(chip)
+		panel.offset_top -= 34
 
 	return panel

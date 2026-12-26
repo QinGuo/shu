@@ -14,6 +14,7 @@ signal open_tower_requested
 signal open_puzzles_requested
 signal open_daily_trial_requested
 signal open_chapter3_requested
+signal open_scenic_stage_requested(stage_id: String)
 signal closed
 
 const Director := preload("res://scripts/chapter1/chapter2_director.gd")
@@ -563,6 +564,34 @@ func _rebuild() -> void:
 				vig_b.custom_minimum_size.y = 36
 				drama_bar.add_child(vig_b)
 			dv.add_child(drama_bar)
+		var sc_chain: Array = Director.scenic_chain_for_stop(_selected_stop_id)
+		if not sc_chain.is_empty():
+			var sc_lbl_txt := "★ 关联五境名胜剧情试锋："
+			if _selected_stop_id in ["ch2_chengdu_arena", "ch2_chengdu_hongying_duet"]:
+				sc_lbl_txt = "★ 成都五境关卡链（点击直入剧情与实战）："
+			elif _selected_stop_id in ["ch2_hangzhou_pavilion", "ch2_hangzhou_chuxi_duet"]:
+				sc_lbl_txt = "★ 杭州五境关卡链（点击直入剧情与实战）："
+			elif _selected_stop_id == "ch2_ngplus_guantao":
+				sc_lbl_txt = "★ 蜀山五境秘境链（点击直入剧情与实战）："
+			dv.add_child(_lbl(sc_lbl_txt, 14, JADE, true))
+			var sc_flow := HFlowContainer.new()
+			sc_flow.name = "Ch2ScenicChainRow"
+			sc_flow.add_theme_constant_override("h_separation", 6)
+			sc_flow.add_theme_constant_override("v_separation", 6)
+			for sci: Variant in sc_chain:
+				if not (sci is Dictionary):
+					continue
+				var scd := sci as Dictionary
+				var st_id := str(scd.get("stage_id", ""))
+				var fk := str(scd.get("flag", ""))
+				var done_sc := bool(_flags.get(fk, false))
+				var s_btn := _btn("%s %s · %s" % ["●" if done_sc else "◇", str(scd.get("short", "")), str(scd.get("who", ""))], "Ch2ScenicBtn_" + st_id, func() -> void:
+					open_scenic_stage_requested.emit(st_id)
+				, false, false)
+				s_btn.custom_minimum_size.y = 30
+				s_btn.add_theme_font_size_override("font_size", 13)
+				sc_flow.add_child(s_btn)
+			dv.add_child(sc_flow)
 		var ch_row := HBoxContainer.new()
 		ch_row.add_theme_constant_override("separation", 10)
 		dv.add_child(ch_row)

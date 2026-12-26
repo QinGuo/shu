@@ -575,3 +575,39 @@ static func earned_honor_titles(prog: Dictionary, legacy: Dictionary) -> Array[S
 	if int(legacy.get("tower_oath_clears", 0)) > 0:
 		titles.append("青城破境剑")
 	return titles
+
+
+const SHUSHAN_SCENIC_CHAIN: Array[Dictionary] = [
+	{"stage_id": "stage_shushan_cangjing", "short": "藏经松阁", "who": "司徒清墨×叶知闲", "flag": "spar_cangjing_pavilion_won"},
+	{"stage_id": "stage_shushan_jianzhong", "short": "剑陵断崖", "who": "厉苍崖", "flag": "spar_jianzhong_cliff_won"},
+	{"stage_id": "stage_shushan_waterfall", "short": "飞瀑洗剑", "who": "苍澜客", "flag": "spar_waterfall_pool_won"},
+	{"stage_id": "stage_shushan_snow_peak", "short": "瑶雪观星", "who": "玄霄×余观涛", "flag": "spar_snow_stargaze_won"},
+	{"stage_id": "stage_shushan_alchemy", "short": "丹霞炼炉", "who": "赤松子", "flag": "spar_alchemy_court_won"},
+]
+
+const CHENGDU_SCENIC_CHAIN: Array[Dictionary] = [
+	{"stage_id": "stage_chengdu_brocade", "short": "蜀锦织坊", "who": "花千络", "flag": "bashu_view_brocade_guild_won"},
+	{"stage_id": "stage_chengdu_wuhou", "short": "武侯祠", "who": "陆沉舟", "flag": "bashu_view_wuhou_shrine_won"},
+	{"stage_id": "stage_chengdu_caotang", "short": "杜甫草堂", "who": "裴清辞", "flag": "bashu_view_dufu_caotang_won"},
+	{"stage_id": "stage_chengdu_qingyang", "short": "青羊宫", "who": "玄霄", "flag": "bashu_view_qingyang_palace_won"},
+	{"stage_id": "stage_chengdu_xuetao", "short": "薛涛竹汀", "who": "莫笑生", "flag": "bashu_view_xue_tao_river_won"},
+]
+
+const HANGZHOU_SCENIC_CHAIN: Array[Dictionary] = [
+	{"stage_id": "stage_hangzhou_lotus_yard", "short": "曲院风荷", "who": "柳千盏", "flag": "westlake_view_lotus_yard_won"},
+	{"stage_id": "stage_hangzhou_autumn_moon", "short": "平湖秋月", "who": "谢清秋", "flag": "westlake_view_autumn_moon_won"},
+	{"stage_id": "stage_hangzhou_huagang", "short": "花港观鱼", "who": "沈秋水", "flag": "westlake_view_huagang_won"},
+	{"stage_id": "stage_hangzhou_leifeng", "short": "雷峰夕照", "who": "萧止戈", "flag": "westlake_view_leifeng_won"},
+	{"stage_id": "stage_hangzhou_three_pools", "short": "三潭印月", "who": "莫笑生", "flag": "westlake_view_three_pools_won"},
+]
+
+
+static func scenic_chain_for_stop(stop_id: String) -> Array[Dictionary]:
+	match stop_id:
+		"ch2_chengdu_arena", "ch2_chengdu_hongying_duet":
+			return CHENGDU_SCENIC_CHAIN
+		"ch2_hangzhou_pavilion", "ch2_hangzhou_chuxi_duet":
+			return HANGZHOU_SCENIC_CHAIN
+		"ch2_ngplus_guantao":
+			return SHUSHAN_SCENIC_CHAIN
+	return []

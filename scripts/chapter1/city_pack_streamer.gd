@@ -152,6 +152,19 @@ static func stage_plate_pack_name(stage_id: String) -> String:
 	return str((NEW_SCENIC_PLATE_PACK[stage_id] as Dictionary).get("pack", ""))
 
 
+static func stage_id_for_plate_path(res_path: String) -> String:
+	if res_path.is_empty():
+		return ""
+	var leaf := res_path.get_file()
+	if leaf.is_empty():
+		return ""
+	for sid_v: Variant in NEW_SCENIC_PLATE_PACK.keys():
+		var spec := NEW_SCENIC_PLATE_PACK[sid_v] as Dictionary
+		if str(spec.get("file", "")) == leaf:
+			return str(sid_v)
+	return ""
+
+
 static func ensure_stage_plate_loaded(parent: Node, stage_id: String, theme_res: Theme, on_ready: Callable, on_cancel: Callable = Callable()) -> void:
 	if is_stage_plate_ready(stage_id):
 		if on_ready.is_valid():
