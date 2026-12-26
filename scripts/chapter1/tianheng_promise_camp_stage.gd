@@ -8,6 +8,7 @@ signal preview_closed()
 
 const RomanceCls := preload("res://scripts/chapter1/shu_romance_state.gd")
 const MotionCls := preload("res://scripts/chapter1/wuxia_character_motion.gd")
+const WuxiaVoiceStreamer := preload("res://scripts/chapter1/wuxia_voice_streamer.gd")
 
 const TEX_BACKDROP := "res://assets/art/battle_plates/plate_tianheng_summit.webp"
 const TEX_PORTRAITS := {
@@ -98,6 +99,8 @@ var _dialog_status: Label
 var _dialog_body: RichTextLabel
 var _dialog_accept_btn: Button
 var _dialog_decline_btn: Button
+var _dialog_replay_btn: Button
+var _active_voice_clip_id: String = ""
 
 var _epilogue_panel: PanelContainer
 var _epilogue_title: Label
@@ -322,6 +325,11 @@ func open_corner_dialogue(corner_id: String) -> void:
 	_dialog_accept_btn.visible = bool(data["can_commit"])
 	_dialog_accept_btn.text = str(data["accept_label"])
 	_dialog_decline_btn.text = str(data["decline_label"])
+	_active_voice_clip_id = str(data.get("voice_clip_id", ""))
+	if is_instance_valid(_dialog_replay_btn):
+		_dialog_replay_btn.visible = not _active_voice_clip_id.is_empty()
+	if not _active_voice_clip_id.is_empty():
+		WuxiaVoiceStreamer.play_clip(self, _active_voice_clip_id)
 	_dialog_panel.visible = true
 	_refresh_hud_and_corners()
 
@@ -361,6 +369,7 @@ func finish_and_emit() -> void:
 	if _finished:
 		return
 	_finished = true
+	WuxiaVoiceStreamer.stop_on(self)
 	var p := _selected_result_promise if not _selected_result_promise.is_empty() else str(_eval.get("promise_target", "none"))
 	var out := {
 		"promise_target": p,
@@ -399,6 +408,7 @@ func _build_corner_dialogue_data(
 ) -> Dictionary:
 	if eff_route != "righteous":
 		return {
+			"voice_clip_id": "camp_dark_locked",
 			"status": "暗线已定 · 【承诺场】不可交托情物",
 			"can_commit": false,
 			"accept_label": "",
@@ -409,6 +419,7 @@ func _build_corner_dialogue_data(
 	if cid == "L":
 		if elig and harm_s == "patched":
 			return {
+				"voice_clip_id": "camp_L_patched",
 				"status": "可定情 · 带疤立约（R7-B 补救相守）",
 				"can_commit": true,
 				"accept_label": "交出「%s」 · 立下带疤之约 ▶" % relic,
@@ -417,6 +428,7 @@ func _build_corner_dialogue_data(
 			}
 		if elig:
 			return {
+				"voice_clip_id": "camp_L_elig",
 				"status": "可定情 · 正线专属（《霜剑同心》）",
 				"can_commit": true,
 				"accept_label": "交出「%s」 · 定情许约 ▶" % relic,
@@ -425,6 +437,7 @@ func _build_corner_dialogue_data(
 			}
 		if harm_s == "unhealed":
 			return {
+				"voice_clip_id": "camp_L_unhealed",
 				"status": "未愈裂痕 · 仅存同门礼敬",
 				"can_commit": false,
 				"accept_label": "",
@@ -432,6 +445,7 @@ func _build_corner_dialogue_data(
 				"body": "沈听岚隔着三尺油灯光抱拳一礼，眉眼清冷：\n「师弟，前方雁门军情十万火急，先各司其职。其余旧话，等山河安稳再议不迟。」",
 			}
 		return {
+			"voice_clip_id": "camp_L_peer",
 			"status": "生死师姐弟 · 情义未达恋人门坎",
 			"can_commit": false,
 			"accept_label": "",
@@ -442,6 +456,7 @@ func _build_corner_dialogue_data(
 	if cid == "H":
 		if elig and harm_s == "patched":
 			return {
+				"voice_clip_id": "camp_H_patched",
 				"status": "可定情 · 带疤立约（R7-B 补救相守）",
 				"can_commit": true,
 				"accept_label": "交出「%s」 · 立下三年规矩之约 ▶" % relic,
@@ -450,6 +465,7 @@ func _build_corner_dialogue_data(
 			}
 		if elig:
 			return {
+				"voice_clip_id": "camp_H_elig",
 				"status": "可定情 · 正线专属（《赤卫归乡》）",
 				"can_commit": true,
 				"accept_label": "交出「%s」 · 定情许约 ▶" % relic,
@@ -458,6 +474,7 @@ func _build_corner_dialogue_data(
 			}
 		if harm_s == "unhealed":
 			return {
+				"voice_clip_id": "camp_H_unhealed",
 				"status": "未愈裂痕 · 封埠旧伤未补",
 				"can_commit": false,
 				"accept_label": "",
@@ -465,6 +482,7 @@ func _build_corner_dialogue_data(
 				"body": "祝红缨重重勒紧马背革绳，侧身连眼尾都未往你袖口落：\n「赤卫商栈的船路我自己开，不劳江大侠多问。前锋马上启程，路上当心。」",
 			}
 		return {
+			"voice_clip_id": "camp_H_peer",
 			"status": "江湖同袍 · 并肩杀敌之情",
 			"can_commit": false,
 			"accept_label": "",
@@ -475,11 +493,12 @@ func _build_corner_dialogue_data(
 	# Corner C: Lin Chuxi
 	if elig and harm_s == "patched":
 		var cause_line := (
-			"临安那张贴出去的地址单子，你刚才当众划破一剑护下了后半条命——城西柳巷那扇门框与竹篱井的三支香，等回来咱俩亲自去烧完。」"
+			"临安那张贴出去的地址单子，你刚才当众划破一剑护下了后半条命——城西柳巷那扇门框与竹篱井的三支香，等回来咱俩亲自去烧完。"
 			if c_cause == "ledger"
-			else "古坛里你替我担煞那半步险些把我压跨，如今你肯先开口问一句『替你扶着靶子』，我倒真敢把伞并过来半寸。」"
+			else "古坛里你替我担煞那半步险些把我压跨，如今你肯先开口问一句『替你扶着靶子』，我倒真敢把伞并过来半寸。"
 		)
 		return {
+			"voice_clip_id": "camp_C_patched_ledger" if c_cause == "ledger" else "camp_C_patched_miasma",
 			"status": "可定情 · 带疤立约（%s 补救相守）" % ("贴址单补救" if c_cause == "ledger" else "饮煞补坦白"),
 			"can_commit": true,
 			"accept_label": "交出「%s」 · 约定断桥再逢 ▶" % relic,
@@ -488,6 +507,7 @@ func _build_corner_dialogue_data(
 		}
 	if elig:
 		return {
+			"voice_clip_id": "camp_C_elig",
 			"status": "可定情 · 正线专属（《断桥共伞》）",
 			"can_commit": true,
 			"accept_label": "交出「%s」 · 定情许约 ▶" % relic,
@@ -501,6 +521,7 @@ func _build_corner_dialogue_data(
 			else "前尘裂痕尚未言明补全。"
 		)
 		return {
+			"voice_clip_id": "camp_C_unhealed",
 			"status": "未愈裂痕 · %s" % unhealed_note,
 			"can_commit": false,
 			"accept_label": "",
@@ -508,6 +529,7 @@ func _build_corner_dialogue_data(
 			"body": "林楚汐静静合起碧荷伞退后五步，嗓音轻而清冷：\n「江少侠保重。名册与证词之事我必查到底，只是私下不再相问。北关见。」",
 		}
 	return {
+		"voice_clip_id": "camp_C_peer",
 		"status": "清友知音 · 同行不逾礼",
 		"can_commit": false,
 		"accept_label": "",
@@ -536,6 +558,8 @@ func _show_departure_epilogue(chosen: String) -> void:
 		_epilogue_title.text = "收回旧物 · 独行北上（%s）" % end_title
 		_epilogue_body.text = "雪钟催促声中，江砚秋终究把随身旧物「%s」贴身收妥。\n不强求、不误人，三人各自整装上马迎向太行雪幕，雁门北关之战仍全员齐聚、并肩无缺！" % relic
 	_epilogue_panel.visible = true
+	var ep_clip := ("camp_ep_%s" % chosen) if chosen in ["L", "H", "C"] else "camp_ep_solo"
+	WuxiaVoiceStreamer.play_clip(self, ep_clip)
 	_refresh_hud_and_corners()
 
 
@@ -546,9 +570,15 @@ func _trigger_timeout_auto_depart() -> void:
 
 
 func _close_corner_dialogue() -> void:
+	WuxiaVoiceStreamer.stop_on(self)
 	_dialogue_open_corner = ""
+	_active_voice_clip_id = ""
 	_dialog_panel.visible = false
 	_refresh_hud_and_corners()
+
+
+func _exit_tree() -> void:
+	WuxiaVoiceStreamer.stop_on(self)
 
 
 func _read_keyboard_move_vector() -> Vector2:
@@ -826,6 +856,7 @@ func _build_ui() -> void:
 	_preview_btn.visible = false
 	_preview_btn.pressed.connect(func() -> void:
 		if _sandbox_mode:
+			WuxiaVoiceStreamer.stop_on(self)
 			visible = false
 			preview_closed.emit()
 	)
@@ -953,6 +984,17 @@ func _build_ui() -> void:
 	_dialog_decline_btn.add_theme_font_size_override("font_size", 16)
 	_dialog_decline_btn.pressed.connect(_close_corner_dialogue)
 	d_btns.add_child(_dialog_decline_btn)
+
+	_dialog_replay_btn = Button.new()
+	_dialog_replay_btn.name = "PromiseReplayVoiceBtn"
+	_dialog_replay_btn.text = "重听"
+	_dialog_replay_btn.custom_minimum_size = Vector2(76, 44)
+	_dialog_replay_btn.add_theme_font_size_override("font_size", 15)
+	_dialog_replay_btn.pressed.connect(func() -> void:
+		if not _active_voice_clip_id.is_empty():
+			WuxiaVoiceStreamer.play_clip(self, _active_voice_clip_id)
+	)
+	d_btns.add_child(_dialog_replay_btn)
 
 	# Departure Epilogue Modal
 	_epilogue_panel = PanelContainer.new()

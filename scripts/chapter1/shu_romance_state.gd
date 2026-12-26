@@ -373,17 +373,17 @@ func evaluate() -> Dictionary:
 	dark_high = d_high
 	oath_matches_stance = oath_match
 
-	var l5_lines: Array[String] = []
+	var l5_clauses: Array[String] = []
 	if str(h_pre["H"]) == "unhealed":
-		l5_lines.append("「在成都你不问青红就封了祝掌柜的码头；」")
+		l5_clauses.append("在成都你不问青红就封了祝掌柜的码头；")
 	if c_cause == "ledger" or c_cause == "both":
-		l5_lines.append("「在临安你不顾活人把街坊门牌贴上了长街；」")
+		l5_clauses.append("在临安你不顾活人把街坊门牌贴上了长街；")
 	if c_cause == "miasma":
-		l5_lines.append("「方才她的剑才拔了一半，你问过她，愿不愿意让你替她担吗？」")
+		l5_clauses.append("方才她的剑才拔了一半，你问过她，愿不愿意让你替她担吗？")
 	var l5_text := (
-		" ".join(l5_lines) + " -> 接续：「现在连我蜀山二十年的账，你也要一肩担过去？」"
-		if not l5_lines.is_empty()
-		else "未触发未愈伤害追问：直接接「你问过我，想不想把这几页纸交给你吗？……连问都不问一句，就要把蜀山二十年的账替我担过去？」"
+		"「" + "".join(l5_clauses) + "现在连我蜀山二十年的账，你也要不问一句便一肩担过去？」"
+		if not l5_clauses.is_empty()
+		else "「你问过我，想不想把这几页纸交给你吗？……连问都不问一句，就要把蜀山二十年的账替我担过去？」"
 	)
 
 	var ch5_end_text := (
@@ -503,7 +503,7 @@ func evaluate() -> Dictionary:
 		"three_eve_done": three_eve_done,
 		"active": active,
 		"dark_high": d_high.duplicate(),
-		"l5_lines": l5_lines,
+		"l5_lines": l5_clauses,
 		"l5_text": l5_text,
 		"ch5_end_text": ch5_end_text,
 		"ch7_address_text": ch7_address_text,

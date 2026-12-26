@@ -8,6 +8,7 @@ signal start_new_journey
 signal start_ng_plus
 signal enter_chapter2
 signal enter_ending_gallery
+signal open_jianxin_poster
 
 const NgPlus := preload("res://scripts/chapter1/chapter1_ngplus.gd")
 
@@ -161,6 +162,15 @@ func present(summary: Dictionary) -> void:
 	stay_btn.pressed.connect(func() -> void: continue_roaming.emit())
 	_style_button(stay_btn, true)
 	secondary_row.add_child(stay_btn)
+
+	var poster_btn := Button.new()
+	poster_btn.name = "SummaryOpenJianxinPoster"
+	poster_btn.text = "★ 剑心判词签"
+	poster_btn.custom_minimum_size = Vector2(0, 38)
+	poster_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	poster_btn.pressed.connect(func() -> void: open_jianxin_poster.emit())
+	_style_button(poster_btn, false)
+	secondary_row.add_child(poster_btn)
 
 	var restart_btn := Button.new()
 	restart_btn.name = "SummaryRestartChapter"

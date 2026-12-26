@@ -45,7 +45,7 @@ func _run() -> void:
 
 	var pack := _mod_pack_narrative_and_save()
 	_mod_art_and_atlas_invariants()
-	_mod_web_font_glyphs_for_gfx_hud()
+	await _mod_web_font_glyphs_for_gfx_hud()
 	if not pack.is_empty():
 		await _mod_chapter1_battle_and_park()
 	await _mod_tea_street_roam()
@@ -436,7 +436,7 @@ func _mod_web_font_glyphs_for_gfx_hud() -> void:
 		var wf := load(fp_str) as FontFile
 		if wf != null:
 			web_fonts.append(wf)
-	var sample_chars := "画面与阴影档位（实时切换软阴影采样、超采样与环境粒子）12采样物理软阴影、1.5倍超采样、前景视差与完整粒子6采样轻量软阴影、1.35倍超采样，4K大屏更稳帧4采样精简软阴影、原生1倍画面，关闭前景视差与多余粒子实时帧率浮标：左下角显示帧率、帧耗时与阴影档位（快捷键 F3）画质：全效高配均衡顺滑省电轻盈帧率浮标：开关已开启已关闭60 FPS · 16.7ms[]圆润字号与界面比例（桌面 4K 即时缩放，手机横屏自动适配）紧凑细腻舒适大字特大护眼设计高 960px，视野更广，适合小屏近看900px + 全端圆润大字（推荐默认）810px，文字与面板再放大 11%，4K 远坐更省力当前档位：人声配音音量重听对白"
+	var sample_chars := "画面与阴影档位（实时切换软阴影采样、超采样与环境粒子）12采样物理软阴影、1.5倍超采样、前景视差与完整粒子6采样轻量软阴影、1.35倍超采样，4K大屏更稳帧4采样精简软阴影、原生1倍画面，关闭前景视差与多余粒子实时帧率浮标：左下角显示帧率、帧耗时与阴影档位（快捷键 F3）画质：全效高配均衡顺滑省电轻盈帧率浮标：开关已开启已关闭60 FPS · 16.7ms[]圆润字号与界面比例（桌面 4K 即时缩放，手机横屏自动适配）紧凑细腻舒适大字特大护眼设计高 960px，视野更广，适合小屏近看900px + 全端圆润大字（推荐默认）810px，文字与面板再放大 11%，4K 远坐更省力当前档位：人声配音音量重听对白宋锦剑心判词签小红书竖版保存高清海报复制配文与话题返回画卷七章速通"
 	var missing_glyphs: Array[String] = []
 	for i in sample_chars.length():
 		var cp := sample_chars.unicode_at(i)
@@ -472,8 +472,22 @@ func _mod_web_font_glyphs_for_gfx_hud() -> void:
 		vs.prefetch_manifest(null)
 		var ch0_line := "秋末夜雨砸在青石镇外的茅草茶寮檐角，溪水涨得老高。油灯底下只剩一只缺口的粗瓷碗，一位青衫老丈按着左肋坐在角落，袖口浸着暗红，呼吸却还稳。"
 		_check(vs.has_voice_for_text(ch0_line), "WuxiaVoiceStreamer resolves Chapter 0 Beat 0 voice clip")
+		var m_doc: Variant = JSON.parse_string(FileAccess.get_file_as_string(local_vdir.path_join("manifest.json")))
+		var m_cnt := int((m_doc as Dictionary).get("clip_count", 0)) if m_doc is Dictionary else 0
+		_check(m_cnt >= 145, "Full 10-chapter voice manifest has >= 145 clips (got %d)" % m_cnt)
 		var bark_p := local_vdir.path_join("bark_jiang_sig.ogg")
 		if FileAccess.file_exists(bark_p):
 			var st_bark := AudioStreamOggVorbis.load_from_buffer(FileAccess.get_file_as_bytes(bark_p))
 			_check(st_bark != null and st_bark.get_length() > 0.5, "bark_jiang_sig.ogg decodes via AudioStreamOggVorbis (>0.5s)")
+	var PosterCls := preload("res://scripts/chapter1/wuxia_jianxin_poster_overlay.gd")
+	var pov := PosterCls.new()
+	var ps_test := PersonaCls.new()
+	ps_test.observe("p1", {"EI": -1, "SN": -1, "TF": -1, "JP": -1}, "p1")
+	ps_test.observe("p2", {"EI": -1, "SN": -1, "TF": -1, "JP": -1}, "p2")
+	pov.open_poster({"flags": {"journey_initiated": true, "rm_origin_escort": true}, "stats": {"affinity_chuxi": 60}}, ps_test, null, null)
+	var cap_txt := str(pov.call("build_xiaohongshu_caption"))
+	var exp_res: Dictionary = await pov.call("export_poster_png")
+	_check(cap_txt.contains("#蜀道侠客行") and bool(exp_res.get("ok", false)) and int(exp_res.get("bytes", 0)) > 1000,
+		"WuxiaJianxinPosterOverlay renders caption and headless 1080x1440 PNG cleanly")
+	pov.free()
 	print("  [MOD 2b gfx/FPS Web font glyphs] %d ms" % (Time.get_ticks_msec() - t0))

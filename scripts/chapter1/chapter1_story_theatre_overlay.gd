@@ -917,6 +917,9 @@ func _show_early_ending_card(early_def: Dictionary) -> void:
 	var flag_name := str(early_def.get("flag", ""))
 	var title_txt := str(early_def.get("title", "早期结局"))
 	early_ending_reached.emit(eid, flag_name, title_txt)
+	var ep_txt := str(early_def.get("epilogue_text", ""))
+	if not ep_txt.is_empty():
+		WuxiaVoiceStreamer.play_for_text(self, ep_txt)
 
 	var ov := PanelContainer.new()
 	ov.name = "EarlyEndingCardPanel"
@@ -1144,7 +1147,8 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		_dlg_scroll.tail_side = "none" if (kind == "narration" or kind == "monologue") else ("left" if spk == "江砚秋" else "right")
 		_dlg_scroll.queue_redraw()
 
-	var has_voice := WuxiaVoiceStreamer.has_voice_for_text(body_txt)
+	var voice_fb := str(b.get("voice_clip_id", ""))
+	var has_voice := WuxiaVoiceStreamer.has_voice_for_text(body_txt, voice_fb)
 	if showing_choices:
 		_choices_scroll.visible = true
 		_choices_box.visible = true
@@ -1179,7 +1183,8 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 			rv_last.add_theme_stylebox_override("hover", _pill_style(JADE, GOLD_BRIGHT))
 			rv_last.add_theme_color_override("font_color", Color("#fff9ea"))
 			var cap_txt_l := body_txt
-			rv_last.pressed.connect(func() -> void: WuxiaVoiceStreamer.play_for_text(self, cap_txt_l))
+			var cap_fb_l := voice_fb
+			rv_last.pressed.connect(func() -> void: WuxiaVoiceStreamer.play_for_text(self, cap_txt_l, cap_fb_l))
 			_action_row.add_child(rv_last)
 		var fb := Button.new()
 		fb.name = "StoryFinishButton"
@@ -1205,7 +1210,8 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 			rv.add_theme_stylebox_override("hover", _pill_style(JADE, GOLD_BRIGHT))
 			rv.add_theme_color_override("font_color", Color("#fff9ea"))
 			var cap_txt := body_txt
-			rv.pressed.connect(func() -> void: WuxiaVoiceStreamer.play_for_text(self, cap_txt))
+			var cap_fb := voice_fb
+			rv.pressed.connect(func() -> void: WuxiaVoiceStreamer.play_for_text(self, cap_txt, cap_fb))
 			_action_row.add_child(rv)
 		var nb := Button.new()
 		nb.name = "StoryNextBeatButton"
@@ -1218,9 +1224,37 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		nb.pressed.connect(func() -> void: _apply_beat(_beat_idx + 1, true))
 		_action_row.add_child(nb)
 
+	if not has_voice and not showing_choices and OS.has_feature("web") and not WuxiaVoiceStreamer.is_manifest_loaded():
+		var self_ref: WeakRef = weakref(self)
+		var cap_bidx := _beat_idx
+		var cap_async_txt := body_txt
+		var cap_async_fb := voice_fb
+		WuxiaVoiceStreamer.notify_when_manifest_ready(func() -> void:
+			var inst := self_ref.get_ref() as Chapter1StoryTheatreOverlay
+			if inst == null or not is_instance_valid(inst) or not inst.is_inside_tree() or not inst.visible:
+				return
+			if inst._beat_idx != cap_bidx or inst._showing_choices or not is_instance_valid(inst._action_row):
+				return
+			if inst._action_row.get_node_or_null("StoryReplayVoiceBtn") != null:
+				return
+			if not WuxiaVoiceStreamer.has_voice_for_text(cap_async_txt, cap_async_fb):
+				return
+			var rv_async := Button.new()
+			rv_async.name = "StoryReplayVoiceBtn"
+			rv_async.text = "重听对白"
+			rv_async.custom_minimum_size = Vector2(96, 34)
+			rv_async.add_theme_font_size_override("font_size", 15)
+			rv_async.add_theme_stylebox_override("normal", inst._pill_style(Color("#25372f"), GOLD))
+			rv_async.add_theme_stylebox_override("hover", inst._pill_style(JADE, GOLD_BRIGHT))
+			rv_async.add_theme_color_override("font_color", Color("#fff9ea"))
+			rv_async.pressed.connect(func() -> void: WuxiaVoiceStreamer.play_for_text(inst, cap_async_txt, cap_async_fb))
+			inst._action_row.add_child(rv_async)
+			inst._action_row.move_child(rv_async, 0)
+		)
+
 	_apply_responsive_layout()
 
-	var voiced_now := WuxiaVoiceStreamer.play_for_text(self, body_txt)
+	var voiced_now := WuxiaVoiceStreamer.play_for_text(self, body_txt, voice_fb)
 	if play_sfx and not voiced_now:
 		_play_speaker_cue(spk, npc_id, str(b.get("npc_emote", "sparkle")))
 

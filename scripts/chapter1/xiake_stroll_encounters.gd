@@ -20,6 +20,7 @@ const SeasonalWeather := preload("res://scripts/chapter1/xiake_seasonal_weather.
 const ScenicLivingLayer := preload("res://scripts/chapter1/xiake_scenic_living_layer.gd")
 const SettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
+const WuxiaVoiceStreamer := preload("res://scripts/chapter1/wuxia_voice_streamer.gd")
 
 const TEX_JIANG := preload("res://assets/art/chapter1_cast/jiang_standing.webp")
 const TEX_XIAOTANG := preload("res://assets/art/chapter1_cast/disciple_xiaotang.webp")
@@ -3209,6 +3210,7 @@ var _bubble_box: _StrollComicBubble
 var _scroll_vbox: VBoxContainer
 var _foot_row: HBoxContainer
 var _next_beat_btn: Button
+var _replay_voice_btn: Button
 var _choices_row: HBoxContainer
 var _close_btn: Button
 var _stage_node: Control
@@ -3906,12 +3908,17 @@ func open(session_ref: RefCounted, free_practice: bool, theme_res: Theme = null,
 func _switch_scene(new_sid: String, force_enc_id: String = "") -> void:
 	if new_sid.is_empty():
 		return
+	WuxiaVoiceStreamer.stop_on(self)
 	_preferred = ""
 	_active_scene_id = new_sid
 	var st := _current_state()
 	_enc = pick_next_encounter(st, _free, "", new_sid, force_enc_id)
 	_build_ui(st)
 	WuxiaUiSfx.play(self, "page_turn", -6.0)
+
+
+func _exit_tree() -> void:
+	WuxiaVoiceStreamer.stop_on(self)
 
 
 func _refresh_current_ui() -> void:
@@ -4641,6 +4648,21 @@ func _build_ui(state: Dictionary) -> void:
 	b_foot.alignment = BoxContainer.ALIGNMENT_END
 	b_foot.add_theme_constant_override("separation", 10)
 	bv.add_child(b_foot)
+	_replay_voice_btn = Button.new()
+	_replay_voice_btn.name = "StrollReplayVoiceBtn"
+	_replay_voice_btn.text = "重听对白"
+	_replay_voice_btn.custom_minimum_size = Vector2(96, 30)
+	_replay_voice_btn.add_theme_font_size_override("font_size", 14)
+	_replay_voice_btn.add_theme_stylebox_override("normal", _pill_style(Color("#25372f"), GOLD))
+	_replay_voice_btn.add_theme_stylebox_override("hover", _pill_style(JADE, Color("#ffe29a")))
+	_replay_voice_btn.add_theme_color_override("font_color", Color("#fff8e4"))
+	_replay_voice_btn.visible = false
+	_replay_voice_btn.pressed.connect(func() -> void:
+		if is_instance_valid(_bubble_lbl):
+			WuxiaVoiceStreamer.play_for_text(self, _bubble_lbl.text)
+	)
+	b_foot.add_child(_replay_voice_btn)
+
 	_next_beat_btn = Button.new()
 	_next_beat_btn.name = "StrollNextBeatButton"
 	_next_beat_btn.custom_minimum_size = Vector2(146, 30)
@@ -4659,7 +4681,10 @@ func _build_ui(state: Dictionary) -> void:
 	_close_btn.add_theme_stylebox_override("normal", _pill_style(Color("#ebe0c8"), Color("#8e754f")))
 	_close_btn.add_theme_stylebox_override("hover", _pill_style(Color("#f7eed8"), GOLD))
 	_close_btn.add_theme_color_override("font_color", INK)
-	_close_btn.pressed.connect(func() -> void: closed.emit())
+	_close_btn.pressed.connect(func() -> void:
+		WuxiaVoiceStreamer.stop_on(self)
+		closed.emit()
+	)
 	b_foot.add_child(_close_btn)
 
 	_bubble_box.bubble_clicked.connect(func() -> void:
@@ -4730,6 +4755,7 @@ func _build_ui(state: Dictionary) -> void:
 
 
 func _on_choice_pressed(choice_idx: int) -> void:
+	WuxiaVoiceStreamer.stop_on(self)
 	WuxiaUiSfx.play(self, "seal_stamp", -6.0)
 	_choice_resolved = true
 	var st := _current_state()
@@ -4753,6 +4779,8 @@ func _on_choice_pressed(choice_idx: int) -> void:
 		_choices_row.visible = false
 	if is_instance_valid(_next_beat_btn):
 		_next_beat_btn.visible = false
+	if is_instance_valid(_replay_voice_btn):
+		_replay_voice_btn.visible = false
 	if is_instance_valid(_bubble_box):
 		_bubble_box.set_tail_side("right")
 	if is_instance_valid(_bubble_lbl):
@@ -4898,6 +4926,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _stroll_scenic_mode:
 			_toggle_stroll_scenic_mode(false)
 		else:
+			WuxiaVoiceStreamer.stop_on(self)
 			closed.emit()
 
 
@@ -5021,7 +5050,24 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 				_next_beat_btn.text = "下句对白 (%d/%d) ▶" % [_beat_idx + 1, _beats.size()]
 			else:
 				_next_beat_btn.text = "重看首句 (%d/%d)" % [_beat_idx + 1, _beats.size()]
-	if play_sfx:
+	var voice_txt := _bubble_lbl.text if is_instance_valid(_bubble_lbl) else str(b.get("text", str(_enc.get("line", ""))))
+	var has_voice := WuxiaVoiceStreamer.has_voice_for_text(voice_txt)
+	if is_instance_valid(_replay_voice_btn):
+		_replay_voice_btn.visible = has_voice
+		if not has_voice and OS.has_feature("web") and not WuxiaVoiceStreamer.is_manifest_loaded():
+			var self_ref: WeakRef = weakref(self)
+			var cap_bidx := _beat_idx
+			var cap_vtxt := voice_txt
+			WuxiaVoiceStreamer.notify_when_manifest_ready(func() -> void:
+				var inst := self_ref.get_ref() as XiakeStrollEncounters
+				if inst == null or not is_instance_valid(inst) or not inst.is_inside_tree() or not inst.visible:
+					return
+				if inst._choice_resolved or inst._beat_idx != cap_bidx or not is_instance_valid(inst._replay_voice_btn):
+					return
+				inst._replay_voice_btn.visible = WuxiaVoiceStreamer.has_voice_for_text(cap_vtxt)
+			)
+	var voiced_now := WuxiaVoiceStreamer.play_for_text(self, voice_txt)
+	if play_sfx and not voiced_now:
 		var sfx_em := h_em if _active_beat_side == "left" else n_em
 		if sfx_em.is_empty() or sfx_em == "none":
 			sfx_em = n_em if not n_em.is_empty() and n_em != "none" else h_em

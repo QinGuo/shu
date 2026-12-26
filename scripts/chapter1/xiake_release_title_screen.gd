@@ -659,7 +659,7 @@ func _build_onboarding_modal() -> void:
 			"OnboardModeJourneyBtn",
 			"完整江湖 · 十章主线",
 			"首推",
-			"从第零章溪畔夜雨起程 → 蜀山拜师 → 成都/杭州双城 → 苍玄古坛 → 天衡绝顶 → 雁门北关 → 江湖判词",
+			"【十章全程配音】从第零章溪畔夜雨起程 → 蜀山拜师 → 成都/杭州双城 → 苍玄古坛 → 天衡绝顶 → 雁门北关 → 江湖判词",
 		],
 		[
 			"year",
@@ -779,8 +779,8 @@ func _build_onboarding_modal() -> void:
 
 	var pro_cb := func() -> void:
 		_close_onboarding_modal()
-		_invoke("on_start_prologue")
-	var pro_btn := _btn("★ 序章纵切（Ch0夜雨→Ch1拜师）", "OnboardStartPrologueBtn", pro_cb, Color("#255849"), Color("#2f6e5b"), GOLD, 1, CREAM_INK, 13, 44)
+		_invoke("on_start_journey")
+	var pro_btn := _btn("七章速通（跳序章直入山门）", "OnboardStartPrologueBtn", pro_cb, Color("#255849"), Color("#2f6e5b"), GOLD, 1, CREAM_INK, 13, 44)
 	foot.add_child(pro_btn)
 
 	var f_sp := Control.new()

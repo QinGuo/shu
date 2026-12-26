@@ -15,6 +15,7 @@ const Ch2Dir := preload("res://scripts/chapter1/chapter2_director.gd")
 const Ch3Dir := preload("res://scripts/chapter1/chapter3_assembly_director.gd")
 const RomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
 const VerdictGenCls := preload("res://scripts/chapter1/shu_verdict_generator.gd")
+const PosterOverlayCls := preload("res://scripts/chapter1/wuxia_jianxin_poster_overlay.gd")
 
 const ENSEMBLE_SEALS: Array[Dictionary] = [
 	{"id": "three_blades", "seal": "松崖释剑", "scene_id": "story_ensemble_three_blades_night"},
@@ -683,6 +684,24 @@ func _current_state() -> Dictionary:
 		if sv is Dictionary:
 			return sv as Dictionary
 	return {}
+
+
+func _open_jianxin_poster() -> void:
+	var old_ov := get_node_or_null("WuxiaJianxinPosterOverlay")
+	if is_instance_valid(old_ov):
+		old_ov.queue_free()
+	var persona_ref: RefCounted = null
+	var chronicle_ref: RefCounted = null
+	if _session != null:
+		var pv: Variant = _session.get("persona_state")
+		if pv is RefCounted:
+			persona_ref = pv as RefCounted
+		var cv: Variant = _session.get("chronicle_ledger")
+		if cv is RefCounted:
+			chronicle_ref = cv as RefCounted
+	var pov := PosterOverlayCls.new()
+	add_child(pov)
+	pov.open_poster(_current_state(), persona_ref, chronicle_ref, theme)
 
 
 func _build_banter_beats(ev: Dictionary) -> Array[Dictionary]:
@@ -1489,6 +1508,22 @@ func _build_verdict_tab(stage: Control) -> void:
 	poem_lbl.add_theme_font_size_override("font_size", 17)
 	poem_lbl.add_theme_color_override("font_color", body_col)
 	vb.add_child(poem_lbl)
+
+	var poster_row := HBoxContainer.new()
+	poster_row.add_theme_constant_override("separation", 10)
+	vb.add_child(poster_row)
+	var poster_btn := Button.new()
+	poster_btn.name = "OpenJianxinPosterBtn"
+	poster_btn.text = "★ 生成 3:4 剑心判词签（小红书晒图 PNG）"
+	poster_btn.custom_minimum_size = Vector2(300, 40)
+	poster_btn.focus_mode = Control.FOCUS_ALL
+	poster_btn.add_theme_font_size_override("font_size", 15)
+	poster_btn.add_theme_stylebox_override("normal", _pill_style(CRIMSON, GOLD_BRIGHT))
+	poster_btn.add_theme_stylebox_override("hover", _pill_style(CRIMSON.lightened(0.08), GOLD_BRIGHT))
+	for pck: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		poster_btn.add_theme_color_override(pck, Color("#fff8e4"))
+	poster_btn.pressed.connect(_open_jianxin_poster)
+	poster_row.add_child(poster_btn)
 
 	var saved_txt := "、".join(saved_arr) if not saved_arr.is_empty() else "本局行迹尚短，尚未载入具名所救百姓。"
 	var rows := [

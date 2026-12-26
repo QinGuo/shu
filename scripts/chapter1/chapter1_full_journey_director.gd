@@ -2981,7 +2981,7 @@ static func _append_l5_confession_beat(d: Dictionary, flags: Dictionary) -> void
 
 
 static func _mapped_ch0_campaign_scene_id(scene_id: String, flags: Dictionary) -> String:
-	if not bool(flags.get("ch0_completed", false)):
+	if not (bool(flags.get("ch0_completed", false)) or bool(flags.get("campaign_ten_chapter", false))):
 		return ""
 	var is_iron := bool(flags.get("rm_dark_iron", false))
 	var is_opera := bool(flags.get("rm_dark_opera", false))
@@ -2992,10 +2992,14 @@ static func _mapped_ch0_campaign_scene_id(scene_id: String, flags: Dictionary) -
 			return "story_ch2_m2_iron_wedge"
 		"story_depart_shushan":
 			return "story_ch3_m3_flashback"
+		"story_arrive_chengdu":
+			return "story_ch4_arrive_chengdu"
 		"story_ch2_chengdu_pre":
 			return "story_ch4_m4_bridge"
 		"story_ch2_chengdu_post":
 			return "story_ch4_m4_post_trial"
+		"story_arrive_hangzhou":
+			return "story_ch5_arrive_hangzhou"
 		"story_ch2_hangzhou_pre":
 			return "story_ch5_m5_gushan"
 		"story_ch2_hangzhou_post":
@@ -3108,12 +3112,14 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 			summary_txt += " 尚有前过裂痕可于此刻公开补救。"
 		elif c_cause == "both":
 			summary_txt += " 林楚汐贴址与饮煞双错并生，已成不可挽回之伤。"
+		var res_voice_id := "ch7_post_res_dark" if sh >= 60 else ("ch7_post_res_harm" if (has_fixable_harm or c_cause == "both") else "ch7_post_res_clean")
 		beats_r[0] = {
 			"speaker": "江砚秋（天衡绝顶）",
 			"npc_id": "tinglan",
 			"hero_expr": "thoughtful",
 			"npc_expr": "serious",
 			"npc_emote": "none",
+			"voice_clip_id": res_voice_id,
 			"text": summary_txt,
 		}
 		d["beats"] = beats_r

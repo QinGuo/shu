@@ -17,7 +17,7 @@
           "hero_expr": "happy",
           "npc_expr": "happy",
           "npc_emote": "sparkle",
-          "text": "夏末苍玄山道口，祝红缨自成都发出的急脚马队冒尘赶至——随车送来写满「别光顾着查案忘了喝热姜汤」与一包磕碎角的川西麦芽糖（【H5】），还有十年前赤卫押运路线全图与周师傅捎来的一枚巴掌大老榆木水闸模型。"
+          "text": "夏末苍玄山道口，祝红缨自成都发出的急脚马队冒尘赶至——随车送来写满「别光顾着查案忘了喝热姜汤」与一包磕碎角的川西麦芽糖，还有十年前赤卫押运路线全图与周师傅捎来的一枚巴掌大老榆木水闸模型。"
         },
         {
           "speaker": "江砚秋",
@@ -148,7 +148,7 @@
     },
     "story_ch6_c5_l5_confession": {
       "chapter": "第六章 · 双门影与自陈书",
-      "title": "【C5】剑煞叩心与叶知闲二十年亲笔自陈",
+      "title": "剑煞叩心与叶知闲二十年亲笔自陈",
       "backdrop": "res://assets/art/battle_plates/plate_cangxuan_ruins.webp",
       "cg_path": "res://assets/art/ending_cgs/cg_story_qingcheng_fire.webp",
       "allow_skip": false,
@@ -170,7 +170,7 @@
           "hero_expr": "fierce",
           "npc_expr": "fierce",
           "npc_emote": "drop",
-          "text": "阵眼崩碎，黑气剧毒般四散反扑！霸道剑煞近在咫尺——一口吞下就能获绝强破防内劲震慑全场，可清澜剑光瞬间在阵前剧颤：「【C5】江砚秋，你想一个人扛尽所有剑煞、让身边人都闭嘴站到你身后吗？」"
+          "text": "阵眼崩碎，黑气剧毒般四散反扑！霸道剑煞近在咫尺——一口吞下就能获绝强破防内劲震慑全场，可清澜剑光瞬间在阵前剧颤：「江砚秋，你想一个人扛尽所有剑煞、让身边人都闭嘴站到你身后吗？」"
         },
         {
           "speaker": "沈听岚",
@@ -217,7 +217,7 @@
     },
     "story_ch6_l5_rain_firepit": {
       "chapter": "第六章 · 读自陈前那一夜",
-      "title": "【L5】古坛雨夜火塘 · 不抢你的事",
+      "title": "古坛雨夜火塘 · 不抢你的事",
       "backdrop": "res://assets/art/battle_plates/plate_cangxuan_ruins.webp",
       "allow_skip": false,
       "beats": [

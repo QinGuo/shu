@@ -984,7 +984,16 @@ func _audit_live_ui_surfaces(pack: Dictionary) -> void:
 
 		lib.call("_open_ending_gallery", true, "verdict")
 		await _settle(2)
-		await _audit_surface(res_tag, "ending_verdict", lib.get("_ending_gallery_overlay") as Control, fps_badge)
+		var eg_v := lib.get("_ending_gallery_overlay") as Control
+		await _audit_surface(res_tag, "ending_verdict", eg_v, fps_badge)
+		if eg_v != null:
+			eg_v.call("_open_jianxin_poster")
+			await _settle(2)
+			var p_ov := eg_v.get_node_or_null("WuxiaJianxinPosterOverlay") as Control
+			if p_ov != null:
+				await _audit_surface(res_tag, "jianxin_poster", p_ov, fps_badge)
+				p_ov.queue_free()
+				await _settle(1)
 		lib.call("_close_ending_gallery")
 		await _settle(1)
 

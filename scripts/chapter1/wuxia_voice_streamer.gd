@@ -22,6 +22,22 @@ static var _cache_order: Array[String] = []
 static var _play_seq: int = 0
 static var _pending_play: Dictionary = {}
 static var _busy_until_msec: int = 0
+static var _manifest_waiters: Array[Callable] = []
+
+
+static func is_manifest_loaded() -> bool:
+	return _manifest_loaded
+
+
+static func notify_when_manifest_ready(cb: Callable) -> void:
+	if not cb.is_valid():
+		return
+	if _manifest_loaded:
+		cb.call()
+		return
+	if _is_headless():
+		return
+	_manifest_waiters.append(cb)
 
 
 static func _is_headless() -> bool:
@@ -94,8 +110,14 @@ static func prefetch_manifest(host: Node) -> void:
 		if result == HTTPRequest.RESULT_SUCCESS and code >= 200 and code < 300 and body.size() > 0:
 			_parse_manifest_text(body.get_string_from_utf8())
 			_flush_pending_play()
+			var waiters := _manifest_waiters.duplicate()
+			_manifest_waiters.clear()
+			for cb: Callable in waiters:
+				if cb.is_valid():
+					cb.call()
 		else:
 			_pending_play.clear()
+			_manifest_waiters.clear()
 		if is_instance_valid(http):
 			http.queue_free()
 	)

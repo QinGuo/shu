@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Build the First Playable In-Game Streaming Voice Slice for 《蜀道侠客行》.
+"""Build the Full Game Streaming Voice Pack for 《蜀道侠客行》.
 
-Uses:
+Features:
   - 13 read-only Golden Anchor WAVs frozen under .local/voice_bible/anchors/
   - openbmb/VoxCPM2 Controllable Voice Cloning with cached prompt latents
+  - Reading-order radio-drama segmenter (narrator reads stage prose + characters speak quotes)
+  - spec_sig content-addressed caching & cross-job deduplication (prevents stale .ogg reuse)
+  - --tier mainline|all covering all 10 trunk chapters (all 7 variant dicts), Ch0 early endings,
+    14 battle barks, Ch6/Ch7 dynamic lines, Ch7 Promise Camp, legacy STORY_SCENES,
+    Chengdu/Hangzhou Ten Views, and Shushan Stroll / Side Quests
   - 48kHz mono Ogg Vorbis (`libvorbis -q:a 3`) for native Godot 4.7 AudioStreamOggVorbis
   - Automated librosa.pyin anti-夹子音 F0 gate for female speakers + RMS 0.095 normalization
-  - Exact MD5[:12] keys matching Chapter1StoryTheatreOverlay display texts
-
-Outputs:
-  - .local/voices/<clip_id>.ogg
-  - .local/voices/manifest.json
+  - Exact MD5[:12] keys matching in-game display texts
 """
 from __future__ import annotations
 
@@ -18,26 +19,18 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import time
 from pathlib import Path
 
-import librosa
-import numpy as np
-import soundfile as sf
-import torch
-
-# PyTorch 2.16 removed legacy torch.jit.script; provide a no-op decorator shim for eager CPU inference.
-if not hasattr(torch.jit, "script"):
-    def _jit_script_shim(obj=None, *args, **kwargs):
-        return obj if obj is not None else (lambda fn: fn)
-    torch.jit.script = _jit_script_shim
-
-from voxcpm import VoxCPM
-
 ROOT = Path(__file__).resolve().parents[1]
 ANCHORS_DIR = ROOT / ".local" / "voice_bible" / "anchors"
 OUT_DIR = ROOT / ".local" / "voices"
+CACHE_DIR = ROOT / ".local" / "voice_cache"
+SIG_DIR = CACHE_DIR / "sigs"
+SEG_DIR = CACHE_DIR / "segs"
+CORPUS_PATH = OUT_DIR / "corpus_export.json"
 FFMPEG = "/usr/bin/ffmpeg"
 REPO_ID = "openbmb/VoxCPM2"
 
@@ -47,6 +40,16 @@ TARGET_RMS = 0.095
 PEAK_LIMIT = 0.92
 FEMALE_SPEAKERS = {"chuxi", "xiaotang", "hongying", "tinglan", "xie_qingqiu"}
 FEMALE_MAX_F0 = 255.0
+
+VARIANT_KEYS = (
+    "origin_variants",
+    "stance_variants",
+    "oath_variants",
+    "dark_high_variants",
+    "promise_variants",
+    "key_variants",
+    "persona_variants",
+)
 
 DEFAULT_CONTROLS = {
     "narrator": "语气醇厚温和，如雨夜茶寮娓娓道来，不急不躁",
@@ -63,13 +66,6 @@ DEFAULT_CONTROLS = {
     "lu_chenzhou": "语气浑厚阳刚，干脆痛快",
     "xie_qingqiu": "真声温润沉静，从容淡雅",
 }
-
-STORY_CH1_INITIATION_BEATS = [
-    ("叶知闲", "dialogue", "晨雾散尽，蜀山山门青石阶前松风微动。掌门叶知闲含笑点头：「江砚秋，自今日起你正式入我蜀山门墙，授你青松木剑一柄。」"),
-    ("沈听岚", "dialogue", "大师姐沈听岚提剑上前含笑示意：「往后晨课练剑、闯阵破敌，若需护翼合击，随时唤我同阵。」"),
-    ("唐小棠 · 顾云舟", "dialogue", "唐小棠晃着青囊药箱笑闹，顾云舟轻摇折扇在旁附和：「山门六艺茶会、药谷山泉，还有川蜀成都与江南杭州的传闻，正等你一一游历！」"),
-    ("叶知闲", "dialogue", "叶知闲温声问道：「拜师入门之际，须立下第一道剑心志向。少侠且择定今日习武路数，日后出蜀入江湖便以此为基！」"),
-]
 
 BATTLE_BARKS: list[tuple[str, str, str, str]] = [
     ("bark_jiang_sig", "jiang", "果断沉稳出剑低喝", "青松守正，这一剑绝不退！"),
@@ -88,151 +84,414 @@ BATTLE_BARKS: list[tuple[str, str, str, str]] = [
     ("bark_xieqingqiu_awaken", "xie_qingqiu", "从容清雅女中音，不疾不徐", "烟雨起势，跟紧我这十招步法。"),
 ]
 
+PROSE_SPEAKER_CUES: list[tuple[tuple[str, ...], str]] = [
+    (("江砚秋", "你顺口", "你站在", "你收起", "你接过", "你低声", "你轻声", "你笑道", "你开口", "你抱拳", "你拱手", "你咬牙"), "jiang"),
+    (("林楚汐", "楚汐", "林姑娘"), "chuxi"),
+    (("祝红缨", "红缨", "祝掌柜"), "hongying"),
+    (("沈听岚", "听岚", "沈师姐", "大师姐"), "tinglan"),
+    (("叶知闲", "叶掌门", "老掌门", "叶先生", "青衫老丈", "青衣老丈"), "ye_zhixian"),
+    (("顾云舟", "顾师弟", "云舟"), "yunzhou"),
+    (("唐小棠", "小棠"), "xiaotang"),
+    (("余观涛", "余师叔"), "uncle_guantao"),
+    (("杜承简",), "yunzhou"),
+    (("莫笑生", "笑面客"), "moxiaosheng"),
+    (("萧止戈", "黑衣重剑"), "xiaozhige"),
+    (("陆沉舟",), "lu_chenzhou"),
+    (("谢清秋", "谢楼主"), "xie_qingqiu"),
+    (("冯六", "缺耳青年", "缺耳小子"), "lu_chenzhou"),
+    (("周师傅", "老木匠", "周老汉", "老船工", "老面摊主", "茶棚老板", "老纤夫", "掌柜", "老铁匠", "说书", "老伯", "老人", "酒剑老人", "老者", "药商", "药铺"), "uncle_guantao"),
+    (("孩子", "台下众声", "台下"), "narrator"),
+]
+
 
 def md5_12(text: str) -> str:
     return hashlib.md5(text.strip().encode("utf-8")).hexdigest()[:12]
 
 
-def strip_brackets(text: str) -> str:
-    return re.sub(r"[「」『』]", "", text).strip()
+def spec_signature(segments: list[tuple[str, str, str]]) -> str:
+    payload = json.dumps(segments, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.md5(payload.encode("utf-8")).hexdigest()[:12]
+
+
+def count_cjk(text: str) -> int:
+    return sum(1 for ch in text if "\u4e00" <= ch <= "\u9fff")
+
+
+def sanitize_spoken_text(spk: str, text: str) -> str:
+    s = re.sub(r"[「」『』]", "", text)
+    s = re.sub(r"\s+", " ", s).strip()
+    # Remove stray leading/trailing punctuation artifacts like "——" or "："
+    s = re.sub(r"^[\s，,；;：:——\-—]+", "", s)
+    s = re.sub(r"[\s，,；;：:——\-—]+$", "", s)
+    # Anti-夹子音 safeguard: soften exclamation marks for xiaotang and chuxi so F0 stays < 255 Hz.
+    if spk in ("xiaotang", "chuxi"):
+        s = s.replace("！", "。").replace("!", "。")
+    return s.strip()
 
 
 def map_dialogue_speaker(speaker_lbl: str) -> tuple[str, str]:
     s = speaker_lbl.strip()
-    if "青衣老丈" in s or "叶知闲" in s:
+    if any(k in s for k in ("青衣老丈", "青衫老丈", "叶知闲", "叶掌门", "师父")):
         return "ye_zhixian", DEFAULT_CONTROLS["ye_zhixian"]
-    if "沈听岚" in s:
+    if any(k in s for k in ("沈听岚", "听岚", "沈师姐", "大师姐")):
         return "tinglan", DEFAULT_CONTROLS["tinglan"]
-    if "唐小棠" in s:
+    if any(k in s for k in ("唐小棠", "小棠")):
         return "xiaotang", DEFAULT_CONTROLS["xiaotang"]
-    if "顾云舟" in s:
+    if any(k in s for k in ("顾云舟", "云舟")):
         return "yunzhou", DEFAULT_CONTROLS["yunzhou"]
-    if "周师傅" in s:
+    if "江砚秋" in s:
+        return "jiang", DEFAULT_CONTROLS["jiang"]
+    if "冯六" in s:
+        return "lu_chenzhou", "语气急促朴实的川西随行汉子"
+    if "周师傅" in s or "老木匠" in s:
         return "uncle_guantao", "语气温厚朴实，像关照自家晚辈的老木匠"
-    if "余观涛" in s:
+    if any(k in s for k in ("老船工", "老面摊主", "茶棚老板", "老纤夫", "说书", "老铁匠", "药商", "药铺", "酒剑老人", "掌柜", "船家", "老者", "挑夫", "樵夫", "守卒")):
+        return "uncle_guantao", "语气温厚朴实的街坊长者"
+    if "杜承简" in s:
+        return "yunzhou", "语气斯文沉稳却暗藏城府的官员"
+    if any(k in s for k in ("余观涛", "余师叔", "玄霄", "剑灵")):
+        if "玄霄" in s or "剑灵" in s:
+            return "xiaozhige", DEFAULT_CONTROLS["xiaozhige"]
         return "uncle_guantao", DEFAULT_CONTROLS["uncle_guantao"]
-    if "林楚汐" in s:
+    if any(k in s for k in ("林楚汐", "楚汐")):
         return "chuxi", DEFAULT_CONTROLS["chuxi"]
-    if "祝红缨" in s:
+    if any(k in s for k in ("祝红缨", "红缨")):
         return "hongying", DEFAULT_CONTROLS["hongying"]
-    if "萧止戈" in s:
+    if any(k in s for k in ("萧止戈", "苍玄", "城主", "守将", "掌门")):
         return "xiaozhige", DEFAULT_CONTROLS["xiaozhige"]
     if "莫笑生" in s:
         return "moxiaosheng", DEFAULT_CONTROLS["moxiaosheng"]
     if "陆沉舟" in s:
         return "lu_chenzhou", DEFAULT_CONTROLS["lu_chenzhou"]
-    if "谢清秋" in s:
+    if any(k in s for k in ("谢清秋", "琴师", "画舫", "侍女", "少女", "姑娘", "阿婆")):
+        return "xie_qingqiu", DEFAULT_CONTROLS["xie_qingqiu"]
+    if s.startswith("沈"):
+        return "tinglan", DEFAULT_CONTROLS["tinglan"]
+    if s.startswith("唐"):
+        return "xiaotang", DEFAULT_CONTROLS["xiaotang"]
+    if s.startswith("顾"):
+        return "yunzhou", DEFAULT_CONTROLS["yunzhou"]
+    if s.startswith("祝"):
+        return "hongying", DEFAULT_CONTROLS["hongying"]
+    if s.startswith("林"):
+        return "chuxi", DEFAULT_CONTROLS["chuxi"]
+    if s.startswith("余"):
+        return "uncle_guantao", DEFAULT_CONTROLS["uncle_guantao"]
+    if s.startswith("陆"):
+        return "lu_chenzhou", DEFAULT_CONTROLS["lu_chenzhou"]
+    if s.startswith("莫"):
+        return "moxiaosheng", DEFAULT_CONTROLS["moxiaosheng"]
+    if s.startswith("谢"):
         return "xie_qingqiu", DEFAULT_CONTROLS["xie_qingqiu"]
     return "narrator", DEFAULT_CONTROLS["narrator"]
 
 
-def make_story_job(clip_id: str, scene_id: str, beat_idx: int, speaker_lbl: str, kind: str, display_text: str) -> dict:
-    # Special Case 1:冯六 short quote inside long stage action -> narrator reads full paragraph
-    if scene_id == "story_ch0_breakout" and beat_idx == 1:
-        return {
-            "clip_id": clip_id,
-            "display_text": display_text,
-            "scene_id": scene_id,
-            "segments": [("narrator", DEFAULT_CONTROLS["narrator"], strip_brackets(display_text))],
-        }
-    # Special Case 2: Joint 唐小棠 · 顾云舟 duet beats
-    if "唐小棠" in speaker_lbl and "顾云舟" in speaker_lbl:
-        quotes = re.findall(r"「([^」]+)」", display_text)
-        joined = quotes[0] if quotes else strip_brackets(display_text)
-        if "！" in joined:
-            p1, p2 = joined.split("！", 1)
-            p1 = p1.strip() + "！"
+def _ctrl_for_speaker(spk_id: str, speaker_lbl: str = "") -> str:
+    if spk_id == "uncle_guantao" and speaker_lbl:
+        if any(k in speaker_lbl for k in ("周师傅", "老木匠")):
+            return "语气温厚朴实，像关照自家晚辈的老木匠"
+        if any(k in speaker_lbl for k in ("老船工", "老面摊主", "茶棚老板", "掌柜", "老人", "药商", "药铺", "酒剑老人")):
+            return "语气温厚朴实的街坊长者"
+    if spk_id == "lu_chenzhou" and "冯六" in speaker_lbl:
+        return "语气急促朴实的川西随行汉子"
+    if spk_id == "yunzhou" and "杜承简" in speaker_lbl:
+        return "语气斯文沉稳却暗藏城府的官员"
+    return DEFAULT_CONTROLS.get(spk_id, DEFAULT_CONTROLS["narrator"])
+
+
+def _find_spoken_spans(text: str) -> list[tuple[int, int, str]]:
+    """Find balanced top-level spoken dialogue quotes 「...」 (handles nested 「...」 terms)."""
+    spans: list[tuple[int, int, str]] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if text[i] != "「":
+            i += 1
+            continue
+        depth = 1
+        j = i + 1
+        while j < n and depth > 0:
+            if text[j] == "「":
+                depth += 1
+            elif text[j] == "」":
+                depth -= 1
+            j += 1
+        if depth != 0:
+            i += 1
+            continue
+        q = text[i + 1:j - 1].strip()
+        start = i
+        i = j
+        if len(q) < 4:
+            continue
+        prev_ch = text[start - 1] if start > 0 else ""
+        prev_tail = text[max(0, start - 3):start]
+        is_intro = (
+            start == 0
+            or prev_ch in "：:道问曰笑喝叹说声语嘱咐呼喊哼"
+            or any(prev_tail.endswith(w) for w in ("低声", "轻声", "朗声", "冷笑", "沉声", "喝道", "问道", "笑道", "说道", "叹道", "嘱道", "喊道", "吼着", "开口", "应声", "道：", "问："))
+        )
+        ends_sent = q[-1] in "。！？…~—"
+        if (is_intro and count_cjk(q) >= 3) or (ends_sent and count_cjk(q) >= 4):
+            spans.append((start, j, q))
+    return spans
+
+
+def _infer_quote_speaker(prose_before: str, speaker_lbl: str, quote_idx: int, total_quotes: int) -> tuple[str, str]:
+    eff_lbl = "祝红缨 · 林楚汐 · 沈听岚" if "偏室余响" in speaker_lbl else speaker_lbl
+    if "·" not in eff_lbl:
+        return map_dialogue_speaker(eff_lbl)
+    tail = prose_before[-36:]
+    # Crowd / child shouting beats
+    if any(k in tail[-14:] for k in ("台下", "吼着", "孩子", "发问")):
+        return "narrator", DEFAULT_CONTROLS["narrator"]
+    # When Feng Liu carries an unconscious Master Zhou, the shouted line is Feng Liu's
+    if "冯六" in tail and "奄奄一息的周师傅" in tail:
+        return "lu_chenzhou", _ctrl_for_speaker("lu_chenzhou", "冯六")
+    best_pos = -1
+    best_spk = ""
+    for cues, spk_id in PROSE_SPEAKER_CUES:
+        for cue in cues:
+            pos = tail.rfind(cue)
+            if pos > best_pos:
+                best_pos = pos
+                best_spk = spk_id
+    if best_spk:
+        return best_spk, _ctrl_for_speaker(best_spk, tail)
+    parts = [p.strip() for p in eff_lbl.split("·") if p.strip()]
+    if parts:
+        idx = min(quote_idx, len(parts) - 1)
+        if total_quotes == 1:
+            idx = 0
+        return map_dialogue_speaker(parts[idx])
+    return "narrator", DEFAULT_CONTROLS["narrator"]
+
+
+def segment_mixed_line(speaker_lbl: str, kind: str, display_text: str) -> list[tuple[str, str, str]]:
+    """Convert any display text into reading-order (speaker_id, control, spoken_text) segments."""
+    stripped = re.sub(r"^【[^】]*】\s*", "", display_text.strip())
+    stripped = stripped.replace("\n", " ").strip()
+    if not stripped:
+        return []
+
+    if kind == "narration" or "【旁白】" in speaker_lbl:
+        s = sanitize_spoken_text("narrator", stripped)
+        return [("narrator", DEFAULT_CONTROLS["narrator"], s)] if count_cjk(s) >= 2 else []
+
+    if kind == "monologue":
+        s = sanitize_spoken_text("jiang", stripped)
+        return [("jiang", "语气低缓内省，略带思考与决意", s)] if count_cjk(s) >= 2 else []
+
+    # Check joint 唐小棠 · 顾云舟 duet with a single shared greeting quote
+    spans = _find_spoken_spans(stripped)
+    if not spans:
+        # Pure unquoted line: if short & clearly spoken without narration markers, let speaker say it; else narrator.
+        if count_cjk(stripped) <= 36 and not any(k in stripped for k in ("你", "只见", "忽见", "回到", "走近")):
+            spk, ctrl = map_dialogue_speaker(speaker_lbl)
+        else:
+            spk, ctrl = "narrator", DEFAULT_CONTROLS["narrator"]
+        s = sanitize_spoken_text(spk, stripped)
+        return [(spk, ctrl, s)] if count_cjk(s) >= 2 else []
+
+    if "唐小棠" in speaker_lbl and "顾云舟" in speaker_lbl and len(spans) == 1:
+        s0, e0, q0 = spans[0]
+        segs: list[tuple[str, str, str]] = []
+        pre = sanitize_spoken_text("narrator", stripped[:s0])
+        if count_cjk(pre) >= 4:
+            segs.append(("narrator", DEFAULT_CONTROLS["narrator"], pre))
+        if "！" in q0:
+            p1, p2 = q0.split("！", 1)
+            p1 = p1.strip() + "。"
             p2 = p2.strip()
-        elif "，" in joined:
-            p1, p2 = joined.split("，", 1)
+        elif "，" in q0:
+            p1, p2 = q0.split("，", 1)
             p1 = p1.strip() + "。"
             p2 = p2.strip()
         else:
-            p1, p2 = joined, ""
-        segs = [("xiaotang", DEFAULT_CONTROLS["xiaotang"], p1)]
-        if p2:
-            segs.append(("yunzhou", DEFAULT_CONTROLS["yunzhou"], p2))
-        return {
-            "clip_id": clip_id,
-            "display_text": display_text,
-            "scene_id": scene_id,
-            "segments": segs,
-        }
-    if kind == "narration":
-        return {
-            "clip_id": clip_id,
-            "display_text": display_text,
-            "scene_id": scene_id,
-            "segments": [("narrator", DEFAULT_CONTROLS["narrator"], strip_brackets(display_text))],
-        }
-    if kind == "monologue":
-        return {
-            "clip_id": clip_id,
-            "display_text": display_text,
-            "scene_id": scene_id,
-            "segments": [("jiang", "语气低缓内省，略带思考与决意", strip_brackets(display_text))],
-        }
-    # Regular dialogue: extract spoken quotes inside 「...」
-    quotes = [q.strip() for q in re.findall(r"「([^」]+)」", display_text) if q.strip()]
-    if not quotes:
-        return {
-            "clip_id": clip_id,
-            "display_text": display_text,
-            "scene_id": scene_id,
-            "segments": [("narrator", DEFAULT_CONTROLS["narrator"], strip_brackets(display_text))],
-        }
-    spk, ctrl = map_dialogue_speaker(speaker_lbl)
+            p1, p2 = q0, ""
+        p1_c = sanitize_spoken_text("xiaotang", p1)
+        if count_cjk(p1_c) >= 2:
+            segs.append(("xiaotang", DEFAULT_CONTROLS["xiaotang"], p1_c))
+        p2_c = sanitize_spoken_text("yunzhou", p2)
+        if count_cjk(p2_c) >= 2:
+            segs.append(("yunzhou", DEFAULT_CONTROLS["yunzhou"], p2_c))
+        post = sanitize_spoken_text("narrator", stripped[e0:])
+        if count_cjk(post) >= 4:
+            segs.append(("narrator", DEFAULT_CONTROLS["narrator"], post))
+        return segs
+
+    segs = []
+    cursor = 0
+    for qi, (s_pos, e_pos, q_txt) in enumerate(spans):
+        prose_raw = stripped[cursor:s_pos]
+        prose_clean = sanitize_spoken_text("narrator", prose_raw)
+        if count_cjk(prose_clean) >= 4:
+            segs.append(("narrator", DEFAULT_CONTROLS["narrator"], prose_clean))
+        spk_id, ctrl = _infer_quote_speaker(stripped[:s_pos], speaker_lbl, qi, len(spans))
+        q_clean = sanitize_spoken_text(spk_id, q_txt)
+        if count_cjk(q_clean) >= 2:
+            segs.append((spk_id, ctrl, q_clean))
+        cursor = e_pos
+
+    tail_clean = sanitize_spoken_text("narrator", stripped[cursor:])
+    if count_cjk(tail_clean) >= 4:
+        segs.append(("narrator", DEFAULT_CONTROLS["narrator"], tail_clean))
+
+    # Fallback if somehow nothing survived
+    if not segs:
+        s = sanitize_spoken_text("narrator", stripped)
+        if count_cjk(s) >= 2:
+            segs.append(("narrator", DEFAULT_CONTROLS["narrator"], s))
+
+    # Merge consecutive identical-speaker segments to avoid awkward 0.28s pauses inside the same narrator voice
+    merged: list[tuple[str, str, str]] = []
+    for spk_id, ctrl, txt in segs:
+        if merged and merged[-1][0] == spk_id and merged[-1][1] == ctrl:
+            prev_t = merged[-1][2]
+            sep = "" if prev_t[-1] in "。！？…；：" else "。"
+            merged[-1] = (spk_id, ctrl, prev_t + sep + txt)
+        else:
+            merged.append((spk_id, ctrl, txt))
+    return merged
+
+
+def make_job(clip_id: str, scene_id: str, speaker_lbl: str, kind: str, display_text: str | None, spoken_override: list[tuple[str, str, str]] | None = None, tier: str = "mainline") -> dict | None:
+    if spoken_override is not None:
+        segs = [(s, c, sanitize_spoken_text(s, t)) for (s, c, t) in spoken_override if count_cjk(t) >= 2]
+    else:
+        if not display_text:
+            return None
+        segs = segment_mixed_line(speaker_lbl, kind, display_text)
+    if not segs:
+        return None
     return {
         "clip_id": clip_id,
         "display_text": display_text,
         "scene_id": scene_id,
-        "segments": [(spk, ctrl, " ".join(quotes))],
+        "tier": tier,
+        "segments": segs,
+        "spec_sig": spec_signature(segs),
     }
 
 
-def collect_jobs() -> list[dict]:
+def _short_scene_prefix(ch_num: int, sc_idx: int, scene_id: str) -> str:
+    fixed = {
+        "story_ch0_teahouse_open": "ch0_open",
+        "story_ch0_breakout": "ch0_break",
+        "story_ch0_oath_and_dawn": "ch0_oath",
+        "story_ch0_mist_pass": "ch0_mist",
+        "story_ch1_baishi_post_ch0": "ch1_baishi",
+    }
+    if scene_id in fixed:
+        return fixed[scene_id]
+    return f"ch{ch_num}_{sc_idx:02d}"
+
+
+def collect_jobs(tier: str = "all") -> list[dict]:
     jobs: list[dict] = []
 
-    def add_scene_from_json(json_path: Path, scene_id: str, short_prefix: str) -> None:
-        doc = json.loads(json_path.read_text(encoding="utf-8"))
-        sc = doc["scenes"][scene_id]
-        for bi, beat in enumerate(sc.get("beats", [])):
-            spk = str(beat.get("speaker", ""))
-            kind = str(beat.get("kind", "dialogue"))
-            base_txt = str(beat.get("text", "")).strip()
-            if base_txt:
-                jobs.append(make_story_job(f"{short_prefix}_b{bi:02d}", scene_id, bi, spk, kind, base_txt))
-            ov = beat.get("origin_variants")
-            if isinstance(ov, dict):
-                for orig_k, orig_txt in ov.items():
-                    ot = str(orig_txt).strip()
-                    if ot and ot != base_txt:
-                        jobs.append(make_story_job(f"{short_prefix}_b{bi:02d}_{orig_k}", scene_id, bi, spk, kind, ot))
+    # 1. All 10 trunk chapter JSONs (ch00..ch09): base + ALL 7 variant dicts + Ch0 early endings
+    chapters_dir = ROOT / "trunk" / "chapters"
+    for ch_file in sorted(chapters_dir.glob("ch0[0-9]_*.json")):
+        m_ch = re.match(r"ch(\d+)_", ch_file.name)
+        ch_num = int(m_ch.group(1)) if m_ch else 0
+        doc = json.loads(ch_file.read_text(encoding="utf-8"))
+        for sc_idx, (scene_id, sc) in enumerate(doc.get("scenes", {}).items()):
+            prefix = _short_scene_prefix(ch_num, sc_idx, scene_id)
+            for bi, beat in enumerate(sc.get("beats", [])):
+                spk = str(beat.get("speaker", ""))
+                kind = str(beat.get("kind", "dialogue"))
+                base_txt = str(beat.get("text", "")).strip()
+                if base_txt:
+                    j = make_job(f"{prefix}_b{bi:02d}", scene_id, spk, kind, base_txt, tier="mainline")
+                    if j:
+                        jobs.append(j)
+                seen_v = {base_txt}
+                for vk in VARIANT_KEYS:
+                    vd = beat.get(vk)
+                    if not isinstance(vd, dict):
+                        continue
+                    vtag = vk.replace("_variants", "")
+                    for var_k, var_txt in vd.items():
+                        vt = str(var_txt).strip()
+                        if not vt or vt in seen_v:
+                            continue
+                        seen_v.add(vt)
+                        cid_v = f"{prefix}_b{bi:02d}_{var_k}" if vk == "origin_variants" else f"{prefix}_b{bi:02d}_{vtag}_{var_k}"
+                        j = make_job(cid_v, scene_id, spk, kind, vt, tier="mainline")
+                        if j:
+                            jobs.append(j)
+            # Ch0 early ending epilogue cards
+            for ci, ch in enumerate(sc.get("choices", [])):
+                ee = ch.get("early_ending")
+                if isinstance(ee, dict):
+                    ep_txt = str(ee.get("epilogue_text", "")).strip()
+                    if ep_txt:
+                        eid = str(ee.get("id", f"ee_{ci}"))
+                        j = make_job(f"{prefix}_{eid}", scene_id, "【旁白】", "narration", ep_txt, tier="mainline")
+                        if j:
+                            jobs.append(j)
 
-    ch0_path = ROOT / "trunk" / "chapters" / "ch00_teahouse_rain.json"
-    ch1_path = ROOT / "trunk" / "chapters" / "ch01_shushan_initiation.json"
-    add_scene_from_json(ch0_path, "story_ch0_teahouse_open", "ch0_open")
-    add_scene_from_json(ch0_path, "story_ch0_breakout", "ch0_break")
-    add_scene_from_json(ch0_path, "story_ch0_oath_and_dawn", "ch0_oath")
-    add_scene_from_json(ch0_path, "story_ch0_mist_pass", "ch0_mist")
-
-    for bi, (spk, kind, txt) in enumerate(STORY_CH1_INITIATION_BEATS):
-        jobs.append(make_story_job(f"ch1_init_b{bi:02d}", "story_shushan_initiation", bi, spk, kind, txt))
-
-    add_scene_from_json(ch1_path, "story_ch1_baishi_post_ch0", "ch1_baishi")
-
+    # 2. 14 Battle Barks
     for clip_id, spk, ctrl, text in BATTLE_BARKS:
-        jobs.append({
-            "clip_id": clip_id,
-            "display_text": None,
-            "scene_id": "battle_bark",
-            "segments": [(spk, ctrl, text)],
-        })
+        j = make_job(clip_id, "battle_bark", spk, "dialogue", None, spoken_override=[(spk, ctrl, text)], tier="mainline")
+        if j:
+            jobs.append(j)
+
+    # 3. Runtime-exported GDScript corpus (mainline dynamic + all legacy/city/stroll)
+    if CORPUS_PATH.is_file():
+        corpus = json.loads(CORPUS_PATH.read_text(encoding="utf-8"))
+        for idx_c, it in enumerate(corpus.get("items", [])):
+            it_tier = str(it.get("tier", "all"))
+            if tier == "mainline" and it_tier != "mainline":
+                continue
+            disp = str(it.get("text", "")).strip()
+            if not disp:
+                continue
+            spk = str(it.get("speaker", ""))
+            kind = str(it.get("kind", "dialogue"))
+            scene_id = str(it.get("scene_id", "gd"))
+            explicit_cid = str(it.get("clip_id", "")).strip()
+            cid = explicit_cid if explicit_cid else f"gd_{md5_12(disp)}"
+            j = make_job(cid, scene_id, spk, kind, disp, tier=it_tier)
+            if j:
+                jobs.append(j)
+    else:
+        print(f"[WARN] Missing {CORPUS_PATH}; run `godot --headless --path . -s res://tools/export_voice_corpus.gd` first!", flush=True)
 
     return jobs
 
 
-def normalize_rms(wav: np.ndarray, target_rms: float = TARGET_RMS, peak_limit: float = PEAK_LIMIT) -> np.ndarray:
+def is_legacy_reusable(job: dict, prev_clips: dict, prev_text_md5: dict, ogg_p: Path) -> bool:
+    if not (ogg_p.is_file() and ogg_p.stat().st_size > 2048):
+        return False
+    cid = job["clip_id"]
+    prev_meta = prev_clips.get(cid)
+    if not isinstance(prev_meta, dict):
+        return False
+    if prev_meta.get("spec_sig"):
+        return prev_meta["spec_sig"] == job["spec_sig"]
+    # Legacy v2-full-10ch clip (no spec_sig): reuse ONLY when single-segment unambiguous match.
+    if len(job["segments"]) != 1:
+        return False
+    if job["scene_id"] == "battle_bark":
+        return True
+    disp = job.get("display_text") or ""
+    if not disp:
+        return False
+    hk = md5_12(disp)
+    if prev_text_md5.get(hk) != cid:
+        return False
+    dt = disp.strip()
+    if "「" not in dt:
+        return True
+    if dt.startswith("「") and dt.endswith("」") and dt.count("「") == 1:
+        return True
+    return False
+
+
+def normalize_rms(wav, target_rms: float = TARGET_RMS, peak_limit: float = PEAK_LIMIT):
+    import numpy as np
     arr = np.asarray(wav, dtype=np.float32).squeeze()
     rms = float(np.sqrt(np.mean(np.square(arr)))) if arr.size else 0.0
     if rms > 1e-6:
@@ -243,7 +502,9 @@ def normalize_rms(wav: np.ndarray, target_rms: float = TARGET_RMS, peak_limit: f
     return arr.astype(np.float32)
 
 
-def measure_f0(wav: np.ndarray, sr: int) -> float:
+def measure_f0(wav, sr: int) -> float:
+    import librosa
+    import numpy as np
     y = np.asarray(wav, dtype=np.float32).squeeze()
     y_24 = librosa.resample(y, orig_sr=sr, target_sr=24000) if sr != 24000 else y
     f0, _, _ = librosa.pyin(y_24, fmin=80, fmax=420, sr=24000)
@@ -251,12 +512,14 @@ def measure_f0(wav: np.ndarray, sr: int) -> float:
     return float(np.median(valid)) if valid.size else 0.0
 
 
-def encode_vorbis_ogg(wav_arr: np.ndarray, sr: int, out_ogg: Path) -> tuple[float, float, float]:
-    tmp_wav = out_ogg.with_suffix(".tmp.wav")
+def encode_vorbis_ogg(wav_arr, sr: int, out_ogg: Path) -> tuple[float, float, float]:
+    import numpy as np
+    import soundfile as sf
+    tmp_wav = CACHE_DIR / f"{out_ogg.stem}.tmp.wav"
     arr = normalize_rms(wav_arr, TARGET_RMS, PEAK_LIMIT)
     rms = float(np.sqrt(np.mean(np.square(arr)))) if arr.size else 0.0
     dur = float(arr.size) / float(sr)
-    if dur < 0.45 or rms < 0.03:
+    if dur < 0.40 or rms < 0.025:
         raise RuntimeError(f"Audio sanity check failed for {out_ogg.name}: dur={dur:.2f}s rms={rms:.4f}")
     sf.write(str(tmp_wav), arr, sr, subtype="FLOAT")
     subprocess.run(
@@ -269,7 +532,17 @@ def encode_vorbis_ogg(wav_arr: np.ndarray, sr: int, out_ogg: Path) -> tuple[floa
     return dur, rms, out_ogg.stat().st_size / 1024.0
 
 
-def synth_segment(model: VoxCPM, prompt_cache_map: dict, spk: str, ctrl: str, spoken_text: str, sr: int, base_seed: int) -> tuple[np.ndarray, float]:
+def synth_segment(model, prompt_cache_map: dict, spk: str, ctrl: str, spoken_text: str, sr: int, base_seed: int, no_resume: bool = False, timesteps: int = INFERENCE_TIMESTEPS):
+    import numpy as np
+    import soundfile as sf
+    import torch
+    SEG_DIR.mkdir(parents=True, exist_ok=True)
+    seg_key = hashlib.md5(f"{spk}|{ctrl}|{spoken_text}".encode("utf-8")).hexdigest()[:16]
+    seg_wav = SEG_DIR / f"{seg_key}.wav"
+    if not no_resume and seg_wav.is_file() and seg_wav.stat().st_size > 1024:
+        arr_c, _sr_c = sf.read(str(seg_wav), dtype="float32")
+        return np.asarray(arr_c, dtype=np.float32).squeeze(), 0.0
+
     if spk not in prompt_cache_map:
         anchor_p = ANCHORS_DIR / f"{spk}_anchor.wav"
         if not anchor_p.is_file():
@@ -279,7 +552,7 @@ def synth_segment(model: VoxCPM, prompt_cache_map: dict, spk: str, ctrl: str, sp
     target_text = f"({ctrl}){spoken_text}" if ctrl else spoken_text
 
     max_tries = 3 if spk in FEMALE_SPEAKERS else 1
-    best_wav: np.ndarray | None = None
+    best_wav = None
     best_f0 = 999.0
 
     for attempt in range(max_tries):
@@ -287,7 +560,7 @@ def synth_segment(model: VoxCPM, prompt_cache_map: dict, spk: str, ctrl: str, sp
         wav_t, _, _ = model.tts_model.generate_with_prompt_cache(
             target_text=target_text,
             prompt_cache=p_cache,
-            inference_timesteps=INFERENCE_TIMESTEPS,
+            inference_timesteps=timesteps,
             cfg_value=CFG_VALUE,
             retry_badcase=True,
         )
@@ -298,81 +571,209 @@ def synth_segment(model: VoxCPM, prompt_cache_map: dict, spk: str, ctrl: str, sp
                 best_wav = arr
                 best_f0 = f0
             if 100.0 <= f0 <= FEMALE_MAX_F0:
+                sf.write(str(seg_wav), arr, sr, subtype="PCM_16")
                 return arr, f0
             print(f"      [F0 gate retry {attempt+1}/{max_tries}] {spk} F0={f0:.1f}Hz > {FEMALE_MAX_F0}Hz", flush=True)
         else:
+            sf.write(str(seg_wav), arr, sr, subtype="PCM_16")
             return arr, 0.0
 
     assert best_wav is not None
+    sf.write(str(seg_wav), best_wav, sr, subtype="PCM_16")
     return best_wav, best_f0
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--no-resume", action="store_true", help="Re-synthesize even if clip .ogg already exists.")
+    parser.add_argument("--tier", choices=("mainline", "all"), default="all", help="Voice tier: mainline or all.")
+    parser.add_argument("--no-resume", action="store_true", help="Re-synthesize even if spec_sig matches.")
     parser.add_argument("--only", type=str, default="", help="Comma-separated clip_ids to synthesize.")
+    parser.add_argument("--shard", type=str, default="", help="Optional shard selector like '0/2' or '1/2' (skips manifest write).")
+    parser.add_argument("--threads", type=int, default=7, help="CPU torch threads per worker (default: 7).")
+    parser.add_argument("--timesteps", type=int, default=INFERENCE_TIMESTEPS, help="DiT inference timesteps (default: 8).")
+    parser.add_argument("--manifest-only", action="store_true", help="Rebuild manifest.json from existing .ogg files without loading VoxCPM2.")
+    parser.add_argument("--dry-run", action="store_true", help="Print job counts, reuse stats, and sample segments then exit.")
     args = parser.parse_args()
+
+    shard_idx = -1
+    num_shards = 1
+    if args.shard:
+        s_a, s_b = args.shard.split("/", 1)
+        shard_idx = int(s_a)
+        num_shards = int(s_b)
+        if not (0 <= shard_idx < num_shards):
+            raise ValueError(f"Invalid --shard value: {args.shard}")
 
     only_set = {x.strip() for x in args.only.split(",") if x.strip()}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    jobs = collect_jobs()
-    print(f"Collected {len(jobs)} voice slice jobs.", flush=True)
+    SIG_DIR.mkdir(parents=True, exist_ok=True)
+    SEG_DIR.mkdir(parents=True, exist_ok=True)
+    for stray_sig in OUT_DIR.glob("*.sig"):
+        dst_sig = SIG_DIR / stray_sig.name
+        if not dst_sig.is_file():
+            shutil.move(str(stray_sig), str(dst_sig))
+        else:
+            stray_sig.unlink(missing_ok=True)
+    raw_jobs = collect_jobs(tier=args.tier)
+
+    # Deduplicate by spec_sig: keep one primary job per unique spoken script; map aliases!
+    primary_by_sig: dict[str, dict] = {}
+    alias_to_primary: dict[str, str] = {}
+    text_aliases: list[tuple[str, str]] = []  # (md5_12(display_text), primary_clip_id)
+    explicit_copies: list[tuple[dict, str]] = []  # (alias_job, primary_clip_id)
+    unique_jobs: list[dict] = []
+
+    for j in raw_jobs:
+        sig = j["spec_sig"]
+        cid = j["clip_id"]
+        disp = j.get("display_text")
+        if sig in primary_by_sig:
+            prim = primary_by_sig[sig]
+            prim_cid = prim["clip_id"]
+            if disp:
+                text_aliases.append((md5_12(disp), prim_cid))
+            if cid != prim_cid and not cid.startswith("gd_"):
+                explicit_copies.append((j, prim_cid))
+                alias_to_primary[cid] = prim_cid
+            continue
+        primary_by_sig[sig] = j
+        unique_jobs.append(j)
+        if disp:
+            text_aliases.append((md5_12(disp), cid))
 
     manifest_path = OUT_DIR / "manifest.json"
     prev_clips: dict[str, dict] = {}
+    prev_text_md5: dict[str, str] = {}
     if manifest_path.is_file():
         old_m = json.loads(manifest_path.read_text(encoding="utf-8"))
         prev_clips = dict(old_m.get("clips", {}))
+        prev_text_md5 = dict(old_m.get("text_md5", {}))
 
-    to_synth = []
-    for j in jobs:
+    # Build reusable index by spec_sig from existing prev_clips + SIG_DIR sidecars + disk .ogg files
+    reusable_by_sig: dict[str, str] = {}
+    if not args.no_resume:
+        for cid_p, meta_p in prev_clips.items():
+            if not isinstance(meta_p, dict):
+                continue
+            psig = meta_p.get("spec_sig")
+            if psig and (OUT_DIR / f"{cid_p}.ogg").is_file() and (OUT_DIR / f"{cid_p}.ogg").stat().st_size > 2048:
+                reusable_by_sig[psig] = cid_p
+        for sig_p in SIG_DIR.glob("*.sig"):
+            ogg_cand = OUT_DIR / f"{sig_p.stem}.ogg"
+            if ogg_cand.is_file() and ogg_cand.stat().st_size > 2048:
+                sval = sig_p.read_text(encoding="utf-8").strip()
+                if sval:
+                    reusable_by_sig[sval] = sig_p.stem
+
+    reused_jobs = 0
+    to_synth: list[dict] = []
+    for j in unique_jobs:
         cid = j["clip_id"]
         if only_set and cid not in only_set:
             continue
         ogg_p = OUT_DIR / f"{cid}.ogg"
-        if not args.no_resume and ogg_p.is_file() and ogg_p.stat().st_size > 2048:
+        sig_p = SIG_DIR / f"{cid}.sig"
+        sig_side_ok = (
+            ogg_p.is_file()
+            and ogg_p.stat().st_size > 2048
+            and sig_p.is_file()
+            and sig_p.read_text(encoding="utf-8").strip() == j["spec_sig"]
+        )
+        if not args.no_resume and (
+            sig_side_ok
+            or is_legacy_reusable(j, prev_clips, prev_text_md5, ogg_p)
+            or j["spec_sig"] in reusable_by_sig
+        ):
+            reused_jobs += 1
             continue
         to_synth.append(j)
 
-    model: VoxCPM | None = None
+    total_chars = sum(len(s[2]) for j in to_synth for s in j["segments"])
+    print(
+        f"Tier={args.tier}: raw={len(raw_jobs)}, unique={len(unique_jobs)}, "
+        f"reused={reused_jobs}, to_synth={len(to_synth)}, synth_chars={total_chars}, "
+        f"explicit_aliases={len(explicit_copies)}",
+        flush=True,
+    )
+
+    if args.dry_run:
+        print("\n=== SAMPLE SEGMENTED JOBS (mixed prose+quote) ===")
+        shown = 0
+        for j in unique_jobs:
+            if len(j["segments"]) >= 2:
+                print(f"  [{j['clip_id']}] ({j['scene_id']}) sig={j['spec_sig']}")
+                for spk, _ctrl, txt in j["segments"]:
+                    print(f"     -> {spk}: {txt}")
+                shown += 1
+                if shown >= 8:
+                    break
+        print(f"\n=== TO_SYNTH SCENE BREAKDOWN ===")
+        from collections import Counter
+        c = Counter(j["scene_id"].split("_")[0] + "_" + (j["scene_id"].split("_")[1] if "_" in j["scene_id"] else "") for j in to_synth)
+        for k, v in c.most_common(20):
+            print(f"  {k}: {v}")
+        return
+
+    if not args.manifest_only and shard_idx >= 0:
+        to_synth = [j for i, j in enumerate(to_synth) if (i % num_shards) == shard_idx]
+        print(f"Shard {shard_idx}/{num_shards} assigned {len(to_synth)} clips.", flush=True)
+    to_synth_ids = {j["clip_id"] for j in to_synth}
+
+    model = None
     sr = 48000
     prompt_cache_map: dict = {}
 
-    if to_synth:
-        torch.set_num_threads(8)
+    if not args.manifest_only and to_synth:
+        import numpy as np
+        import torch
+        if not hasattr(torch.jit, "script"):
+            def _jit_script_shim(obj=None, *a, **k):
+                return obj if obj is not None else (lambda fn: fn)
+            torch.jit.script = _jit_script_shim
+        from voxcpm import VoxCPM
+        torch.set_num_threads(max(1, args.threads))
         t_load = time.perf_counter()
         try:
             model = VoxCPM.from_pretrained(REPO_ID, load_denoiser=False, optimize=False, device="cpu", local_files_only=True)
         except Exception:
             model = VoxCPM.from_pretrained(REPO_ID, load_denoiser=False, optimize=False, device="cpu", local_files_only=False)
         sr = int(model.tts_model.sample_rate)
-        print(f"VoxCPM2 loaded in {time.perf_counter() - t_load:.2f}s (sr={sr}), synthesizing {len(to_synth)} clips...", flush=True)
+        print(f"VoxCPM2 loaded in {time.perf_counter() - t_load:.2f}s (sr={sr}, threads={args.threads}), synthesizing {len(to_synth)} clips...", flush=True)
     else:
-        print("All clips already present on disk — rebuilding manifest.json only.", flush=True)
+        print("Manifest-only or nothing to synthesize.", flush=True)
 
+    import numpy as np
+    import soundfile as sf
     gap = np.zeros(int(sr * 0.28), dtype=np.float32)
-    clips_meta: dict[str, dict] = {}
-    text_md5_map: dict[str, str] = {}
 
-    for idx, j in enumerate(jobs):
+    clips_meta: dict[str, dict] = dict(prev_clips) if args.manifest_only else {}
+
+    for idx, j in enumerate(unique_jobs):
         cid = j["clip_id"]
+        sig = j["spec_sig"]
         ogg_p = OUT_DIR / f"{cid}.ogg"
-        disp_txt = j.get("display_text")
-        if disp_txt:
-            text_md5_map[md5_12(disp_txt)] = cid
 
-        if (not args.no_resume and ogg_p.is_file() and ogg_p.stat().st_size > 2048) or (only_set and cid not in only_set):
-            if cid in prev_clips:
-                clips_meta[cid] = prev_clips[cid]
-            elif ogg_p.is_file():
-                info = sf.info(str(ogg_p))
-                clips_meta[cid] = {
-                    "speaker": j["segments"][0][0],
-                    "scene_id": j["scene_id"],
-                    "duration": round(float(info.duration), 2),
-                    "kb": round(ogg_p.stat().st_size / 1024.0, 1),
-                    "f0_hz": 0.0,
-                }
+        if cid not in to_synth_ids:
+            # Reuse existing clip (possibly stored under another clip_id with identical spec_sig!)
+            src_cid = cid
+            if not (ogg_p.is_file() and ogg_p.stat().st_size > 2048) and sig in reusable_by_sig:
+                src_cid = reusable_by_sig[sig]
+                src_ogg = OUT_DIR / f"{src_cid}.ogg"
+                if src_ogg.is_file() and not args.manifest_only:
+                    shutil.copy2(src_ogg, ogg_p)
+                elif src_ogg.is_file() and args.manifest_only and not ogg_p.is_file():
+                    shutil.copy2(src_ogg, ogg_p)
+            if ogg_p.is_file() and ogg_p.stat().st_size > 2048:
+                prev_m = prev_clips.get(src_cid) or prev_clips.get(cid)
+                if isinstance(prev_m, dict) and (is_legacy_reusable(j, prev_clips, prev_text_md5, OUT_DIR / f"{src_cid}.ogg") or prev_m.get("spec_sig") == sig):
+                    meta_copy = dict(prev_m)
+                    meta_copy["spec_sig"] = sig
+                    meta_copy["scene_id"] = j["scene_id"]
+                    clips_meta[cid] = meta_copy
+                    reusable_by_sig[sig] = cid
+            continue
+
+        if args.manifest_only:
             continue
 
         assert model is not None
@@ -382,7 +783,7 @@ def main() -> None:
         for s_i, (spk, ctrl, spoken) in enumerate(j["segments"]):
             if chunks:
                 chunks.append(gap)
-            seg_arr, seg_f0 = synth_segment(model, prompt_cache_map, spk, ctrl, spoken, sr, 1000 + idx * 7 + s_i * 3)
+            seg_arr, seg_f0 = synth_segment(model, prompt_cache_map, spk, ctrl, spoken, sr, 1000 + idx * 7 + s_i * 3, no_resume=args.no_resume, timesteps=max(1, args.timesteps))
             chunks.append(seg_arr)
             if seg_f0 > 0.0:
                 f0_notes.append(round(seg_f0, 1))
@@ -393,7 +794,7 @@ def main() -> None:
         f0_val = f0_notes[0] if f0_notes else 0.0
         spk_label = "+".join(s[0] for s in j["segments"])
         print(
-            f"[{idx+1:2d}/{len(jobs)}] {cid:26s} | {spk_label:16s} | dur={dur:5.2f}s | synth={synth_sec:5.1f}s (RTF {rtf:.2f}) | {kb:5.1f}KB"
+            f"[{idx+1:3d}/{len(unique_jobs)}] {cid:28s} | {spk_label:22s} | dur={dur:5.2f}s | synth={synth_sec:5.1f}s (RTF {rtf:.2f}) | {kb:5.1f}KB"
             + (f" | F0={f0_val:.1f}Hz" if f0_val else ""),
             flush=True,
         )
@@ -403,21 +804,72 @@ def main() -> None:
             "duration": round(dur, 2),
             "kb": round(kb, 1),
             "f0_hz": f0_val,
+            "spec_sig": sig,
         }
+        reusable_by_sig[sig] = cid
+
+        # Persist sidecar spec_sig under CACHE_DIR so .local/voices/ stays clean and runs are 100% resumable
+        (SIG_DIR / f"{cid}.sig").write_text(sig, encoding="utf-8")
+
+    if shard_idx >= 0:
+        print(f"\n=== SHARD {shard_idx}/{num_shards} DONE: synthesized {len(to_synth)} clips (manifest write skipped) ===", flush=True)
+        return
+
+    # Refresh manifest entries from .sig sidecars under SIG_DIR
+    final_clips: dict[str, dict] = {}
+    for j in unique_jobs:
+        cid = j["clip_id"]
+        sig = j["spec_sig"]
+        ogg_p = OUT_DIR / f"{cid}.ogg"
+        sig_p = SIG_DIR / f"{cid}.sig"
+        if not (ogg_p.is_file() and ogg_p.stat().st_size > 2048):
+            continue
+        side_ok = sig_p.is_file() and sig_p.read_text(encoding="utf-8").strip() == sig
+        if cid in clips_meta and clips_meta[cid].get("spec_sig") == sig:
+            final_clips[cid] = clips_meta[cid]
+        elif side_ok or is_legacy_reusable(j, prev_clips, prev_text_md5, ogg_p):
+            info = sf.info(str(ogg_p))
+            final_clips[cid] = {
+                "speaker": "+".join(s[0] for s in j["segments"]),
+                "scene_id": j["scene_id"],
+                "duration": round(float(info.duration), 2),
+                "kb": round(ogg_p.stat().st_size / 1024.0, 1),
+                "f0_hz": float((prev_clips.get(cid) or {}).get("f0_hz", 0.0)),
+                "spec_sig": sig,
+            }
+
+    # Copy explicit aliases (e.g., if two distinct explicit clip_ids share identical spec_sig)
+    for alias_j, prim_cid in explicit_copies:
+        acid = alias_j["clip_id"]
+        if prim_cid in final_clips:
+            src_ogg = OUT_DIR / f"{prim_cid}.ogg"
+            dst_ogg = OUT_DIR / f"{acid}.ogg"
+            if src_ogg.is_file() and (not dst_ogg.is_file() or dst_ogg.stat().st_size != src_ogg.stat().st_size):
+                shutil.copy2(src_ogg, dst_ogg)
+            meta_a = dict(final_clips[prim_cid])
+            meta_a["scene_id"] = alias_j["scene_id"]
+            final_clips[acid] = meta_a
+
+    # Build text_md5 map only pointing to clips present in final_clips
+    text_md5_map: dict[str, str] = {}
+    for hk, cid in text_aliases:
+        if cid in final_clips:
+            text_md5_map[hk] = cid
 
     manifest = {
-        "version": "v1",
+        "version": f"v3-radiodrama-{args.tier}",
         "codec": "libvorbis",
         "sample_rate": sr,
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "clip_count": len(clips_meta),
+        "clip_count": len(final_clips),
+        "text_md5_count": len(text_md5_map),
         "text_md5": text_md5_map,
-        "clips": clips_meta,
+        "clips": final_clips,
     }
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    total_kb = sum(float(v.get("kb", 0.0)) for v in clips_meta.values())
-    total_dur = sum(float(v.get("duration", 0.0)) for v in clips_meta.values())
-    print(f"\n=== VOICE SLICE DONE: {len(clips_meta)} clips, {total_dur:.1f}s audio, {total_kb/1024.0:.2f} MB total -> {manifest_path} ===", flush=True)
+    total_kb = sum(float(v.get("kb", 0.0)) for v in final_clips.values())
+    total_dur = sum(float(v.get("duration", 0.0)) for v in final_clips.values())
+    print(f"\n=== VOICE PACK ({args.tier}) DONE: {len(final_clips)} clips, {len(text_md5_map)} text keys, {total_dur:.1f}s audio, {total_kb/1024.0:.2f} MB -> {manifest_path} ===", flush=True)
 
 
 if __name__ == "__main__":

@@ -83,6 +83,7 @@ const ChengduBashuViewsDirector := preload("res://scripts/chapter1/chengdu_bashu
 const ChengduChronicleOverlay := preload("res://scripts/chapter1/chengdu_chronicle_overlay.gd")
 const ShuRomanceStateCls := preload("res://scripts/chapter1/shu_romance_state.gd")
 const TianhengPromiseCampStage := preload("res://scripts/chapter1/tianheng_promise_camp_stage.gd")
+const WuxiaJianxinPosterOverlay := preload("res://scripts/chapter1/wuxia_jianxin_poster_overlay.gd")
 
 const V274_TRUE_FLAGS := [
 	"animate_wheeled_charge", "articulated_bandit_attacks", "bridge_aftermath", "bridge_arrival_orders",
@@ -1114,23 +1115,23 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 			var arr := _make_label("→", 15, Color("#8a3529"), false)
 			trail_row.add_child(arr)
 
-	var hero_journey_btn := _make_button("★ 开启完整江湖 · 蜀山拜师 → 成都 → 杭州（全七章）", "StartFullJourneyButton", _request_full_journey_start, locked)
-	hero_journey_btn.focus_mode = Control.FOCUS_ALL
-	hero_journey_btn.custom_minimum_size.y = 40
-	hero_journey_btn.add_theme_font_size_override("font_size", 17)
+	var hero_prologue_btn := _make_button("★ 开启十章完整主线 · 溪畔夜雨 → 蜀山 → 成杭 → 雁门（全语音）", "StartPrologueSliceButton", _request_prologue_slice_start, locked)
+	hero_prologue_btn.focus_mode = Control.FOCUS_ALL
+	hero_prologue_btn.custom_minimum_size.y = 40
+	hero_prologue_btn.add_theme_font_size_override("font_size", 17)
 	var hero_box := StyleBoxFlat.new()
 	hero_box.bg_color = Color("#74281f")
 	hero_box.border_color = Color("#ffd678")
 	hero_box.set_border_width_all(2)
 	hero_box.set_corner_radius_all(6)
 	hero_box.set_content_margin_all(7)
-	hero_journey_btn.add_theme_stylebox_override("normal", hero_box)
+	hero_prologue_btn.add_theme_stylebox_override("normal", hero_box)
 	var hero_hover := hero_box.duplicate() as StyleBoxFlat
 	hero_hover.bg_color = Color("#8f3328")
-	hero_journey_btn.add_theme_stylebox_override("hover", hero_hover)
+	hero_prologue_btn.add_theme_stylebox_override("hover", hero_hover)
 	for cname: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		hero_journey_btn.add_theme_color_override(cname, Color("#fff8e4"))
-	sc_vbox.add_child(hero_journey_btn)
+		hero_prologue_btn.add_theme_color_override(cname, Color("#fff8e4"))
+	sc_vbox.add_child(hero_prologue_btn)
 
 	var sub_campaign_row := HBoxContainer.new()
 	sub_campaign_row.add_theme_constant_override("separation", 6)
@@ -1154,16 +1155,16 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 		hero_slice_btn.add_theme_color_override(cname_s, Color("#fff8e4"))
 	sub_campaign_row.add_child(hero_slice_btn)
 
-	var prologue_slice_btn := _make_button("★ 序章纵切 (Ch0-Ch1)", "StartPrologueSliceButton", _request_prologue_slice_start, locked)
-	prologue_slice_btn.focus_mode = Control.FOCUS_ALL
-	prologue_slice_btn.custom_minimum_size.y = 33
-	prologue_slice_btn.add_theme_font_size_override("font_size", 14)
-	prologue_slice_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	prologue_slice_btn.add_theme_stylebox_override("normal", _panel_style(Color("#255849"), Color("#d8b668"), 5, 1, 5))
-	prologue_slice_btn.add_theme_stylebox_override("hover", _panel_style(Color("#2f6e5b"), Color("#ffe596"), 5, 1, 5))
+	var hero_journey_btn := _make_button("七章直达（跳序章）", "StartFullJourneyButton", _request_full_journey_start, locked)
+	hero_journey_btn.focus_mode = Control.FOCUS_ALL
+	hero_journey_btn.custom_minimum_size.y = 33
+	hero_journey_btn.add_theme_font_size_override("font_size", 14)
+	hero_journey_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hero_journey_btn.add_theme_stylebox_override("normal", _panel_style(Color("#255849"), Color("#d8b668"), 5, 1, 5))
+	hero_journey_btn.add_theme_stylebox_override("hover", _panel_style(Color("#2f6e5b"), Color("#ffe596"), 5, 1, 5))
 	for cname_p: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		prologue_slice_btn.add_theme_color_override(cname_p, Color("#fff8e4"))
-	sub_campaign_row.add_child(prologue_slice_btn)
+		hero_journey_btn.add_theme_color_override(cname_p, Color("#fff8e4"))
+	sub_campaign_row.add_child(hero_journey_btn)
 
 	if start_btn != null:
 		start_btn.reparent(sub_campaign_row, false)
@@ -3197,6 +3198,17 @@ func _open_three_day_summary() -> void:
 	_summary_overlay.enter_ending_gallery.connect(func() -> void:
 		_close_three_day_summary()
 		_open_ending_gallery(false, "banter")
+	)
+	_summary_overlay.open_jianxin_poster.connect(func() -> void:
+		var st_p: Dictionary = _snapshot() if _session != null else {}
+		var pv: RefCounted = (_session.get("persona_state") as RefCounted) if _session != null and _session.get("persona_state") is RefCounted else null
+		var cv: RefCounted = (_session.get("chronicle_ledger") as RefCounted) if _session != null and _session.get("chronicle_ledger") is RefCounted else null
+		var old_p := get_node_or_null("WuxiaJianxinPosterOverlay")
+		if is_instance_valid(old_p):
+			old_p.queue_free()
+		var pov := WuxiaJianxinPosterOverlay.new()
+		add_child(pov)
+		pov.open_poster(st_p, pv, cv, _theme_resource)
 	)
 
 

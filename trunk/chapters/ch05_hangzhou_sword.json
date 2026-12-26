@@ -3,9 +3,46 @@
   "chapter_id": "ch05",
   "title": "第五章 · 临安寻剑与孤山雨廊",
   "scenes": {
+    "story_ch5_arrive_hangzhou": {
+      "chapter": "第五章 · 东渡临安",
+      "title": "烟雨断桥 · 初遇楚汐与柳堤突围",
+      "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
+      "cg_path": "res://assets/art/ending_cgs/cg_story_chuxi_qinglan.webp",
+      "allow_skip": false,
+      "beats": [
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "chuxi",
+          "hero_expr": "neutral",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "辞别川西顺江东渡，烟雨轻舟终至临安西湖断桥。你怀揣祝红缨托付的赤卫玄铁令踏上湿青石堤，柳色深处正静立着一位手撑碧荷油纸伞的青衣少女。"
+        },
+        {
+          "speaker": "林楚汐",
+          "kind": "dialogue",
+          "npc_id": "chuxi",
+          "hero_expr": "neutral",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "那少女微微侧伞，清澈目光扫过你背上剑匣与衣襟暗印：「外乡持剑的少侠且慢……断桥前头那几名巡哨专盯川西来客。若你怀里带着孤山故人要等的东西，先随我借柳堤烟雨突围试剑，到了孤山旧书铺再细说。」"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "dialogue",
+          "npc_id": "chuxi",
+          "hero_expr": "determined",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "「既受川西故人所托，断无退理。姑娘请引路！」"
+        }
+      ],
+      "choices": []
+    },
     "story_ch5_m5_gushan": {
       "chapter": "第五章 · 孤山旧书铺",
-      "title": "摸凹点认令 · 【L4】蜀山急信与【C2】雨廊焙书",
+      "title": "摸凹点认令 · 蜀山急信与雨廊焙书",
       "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
       "cg_path": "res://assets/art/ending_cgs/cg_story_chuxi_qinglan.webp",
       "allow_skip": false,
@@ -32,7 +69,7 @@
           "hero_expr": "happy",
           "npc_expr": "happy",
           "npc_emote": "heart",
-          "text": "「【C2】渡湖去见那位躲了十年的老船工，我换身粗布衣亲自撑橹便是，不用你代劳露面。若真挂心，替我点一盒桂花糖糕——再挑一把铜针蜂蜡，帮我补补这柄碧荷伞骨。」"
+          "text": "「渡湖去见那位躲了十年的老船工，我换身粗布衣亲自撑橹便是，不用你代劳露面。若真挂心，替我点一盒桂花糖糕——再挑一把铜针蜂蜡，帮我补补这柄碧荷伞骨。」"
         },
         {
           "speaker": "【旁白】",
@@ -79,7 +116,7 @@
     },
     "story_ch5_l4_shushan_letter": {
       "chapter": "第五章 · 蜀山孤灯急信",
-      "title": "【L4】留山查档信笺与涂改重写的半行",
+      "title": "留山查档信笺与涂改重写的半行",
       "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
       "allow_skip": false,
       "beats": [
@@ -137,7 +174,7 @@
     },
     "story_ch5_m5_fire_and_c4": {
       "chapter": "第五章 · 听雨阁大火",
-      "title": "托梁暗影、死敌抛账与【C4】原账之争",
+      "title": "托梁暗影、死敌抛账与原账之争",
       "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
       "cg_path": "res://assets/art/ending_cgs/cg_story_ch5_tingyu_fire.webp",
       "allow_skip": false,
@@ -222,6 +259,15 @@
           "npc_expr": "serious",
           "npc_emote": "sparkle",
           "text": "「师兄你看这处官文上标注『屯粮官军三营五百』的河汊——我徒步走了三百里水路却故意留白不敢下笔，因为连半缕炊烟、半片马粪都不曾见过。江湖山图上真正吓人的从不是画出来的险峰，而是纸上写满千军万马、实处却连一口锅灶都没烧过气的假账。」"
+        },
+        {
+          "speaker": "谢清秋",
+          "kind": "dialogue",
+          "npc_id": "xie_qingqiu",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "正核对着空白水路，听剑楼主谢清秋摇着墨竹折扇登门低语：「天衡耳目已盯死西湖渡口。少侠若肯登我听剑楼公开接下十招，我便将林姑娘那柄碧荷油纸伞斜倚二楼栏边作诱饵，引开湖面暗哨，替她渡湖去见老船工争取一炷香。」"
         }
       ],
       "choices": [

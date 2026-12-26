@@ -1034,10 +1034,18 @@ func _build_top_right_hud(params: Dictionary) -> void:
 			MonthDirector.next_milestone_hint(_state),
 		]
 	else:
-		lantern.day_text = "慢\n养\n中" if slow_on else ("第\n" + day_ch + "\n日")
+		var ten_ch_on := bool(_flags().get("ch0_completed", false)) or bool(_flags().get("campaign_ten_chapter", false))
+		if slow_on:
+			lantern.day_text = "慢\n养\n中"
+			lantern.tooltip_text = "自由慢养中 · 不催主线 · 点击候时"
+		elif ten_ch_on:
+			lantern.day_text = "开剑\n" + day_ch + "\n日"
+			lantern.tooltip_text = "满月开剑 · 剑课第 %d 日 · %s · %s（点击候时）" % [day_n, _slot_label(), str(scene_info.get("label", ""))]
+		else:
+			lantern.day_text = "第\n" + day_ch + "\n日"
+			lantern.tooltip_text = "第 %d 日 · %s · %s（点击候时）" % [day_n, _slot_label(), str(scene_info.get("label", ""))]
 		lantern.slot_text = _slot_label()
 		lantern.scene_text = sc_short
-		lantern.tooltip_text = "自由慢养中 · 不催主线 · 点击候时" if slow_on else ("第 %d 日 · %s · %s（点击候时）" % [day_n, _slot_label(), str(scene_info.get("label", ""))])
 	lantern.clicked.connect(func() -> void:
 		WuxiaUiSfx.play(self, "lantern_chime", -6.5)
 		if month_on:
