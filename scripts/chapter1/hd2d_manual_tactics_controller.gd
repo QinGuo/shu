@@ -64,6 +64,14 @@ const BATTLE_BANTER_LINES: Dictionary = {
 	"xie_qingqiu_awaken": "谢清秋（折扇急点）：「烟雨起势，湖风骤紧——这最后几招可得跟紧我的步法！」",
 	"guantao_awaken": "余观涛（捋须沉声）：「小家伙不错嘛！既如此，师叔也不留力陪你打完这阵！」",
 	"xihu_chord": "西湖琴剑客（按弦轻弹）：「琴声替风声探路，断桥之上莫教音律绕了后背！」",
+	"situ_qingmo_awaken": "司徒清墨（按简长吟）：「竹简藏锋三十年，今朝便以《蜀道残谱》试你剑心！」",
+	"li_cangya_awaken": "厉苍崖（横阔刃冷喝）：「断崖风冷，连古铁都在啸——接我一记裂云！」",
+	"canglan_ke_awaken": "苍澜客（挽剑朗笑）：「三峡惊涛入剑锋，看你站不站得稳这湿滑石坪！」",
+	"chisong_zi_awaken": "赤松子（挥杖怒喝）：「炉火正盛，药气未散——想取灵露先过我赤松这一关！」",
+	"hua_qianluo_awaken": "花千络（甩出金梭）：「蜀锦染霞可不单单好看，小心我这缕金线封了你的剑路！」",
+	"pei_qingci_awaken": "裴清辞（合卷轻笑）：「诗成惊风雨，剑起不沾竹——请领教草堂细雨剑！」",
+	"liu_qianshang_awaken": "柳千盏（举碗朗笑）：「好剑好酒！泼洒半滴荷花酒，这一局便算老夫败！」",
+	"shen_qiushui_awaken": "沈秋水（拂落丹枫）：「观鱼不惊水，出剑不留痕——跟得上红枫落速再说！」",
 }
 const BATTLE_BANTER_SPEAKERS: Dictionary = {
 	"mo_red_mask": {"id": "boss_moxiaosheng", "name": "莫笑生"},
@@ -78,6 +86,14 @@ const BATTLE_BANTER_SPEAKERS: Dictionary = {
 	"xie_qingqiu_awaken": {"id": "ch2_xie_qingqiu", "name": "谢清秋"},
 	"guantao_awaken": {"id": "ch2_guantao_master", "name": "余观涛"},
 	"xihu_chord": {"id": "xihu_flute_scholar", "name": "西湖琴剑客"},
+	"situ_qingmo_awaken": {"id": "situ_qingmo", "name": "司徒清墨"},
+	"li_cangya_awaken": {"id": "li_cangya", "name": "厉苍崖"},
+	"canglan_ke_awaken": {"id": "canglan_ke", "name": "苍澜客"},
+	"chisong_zi_awaken": {"id": "chisong_zi", "name": "赤松子"},
+	"hua_qianluo_awaken": {"id": "hua_qianluo", "name": "花千络"},
+	"pei_qingci_awaken": {"id": "pei_qingci", "name": "裴清辞"},
+	"liu_qianshang_awaken": {"id": "liu_qianshang", "name": "柳千盏"},
+	"shen_qiushui_awaken": {"id": "shen_qiushui", "name": "沈秋水"},
 }
 
 const ULTIMATE_CUTIN_SPECS: Dictionary = {
@@ -268,6 +284,9 @@ var _auto_pilot_seq: int = 0
 var _auto_pilot_queued_skill_id: String = ""
 var _auto_pilot_queued_target: Vector2i = NO_CELL
 var _flank_followup_used_round: Dictionary = {}
+var _enemy_locked_intents: Dictionary = {}
+var _aegis_atk_used_round: Dictionary = {}
+var _aegis_guard_used_round: bool = false
 var _pending_after_anim: Callable
 var _battle_stats: Dictionary = {
 	"total_damage": 0,
@@ -278,6 +297,10 @@ var _battle_stats: Dictionary = {
 	"flank_hits": 0,
 	"combo_casts": 0,
 	"terrain_procs": 0,
+	"lock_dodges": 0,
+	"friendly_fire_tricks": 0,
+	"collision_chains": 0,
+	"pos_duets": 0,
 }
 var _battle_highlights: Array[String] = []
 
@@ -292,6 +315,10 @@ func _reset_battle_stats() -> void:
 		"flank_hits": 0,
 		"combo_casts": 0,
 		"terrain_procs": 0,
+		"lock_dodges": 0,
+		"friendly_fire_tricks": 0,
+		"collision_chains": 0,
+		"pos_duets": 0,
 	}
 	_battle_highlights.clear()
 
@@ -583,6 +610,9 @@ func set_manual_mode(enabled: bool) -> void:
 			if grid_off.has_method("set_threat_cells"):
 				var empty_t: Array[Vector2i] = []
 				grid_off.call("set_threat_cells", empty_t)
+			if grid_off.has_method("set_locked_cells"):
+				var empty_l: Array[Vector2i] = []
+				grid_off.call("set_locked_cells", empty_l)
 			if grid_off.has_method("set_tactical_state"):
 				var empty_c: Array[Vector2i] = []
 				grid_off.call("set_tactical_state", empty_c, empty_c, empty_c, empty_c, empty_c, empty_c)
@@ -769,6 +799,9 @@ func _init_unit_states() -> void:
 	_boss_half_barked.clear()
 	_banter_fired.clear()
 	_enemy_sig_cutin_used.clear()
+	_enemy_locked_intents.clear()
+	_aegis_atk_used_round.clear()
+	_aegis_guard_used_round = false
 	_dual_master_phase = 1
 	_dual_master_stand_triggered = false
 	_dual_villain_cross_cutin_used = false
@@ -896,6 +929,8 @@ func _begin_player_round() -> void:
 	_lianzhan_used_round = 0
 	_drum_buff_round = false
 	_flank_followup_used_round.clear()
+	_aegis_atk_used_round.clear()
+	_aegis_guard_used_round = false
 	_hero_move_origin = NO_CELL
 	_hero_move_triggered_mech = false
 	_tick_statuses()
@@ -957,6 +992,7 @@ func _begin_player_round() -> void:
 	if _hero_queue.is_empty():
 		_execute_enemy_round()
 		return
+	_seed_enemy_locked_intents_for_round()
 	_activate_next_hero()
 	capture_turn_snapshot()
 
@@ -1149,7 +1185,7 @@ func unit_status_labels(unit_idx: int) -> Array[String]:
 		if int(st.get(sid, 0)) > 0:
 			out.append("%s%d" % [STATUS_LABELS[sid], int(st[sid])])
 	var u: Dictionary = _battle.units[unit_idx]
-	if bool(u.get("charging", false)):
+	if bool(u.get("charging", false)) or _enemy_locked_intents.has(unit_idx):
 		out.append(STATUS_LABELS["charge"])
 	if int(_ward_turns.get(unit_idx, 0)) > 0:
 		out.append(STATUS_LABELS["ward"])
@@ -1238,6 +1274,10 @@ func get_battle_report() -> Dictionary:
 		"flank_hits": int(_battle_stats.get("flank_hits", 0)),
 		"combo_casts": int(_battle_stats.get("combo_casts", 0)),
 		"terrain_procs": int(_battle_stats.get("terrain_procs", 0)),
+		"lock_dodges": int(_battle_stats.get("lock_dodges", 0)),
+		"friendly_fire_tricks": int(_battle_stats.get("friendly_fire_tricks", 0)),
+		"collision_chains": int(_battle_stats.get("collision_chains", 0)),
+		"pos_duets": int(_battle_stats.get("pos_duets", 0)),
 		"highlights": _battle_highlights.duplicate(),
 		"rounds": maxi(1, int(_battle.tick)) if _battle != null else 1,
 		"style_id": str(_build_profile.get("style_id", "style_songfeng")),
@@ -1447,6 +1487,46 @@ func _emit_awakening_cutin(unit_idx: int) -> void:
 			sub = "「好小子，且接师叔一式青松破岳！」 · 剑势全开"
 			_try_play_battle_voice("bark_guantao_awaken", "guantao", true)
 			seal = "真传"
+		"situ_qingmo":
+			title = "司徒清墨 · 古谱藏锋"
+			sub = "「墨韵化剑，且接残谱终章！」 · 剑意凝实"
+			seal = "藏经"
+			_emit_battle_banter("situ_qingmo_awaken")
+		"li_cangya":
+			title = "厉苍崖 · 断崖万剑鸣"
+			sub = "「百剑齐啸，莫退半步！」 · 破甲蓄势"
+			seal = "剑狂"
+			_emit_battle_banter("li_cangya_awaken")
+		"canglan_ke":
+			title = "苍澜客 · 三峡分浪剑"
+			sub = "「借三峡惊浪，试你下盘！」 · 水剑急袭"
+			seal = "水剑"
+			_emit_battle_banter("canglan_ke_awaken")
+		"chisong_zi":
+			title = "赤松子 · 丹霞护鼎火"
+			sub = "「火盛鼎鸣，接我重杖一击！」 · 烈锋加身"
+			seal = "丹火"
+			_emit_battle_banter("chisong_zi_awaken")
+		"hua_qianluo":
+			title = "花千络 · 金梭漫霞"
+			sub = "「朱霞缠丝，看你怎么脱身！」 · 快刃连击"
+			seal = "绣刃"
+			_emit_battle_banter("hua_qianluo_awaken")
+		"pei_qingci":
+			title = "裴清辞 · 草堂秋风剑"
+			sub = "「诗韵化锋，竹露不落！」 · 剑势轻灵"
+			seal = "诗剑"
+			_emit_battle_banter("pei_qingci_awaken")
+		"liu_qianshang":
+			title = "柳千盏 · 醉荷踏浪剑"
+			sub = "「酒浓剑热，接我一式泼墨醉！」 · 醉步诡锋"
+			seal = "醉荷"
+			_emit_battle_banter("liu_qianshang_awaken")
+		"shen_qiushui":
+			title = "沈秋水 · 丹枫惊鲤"
+			sub = "「枫落无声，剑至如水！」 · 疾风追刺"
+			seal = "丹枫"
+			_emit_battle_banter("shen_qiushui_awaken")
 	dramatic_cutin.emit("boss_awaken", uid, title, sub, seal)
 	combat_mood_triggered.emit(uid, uname, false, "fierce", "剑意觉醒", 1.7)
 	_play_stage_audio("cutin_gong", 1.0)
@@ -1616,6 +1696,10 @@ func hud_state() -> Dictionary:
 		"year_bond_tier": _year_bond_tier,
 		"charge_breaks": int(_battle_stats.get("charge_breaks", 0)),
 		"combo_casts": int(_battle_stats.get("combo_casts", 0)),
+		"pos_duets": int(_battle_stats.get("pos_duets", 0)),
+		"lock_dodges": int(_battle_stats.get("lock_dodges", 0)),
+		"collision_chains": int(_battle_stats.get("collision_chains", 0)),
+		"friendly_fire_tricks": int(_battle_stats.get("friendly_fire_tricks", 0)),
 		"forecast": _forecast_lbl.text if is_instance_valid(_forecast_lbl) else "",
 	}
 	if _battle != null and _battle.has_meta("ch0_tutorial_skirmish") and _active_hero == 0:
@@ -1631,7 +1715,7 @@ func hud_state() -> Dictionary:
 		var any_enemy_charging := false
 		for ei_chk in _battle.units.size():
 			var eu_chk: Dictionary = _battle.units[ei_chk]
-			if int(eu_chk.get("team", 0)) == 1 and int(eu_chk.get("hp", 0)) > 0 and bool(eu_chk.get("charging", false)):
+			if int(eu_chk.get("team", 0)) == 1 and int(eu_chk.get("hp", 0)) > 0 and (bool(eu_chk.get("charging", false)) or _enemy_locked_intents.has(ei_chk)):
 				any_enemy_charging = true
 				break
 		var u: Dictionary = _battle.units[_active_hero]
@@ -1723,7 +1807,7 @@ func hud_state() -> Dictionary:
 				"name": str(eu.get("short_name", eu.get("name", ""))),
 				"team": 1,
 				"active": _turn_phase == "animating_enemy",
-				"charging": bool(eu.get("charging", false)),
+				"charging": bool(eu.get("charging", false)) or _enemy_locked_intents.has(i),
 				"dead": e_dead,
 				"intent": e_intent,
 			}
@@ -1741,6 +1825,7 @@ func hud_state() -> Dictionary:
 					"stunned": int(eu.get("mo_stun_turns", 0)) > 0 or int(eu.get("interrupted_beat", -1)) >= int(_battle.tick),
 					"debuffed": has_status(i, "flaw") or has_status(i, "inner") or has_status(i, "poison"),
 					"charging": bool(e_intent.get("charging", false)),
+					"locked": bool(e_intent.get("locked", false)),
 					"label": str(e_intent.get("label", "")),
 					"est_damage": int(e_intent.get("est_damage", 0)),
 					"range": int(e_intent.get("range", 1)),
@@ -1772,7 +1857,7 @@ func hud_state() -> Dictionary:
 				"statuses": unit_status_labels(hi),
 				"stunned": int(hu.get("mo_stun_turns", 0)) > 0 or int(hu.get("interrupted_beat", -1)) >= int(_battle.tick),
 				"facing": "右" if (_unit_facing.get(hi, Vector2.LEFT) as Vector2).x >= 0.0 else "左",
-				"charging": bool(hu.get("charging", false)),
+				"charging": bool(hu.get("charging", false)) or _enemy_locked_intents.has(hi),
 				"threat_count": _preview_threat.size() if is_hov_enemy else 0,
 				"intent": predict_enemy_intent(hi) if is_hov_enemy else {},
 			}
@@ -1883,6 +1968,10 @@ func capture_turn_snapshot() -> void:
 		"relic_star_used_round": _relic_star_used_round,
 		"lianzhan_used_round": _lianzhan_used_round,
 		"drum_buff_round": _drum_buff_round,
+		"enemy_locked_intents": _enemy_locked_intents.duplicate(true),
+		"flank_followup_used_round": _flank_followup_used_round.duplicate(true),
+		"aegis_atk_used_round": _aegis_atk_used_round.duplicate(true),
+		"aegis_guard_used_round": _aegis_guard_used_round,
 	}
 	_turn_snapshot_dirty = false
 
@@ -1928,6 +2017,10 @@ func undo_turn_snapshot() -> bool:
 	_relic_star_used_round = bool(_turn_snapshot.get("relic_star_used_round", false))
 	_lianzhan_used_round = int(_turn_snapshot.get("lianzhan_used_round", 0))
 	_drum_buff_round = bool(_turn_snapshot.get("drum_buff_round", false))
+	_enemy_locked_intents = (_turn_snapshot.get("enemy_locked_intents", {}) as Dictionary).duplicate(true)
+	_flank_followup_used_round = (_turn_snapshot.get("flank_followup_used_round", {}) as Dictionary).duplicate(true)
+	_aegis_atk_used_round = (_turn_snapshot.get("aegis_atk_used_round", {}) as Dictionary).duplicate(true)
+	_aegis_guard_used_round = bool(_turn_snapshot.get("aegis_guard_used_round", false))
 	_hero_moved = false
 	_hero_move_origin = NO_CELL
 	_hero_move_triggered_mech = false
@@ -2099,6 +2192,33 @@ func predict_enemy_intent(enemy_idx: int) -> Dictionary:
 				best_d = d
 				target_idx = ai
 				target_name = str(au.get("short_name", au.get("name", "江砚秋")))
+	if _enemy_locked_intents.has(enemy_idx):
+		var lock_d: Dictionary = _enemy_locked_intents[enemy_idx]
+		var lock_dmg := maxi(1, int(lock_d.get("damage", maxi(4, int(u.get("power", 4)) + 2))))
+		var lock_hint := "朱砂锁格杀招 · 落点已定"
+		if has_status(enemy_idx, "inner"):
+			lock_dmg = maxi(1, lock_dmg - 2)
+			lock_hint += "/内伤减攻"
+		if has_status(enemy_idx, "blind"):
+			lock_dmg = maxi(1, lock_dmg / 2)
+			lock_hint += "/失明减半"
+		var lock_cells_copy: Array[Vector2i] = []
+		for lc_v: Variant in (lock_d.get("cells", []) as Array):
+			if lc_v is Vector2i:
+				lock_cells_copy.append(lc_v as Vector2i)
+		return {
+			"label": str(lock_d.get("label", "朱砂锁刃")),
+			"est_damage": lock_dmg,
+			"range": maxi(1, int(lock_d.get("range", 2))),
+			"charging": true,
+			"locked": true,
+			"cells": lock_cells_copy,
+			"effect": "lock_zone",
+			"hint": lock_hint,
+			"target_idx": int(lock_d.get("target_idx", target_idx)),
+			"target_name": str(lock_d.get("target_name", target_name)),
+			"counter_hint": "步法避红框 / 震退拆锁 / 破势断招 / 推敌借刀",
+		}
 	if bool(u.get("charging", false)):
 		return {
 			"label": str(u.get("charging_label", "蓄势重招")),
@@ -2634,12 +2754,175 @@ func _skill_build_multiplier(hero_idx: int, sk: Dictionary) -> float:
 	return mult
 
 
+func is_enemy_locked(enemy_idx: int) -> bool:
+	return _enemy_locked_intents.has(enemy_idx)
+
+
+func set_enemy_locked_intent(enemy_idx: int, cells: Array[Vector2i], label := "朱砂锁刃", damage := 5, target_idx := 0) -> void:
+	if _battle == null or enemy_idx < 0 or enemy_idx >= _battle.units.size() or cells.is_empty():
+		return
+	var clean_cells: Array[Vector2i] = []
+	for c: Vector2i in cells:
+		if _is_in_board(c) and c not in _battle.obstacles and c not in clean_cells:
+			clean_cells.append(c)
+	if clean_cells.is_empty():
+		return
+	var t_name := "我方"
+	if target_idx >= 0 and target_idx < _battle.units.size():
+		var tu: Dictionary = _battle.units[target_idx]
+		t_name = str(tu.get("short_name", tu.get("name", "我方")))
+	_enemy_locked_intents[enemy_idx] = {
+		"cells": clean_cells,
+		"label": label,
+		"damage": maxi(2, damage),
+		"target_idx": target_idx,
+		"target_name": t_name,
+		"range": 2,
+	}
+
+
+func _append_lock_cell(arr: Array[Vector2i], cand: Vector2i, enemy_cell: Vector2i) -> void:
+	if cand != enemy_cell and _is_in_board(cand) and cand not in _battle.obstacles and cand not in arr:
+		arr.append(cand)
+
+
+func _compute_enemy_lock_spec(enemy_idx: int, avoid_target_idx := -1) -> Dictionary:
+	if _battle == null or enemy_idx < 0 or enemy_idx >= _battle.units.size():
+		return {}
+	var eu: Dictionary = _battle.units[enemy_idx]
+	if int(eu.get("team", 0)) != 1 or int(eu.get("hp", 0)) <= 0 or bool(eu.get("cargo", false)) or bool(eu.get("gate", false)):
+		return {}
+	var e_cell: Vector2i = eu.get("cell", NO_CELL)
+	if not _is_in_board(e_cell):
+		return {}
+	var best_ai := -1
+	var best_dist := 999
+	for pass_i in 2:
+		for ai in _battle.units.size():
+			if pass_i == 0 and ai == avoid_target_idx:
+				continue
+			var au: Dictionary = _battle.units[ai]
+			if int(au.get("team", 1)) != 0 or int(au.get("hp", 0)) <= 0 or bool(au.get("cargo", false)) or bool(au.get("gate", false)):
+				continue
+			var ac: Vector2i = au.get("cell", NO_CELL)
+			var d := int(_battle.call("distance", e_cell, ac))
+			if d <= 4 and d < best_dist:
+				best_dist = d
+				best_ai = ai
+		if best_ai >= 0:
+			break
+	if best_ai < 0:
+		return {}
+	var target_u: Dictionary = _battle.units[best_ai]
+	var a_cell: Vector2i = target_u["cell"]
+	var dir_idx := _best_hex_dir(_cell_to_world(e_cell), _cell_to_world(a_cell))
+	var role := str(eu.get("role", ""))
+	var is_ranged := role in ["ranged", "bombardier"] or int(eu.get("reach", 1)) >= 2
+	var is_boss := int(eu.get("max_hp", 10)) >= 22
+	var cells: Array[Vector2i] = []
+	var lbl := "朱砂锁刃"
+	if best_dist <= 1:
+		for off: int in [0, -1, 1]:
+			_append_lock_cell(cells, _step_hex(e_cell, posmod(dir_idx + off, 6)), e_cell)
+		_append_lock_cell(cells, a_cell, e_cell)
+		lbl = "裂地横斩" if is_boss else "横锋锁阵"
+	elif best_dist == 2:
+		_append_lock_cell(cells, _step_hex(e_cell, dir_idx), e_cell)
+		_append_lock_cell(cells, a_cell, e_cell)
+		if is_ranged or is_boss:
+			_append_lock_cell(cells, _step_hex(a_cell, dir_idx), e_cell)
+		lbl = "流箭贯阵" if is_ranged else "贯阵锁刺"
+	else:
+		if not is_ranged and not is_boss and best_dist > 3:
+			return {}
+		_append_lock_cell(cells, a_cell, e_cell)
+		_append_lock_cell(cells, _step_hex(a_cell, dir_idx), e_cell)
+		_append_lock_cell(cells, _step_hex(a_cell, posmod(dir_idx + 2, 6)), e_cell)
+		lbl = "流箭锁阵" if is_ranged else "踏步裂斩"
+	if cells.is_empty():
+		return {}
+	return {
+		"cells": cells,
+		"label": lbl,
+		"damage": maxi(4, int(eu.get("power", 4)) + (3 if is_boss else 2)),
+		"target_idx": best_ai,
+		"target_name": str(target_u.get("short_name", target_u.get("name", "江砚秋"))),
+		"range": best_dist,
+	}
+
+
+func _seed_enemy_locked_intents_for_round() -> void:
+	_enemy_locked_intents.clear()
+	if _battle == null or _battle.has_meta("puzzle_spec") or _battle.has_meta("ch0_tutorial_skirmish"):
+		return
+	var candidates: Array[Dictionary] = []
+	for ei in _battle.units.size():
+		var eu: Dictionary = _battle.units[ei]
+		if int(eu.get("team", 0)) != 1 or int(eu.get("hp", 0)) <= 0 or bool(eu.get("cargo", false)) or bool(eu.get("gate", false)):
+			continue
+		if int(eu.get("power", 0)) <= 0 or bool(eu.get("charging", false)):
+			continue
+		if int(eu.get("mo_stun_turns", 0)) > 0 or int(eu.get("interrupted_beat", -1)) >= int(_battle.tick):
+			continue
+		var spec := _compute_enemy_lock_spec(ei)
+		if spec.is_empty():
+			continue
+		var role := str(eu.get("role", ""))
+		var sc := (5 - int(spec.get("range", 3))) * 10
+		if role in ["ranged", "bombardier"]:
+			sc += 28
+		if int(eu.get("max_hp", 10)) >= 22:
+			sc += 18
+		sc += ((int(_battle.tick) + ei) % 3) * 3
+		candidates.append({"idx": ei, "score": sc, "spec": spec})
+	if candidates.is_empty():
+		return
+	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["score"]) > int(b["score"]))
+	var max_locks := 2 if (candidates.size() >= 3 and int(_battle.tick) >= 1) else 1
+	var used_target := -1
+	for c_idx in mini(max_locks, candidates.size()):
+		var c_entry: Dictionary = candidates[c_idx]
+		var ei_pick := int(c_entry["idx"])
+		var spec_pick: Dictionary = c_entry["spec"]
+		if c_idx > 0 and used_target >= 0:
+			var alt_spec := _compute_enemy_lock_spec(ei_pick, used_target)
+			if not alt_spec.is_empty():
+				spec_pick = alt_spec
+		_enemy_locked_intents[ei_pick] = spec_pick
+		used_target = int(spec_pick.get("target_idx", -1))
+
+
+func get_all_locked_danger_cells() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	if _battle == null:
+		return out
+	var seen: Dictionary = {}
+	for ei in _battle.units.size():
+		var eu: Dictionary = _battle.units[ei]
+		if int(eu.get("team", 0)) != 1 or int(eu.get("hp", 0)) <= 0:
+			continue
+		if _enemy_locked_intents.has(ei) or bool(eu.get("charging", false)):
+			for lc: Vector2i in compute_charging_danger_cells(ei):
+				if not seen.has(lc):
+					seen[lc] = true
+					out.append(lc)
+	return out
+
+
 func compute_charging_danger_cells(enemy_idx: int) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	if _battle == null or enemy_idx < 0 or enemy_idx >= _battle.units.size():
 		return out
 	var u: Dictionary = _battle.units[enemy_idx]
-	if int(u.get("team", 0)) != 1 or int(u.get("hp", 0)) <= 0 or not bool(u.get("charging", false)):
+	if int(u.get("team", 0)) != 1 or int(u.get("hp", 0)) <= 0:
+		return out
+	if _enemy_locked_intents.has(enemy_idx):
+		var lock_d: Dictionary = _enemy_locked_intents[enemy_idx]
+		for lc_v: Variant in (lock_d.get("cells", []) as Array):
+			if lc_v is Vector2i:
+				out.append(lc_v as Vector2i)
+		return out
+	if not bool(u.get("charging", false)):
 		return out
 	var origin: Vector2i = u.get("cell", NO_CELL)
 	if not _is_in_board(origin):
@@ -2662,12 +2945,149 @@ func compute_charging_danger_cells(enemy_idx: int) -> Array[Vector2i]:
 	return out
 
 
+func _expose_unit_back_to(enemy_idx: int, attacker_cell: Vector2i) -> void:
+	if _battle == null or enemy_idx < 0 or enemy_idx >= _battle.units.size():
+		return
+	var eu: Dictionary = _battle.units[enemy_idx]
+	var ecell: Vector2i = eu.get("cell", NO_CELL)
+	var aw := _cell_to_world(attacker_cell)
+	var ew := _cell_to_world(ecell)
+	var away := Vector2(ew.x - aw.x, ew.z - aw.z)
+	if away.length_squared() < 0.0001:
+		away = Vector2.RIGHT
+	else:
+		away = away.normalized()
+	_unit_facing[enemy_idx] = away
+	_sync_standee_facing(enemy_idx, away)
+
+
+func _preview_knockback_outcome(attacker_cell: Vector2i, target_idx: int, push_steps := 1) -> Dictionary:
+	if _battle == null or target_idx < 0 or target_idx >= _battle.units.size() or not _is_in_board(attacker_cell):
+		return {}
+	var target_u: Dictionary = _battle.units[target_idx]
+	var start_cell: Vector2i = target_u.get("cell", NO_CELL)
+	if not _is_in_board(start_cell):
+		return {}
+	var t_spec := _active_terrain_spec()
+	var eff_steps := maxi(1, push_steps) + int(t_spec.get("wet_push_extra", 0))
+	var push_dir := _best_hex_dir(_cell_to_world(attacker_cell), _cell_to_world(start_cell))
+	var mech_cells: Array = _battle.call("get_mechanism_cells") if _battle.has_method("get_mechanism_cells") else []
+	var cur_push := start_cell
+	var moved_steps := 0
+	var blocked_cell := NO_CELL
+	var crash_kind := ""
+	var other_idx := -1
+	for _ps in eff_steps:
+		var next_p := _step_hex(cur_push, push_dir)
+		if next_p in mech_cells:
+			blocked_cell = next_p
+			crash_kind = "monolith"
+			break
+		if not _is_in_board(next_p) or next_p in _battle.obstacles:
+			blocked_cell = next_p
+			crash_kind = "wall"
+			break
+		var occ := int(_battle.call("unit_at", next_p))
+		if occ >= 0 and occ != target_idx:
+			var ou: Dictionary = _battle.units[occ]
+			if int(ou.get("team", 0)) == 1 and int(ou.get("hp", 0)) > 0 and not bool(ou.get("gate", false)) and not bool(ou.get("cargo", false)):
+				blocked_cell = next_p
+				crash_kind = "enemy"
+				other_idx = occ
+			else:
+				blocked_cell = next_p
+				crash_kind = "wall"
+			break
+		cur_push = next_p
+		moved_steps += 1
+	var raw_edge := int(t_spec.get("edge_push_dmg", 0))
+	var edge_hit_dmg := 0
+	var crash_dmg := 0
+	if crash_kind in ["enemy", "monolith"]:
+		crash_dmg = 3
+	elif raw_edge > 0 and (cur_push.y == 0 or cur_push.y == _battle.board_size.y - 1 or moved_steps == 0):
+		edge_hit_dmg = raw_edge
+	elif crash_kind == "wall":
+		crash_dmg = 3
+	var into_lock_zone := false
+	for lk_ei_v: Variant in _enemy_locked_intents.keys():
+		var lk_ei := int(lk_ei_v)
+		if lk_ei == target_idx:
+			continue
+		var lk_d: Dictionary = _enemy_locked_intents[lk_ei]
+		for c_v: Variant in (lk_d.get("cells", []) as Array):
+			if c_v is Vector2i and (c_v as Vector2i) == cur_push:
+				into_lock_zone = true
+				break
+	return {
+		"steps": moved_steps,
+		"landing": cur_push,
+		"blocked_cell": blocked_cell,
+		"crash_kind": crash_kind,
+		"other_idx": other_idx,
+		"edge_dmg": edge_hit_dmg,
+		"crash_dmg": crash_dmg,
+		"into_lock_zone": into_lock_zone,
+		"breaks_self_lock": _enemy_locked_intents.has(target_idx) and (moved_steps > 0 or blocked_cell != NO_CELL),
+	}
+
+
+func _ally_flank_reach(ally_u: Dictionary) -> int:
+	var uid := str(ally_u.get("id", ""))
+	var uname := str(ally_u.get("name", ""))
+	if uid in ["xiaotang", "fellow_xiaotang", "yunzhou", "fellow_yunzhou", "ally_moxiaosheng"] or "小棠" in uname or "云舟" in uname or "笑生" in uname:
+		return 2
+	if uid in ["chuxi", "fellow_chuxi"] or "楚汐" in uname:
+		return 2 if str(ally_u.get("weapon_variant", _build_profile.get("chuxi_weapon", "fan"))) == "umbrella" else 1
+	if uid in ["hongying", "fellow_hongying"] or "红缨" in uname:
+		return 2 if str(ally_u.get("weapon_variant", _build_profile.get("hongying_weapon", "spear"))) != "blades" else 1
+	return maxi(1, mini(2, int(ally_u.get("reach", 1))))
+
+
+func _companion_duet_spec(ally_idx: int) -> Dictionary:
+	if _battle == null or ally_idx < 0 or ally_idx >= _battle.units.size():
+		return {"title": "夹击合璧", "mult": 0.60, "flaw": true, "color": "#ffd268", "form": "strike_a_fast"}
+	var au: Dictionary = _battle.units[ally_idx]
+	var uid := str(au.get("id", ""))
+	var uname := str(au.get("name", ""))
+	if ally_idx == 0 or uid in ["jiang", "hero"] or "砚秋" in uname:
+		return {"title": "松风合璧", "mult": 0.65, "flaw": true, "self_qi": 10, "color": "#66e2b4", "form": "songfeng_pierce"}
+	if uid in ["hongying", "fellow_hongying"] or "红缨" in uname:
+		return {"title": "烈凰合璧", "mult": 0.72, "shatter": 1, "color": "#ff6e4a", "form": "windup_strike_b"}
+	if uid in ["chuxi", "fellow_chuxi"] or "楚汐" in uname:
+		return {"title": "清澜合璧", "mult": 0.62, "team_qi": 10, "color": "#58d8c2", "form": "windup_strike_a"}
+	if uid in ["xiaotang", "fellow_xiaotang"] or "小棠" in uname:
+		return {"title": "青囊合璧", "mult": 0.58, "poison": 2, "ally_heal": 3, "color": "#5ee8a8", "form": "chuanyun_thrust"}
+	if uid in ["yunzhou", "fellow_yunzhou"] or "云舟" in uname:
+		return {"title": "玄机合璧", "mult": 0.64, "inner": 2, "break_lock": true, "color": "#7cb2ff", "form": "tinglan_frost_pierce"}
+	if uid == "ally_xiaozhige" or "止戈" in uname:
+		return {"title": "天衡合璧", "mult": 0.68, "shatter": 1, "ward_attacker": true, "color": "#e2b857", "form": "windup_strike_b"}
+	if uid == "ally_moxiaosheng" or "笑生" in uname:
+		return {"title": "幻戏合璧", "mult": 0.70, "blind": 1, "flaw": true, "color": "#d85c72", "form": "strike_a_fast"}
+	return {"title": "寒梅合璧", "mult": 0.68, "flaw": true, "color": "#8ce8ff", "form": "tinglan_frost_pierce"}
+
+
+func _find_aegis_partner(unit_idx: int, at_cell: Vector2i) -> int:
+	if _battle == null or not _is_in_board(at_cell):
+		return -1
+	for ai in _battle.units.size():
+		if ai == unit_idx:
+			continue
+		var au: Dictionary = _battle.units[ai]
+		if int(au.get("team", 1)) != 0 or int(au.get("hp", 0)) <= 0 or bool(au.get("cargo", false)) or bool(au.get("gate", false)):
+			continue
+		if int(_battle.call("distance", at_cell, au.get("cell", NO_CELL))) == 1:
+			return ai
+	return -1
+
+
 func _find_flanking_ally(attacker_idx: int, attacker_cell: Vector2i, target_cell: Vector2i) -> int:
 	if _battle == null or not _is_in_board(attacker_cell) or not _is_in_board(target_cell):
 		return -1
 	var aw := _cell_to_world(attacker_cell)
 	var tw := _cell_to_world(target_cell)
 	var atk_dir := Vector2(tw.x - aw.x, tw.z - aw.z).normalized()
+	var best_ranged_ai := -1
 	for ai in _battle.units.size():
 		if ai == attacker_idx:
 			continue
@@ -2675,13 +3095,18 @@ func _find_flanking_ally(attacker_idx: int, attacker_cell: Vector2i, target_cell
 		if int(au.get("team", 1)) != 0 or int(au.get("hp", 0)) <= 0 or bool(au.get("cargo", false)) or bool(au.get("gate", false)):
 			continue
 		var acell: Vector2i = au.get("cell", NO_CELL)
-		if int(_battle.call("distance", acell, target_cell)) != 1:
+		var dist_a := int(_battle.call("distance", acell, target_cell))
+		var max_f := _ally_flank_reach(au)
+		if dist_a > max_f or dist_a <= 0:
 			continue
 		var alw := _cell_to_world(acell)
 		var al_dir := Vector2(tw.x - alw.x, tw.z - alw.z).normalized()
-		if atk_dir.dot(al_dir) <= 0.25:
-			return ai
-	return -1
+		if atk_dir.dot(al_dir) <= 0.28:
+			if dist_a == 1:
+				return ai
+			if best_ranged_ai < 0:
+				best_ranged_ai = ai
+	return best_ranged_ai
 
 
 func _find_direct_target_approach(hero_idx: int, target_cell: Vector2i, sk: Dictionary) -> Dictionary:
@@ -2700,13 +3125,9 @@ func _find_direct_target_approach(hero_idx: int, target_cell: Vector2i, sk: Dict
 		return {"valid": false}
 	var hero_cell: Vector2i = _battle.units[hero_idx]["cell"]
 	var t_spec := _active_terrain_spec()
-	var edge_dmg := int(t_spec.get("edge_push_dmg", 0))
 	var chg_danger: Dictionary = {}
-	for ei in _battle.units.size():
-		var eu: Dictionary = _battle.units[ei]
-		if int(eu.get("team", 0)) == 1 and int(eu.get("hp", 0)) > 0 and bool(eu.get("charging", false)):
-			for dc: Vector2i in compute_charging_danger_cells(ei):
-				chg_danger[dc] = true
+	for dc: Vector2i in get_all_locked_danger_cells():
+		chg_danger[dc] = true
 	var best_score := -99999.0
 	var best_cand := NO_CELL
 	var best_aoe: Array[Vector2i] = []
@@ -2720,16 +3141,19 @@ func _find_direct_target_approach(hero_idx: int, target_cell: Vector2i, sk: Dict
 		var pos_mult := float(pinfo["mult"])
 		var score := (pos_mult - 1.0) * 100.0 + float(hits.size()) * 14.0
 		if _find_flanking_ally(hero_idx, cand, target_cell) >= 0:
-			score += 22.0
-		if edge_dmg > 0 and (shape == "single_push" or int(sk.get("push", 0)) > 0):
-			var pdir := _best_hex_dir(_cell_to_world(cand), _cell_to_world(target_cell))
-			var pdst := _step_hex(target_cell, pdir)
-			if pdst.y == 0 or pdst.y == _battle.board_size.y - 1 or not _is_hex_open(pdst):
-				score += 20.0
+			score += 24.0
+		elif _find_aegis_partner(hero_idx, cand) >= 0:
+			score += 12.0
+		if shape == "single_push" or int(sk.get("push", 0)) > 0:
+			var kb := _preview_knockback_outcome(cand, occ_t, maxi(1, int(sk.get("push", 1))))
+			if int(kb.get("crash_dmg", 0)) > 0 or int(kb.get("edge_dmg", 0)) > 0:
+				score += 24.0
+			if bool(kb.get("into_lock_zone", false)) or bool(kb.get("breaks_self_lock", false)):
+				score += 26.0
 		if not t_spec.is_empty() and _is_on_terrain_cell(cand, t_spec):
 			score += 12.0
 		if chg_danger.has(cand):
-			score -= 14.0
+			score -= 18.0
 		score -= float(_battle.call("distance", hero_cell, cand)) * 0.5
 		if score > best_score:
 			best_score = score
@@ -2792,16 +3216,16 @@ func _update_tactical_grid_preview() -> void:
 				if not t_seen.has(htc):
 					t_seen[htc] = true
 					_preview_threat.append(htc)
-	# Always surface charging enemy danger zones directly on the battlefield ground!
-	for ei2: int in _battle.units.size():
-		var eu2: Dictionary = _battle.units[ei2]
-		if int(eu2.get("team", 0)) == 1 and int(eu2.get("hp", 0)) > 0 and bool(eu2.get("charging", false)):
-			for tc2: Vector2i in compute_charging_danger_cells(ei2):
-				if not t_seen.has(tc2):
-					t_seen[tc2] = true
-					_preview_threat.append(tc2)
+	# Always surface charging & locked enemy kill-zones directly on the battlefield ground!
+	var locked_cells: Array[Vector2i] = get_all_locked_danger_cells()
+	for tc2: Vector2i in locked_cells:
+		if not t_seen.has(tc2):
+			t_seen[tc2] = true
+			_preview_threat.append(tc2)
 	if grid.has_method("set_threat_cells"):
 		grid.call("set_threat_cells", _preview_threat)
+	if grid.has_method("set_locked_cells"):
+		grid.call("set_locked_cells", locked_cells)
 	if grid.has_method("set_tactical_state"):
 		grid.call("set_tactical_state", act_cells, _reachable_hexes, _preview_aoe, _preview_hits, allies, enemies)
 	_push_facings_to_grid()
@@ -2860,10 +3284,36 @@ func _refresh_command_ui() -> void:
 				var atk_from := _best_blink_flank_cell(preview_origin, hc) if str(sk.get("shape", "")) == "blink_flank" else preview_origin
 				var pinfo := _positioning_info(atk_from, uid)
 				var eff_pos_mult := maxf(1.20, float(pinfo["mult"])) if str(sk.get("shape", "")) == "blink_flank" else float(pinfo["mult"])
-				var raw_dmg := maxi(1, roundi(float(u.get("power", 4)) * _skill_build_multiplier(_active_hero, sk) * eff_pos_mult))
-				var brk := " + 破招断势!" if (bool(sk.get("breaks", false)) and bool(_battle.units[uid].get("charging", false))) else ""
-				var has_flank_ally := (not bool(sk.get("combo", false)) and not _flank_followup_used_round.has(_active_hero) and _find_flanking_ally(_active_hero, preview_origin, hc) >= 0)
-				var flank_note := " + 夹击!" if has_flank_ally else ""
+				var aegis_partner := _find_aegis_partner(_active_hero, atk_from) if not bool(sk.get("combo", false)) else -1
+				var aegis_mult := 1.15 if aegis_partner >= 0 else 1.0
+				var raw_dmg := maxi(1, roundi(float(u.get("power", 4)) * _skill_build_multiplier(_active_hero, sk) * eff_pos_mult * aegis_mult))
+				var is_enemy_chg_or_lock := bool(_battle.units[uid].get("charging", false)) or _enemy_locked_intents.has(uid)
+				var can_break_now := (bool(sk.get("breaks", false)) or eff_pos_mult >= 1.30) and is_enemy_chg_or_lock
+				if can_break_now:
+					raw_dmg += 3
+				var brk := " + 破势断锁!" if (can_break_now and _enemy_locked_intents.has(uid)) else (" + 破招断势!" if can_break_now else "")
+				var flank_ally_i := _find_flanking_ally(_active_hero, atk_from, hc) if (not bool(sk.get("combo", false)) and not _flank_followup_used_round.has(_active_hero)) else -1
+				var duet_title := str(_companion_duet_spec(flank_ally_i).get("title", "夹击合璧")) if flank_ally_i >= 0 else ""
+				var flank_note := (" + %s!" % duet_title) if flank_ally_i >= 0 else (" + 并肩+15%!" if aegis_partner >= 0 else "")
+				var push_note := ""
+				if str(sk.get("shape", "")) == "single_push" or int(sk.get("push", 0)) > 0:
+					var kb_prev := _preview_knockback_outcome(atk_from, uid, maxi(1, int(sk.get("push", 1))))
+					var kb_kind := str(kb_prev.get("crash_kind", ""))
+					var kb_c_dmg := int(kb_prev.get("crash_dmg", 0))
+					var kb_e_dmg := int(kb_prev.get("edge_dmg", 0))
+					raw_dmg += kb_c_dmg + kb_e_dmg
+					if kb_kind == "enemy":
+						push_note += " + 撞人双破背+3!"
+					elif kb_kind == "monolith":
+						push_note += " + 撞碑引雷+3!"
+					elif kb_e_dmg > 0:
+						push_note += " + 逼水+%d!" % kb_e_dmg
+					elif kb_kind == "wall":
+						push_note += " + 撞壁露背+3!"
+					if bool(kb_prev.get("into_lock_zone", false)):
+						push_note += " + 推入锁格借刀!"
+					elif bool(kb_prev.get("breaks_self_lock", false)) and brk.is_empty():
+						push_note += " + 震散锁格!"
 				var rel_hint := ""
 				if _active_hero == 0:
 					var sid_f := str(sk.get("id", ""))
@@ -2879,9 +3329,9 @@ func _refresh_command_ui() -> void:
 				var lethal_tag := " · ★可斩敌!" if hp_after <= 0 else ""
 				var hp_span := " (%d→%d)" % [target_hp, hp_after]
 				var ap_tag := "疾步直取·" if direct_approach else ""
-				hit_parts.append("%s [%s%s · 预计 %d 伤%s%s%s%s%s]" % [str(_battle.units[uid].get("name", "敌手")), ap_tag, str(pinfo["tag"]), raw_dmg, hp_span, brk, flank_note, lethal_tag, (" · " + rel_hint) if not rel_hint.is_empty() else ""])
+				hit_parts.append("%s [%s%s · 预计 %d 伤%s%s%s%s%s%s]" % [str(_battle.units[uid].get("name", "敌手")), ap_tag, str(pinfo["tag"]), raw_dmg, hp_span, brk, flank_note, push_note, lethal_tag, (" · " + rel_hint) if not rel_hint.is_empty() else ""])
 				var pos_note := (" · " + str(pinfo["tag"])) if float(pinfo["mult"]) > 1.01 else ""
-				dmg_previews[uid] = "%s预计 -%d%s%s%s%s%s" % [ap_tag, raw_dmg, pos_note, (" · 破招!" if not brk.is_empty() else ""), (" · 夹击!" if has_flank_ally else ""), lethal_tag, (" · " + rel_hint) if not rel_hint.is_empty() else ""]
+				dmg_previews[uid] = "%s预计 -%d%s%s%s%s%s%s" % [ap_tag, raw_dmg, pos_note, (" · 破招!" if not brk.is_empty() else ""), (" · " + duet_title + "!" if flank_ally_i >= 0 else (" · 并肩!" if aegis_partner >= 0 else "")), push_note, lethal_tag, (" · " + rel_hint) if not rel_hint.is_empty() else ""]
 			else:
 				hit_parts.append("共鸣剑石 [引动破罡雷落!]")
 		_forecast_lbl.text = ("【疾步直连】点击目标直接走位施展「%s」 → %s" if direct_approach else "【出招预判】点击六角格施展「%s」 → %s") % [str(sk.get("label", "")), "、".join(hit_parts)]
@@ -2896,6 +3346,25 @@ func _refresh_command_ui() -> void:
 		var t_spec_h := _active_terrain_spec()
 		var on_t_h := _is_on_terrain_cell(_hovered_cell, t_spec_h)
 		var terrain_hint := (" · 占「%s」地利增幅" % str(t_spec_h.get("title", t_spec_h.get("name", "灵格")))) if on_t_h else ""
+		var all_locks := get_all_locked_danger_cells()
+		var cur_in_lock := (u.get("cell", NO_CELL) as Vector2i) in all_locks
+		var hov_in_lock := _hovered_cell in all_locks
+		var lock_move_hint := ""
+		if hov_in_lock:
+			lock_move_hint = " · 【踏入朱砂锁格!】"
+		elif cur_in_lock:
+			lock_move_hint = " · ★脱出朱砂锁格(令敌落空露破绽!)"
+		var form_hint := ""
+		for ei_f: int in _battle.units.size():
+			var eu_f: Dictionary = _battle.units[ei_f]
+			if int(eu_f.get("team", 0)) == 1 and int(eu_f.get("hp", 0)) > 0 and not bool(eu_f.get("cargo", false)) and not bool(eu_f.get("gate", false)):
+				if int(_battle.call("distance", _hovered_cell, eu_f["cell"])) <= maxi(1, int(sk.get("range", 1))):
+					var fl_i := _find_flanking_ally(_active_hero, _hovered_cell, eu_f["cell"])
+					if fl_i >= 0:
+						form_hint = " · 成「%s」夹击位" % str(_companion_duet_spec(fl_i).get("title", "合璧"))
+						break
+		if form_hint.is_empty() and _find_aegis_partner(_active_hero, _hovered_cell) >= 0:
+			form_hint = " · 结「并肩护翼」(+15%攻/援护)"
 		var threat_cnt := 0
 		for ei_h: int in _battle.units.size():
 			var eu_h: Dictionary = _battle.units[ei_h]
@@ -2903,8 +3372,8 @@ func _refresh_command_ui() -> void:
 				if _hovered_cell in compute_enemy_threat_cells(ei_h):
 					threat_cnt += 1
 		var danger_hint := (" · 敌%d路所指" % threat_cnt) if threat_cnt > 0 else " · 安全落位"
-		_forecast_lbl.text = "【走位预判】移至 (%d,%d)%s%s（可再接出招或转向护背）" % [_hovered_cell.x, _hovered_cell.y, terrain_hint, danger_hint]
-		_forecast_lbl.add_theme_color_override("font_color", Color("#ffcf87") if threat_cnt > 0 else Color("#9ef2d2"))
+		_forecast_lbl.text = "【走位预判】移至 (%d,%d)%s%s%s%s（可再接出招或转向护背）" % [_hovered_cell.x, _hovered_cell.y, lock_move_hint, form_hint, terrain_hint, danger_hint]
+		_forecast_lbl.add_theme_color_override("font_color", Color("#ff8e72") if hov_in_lock else (Color("#ffcf87") if threat_cnt > 0 else Color("#9ef2d2")))
 	else:
 		var raw_d := str(sk.get("desc", ""))
 		var hdr_d := raw_d if (raw_d.begins_with("【") or raw_d.begins_with("格挡姿态")) else ("【%s】%s" % [str(sk.get("label", "武学")), raw_d])
@@ -3709,6 +4178,8 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 	var xihu_plum_fired := false
 	var star_followup_candidate := {}
 	var surviving_hits: Array[Dictionary] = []
+	var aegis_partner_i := _find_aegis_partner(_active_hero, hero_cell) if not bool(sk.get("combo", false)) else -1
+	var aegis_atk_bonus_applied := false
 
 	for hc2: Vector2i in hit_cells:
 		var tid := int(_battle.call("unit_at", hc2))
@@ -3727,9 +4198,19 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 		var t_local_mult := terrain_mult
 		if on_terrain_atk and pos_mult >= 1.15:
 			t_local_mult += float(t_spec_atk.get("flank_bonus_pct", 0.0))
+		if aegis_partner_i >= 0:
+			t_local_mult *= 1.15
 		var t_flat := int(t_spec_atk.get("flat_atk_bonus", 0)) if on_terrain_atk else 0
 		var dmg := maxi(1, roundi(float(u.get("power", 4)) * build_mult * pos_mult * t_local_mult) + t_flat)
 		var status_tags: Array[String] = []
+		if aegis_partner_i >= 0:
+			status_tags.append("并肩")
+			if not _aegis_atk_used_round.has(_active_hero) and not aegis_atk_bonus_applied:
+				aegis_atk_bonus_applied = true
+				_aegis_atk_used_round[_active_hero] = true
+				_unit_qi[_active_hero] = mini(100, int(_unit_qi.get(_active_hero, 0)) + 8)
+				_battle_stats["pos_duets"] = int(_battle_stats.get("pos_duets", 0)) + 1
+				_spawn_elixir_stage_fx(_active_hero, Color("#7ef2d4"), "并肩剑势+8气")
 		if has_status(_active_hero, "disarm"):
 			dmg = maxi(1, dmg - 2)
 			status_tags.append("卸兵-2")
@@ -3797,14 +4278,15 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 			dmg = maxi(1, dmg - int(target_u.get("sword_shield", 0)))
 
 		var tower_break_b := int(_build_profile.get("tower_break_bonus", 0))
-		if tower_break_b > 0 and (shield_before > 0 or bool(target_u.get("charging", false)) or int(_ward_turns.get(tid, 0)) > 0):
+		if tower_break_b > 0 and (shield_before > 0 or bool(target_u.get("charging", false)) or _enemy_locked_intents.has(tid) or int(_ward_turns.get(tid, 0)) > 0):
 			dmg += tower_break_b
 			add_status(tid, "flaw", 1)
 			status_tags.append("破罡")
 
 		var broke_charge := false
-		if (bool(sk.get("breaks", false)) or pos_mult >= 1.30) and bool(target_u.get("charging", false)):
+		if (bool(sk.get("breaks", false)) or pos_mult >= 1.30) and (bool(target_u.get("charging", false)) or _enemy_locked_intents.has(tid)):
 			target_u["charging"] = false
+			_enemy_locked_intents.erase(tid)
 			target_u["interrupted_beat"] = _battle.tick + 1
 			dmg += 3
 			broke_charge = true
@@ -3941,31 +4423,97 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 		var st_eff := str(sk.get("stage_effect", ""))
 		if not st_eff.is_empty():
 			ev["effect"] = st_eff
+		var secondary_crash_events: Array[Dictionary] = []
 		if (shape == "single_push" or int(sk.get("push", 0)) > 0) and int(target_u["hp"]) > 0:
-			var push_dir := _best_hex_dir(hw, _cell_to_world(hc2))
-			var push_steps := 1 + int(t_spec_atk.get("wet_push_extra", 0))
-			var cur_push := hc2
-			var moved_steps := 0
-			var blocked_cell := NO_CELL
-			for _ps in push_steps:
-				var next_p := _step_hex(cur_push, push_dir)
-				if _is_hex_open(next_p):
-					cur_push = next_p
-					target_u["cell"] = cur_push
-					ev["pushed_to"] = cur_push
-					moved_steps += 1
-				else:
-					blocked_cell = next_p
-					break
+			var kb_res := _preview_knockback_outcome(hero_cell, tid, maxi(1, int(sk.get("push", 1))))
+			var moved_steps := int(kb_res.get("steps", 0))
+			var cur_push: Vector2i = kb_res.get("landing", hc2)
+			var blocked_cell: Vector2i = kb_res.get("blocked_cell", NO_CELL)
+			var crash_kind := str(kb_res.get("crash_kind", ""))
+			var other_crash_idx := int(kb_res.get("other_idx", -1))
+			if moved_steps > 0:
+				target_u["cell"] = cur_push
+				ev["pushed_to"] = cur_push
 			if moved_steps > 0 or blocked_cell != NO_CELL:
 				var push_d := {"steps": moved_steps, "landing": cur_push}
 				if blocked_cell != NO_CELL:
 					push_d["blocked_cell"] = blocked_cell
-					push_d["blocker"] = "逼水落澜" if int(t_spec_atk.get("edge_push_dmg", 0)) > 0 else "受阻停步"
+					push_d["blocker"] = "逼水落澜" if int(kb_res.get("edge_dmg", 0)) > 0 else ("撞阵破背" if crash_kind == "enemy" else "撞壁破背")
 				ev["push"] = push_d
-			var edge_dmg := int(t_spec_atk.get("edge_push_dmg", 0))
-			if edge_dmg > 0 and (cur_push.y == 0 or cur_push.y == _battle.board_size.y - 1 or moved_steps == 0):
-				var e_act := mini(int(target_u["hp"]), edge_dmg)
+			if _enemy_locked_intents.has(tid) and (moved_steps > 0 or blocked_cell != NO_CELL):
+				_enemy_locked_intents.erase(tid)
+				target_u["interrupted_beat"] = _battle.tick + 1
+				add_status(tid, "flaw", 2)
+				any_broke_charge = true
+				any_heavy = true
+				_battle_stats["charge_breaks"] = int(_battle_stats.get("charge_breaks", 0)) + 1
+				ev["form_label"] = str(ev["form_label"]) + "·震散锁格!"
+				break_impact.emit("break", str(target_u.get("name", "敌手")), "震退移位 · 锁格杀招瓦解")
+			var edge_hit_dmg := int(kb_res.get("edge_dmg", 0))
+			if crash_kind == "enemy" and other_crash_idx >= 0 and other_crash_idx < _battle.units.size():
+				var other_u: Dictionary = _battle.units[other_crash_idx]
+				var col_t := mini(int(target_u["hp"]), 3)
+				target_u["hp"] = int(target_u["hp"]) - col_t
+				ev["damage"] = int(ev["damage"]) + col_t
+				total_dmg_dealt += col_t
+				var col_o := mini(int(other_u["hp"]), 3)
+				other_u["hp"] = int(other_u["hp"]) - col_o
+				total_dmg_dealt += col_o
+				any_heavy = true
+				_battle_stats["collision_chains"] = int(_battle_stats.get("collision_chains", 0)) + 1
+				var broke_other := false
+				if bool(other_u.get("charging", false)) or _enemy_locked_intents.has(other_crash_idx):
+					other_u["charging"] = false
+					_enemy_locked_intents.erase(other_crash_idx)
+					other_u["interrupted_beat"] = _battle.tick + 1
+					any_broke_charge = true
+					broke_other = true
+					_battle_stats["charge_breaks"] = int(_battle_stats.get("charge_breaks", 0)) + 1
+				ev["form_label"] = str(ev["form_label"]) + ("·撞人破背+%d!" % col_t)
+				if int(target_u["hp"]) <= 0:
+					defeated_any = true
+					_battle.defeats.append(str(target_u.get("name", "敌手")))
+				else:
+					add_status(tid, "flaw", 2)
+					_expose_unit_back_to(tid, hero_cell)
+				if int(other_u["hp"]) <= 0:
+					defeated_any = true
+					_battle.defeats.append(str(other_u.get("name", "敌手")))
+				else:
+					add_status(other_crash_idx, "flaw", 2)
+					_expose_unit_back_to(other_crash_idx, hero_cell)
+				secondary_crash_events.append({
+					"type": "hit",
+					"index": _active_hero,
+					"target": other_crash_idx,
+					"damage": col_o,
+					"from": cur_push,
+					"to": blocked_cell,
+					"form": "returning_tide_push",
+					"form_label": "撞阵破背！" + ("·破招!" if broke_other else ""),
+					"aoe_cells": [blocked_cell],
+				})
+				_spawn_elixir_stage_fx(other_crash_idx, Color("#ffb35c"), "撞阵双破背")
+				_record_highlight("第%d合 · 震退连环撞破「%s」与「%s」后背" % [maxi(1, int(_battle.tick)), str(target_u.get("short_name", target_u.get("name", "敌手"))), str(other_u.get("short_name", other_u.get("name", "敌手")))])
+			elif crash_kind == "monolith":
+				var col_m := mini(int(target_u["hp"]), 3)
+				target_u["hp"] = int(target_u["hp"]) - col_m
+				ev["damage"] = int(ev["damage"]) + col_m
+				total_dmg_dealt += col_m
+				any_heavy = true
+				_battle_stats["collision_chains"] = int(_battle_stats.get("collision_chains", 0)) + 1
+				ev["form_label"] = str(ev["form_label"]) + ("·撞碑引雷+%d!" % col_m)
+				if int(target_u["hp"]) <= 0:
+					defeated_any = true
+					_battle.defeats.append(str(target_u.get("name", "敌手")))
+				else:
+					add_status(tid, "flaw", 2)
+					_expose_unit_back_to(tid, hero_cell)
+				if _battle.has_method("trigger_arena_mechanism"):
+					_battle.call("trigger_arena_mechanism", blocked_cell, _active_hero, secondary_crash_events)
+				_record_highlight("第%d合 · 震敌撞击共鸣剑石引动天雷" % maxi(1, int(_battle.tick)))
+			elif edge_hit_dmg > 0:
+				var e_act := mini(int(target_u["hp"]), edge_hit_dmg)
 				target_u["hp"] = int(target_u["hp"]) - e_act
 				ev["damage"] = int(ev["damage"]) + e_act
 				total_dmg_dealt += e_act
@@ -3977,12 +4525,32 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 					defeated_any = true
 					_battle.defeats.append(str(target_u.get("name", "敌手")))
 				else:
-					add_status(tid, "flaw", 1)
+					add_status(tid, "flaw", 2)
 					add_status(tid, "wet_slow", 1)
+					_expose_unit_back_to(tid, hero_cell)
 				if is_instance_valid(_stage) and _stage.has_method("play_edge_hazard_knockback_fx"):
 					_stage.call("play_edge_hazard_knockback_fx", tid, cur_push, is_water_stage, e_act, int(target_u["hp"]) <= 0)
 				else:
 					_spawn_elixir_stage_fx(tid, Color("#64d2ff"), "逼水重创")
+			elif crash_kind == "wall":
+				var col_w := mini(int(target_u["hp"]), 3)
+				target_u["hp"] = int(target_u["hp"]) - col_w
+				ev["damage"] = int(ev["damage"]) + col_w
+				total_dmg_dealt += col_w
+				any_heavy = true
+				_battle_stats["collision_chains"] = int(_battle_stats.get("collision_chains", 0)) + 1
+				ev["form_label"] = str(ev["form_label"]) + ("·撞壁破背+%d!" % col_w)
+				if int(target_u["hp"]) <= 0:
+					defeated_any = true
+					_battle.defeats.append(str(target_u.get("name", "敌手")))
+				else:
+					add_status(tid, "flaw", 2)
+					_expose_unit_back_to(tid, hero_cell)
+				_spawn_elixir_stage_fx(tid, Color("#ffb35c"), "撞壁失衡·露背")
+				_record_highlight("第%d合 · 震敌撞壁令「%s」失衡露背" % [maxi(1, int(_battle.tick)), str(target_u.get("short_name", target_u.get("name", "敌手")))])
+			if bool(kb_res.get("into_lock_zone", false)) and int(target_u["hp"]) > 0:
+				ev["form_label"] = str(ev["form_label"]) + "·推入锁格!"
+				_spawn_elixir_stage_fx(tid, Color("#ff6242"), "推入朱砂锁格")
 			# Collateral knockback into an adjacent charging enemy's blast zone!
 			if moved_steps > 0 and int(target_u["hp"]) > 0:
 				for other_ei: int in _battle.units.size():
@@ -4004,23 +4572,57 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 								defeated_any = true
 								_battle.defeats.append(str(target_u.get("name", "敌手")))
 							break
+			_push_facings_to_grid()
 		events.append(ev)
+		for scev: Dictionary in secondary_crash_events:
+			events.append(scev)
 
-		# Companion Flank Follow-Up (`夹击追斩`) when an adjacent ally flanks the surviving foe!
+		# Zero-Qi Positional Companion Pincer Duet (`两仪真合璧`) when an ally flanks the surviving foe!
 		if not bool(sk.get("combo", false)) and not bool(target_u.get("cargo", false)) and not bool(target_u.get("gate", false)) and int(target_u["hp"]) > 0 and not _flank_followup_used_round.has(_active_hero):
 			var target_now_cell: Vector2i = target_u["cell"]
 			var flank_i := _find_flanking_ally(_active_hero, hero_cell, target_now_cell)
 			if flank_i >= 0:
 				_flank_followup_used_round[_active_hero] = true
 				var flank_u: Dictionary = _battle.units[flank_i]
-				var flank_dmg := mini(int(target_u["hp"]), maxi(2, roundi(float(flank_u.get("power", 4)) * 0.55)))
+				var duet_spec := _companion_duet_spec(flank_i)
+				var duet_title := str(duet_spec.get("title", "寒梅合璧"))
+				var flank_dmg := mini(int(target_u["hp"]), maxi(2, roundi(float(flank_u.get("power", 4)) * float(duet_spec.get("mult", 0.65)))))
 				target_u["hp"] = int(target_u["hp"]) - flank_dmg
 				total_dmg_dealt += flank_dmg
 				_battle_stats["flank_hits"] = int(_battle_stats.get("flank_hits", 0)) + 1
-				_record_highlight("第%d合 · %s夹击追斩「%s」+%d 伤" % [maxi(1, int(_battle.tick)), str(flank_u.get("short_name", flank_u.get("name", "同门"))), str(target_u.get("short_name", target_u.get("name", "敌手"))), flank_dmg])
+				_battle_stats["pos_duets"] = int(_battle_stats.get("pos_duets", 0)) + 1
+				if int(duet_spec.get("shatter", 0)) > 0 and int(target_u.get("sword_shield", 0)) > 0:
+					target_u["sword_shield"] = maxi(0, int(target_u.get("sword_shield", 0)) - int(duet_spec.get("shatter", 0)))
+				if int(duet_spec.get("team_qi", 0)) > 0:
+					var tq := int(duet_spec["team_qi"])
+					_unit_qi[_active_hero] = mini(100, int(_unit_qi.get(_active_hero, 60)) + tq)
+					_unit_qi[flank_i] = mini(100, int(_unit_qi.get(flank_i, 60)) + tq)
+				if int(duet_spec.get("self_qi", 0)) > 0:
+					_unit_qi[flank_i] = mini(100, int(_unit_qi.get(flank_i, 60)) + int(duet_spec["self_qi"]))
+				if int(duet_spec.get("ally_heal", 0)) > 0 and int(u.get("hp", 0)) > 0:
+					u["hp"] = mini(int(u.get("max_hp", 16)), int(u.get("hp", 1)) + int(duet_spec["ally_heal"]))
+				if bool(duet_spec.get("ward_attacker", false)):
+					_ward_turns[_active_hero] = maxi(int(_ward_turns.get(_active_hero, 0)), 1)
+					add_status(_active_hero, "ward", 1)
 				if int(target_u["hp"]) <= 0:
 					defeated_any = true
 					_battle.defeats.append(str(target_u.get("name", "敌手")))
+				else:
+					if bool(duet_spec.get("flaw", false)):
+						add_status(tid, "flaw", 2)
+					if int(duet_spec.get("poison", 0)) > 0:
+						add_status(tid, "poison", int(duet_spec["poison"]))
+					if int(duet_spec.get("inner", 0)) > 0:
+						add_status(tid, "inner", int(duet_spec["inner"]))
+					if int(duet_spec.get("blind", 0)) > 0:
+						add_status(tid, "blind", int(duet_spec["blind"]))
+					if bool(duet_spec.get("break_lock", false)) and (bool(target_u.get("charging", false)) or _enemy_locked_intents.has(tid)):
+						target_u["charging"] = false
+						_enemy_locked_intents.erase(tid)
+						target_u["interrupted_beat"] = _battle.tick + 1
+						_battle_stats["charge_breaks"] = int(_battle_stats.get("charge_breaks", 0)) + 1
+				_spawn_elixir_stage_fx(tid, Color(str(duet_spec.get("color", "#ffd268"))), duet_title)
+				_record_highlight("第%d合 · %s施展「%s」追击「%s」+%d 伤" % [maxi(1, int(_battle.tick)), str(flank_u.get("short_name", flank_u.get("name", "同门"))), duet_title, str(target_u.get("short_name", target_u.get("name", "敌手"))), flank_dmg])
 				events.append({
 					"type": "hit",
 					"index": flank_i,
@@ -4029,12 +4631,12 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 					"from": flank_u["cell"],
 					"to": target_now_cell,
 					"flank_followup": true,
-					"form": "strike_a_fast",
-					"form_label": "夹击追斩！",
+					"form": str(duet_spec.get("form", "strike_a_fast")),
+					"form_label": duet_title + "！",
 					"aoe_cells": [target_now_cell],
 				})
-				skill_cast.emit(str(flank_u.get("name", "同门")), "夹击追斩", true)
-				WuxiaUiSfx.play(_view, "combo_gong", -4.5)
+				skill_cast.emit(str(flank_u.get("name", "同门")), duet_title, true)
+				WuxiaUiSfx.play(_view, "combo_gong", -4.0)
 
 	# Gongti 4: 苍玄化元神功 — Lifesteal + Qi restore + 左右连击 double strike
 	if _active_hero == 0 and total_dmg_dealt > 0:
@@ -4241,6 +4843,164 @@ func end_hero_turn_with_meditation() -> void:
 	_activate_next_hero()
 
 
+func _apply_aegis_guard_if_ready(tgt_i: int, enemy_idx: int, cur_dmg: int, ev: Dictionary, extra_events: Array[Dictionary]) -> int:
+	if _aegis_guard_used_round or cur_dmg <= 1 or _battle == null or tgt_i < 0 or tgt_i >= _battle.units.size():
+		return 0
+	var tgt_u: Dictionary = _battle.units[tgt_i]
+	if int(tgt_u.get("team", 1)) != 0 or bool(tgt_u.get("cargo", false)) or bool(tgt_u.get("gate", false)):
+		return 0
+	var partner_i := _find_aegis_partner(tgt_i, tgt_u.get("cell", NO_CELL))
+	if partner_i < 0:
+		return 0
+	_aegis_guard_used_round = true
+	ev["parried"] = true
+	_battle_stats["pos_duets"] = int(_battle_stats.get("pos_duets", 0)) + 1
+	var pu: Dictionary = _battle.units[partner_i]
+	var p_name := str(pu.get("short_name", pu.get("name", "同门")))
+	_spawn_elixir_stage_fx(tgt_i, Color("#7ef2d4"), "%s护翼-2" % p_name)
+	if enemy_idx >= 0 and enemy_idx < _battle.units.size():
+		var eu: Dictionary = _battle.units[enemy_idx]
+		if int(eu.get("hp", 0)) > 0 and not bool(eu.get("gate", false)) and int(_battle.call("distance", pu["cell"], eu["cell"])) <= 2:
+			var rip_dmg := mini(int(eu["hp"]), 2)
+			eu["hp"] = int(eu["hp"]) - rip_dmg
+			if enemy_idx != 0:
+				_battle_stats["total_damage"] = int(_battle_stats.get("total_damage", 0)) + rip_dmg
+			if int(eu["hp"]) <= 0:
+				_battle.defeats.append(str(eu.get("name", "敌手")))
+			extra_events.append({
+				"type": "hit",
+				"index": partner_i,
+				"target": enemy_idx,
+				"damage": rip_dmg,
+				"from": pu["cell"],
+				"to": eu["cell"],
+				"form": "songfeng_pierce",
+				"form_label": "同门护翼！",
+			})
+			skill_cast.emit(p_name, "同门护翼 · 援剑反刺", true)
+			WuxiaUiSfx.play(_view, "counter_clang", -3.5)
+	_record_highlight("第%d合 · %s同门护翼替友卸劲反刺" % [maxi(1, int(_battle.tick)), p_name])
+	return 2
+
+
+func _execute_single_locked_enemy_strike(enemy_idx: int, lock_d: Dictionary, enemy_events: Array[Dictionary]) -> void:
+	if _battle == null or enemy_idx < 0 or enemy_idx >= _battle.units.size():
+		return
+	var actor: Dictionary = _battle.units[enemy_idx]
+	if int(actor.get("hp", 0)) <= 0 or int(actor.get("team", 0)) != 1:
+		return
+	if int(actor.get("mo_stun_turns", 0)) > 0 or int(actor.get("interrupted_beat", -1)) >= int(_battle.tick):
+		return
+	actor["_locked_fired_tick"] = int(_battle.tick)
+	var lock_cells: Array[Vector2i] = []
+	for lc_v: Variant in (lock_d.get("cells", []) as Array):
+		if lc_v is Vector2i:
+			lock_cells.append(lc_v as Vector2i)
+	if lock_cells.is_empty():
+		return
+	var lock_lbl := str(lock_d.get("label", "朱砂锁刃"))
+	var raw_dmg := maxi(2, int(lock_d.get("damage", maxi(4, int(actor.get("power", 4)) + 2))))
+	if has_status(enemy_idx, "inner"):
+		raw_dmg = maxi(1, raw_dmg - 2)
+	if has_status(enemy_idx, "blind"):
+		raw_dmg = maxi(1, raw_dmg / 2)
+	if has_status(enemy_idx, "wet_slow"):
+		raw_dmg = maxi(1, raw_dmg - 1)
+	var e_cell: Vector2i = actor.get("cell", NO_CELL)
+	var fw := _cell_to_world(e_cell)
+	var tw0 := _cell_to_world(lock_cells[0])
+	if absf(tw0.x - fw.x) > 0.05:
+		_unit_facing[enemy_idx] = Vector2.RIGHT if tw0.x >= fw.x else Vector2.LEFT
+	var allies_hit := 0
+	var enemies_hit := 0
+	var riposte_events: Array[Dictionary] = []
+	for lc: Vector2i in lock_cells:
+		var occ := int(_battle.call("unit_at", lc))
+		if occ < 0 or occ == enemy_idx:
+			continue
+		var ou: Dictionary = _battle.units[occ]
+		if int(ou.get("hp", 0)) <= 0 or bool(ou.get("gate", false)):
+			continue
+		if int(ou.get("team", 1)) == 0:
+			allies_hit += 1
+			var tw := _cell_to_world(lc)
+			var atk_v := Vector2(tw.x - fw.x, tw.z - fw.z).normalized()
+			var h_face: Vector2 = _unit_facing.get(occ, Vector2.RIGHT)
+			var reduce_total := 0
+			if atk_v.dot(h_face) < -0.42:
+				reduce_total += 1
+			if occ == 0:
+				reduce_total += int(_build_profile.get("damage_reduction", 0))
+				if bool(_build_profile.get("counter_enabled", false)):
+					reduce_total += maxi(1, raw_dmg / 5)
+			if int(_ward_turns.get(occ, 0)) > 0:
+				reduce_total += 2
+			var hit_ev := {
+				"type": "hit",
+				"index": enemy_idx,
+				"target": occ,
+				"damage": raw_dmg,
+				"from": e_cell,
+				"to": lc,
+				"form": "windup_strike_b",
+				"form_label": lock_lbl,
+				"aoe_cells": lock_cells.duplicate(),
+			}
+			var gs_kind := str(_guard_stance.get(occ, ""))
+			if not gs_kind.is_empty() and int(_ward_turns.get(occ, 0)) > 0:
+				hit_ev["parried"] = true
+				reduce_total += 2
+			reduce_total += _apply_aegis_guard_if_ready(occ, enemy_idx, raw_dmg, hit_ev, riposte_events)
+			var eff_dmg := maxi(1, raw_dmg - reduce_total) if raw_dmg > 1 else raw_dmg
+			var actual_a := mini(int(ou["hp"]), eff_dmg)
+			ou["hp"] = int(ou["hp"]) - actual_a
+			hit_ev["damage"] = actual_a
+			if int(ou["hp"]) <= 0:
+				_battle.defeats.append(str(ou.get("name", "侠客")))
+			enemy_events.append(hit_ev)
+		elif int(ou.get("team", 0)) == 1 and not bool(ou.get("cargo", false)):
+			enemies_hit += 1
+			var ff_dmg := mini(int(ou["hp"]), maxi(3, raw_dmg))
+			ou["hp"] = int(ou["hp"]) - ff_dmg
+			_battle_stats["friendly_fire_tricks"] = int(_battle_stats.get("friendly_fire_tricks", 0)) + 1
+			_battle_stats["total_damage"] = int(_battle_stats.get("total_damage", 0)) + ff_dmg
+			if int(ou["hp"]) <= 0:
+				_battle.defeats.append(str(ou.get("name", "敌手")))
+			else:
+				add_status(occ, "flaw", 2)
+			enemy_events.append({
+				"type": "hit",
+				"index": enemy_idx,
+				"target": occ,
+				"damage": ff_dmg,
+				"from": e_cell,
+				"to": lc,
+				"form": "strike_a_fast",
+				"form_label": "借刀误伤！·" + lock_lbl,
+				"aoe_cells": lock_cells.duplicate(),
+			})
+			_spawn_elixir_stage_fx(occ, Color("#ff6242"), "借刀误伤")
+			_record_highlight("第%d合 · 借刀诱使「%s」误伤「%s」%d 伤" % [maxi(1, int(_battle.tick)), str(actor.get("short_name", actor.get("name", "强敌"))), str(ou.get("short_name", ou.get("name", "敌兵"))), ff_dmg])
+	for rev: Dictionary in riposte_events:
+		enemy_events.append(rev)
+	if allies_hit == 0:
+		add_status(enemy_idx, "flaw", 2)
+		_battle_stats["lock_dodges"] = int(_battle_stats.get("lock_dodges", 0)) + 1
+		_spawn_elixir_stage_fx(enemy_idx, Color("#ffd268"), "杀招落空·露破绽")
+		if enemies_hit == 0:
+			enemy_events.append({
+				"type": "wait",
+				"index": enemy_idx,
+				"target": enemy_idx,
+				"from": e_cell,
+				"to": lock_cells[0],
+				"form": "strike_a",
+				"form_label": lock_lbl + "·落空露破绽!",
+			})
+			skill_cast.emit(str(actor.get("name", "敌手")), lock_lbl + " · 落空露破绽", false)
+			_record_highlight("第%d合 · 步法避开「%s」锁格杀招令其露破绽" % [maxi(1, int(_battle.tick)), str(actor.get("short_name", actor.get("name", "强敌")))])
+
+
 func _execute_enemy_round() -> void:
 	if _battle == null or not str(_battle.outcome).is_empty():
 		_finish_manual_session_if_ended()
@@ -4249,8 +5009,12 @@ func _execute_enemy_round() -> void:
 	_turn_phase = "animating_enemy"
 	_preview_threat.clear()
 	var grid_e := _tactical_grid()
-	if grid_e != null and grid_e.has_method("set_threat_cells"):
-		grid_e.call("set_threat_cells", _preview_threat)
+	if grid_e != null:
+		if grid_e.has_method("set_threat_cells"):
+			grid_e.call("set_threat_cells", _preview_threat)
+		if grid_e.has_method("set_locked_cells"):
+			var empty_lk: Array[Vector2i] = []
+			grid_e.call("set_locked_cells", empty_lk)
 	if is_instance_valid(_stage) and _stage.has_method("set_damage_previews"):
 		_stage.call("set_damage_previews", {})
 	var status_lbl := _view.get("_status") as Label
@@ -4264,7 +5028,17 @@ func _execute_enemy_round() -> void:
 	_battle.tick += 1
 
 	if _battle.has_method("advance_enemy_phase_only"):
-		enemy_events = _battle.call("advance_enemy_phase_only", _unit_facing)
+		var lock_keys := _enemy_locked_intents.keys()
+		for lk_v: Variant in lock_keys:
+			var lk_idx := int(lk_v)
+			if _enemy_locked_intents.has(lk_idx):
+				var lk_spec: Dictionary = _enemy_locked_intents[lk_idx]
+				_enemy_locked_intents.erase(lk_idx)
+				_execute_single_locked_enemy_strike(lk_idx, lk_spec, enemy_events)
+		var phase_evs: Array = _battle.call("advance_enemy_phase_only", _unit_facing)
+		for pev_v: Variant in phase_evs:
+			if pev_v is Dictionary:
+				enemy_events.append(pev_v as Dictionary)
 		_apply_enemy_status_modifiers(enemy_events)
 		_apply_hero_defensive_relics(enemy_events)
 		_sync_stage_mask_phases()
@@ -4277,6 +5051,7 @@ func _execute_enemy_round() -> void:
 			if int(actor.get("hp", 0)) <= 0 or int(actor.get("team", 0)) != 1 or bool(actor.get("cargo", false)) or bool(actor.get("gate", false)):
 				continue
 			if str(actor.get("id", "")) == "boss_moxiaosheng" and int(actor.get("mo_stun_turns", 0)) > 0:
+				_enemy_locked_intents.erase(idx)
 				actor["mo_stun_turns"] = maxi(0, int(actor.get("mo_stun_turns", 0)) - 1)
 				actor["mo_mask_phase"] = 0
 				enemy_events.append({
@@ -4289,6 +5064,16 @@ func _execute_enemy_round() -> void:
 					"form_label": "破相眩晕 · 停手",
 				})
 				_spawn_elixir_stage_fx(idx, Color("#c99c4a"), "破相眩晕")
+				continue
+			if _enemy_locked_intents.has(idx):
+				var lock_spec_now: Dictionary = _enemy_locked_intents[idx]
+				_enemy_locked_intents.erase(idx)
+				_execute_single_locked_enemy_strike(idx, lock_spec_now, enemy_events)
+				_battle.outcome = str(_battle.call("_outcome"))
+				if _battle.outcome.is_empty():
+					_check_dual_grandmaster_phase()
+				if not str(_battle.outcome).is_empty():
+					break
 				continue
 			var hp_before: Dictionary = {}
 			for hi in _battle.units.size():
@@ -4379,7 +5164,7 @@ func _execute_enemy_round() -> void:
 					var form_id := str(ev.get("form", ""))
 					var form_lbl := str(ev.get("form_label", ""))
 					var dmg_val := int(ev.get("damage", 0))
-					if not _enemy_sig_cutin_used.has(idx) and uid_a in ["boss_xuanxiao", "ch2_cangyuan_boss", "ch2_lu_chenzhou", "ch2_xie_qingqiu", "ch2_guantao_master", "boss_moxiaosheng", "boss_xiaozhige", "fellow_tinglan", "fellow_xiaotang", "fellow_yunzhou", "fellow_guantao"] and (dmg_val >= 5 or (form_id != "" and form_id != "strike")):
+					if not _enemy_sig_cutin_used.has(idx) and uid_a in ["boss_xuanxiao", "ch2_cangyuan_boss", "ch2_lu_chenzhou", "ch2_xie_qingqiu", "ch2_guantao_master", "boss_moxiaosheng", "boss_xiaozhige", "fellow_tinglan", "fellow_xiaotang", "fellow_yunzhou", "fellow_guantao", "situ_qingmo", "li_cangya", "canglan_ke", "chisong_zi", "hua_qianluo", "pei_qingci", "liu_qianshang", "shen_qiushui", "ye_zhixian"] and (dmg_val >= 5 or (form_id != "" and form_id != "strike")):
 						_enemy_sig_cutin_used[idx] = true
 						var actor_s := str(actor.get("short_name", actor.get("name", "强敌")))
 						var move_lbl := form_lbl if not form_lbl.is_empty() else str((actor.get("attack", {}) as Dictionary).get("label", "绝招"))
@@ -4453,6 +5238,7 @@ func _execute_enemy_round() -> void:
 							reduce_total += 2
 						if has_status(idx, "blind"):
 							reduce_total += cur_dmg / 2
+						reduce_total += _apply_aegis_guard_if_ready(tgt_i, idx, cur_dmg, ev, enemy_events)
 						if reduce_total > 0 and cur_dmg > 1:
 							var saved := mini(reduce_total, cur_dmg - 1)
 							_battle.units[tgt_i]["hp"] = mini(int(_battle.units[tgt_i]["max_hp"]), int(_battle.units[tgt_i]["hp"]) + saved)
@@ -4636,6 +5422,10 @@ func build_settlement_summary() -> Dictionary:
 		"sig_casts": int(_battle_stats.get("sig_casts", 0)),
 		"style_triggers": int(_battle_stats.get("style_triggers", 0)),
 		"charge_breaks": int(_battle_stats.get("charge_breaks", 0)),
+		"lock_dodges": int(_battle_stats.get("lock_dodges", 0)),
+		"friendly_fire_tricks": int(_battle_stats.get("friendly_fire_tricks", 0)),
+		"collision_chains": int(_battle_stats.get("collision_chains", 0)),
+		"pos_duets": int(_battle_stats.get("pos_duets", 0)),
 		"stage_title": stage_title,
 		"terrain_title": terrain_title,
 		"allies": allies_arr,
@@ -4676,10 +5466,15 @@ func _finish_manual_session_if_ended() -> void:
 		_first_battle_coach_step = 4
 		SettingsStore.mark_first_battle_coach_done(true)
 	_preview_threat.clear()
+	_enemy_locked_intents.clear()
 	_hero_move_origin = NO_CELL
 	var grid_f := _tactical_grid()
-	if grid_f != null and grid_f.has_method("set_threat_cells"):
-		grid_f.call("set_threat_cells", _preview_threat)
+	if grid_f != null:
+		if grid_f.has_method("set_threat_cells"):
+			grid_f.call("set_threat_cells", _preview_threat)
+		if grid_f.has_method("set_locked_cells"):
+			var empty_l_end: Array[Vector2i] = []
+			grid_f.call("set_locked_cells", empty_l_end)
 	if is_instance_valid(_stage) and _stage.has_method("set_damage_previews"):
 		_stage.call("set_damage_previews", {})
 	_restore_hidden_for_manual()
@@ -4827,16 +5622,12 @@ func run_auto_pilot_turn_now() -> bool:
 					cur_qi = int(_unit_qi.get(_active_hero, 0))
 					break
 
-	# 3. Collect charging danger cells to avoid standing in lethal zones unnecessarily
+	# 3. Collect charging & locked danger cells to avoid standing in lethal zones unnecessarily
 	var danger_set: Dictionary = {}
-	for ei: int in _battle.units.size():
-		var eu: Dictionary = _battle.units[ei]
-		if int(eu.get("team", 0)) == 1 and int(eu.get("hp", 0)) > 0 and bool(eu.get("charging", false)):
-			for dc: Vector2i in compute_charging_danger_cells(ei):
-				danger_set[dc] = true
+	for dc: Vector2i in get_all_locked_danger_cells():
+		danger_set[dc] = true
 
 	var t_spec := _active_terrain_spec()
-	var edge_dmg := int(t_spec.get("edge_push_dmg", 0))
 	var cds: Dictionary = _unit_cd.get(_active_hero, {})
 	var skills := _skills_for_hero(_active_hero)
 	var usable_skills: Array[Dictionary] = []
@@ -4864,7 +5655,11 @@ func run_auto_pilot_turn_now() -> bool:
 		if not t_spec.is_empty() and _is_on_terrain_cell(pos, t_spec):
 			pos_bonus += 10.0
 		if danger_set.has(pos):
-			pos_bonus -= 16.0
+			pos_bonus -= 22.0
+		elif danger_set.has(hero_cell):
+			pos_bonus += 18.0
+		if _find_aegis_partner(_active_hero, pos) >= 0:
+			pos_bonus += 10.0
 		for sk: Dictionary in usable_skills:
 			var shape := str(sk.get("shape", "single"))
 			if shape == "guard_stance":
@@ -4912,18 +5707,19 @@ func run_auto_pilot_turn_now() -> bool:
 						var pinfo := _positioning_info(atk_from, h_uid)
 						var pmult := float(pinfo["mult"])
 						sc += (pmult - 1.0) * 55.0
-						if bool(hu.get("charging", false)) and (bool(sk.get("breaks", false)) or pmult >= 1.30):
-							sc += 46.0
+						if (bool(hu.get("charging", false)) or _enemy_locked_intents.has(h_uid)) and (bool(sk.get("breaks", false)) or pmult >= 1.30):
+							sc += 48.0
 						var est := roundi(float(hero_u.get("power", 4)) * mult_sk * pmult)
 						if est >= int(hu.get("hp", 1)):
 							sc += 36.0
 						if not bool(sk.get("combo", false)) and not _flank_followup_used_round.has(_active_hero) and _find_flanking_ally(_active_hero, pos, hc) >= 0:
-							sc += 20.0
-						if edge_dmg > 0 and (shape == "single_push" or int(sk.get("push", 0)) > 0):
-							var pdir := _best_hex_dir(_cell_to_world(pos), _cell_to_world(hc))
-							var pdst := _step_hex(hc, pdir)
-							if pdst.y == 0 or pdst.y == _battle.board_size.y - 1 or not _is_hex_open(pdst):
+							sc += 24.0
+						if shape == "single_push" or int(sk.get("push", 0)) > 0:
+							var kb_ai := _preview_knockback_outcome(pos, h_uid, maxi(1, int(sk.get("push", 1))))
+							if int(kb_ai.get("crash_dmg", 0)) > 0 or int(kb_ai.get("edge_dmg", 0)) > 0:
 								sc += 28.0
+							if bool(kb_ai.get("into_lock_zone", false)) or bool(kb_ai.get("breaks_self_lock", false)):
+								sc += 32.0
 				if pos == hero_cell:
 					sc += 1.5
 				if sc > best_score:

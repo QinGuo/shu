@@ -467,9 +467,11 @@ func _render() -> void:
 
 
 func _raise_active_overlays() -> void:
-	for ov: Variant in [_century_park_stage, _summary_overlay, _ch2_overlay, _tower_overlay, _puzzle_overlay, _daily_trial_overlay, _sandbox_arena_overlay, _ch3_overlay, _achievements_overlay, _settings_overlay, _ending_gallery_overlay, _stroll_overlay, _minigame_overlay, _build_overlay, _codex_overlay, _song_grand_map_overlay, _cast_dossier_overlay, _save_overlay, _westlake_ten_views_overlay, _chengdu_chronicle_overlay, _slice_finale_overlay, _battle_report_overlay, _month_graduation_overlay, _legacy_hall_overlay, _month_almanac_overlay, _month_drill_overlay, _month_event_overlay, _story_theatre_overlay, _promise_camp_stage, _home_guide_overlay, _fps_hud_badge]:
+	for ov: Variant in [_century_park_stage, _summary_overlay, _ch2_overlay, _tower_overlay, _puzzle_overlay, _daily_trial_overlay, _sandbox_arena_overlay, _ch3_overlay, _achievements_overlay, _settings_overlay, _ending_gallery_overlay, _stroll_overlay, _minigame_overlay, _build_overlay, _codex_overlay, _song_grand_map_overlay, _cast_dossier_overlay, _save_overlay, _westlake_ten_views_overlay, _chengdu_chronicle_overlay, _slice_finale_overlay, _battle_report_overlay, _month_graduation_overlay, _legacy_hall_overlay, _month_almanac_overlay, _month_drill_overlay, _month_event_overlay, _story_theatre_overlay, _promise_camp_stage, _home_guide_overlay]:
 		if ov is Control and is_instance_valid(ov) and (ov as Control).get_parent() == self:
 			move_child(ov as Control, -1)
+	if is_instance_valid(_fps_hud_badge) and _fps_hud_badge.visible and _fps_hud_badge.get_parent() == self:
+		move_child(_fps_hud_badge, -1)
 	_sync_fps_hud_badge_layout()
 
 
@@ -1393,8 +1395,8 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	featured_grid.add_child(daily_btn)
 
 	var ten_stages_btn := _make_direct_feature_btn(
-		"◆ 名景演武台 · 11大战场",
-		"松崖 / 听雨 / 万里桥 / 西湖 / 青城",
+		"◆ 名景演武台 · 29大战场",
+		"蜀山13景 / 成都6景 / 西湖6景 / 绝顶北关",
 		"OpenTenStagesGalleryBtn",
 		_open_ten_stages_gallery,
 		Color("#253632"),
@@ -2282,6 +2284,21 @@ const STAGE_COURT_OPENING_LINES := {
 	"stage_century_music_square": "音乐喷泉水雾清凉，踏喷泉灵韵格回气+20，正宜放手试验各路武艺！",
 	"stage_tianheng_summit": "天衡绝顶封剑铜阵正旋，踏阵眼可聚气迎敌，莫笑生随时换面反制！",
 	"stage_north_pass_snow": "雁门北关风雪漫城，抢占暖火格护体增锋，借城栏逼退塞外敌阵！",
+	"stage_shushan_cangjing": "藏经松阁银杏落金，抢占墨韵石格每回合回气+16兼增移步！",
+	"stage_shushan_jianzhong": "剑陵断崖残剑低鸣，站残剑共鸣格攻击+25%并破绽敌手！",
+	"stage_shushan_waterfall": "飞瀑洗剑潭石坪湿滑，震退敌手多退一格，逼落潭边更重创！",
+	"stage_shushan_snow_peak": "瑶雪观星台寒月如霜，占星台阵眼可获护体并回气+15！",
+	"stage_shushan_alchemy": "丹霞炼炉坪紫烟暖照，炉火格攻击+20%并每回合回血+3！",
+	"stage_chengdu_brocade": "蜀锦织坊彩绸飘扬，借染架巧步格移步+1且侧背袭+20%！",
+	"stage_chengdu_wuhou": "武侯祠古柏遮天，站柏影格可获护体并增攻击+15%！",
+	"stage_chengdu_caotang": "杜甫草堂修竹清幽，踏竹影格回气+16并获护体稳守！",
+	"stage_chengdu_qingyang": "青羊宫八卦青石坛宏敞，阵眼攻击+20%并每回合回血+3！",
+	"stage_chengdu_xuetao": "薛涛竹汀江风微雨，湿汀震退+1格且逼退江边+5伤！",
+	"stage_hangzhou_lotus_yard": "曲院风荷酒香满庭，踏荷风酒格回气+18并清异常！",
+	"stage_hangzhou_autumn_moon": "平湖秋月镜台映月，站镜月格攻击+20%并回气+12！",
+	"stage_hangzhou_huagang": "花港观鱼红枫映池，踏锦池格移步+1并每回合回血+3！",
+	"stage_hangzhou_leifeng": "雷峰夕照金霞压塔，塔影格提振全队攻击+20%且逼退+4伤！",
+	"stage_hangzhou_three_pools": "三潭印月孤洲灯影，占灯影格回气+15并护体，逼水+4伤！",
 }
 const FELLOW_SPAR_COURT_LINES := {
 	"tinglan": "听岚剑招稳重，咱们分路试探，点到为止。",
@@ -2293,6 +2310,8 @@ const COMPANION_PORTRAITS := {
 	"tinglan": "res://assets/art/chapter1_cast/busts/tinglan_smile.webp",
 	"xiaotang": "res://assets/art/chapter1_cast/busts/xiaotang_smile.webp",
 	"yunzhou": "res://assets/art/chapter1_cast/busts/yunzhou_smile.webp",
+	"chuxi": "res://assets/art/chapter1_cast/busts/chuxi_smile.webp",
+	"hongying": "res://assets/art/chapter1_cast/busts/hongying_smile.webp",
 }
 
 
@@ -2307,7 +2326,7 @@ func _sync_companion_court_line(view: Control) -> void:
 		return
 	var ally: Dictionary = units[1]
 	var cid := str(ally.get("id", "tinglan"))
-	if cid not in ["tinglan", "xiaotang", "yunzhou"]:
+	if cid not in ["tinglan", "xiaotang", "yunzhou", "chuxi", "hongying"]:
 		return
 	var speaker_name := str(ally.get("name", "沈听岚"))
 	var tex: Texture2D = court_illustration
@@ -3911,6 +3930,10 @@ func _launch_century_park_battle(duel_cfg: Dictionary) -> void:
 		_set_status("无法开启世纪公园切磋战局。", true)
 		return
 	var scenic_id := str(duel_cfg.get("stage_id", "stage_pine_cliff"))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		var cfg_copy := duel_cfg.duplicate(true)
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_century_park_battle(cfg_copy))
+		return
 	_last_battle_launch = {"kind": "century_park", "cfg": duel_cfg.duplicate(true), "is_free": is_free}
 	_human_duel_formal = not is_free
 	var view := WoodenView.new()
@@ -3973,6 +3996,9 @@ func _launch_sandbox_arena_battle(cfg: Dictionary) -> void:
 		return
 	var spec := ShushanSandboxArenaDirector.resolve_spec(clean_cfg)
 	var scenic_id := str(spec.get("stage_id", "stage_pine_cliff"))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_sandbox_arena_battle(clean_cfg))
+		return
 	_last_battle_launch = {"kind": "sandbox_arena", "cfg": clean_cfg.duplicate(true), "is_free": is_free}
 	_human_duel_formal = not is_free
 	var view := WoodenView.new()
@@ -6899,6 +6925,9 @@ func _launch_song_map_scenic_battle(landmark_id: String, battle_title: String, c
 		return
 	var spec := ShushanSandboxArenaDirector.resolve_spec(clean_cfg)
 	var scenic_id := str(spec.get("stage_id", "stage_pine_cliff"))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_song_map_scenic_battle(landmark_id, battle_title, clean_cfg))
+		return
 	_last_battle_launch = {"kind": "sandbox_arena", "cfg": clean_cfg.duplicate(true), "is_free": is_free}
 	_human_duel_formal = not is_free
 	var view := WoodenView.new()
@@ -7397,6 +7426,9 @@ func _open_shushan_spar_battle(spar_id: String, force_free := false) -> void:
 		return
 	var spec: Dictionary = Chapter1Session.SHUSHAN_SPAR_SPECS.get(spar_id, Chapter1Session.SHUSHAN_SPAR_SPECS["spar_pine_cliff"])
 	var scenic_id := WuxiaScenicBattleStage.stage_id_for_battle(spar_id)
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _open_shushan_spar_battle(spar_id, force_free))
+		return
 	_last_battle_launch = {"kind": "spar", "spar_id": spar_id, "is_free": is_free}
 	_human_duel_formal = not is_free
 	var view := WoodenView.new()
@@ -7742,6 +7774,9 @@ func _launch_westlake_view_battle(view_id: String) -> void:
 		_set_status("无法开启西湖十景试剑战局。", true)
 		return
 	var scenic_id := str(item.get("stage_id", "stage_hangzhou_westlake"))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_westlake_view_battle(view_id))
+		return
 	var battle_title := str(item.get("battle_title", str(item.get("name", "")) + " · 西湖试剑"))
 	_last_battle_launch = {"kind": "westlake_view", "view_id": view_id, "is_free": is_free}
 	_human_duel_formal = not is_free
@@ -7995,6 +8030,9 @@ func _launch_bashu_view_battle(view_id: String) -> void:
 	_configure_wooden_view(view)
 	_configure_formation_presentation(view)
 	var scenic_id := str(item.get("stage_id", "stage_chengdu_wanli"))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_bashu_view_battle(view_id))
+		return
 	_apply_scenic_stage_to_view(view, scenic_id)
 	view.courtyard_hour = str(item.get("hour", "申时"))
 	view.setup(board)
@@ -8064,6 +8102,53 @@ func _apply_scenic_stage_to_view(view: WoodenView, scenic_id: String) -> void:
 			view.stage_script = WuxiaScenicBattleStage
 
 
+const SCENIC_STAGE_STORY_MAP: Dictionary = {
+	"stage_shushan_cangjing": {"kind": "shushan_spar", "story_id": "story_shushan_cangjing", "target_id": "spar_cangjing_pavilion", "matchup_label": "对手：司徒清墨 × 叶知闲"},
+	"stage_shushan_jianzhong": {"kind": "shushan_spar", "story_id": "story_shushan_jianzhong", "target_id": "spar_jianzhong_cliff", "matchup_label": "对手：厉苍崖 × 残剑灵"},
+	"stage_shushan_waterfall": {"kind": "shushan_spar", "story_id": "story_shushan_waterfall", "target_id": "spar_waterfall_pool", "matchup_label": "对手：苍澜客 × 分水剑"},
+	"stage_shushan_snow_peak": {"kind": "shushan_spar", "story_id": "story_shushan_snow_peak", "target_id": "spar_snow_stargaze", "matchup_label": "对手：玄霄 × 余观涛"},
+	"stage_shushan_alchemy": {"kind": "shushan_spar", "story_id": "story_shushan_alchemy", "target_id": "spar_alchemy_court", "matchup_label": "对手：赤松子 × 司火师"},
+	"stage_chengdu_brocade": {"kind": "bashu_view", "story_id": "story_bashu_brocade_guild", "target_id": "brocade_guild", "matchup_label": "对手：花千络 × 快刀手"},
+	"stage_chengdu_wuhou": {"kind": "bashu_view", "story_id": "story_bashu_wuhou_shrine", "target_id": "wuhou_shrine", "matchup_label": "对手：陆沉舟 × 刀卫"},
+	"stage_chengdu_caotang": {"kind": "bashu_view", "story_id": "story_bashu_dufu_caotang", "target_id": "dufu_caotang", "matchup_label": "对手：裴清辞 × 问诗生"},
+	"stage_chengdu_qingyang": {"kind": "bashu_view", "story_id": "story_bashu_qingyang_palace", "target_id": "qingyang_palace", "matchup_label": "对手：玄霄 × 护坛道人"},
+	"stage_chengdu_xuetao": {"kind": "bashu_view", "story_id": "story_bashu_xue_tao_river", "target_id": "xue_tao_river", "matchup_label": "对手：莫笑生 × 弦音卫"},
+	"stage_hangzhou_lotus_yard": {"kind": "westlake_view", "story_id": "story_westlake_lotus_yard", "target_id": "lotus_yard", "matchup_label": "对手：柳千盏 × 暗弓客"},
+	"stage_hangzhou_autumn_moon": {"kind": "westlake_view", "story_id": "story_westlake_autumn_moon", "target_id": "autumn_moon", "matchup_label": "对手：谢清秋 × 玉箫客"},
+	"stage_hangzhou_huagang": {"kind": "westlake_view", "story_id": "story_westlake_huagang", "target_id": "huagang", "matchup_label": "对手：沈秋水 × 追枫徒"},
+	"stage_hangzhou_leifeng": {"kind": "westlake_view", "story_id": "story_westlake_leifeng", "target_id": "leifeng", "matchup_label": "对手：萧止戈 × 铁盾卫"},
+	"stage_hangzhou_three_pools": {"kind": "westlake_view", "story_id": "story_westlake_three_pools", "target_id": "three_pools", "matchup_label": "对手：莫笑生 × 镜月使"},
+}
+
+
+func open_scenic_stage_story_and_battle(stage_id: String) -> void:
+	if is_instance_valid(_formation):
+		return
+	if not SCENIC_STAGE_STORY_MAP.has(stage_id):
+		open_scenic_battle_stage(stage_id)
+		return
+	if not CityPackStreamer.is_stage_plate_ready(stage_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, stage_id, _theme_resource, func() -> void: open_scenic_stage_story_and_battle(stage_id))
+		return
+	if is_instance_valid(_ten_stages_overlay):
+		_ten_stages_overlay.hide()
+	var info: Dictionary = SCENIC_STAGE_STORY_MAP[stage_id] as Dictionary
+	var kind := str(info.get("kind", ""))
+	var story_id := str(info.get("story_id", ""))
+	var target_id := str(info.get("target_id", ""))
+	var plate_cfg: Dictionary = WuxiaScenicBattleStage.PAINTED_STAGE_PLATES.get(stage_id, {}) as Dictionary
+	var plate_path := str(plate_cfg.get("plate", ""))
+	match kind:
+		"shushan_spar":
+			_open_story_theatre(story_id, func() -> void: _open_shushan_spar_battle(target_id, _session == null))
+		"bashu_view":
+			_open_bashu_view_story(target_id, plate_path)
+		"westlake_view":
+			_open_westlake_view_story(target_id, plate_path)
+		_:
+			open_scenic_battle_stage(stage_id)
+
+
 func _open_ten_stages_gallery() -> void:
 	if is_instance_valid(_formation) or _input_busy or not _confirmation.is_empty():
 		return
@@ -8090,7 +8175,7 @@ func _open_ten_stages_gallery() -> void:
 		var hdr := HBoxContainer.new()
 		hdr.add_theme_constant_override("separation", 12)
 		root.add_child(hdr)
-		var ttl := _make_label("十景演武台 · 十座匠心 3D 战境", 22, Color("#f7dc88"), false)
+		var ttl := _make_label("名景演武台 · 29座匠心 3D 战境", 22, Color("#f7dc88"), false)
 		ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hdr.add_child(ttl)
 		hdr.add_child(_make_label("全系 3D 琉璃屋檐 / 青石法线 / 水云着色器实景演武", 15, Color("#9ec8b6"), false))
@@ -8126,17 +8211,24 @@ func _open_ten_stages_gallery() -> void:
 			var wtag := str(item.get("weather_tag", ""))
 			var acc := Color(str(item.get("accent", "#9edbb8")))
 
+			var row := HBoxContainer.new()
+			row.name = "TenStageRow_%s" % sid
+			row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			row.add_theme_constant_override("separation", 6)
+			grid.add_child(row)
+
 			var btn := Button.new()
 			btn.name = "TenStageBtn_%s" % sid
 			btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
-			btn.custom_minimum_size = Vector2(460, 88)
+			btn.custom_minimum_size = Vector2(360 if SCENIC_STAGE_STORY_MAP.has(sid) else 460, 88)
 			btn.text = ""
 			btn.add_theme_stylebox_override("normal", _panel_style(Color("#222d28"), acc.darkened(0.25), 7, 1, 10))
 			btn.add_theme_stylebox_override("hover", _panel_style(Color("#2d3e36"), acc, 7, 2, 10))
 			var bound_id := sid
 			btn.pressed.connect(func() -> void: open_scenic_battle_stage(bound_id))
-			grid.add_child(btn)
+			row.add_child(btn)
 
 			var vb := VBoxContainer.new()
 			vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10)
@@ -8152,9 +8244,25 @@ func _open_ten_stages_gallery() -> void:
 			top_row.add_child(n_lbl)
 			top_row.add_child(_make_label("[%s · %s]" % [reg, wtag], 14, Color("#dfd6ba"), false))
 
-			var s_lbl := _make_label(sub + "    ▶ 入阵试剑", 15, Color("#c9d5cd"), false)
+			var sub_line := sub + "    ▶ 直接演武"
+			if SCENIC_STAGE_STORY_MAP.has(sid):
+				sub_line = str((SCENIC_STAGE_STORY_MAP[sid] as Dictionary).get("matchup_label", sub)) + "    ▶ 直接演武"
+			var s_lbl := _make_label(sub_line, 14, Color("#c9d5cd"), false)
 			s_lbl.clip_text = true
 			vb.add_child(s_lbl)
+
+			if SCENIC_STAGE_STORY_MAP.has(sid):
+				var sb := Button.new()
+				sb.name = "TenStageStoryBtn_%s" % sid
+				sb.custom_minimum_size = Vector2(92, 88)
+				sb.size_flags_vertical = Control.SIZE_EXPAND_FILL
+				sb.text = "📜 剧情\n试剑"
+				sb.add_theme_font_size_override("font_size", 14)
+				sb.add_theme_color_override("font_color", Color("#ffe9a8"))
+				sb.add_theme_stylebox_override("normal", _panel_style(Color("#3a2f1f"), Color("#d6b264"), 7, 1, 8))
+				sb.add_theme_stylebox_override("hover", _panel_style(Color("#4f3e26"), Color("#ffe29a"), 7, 2, 8))
+				sb.pressed.connect(func() -> void: open_scenic_stage_story_and_battle(bound_id))
+				row.add_child(sb)
 
 		_ten_stages_overlay = ov
 	_ten_stages_overlay.show()
@@ -8163,6 +8271,9 @@ func _open_ten_stages_gallery() -> void:
 
 func open_scenic_battle_stage(stage_id: String) -> void:
 	if is_instance_valid(_formation):
+		return
+	if not CityPackStreamer.is_stage_plate_ready(stage_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, stage_id, _theme_resource, func() -> void: open_scenic_battle_stage(stage_id))
 		return
 	if is_instance_valid(_ten_stages_overlay):
 		_ten_stages_overlay.hide()
@@ -8195,6 +8306,36 @@ func open_scenic_battle_stage(stage_id: String) -> void:
 			board = Chapter2Director.make_ch2_board("ch2_tianheng_summit", {}, true)
 		"stage_north_pass_snow":
 			board = Chapter3AssemblyDirector.make_ch3_board(pack, "ch3_north_pass_finale", {}, true, true)
+		"stage_shushan_cangjing":
+			board = helper.make_shushan_spar_board(pack, "spar_cangjing_pavilion", true)
+		"stage_shushan_jianzhong":
+			board = helper.make_shushan_spar_board(pack, "spar_jianzhong_cliff", true)
+		"stage_shushan_waterfall":
+			board = helper.make_shushan_spar_board(pack, "spar_waterfall_pool", true)
+		"stage_shushan_snow_peak":
+			board = helper.make_shushan_spar_board(pack, "spar_snow_stargaze", true)
+		"stage_shushan_alchemy":
+			board = helper.make_shushan_spar_board(pack, "spar_alchemy_court", true)
+		"stage_chengdu_brocade":
+			board = ChengduBashuViewsDirector.make_battle_board(pack, "brocade_guild", {}, true)
+		"stage_chengdu_wuhou":
+			board = ChengduBashuViewsDirector.make_battle_board(pack, "wuhou_shrine", {}, true)
+		"stage_chengdu_caotang":
+			board = ChengduBashuViewsDirector.make_battle_board(pack, "dufu_caotang", {}, true)
+		"stage_chengdu_qingyang":
+			board = ChengduBashuViewsDirector.make_battle_board(pack, "qingyang_palace", {}, true)
+		"stage_chengdu_xuetao":
+			board = ChengduBashuViewsDirector.make_battle_board(pack, "xue_tao_river", {}, true)
+		"stage_hangzhou_lotus_yard":
+			board = WestLakeTenViewsDirector.make_battle_board(pack, "lotus_yard", {}, true)
+		"stage_hangzhou_autumn_moon":
+			board = WestLakeTenViewsDirector.make_battle_board(pack, "autumn_moon", {}, true)
+		"stage_hangzhou_huagang":
+			board = WestLakeTenViewsDirector.make_battle_board(pack, "huagang", {}, true)
+		"stage_hangzhou_leifeng":
+			board = WestLakeTenViewsDirector.make_battle_board(pack, "leifeng", {}, true)
+		"stage_hangzhou_three_pools":
+			board = WestLakeTenViewsDirector.make_battle_board(pack, "three_pools", {}, true)
 		_:
 			board = helper.make_shushan_spar_board(pack, "spar_pine_cliff", true)
 	if board == null:
@@ -8331,17 +8472,24 @@ func _mount_scenic_terrain_and_tour_ui(view: WoodenView, scenic: WuxiaScenicBatt
 			var next_idx := posmod(cur_idx + delta_idx, WuxiaScenicBattleStage.STAGE_CATALOG.size())
 			var next_meta: Dictionary = WuxiaScenicBattleStage.STAGE_CATALOG[next_idx]
 			var next_id := str(next_meta.get("id", "stage_pine_cliff"))
-			scenic.switch_scenic_stage(next_id)
-			view.set_meta("scenic_stage_id", next_id)
-			_sync_companion_court_line(view)
-			var prefix := "%s · 3D演武" % str(next_meta.get("name", "十景演武"))
-			view.set_meta("battle_title_prefix", prefix)
-			view.set_meta("music_suite", str(next_meta.get("music_suite", "sword_skirmish")))
-			if view._title_label != null:
-				view._title_label.text = prefix
-			_sync_music_suite()
-			if mc != null and mc.has_signal("hud_changed"):
-				mc.emit_signal("hud_changed")
+			var apply_switch := func() -> void:
+				if not is_instance_valid(scenic) or not is_instance_valid(view):
+					return
+				scenic.switch_scenic_stage(next_id)
+				view.set_meta("scenic_stage_id", next_id)
+				_sync_companion_court_line(view)
+				var prefix := "%s · 3D演武" % str(next_meta.get("name", "名景演武"))
+				view.set_meta("battle_title_prefix", prefix)
+				view.set_meta("music_suite", str(next_meta.get("music_suite", "sword_skirmish")))
+				if view._title_label != null:
+					view._title_label.text = prefix
+				_sync_music_suite()
+				if mc != null and mc.has_signal("hud_changed"):
+					mc.emit_signal("hud_changed")
+			if not CityPackStreamer.is_stage_plate_ready(next_id):
+				CityPackStreamer.ensure_stage_plate_loaded(self, next_id, _theme_resource, apply_switch)
+			else:
+				apply_switch.call()
 		prev_btn.pressed.connect(func() -> void: step_fn.call(-1))
 		next_btn.pressed.connect(func() -> void: step_fn.call(1))
 
@@ -8365,7 +8513,7 @@ func _mount_scenic_terrain_and_tour_ui(view: WoodenView, scenic: WuxiaScenicBatt
 					idx_found = si
 					break
 			var cat_item := WuxiaScenicBattleStage.catalog_entry(sid_now)
-			tour_lbl.text = "十景巡览 %02d/%02d · %s" % [idx_found + 1, WuxiaScenicBattleStage.STAGE_CATALOG.size(), str(cat_item.get("region", ""))]
+			tour_lbl.text = "名景巡览 %02d/%02d · %s" % [idx_found + 1, WuxiaScenicBattleStage.STAGE_CATALOG.size(), str(cat_item.get("region", ""))]
 	scenic.scenic_stage_changed.connect(sync_terrain_ui)
 	sync_terrain_ui.call()
 

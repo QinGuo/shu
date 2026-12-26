@@ -277,6 +277,8 @@ func advance_enemy_phase_only(_hero_facings: Dictionary = {}) -> Array[Dictionar
 		var actor: Dictionary = units[idx]
 		if int(actor.get("hp", 0)) <= 0 or int(actor.get("team", 0)) != 1:
 			continue
+		if int(actor.get("_locked_fired_tick", -1)) == tick:
+			continue
 		if idx == _boss_index() and bool(actor.get("charging", false)):
 			# Unleash charged AoE strike if not interrupted!
 			actor["charging"] = false

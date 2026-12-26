@@ -111,6 +111,14 @@ const PORTRAITS := {
 	"court_corrupt_envoy": "res://assets/art/chapter1_cast/busts/xihu_musician_fierce.webp",
 	"mentor_ye": "res://assets/art/chapter1_cast/busts/yezhixian_smile.webp",
 	"ye_zhixian": "res://assets/art/chapter1_cast/busts/yezhixian_smile.webp",
+	"situ_qingmo": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+	"li_cangya": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"canglan_ke": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+	"chisong_zi": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+	"hua_qianluo": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"pei_qingci": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+	"liu_qianshang": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+	"shen_qiushui": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
 }
 
 const BUST_MOOD_PORTRAITS := {
@@ -174,6 +182,30 @@ const BUST_MOOD_PORTRAITS := {
 	"tea_doctor_smile": "res://assets/art/chapter1_cast/busts/tea_doctor_smile.webp",
 	"tea_doctor_fierce": "res://assets/art/chapter1_cast/busts/tea_doctor_fierce.webp",
 	"tea_doctor_worried": "res://assets/art/chapter1_cast/busts/tea_doctor_worried.webp",
+	"situ_qingmo_smile": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+	"situ_qingmo_fierce": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+	"situ_qingmo_worried": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+	"li_cangya_smile": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"li_cangya_fierce": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"li_cangya_worried": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"canglan_ke_smile": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+	"canglan_ke_fierce": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+	"canglan_ke_worried": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+	"chisong_zi_smile": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+	"chisong_zi_fierce": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+	"chisong_zi_worried": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+	"hua_qianluo_smile": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"hua_qianluo_fierce": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"hua_qianluo_worried": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"pei_qingci_smile": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+	"pei_qingci_fierce": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+	"pei_qingci_worried": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+	"liu_qianshang_smile": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+	"liu_qianshang_fierce": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+	"liu_qianshang_worried": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+	"shen_qiushui_smile": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
+	"shen_qiushui_fierce": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
+	"shen_qiushui_worried": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
 }
 
 var _weapon_swap_btn: Button
@@ -2114,6 +2146,22 @@ static func _resolve_unit_id(id: String, unit_name: String = "") -> String:
 		return "boss_xiaozhige"
 	if "ye_zhixian" in src or "yezhixian" in src or "mentor" in src or "叶知闲" in unit_name:
 		return "ye_zhixian"
+	if "situ_qingmo" in src or "司徒清墨" in unit_name:
+		return "situ_qingmo"
+	if "li_cangya" in src or "厉苍崖" in unit_name:
+		return "li_cangya"
+	if "canglan_ke" in src or "苍澜客" in unit_name:
+		return "canglan_ke"
+	if "chisong_zi" in src or "赤松子" in unit_name:
+		return "chisong_zi"
+	if "hua_qianluo" in src or "花千络" in unit_name:
+		return "hua_qianluo"
+	if "pei_qingci" in src or "裴清辞" in unit_name:
+		return "pei_qingci"
+	if "liu_qianshang" in src or "柳千盏" in unit_name:
+		return "liu_qianshang"
+	if "shen_qiushui" in src or "沈秋水" in unit_name:
+		return "shen_qiushui"
 	if "musician" in src or "flute" in src or "琴剑" in unit_name:
 		return "xihu_flute_scholar"
 	if "archer" in src or "神射手" in unit_name:
@@ -2186,6 +2234,8 @@ static func resolve_portrait_texture(id: String, mood: String = "smile", unit_na
 		bust_cid = "uncle_liu"
 	elif lookup in ["tea_doctor", "fellow_bamboo_scholar"]:
 		bust_cid = "tea_doctor"
+	elif lookup in ["situ_qingmo", "li_cangya", "canglan_ke", "chisong_zi", "hua_qianluo", "pei_qingci", "liu_qianshang", "shen_qiushui"]:
+		bust_cid = lookup
 	var path := ""
 	if not bust_cid.is_empty():
 		var mkey := mood if mood in ["smile", "fierce", "worried"] else "smile"
@@ -2414,9 +2464,9 @@ func _sync_guide_panel(st: Dictionary) -> void:
 		r_notes.append("传兵·%s（%s）" % [str(c_rel.get("passive_name", "")), str(c_rel.get("effect_desc", ""))])
 	var relic_line := "；".join(r_notes) if not r_notes.is_empty() else "暂未佩带名器特技（战前按 [K] 配装）"
 	_guide_lbl.text = (
-		"【战棋破招】先点蓝格走位再出剑；绕至敌侧或背后增伤 +15% 至 +35%，按 [T] 可标出全体敌方下回合攻击范围与蓄力重招。\n"
-		+ "【快捷键】[1-6] 招式 · [F] 流派绝招 · [0] 同门合击 · [7/8/9] 服药 · [Q] 转向 · [Z] 撤步 · [T] 危域 · [X] 倍速 · [B] 自动 · [H] 战诀 · [Space] 调息回气\n"
-		+ "【随身名器特技】" + relic_line
+		"【战棋博弈】地面朱砂红框为敌方锁格杀招：走位脱框令敌落空露破绽、回澜震退拆锁、破势/绕背打断，或把其他敌兵踹入红框触发借刀误伤！\n"
+		+ "【破背合璧】震退撞壁/撞碑/撞人追加伤害并强制翻转敌背（下击必出+35%背袭）；两仪夹击触发同门0耗气专属合璧，相邻并肩增伤回气并自动护翼反刺。\n"
+		+ "【快捷键】[1-6] 招式 · [F] 绝招 · [0] 合击 · [7/8/9] 服药 · [Q] 转向 · [Z] 撤步 · [T] 危域 · [X] 倍速 · [B] 自动 · [H] 战诀 · [Space] 调息 ｜ 名器：" + relic_line
 	)
 
 
@@ -2461,8 +2511,8 @@ func show_battle_settlement(summary: Dictionary) -> void:
 	var won := bool(summary.get("won", false))
 	var rounds := maxi(1, int(summary.get("rounds", 1)))
 	var total_dmg := int(summary.get("total_damage", 0))
-	var sig_casts := int(summary.get("sig_casts", 0)) + int(summary.get("style_triggers", 0))
-	var breaks := int(summary.get("charge_breaks", 0))
+	var sig_casts := int(summary.get("sig_casts", 0)) + int(summary.get("style_triggers", 0)) + int(summary.get("pos_duets", 0))
+	var breaks := int(summary.get("charge_breaks", 0)) + int(summary.get("lock_dodges", 0)) + int(summary.get("collision_chains", 0)) + int(summary.get("friendly_fire_tricks", 0))
 	var hp_ratio := clampf(float(summary.get("hp_ratio", 0.0)), 0.0, 1.0)
 	var grade := "再战"
 	if won:
@@ -2604,11 +2654,11 @@ func refresh() -> void:
 	_set_combat_hud_visible(true)
 	_round_badge.text = "第 %d 回合" % int(st.get("round", 1))
 	if is_instance_valid(_momentum_pill) and is_instance_valid(_momentum_lbl):
-		var brk_n := int(st.get("charge_breaks", 0))
-		var cmb_n := int(st.get("combo_casts", 0))
+		var brk_n := int(st.get("charge_breaks", 0)) + int(st.get("lock_dodges", 0)) + int(st.get("friendly_fire_tricks", 0)) + int(st.get("collision_chains", 0))
+		var cmb_n := int(st.get("combo_casts", 0)) + int(st.get("pos_duets", 0))
 		_momentum_pill.visible = (brk_n > 0 or cmb_n > 0)
 		if _momentum_pill.visible:
-			_momentum_lbl.text = "破势 %d · 合击 %d" % [brk_n, cmb_n]
+			_momentum_lbl.text = "巧破 %d · 合璧 %d" % [brk_n, cmb_n]
 	if is_instance_valid(_auto_btn):
 		var ap_on := bool(st.get("auto_pilot", false))
 		_auto_btn.text = "■ 托管 [B]" if ap_on else "▶ 自动 [B]"
@@ -2658,7 +2708,8 @@ func refresh() -> void:
 			for idx_int: int in mini(3, intents_arr.size()):
 				var itd_e := intents_arr[idx_int] as Dictionary
 				var chg_flag := bool(itd_e.get("charging", false))
-				var chg_tag := "【蓄力·可断】" if chg_flag else ""
+				var lock_flag := bool(itd_e.get("locked", false))
+				var chg_tag := "【锁格·可避/可断】" if lock_flag else ("【蓄力·可断】" if chg_flag else "")
 				var m_name_i := str(itd_e.get("mask_name", ""))
 				var b_badge_i := str(itd_e.get("boss_badge", ""))
 				var badge_str := m_name_i if not m_name_i.is_empty() else b_badge_i
@@ -3104,7 +3155,11 @@ func refresh() -> void:
 		if not sts.is_empty():
 			lines += "\n状态：" + "、".join(sts)
 		if bool(hov.get("charging", false)):
-			lines += "\n下回合：蓄势重招！可用破招打断"
+			var hov_it_chk: Dictionary = hov.get("intent", {}) as Dictionary if hov.get("intent") is Dictionary else {}
+			if bool(hov_it_chk.get("locked", false)):
+				lines += "\n下回合：朱砂锁格杀招（避框落空 / 震退拆锁 / 破势断招）"
+			else:
+				lines += "\n下回合：蓄势重招！可用破招打断"
 		if int(hov.get("team", 0)) == 1:
 			var hov_intent: Variant = hov.get("intent", {})
 			if hov_intent is Dictionary and not (hov_intent as Dictionary).is_empty():

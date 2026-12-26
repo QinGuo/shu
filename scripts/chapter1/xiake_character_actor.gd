@@ -33,6 +33,14 @@ const BASE_TEXTURES := {
 	"luo_songnian": "res://assets/art/chapter1_cast/busts/luo_songnian_smile.webp",
 	"uncle_liu": "res://assets/art/chapter1_cast/busts/uncle_liu_smile.webp",
 	"tea_doctor": "res://assets/art/chapter1_cast/busts/tea_doctor_smile.webp",
+	"situ_qingmo": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+	"li_cangya": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"canglan_ke": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+	"chisong_zi": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+	"hua_qianluo": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"pei_qingci": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+	"liu_qianshang": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+	"shen_qiushui": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
 }
 
 const BUST_EXPR_PATHS := {
@@ -120,6 +128,30 @@ const BUST_EXPR_PATHS := {
 	"xihu_flute_scholar_smile": "res://assets/art/chapter1_cast/busts/xihu_musician_smile.webp",
 	"xihu_flute_scholar_fierce": "res://assets/art/chapter1_cast/busts/xihu_musician_fierce.webp",
 	"xihu_flute_scholar_worried": "res://assets/art/chapter1_cast/busts/xihu_musician_worried.webp",
+	"situ_qingmo_smile": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+	"situ_qingmo_fierce": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+	"situ_qingmo_worried": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+	"li_cangya_smile": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"li_cangya_fierce": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"li_cangya_worried": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"canglan_ke_smile": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+	"canglan_ke_fierce": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+	"canglan_ke_worried": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+	"chisong_zi_smile": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+	"chisong_zi_fierce": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+	"chisong_zi_worried": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+	"hua_qianluo_smile": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"hua_qianluo_fierce": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"hua_qianluo_worried": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"pei_qingci_smile": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+	"pei_qingci_fierce": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+	"pei_qingci_worried": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+	"liu_qianshang_smile": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+	"liu_qianshang_fierce": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+	"liu_qianshang_worried": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+	"shen_qiushui_smile": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
+	"shen_qiushui_fierce": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
+	"shen_qiushui_worried": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
 }
 
 const EXPR_FALLBACKS := {
@@ -206,6 +238,14 @@ const CHAR_VISUAL_PROFILE := {
 	"luo_songnian": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
 	"uncle_liu": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
 	"tea_doctor": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
+	"situ_qingmo": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
+	"li_cangya": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
+	"canglan_ke": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
+	"chisong_zi": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
+	"hua_qianluo": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
+	"pei_qingci": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
+	"liu_qianshang": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
+	"shen_qiushui": {"height_ratio": 0.78, "foot_offset": 12.0, "is_bust": true},
 }
 
 const SCENE_TINT_TABLE := {
@@ -1013,6 +1053,22 @@ static func normalize_char_id(raw_id: String, speaker_name: String = "") -> Stri
 		return "moxiaosheng"
 	if "xiaozhige" in s or "萧止戈" in s or "天衡尊者" in s:
 		return "xiaozhige"
+	if "situ_qingmo" in s or "司徒清墨" in s:
+		return "situ_qingmo"
+	if "li_cangya" in s or "厉苍崖" in s:
+		return "li_cangya"
+	if "canglan_ke" in s or "苍澜客" in s:
+		return "canglan_ke"
+	if "chisong_zi" in s or "赤松子" in s:
+		return "chisong_zi"
+	if "hua_qianluo" in s or "花千络" in s:
+		return "hua_qianluo"
+	if "pei_qingci" in s or "裴清辞" in s:
+		return "pei_qingci"
+	if "liu_qianshang" in s or "柳千盏" in s:
+		return "liu_qianshang"
+	if "shen_qiushui" in s or "沈秋水" in s:
+		return "shen_qiushui"
 	return raw_id.strip_edges()
 
 
@@ -1047,7 +1103,7 @@ static func get_bust_expression_texture(p_char_id: String, expr_id: String) -> T
 static func get_expression_texture(p_char_id: String, expr_id: String, fallback_tex: Texture2D = null) -> Texture2D:
 	var cid := normalize_char_id(p_char_id)
 	var e := _normalize_expr(expr_id)
-	if cid in ["chuxi", "hongying", "moxiaosheng", "xiaozhige", "yezhixian", "uncle_guantao", "lu_chenzhou", "xie_qingqiu", "xuanxiao", "boss_cangyuan", "jinjiang_archer", "xihu_musician", "su_ahe", "luo_songnian", "uncle_liu", "tea_doctor"]:
+	if cid in ["chuxi", "hongying", "moxiaosheng", "xiaozhige", "yezhixian", "uncle_guantao", "lu_chenzhou", "xie_qingqiu", "xuanxiao", "boss_cangyuan", "jinjiang_archer", "xihu_musician", "su_ahe", "luo_songnian", "uncle_liu", "tea_doctor", "situ_qingmo", "li_cangya", "canglan_ke", "chisong_zi", "hua_qianluo", "pei_qingci", "liu_qianshang", "shen_qiushui"]:
 		var bust_tex := get_bust_expression_texture(cid, expr_id)
 		if bust_tex != null:
 			return bust_tex

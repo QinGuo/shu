@@ -51,6 +51,21 @@ const PLATE_MASK_PATHS := {
 	"res://assets/art/battle_plates/plate_century_music_square.webp": "res://assets/art/occluder_masks/plate_century_music_square_occ.webp",
 	"res://assets/art/battle_plates/plate_tianheng_summit.webp": "res://assets/art/occluder_masks/plate_tianheng_summit_occ.webp",
 	"res://assets/art/battle_plates/plate_north_pass_snow.webp": "res://assets/art/occluder_masks/plate_north_pass_snow_occ.webp",
+	"res://assets/art/battle_plates/plate_shushan_cangjing.webp": "res://assets/art/occluder_masks/plate_shushan_cangjing_occ.webp",
+	"res://assets/art/battle_plates/plate_shushan_jianzhong.webp": "res://assets/art/occluder_masks/plate_shushan_jianzhong_occ.webp",
+	"res://assets/art/battle_plates/plate_shushan_waterfall.webp": "res://assets/art/occluder_masks/plate_shushan_waterfall_occ.webp",
+	"res://assets/art/battle_plates/plate_shushan_snow_peak.webp": "res://assets/art/occluder_masks/plate_shushan_snow_peak_occ.webp",
+	"res://assets/art/battle_plates/plate_shushan_alchemy.webp": "res://assets/art/occluder_masks/plate_shushan_alchemy_occ.webp",
+	"res://assets/art/battle_plates/plate_chengdu_brocade.webp": "res://assets/art/occluder_masks/plate_chengdu_brocade_occ.webp",
+	"res://assets/art/battle_plates/plate_chengdu_wuhou.webp": "res://assets/art/occluder_masks/plate_chengdu_wuhou_occ.webp",
+	"res://assets/art/battle_plates/plate_chengdu_caotang.webp": "res://assets/art/occluder_masks/plate_chengdu_caotang_occ.webp",
+	"res://assets/art/battle_plates/plate_chengdu_qingyang.webp": "res://assets/art/occluder_masks/plate_chengdu_qingyang_occ.webp",
+	"res://assets/art/battle_plates/plate_chengdu_xuetao.webp": "res://assets/art/occluder_masks/plate_chengdu_xuetao_occ.webp",
+	"res://assets/art/battle_plates/plate_hangzhou_lotus_yard.webp": "res://assets/art/occluder_masks/plate_hangzhou_lotus_yard_occ.webp",
+	"res://assets/art/battle_plates/plate_hangzhou_autumn_moon.webp": "res://assets/art/occluder_masks/plate_hangzhou_autumn_moon_occ.webp",
+	"res://assets/art/battle_plates/plate_hangzhou_huagang.webp": "res://assets/art/occluder_masks/plate_hangzhou_huagang_occ.webp",
+	"res://assets/art/battle_plates/plate_hangzhou_leifeng.webp": "res://assets/art/occluder_masks/plate_hangzhou_leifeng_occ.webp",
+	"res://assets/art/battle_plates/plate_hangzhou_three_pools.webp": "res://assets/art/occluder_masks/plate_hangzhou_three_pools_occ.webp",
 }
 
 

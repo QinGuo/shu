@@ -175,10 +175,10 @@ func _mod_chapter1_battle_and_park() -> void:
 	root.add_child(lib)
 	await process_frame
 
-	# --- Module 3: 3D HD-2D tactical battle & 14-stage physical shadows ---
+	# --- Module 3: 3D HD-2D tactical battle & 29-stage physical shadows ---
 	var t_b := Time.get_ticks_msec()
-	_check(ScenicCls.STAGE_STANDEE_LIGHTING.size() == 14,
-		"All 14 STAGE_STANDEE_LIGHTING shadow profiles present (got %d)" % ScenicCls.STAGE_STANDEE_LIGHTING.size())
+	_check(ScenicCls.STAGE_STANDEE_LIGHTING.size() == 29,
+		"All 29 STAGE_STANDEE_LIGHTING shadow profiles present (got %d)" % ScenicCls.STAGE_STANDEE_LIGHTING.size())
 	lib.call("open_scenic_battle_stage", "stage_pine_cliff")
 	await process_frame
 	await process_frame
@@ -265,6 +265,103 @@ func _mod_chapter1_battle_and_park() -> void:
 		lib.call("_on_settings_changed", restored_st)
 		_check(StandeeCls.global_shadow_taps == 12 and float(stg.call("_desired_viewport_render_scale")) >= 1.49,
 			"Restoring default settings restores 12-tap shadows & >=1.5x battle supersampling")
+
+		# Verify Tactical Combat Upgrade Trio (朱砂锁格拆招 + 击退撞人双破背 + 0耗气真合璧/同门护翼)
+		var mc := fv.find_child("Hd2dManualTacticsController", true, false) as Node
+		var brd := fv.get("_battle") as RefCounted
+		if mc != null and brd != null and (brd.units as Array).size() >= 4:
+			fv.set("_running", true)
+			mc.call("set_manual_mode", true)
+			mc.call("_enter_manual_combat_session")
+			await process_frame
+			var grid_n := mc.call("_tactical_grid") as Node
+			var auto_locks: Array = mc.call("get_all_locked_danger_cells") as Array
+			var grid_locks: Array = grid_n.call("get_locked_cells") as Array if (grid_n != null and grid_n.has_method("get_locked_cells")) else []
+			_check(not auto_locks.is_empty() and grid_locks.size() == auto_locks.size(),
+				"Enemy cinnabar locked kill-zones auto-seed and sync to WuxiaTacticalHexGrid (count=%d)" % auto_locks.size())
+
+			# Park extra units safely out of test lanes
+			for ui_k in range(4, (brd.units as Array).size()):
+				(brd.units[ui_k] as Dictionary)["cell"] = Vector2i(5, mini(4, ui_k - 1))
+			(brd.units[0] as Dictionary)["cell"] = Vector2i(1, 2)
+			(brd.units[0] as Dictionary)["hp"] = 24
+			(brd.units[0] as Dictionary)["max_hp"] = 24
+			(brd.units[1] as Dictionary)["cell"] = Vector2i(0, 4)
+			(brd.units[2] as Dictionary)["cell"] = Vector2i(2, 2)
+			(brd.units[2] as Dictionary)["hp"] = 80
+			(brd.units[2] as Dictionary)["max_hp"] = 80
+			(brd.units[3] as Dictionary)["cell"] = Vector2i(3, 2)
+			(brd.units[3] as Dictionary)["hp"] = 80
+			(brd.units[3] as Dictionary)["max_hp"] = 80
+
+			# 1a. Dodge whiff -> enemy exposes flaw (`杀招落空·露破绽`)
+			var whiff_cells: Array[Vector2i] = [Vector2i(1, 0)]
+			mc.call("set_enemy_locked_intent", 2, whiff_cells, "裂地横斩", 6, 0)
+			var lock_ev1: Array[Dictionary] = []
+			var lk_d1: Dictionary = (mc.get("_enemy_locked_intents") as Dictionary)[2]
+			mc.call("_execute_single_locked_enemy_strike", 2, lk_d1, lock_ev1)
+			_check(int((mc.get("_battle_stats") as Dictionary).get("lock_dodges", 0)) >= 1 and bool(mc.call("has_status", 2, "flaw")),
+				"Dodging enemy locked zone triggers 杀招落空 and inflicts 破绽 on locking enemy")
+
+			# 1b. Friendly-fire intercept (`借刀误伤`) -> hits enemy 3 standing inside locked cell
+			var ff_cells: Array[Vector2i] = [Vector2i(3, 2)]
+			mc.call("set_enemy_locked_intent", 2, ff_cells, "流箭锁阵", 5, 0)
+			var hp_e3_before_ff := int((brd.units[3] as Dictionary)["hp"])
+			var lock_ev2: Array[Dictionary] = []
+			var lk_d2: Dictionary = (mc.get("_enemy_locked_intents") as Dictionary)[2]
+			mc.call("_execute_single_locked_enemy_strike", 2, lk_d2, lock_ev2)
+			_check(int((mc.get("_battle_stats") as Dictionary).get("friendly_fire_tricks", 0)) >= 1 and int((brd.units[3] as Dictionary)["hp"]) < hp_e3_before_ff,
+				"Enemy locked strike hitting another enemy triggers 借刀误伤 friendly-fire damage")
+
+			# 2. Knockback enemy-into-enemy domino crash -> dual +3 damage + forced back-exposure (`+35% 背袭`)
+			mc.set("_pending_after_anim", Callable())
+			mc.set("_active_hero", 0)
+			mc.set("_hero_moved", false)
+			mc.set("_turn_phase", "player_input")
+			var fac_map: Dictionary = mc.get("_unit_facing") as Dictionary
+			fac_map[2] = Vector2.LEFT
+			fac_map[3] = Vector2.LEFT
+			var pos_pre: Dictionary = mc.call("_positioning_info", Vector2i(1, 2), 2) as Dictionary
+			var hp_e3_pre_crash := int((brd.units[3] as Dictionary)["hp"])
+			var push_sk := {"id": "huilan_sweep", "label": "回澜横扫", "qi": 0, "cd": 0, "range": 1, "shape": "single_push", "push": 1, "mult": 1.0}
+			var push_tgt: Array[Vector2i] = [Vector2i(2, 2)]
+			mc.call("_execute_hero_skill", push_sk, Vector2i(2, 2), push_tgt, push_tgt)
+			var pos_post2: Dictionary = mc.call("_positioning_info", Vector2i(1, 2), 2) as Dictionary
+			var pos_post3: Dictionary = mc.call("_positioning_info", Vector2i(1, 2), 3) as Dictionary
+			_check(
+				float(pos_pre.get("mult", 1.0)) <= 1.01
+				and int((mc.get("_battle_stats") as Dictionary).get("collision_chains", 0)) >= 1
+				and int((brd.units[3] as Dictionary)["hp"]) == hp_e3_pre_crash - 3
+				and float(pos_post2.get("mult", 1.0)) >= 1.34
+				and float(pos_post3.get("mult", 1.0)) >= 1.34,
+				"Knockback domino collision deals +3 to collided foe and spins BOTH foes to expose backs (+35% backstab)"
+			)
+
+			# 3. Zero-Qi bespoke Pincer Duet (`寒梅合璧`) & Side-by-Side Aegis (`同门护翼`)
+			mc.set("_pending_after_anim", Callable())
+			mc.set("_active_hero", 0)
+			mc.set("_hero_moved", false)
+			mc.set("_turn_phase", "player_input")
+			(mc.get("_flank_followup_used_round") as Dictionary).clear()
+			(brd.units[1] as Dictionary)["cell"] = Vector2i(2, 1)
+			(brd.units[1] as Dictionary)["hp"] = 20
+			var basic_sk: Dictionary = mc.call("_find_skill", 0, "basic_slash") as Dictionary
+			mc.call("_execute_hero_skill", basic_sk, Vector2i(2, 2), push_tgt, push_tgt)
+			var duets_after_pincer := int((mc.get("_battle_stats") as Dictionary).get("pos_duets", 0))
+
+			mc.set("_aegis_guard_used_round", false)
+			(brd.units[1] as Dictionary)["cell"] = Vector2i(1, 1)
+			var hp_e2_pre_rip := int((brd.units[2] as Dictionary)["hp"])
+			var dummy_ev := {"type": "hit", "index": 2, "target": 0, "damage": 5}
+			var rip_evs: Array[Dictionary] = []
+			var saved_aegis := int(mc.call("_apply_aegis_guard_if_ready", 0, 2, 5, dummy_ev, rip_evs))
+			_check(
+				duets_after_pincer >= 1
+				and saved_aegis == 2
+				and not rip_evs.is_empty()
+				and int((brd.units[2] as Dictionary)["hp"]) == hp_e2_pre_rip - 2,
+				"Zero-Qi bespoke Pincer Duet & Side-by-Side Aegis (-2 dmg + 2 counter-riposte) trigger cleanly"
+			)
 
 		lib.call("_close_formation")
 		await process_frame

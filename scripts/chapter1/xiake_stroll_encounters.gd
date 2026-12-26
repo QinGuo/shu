@@ -4126,10 +4126,11 @@ func _build_ui(state: Dictionary) -> void:
 	var util_row := VBoxContainer.new()
 	util_row.name = "StrollUtilityRow"
 	util_row.anchor_left = 0.0
+	util_row.anchor_right = 0.22
 	util_row.anchor_top = 0.0
 	util_row.offset_left = 20
 	util_row.offset_top = 92
-	util_row.offset_right = 360
+	util_row.offset_right = -4
 	util_row.offset_bottom = 480
 	util_row.add_theme_constant_override("separation", 5)
 	stage.add_child(util_row)

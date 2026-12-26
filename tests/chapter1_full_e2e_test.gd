@@ -3177,6 +3177,21 @@ func _test_ten_scenic_battle_stages(packed_scene: PackedScene) -> void:
 				"stage_century_music_square": "marble_balustrade",
 				"stage_tianheng_summit": "sword_pedestal",
 				"stage_north_pass_snow": "marble_balustrade",
+				"stage_shushan_cangjing": "sword_pedestal",
+				"stage_shushan_jianzhong": "ruined_arch_rubble",
+				"stage_shushan_waterfall": "bamboo_fence",
+				"stage_shushan_snow_peak": "marble_balustrade",
+				"stage_shushan_alchemy": "cargo_crates",
+				"stage_chengdu_brocade": "cargo_crates",
+				"stage_chengdu_wuhou": "sword_pedestal",
+				"stage_chengdu_caotang": "bamboo_fence",
+				"stage_chengdu_qingyang": "sword_pedestal",
+				"stage_chengdu_xuetao": "bamboo_fence",
+				"stage_hangzhou_lotus_yard": "cargo_crates",
+				"stage_hangzhou_autumn_moon": "marble_balustrade",
+				"stage_hangzhou_huagang": "marble_balustrade",
+				"stage_hangzhou_leifeng": "sword_pedestal",
+				"stage_hangzhou_three_pools": "marble_balustrade",
 			}
 			var got_prop := str(stg.call("get_barricade_prop_style")) if stg != null and stg.has_method("get_barricade_prop_style") else ""
 			_check(
@@ -8811,13 +8826,13 @@ func _test_foreground_depth_occlusion_roam_and_battle_e2e() -> void:
 		if mp.is_empty() or not ResourceLoader.exists(mp) or (ResourceLoader.load(mp) as Texture2D) == null:
 			roam_masks_ok = false
 	var plate_map: Dictionary = OccCls.get_script_constant_map().get("PLATE_MASK_PATHS", {}) as Dictionary
-	var plate_masks_ok := plate_map.size() == 14
+	var plate_masks_ok := plate_map.size() == 29
 	for pp: Variant in plate_map.keys():
 		var mp2 := str(plate_map[pp])
 		if mp2.is_empty() or not ResourceLoader.exists(mp2) or (ResourceLoader.load(mp2) as Texture2D) == null:
 			plate_masks_ok = false
 	_check(roam_masks_ok and plate_masks_ok,
-		"All 17 foreground occluder masks (3 roaming + 14 battle plates) exist and load cleanly")
+		"All 32 foreground occluder masks (3 roaming + 29 battle plates) exist and load cleanly")
 
 	# 1. TeaWalkStage Y-sort depth bands & cup/table ordering
 	var TeaCls: GDScript = load("res://scripts/chapter1/tea_walk_stage.gd") as GDScript
@@ -8870,8 +8885,8 @@ func _test_foreground_depth_occlusion_roam_and_battle_e2e() -> void:
 	var stage: Node = fv.get("_field") if fv != null else null
 	var ScenicCls: GDScript = load("res://scripts/chapter1/wuxia_scenic_battle_stage.gd") as GDScript
 	var catalog: Array = ScenicCls.get_script_constant_map().get("STAGE_CATALOG", []) as Array
-	var all_12_occ_ok := stage != null and catalog.size() == 14
-	var zero_upper_body_occ := stage != null and catalog.size() == 14
+	var all_12_occ_ok := stage != null and catalog.size() == 29
+	var zero_upper_body_occ := stage != null and catalog.size() == 29
 	var hidden_on_orbit := false
 	var restored_after_orbit := false
 	if stage != null:
@@ -9461,8 +9476,8 @@ func _test_all4_endgame_stages_volumetric_slimming_e2e() -> void:
 
 	# Track 4: CityPackStreamer sword_arts pack readiness
 	var StreamCls: GDScript = load("res://scripts/chapter1/city_pack_streamer.gd") as GDScript
-	_check(str(StreamCls.STREAM_VERSION) == "cities11" and bool(StreamCls.call("is_sword_arts_ready")),
-		"CityPackStreamer reports STREAM_VERSION cities11 & is_sword_arts_ready() locally")
+	_check(str(StreamCls.STREAM_VERSION) == "cities12" and bool(StreamCls.call("is_sword_arts_ready")),
+		"CityPackStreamer reports STREAM_VERSION cities12 & is_sword_arts_ready() locally")
 	await process_frame
 
 
@@ -9741,7 +9756,7 @@ func _test_all4_overlays_vol_achievements_hygiene_e2e() -> void:
 	var sb_unlocked: Array = []
 	for sq: Variant in squads:
 		if sq is Dictionary:
-			sb_unlocked = AchDirCls.call("record_sandbox_squad_win", str((sq as Dictionary).get("id", "")), ach_tmp) as Array
+			sb_unlocked.append_array(AchDirCls.call("record_sandbox_squad_win", str((sq as Dictionary).get("id", "")), ach_tmp) as Array)
 	AchDirCls.call("record_theatre_activity", "story_sc_a", false, ach_tmp)
 	AchDirCls.call("record_theatre_activity", "story_sc_b", false, ach_tmp)
 	var th_unlocked: Array = AchDirCls.call("record_theatre_activity", "story_sc_c", true, ach_tmp) as Array
@@ -11773,4 +11788,45 @@ func _test_itch_web_pwa_release_and_save_dual_backup_e2e() -> void:
 	)
 
 	view_i.queue_free()
+	await process_frame
+
+	# Verify New 15 Stages Story & 8 Original Characters Integration
+	var ActorCls := load("res://scripts/chapter1/xiake_character_actor.gd") as GDScript
+	var HudCls2 := load("res://scripts/chapter1/wuxia_battle_hud.gd") as GDScript
+	var JourneyCls2 := load("res://scripts/chapter1/chapter1_full_journey_director.gd") as GDScript
+	var new_cast_ids := ["situ_qingmo", "li_cangya", "canglan_ke", "chisong_zi", "hua_qianluo", "pei_qingci", "liu_qianshang", "shen_qiushui"]
+	var new_cast_ok := true
+	for ncid: String in new_cast_ids:
+		if ActorCls.call("get_expression_texture", ncid, "neutral") == null or HudCls2.call("resolve_portrait_texture", ncid, "smile", "") == null:
+			new_cast_ok = false
+	_check(new_cast_ok, "All 8 new original characters resolve actor bust & battle HUD portrait textures")
+	var sh_stories := ["story_shushan_cangjing", "story_shushan_jianzhong", "story_shushan_waterfall", "story_shushan_snow_peak", "story_shushan_alchemy"]
+	var sh_stories_ok := true
+	for ssid: String in sh_stories:
+		var sd := JourneyCls2.call("get_story_scene", ssid, {}) as Dictionary
+		if sd.is_empty() or (sd.get("beats", []) as Array).is_empty() or str(sd.get("backdrop", "")).is_empty():
+			sh_stories_ok = false
+	_check(sh_stories_ok, "All 5 new Shushan battle stages expose complete interactive story scenes")
+	var ch1_packed := load("res://scenes/chapter1.tscn") as PackedScene
+	var vs_g := ch1_packed.instantiate()
+	var rtag_g := "new15story_" + str(Time.get_ticks_usec())
+	vs_g.save_base_dir = "user://e2e_ch1_" + rtag_g
+	vs_g.set("city_save_prefix", "user://e2e_city_" + rtag_g)
+	vs_g.set("save_slots_dir", "user://e2e_slots_" + rtag_g)
+	root.add_child(vs_g)
+	await process_frame
+	vs_g.call("_open_ten_stages_gallery")
+	await process_frame
+	var g_ov := vs_g.get("_ten_stages_overlay") as Control
+	var story_map := vs_g.get("SCENIC_STAGE_STORY_MAP") as Dictionary
+	var story_btn_cnt := 0
+	for s_key: Variant in story_map.keys():
+		if g_ov != null and g_ov.find_child("TenStageStoryBtn_" + str(s_key), true, false) is Button:
+			story_btn_cnt += 1
+	_check(story_map.size() == 15 and story_btn_cnt == 15, "TenStagesSelectorOverlay mounts all 15 TenStageStoryBtn entries")
+	vs_g.call("open_scenic_stage_story_and_battle", "stage_shushan_cangjing")
+	await process_frame
+	var st_ov := vs_g.get("_story_theatre_overlay") as Control
+	_check(is_instance_valid(st_ov) and st_ov.visible, "open_scenic_stage_story_and_battle opens interactive story theatre for stage_shushan_cangjing")
+	vs_g.queue_free()
 	await process_frame

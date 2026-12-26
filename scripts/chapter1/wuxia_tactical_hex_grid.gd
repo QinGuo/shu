@@ -252,6 +252,249 @@ const ENVIRONMENT_GRID_THEMES: Dictionary = {
 		"crimson_outer": Color(0.24, 0.04, 0.05, 0.94),
 		"crimson_line": Color(0.66, 0.12, 0.14, 0.90),
 	},
+	# --- 蜀山新增 5 景 ---
+	"stage_shushan_cangjing": {
+		"groove_dark": Color(0.14, 0.14, 0.10, 0.44),
+		"bevel_light": Color(0.92, 0.86, 0.62, 0.24),
+		"floor_wash": Color(0.58, 0.56, 0.42, 0.055),
+		"keyline_dark": Color(0.11, 0.10, 0.08, 0.82),
+		"gold_rim": Color(0.98, 0.84, 0.30, 0.95),
+		"gold_glow": Color(0.90, 0.72, 0.18, 1.0),
+		"active_rim": Color(0.32, 0.90, 0.62, 0.97),
+		"active_glow": Color(0.20, 0.78, 0.48, 1.0),
+		"ally_ring": Color(0.28, 0.78, 0.52, 0.62),
+		"ally_glow": Color(0.18, 0.66, 0.42, 1.0),
+		"enemy_ring": Color(0.84, 0.26, 0.20, 0.62),
+		"enemy_glow": Color(0.72, 0.18, 0.14, 1.0),
+		"crimson_outer": Color(0.22, 0.04, 0.04, 0.92),
+		"crimson_line": Color(0.62, 0.12, 0.11, 0.90),
+	},
+	"stage_shushan_jianzhong": {
+		"groove_dark": Color(0.20, 0.12, 0.09, 0.48),
+		"bevel_light": Color(0.98, 0.74, 0.44, 0.26),
+		"floor_wash": Color(0.76, 0.48, 0.28, 0.06),
+		"keyline_dark": Color(0.16, 0.09, 0.07, 0.85),
+		"gold_rim": Color(1.0, 0.82, 0.34, 0.96),
+		"gold_glow": Color(0.94, 0.64, 0.16, 1.0),
+		"active_rim": Color(0.42, 0.92, 0.82, 0.97),
+		"active_glow": Color(0.24, 0.78, 0.68, 1.0),
+		"ally_ring": Color(0.36, 0.84, 0.72, 0.62),
+		"ally_glow": Color(0.24, 0.72, 0.60, 1.0),
+		"enemy_ring": Color(0.90, 0.28, 0.20, 0.64),
+		"enemy_glow": Color(0.78, 0.18, 0.14, 1.0),
+		"crimson_outer": Color(0.24, 0.04, 0.03, 0.94),
+		"crimson_line": Color(0.68, 0.12, 0.10, 0.92),
+	},
+	"stage_shushan_waterfall": {
+		"groove_dark": Color(0.08, 0.18, 0.19, 0.44),
+		"bevel_light": Color(0.68, 0.92, 0.90, 0.24),
+		"floor_wash": Color(0.32, 0.62, 0.60, 0.055),
+		"keyline_dark": Color(0.06, 0.14, 0.15, 0.82),
+		"gold_rim": Color(0.96, 0.88, 0.38, 0.95),
+		"gold_glow": Color(0.88, 0.74, 0.20, 1.0),
+		"active_rim": Color(0.36, 0.96, 0.84, 0.97),
+		"active_glow": Color(0.20, 0.82, 0.70, 1.0),
+		"ally_ring": Color(0.28, 0.86, 0.74, 0.62),
+		"ally_glow": Color(0.18, 0.72, 0.60, 1.0),
+		"enemy_ring": Color(0.86, 0.28, 0.26, 0.62),
+		"enemy_glow": Color(0.74, 0.18, 0.18, 1.0),
+		"crimson_outer": Color(0.20, 0.04, 0.05, 0.92),
+		"crimson_line": Color(0.62, 0.12, 0.14, 0.90),
+	},
+	"stage_shushan_snow_peak": {
+		"groove_dark": Color(0.07, 0.11, 0.20, 0.50),
+		"bevel_light": Color(0.82, 0.92, 1.0, 0.28),
+		"floor_wash": Color(0.46, 0.64, 0.88, 0.065),
+		"keyline_dark": Color(0.05, 0.09, 0.16, 0.86),
+		"gold_rim": Color(1.0, 0.82, 0.42, 0.96),
+		"gold_glow": Color(0.92, 0.66, 0.22, 1.0),
+		"active_rim": Color(0.48, 0.90, 1.0, 0.97),
+		"active_glow": Color(0.26, 0.74, 0.94, 1.0),
+		"ally_ring": Color(0.44, 0.86, 0.98, 0.64),
+		"ally_glow": Color(0.28, 0.72, 0.88, 1.0),
+		"enemy_ring": Color(0.92, 0.30, 0.26, 0.64),
+		"enemy_glow": Color(0.80, 0.20, 0.18, 1.0),
+		"crimson_outer": Color(0.22, 0.03, 0.05, 0.94),
+		"crimson_line": Color(0.66, 0.12, 0.16, 0.90),
+	},
+	"stage_shushan_alchemy": {
+		"groove_dark": Color(0.22, 0.12, 0.09, 0.48),
+		"bevel_light": Color(0.98, 0.74, 0.48, 0.26),
+		"floor_wash": Color(0.78, 0.46, 0.30, 0.06),
+		"keyline_dark": Color(0.18, 0.09, 0.07, 0.84),
+		"gold_rim": Color(1.0, 0.80, 0.32, 0.96),
+		"gold_glow": Color(0.94, 0.62, 0.14, 1.0),
+		"active_rim": Color(0.56, 0.94, 0.48, 0.97),
+		"active_glow": Color(0.36, 0.82, 0.30, 1.0),
+		"ally_ring": Color(0.42, 0.86, 0.56, 0.62),
+		"ally_glow": Color(0.28, 0.74, 0.44, 1.0),
+		"enemy_ring": Color(0.90, 0.26, 0.22, 0.64),
+		"enemy_glow": Color(0.78, 0.16, 0.14, 1.0),
+		"crimson_outer": Color(0.24, 0.04, 0.04, 0.94),
+		"crimson_line": Color(0.68, 0.12, 0.12, 0.92),
+	},
+	# --- 成都新增 5 景 ---
+	"stage_chengdu_brocade": {
+		"groove_dark": Color(0.18, 0.11, 0.12, 0.46),
+		"bevel_light": Color(0.96, 0.80, 0.68, 0.24),
+		"floor_wash": Color(0.72, 0.48, 0.46, 0.055),
+		"keyline_dark": Color(0.14, 0.08, 0.09, 0.84),
+		"gold_rim": Color(0.98, 0.82, 0.28, 0.96),
+		"gold_glow": Color(0.90, 0.66, 0.14, 1.0),
+		"active_rim": Color(0.30, 0.86, 0.58, 0.97),
+		"active_glow": Color(0.18, 0.74, 0.44, 1.0),
+		"ally_ring": Color(0.28, 0.78, 0.54, 0.62),
+		"ally_glow": Color(0.18, 0.66, 0.42, 1.0),
+		"enemy_ring": Color(0.86, 0.24, 0.24, 0.64),
+		"enemy_glow": Color(0.74, 0.16, 0.16, 1.0),
+		"crimson_outer": Color(0.24, 0.04, 0.05, 0.94),
+		"crimson_line": Color(0.66, 0.12, 0.14, 0.90),
+	},
+	"stage_chengdu_wuhou": {
+		"groove_dark": Color(0.18, 0.10, 0.09, 0.46),
+		"bevel_light": Color(0.90, 0.72, 0.54, 0.22),
+		"floor_wash": Color(0.64, 0.40, 0.30, 0.05),
+		"keyline_dark": Color(0.14, 0.08, 0.07, 0.84),
+		"gold_rim": Color(1.0, 0.86, 0.36, 0.96),
+		"gold_glow": Color(0.92, 0.70, 0.18, 1.0),
+		"active_rim": Color(0.38, 0.94, 0.54, 0.97),
+		"active_glow": Color(0.22, 0.82, 0.40, 1.0),
+		"ally_ring": Color(0.34, 0.84, 0.50, 0.62),
+		"ally_glow": Color(0.22, 0.72, 0.38, 1.0),
+		"enemy_ring": Color(0.88, 0.24, 0.20, 0.64),
+		"enemy_glow": Color(0.76, 0.16, 0.14, 1.0),
+		"crimson_outer": Color(0.24, 0.03, 0.04, 0.94),
+		"crimson_line": Color(0.64, 0.11, 0.11, 0.90),
+	},
+	"stage_chengdu_caotang": {
+		"groove_dark": Color(0.12, 0.19, 0.12, 0.46),
+		"bevel_light": Color(0.64, 0.84, 0.58, 0.24),
+		"floor_wash": Color(0.38, 0.56, 0.36, 0.055),
+		"keyline_dark": Color(0.09, 0.14, 0.09, 0.85),
+		"gold_rim": Color(0.94, 0.76, 0.18, 0.96),
+		"gold_glow": Color(0.84, 0.62, 0.10, 1.0),
+		"active_rim": Color(0.26, 0.86, 0.40, 0.97),
+		"active_glow": Color(0.16, 0.72, 0.28, 1.0),
+		"ally_ring": Color(0.26, 0.76, 0.42, 0.64),
+		"ally_glow": Color(0.18, 0.64, 0.32, 1.0),
+		"enemy_ring": Color(0.82, 0.24, 0.20, 0.62),
+		"enemy_glow": Color(0.70, 0.16, 0.14, 1.0),
+		"crimson_outer": Color(0.24, 0.03, 0.04, 0.94),
+		"crimson_line": Color(0.60, 0.10, 0.10, 0.90),
+	},
+	"stage_chengdu_qingyang": {
+		"groove_dark": Color(0.17, 0.15, 0.10, 0.46),
+		"bevel_light": Color(0.94, 0.86, 0.58, 0.24),
+		"floor_wash": Color(0.68, 0.60, 0.38, 0.055),
+		"keyline_dark": Color(0.13, 0.12, 0.08, 0.84),
+		"gold_rim": Color(0.98, 0.82, 0.26, 0.96),
+		"gold_glow": Color(0.88, 0.68, 0.14, 1.0),
+		"active_rim": Color(0.32, 0.90, 0.64, 0.97),
+		"active_glow": Color(0.20, 0.78, 0.50, 1.0),
+		"ally_ring": Color(0.28, 0.80, 0.56, 0.62),
+		"ally_glow": Color(0.18, 0.68, 0.44, 1.0),
+		"enemy_ring": Color(0.86, 0.26, 0.20, 0.64),
+		"enemy_glow": Color(0.74, 0.18, 0.14, 1.0),
+		"crimson_outer": Color(0.24, 0.04, 0.04, 0.94),
+		"crimson_line": Color(0.64, 0.12, 0.11, 0.90),
+	},
+	"stage_chengdu_xuetao": {
+		"groove_dark": Color(0.08, 0.10, 0.16, 0.48),
+		"bevel_light": Color(0.96, 0.74, 0.76, 0.24),
+		"floor_wash": Color(0.46, 0.42, 0.58, 0.065),
+		"keyline_dark": Color(0.06, 0.07, 0.12, 0.86),
+		"gold_rim": Color(1.0, 0.86, 0.42, 0.96),
+		"gold_glow": Color(0.94, 0.68, 0.20, 1.0),
+		"active_rim": Color(0.46, 0.98, 0.78, 0.97),
+		"active_glow": Color(0.24, 0.86, 0.66, 1.0),
+		"ally_ring": Color(0.42, 0.90, 0.74, 0.62),
+		"ally_glow": Color(0.26, 0.78, 0.62, 1.0),
+		"enemy_ring": Color(0.94, 0.34, 0.32, 0.64),
+		"enemy_glow": Color(0.82, 0.22, 0.22, 1.0),
+		"crimson_outer": Color(0.22, 0.03, 0.06, 0.94),
+		"crimson_line": Color(0.70, 0.14, 0.18, 0.90),
+	},
+	# --- 杭州新增 5 景 ---
+	"stage_hangzhou_lotus_yard": {
+		"groove_dark": Color(0.11, 0.21, 0.18, 0.46),
+		"bevel_light": Color(0.84, 0.92, 0.84, 0.24),
+		"floor_wash": Color(0.38, 0.60, 0.52, 0.055),
+		"keyline_dark": Color(0.08, 0.16, 0.14, 0.86),
+		"gold_rim": Color(0.92, 0.68, 0.16, 0.95),
+		"gold_glow": Color(0.82, 0.56, 0.10, 1.0),
+		"active_rim": Color(0.22, 0.82, 0.46, 0.96),
+		"active_glow": Color(0.14, 0.68, 0.34, 1.0),
+		"ally_ring": Color(0.22, 0.74, 0.48, 0.66),
+		"ally_glow": Color(0.14, 0.62, 0.38, 1.0),
+		"enemy_ring": Color(0.82, 0.22, 0.24, 0.64),
+		"enemy_glow": Color(0.70, 0.16, 0.18, 1.0),
+		"crimson_outer": Color(0.24, 0.04, 0.05, 0.94),
+		"crimson_line": Color(0.64, 0.12, 0.14, 0.90),
+	},
+	"stage_hangzhou_autumn_moon": {
+		"groove_dark": Color(0.06, 0.10, 0.18, 0.50),
+		"bevel_light": Color(0.80, 0.90, 1.0, 0.28),
+		"floor_wash": Color(0.42, 0.58, 0.80, 0.065),
+		"keyline_dark": Color(0.04, 0.08, 0.14, 0.86),
+		"gold_rim": Color(1.0, 0.90, 0.50, 0.96),
+		"gold_glow": Color(0.92, 0.76, 0.24, 1.0),
+		"active_rim": Color(0.48, 0.96, 0.82, 0.97),
+		"active_glow": Color(0.26, 0.82, 0.70, 1.0),
+		"ally_ring": Color(0.42, 0.88, 0.82, 0.64),
+		"ally_glow": Color(0.26, 0.76, 0.70, 1.0),
+		"enemy_ring": Color(0.92, 0.32, 0.30, 0.64),
+		"enemy_glow": Color(0.80, 0.20, 0.20, 1.0),
+		"crimson_outer": Color(0.20, 0.03, 0.06, 0.94),
+		"crimson_line": Color(0.68, 0.12, 0.16, 0.90),
+	},
+	"stage_hangzhou_huagang": {
+		"groove_dark": Color(0.18, 0.14, 0.11, 0.46),
+		"bevel_light": Color(0.94, 0.72, 0.52, 0.22),
+		"floor_wash": Color(0.66, 0.44, 0.34, 0.055),
+		"keyline_dark": Color(0.14, 0.10, 0.08, 0.84),
+		"gold_rim": Color(0.96, 0.74, 0.18, 0.96),
+		"gold_glow": Color(0.86, 0.60, 0.10, 1.0),
+		"active_rim": Color(0.24, 0.82, 0.56, 0.96),
+		"active_glow": Color(0.14, 0.70, 0.44, 1.0),
+		"ally_ring": Color(0.24, 0.76, 0.52, 0.64),
+		"ally_glow": Color(0.16, 0.64, 0.40, 1.0),
+		"enemy_ring": Color(0.86, 0.22, 0.18, 0.64),
+		"enemy_glow": Color(0.74, 0.16, 0.14, 1.0),
+		"crimson_outer": Color(0.24, 0.04, 0.04, 0.94),
+		"crimson_line": Color(0.66, 0.12, 0.11, 0.90),
+	},
+	"stage_hangzhou_leifeng": {
+		"groove_dark": Color(0.22, 0.13, 0.08, 0.48),
+		"bevel_light": Color(1.0, 0.78, 0.44, 0.26),
+		"floor_wash": Color(0.80, 0.50, 0.26, 0.06),
+		"keyline_dark": Color(0.18, 0.10, 0.06, 0.85),
+		"gold_rim": Color(1.0, 0.84, 0.30, 0.96),
+		"gold_glow": Color(0.94, 0.68, 0.14, 1.0),
+		"active_rim": Color(0.36, 0.92, 0.58, 0.97),
+		"active_glow": Color(0.20, 0.78, 0.44, 1.0),
+		"ally_ring": Color(0.32, 0.82, 0.52, 0.62),
+		"ally_glow": Color(0.20, 0.70, 0.40, 1.0),
+		"enemy_ring": Color(0.88, 0.24, 0.18, 0.64),
+		"enemy_glow": Color(0.76, 0.16, 0.12, 1.0),
+		"crimson_outer": Color(0.26, 0.04, 0.03, 0.94),
+		"crimson_line": Color(0.68, 0.12, 0.10, 0.92),
+	},
+	"stage_hangzhou_three_pools": {
+		"groove_dark": Color(0.05, 0.09, 0.16, 0.50),
+		"bevel_light": Color(0.96, 0.84, 0.56, 0.26),
+		"floor_wash": Color(0.34, 0.52, 0.72, 0.065),
+		"keyline_dark": Color(0.04, 0.07, 0.13, 0.86),
+		"gold_rim": Color(1.0, 0.86, 0.38, 0.96),
+		"gold_glow": Color(0.94, 0.68, 0.18, 1.0),
+		"active_rim": Color(0.46, 0.96, 0.84, 0.97),
+		"active_glow": Color(0.24, 0.82, 0.70, 1.0),
+		"ally_ring": Color(0.40, 0.88, 0.78, 0.64),
+		"ally_glow": Color(0.26, 0.76, 0.66, 1.0),
+		"enemy_ring": Color(0.94, 0.32, 0.28, 0.64),
+		"enemy_glow": Color(0.82, 0.20, 0.18, 1.0),
+		"crimson_outer": Color(0.20, 0.03, 0.06, 0.94),
+		"crimson_line": Color(0.68, 0.12, 0.16, 0.90),
+	},
 }
 
 var _board_size := Vector2i(6, 5)
@@ -273,6 +516,7 @@ var _gold_cells: Array[Vector2i] = []
 var _aoe_cells: Array[Vector2i] = []
 var _hit_cells: Array[Vector2i] = []
 var _threat_cells: Array[Vector2i] = []
+var _locked_cells: Array[Vector2i] = []
 var _ally_cells: Array[Vector2i] = []
 var _enemy_cells: Array[Vector2i] = []
 var _hover_cell := Vector2i(-1, -1)
@@ -385,7 +629,7 @@ func _process(delta: float) -> void:
 			_hazard_cells.erase(ex)
 			_dirty = true
 	# Animate subtle breathing glow when tactical highlights, terrain runes, or hazards are visible
-	if _dirty or not _active_cells.is_empty() or not _gold_cells.is_empty() or _hover_cell.x >= 0 or not _hit_cells.is_empty() or not _hazard_cells.is_empty() or not _terrain_cells.is_empty():
+	if _dirty or not _active_cells.is_empty() or not _gold_cells.is_empty() or not _locked_cells.is_empty() or _hover_cell.x >= 0 or not _hit_cells.is_empty() or not _hazard_cells.is_empty() or not _terrain_cells.is_empty():
 		_rebuild_overlay()
 		_dirty = false
 
@@ -637,6 +881,15 @@ func set_threat_cells(cells: Array[Vector2i]) -> void:
 	_dirty = true
 
 
+func set_locked_cells(cells: Array[Vector2i]) -> void:
+	_locked_cells = cells.duplicate()
+	_dirty = true
+
+
+func get_locked_cells() -> Array[Vector2i]:
+	return _locked_cells.duplicate()
+
+
 func set_unit_facings(facings_map: Dictionary) -> void:
 	_unit_facings = facings_map.duplicate()
 	_dirty = true
@@ -689,6 +942,7 @@ func clear_tactical_highlights(ally_cells: Array[Vector2i] = [], enemy_cells: Ar
 	_aoe_cells.clear()
 	_hit_cells.clear()
 	_threat_cells.clear()
+	_locked_cells.clear()
 	_ally_cells = ally_cells.duplicate()
 	_enemy_cells = enemy_cells.duplicate()
 	_dirty = true
@@ -830,6 +1084,46 @@ func _draw_crimson_range_hex(imm: ImmediateMesh, cell: Vector2i, y_lift: float, 
 		_emit_quad(imm, p2_a, p2_b, p3_a, p3_b, inner_soft, Color(inner_soft.r, inner_soft.g, inner_soft.b, 0.0))
 
 
+## Draws enemy locked kill-zone cinnabar seal hex (`朱砂锁格杀招`):
+## inscribed cinnabar-gold danger ring + 6 inward sword-tip barbs, keeping center stone 95% clear
+## while remaining readable even inside active/reachable outer hex borders.
+func _draw_locked_danger_hex(imm: ImmediateMesh, cell: Vector2i, y_lift: float, pulse: float, has_outer_ring: bool) -> void:
+	var c := cell_to_world(cell) + Vector3(0.0, y_lift, 0.0)
+	var p_alpha := clampf(0.84 + 0.14 * pulse, 0.65, 1.0)
+	var dark_edge := Color(0.24, 0.03, 0.03, 0.86 * p_alpha)
+	var vermilion := Color(1.0, 0.22, 0.14, 0.94 * p_alpha)
+	var gold_tip := Color(1.0, 0.78, 0.28, 0.92 * p_alpha)
+	var soft_wash := Color(0.94, 0.16, 0.12, 0.14 + 0.04 * pulse)
+	for i in 6:
+		if not has_outer_ring:
+			var o0_a := _hex_corner(c, i, 0.968)
+			var o0_b := _hex_corner(c, i + 1, 0.968)
+			var o1_a := _hex_corner(c, i, 0.934)
+			var o1_b := _hex_corner(c, i + 1, 0.934)
+			_emit_quad(imm, o0_a, o0_b, o1_a, o1_b, dark_edge, vermilion)
+		var r0_a := _hex_corner(c, i, 0.842)
+		var r0_b := _hex_corner(c, i + 1, 0.842)
+		var r1_a := _hex_corner(c, i, 0.804)
+		var r1_b := _hex_corner(c, i + 1, 0.804)
+		var r2_a := _hex_corner(c, i, 0.720)
+		var r2_b := _hex_corner(c, i + 1, 0.720)
+		_emit_quad(imm, r0_a, r0_b, r1_a, r1_b, vermilion, gold_tip)
+		_emit_quad(imm, r1_a, r1_b, r2_a, r2_b, soft_wash, Color(soft_wash.r, soft_wash.g, soft_wash.b, 0.0))
+		# Inward cinnabar-gold danger barb at each corner
+		var cn := _hex_corner(c, i, 0.822)
+		var dir_in := (c - cn).normalized()
+		var dir_tan := Vector3(-dir_in.z, 0.0, dir_in.x)
+		var tip := cn + dir_in * 0.135
+		var w_l := cn + dir_tan * 0.048
+		var w_r := cn - dir_tan * 0.048
+		imm.surface_set_color(gold_tip)
+		imm.surface_add_vertex(tip)
+		imm.surface_set_color(vermilion)
+		imm.surface_add_vertex(w_l)
+		imm.surface_set_color(vermilion)
+		imm.surface_add_vertex(w_r)
+
+
 func _rebuild_base_board() -> void:
 	if _base_imm == null:
 		return
@@ -966,6 +1260,7 @@ func _rebuild_overlay() -> void:
 		or not _aoe_cells.is_empty()
 		or not _hit_cells.is_empty()
 		or not _threat_cells.is_empty()
+		or not _locked_cells.is_empty()
 		or not _ally_cells.is_empty()
 		or not _enemy_cells.is_empty()
 		or not _hazard_cells.is_empty()
@@ -1099,6 +1394,13 @@ func _rebuild_overlay() -> void:
 			(0.36 + 0.06 * pulse) if _century_park_inlay_mode else (0.54 + 0.07 * pulse),
 			0.75 if _century_park_inlay_mode else 0.60
 		)
+
+	# 4.5. Enemy Locked Kill-Zone Cinnabar Runes (`朱砂锁格杀招` — inscribed ring stays visible even on active/gold hexes!)
+	for lc: Vector2i in _locked_cells:
+		if lc in _hit_cells:
+			continue
+		var has_outer := (lc in _active_cells) or (lc in _gold_cells) or (lc == _hover_cell)
+		_draw_locked_danger_hex(_overlay_imm, lc, 0.039, pulse, has_outer)
 
 	# 5. Directional Facing Chevrons on every fighter's hex (shows Front Parry vs Rear Backstab)!
 	for fcell_var: Variant in _unit_facings.keys():

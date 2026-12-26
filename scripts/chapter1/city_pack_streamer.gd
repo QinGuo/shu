@@ -7,7 +7,25 @@ class_name CityPackStreamer
 ##    当玩家首次点击「成都城」或「杭州城」时，经由 HTTPRequest 按需流式下载对应分包（.pck），
 ##    调用 ProjectSettings.load_resource_pack 挂载后无缝入城。
 
-const STREAM_VERSION := "cities11"
+const STREAM_VERSION := "cities12"
+
+const NEW_SCENIC_PLATE_PACK: Dictionary = {
+	"stage_shushan_cangjing": {"pack": "sword_arts", "file": "plate_shushan_cangjing.webp"},
+	"stage_shushan_jianzhong": {"pack": "sword_arts", "file": "plate_shushan_jianzhong.webp"},
+	"stage_shushan_waterfall": {"pack": "sword_arts", "file": "plate_shushan_waterfall.webp"},
+	"stage_shushan_snow_peak": {"pack": "sword_arts", "file": "plate_shushan_snow_peak.webp"},
+	"stage_shushan_alchemy": {"pack": "sword_arts", "file": "plate_shushan_alchemy.webp"},
+	"stage_chengdu_brocade": {"pack": "chengdu", "file": "plate_chengdu_brocade.webp"},
+	"stage_chengdu_wuhou": {"pack": "chengdu", "file": "plate_chengdu_wuhou.webp"},
+	"stage_chengdu_caotang": {"pack": "chengdu", "file": "plate_chengdu_caotang.webp"},
+	"stage_chengdu_qingyang": {"pack": "chengdu", "file": "plate_chengdu_qingyang.webp"},
+	"stage_chengdu_xuetao": {"pack": "chengdu", "file": "plate_chengdu_xuetao.webp"},
+	"stage_hangzhou_lotus_yard": {"pack": "hangzhou", "file": "plate_hangzhou_lotus_yard.webp"},
+	"stage_hangzhou_autumn_moon": {"pack": "hangzhou", "file": "plate_hangzhou_autumn_moon.webp"},
+	"stage_hangzhou_huagang": {"pack": "hangzhou", "file": "plate_hangzhou_huagang.webp"},
+	"stage_hangzhou_leifeng": {"pack": "hangzhou", "file": "plate_hangzhou_leifeng.webp"},
+	"stage_hangzhou_three_pools": {"pack": "hangzhou", "file": "plate_hangzhou_three_pools.webp"},
+}
 
 const INK := Color("#2c2924")
 const MUTED := Color("#6b6256")
@@ -31,6 +49,8 @@ var _using_js_fetch := false
 
 
 static func pack_filename(city_id: String) -> String:
+	if city_id == "sword_arts":
+		return "sword_arts.pck"
 	return "chengdu.pck" if city_id == "chengdu" else "hangzhou.pck"
 
 
@@ -112,6 +132,57 @@ static func ensure_sword_arts_loaded(parent: Node, on_ready: Callable) -> void:
 	if on_ready.is_valid():
 		_sword_arts_callbacks.append(on_ready)
 	prefetch_sword_arts_pack(parent)
+
+
+static func is_stage_plate_ready(stage_id: String) -> bool:
+	if not OS.has_feature("web") or not NEW_SCENIC_PLATE_PACK.has(stage_id):
+		return true
+	var spec: Dictionary = NEW_SCENIC_PLATE_PACK[stage_id] as Dictionary
+	var leaf := str(spec.get("file", ""))
+	if leaf.is_empty():
+		return true
+	# Build path dynamically so core closure scanner never pulls sub-pack plates into index.pck.
+	var p := "res://assets/art/" + "battle_plates/" + leaf
+	return ResourceLoader.exists(p)
+
+
+static func stage_plate_pack_name(stage_id: String) -> String:
+	if not NEW_SCENIC_PLATE_PACK.has(stage_id):
+		return ""
+	return str((NEW_SCENIC_PLATE_PACK[stage_id] as Dictionary).get("pack", ""))
+
+
+static func ensure_stage_plate_loaded(parent: Node, stage_id: String, theme_res: Theme, on_ready: Callable, on_cancel: Callable = Callable()) -> void:
+	if is_stage_plate_ready(stage_id):
+		if on_ready.is_valid():
+			on_ready.call()
+		return
+	var pk := stage_plate_pack_name(stage_id)
+	if pk == "chengdu" or pk == "hangzhou":
+		ensure_city_loaded(parent, pk, theme_res, on_ready, on_cancel)
+		return
+	if pk == "sword_arts":
+		var ram_path := "/tmp/stream_sword_arts_%s.pck" % STREAM_VERSION
+		if FileAccess.file_exists(ram_path):
+			if ProjectSettings.load_resource_pack(ram_path, false) and is_stage_plate_ready(stage_id):
+				_register_pack_uids()
+				if on_ready.is_valid():
+					on_ready.call()
+				return
+		if is_instance_valid(_current_loader):
+			if on_ready.is_valid():
+				_sword_arts_callbacks.append(on_ready)
+			return
+		var overlay := new()
+		overlay.name = "SwordArtsPackStreamOverlay"
+		if theme_res != null:
+			overlay.theme = theme_res
+		_current_loader = overlay
+		parent.add_child(overlay)
+		overlay._begin_stream("sword_arts", ram_path, on_ready, on_cancel)
+		return
+	if on_ready.is_valid():
+		on_ready.call()
 
 
 static func _flush_sword_arts_callbacks() -> void:
@@ -210,7 +281,7 @@ func _begin_stream(city_id: String, user_path: String, on_ready: Callable, on_ca
 	vb.add_theme_constant_override("separation", 12)
 	card.add_child(vb)
 
-	var city_title := "扁舟顺锦江南下 · 载入成都城长卷" if city_id == "chengdu" else "画舫东赴钱塘 · 载入杭州城长卷"
+	var city_title := "扁舟顺锦江南下 · 载入成都城长卷" if city_id == "chengdu" else ("剑匣启封 · 载入蜀山秘境画卷" if city_id == "sword_arts" else "画舫东赴钱塘 · 载入杭州城长卷")
 	var title := Label.new()
 	title.text = city_title
 	title.add_theme_font_size_override("font_size", 22)
@@ -337,7 +408,8 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 	_status_lbl.text = "正在挂载长卷资源…"
 	_bar.value = 100.0
 	var ok_mount := ProjectSettings.load_resource_pack(_pck_user_path, false)
-	if not ok_mount or not is_city_ready(_city_id):
+	var ready_now := is_sword_arts_ready() if _city_id == "sword_arts" else is_city_ready(_city_id)
+	if not ok_mount or not ready_now:
 		_fail_stream("分包挂载未通过校验，请刷新页面重试。")
 		return
 	_register_pack_uids()
@@ -345,6 +417,8 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 	if _current_loader == self:
 		_current_loader = null
 	queue_free()
+	if _city_id == "sword_arts":
+		_flush_sword_arts_callbacks()
 	if _on_ready.is_valid():
 		_on_ready.call()
 

@@ -161,6 +161,145 @@ const STAGE_TERRAIN_MECHANICS := {
 		"turn_ward": true,
 		"edge_push_dmg": 4,
 	},
+	# --- 蜀山新增 5 景 ---
+	"stage_shushan_cangjing": {
+		"id": "cangjing_scroll_qi",
+		"title": "藏经墨韵",
+		"short_rule": "墨韵格每回合回气+16且移步+1",
+		"color": "#f2cf70",
+		"cells": [Vector2i(1, 1), Vector2i(4, 1), Vector2i(2, 3)],
+		"turn_qi": 16,
+		"move_bonus": 1,
+	},
+	"stage_shushan_jianzhong": {
+		"id": "jianzhong_remnant_edge",
+		"title": "古剑共鸣",
+		"short_rule": "残剑格攻击+25%并破绽",
+		"color": "#ffbe73",
+		"cells": [Vector2i(2, 1), Vector2i(3, 2), Vector2i(2, 3)],
+		"atk_bonus_pct": 0.25,
+		"inflict_flaw": true,
+	},
+	"stage_shushan_waterfall": {
+		"id": "waterfall_mist_push",
+		"title": "洗剑湿石",
+		"short_rule": "湿石震退+1格且逼水+4伤",
+		"color": "#6ce4e0",
+		"cells": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(4, 1), Vector2i(4, 2)],
+		"wet_push_extra": 1,
+		"edge_push_dmg": 4,
+	},
+	"stage_shushan_snow_peak": {
+		"id": "snow_peak_starlight",
+		"title": "星台寒罡",
+		"short_rule": "阵眼格获护体并回气+15",
+		"color": "#9ee2ff",
+		"cells": [Vector2i(2, 1), Vector2i(3, 1), Vector2i(2, 2)],
+		"turn_ward": true,
+		"turn_qi": 15,
+	},
+	"stage_shushan_alchemy": {
+		"id": "alchemy_furnace_heat",
+		"title": "丹火烈锋",
+		"short_rule": "炉火格攻击+20%并回血+3",
+		"color": "#ff9e72",
+		"cells": [Vector2i(1, 1), Vector2i(2, 2), Vector2i(4, 2)],
+		"atk_bonus_pct": 0.20,
+		"turn_heal": 3,
+	},
+	# --- 成都新增 5 景 ---
+	"stage_chengdu_brocade": {
+		"id": "brocade_silk_step",
+		"title": "彩锦轻步",
+		"short_rule": "染架格移步+1且侧背袭+20%",
+		"color": "#f6a6c4",
+		"cells": [Vector2i(1, 2), Vector2i(2, 1), Vector2i(3, 3)],
+		"move_bonus": 1,
+		"flank_bonus_pct": 0.20,
+	},
+	"stage_chengdu_wuhou": {
+		"id": "wuhou_cypress_ward",
+		"title": "古柏忠义",
+		"short_rule": "柏影格获护体且攻击+15%",
+		"color": "#96e0a2",
+		"cells": [Vector2i(1, 1), Vector2i(3, 1), Vector2i(2, 3)],
+		"turn_ward": true,
+		"atk_bonus_pct": 0.15,
+	},
+	"stage_chengdu_caotang": {
+		"id": "caotang_bamboo_poise",
+		"title": "草堂诗意",
+		"short_rule": "修竹格回气+16并获护体",
+		"color": "#86eba4",
+		"cells": [Vector2i(1, 2), Vector2i(3, 2), Vector2i(2, 1)],
+		"turn_qi": 16,
+		"turn_ward": true,
+	},
+	"stage_chengdu_qingyang": {
+		"id": "qingyang_bagua_array",
+		"title": "八卦道坛",
+		"short_rule": "阵眼格攻击+20%并回血+3",
+		"color": "#ffd66b",
+		"cells": [Vector2i(2, 1), Vector2i(2, 2), Vector2i(3, 2)],
+		"atk_bonus_pct": 0.20,
+		"turn_heal": 3,
+	},
+	"stage_chengdu_xuetao": {
+		"id": "xuetao_paper_gale",
+		"title": "红笺江风",
+		"short_rule": "湿汀震退+1格且逼水+5伤",
+		"color": "#f6a6c4",
+		"cells": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(4, 4), Vector2i(3, 4)],
+		"wet_push_extra": 1,
+		"edge_push_dmg": 5,
+	},
+	# --- 杭州新增 5 景 ---
+	"stage_hangzhou_lotus_yard": {
+		"id": "lotus_wine_breeze",
+		"title": "风荷酒香",
+		"short_rule": "荷风酒格回气+18并清异常",
+		"color": "#f6b2c6",
+		"cells": [Vector2i(1, 1), Vector2i(2, 2), Vector2i(4, 2)],
+		"turn_qi": 18,
+		"cleanse": true,
+	},
+	"stage_hangzhou_autumn_moon": {
+		"id": "autumn_moon_mirror",
+		"title": "秋月镜台",
+		"short_rule": "镜月格攻击+20%并回气+12",
+		"color": "#a8d8ff",
+		"cells": [Vector2i(2, 1), Vector2i(3, 2), Vector2i(2, 3)],
+		"atk_bonus_pct": 0.20,
+		"turn_qi": 12,
+	},
+	"stage_hangzhou_huagang": {
+		"id": "huagang_koi_flow",
+		"title": "观鱼灵步",
+		"short_rule": "锦池格移步+1并回血+3",
+		"color": "#ffa876",
+		"cells": [Vector2i(1, 2), Vector2i(2, 3), Vector2i(4, 1)],
+		"move_bonus": 1,
+		"turn_heal": 3,
+	},
+	"stage_hangzhou_leifeng": {
+		"id": "leifeng_sunset_might",
+		"title": "夕照重锋",
+		"short_rule": "塔影格全队攻击+20% / 逼退+4伤",
+		"color": "#ffd25a",
+		"cells": [Vector2i(1, 1), Vector2i(4, 1)],
+		"team_drum_atk_pct": 0.20,
+		"edge_push_dmg": 4,
+	},
+	"stage_hangzhou_three_pools": {
+		"id": "three_pools_phantom",
+		"title": "三潭灯影",
+		"short_rule": "灯影格回气+15并获护体 / 逼水+4伤",
+		"color": "#9ecbff",
+		"cells": [Vector2i(1, 0), Vector2i(2, 2), Vector2i(4, 0)],
+		"turn_qi": 15,
+		"turn_ward": true,
+		"edge_push_dmg": 4,
+	},
 }
 
 const STAGE_STANDEE_LIGHTING := {
@@ -373,6 +512,233 @@ const STAGE_STANDEE_LIGHTING := {
 		"sun_side_contrast": 0.28,
 		"footstep_tint": Color("#dceeff"),
 		"footstep_kind": "snow",
+	},	# --- 蜀山新增 5 景 ---
+	"stage_shushan_cangjing": {
+		"env_tint": Color(0.96, 0.97, 0.92),
+		"rim_col": Color(1.0, 0.90, 0.62, 0.30),
+		"wet_boost": 0.0,
+		"rim_dir_x": -0.76,
+		"sun_dir_cam": Vector2(0.62, 0.46),
+		"shadow_len": 0.88,
+		"shadow_opacity": 0.64,
+		"shadow_mul_tint": Color(0.40, 0.45, 0.52),
+		"penumbra_softness": 1.02,
+		"sun_elev_deg": 38.0,
+		"sun_side_contrast": 0.34,
+		"footstep_tint": Color("#e4d6a8"),
+		"footstep_kind": "leaves",
+	},
+	"stage_shushan_jianzhong": {
+		"env_tint": Color(0.98, 0.91, 0.86),
+		"rim_col": Color(1.0, 0.72, 0.38, 0.42),
+		"wet_boost": 0.06,
+		"rim_dir_x": 0.82,
+		"sun_dir_cam": Vector2(-0.74, 0.50),
+		"shadow_len": 1.12,
+		"shadow_opacity": 0.72,
+		"shadow_mul_tint": Color(0.36, 0.40, 0.52),
+		"penumbra_softness": 0.96,
+		"sun_elev_deg": 26.0,
+		"sun_side_contrast": 0.40,
+		"footstep_tint": Color("#dfcab0"),
+		"footstep_kind": "stone",
+	},
+	"stage_shushan_waterfall": {
+		"env_tint": Color(0.91, 0.97, 0.96),
+		"rim_col": Color(0.76, 0.96, 0.94, 0.32),
+		"wet_boost": 0.36,
+		"rim_dir_x": -0.64,
+		"sun_dir_cam": Vector2(0.42, 0.44),
+		"shadow_len": 0.62,
+		"shadow_opacity": 0.56,
+		"shadow_mul_tint": Color(0.34, 0.47, 0.50),
+		"penumbra_softness": 1.38,
+		"sun_elev_deg": 50.0,
+		"sun_side_contrast": 0.24,
+		"footstep_tint": Color("#b4ebe8"),
+		"footstep_kind": "water",
+	},
+	"stage_shushan_snow_peak": {
+		"env_tint": Color(0.86, 0.92, 1.0),
+		"rim_col": Color(0.72, 0.88, 1.0, 0.40),
+		"wet_boost": 0.20,
+		"rim_dir_x": 0.72,
+		"sun_dir_cam": Vector2(-0.56, 0.54),
+		"shadow_len": 0.86,
+		"shadow_opacity": 0.60,
+		"shadow_mul_tint": Color(0.28, 0.38, 0.56),
+		"penumbra_softness": 1.30,
+		"sun_elev_deg": 36.0,
+		"sun_side_contrast": 0.30,
+		"footstep_tint": Color("#dceeff"),
+		"footstep_kind": "snow",
+	},
+	"stage_shushan_alchemy": {
+		"env_tint": Color(0.99, 0.93, 0.88),
+		"rim_col": Color(1.0, 0.66, 0.34, 0.40),
+		"wet_boost": 0.04,
+		"rim_dir_x": -0.78,
+		"sun_dir_cam": Vector2(0.68, 0.46),
+		"shadow_len": 0.98,
+		"shadow_opacity": 0.68,
+		"shadow_mul_tint": Color(0.44, 0.37, 0.36),
+		"penumbra_softness": 1.00,
+		"sun_elev_deg": 30.0,
+		"sun_side_contrast": 0.38,
+		"footstep_tint": Color("#e4be94"),
+		"footstep_kind": "rune",
+	},
+	# --- 成都新增 5 景 ---
+	"stage_chengdu_brocade": {
+		"env_tint": Color(0.99, 0.95, 0.91),
+		"rim_col": Color(1.0, 0.82, 0.62, 0.30),
+		"wet_boost": 0.0,
+		"rim_dir_x": -0.70,
+		"sun_dir_cam": Vector2(0.58, 0.44),
+		"shadow_len": 0.78,
+		"shadow_opacity": 0.64,
+		"shadow_mul_tint": Color(0.44, 0.42, 0.48),
+		"penumbra_softness": 0.96,
+		"sun_elev_deg": 42.0,
+		"sun_side_contrast": 0.32,
+		"footstep_tint": Color("#e8cbb8"),
+		"footstep_kind": "stone",
+	},
+	"stage_chengdu_wuhou": {
+		"env_tint": Color(0.97, 0.92, 0.88),
+		"rim_col": Color(1.0, 0.74, 0.42, 0.36),
+		"wet_boost": 0.0,
+		"rim_dir_x": 0.76,
+		"sun_dir_cam": Vector2(-0.68, 0.46),
+		"shadow_len": 1.02,
+		"shadow_opacity": 0.68,
+		"shadow_mul_tint": Color(0.40, 0.38, 0.46),
+		"penumbra_softness": 1.04,
+		"sun_elev_deg": 30.0,
+		"sun_side_contrast": 0.36,
+		"footstep_tint": Color("#c8c6b2"),
+		"footstep_kind": "leaves",
+	},
+	"stage_chengdu_caotang": {
+		"env_tint": Color(0.93, 0.98, 0.91),
+		"rim_col": Color(0.84, 0.96, 0.74, 0.28),
+		"wet_boost": 0.10,
+		"rim_dir_x": -0.78,
+		"sun_dir_cam": Vector2(0.70, 0.44),
+		"shadow_len": 0.90,
+		"shadow_opacity": 0.64,
+		"shadow_mul_tint": Color(0.39, 0.48, 0.42),
+		"penumbra_softness": 1.12,
+		"sun_elev_deg": 36.0,
+		"sun_side_contrast": 0.32,
+		"footstep_tint": Color("#b2d4a4"),
+		"footstep_kind": "leaves",
+	},
+	"stage_chengdu_qingyang": {
+		"env_tint": Color(0.98, 0.95, 0.89),
+		"rim_col": Color(1.0, 0.84, 0.48, 0.36),
+		"wet_boost": 0.0,
+		"rim_dir_x": 0.68,
+		"sun_dir_cam": Vector2(-0.58, 0.48),
+		"shadow_len": 0.94,
+		"shadow_opacity": 0.68,
+		"shadow_mul_tint": Color(0.42, 0.44, 0.50),
+		"penumbra_softness": 0.98,
+		"sun_elev_deg": 34.0,
+		"sun_side_contrast": 0.36,
+		"footstep_tint": Color("#e4cfa0"),
+		"footstep_kind": "rune",
+	},
+	"stage_chengdu_xuetao": {
+		"env_tint": Color(0.90, 0.92, 0.98),
+		"rim_col": Color(1.0, 0.72, 0.68, 0.34),
+		"wet_boost": 0.34,
+		"rim_dir_x": -0.82,
+		"sun_dir_cam": Vector2(0.48, 0.34),
+		"shadow_len": 0.64,
+		"shadow_opacity": 0.50,
+		"shadow_mul_tint": Color(0.30, 0.36, 0.48),
+		"penumbra_softness": 1.64,
+		"sun_elev_deg": 44.0,
+		"sun_side_contrast": 0.24,
+		"footstep_tint": Color("#f0c6d2"),
+		"footstep_kind": "water",
+	},
+	# --- 杭州新增 5 景 ---
+	"stage_hangzhou_lotus_yard": {
+		"env_tint": Color(0.94, 0.98, 0.95),
+		"rim_col": Color(0.98, 0.86, 0.88, 0.30),
+		"wet_boost": 0.22,
+		"rim_dir_x": -0.66,
+		"sun_dir_cam": Vector2(0.50, 0.42),
+		"shadow_len": 0.72,
+		"shadow_opacity": 0.58,
+		"shadow_mul_tint": Color(0.38, 0.48, 0.48),
+		"penumbra_softness": 1.24,
+		"sun_elev_deg": 46.0,
+		"sun_side_contrast": 0.28,
+		"footstep_tint": Color("#f0ced8"),
+		"footstep_kind": "water",
+	},
+	"stage_hangzhou_autumn_moon": {
+		"env_tint": Color(0.88, 0.93, 1.0),
+		"rim_col": Color(0.76, 0.90, 1.0, 0.38),
+		"wet_boost": 0.26,
+		"rim_dir_x": 0.62,
+		"sun_dir_cam": Vector2(-0.46, 0.50),
+		"shadow_len": 0.82,
+		"shadow_opacity": 0.56,
+		"shadow_mul_tint": Color(0.28, 0.37, 0.52),
+		"penumbra_softness": 1.38,
+		"sun_elev_deg": 40.0,
+		"sun_side_contrast": 0.28,
+		"footstep_tint": Color("#c8e4ff"),
+		"footstep_kind": "water",
+	},
+	"stage_hangzhou_huagang": {
+		"env_tint": Color(0.98, 0.94, 0.90),
+		"rim_col": Color(1.0, 0.74, 0.48, 0.34),
+		"wet_boost": 0.18,
+		"rim_dir_x": 0.72,
+		"sun_dir_cam": Vector2(-0.60, 0.48),
+		"shadow_len": 0.92,
+		"shadow_opacity": 0.66,
+		"shadow_mul_tint": Color(0.44, 0.39, 0.40),
+		"penumbra_softness": 1.06,
+		"sun_elev_deg": 34.0,
+		"sun_side_contrast": 0.34,
+		"footstep_tint": Color("#e8a47c"),
+		"footstep_kind": "leaves",
+	},
+	"stage_hangzhou_leifeng": {
+		"env_tint": Color(1.0, 0.92, 0.86),
+		"rim_col": Color(1.0, 0.68, 0.30, 0.42),
+		"wet_boost": 0.08,
+		"rim_dir_x": -0.84,
+		"sun_dir_cam": Vector2(0.76, 0.50),
+		"shadow_len": 1.14,
+		"shadow_opacity": 0.72,
+		"shadow_mul_tint": Color(0.44, 0.36, 0.36),
+		"penumbra_softness": 0.94,
+		"sun_elev_deg": 24.0,
+		"sun_side_contrast": 0.40,
+		"footstep_tint": Color("#f0be74"),
+		"footstep_kind": "stone",
+	},
+	"stage_hangzhou_three_pools": {
+		"env_tint": Color(0.88, 0.92, 1.0),
+		"rim_col": Color(1.0, 0.80, 0.48, 0.38),
+		"wet_boost": 0.32,
+		"rim_dir_x": -0.60,
+		"sun_dir_cam": Vector2(0.42, 0.48),
+		"shadow_len": 0.76,
+		"shadow_opacity": 0.54,
+		"shadow_mul_tint": Color(0.26, 0.35, 0.50),
+		"penumbra_softness": 1.48,
+		"sun_elev_deg": 42.0,
+		"sun_side_contrast": 0.26,
+		"footstep_tint": Color("#c0dcfa"),
+		"footstep_kind": "water",
 	},
 }
 
@@ -545,6 +911,189 @@ const STAGE_CATALOG: Array[Dictionary] = [
 		"glb": "res://assets/art/battle_stages_3d/stage_autumn_arena.glb",
 		"music_suite": "north_pass_anthem",
 	},
+	# --- 蜀山新增 5 景 ---
+	{
+		"id": "stage_shushan_cangjing",
+		"name": "藏经松阁 · 墨卷青石坪",
+		"subtitle": "两层宋式藏经阁 / 金黄银杏 / 青石墨韵方坪",
+		"region": "蜀山内院",
+		"default_weather": "morning_clear",
+		"hour": "巳时",
+		"weather_tag": "银杏晨光",
+		"accent": "#f2cf70",
+		"glb": "res://assets/art/battle_stages_3d/stage_pine_cliff.glb",
+		"music_suite": "qingcheng_bell_duel",
+	},
+	{
+		"id": "stage_shushan_jianzhong",
+		"name": "剑陵断崖 · 残剑云台",
+		"subtitle": "绝壁云海古台 / 青铜残剑林 / 暮霞长影",
+		"region": "蜀山后山",
+		"default_weather": "sunset_glow",
+		"hour": "酉时",
+		"weather_tag": "残剑暮霞",
+		"accent": "#ffbe73",
+		"glb": "res://assets/art/battle_stages_3d/stage_wentian_altar.glb",
+		"music_suite": "cangyuan_altar_duel",
+	},
+	{
+		"id": "stage_shushan_waterfall",
+		"name": "飞瀑洗剑潭 · 虹雾石坪",
+		"subtitle": "双瀑翡翠深潭 / 石拱古桥 / 润泽青石坪",
+		"region": "蜀山幽谷",
+		"default_weather": "morning_clear",
+		"hour": "午时",
+		"weather_tag": "虹雾碧潭",
+		"accent": "#6ce4e0",
+		"glb": "res://assets/art/battle_stages_3d/stage_herb_valley.glb",
+		"music_suite": "rain_pavilion_clash",
+	},
+	{
+		"id": "stage_shushan_snow_peak",
+		"name": "瑶雪观星台 · 寒松月坪",
+		"subtitle": "高寒云顶石台 / 青铜浑天仪 / 月雪暖火盆",
+		"region": "蜀山绝顶",
+		"default_weather": "night_rain",
+		"hour": "子时",
+		"weather_tag": "月雪星台",
+		"accent": "#9ee2ff",
+		"glb": "res://assets/art/battle_stages_3d/stage_wentian_altar.glb",
+		"music_suite": "north_pass_anthem",
+	},
+	{
+		"id": "stage_shushan_alchemy",
+		"name": "丹霞炼炉坪 · 紫雾丹庭",
+		"subtitle": "赭红丹霞崖壁 / 三足青铜丹炉 / 药架斜阳",
+		"region": "蜀山丹房",
+		"default_weather": "sunset_glow",
+		"hour": "申时",
+		"weather_tag": "丹烟斜阳",
+		"accent": "#ff9e72",
+		"glb": "res://assets/art/battle_stages_3d/stage_herb_valley.glb",
+		"music_suite": "boss_storm_duel",
+	},
+	# --- 成都新增 5 景 ---
+	{
+		"id": "stage_chengdu_brocade",
+		"name": "蜀锦织坊 · 朱霞染巷",
+		"subtitle": "彩锦垂幕染架 / 黑瓦绣坊楼 / 阳光麻石庭",
+		"region": "成都锦官",
+		"default_weather": "morning_clear",
+		"hour": "巳时",
+		"weather_tag": "彩锦晨光",
+		"accent": "#f6a6c4",
+		"glb": "res://assets/art/battle_stages_3d/stage_market_street.glb",
+		"music_suite": "chengdu_jinjiang_breeze",
+	},
+	{
+		"id": "stage_chengdu_wuhou",
+		"name": "武侯祠 · 古柏红墙庭",
+		"subtitle": "朱红宋式照壁 / 苍劲千年古柏 / 条石古院",
+		"region": "成都锦官",
+		"default_weather": "sunset_glow",
+		"hour": "申时",
+		"weather_tag": "红墙柏影",
+		"accent": "#96e0a2",
+		"glb": "res://assets/art/battle_stages_3d/stage_qingcheng_gate.glb",
+		"music_suite": "boss_storm_duel",
+	},
+	{
+		"id": "stage_chengdu_caotang",
+		"name": "杜甫草堂 · 茅檐竹径",
+		"subtitle": "茅顶竹木草堂 / 修长南竹林 / 浅碧清溪",
+		"region": "成都锦官",
+		"default_weather": "morning_clear",
+		"hour": "卯时",
+		"weather_tag": "竹溪晨露",
+		"accent": "#86eba4",
+		"glb": "res://assets/art/battle_stages_3d/stage_bamboo_pavilion.glb",
+		"music_suite": "chengdu_jinjiang_breeze",
+	},
+	{
+		"id": "stage_chengdu_qingyang",
+		"name": "青羊宫 · 八卦青石坛",
+		"subtitle": "八角琉璃八卦亭 / 嵌入太极石坪 / 香炉银杏",
+		"region": "成都锦官",
+		"default_weather": "sunset_glow",
+		"hour": "申时",
+		"weather_tag": "道坛金霞",
+		"accent": "#ffd66b",
+		"glb": "res://assets/art/battle_stages_3d/stage_wentian_altar.glb",
+		"music_suite": "cangyuan_altar_duel",
+	},
+	{
+		"id": "stage_chengdu_xuetao",
+		"name": "薛涛竹汀 · 红笺望江坪",
+		"subtitle": "晾挂绯红诗笺 / 翠竹水阁灯影 / 锦江夜雨",
+		"region": "成都锦官",
+		"default_weather": "night_rain",
+		"hour": "酉时",
+		"weather_tag": "红笺江雨",
+		"accent": "#f6a6c4",
+		"glb": "res://assets/art/battle_stages_3d/stage_chengdu_wanli.glb",
+		"music_suite": "boss_storm_duel",
+	},
+	# --- 杭州新增 5 景 ---
+	{
+		"id": "stage_hangzhou_lotus_yard",
+		"name": "曲院风荷 · 酒坊荷池",
+		"subtitle": "满池粉荷绿盖 / 宋式酒坊水阁 / 白石湖台",
+		"region": "临安西湖",
+		"default_weather": "morning_clear",
+		"hour": "辰时",
+		"weather_tag": "风荷春晨",
+		"accent": "#f6b2c6",
+		"glb": "res://assets/art/battle_stages_3d/stage_hangzhou_westlake.glb",
+		"music_suite": "hangzhou_westlake_rain",
+	},
+	{
+		"id": "stage_hangzhou_autumn_moon",
+		"name": "平湖秋月 · 碧水玉台",
+		"subtitle": "临水白玉月台 / 明月倒映西湖 / 暖灯轩阁",
+		"region": "临安西湖",
+		"default_weather": "night_rain",
+		"hour": "酉时",
+		"weather_tag": "明月镜湖",
+		"accent": "#a8d8ff",
+		"glb": "res://assets/art/battle_stages_3d/stage_hangzhou_westlake.glb",
+		"music_suite": "hangzhou_westlake_rain",
+	},
+	{
+		"id": "stage_hangzhou_huagang",
+		"name": "花港观鱼 · 枫桥锦鲤池",
+		"subtitle": "火红丹枫月门 / 翡翠锦鲤清池 / 暖秋石庭",
+		"region": "临安西湖",
+		"default_weather": "sunset_glow",
+		"hour": "申时",
+		"weather_tag": "红枫锦池",
+		"accent": "#ffa876",
+		"glb": "res://assets/art/battle_stages_3d/stage_tingyu_rain.glb",
+		"music_suite": "hangzhou_westlake_rain",
+	},
+	{
+		"id": "stage_hangzhou_leifeng",
+		"name": "雷峰夕照 · 暮霞塔坪",
+		"subtitle": "五层雷峰古塔 / 金鳞波光西湖 / 暮霞石台",
+		"region": "临安西湖",
+		"default_weather": "sunset_glow",
+		"hour": "申时",
+		"weather_tag": "夕照古塔",
+		"accent": "#ffd25a",
+		"glb": "res://assets/art/battle_stages_3d/stage_autumn_arena.glb",
+		"music_suite": "boss_storm_duel",
+	},
+	{
+		"id": "stage_hangzhou_three_pools",
+		"name": "三潭印月 · 湖心石灯洲",
+		"subtitle": "三座中空石塔 / 九曲木桥湖洲 / 碎月灯火",
+		"region": "临安西湖",
+		"default_weather": "night_rain",
+		"hour": "子时",
+		"weather_tag": "三潭灯月",
+		"accent": "#9ecbff",
+		"glb": "res://assets/art/battle_stages_3d/stage_hangzhou_westlake.glb",
+		"music_suite": "boss_storm_duel",
+	},
 ]
 
 const PAINTED_STAGE_PLATES: Dictionary = {
@@ -643,6 +1192,111 @@ const PAINTED_STAGE_PLATES: Dictionary = {
 		"plate": "res://assets/art/battle_plates/plate_north_pass_snow.webp",
 		"target": Vector3(0.10, 0.20, -1.10),
 		"yaw": 0.02,
+		"pitch": 0.56,
+		"size": 9.80,
+	},
+	"stage_shushan_cangjing": {
+		"plate": "res://assets/art/battle_plates/plate_shushan_cangjing.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.02,
+		"pitch": 0.56,
+		"size": 9.60,
+	},
+	"stage_shushan_jianzhong": {
+		"plate": "res://assets/art/battle_plates/plate_shushan_jianzhong.webp",
+		"target": Vector3(0.00, 0.20, -1.10),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.80,
+	},
+	"stage_shushan_waterfall": {
+		"plate": "res://assets/art/battle_plates/plate_shushan_waterfall.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.60,
+	},
+	"stage_shushan_snow_peak": {
+		"plate": "res://assets/art/battle_plates/plate_shushan_snow_peak.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.80,
+	},
+	"stage_shushan_alchemy": {
+		"plate": "res://assets/art/battle_plates/plate_shushan_alchemy.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.60,
+	},
+	"stage_chengdu_brocade": {
+		"plate": "res://assets/art/battle_plates/plate_chengdu_brocade.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.60,
+	},
+	"stage_chengdu_wuhou": {
+		"plate": "res://assets/art/battle_plates/plate_chengdu_wuhou.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.60,
+	},
+	"stage_chengdu_caotang": {
+		"plate": "res://assets/art/battle_plates/plate_chengdu_caotang.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.60,
+	},
+	"stage_chengdu_qingyang": {
+		"plate": "res://assets/art/battle_plates/plate_chengdu_qingyang.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.60,
+	},
+	"stage_chengdu_xuetao": {
+		"plate": "res://assets/art/battle_plates/plate_chengdu_xuetao.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.80,
+	},
+	"stage_hangzhou_lotus_yard": {
+		"plate": "res://assets/art/battle_plates/plate_hangzhou_lotus_yard.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.80,
+	},
+	"stage_hangzhou_autumn_moon": {
+		"plate": "res://assets/art/battle_plates/plate_hangzhou_autumn_moon.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.80,
+	},
+	"stage_hangzhou_huagang": {
+		"plate": "res://assets/art/battle_plates/plate_hangzhou_huagang.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.60,
+	},
+	"stage_hangzhou_leifeng": {
+		"plate": "res://assets/art/battle_plates/plate_hangzhou_leifeng.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
+		"pitch": 0.56,
+		"size": 9.80,
+	},
+	"stage_hangzhou_three_pools": {
+		"plate": "res://assets/art/battle_plates/plate_hangzhou_three_pools.webp",
+		"target": Vector3(0.00, 0.20, -1.15),
+		"yaw": 0.00,
 		"pitch": 0.56,
 		"size": 9.80,
 	},
@@ -822,6 +1476,186 @@ const STAGE_NEXTGEN_PROFILES := {
 		"adaptive_near_col": Color(0.68, 0.90, 1.0, 1.0),
 		"adaptive_far_col": Color(1.0, 0.66, 0.36, 0.26),
 	},
+	"stage_shushan_cangjing": {
+		"core_col": Color("#f2cf70"),
+		"core_energy": 0.36,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#a4e6c8"),
+		"promenade_energy": 0.24,
+		"refl_op": 0.14,
+		"refl_tint": Color(0.84, 0.88, 0.80, 1.0),
+		"overlay_mood": "autumn_leaves",
+		"adaptive_near_col": Color(0.96, 0.86, 0.56, 1.0),
+		"adaptive_far_col": Color(0.74, 0.90, 0.82, 0.22),
+	},
+	"stage_shushan_jianzhong": {
+		"core_col": Color("#ffbe73"),
+		"core_energy": 0.44,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#92d8f2"),
+		"promenade_energy": 0.3,
+		"refl_op": 0.18,
+		"refl_tint": Color(0.84, 0.78, 0.72, 1.0),
+		"overlay_mood": "tianheng_clouds",
+		"adaptive_near_col": Color(1.0, 0.76, 0.44, 1.0),
+		"adaptive_far_col": Color(0.76, 0.88, 0.98, 0.24),
+	},
+	"stage_shushan_waterfall": {
+		"core_col": Color("#6ce4e0"),
+		"core_energy": 0.42,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ffd99a"),
+		"promenade_energy": 0.26,
+		"refl_op": 0.28,
+		"refl_tint": Color(0.70, 0.88, 0.90, 1.0),
+		"overlay_mood": "westlake_mist",
+		"adaptive_near_col": Color(0.46, 0.92, 0.90, 1.0),
+		"adaptive_far_col": Color(0.94, 0.88, 0.68, 0.22),
+	},
+	"stage_shushan_snow_peak": {
+		"core_col": Color("#9ee2ff"),
+		"core_energy": 0.42,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ff9d52"),
+		"promenade_energy": 0.38,
+		"refl_op": 0.24,
+		"refl_tint": Color(0.72, 0.84, 0.98, 1.0),
+		"overlay_mood": "north_snow",
+		"adaptive_near_col": Color(0.64, 0.88, 1.0, 1.0),
+		"adaptive_far_col": Color(1.0, 0.68, 0.38, 0.26),
+	},
+	"stage_shushan_alchemy": {
+		"core_col": Color("#ff9e72"),
+		"core_energy": 0.46,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#c6a4f0"),
+		"promenade_energy": 0.3,
+		"refl_op": 0.18,
+		"refl_tint": Color(0.88, 0.78, 0.74, 1.0),
+		"overlay_mood": "sunset",
+		"adaptive_near_col": Color(1.0, 0.68, 0.38, 1.0),
+		"adaptive_far_col": Color(0.86, 0.74, 0.96, 0.24),
+	},
+	"stage_chengdu_brocade": {
+		"core_col": Color("#f6a6c4"),
+		"core_energy": 0.38,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ffd480"),
+		"promenade_energy": 0.28,
+		"refl_op": 0.15,
+		"refl_tint": Color(0.88, 0.82, 0.82, 1.0),
+		"overlay_mood": "sunny",
+		"adaptive_near_col": Color(0.98, 0.72, 0.82, 1.0),
+		"adaptive_far_col": Color(0.98, 0.86, 0.58, 0.22),
+	},
+	"stage_chengdu_wuhou": {
+		"core_col": Color("#ffba70"),
+		"core_energy": 0.4,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#8ad69a"),
+		"promenade_energy": 0.28,
+		"refl_op": 0.16,
+		"refl_tint": Color(0.82, 0.78, 0.72, 1.0),
+		"overlay_mood": "sunset",
+		"adaptive_near_col": Color(0.98, 0.78, 0.46, 1.0),
+		"adaptive_far_col": Color(0.64, 0.88, 0.68, 0.22),
+	},
+	"stage_chengdu_caotang": {
+		"core_col": Color("#86eba4"),
+		"core_energy": 0.36,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#f7e09a"),
+		"promenade_energy": 0.24,
+		"refl_op": 0.16,
+		"refl_tint": Color(0.74, 0.88, 0.76, 1.0),
+		"overlay_mood": "sunny",
+		"adaptive_near_col": Color(0.56, 0.94, 0.70, 1.0),
+		"adaptive_far_col": Color(0.96, 0.88, 0.60, 0.22),
+	},
+	"stage_chengdu_qingyang": {
+		"core_col": Color("#ffd66b"),
+		"core_energy": 0.44,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#92e0cc"),
+		"promenade_energy": 0.3,
+		"refl_op": 0.18,
+		"refl_tint": Color(0.86, 0.84, 0.74, 1.0),
+		"overlay_mood": "tianheng_clouds",
+		"adaptive_near_col": Color(1.0, 0.84, 0.48, 1.0),
+		"adaptive_far_col": Color(0.68, 0.92, 0.84, 0.24),
+	},
+	"stage_chengdu_xuetao": {
+		"core_col": Color("#f6a6c4"),
+		"core_energy": 0.42,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#74c2ff"),
+		"promenade_energy": 0.34,
+		"refl_op": 0.28,
+		"refl_tint": Color(0.74, 0.80, 0.92, 1.0),
+		"overlay_mood": "rain",
+		"adaptive_near_col": Color(0.98, 0.72, 0.82, 1.0),
+		"adaptive_far_col": Color(0.58, 0.84, 0.98, 0.26),
+	},
+	"stage_hangzhou_lotus_yard": {
+		"core_col": Color("#f6b2c6"),
+		"core_energy": 0.38,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#82e4ef"),
+		"promenade_energy": 0.28,
+		"refl_op": 0.26,
+		"refl_tint": Color(0.76, 0.88, 0.90, 1.0),
+		"overlay_mood": "westlake_mist",
+		"adaptive_near_col": Color(0.98, 0.78, 0.86, 1.0),
+		"adaptive_far_col": Color(0.56, 0.90, 0.94, 0.22),
+	},
+	"stage_hangzhou_autumn_moon": {
+		"core_col": Color("#a8d8ff"),
+		"core_energy": 0.44,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ffd482"),
+		"promenade_energy": 0.32,
+		"refl_op": 0.28,
+		"refl_tint": Color(0.68, 0.82, 0.96, 1.0),
+		"overlay_mood": "moon_wisps",
+		"adaptive_near_col": Color(0.70, 0.88, 1.0, 1.0),
+		"adaptive_far_col": Color(0.98, 0.82, 0.52, 0.24),
+	},
+	"stage_hangzhou_huagang": {
+		"core_col": Color("#ffa876"),
+		"core_energy": 0.42,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#7ae2d2"),
+		"promenade_energy": 0.3,
+		"refl_op": 0.24,
+		"refl_tint": Color(0.84, 0.80, 0.76, 1.0),
+		"overlay_mood": "autumn_leaves",
+		"adaptive_near_col": Color(1.0, 0.72, 0.46, 1.0),
+		"adaptive_far_col": Color(0.54, 0.90, 0.86, 0.24),
+	},
+	"stage_hangzhou_leifeng": {
+		"core_col": Color("#ffd25a"),
+		"core_energy": 0.46,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ff8b4a"),
+		"promenade_energy": 0.38,
+		"refl_op": 0.2,
+		"refl_tint": Color(0.92, 0.78, 0.62, 1.0),
+		"overlay_mood": "sunset",
+		"adaptive_near_col": Color(1.0, 0.80, 0.42, 1.0),
+		"adaptive_far_col": Color(1.0, 0.62, 0.36, 0.26),
+	},
+	"stage_hangzhou_three_pools": {
+		"core_col": Color("#9ecbff"),
+		"core_energy": 0.46,
+		"core_cell": Vector2i(2, 2),
+		"promenade_col": Color("#ffb860"),
+		"promenade_energy": 0.38,
+		"refl_op": 0.3,
+		"refl_tint": Color(0.68, 0.80, 0.96, 1.0),
+		"overlay_mood": "moon_wisps",
+		"adaptive_near_col": Color(0.66, 0.86, 1.0, 1.0),
+		"adaptive_far_col": Color(1.0, 0.78, 0.42, 0.26),
+	},
 }
 
 const STAGE_LIVING_PLATE_PROFILES := {
@@ -979,6 +1813,171 @@ const STAGE_LIVING_PLATE_PROFILES := {
 		"fg_sway": 0.48,
 		"cloud_shadow": 0.52,
 	},
+	"stage_shushan_cangjing": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.38,
+		"canopy_gobo": 0.52,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.42,
+		"haze_color": Color(0.84, 0.88, 0.82),
+		"fg_sway": 0.62,
+		"cloud_shadow": 0.58,
+	},
+	"stage_shushan_jianzhong": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.34,
+		"canopy_gobo": 0.44,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.46,
+		"haze_color": Color(0.88, 0.76, 0.64),
+		"fg_sway": 0.38,
+		"cloud_shadow": 0.72,
+	},
+	"stage_shushan_waterfall": {
+		"water_rect": Vector4(0.42, 0.08, 1.0, 0.94),
+		"water_strength": 0.66,
+		"lantern_flicker": 0.18,
+		"canopy_gobo": 0.42,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.44,
+		"haze_color": Color(0.72, 0.88, 0.88),
+		"fg_sway": 0.64,
+		"cloud_shadow": 0.54,
+	},
+	"stage_shushan_snow_peak": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.72,
+		"canopy_gobo": 0.28,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.48,
+		"haze_color": Color(0.58, 0.70, 0.88),
+		"fg_sway": 0.4,
+		"cloud_shadow": 0.42,
+	},
+	"stage_shushan_alchemy": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.76,
+		"canopy_gobo": 0.4,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.46,
+		"haze_color": Color(0.90, 0.76, 0.66),
+		"fg_sway": 0.44,
+		"cloud_shadow": 0.5,
+	},
+	"stage_chengdu_brocade": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.4,
+		"canopy_gobo": 0.5,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.4,
+		"haze_color": Color(0.92, 0.86, 0.80),
+		"fg_sway": 0.6,
+		"cloud_shadow": 0.54,
+	},
+	"stage_chengdu_wuhou": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.42,
+		"canopy_gobo": 0.56,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.44,
+		"haze_color": Color(0.84, 0.76, 0.68),
+		"fg_sway": 0.58,
+		"cloud_shadow": 0.56,
+	},
+	"stage_chengdu_caotang": {
+		"water_rect": Vector4(0.58, 0.38, 1.0, 0.96),
+		"water_strength": 0.44,
+		"lantern_flicker": 0.24,
+		"canopy_gobo": 0.62,
+		"cas_sharp": 0.22,
+		"arena_focus": 0.42,
+		"haze_color": Color(0.76, 0.88, 0.78),
+		"fg_sway": 0.76,
+		"cloud_shadow": 0.56,
+	},
+	"stage_chengdu_qingyang": {
+		"water_rect": Vector4(0.0, 0.0, 0.0, 0.0),
+		"water_strength": 0.0,
+		"lantern_flicker": 0.52,
+		"canopy_gobo": 0.46,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.44,
+		"haze_color": Color(0.88, 0.82, 0.70),
+		"fg_sway": 0.46,
+		"cloud_shadow": 0.62,
+	},
+	"stage_chengdu_xuetao": {
+		"water_rect": Vector4(0.50, 0.16, 1.0, 0.96),
+		"water_strength": 0.68,
+		"lantern_flicker": 0.82,
+		"canopy_gobo": 0.3,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.48,
+		"haze_color": Color(0.58, 0.66, 0.80),
+		"fg_sway": 0.66,
+		"cloud_shadow": 0.28,
+	},
+	"stage_hangzhou_lotus_yard": {
+		"water_rect": Vector4(0.0, 0.16, 1.0, 0.96),
+		"water_strength": 0.62,
+		"lantern_flicker": 0.28,
+		"canopy_gobo": 0.44,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.44,
+		"haze_color": Color(0.78, 0.88, 0.88),
+		"fg_sway": 0.68,
+		"cloud_shadow": 0.62,
+	},
+	"stage_hangzhou_autumn_moon": {
+		"water_rect": Vector4(0.0, 0.08, 1.0, 0.92),
+		"water_strength": 0.66,
+		"lantern_flicker": 0.64,
+		"canopy_gobo": 0.26,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.48,
+		"haze_color": Color(0.56, 0.68, 0.86),
+		"fg_sway": 0.42,
+		"cloud_shadow": 0.34,
+	},
+	"stage_hangzhou_huagang": {
+		"water_rect": Vector4(0.0, 0.32, 0.62, 0.98),
+		"water_strength": 0.56,
+		"lantern_flicker": 0.36,
+		"canopy_gobo": 0.52,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.42,
+		"haze_color": Color(0.88, 0.80, 0.72),
+		"fg_sway": 0.64,
+		"cloud_shadow": 0.54,
+	},
+	"stage_hangzhou_leifeng": {
+		"water_rect": Vector4(0.46, 0.16, 1.0, 0.72),
+		"water_strength": 0.48,
+		"lantern_flicker": 0.54,
+		"canopy_gobo": 0.44,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.46,
+		"haze_color": Color(0.94, 0.74, 0.58),
+		"fg_sway": 0.48,
+		"cloud_shadow": 0.66,
+	},
+	"stage_hangzhou_three_pools": {
+		"water_rect": Vector4(0.0, 0.10, 1.0, 0.96),
+		"water_strength": 0.7,
+		"lantern_flicker": 0.78,
+		"canopy_gobo": 0.28,
+		"cas_sharp": 0.24,
+		"arena_focus": 0.48,
+		"haze_color": Color(0.54, 0.66, 0.84),
+		"fg_sway": 0.46,
+		"cloud_shadow": 0.32,
+	},
 }
 
 const STAGE_SPATIAL_LIGHT_ZONES := {
@@ -1130,6 +2129,156 @@ const STAGE_SPATIAL_LIGHT_ZONES := {
 			{"cell": Vector2i(3, 0), "radius": 2.2, "depth": 0.14},
 		],
 	},
+	"stage_shushan_cangjing": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_shushan_jianzhong": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ff9e52"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ff9e52"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_shushan_waterfall": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_shushan_snow_peak": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#9ad4ff"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#9ad4ff"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_shushan_alchemy": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ff9e52"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ff9e52"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_chengdu_brocade": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_chengdu_wuhou": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ff9e52"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ff9e52"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_chengdu_caotang": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_chengdu_qingyang": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_chengdu_xuetao": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_hangzhou_lotus_yard": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_hangzhou_autumn_moon": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#9ad4ff"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#9ad4ff"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_hangzhou_huagang": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ffd484"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_hangzhou_leifeng": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#ff9e52"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#ff9e52"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
+	"stage_hangzhou_three_pools": {
+		"warm_lights": [
+			{"cell": Vector2i(0, 1), "col": Color("#9ad4ff"), "radius": 3.1, "energy": 0.44, "flicker": 0.45},
+			{"cell": Vector2i(4, 1), "col": Color("#9ad4ff"), "radius": 3.1, "energy": 0.42, "flicker": 0.40},
+		],
+		"shade_zones": [
+			{"cell": Vector2i(0, 3), "radius": 2.3, "depth": 0.16},
+			{"cell": Vector2i(4, 3), "radius": 2.3, "depth": 0.16},
+		],
+	},
 }
 
 var scenic_stage_id: String = ""
@@ -1225,6 +2374,16 @@ static func stage_id_for_battle(context_key: String) -> String:
 			return "stage_tianheng_summit"
 		"ch3_north_pass_finale", "north_pass", "tower_f7":
 			return "stage_north_pass_snow"
+		"spar_cangjing_pavilion":
+			return "stage_shushan_cangjing"
+		"spar_jianzhong_cliff":
+			return "stage_shushan_jianzhong"
+		"spar_waterfall_pool":
+			return "stage_shushan_waterfall"
+		"spar_snow_stargaze":
+			return "stage_shushan_snow_peak"
+		"spar_alchemy_court":
+			return "stage_shushan_alchemy"
 	return "stage_pine_cliff"
 
 
@@ -2325,6 +3484,28 @@ func _build_stage_material_table(stage_id: String) -> Dictionary:
 			trim_tex_a = TEX_WHITE_MARBLE_A
 			trim_tex_n = TEX_WHITE_MARBLE_N
 			norm_str = 0.62
+		"stage_shushan_waterfall", "stage_chengdu_xuetao":
+			floor_tex_a = TEX_WET_SLATE_A
+			floor_tex_n = TEX_WET_SLATE_N
+			norm_str = 0.90
+		"stage_chengdu_caotang":
+			floor_tex_a = TEX_MOSS_FLAG_A
+			floor_tex_n = TEX_MOSS_FLAG_N
+			norm_str = 0.86
+		"stage_shushan_snow_peak", "stage_hangzhou_lotus_yard", "stage_hangzhou_autumn_moon", "stage_hangzhou_three_pools":
+			floor_tex_a = TEX_WHITE_MARBLE_A
+			floor_tex_n = TEX_WHITE_MARBLE_N
+			trim_tex_a = TEX_WHITE_MARBLE_A
+			trim_tex_n = TEX_WHITE_MARBLE_N
+			norm_str = 0.64
+		"stage_chengdu_qingyang", "stage_shushan_jianzhong":
+			floor_tex_a = TEX_ALTAR_STONE_A
+			floor_tex_n = TEX_ALTAR_STONE_N
+			norm_str = 0.90
+		"stage_chengdu_brocade", "stage_shushan_alchemy", "stage_hangzhou_leifeng":
+			floor_tex_a = TEX_MARKET_COBBLE_A
+			floor_tex_n = TEX_MARKET_COBBLE_N
+			norm_str = 0.86
 
 	var floor_mat := _realism.create_pbr_stone_material(floor_tex_a, floor_tex_n, norm_str)
 	var trim_mat := _realism.create_pbr_stone_material(trim_tex_a, trim_tex_n, 0.78)
@@ -2672,6 +3853,38 @@ func _dress_scenic_stage_atmosphere(stage_id: String, mat_table: Dictionary) -> 
 			mote_color = Color("#e8f4ff")
 			mote_count = 20
 			mote_mode = "petal"
+		"stage_shushan_cangjing", "stage_hangzhou_huagang":
+			mote_color = Color("#f6d268")
+			mote_count = 14
+			mote_mode = "petal"
+		"stage_shushan_jianzhong", "stage_shushan_alchemy", "stage_hangzhou_leifeng":
+			mote_color = Color("#ffcf74")
+			mote_count = 14
+			mote_mode = "ember"
+		"stage_shushan_waterfall", "stage_hangzhou_lotus_yard":
+			mote_color = Color("#dff6ff")
+			mote_count = 14
+			mote_mode = "mist"
+		"stage_shushan_snow_peak":
+			mote_color = Color("#e8f4ff")
+			mote_count = 20
+			mote_mode = "petal"
+		"stage_chengdu_brocade", "stage_chengdu_caotang", "stage_chengdu_wuhou":
+			mote_color = Color("#d8f0c8")
+			mote_count = 12
+			mote_mode = "petal"
+		"stage_chengdu_qingyang":
+			mote_color = Color("#ffe6a0")
+			mote_count = 12
+			mote_mode = "firefly"
+		"stage_chengdu_xuetao":
+			mote_color = Color("#ffc4d2")
+			mote_count = 14
+			mote_mode = "lantern_mote"
+		"stage_hangzhou_autumn_moon", "stage_hangzhou_three_pools":
+			mote_color = Color("#c8e4ff")
+			mote_count = 14
+			mote_mode = "firefly"
 
 	if not (pine_spots.is_empty() and maple_spots.is_empty() and bamboo_spots.is_empty() and flora_spots.is_empty() and cloud_spots.is_empty()):
 		_realism.populate_sanctuary_flora_and_vista(
@@ -2851,6 +4064,8 @@ class _CenturyParkBattleWeatherDraw extends Control:
 			"stage_tianheng_summit", "stage_pine_cliff", "stage_hangzhou_westlake",
 			"stage_herb_valley", "stage_century_music_square", "stage_autumn_arena",
 			"stage_north_pass_snow", "stage_qingcheng_gate",
+			"stage_shushan_cangjing", "stage_shushan_jianzhong", "stage_shushan_waterfall",
+			"stage_chengdu_caotang", "stage_hangzhou_lotus_yard", "stage_hangzhou_leifeng",
 		]
 		if not (stage_id in bird_stages):
 			return
@@ -2869,6 +4084,8 @@ class _CenturyParkBattleWeatherDraw extends Control:
 		var lantern_stages := [
 			"stage_chengdu_wanli", "stage_market_street", "stage_tingyu_rain",
 			"stage_wentian_altar", "stage_cangxuan_altar", "stage_bamboo_pavilion",
+			"stage_shushan_snow_peak", "stage_shushan_alchemy", "stage_chengdu_xuetao",
+			"stage_hangzhou_autumn_moon", "stage_hangzhou_three_pools",
 		]
 		if weather_mood != "night" and not (stage_id in lantern_stages):
 			return
@@ -2891,6 +4108,10 @@ class _CenturyParkBattleWeatherDraw extends Control:
 				sources = [Vector2(vp.x * 0.41, vp.y * 0.42), Vector2(vp.x * 0.76, vp.y * 0.45)]
 			"stage_qingcheng_gate":
 				sources = [Vector2(vp.x * 0.50, vp.y * 0.35)]
+			"stage_shushan_alchemy":
+				sources = [Vector2(vp.x * 0.32, vp.y * 0.36)]
+			"stage_chengdu_qingyang", "stage_chengdu_wuhou":
+				sources = [Vector2(vp.x * 0.50, vp.y * 0.34)]
 		if sources.is_empty():
 			return
 		var wisp_col := Color(0.92, 0.90, 0.86, 0.11) if stage_id != "stage_north_pass_snow" else Color(0.94, 0.95, 0.98, 0.12)

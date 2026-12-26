@@ -102,6 +102,29 @@ CORE_DIRS = [
     "trunk",
 ]
 
+SUBPACK_SHUSHAN_PLATES = {
+    "assets/art/battle_plates/plate_shushan_cangjing.webp",
+    "assets/art/battle_plates/plate_shushan_jianzhong.webp",
+    "assets/art/battle_plates/plate_shushan_waterfall.webp",
+    "assets/art/battle_plates/plate_shushan_snow_peak.webp",
+    "assets/art/battle_plates/plate_shushan_alchemy.webp",
+}
+SUBPACK_CHENGDU_PLATES = {
+    "assets/art/battle_plates/plate_chengdu_brocade.webp",
+    "assets/art/battle_plates/plate_chengdu_wuhou.webp",
+    "assets/art/battle_plates/plate_chengdu_caotang.webp",
+    "assets/art/battle_plates/plate_chengdu_qingyang.webp",
+    "assets/art/battle_plates/plate_chengdu_xuetao.webp",
+}
+SUBPACK_HANGZHOU_PLATES = {
+    "assets/art/battle_plates/plate_hangzhou_lotus_yard.webp",
+    "assets/art/battle_plates/plate_hangzhou_autumn_moon.webp",
+    "assets/art/battle_plates/plate_hangzhou_huagang.webp",
+    "assets/art/battle_plates/plate_hangzhou_leifeng.webp",
+    "assets/art/battle_plates/plate_hangzhou_three_pools.webp",
+}
+ALL_SUBPACK_BATTLE_PLATES = SUBPACK_SHUSHAN_PLATES | SUBPACK_CHENGDU_PLATES | SUBPACK_HANGZHOU_PLATES
+
 CITY_CORE_EXCLUDES = {
     "games/shu_release_catalog.json",
     "games/shu_hangzhou_catalog.json",
@@ -114,7 +137,10 @@ CITY_CORE_EXCLUDES = {
     "assets/art/chapter1_cast/disciple_xiaotang.svg",
     "assets/art/chapter1_cast/disciple_yunzhou.svg",
     "assets/art/chapter1_cast/jiang_avatar.webp",
-}
+    "assets/art/chengdu_city_banks/jinjiang_bridge.webp",
+    "assets/art/chengdu_city_loops/market_bridge.webp",
+    "assets/art/hangzhou_gushan/plum-album.webp",
+} | ALL_SUBPACK_BATTLE_PLATES
 
 CHENGDU_SEEDS = [
     "games/shu_release_catalog.json",
@@ -241,14 +267,17 @@ def collect_split_closures() -> tuple[set[str], set[str], set[str], set[str], se
         for f in (ROOT / pref).glob("*.png")
         if f.is_file()
     }
-    cd = (collect_closure(CHENGDU_SEEDS, CHENGDU_DIRS) | town_vol_pngs) - core
-    hz = collect_closure(HANGZHOU_SEEDS, HANGZHOU_DIRS, exclude_prefixes=TOWN_VOL_PREFIXES) - core
+    cd = ((collect_closure(CHENGDU_SEEDS, CHENGDU_DIRS) | town_vol_pngs | SUBPACK_CHENGDU_PLATES) - core)
+    hz = (collect_closure(HANGZHOU_SEEDS, HANGZHOU_DIRS, exclude_prefixes=TOWN_VOL_PREFIXES) | SUBPACK_HANGZHOU_PLATES) - core
     stage_glbs = [
         f.relative_to(ROOT).as_posix()
         for f in (ROOT / "assets/art/battle_stages_3d").glob("stage_*.glb")
         if f.is_file()
     ]
-    sword = collect_closure(stage_glbs, SWORD_ARTS_DIRS + SWORD_ARTS_EXTRA_DIRS) - core
+    sword = (collect_closure(stage_glbs, SWORD_ARTS_DIRS + SWORD_ARTS_EXTRA_DIRS) | SUBPACK_SHUSHAN_PLATES) - core
+    leaked = core & ALL_SUBPACK_BATTLE_PLATES
+    if leaked:
+        raise RuntimeError(f"Subpack battle plates leaked into core index.pck: {sorted(leaked)}")
     union_all = core | cd | hz | sword
     return core, cd, hz, sword, union_all
 

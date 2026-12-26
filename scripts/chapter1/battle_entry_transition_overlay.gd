@@ -17,6 +17,9 @@ const BOSS_UNIT_IDS := [
 	"lu_chenzhou", "ch2_xie_qingqiu", "xie_qingqiu",
 	"fellow_tinglan", "fellow_yunzhou", "fellow_chuxi", "fellow_hongying",
 	"fellow_guantao", "fellow_lu", "fellow_xie",
+	"ye_zhixian", "ch2_lu_chenzhou",
+	"situ_qingmo", "li_cangya", "canglan_ke", "chisong_zi",
+	"hua_qianluo", "pei_qingci", "liu_qianshang", "shen_qiushui",
 ]
 const BOSS_NAME_KEYWORDS := ["莫笑生", "萧止戈", "玄霄", "苍玄宗", "观涛", "陆沉舟", "谢清秋", "残戏客", "尊者", "宗师"]
 const BOSS_TITLE_KEYWORDS := ["尊者", "双煞", "残戏客", "宗师", "决战", "问天"]

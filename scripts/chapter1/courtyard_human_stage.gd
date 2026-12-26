@@ -908,15 +908,15 @@ func get_barricade_prop_style() -> String:
 
 
 func _resolve_barricade_style(bname: String, stage_id: String) -> String:
-	if "货箱" in bname or "木匣" in bname or stage_id in ["stage_chengdu_wanli", "stage_market_street"]:
+	if "货箱" in bname or "木匣" in bname or stage_id in ["stage_chengdu_wanli", "stage_market_street", "stage_shushan_alchemy", "stage_chengdu_brocade", "stage_hangzhou_lotus_yard"]:
 		return "cargo_crates"
-	if "白石栏" in bname or "石栏" in bname or stage_id in ["stage_hangzhou_westlake", "stage_century_music_square", "stage_north_pass_snow"]:
+	if "白石栏" in bname or "石栏" in bname or stage_id in ["stage_hangzhou_westlake", "stage_century_music_square", "stage_north_pass_snow", "stage_shushan_snow_peak", "stage_hangzhou_autumn_moon", "stage_hangzhou_huagang", "stage_hangzhou_three_pools"]:
 		return "marble_balustrade"
-	if "镇剑石台" in bname or "石台" in bname or stage_id in ["stage_wentian_altar", "stage_tianheng_summit"]:
+	if "镇剑石台" in bname or "石台" in bname or stage_id in ["stage_wentian_altar", "stage_tianheng_summit", "stage_shushan_cangjing", "stage_chengdu_wuhou", "stage_chengdu_qingyang", "stage_hangzhou_leifeng"]:
 		return "sword_pedestal"
-	if "石牌坊" in bname or "牌坊" in bname or stage_id == "stage_cangxuan_altar":
+	if "石牌坊" in bname or "牌坊" in bname or stage_id in ["stage_cangxuan_altar", "stage_shushan_jianzhong"]:
 		return "ruined_arch_rubble"
-	if "青竹" in bname or "竹" in bname or stage_id in ["stage_bamboo_pavilion", "stage_herb_valley"]:
+	if "青竹" in bname or "竹" in bname or stage_id in ["stage_bamboo_pavilion", "stage_herb_valley", "stage_shushan_waterfall", "stage_chengdu_caotang", "stage_chengdu_xuetao"]:
 		return "bamboo_fence"
 	return "pine_palisade"
 
@@ -3114,6 +3114,166 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"initial_facing": -1.0,
 			"height": 1.70,
 		}
+	if id == "situ_qingmo":
+		return {
+			"idle_tex": TEX_POSES_ALLIES,
+			"idle_normal_tex": TEX_POSES_ALLIES_NORM,
+			"idle_region": Rect2(125, 1177, 241, 424),
+			"weapon_style": "sword",
+			"ink_contrast": 1.12,
+			"tint": Color(0.92, 0.96, 1.0, 1.0),
+			"attack_poses": _make_7pose_row(TEX_POSES_ALLIES, TEX_POSES_ALLIES_NORM, 2, 424.0),
+			"locomotion_tex": TEX_YE_ZHIXIAN_LOCOMOTION,
+			"locomotion_normal_tex": TEX_YE_ZHIXIAN_LOCOMOTION_NORM,
+			"locomotion_cell_size": Vector2(256.0, 288.0),
+			"locomotion_body_px": 236.0,
+			"locomotion_walk_frames": 6,
+			"locomotion_run_frames": 6,
+			"natural_facing": 1.0,
+			"initial_facing": -1.0,
+			"height": 1.72,
+		}
+	if id == "li_cangya":
+		return {
+			"idle_tex": TEX_LU_CHENZHOU,
+			"idle_normal_tex": TEX_LU_CHENZHOU_NORM,
+			"idle_region": Rect2(25, 25, 777, 950),
+			"weapon_style": "blade",
+			"ink_contrast": 1.14,
+			"tint": Color(0.94, 0.93, 0.96, 1.0),
+			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 0, 380.0),
+			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
+			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"locomotion_cell_size": Vector2(256.0, 288.0),
+			"locomotion_body_px": 236.0,
+			"locomotion_walk_frames": 6,
+			"locomotion_run_frames": 6,
+			"natural_facing": -1.0,
+			"initial_facing": -1.0,
+			"height": 1.78,
+		}
+	if id == "canglan_ke":
+		return {
+			"idle_tex": TEX_XIHU_SWORD,
+			"idle_normal_tex": TEX_XIHU_SWORD_NORM,
+			"idle_region": Rect2(26, 26, 696, 956),
+			"weapon_style": "sword",
+			"ink_contrast": 1.10,
+			"tint": Color(0.90, 0.98, 1.0, 1.0),
+			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 1, 382.0),
+			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
+			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"locomotion_cell_size": Vector2(256.0, 288.0),
+			"locomotion_body_px": 236.0,
+			"locomotion_walk_frames": 6,
+			"locomotion_run_frames": 6,
+			"natural_facing": -1.0,
+			"initial_facing": -1.0,
+			"height": 1.74,
+		}
+	if id == "chisong_zi":
+		return {
+			"idle_tex": TEX_COMBAT_POSES,
+			"idle_normal_tex": TEX_COMBAT_POSES_NORM,
+			"idle_region": Rect2(107, 2086, 609, 738),
+			"weapon_style": "blade",
+			"ink_contrast": 1.12,
+			"tint": Color(1.0, 0.93, 0.88, 1.0),
+			"locomotion_tex": TEX_MOXIAOSHENG_LOCOMOTION,
+			"locomotion_normal_tex": TEX_MOXIAOSHENG_LOCOMOTION_NORM,
+			"locomotion_cell_size": Vector2(256.0, 288.0),
+			"locomotion_body_px": 236.0,
+			"locomotion_walk_frames": 6,
+			"locomotion_run_frames": 6,
+			"attack_poses": {
+				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(0, 1920, 900, 926), "body_px": 738.0},
+				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(900, 1920, 900, 926), "body_px": 738.0},
+				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(1800, 1920, 900, 926), "body_px": 738.0},
+				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(2700, 1920, 900, 926), "body_px": 738.0},
+				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(3600, 1920, 900, 926), "body_px": 738.0},
+				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(4500, 1920, 900, 926), "body_px": 738.0},
+				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(5400, 1920, 900, 926), "body_px": 738.0},
+			},
+			"natural_facing": -1.0,
+			"initial_facing": -1.0,
+			"height": 1.82,
+		}
+	if id == "hua_qianluo":
+		return {
+			"idle_tex": TEX_XIE_QINGQIU,
+			"idle_normal_tex": TEX_XIE_QINGQIU_NORM,
+			"idle_region": Rect2(25, 25, 692, 950),
+			"weapon_style": "blade",
+			"ink_contrast": 1.12,
+			"tint": Color(1.0, 0.91, 0.93, 1.0),
+			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 1, 382.0),
+			"locomotion_tex": TEX_TINGLAN_LOCOMOTION,
+			"locomotion_normal_tex": TEX_TINGLAN_LOCOMOTION_NORM,
+			"locomotion_cell_size": Vector2(256.0, 288.0),
+			"locomotion_body_px": 236.0,
+			"locomotion_walk_frames": 6,
+			"locomotion_run_frames": 6,
+			"natural_facing": -1.0,
+			"initial_facing": -1.0,
+			"height": 1.68,
+		}
+	if id == "pei_qingci":
+		return {
+			"idle_tex": TEX_XIHU_SWORD,
+			"idle_normal_tex": TEX_XIHU_SWORD_NORM,
+			"idle_region": Rect2(26, 26, 696, 956),
+			"weapon_style": "sword",
+			"ink_contrast": 1.08,
+			"tint": Color(0.93, 1.0, 0.95, 1.0),
+			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 2, 383.0),
+			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
+			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"locomotion_cell_size": Vector2(256.0, 288.0),
+			"locomotion_body_px": 236.0,
+			"locomotion_walk_frames": 6,
+			"locomotion_run_frames": 6,
+			"natural_facing": -1.0,
+			"initial_facing": -1.0,
+			"height": 1.73,
+		}
+	if id == "liu_qianshang":
+		return {
+			"idle_tex": TEX_LU_CHENZHOU,
+			"idle_normal_tex": TEX_LU_CHENZHOU_NORM,
+			"idle_region": Rect2(25, 25, 777, 950),
+			"weapon_style": "sword",
+			"ink_contrast": 1.10,
+			"tint": Color(0.93, 0.99, 0.96, 1.0),
+			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 0, 380.0),
+			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
+			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"locomotion_cell_size": Vector2(256.0, 288.0),
+			"locomotion_body_px": 236.0,
+			"locomotion_walk_frames": 6,
+			"locomotion_run_frames": 6,
+			"natural_facing": -1.0,
+			"initial_facing": -1.0,
+			"height": 1.76,
+		}
+	if id == "shen_qiushui":
+		return {
+			"idle_tex": TEX_XIE_QINGQIU,
+			"idle_normal_tex": TEX_XIE_QINGQIU_NORM,
+			"idle_region": Rect2(25, 25, 692, 950),
+			"weapon_style": "sword",
+			"ink_contrast": 1.10,
+			"tint": Color(1.0, 0.94, 0.91, 1.0),
+			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 1, 382.0),
+			"locomotion_tex": TEX_TINGLAN_LOCOMOTION,
+			"locomotion_normal_tex": TEX_TINGLAN_LOCOMOTION_NORM,
+			"locomotion_cell_size": Vector2(256.0, 288.0),
+			"locomotion_body_px": 236.0,
+			"locomotion_walk_frames": 6,
+			"locomotion_run_frames": 6,
+			"natural_facing": -1.0,
+			"initial_facing": -1.0,
+			"height": 1.70,
+		}
 	if id == "ch2_xie_qingqiu":
 		return {
 			"idle_tex": TEX_XIE_QINGQIU,
@@ -4419,7 +4579,7 @@ func _spawn_3d_move_spectacle(actor_idx: int, co_idx: int, target_indices: Array
 	if unit_id in ["jinjiang_archer", "ch2_chengdu_archer"]:
 		_vfx.spawn_arrow_flight(origin, primary_3d, Color("#ffe6a3"))
 		return
-	if unit_id in ["jiangnan_duelist", "xihu_flute_scholar", "ch2_xie_qingqiu", "ch2_altar_guard"]:
+	if unit_id in ["jiangnan_duelist", "xihu_flute_scholar", "ch2_xie_qingqiu", "ch2_altar_guard", "canglan_ke", "pei_qingci", "hua_qianluo", "shen_qiushui"]:
 		_vfx.spawn_sword_wave_arc(origin, primary_3d, Color("#7ef4ff"))
 		return
 
@@ -4817,12 +4977,19 @@ func _play_hit_reaction(hit: Dictionary, remaining: int) -> void:
 		if _live_battle and not bool(_battle.units[idx].get("cargo", false)):
 			var form_lbl_pop := str(hit.get("form_label", ""))
 			var pop_offset := Vector3(0.16 if is_backstab else 0.0, 1.32, 0.0)
-			if ("破招" in form_lbl_pop) or ("破相" in form_lbl_pop) or ("碎" in form_lbl_pop):
+			if "借刀误伤" in form_lbl_pop:
+				_add_pop(target_pos + pop_offset, "借刀! −%d" % int(hit.damage), Color("#ff8a54"), 0.0, true, "break")
+			elif ("撞人破背" in form_lbl_pop) or ("撞壁破背" in form_lbl_pop) or ("撞阵破背" in form_lbl_pop) or ("撞碑引雷" in form_lbl_pop):
+				_add_pop(target_pos + pop_offset, "撞破背! −%d" % int(hit.damage), Color("#ffbe5c"), 0.0, true, "break")
+			elif ("破招" in form_lbl_pop) or ("破相" in form_lbl_pop) or ("碎" in form_lbl_pop) or ("震散锁格" in form_lbl_pop):
 				_add_pop(target_pos + pop_offset, "破势! −%d" % int(hit.damage), Color("#ffe680"), 0.0, true, "break")
 			elif is_backstab or ("背袭" in form_lbl_pop):
 				_add_pop(target_pos + pop_offset, "背袭! −%d" % int(hit.damage), Color("#ffdf7a"), 0.0, true, "crit")
-			elif bool(hit.get("flank_followup", false)) or ("夹击" in form_lbl_pop):
-				_add_pop(target_pos + Vector3(-0.18, 1.46, 0.0), "夹击! −%d" % int(hit.damage), Color("#ffd268"), 0.06, true, "flank")
+			elif bool(hit.get("flank_followup", false)) or ("合璧" in form_lbl_pop) or ("夹击" in form_lbl_pop):
+				var duet_pop := form_lbl_pop.replace("！", "").strip_edges() if "合璧" in form_lbl_pop else "夹击"
+				_add_pop(target_pos + Vector3(-0.18, 1.46, 0.0), "%s! −%d" % [duet_pop, int(hit.damage)], Color("#ffd268"), 0.06, true, "flank")
+			elif "同门护翼" in form_lbl_pop:
+				_add_pop(target_pos + Vector3(0.14, 1.42, 0.0), "护翼反刺! −%d" % int(hit.damage), Color("#7ef2d4"), 0.04, true, "flank")
 			elif is_parried or guarded:
 				_add_pop(target_pos + pop_offset, "招架 −%d" % int(hit.damage), Color("#8ef5d8"), 0.0, false, "parry")
 			elif int(hit.damage) > 0:

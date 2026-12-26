@@ -712,10 +712,11 @@ const MARTIAL_SLOTS: Array[Dictionary] = [
 		"cd": 0,
 		"range": 1,
 		"shape": "arc3",
+		"push": 1,
 		"mult": 1.18,
 		"form": "huilan_sweep",
 		"unlock_desc": "剑术达 4、听师父讲剑或完成基本功/后山练剑解锁",
-		"desc": "25真气 · 前方三格扇面连斩多敌。",
+		"desc": "25真气 · 前方三格扇面连斩并震退 1 格（撞墙/撞敌触发破背连锁）！",
 	},
 	{
 		"id": "tiaoyue_break",
