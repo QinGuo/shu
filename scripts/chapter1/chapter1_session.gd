@@ -417,6 +417,74 @@ func chengdu_arena_review_fact() -> Dictionary:
 	return {}
 
 
+func record_hangzhou_pavilion_fact(review_fact: Dictionary) -> void:
+	if chronicle_ledger == null or int(review_fact.get("beat", 0)) <= 0:
+		return
+	var summary := "听剑楼第%d拍 · %s与%s" % [int(review_fact.beat), str(review_fact.get("actor", "")), str(review_fact.get("target", ""))]
+	chronicle_ledger.call("record", "ev_hangzhou_pavilion_witness", 5, "西湖听剑", summary, review_fact)
+	save_narrative_sidecar()
+
+
+func hangzhou_pavilion_review_fact() -> Dictionary:
+	if chronicle_ledger == null:
+		return {}
+	for entry: Dictionary in chronicle_ledger.call("events_by_chapter", 5):
+		if entry.get("event_id") == "ev_hangzhou_pavilion_witness":
+			return entry.get("args", {})
+	return {}
+
+
+func record_cangxuan_altar_fact(review_fact: Dictionary) -> void:
+	if chronicle_ledger == null or int(review_fact.get("beat", 0)) <= 0:
+		return
+	var summary := "苍玄古坛第%d拍 · %s与%s" % [int(review_fact.beat), str(review_fact.get("actor", "")), str(review_fact.get("target", ""))]
+	chronicle_ledger.call("record", "ev_cangxuan_altar_witness", 6, "苍玄古坛", summary, review_fact)
+	save_narrative_sidecar()
+
+
+func cangxuan_altar_review_fact() -> Dictionary:
+	if chronicle_ledger == null:
+		return {}
+	for entry: Dictionary in chronicle_ledger.call("events_by_chapter", 6):
+		if entry.get("event_id") == "ev_cangxuan_altar_witness":
+			return entry.get("args", {})
+	return {}
+
+
+func record_tianheng_summit_fact(review_fact: Dictionary) -> void:
+	if chronicle_ledger == null or int(review_fact.get("beat", 0)) <= 0:
+		return
+	var summary := "天衡绝顶第%d拍 · %s与%s" % [int(review_fact.beat), str(review_fact.get("actor", "")), str(review_fact.get("target", ""))]
+	chronicle_ledger.call("record", "ev_tianheng_summit_witness", 7, "天衡绝顶", summary, review_fact)
+	save_narrative_sidecar()
+
+
+func tianheng_summit_review_fact() -> Dictionary:
+	if chronicle_ledger == null:
+		return {}
+	for entry: Dictionary in chronicle_ledger.call("events_by_chapter", 7):
+		if entry.get("event_id") == "ev_tianheng_summit_witness":
+			return entry.get("args", {})
+	return {}
+
+
+func record_north_pass_fact(review_fact: Dictionary) -> void:
+	if chronicle_ledger == null or int(review_fact.get("beat", 0)) <= 0:
+		return
+	var summary := "雁门北关第%d拍 · %s与%s" % [int(review_fact.beat), str(review_fact.get("actor", "")), str(review_fact.get("target", ""))]
+	chronicle_ledger.call("record", "ev_north_pass_witness", 8, "雁门北关", summary, review_fact)
+	save_narrative_sidecar()
+
+
+func north_pass_review_fact() -> Dictionary:
+	if chronicle_ledger == null:
+		return {}
+	for entry: Dictionary in chronicle_ledger.call("events_by_chapter", 8):
+		if entry.get("event_id") == "ev_north_pass_witness":
+			return entry.get("args", {})
+	return {}
+
+
 func finish_wentian_boss(operation_id: String = "", review_fact: Dictionary = {}) -> Dictionary:
 	if not is_wentian_boss_active():
 		return _failure("当前不在问天剑坛试炼中。", "wrong_phase")

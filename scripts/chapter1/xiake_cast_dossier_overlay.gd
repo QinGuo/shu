@@ -17,6 +17,7 @@ const EndingGallery := preload("res://scripts/chapter1/xiake_ending_gallery.gd")
 const StrollEncounters := preload("res://scripts/chapter1/xiake_stroll_encounters.gd")
 const VisualWidgets := preload("res://scripts/chapter1/wuxia_visual_widgets.gd")
 const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
+const CityPackStreamer := preload("res://scripts/chapter1/city_pack_streamer.gd")
 
 const INK := Color("#1e2521")
 const MUTED := Color("#546058")
@@ -1112,6 +1113,11 @@ func open_dossier(state_dict: Dictionary, is_sandbox: bool, theme_res: Theme = n
 	if theme_res != null:
 		theme = theme_res
 	_rebuild_ui()
+	if OS.has_feature("web") and not CityPackStreamer.is_sword_arts_ready():
+		CityPackStreamer.ensure_sword_arts_loaded(self, func() -> void:
+			if is_instance_valid(self):
+				_refresh_detail()
+		)
 	WuxiaUiSfx.play(self, "page_turn", -6.0)
 
 
@@ -1459,6 +1465,12 @@ func _refresh_portrait_expression() -> void:
 			if is_instance_valid(eb):
 				_style_btn(eb, str(ekey) == _portrait_expr)
 		var b_path := str(BUST_EXPR_MAP.get("%s_%s" % [cid, _portrait_expr], ""))
+		if b_path.is_empty() or not ResourceLoader.exists(b_path):
+			for alt_m: String in ["smile", "fierce", "worried"]:
+				var ap := str(BUST_EXPR_MAP.get("%s_%s" % [cid, alt_m], ""))
+				if not ap.is_empty() and ResourceLoader.exists(ap):
+					b_path = ap
+					break
 		if is_instance_valid(_portrait_rect) and not b_path.is_empty() and ResourceLoader.exists(b_path):
 			_portrait_rect.texture = load(b_path) as Texture2D
 
@@ -1472,6 +1484,12 @@ func _refresh_detail() -> void:
 		var b_path := str(BUST_EXPR_MAP.get("%s_%s" % [cid, _portrait_expr], ""))
 		if not b_path.is_empty() and ResourceLoader.exists(b_path):
 			p_path = b_path
+		else:
+			for alt_m: String in ["smile", "fierce", "worried"]:
+				var ap := str(BUST_EXPR_MAP.get("%s_%s" % [cid, alt_m], ""))
+				if not ap.is_empty() and ResourceLoader.exists(ap):
+					p_path = ap
+					break
 	if is_instance_valid(_portrait_rect) and is_instance_valid(_emblem_card):
 		if not p_path.is_empty() and ResourceLoader.exists(p_path):
 			_portrait_rect.texture = load(p_path) as Texture2D

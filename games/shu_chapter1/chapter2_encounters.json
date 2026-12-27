@@ -87,8 +87,11 @@
     "id": "ch2_hangzhou_pavilion",
     "width": 6,
     "height": 5,
-    "round_limit": 12,
-    "obstacles": [[2, 1], [3, 3]],
+    "round_limit": 10,
+    "obstacles": [[2, 0], [3, 4]],
+    "mechanisms": [
+      {"id": "lotus_decoy_umbrella", "name": "栏边碧荷诱饵伞", "pos": [2, 1], "effect_kind": "decoy_umbrella"}
+    ],
     "barricades": [
       {"id": "pavilion_screen", "name": "断桥白石栏", "pos": [3, 2], "hp": 8, "max_hp": 8}
     ],
@@ -96,7 +99,7 @@
       "title": "听剑楼 · 西湖断桥十招约战",
       "win": "谢清秋收剑微笑：「十招之内破我剑扇连招，蜀山少年果真名不虚传！」解锁「墨竹点穴扇」与 150 钱文！",
       "loss": "湖风微凉，待稳住招架章法再来听剑楼试招。",
-      "open_log": "西湖细雨微散，听剑楼主谢清秋携烟雨琴剑客·苏清商立于断桥白石坪，邀你共较十招。"
+      "open_log": "西湖细雨微散，听剑楼主谢清秋携烟雨琴剑客·苏清商立于断桥白石坪，邀你共较十招。靠近栏边碧荷诱饵伞[2,1]可借影破招回气！"
     },
     "skills": [
       {"id": "strike", "label": "基础剑式", "effect": "strike", "range": 1, "damage": 4, "cooldown": 0, "description": "平稳近身出剑。"},
@@ -137,8 +140,9 @@
         "advances": true,
         "reach": 2,
         "pos": [4, 2],
-        "hp": 35,
-        "max_hp": 35,
+        "hp": 36,
+        "max_hp": 36,
+        "sword_shield": 1,
         "attack": {"label": "听剑疾刺", "effect": "strike", "range": 1, "damage": 5},
         "arsenal": [
           {"id": "xie_lake_flash", "label": "烟雨十连剑", "effect": "lunge", "range": 2, "damage": 6, "windup": true, "cooldown": 2},

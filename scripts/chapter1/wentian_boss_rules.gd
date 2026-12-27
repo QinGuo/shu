@@ -57,6 +57,18 @@ func configure(definition: Dictionary) -> Dictionary:
 	elif def_id == "ch2_chengdu_arena":
 		sanctum_kind = "chengdu_arena"
 		sanctum_boss = _unit_index_by_id("ch2_lu_chenzhou")
+	elif def_id == "ch2_hangzhou_pavilion":
+		sanctum_kind = "hangzhou_pavilion"
+		sanctum_boss = _unit_index_by_id("ch2_xie_qingqiu")
+	elif def_id == "ch2_ancient_altar":
+		sanctum_kind = "cangxuan_altar"
+		sanctum_boss = _unit_index_by_id("ch2_cangyuan_boss")
+	elif def_id == "ch2_tianheng_summit":
+		sanctum_kind = "tianheng_summit"
+		sanctum_boss = _unit_index_by_id("boss_xiaozhige")
+	elif def_id == "ch3_north_pass_finale":
+		sanctum_kind = "north_pass"
+		sanctum_boss = _unit_index_by_id("north_iron_general")
 	else:
 		sanctum_kind = ""
 		sanctum_boss = -1
@@ -95,31 +107,50 @@ func start_sanctum_round() -> Dictionary:
 	var cells: Array[Vector2i] = [units[target].cell]
 	var label := "裂天重剑" if boss_phase == 1 else "万剑归一"
 	var dmg := 12 if boss_phase == 1 else 15
-	if sanctum_kind == "chengdu_arena":
-		label = "初刀·西川开山斩" if boss_phase == 1 else "第三刀·断浪裂台斩"
-		dmg = 10 if boss_phase == 1 else 13
-		if boss_phase >= 2:
-			var t_cell: Vector2i = units[target].cell
-			var extra_cell := Vector2i(-1, -1)
-			var best_score := 999
-			var other_ally_cell := Vector2i(-1, -1)
-			for ai: int in units.size():
-				if ai != target and int(units[ai].get("team", 1)) == 0 and int(units[ai].get("hp", 0)) > 0:
-					other_ally_cell = units[ai].cell
-					break
-			var t_ax := _axial(t_cell)
-			for d_ax: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
-				var nb := _offset(t_ax + d_ax)
-				if nb.x < 0 or nb.y < 0 or nb.x >= board_size.x or nb.y >= board_size.y:
-					continue
-				if nb in obstacles or nb == boss.cell:
-					continue
-				var sc := distance(nb, other_ally_cell) if other_ally_cell.x >= 0 else distance(nb, boss.cell)
-				if sc < best_score:
-					best_score = sc
-					extra_cell = nb
-			if extra_cell.x >= 0:
-				cells.append(extra_cell)
+	var want_two_cell := false
+	match sanctum_kind:
+		"chengdu_arena":
+			label = "初刀·西川开山斩" if boss_phase == 1 else "第三刀·断浪裂台斩"
+			dmg = 10 if boss_phase == 1 else 13
+			want_two_cell = (boss_phase >= 2)
+		"hangzhou_pavilion":
+			label = "听剑初式·掠水点穴" if boss_phase == 1 else "十招终式·烟雨扇剑"
+			dmg = 9 if boss_phase == 1 else 12
+			want_two_cell = (boss_phase >= 2)
+		"cangxuan_altar":
+			label = "苍玄初式·归元镇碑" if boss_phase == 1 else "星河裂坛·古剑天落"
+			dmg = 11 if boss_phase == 1 else 14
+			want_two_cell = (boss_phase >= 2)
+		"tianheng_summit":
+			label = "止戈初式·百斤镇岳" if boss_phase == 1 else "天衡归寂·无锋裂岳"
+			dmg = 11 if boss_phase == 1 else 14
+			want_two_cell = (boss_phase >= 2)
+		"north_pass":
+			label = "破城初式·玄铁裂关锤" if boss_phase == 1 else "铁浮屠·崩城连锤"
+			dmg = 11 if boss_phase == 1 else 14
+			want_two_cell = (boss_phase >= 2)
+	if want_two_cell:
+		var t_cell: Vector2i = units[target].cell
+		var extra_cell := Vector2i(-1, -1)
+		var best_score := 999
+		var other_ally_cell := Vector2i(-1, -1)
+		for ai: int in units.size():
+			if ai != target and int(units[ai].get("team", 1)) == 0 and int(units[ai].get("hp", 0)) > 0:
+				other_ally_cell = units[ai].cell
+				break
+		var t_ax := _axial(t_cell)
+		for d_ax: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
+			var nb := _offset(t_ax + d_ax)
+			if nb.x < 0 or nb.y < 0 or nb.x >= board_size.x or nb.y >= board_size.y:
+				continue
+			if nb in obstacles or nb == boss.cell:
+				continue
+			var sc := distance(nb, other_ally_cell) if other_ally_cell.x >= 0 else distance(nb, boss.cell)
+			if sc < best_score:
+				best_score = sc
+				extra_cell = nb
+		if extra_cell.x >= 0:
+			cells.append(extra_cell)
 	boss["charging"] = true
 	boss["charging_label"] = label
 	boss["last_telegraph"] = tick
@@ -138,7 +169,10 @@ func sanctum_protected() -> bool:
 
 func damage_capacity(unit: Dictionary) -> int:
 	# Stop at the stance change for the rest of this player round, including follow-ups.
-	if str(unit.get("id", "")) in ["boss_xuanxiao", "ch2_lu_chenzhou"] and sanctum_protected():
+	if str(unit.get("id", "")) in [
+		"boss_xuanxiao", "ch2_lu_chenzhou", "ch2_xie_qingqiu",
+		"ch2_cangyuan_boss", "boss_xiaozhige", "north_iron_general",
+	] and sanctum_protected():
 		return maxi(0, int(unit.hp) - int(unit.max_hp) / 2)
 	return int(unit.hp)
 
@@ -179,9 +213,11 @@ func restore_sanctum_snapshot(saved: Dictionary) -> void:
 
 
 func _boss_index() -> int:
+	if sanctum_boss >= 0 and sanctum_boss < units.size():
+		return sanctum_boss
 	for i in units.size():
 		var uid := str(units[i].get("id", ""))
-		if uid == "boss_xuanxiao" or uid == "ch2_cangyuan_boss" or uid == "ch2_lu_chenzhou":
+		if uid in ["boss_xuanxiao", "ch2_cangyuan_boss", "ch2_lu_chenzhou", "ch2_xie_qingqiu", "boss_xiaozhige", "north_iron_general"]:
 			return i
 	return 2 if units.size() > 2 else -1
 
@@ -228,7 +264,7 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 	activated_cells.append(mech_cell)
 	var m_name := str(m_entry.get("name", "共鸣剑石"))
 	var eff_kind := str(m_entry.get("effect_kind", "standard"))
-	var heal_amt := 5 if eff_kind == "nanming" else (4 if eff_kind == "silk_anchor" else 3)
+	var heal_amt := 5 if eff_kind == "nanming" else (4 if eff_kind in ["silk_anchor", "sluice_wedge"] else 3)
 	var strike_label := m_name + "·破罡雷落"
 	if eff_kind == "beichen":
 		strike_label = "北辰星石·截流破罡"
@@ -240,6 +276,12 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 		strike_label = "断丝落剑·破相夺势"
 	elif eff_kind == "iron_lock":
 		strike_label = "斩缆断锁·悬梁反震"
+	elif eff_kind == "decoy_umbrella":
+		strike_label = "碧荷展伞·借影破招"
+	elif eff_kind == "sluice_wedge":
+		strike_label = "退楔开闸·寒渠冲阵"
+	elif eff_kind == "fire_wedge":
+		strike_label = "火油轰营·烈焰破甲"
 
 	# Ally buffs / heals by monolith star kind
 	var heals := {}
@@ -254,9 +296,13 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 				units[i]["sword_shield"] = maxi(int(units[i].get("sword_shield", 0)), 1)
 			elif eff_kind == "guicha_lock":
 				units[i]["sword_shield"] = maxi(int(units[i].get("sword_shield", 0)), 1)
+			elif eff_kind == "decoy_umbrella":
+				units[i]["sword_shield"] = maxi(int(units[i].get("sword_shield", 0)), 1)
+				if units[i].has("qi"):
+					units[i]["qi"] = mini(100, int(units[i].get("qi", 0)) + 15)
 			elif eff_kind == "nanming" and units[i].has("qi"):
 				units[i]["qi"] = mini(100, int(units[i].get("qi", 0)) + 20)
-			elif eff_kind == "iron_lock" and units[i].has("qi"):
+			elif eff_kind in ["iron_lock", "sluice_wedge", "fire_wedge"] and units[i].has("qi"):
 				units[i]["qi"] = mini(100, int(units[i].get("qi", 0)) + 15)
 
 	# Target Boss for this monolith
@@ -271,7 +317,7 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 			bi = m_i
 	if bi >= 0 and int(units[bi].get("hp", 0)) > 0:
 		units[bi]["sword_shield"] = 0
-		if eff_kind in ["guicha_lock", "silk_anchor"]:
+		if eff_kind in ["guicha_lock", "silk_anchor", "sluice_wedge", "fire_wedge", "decoy_umbrella"]:
 			units[bi]["shield"] = 0
 		units[bi]["charging"] = false
 		units[bi]["interrupted_beat"] = tick + 1
@@ -291,13 +337,13 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 		}
 		if eff_kind == "nanming":
 			strike_ev["qi_bonus"] = 20
-		elif eff_kind == "iron_lock":
+		elif eff_kind in ["iron_lock", "decoy_umbrella", "sluice_wedge", "fire_wedge"]:
 			strike_ev["qi_bonus"] = 15
 		if sanctum_active:
 			strike_ev["wentian"] = "stone"
 			strike_ev["stone_id"] = m_entry.id
 			strike_ev["heals"] = heals
-			if not sanctum_lock.is_empty():
+			if not sanctum_lock.is_empty() and (bi == sanctum_boss or eff_kind in ["sluice_wedge", "fire_wedge", "decoy_umbrella"]):
 				resolve_sanctum_lock(strike_ev, "stone_break")
 				strike_ev.form_label += "·断招"
 		events.append(strike_ev)
@@ -305,15 +351,21 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 
 	mechanism_triggered.emit(mech_cell, m_name)
 
-	# Dual-Star / Twin-Pillar Grand Resonance when all monoliths are activated
+	# Dual-Star / Twin-Pillar / North-Pass Grand Resonance when all mechanisms are activated
 	var has_star_monolith := false
 	var has_summit_pillar := false
+	var has_sluice_wedge := false
+	var has_fire_wedge := false
 	for m: Dictionary in mechanisms:
 		var mk := str(m.get("effect_kind", ""))
 		if mk in ["beichen", "nanming"]:
 			has_star_monolith = true
 		elif mk in ["guicha_lock", "silk_anchor"]:
 			has_summit_pillar = true
+		elif mk == "sluice_wedge":
+			has_sluice_wedge = true
+		elif mk == "fire_wedge":
+			has_fire_wedge = true
 	if has_star_monolith and mechanisms.size() >= 2 and activated_cells.size() >= mechanisms.size():
 		if bi >= 0 and int(units[bi].get("hp", 0)) > 0:
 			var bonus_dmg := mini(int(units[bi]["hp"]), 4)
@@ -342,11 +394,12 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 				units[ti]["shield"] = 0
 				units[ti]["sword_shield"] = 0
 				units[ti]["charging"] = false
+				units[ti]["interrupted_beat"] = tick + 1
 				var b_dmg := mini(int(units[ti]["hp"]), 4)
 				units[ti]["hp"] = int(units[ti]["hp"]) - b_dmg
 				if int(units[ti]["hp"]) <= 0:
 					defeats.append(str(units[ti].get("name", target_uid)))
-				events.append({
+				var ev_tw := {
 					"type": "hit",
 					"index": maxi(0, actor_index),
 					"target": ti,
@@ -355,9 +408,37 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 					"to": units[ti]["cell"],
 					"form": "nine_heavens_thunder",
 					"form_label": "双柱齐破·三女按剑护众",
-				})
+				}
+				if sanctum_active and ti == sanctum_boss and not sanctum_lock.is_empty():
+					resolve_sanctum_lock(ev_tw, "stone_break")
+				events.append(ev_tw)
 		_check_phase_transition()
 		mechanism_triggered.emit(mech_cell, "双柱齐破·三女合按剑柄")
+	elif (has_sluice_wedge or has_fire_wedge) and mechanisms.size() >= 2 and activated_cells.size() >= mechanisms.size():
+		var np_combo_label := "双桩连爆·火吞连营" if has_fire_wedge else "三楔尽退·寒潮灌阵"
+		for target_uid_np: String in ["north_iron_general", "north_heavy_vanguard"]:
+			var ti_np := _unit_index_by_id(target_uid_np)
+			if ti_np >= 0 and int(units[ti_np].get("hp", 0)) > 0:
+				units[ti_np]["shield"] = 0
+				units[ti_np]["sword_shield"] = 0
+				units[ti_np]["charging"] = false
+				units[ti_np]["interrupted_beat"] = tick + 1
+				var np_dmg := mini(int(units[ti_np]["hp"]), 4)
+				units[ti_np]["hp"] = int(units[ti_np]["hp"]) - np_dmg
+				if int(units[ti_np]["hp"]) <= 0:
+					defeats.append(str(units[ti_np].get("name", target_uid_np)))
+				events.append({
+					"type": "hit",
+					"index": maxi(0, actor_index),
+					"target": ti_np,
+					"damage": np_dmg,
+					"from": mech_cell,
+					"to": units[ti_np]["cell"],
+					"form": "nine_heavens_thunder",
+					"form_label": np_combo_label,
+				})
+		_check_phase_transition()
+		mechanism_triggered.emit(mech_cell, np_combo_label)
 	return true
 
 
@@ -384,11 +465,22 @@ func _check_phase_transition() -> void:
 		boss_phase = 2
 		boss_u["sword_shield"] = 2
 		boss_u["power"] = int(boss_u.get("power", 5)) + 1
-		if sanctum_kind == "chengdu_arena":
-			boss_phase_awakened.emit(2, "西川三刀·断浪裂台势")
-		else:
-			unlock_wentian_sword_art()
-			boss_phase_awakened.emit(2, "万剑剑罡觉醒")
+		match sanctum_kind:
+			"chengdu_arena":
+				boss_phase_awakened.emit(2, "西川三刀·断浪裂台势")
+			"hangzhou_pavilion":
+				boss_phase_awakened.emit(2, "听剑十招·烟雨扇剑势")
+			"cangxuan_altar":
+				unlock_wentian_sword_art()
+				boss_phase_awakened.emit(2, "苍玄剑灵·星河裂坛剑罡")
+			"tianheng_summit":
+				unlock_wentian_sword_art()
+				boss_phase_awakened.emit(2, "天衡双绝·归寂幻丝合阵")
+			"north_pass":
+				boss_phase_awakened.emit(2, "北关死斗·铁浮屠踏阵")
+			_:
+				unlock_wentian_sword_art()
+				boss_phase_awakened.emit(2, "万剑剑罡觉醒")
 
 
 func advance() -> Array[Dictionary]:

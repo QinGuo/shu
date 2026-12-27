@@ -3334,12 +3334,30 @@ func _ensure_chengdu_journey_companion() -> void:
 		_store.call("save_session", ch1)
 
 
+func _ensure_hangzhou_journey_companion() -> void:
+	var ch1 := _session as Chapter1Session
+	if ch1 == null or not ch1.is_journey_mode():
+		return
+	var fl: Dictionary = ch1.state.get("flags", {}) as Dictionary
+	var changed := false
+	var is_ten := bool(fl.get("ch0_completed", false)) or bool(fl.get("campaign_ten_chapter", false))
+	if is_ten and bool(fl.get("journey_hangzhou_arrived", false)) and not bool(fl.get("ch5_companion_auto_set", false)):
+		fl["ch5_companion_auto_set"] = true
+		changed = true
+		if Chapter1BuildSystem.active_companion_id(fl) in ["tinglan", "xiaotang"]:
+			Chapter1BuildSystem.select_companion(fl, ch1.state, "yunzhou", false)
+	if changed and _store != null and bool(ch1.call("can_save")):
+		_store.call("save_session", ch1)
+
+
 func _launch_ch2_battle(stop_id: String, boon_id: String) -> void:
 	if _formation != null:
 		return
 	var free_p := not (_ch2_from_campaign and _session != null)
 	if not free_p and stop_id.begins_with("ch2_chengdu"):
 		_ensure_chengdu_journey_companion()
+	elif not free_p and stop_id.begins_with("ch2_hangzhou"):
+		_ensure_hangzhou_journey_companion()
 	var st := _snapshot() if not free_p else {}
 	var board := Chapter2Director.make_ch2_board(stop_id, st, free_p, boon_id)
 	if board == null:
@@ -3361,6 +3379,16 @@ func _launch_ch2_battle(stop_id: String, boon_id: String) -> void:
 	if stop_id == "ch2_chengdu_arena":
 		view.set_meta("wentian_trial", true)
 		view.set_meta("chengdu_arena_trial", true)
+		view.set_meta("sanctum_trial_kind", "chengdu_arena")
+	elif stop_id == "ch2_hangzhou_pavilion":
+		view.set_meta("wentian_trial", true)
+		view.set_meta("sanctum_trial_kind", "hangzhou_pavilion")
+	elif stop_id == "ch2_ancient_altar":
+		view.set_meta("wentian_trial", true)
+		view.set_meta("sanctum_trial_kind", "cangxuan_altar")
+	elif stop_id == "ch2_tianheng_summit":
+		view.set_meta("wentian_trial", true)
+		view.set_meta("sanctum_trial_kind", "tianheng_summit")
 	view.setup(board)
 	view.closed.connect(_on_ch2_battle_closed.bind(view, board, stop_id))
 	_formation = view
@@ -3403,8 +3431,13 @@ func _on_ch2_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 				"ch2_chengdu_arena":
 					c_flags["ch2_chengdu_won"] = true
 					ch1_win.record_chengdu_arena_fact(view.wentian_review_fact())
-				"ch2_hangzhou_pavilion": c_flags["ch2_hangzhou_won"] = true
-				"ch2_ancient_altar": c_flags["ch2_altar_won"] = true
+				"ch2_hangzhou_pavilion":
+					c_flags["ch2_hangzhou_won"] = true
+					ch1_win.record_hangzhou_pavilion_fact(view.wentian_review_fact())
+				"ch2_ancient_altar":
+					c_flags["ch2_altar_won"] = true
+					c_flags["ch6_altar_witnessed"] = true
+					ch1_win.record_cangxuan_altar_fact(view.wentian_review_fact())
 				"ch2_ngplus_guantao": c_flags["ch2_guantao_won"] = true
 				"ch2_chengdu_hongying_duet":
 					c_flags["hongying_duet_won"] = true
@@ -3414,11 +3447,13 @@ func _on_ch2_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 					c_flags["companion_chuxi"] = true
 				"ch2_tianheng_summit":
 					c_flags["ch2_tianheng_summit_won"] = true
+					c_flags["ch7_summit_witnessed"] = true
 					c_flags["ngplus_villain_allies_unlocked"] = true
 					c_flags["villain_moxiaosheng_4_done"] = true
 					c_flags["villain_xiaozhige_4_done"] = true
 					c_flags["companion_chuxi"] = true
 					c_flags["companion_hongying"] = true
+					ch1_win.record_tianheng_summit_fact(view.wentian_review_fact())
 			if _store != null and bool(_session.call("can_save")):
 				_store.call("save_session", _session)
 		if stop_id == "ch2_hangzhou_chuxi_duet":
@@ -3481,6 +3516,10 @@ func _on_ch2_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 				_sync_city_journey_banner()
 			)
 		elif stop_id == "ch2_hangzhou_pavilion" and is_ten_ch_after and not bool(c_fl_after.get("journey_hangzhou_cleared", false)) and pending_post != "story_ch2_hangzhou_post":
+			_open_story_theatre("story_ch2_hangzhou_post", func() -> void:
+				_sync_city_journey_banner()
+			)
+		elif stop_id == "ch2_hangzhou_pavilion" and not is_ten_ch_after and not bool(c_fl_after.get("ch2_hangzhou_post_done", false)) and pending_post != "story_ch2_hangzhou_post":
 			_open_story_theatre("story_ch2_hangzhou_post", func() -> void:
 				_sync_city_journey_banner()
 			)
@@ -3607,6 +3646,9 @@ func _launch_tower_floor(floor_num: int) -> void:
 	var fdef := SwordTowerDirector.floor_def(fnum)
 	var stage_id := str(fdef.get("stage_id", "courtyard"))
 	var scenic_id := WuxiaScenicBattleStage.stage_id_for_battle(str(fdef.get("id", stage_id)))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_tower_floor(floor_num))
+		return
 	var view := WoodenView.new()
 	view.name = "SwordTowerBattle"
 	_configure_wooden_view(view)
@@ -3814,6 +3856,9 @@ func _launch_daily_trial_battle(date_key: String = "") -> void:
 		return
 	var spec := ShushanDailyTrialDirector.daily_spec(dkey)
 	var scenic_id := str(spec.get("stage_id", "stage_pine_cliff"))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_daily_trial_battle(dkey))
+		return
 	_last_battle_launch = {"kind": "daily_trial", "date_key": dkey, "is_free": is_free}
 	_human_duel_formal = not is_free
 	var view := WoodenView.new()
@@ -4409,6 +4454,9 @@ func _launch_ch3_battle(stop_id: String, use_rec_comp := true) -> void:
 	_configure_formation_presentation(view)
 	_apply_scenic_stage_to_view(view, scenic_id)
 	view.courtyard_hour = str(spec.get("hour", WuxiaScenicBattleStage.catalog_entry(scenic_id).get("hour", "申时")))
+	if stop_id == "ch3_north_pass_finale":
+		view.set_meta("wentian_trial", true)
+		view.set_meta("sanctum_trial_kind", "north_pass")
 	view.setup(board)
 	view.closed.connect(_on_ch3_battle_closed.bind(view, board, stop_id))
 	_formation = view
@@ -4458,7 +4506,9 @@ func _on_ch3_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 			var f_ch3: Dictionary = (_session as Chapter1Session).state.get("flags", {}) as Dictionary
 			if stop_id == "ch3_north_pass_finale":
 				f_ch3["ch3_north_pass_won"] = true
+				f_ch3["ch8_north_pass_witnessed"] = true
 				f_ch3["ngplus_villain_allies_unlocked"] = true
+				(_session as Chapter1Session).record_north_pass_fact(view.wentian_review_fact())
 		if stop_id == "ch3_north_pass_finale":
 			var sb_ch3 := Chapter1BuildSystem.get_sandbox_flags() as Dictionary
 			sb_ch3["ch3_north_pass_won"] = true
@@ -4862,6 +4912,14 @@ func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) ->
 		st_flags["_wentian_fact"] = (_session as Chapter1Session).wentian_review_fact()
 	if scene_id in ["story_ch2_chengdu_post", "story_ch4_m4_post_trial"] and _session is Chapter1Session:
 		st_flags["_chengdu_arena_fact"] = (_session as Chapter1Session).chengdu_arena_review_fact()
+	if scene_id in ["story_ch2_hangzhou_post", "story_ch5_m5_post_duel"] and _session is Chapter1Session:
+		st_flags["_hangzhou_pavilion_fact"] = (_session as Chapter1Session).hangzhou_pavilion_review_fact()
+	if scene_id in ["story_ch2_altar_post", "story_ch6_c5_l5_confession", "story_ch6_l5_rain_firepit", "story_journey_epilogue"] and _session is Chapter1Session:
+		st_flags["_cangxuan_altar_fact"] = (_session as Chapter1Session).cangxuan_altar_review_fact()
+	if scene_id in ["story_tianheng_summit_post"] and _session is Chapter1Session:
+		st_flags["_tianheng_summit_fact"] = (_session as Chapter1Session).tianheng_summit_review_fact()
+	if scene_id in ["story_ch3_north_pass_post", "story_ch8_m8_north_pass_post", "story_ch8_m10_dark_iron_post", "story_ch8_m10_dark_opera_post"] and _session is Chapter1Session:
+		st_flags["_north_pass_fact"] = (_session as Chapter1Session).north_pass_review_fact()
 	var peek_sc := Chapter1FullJourneyDirector.get_story_scene(scene_id, st_flags)
 	var peek_plate_sid := CityPackStreamer.stage_id_for_plate_path(str(peek_sc.get("backdrop", "")))
 	if not peek_plate_sid.is_empty() and not CityPackStreamer.is_stage_plate_ready(peek_plate_sid):
@@ -5232,11 +5290,19 @@ func _on_journey_advance(action_id: String) -> void:
 		"_story_ch4_post_trial":
 			_open_story_theatre("story_ch2_chengdu_post", func() -> void: _sync_city_journey_banner())
 		"_journey_ch2_hangzhou":
+			var pending_hz := Chapter1FullJourneyDirector.pending_hangzhou_pre_duel_scene(cur_fl)
 			var start_hz_duel := func() -> void:
+				var fl_hz: Dictionary = ch1.state.get("flags", {}) as Dictionary
+				var post_pending_hz := Chapter1FullJourneyDirector.pending_hangzhou_pre_duel_scene(fl_hz)
+				if is_ten_ch and post_pending_hz == "story_ch5_m5_fire_and_c4":
+					_sync_city_journey_banner()
+					_render()
+					return
 				_ch2_from_campaign = true
-				_launch_ch2_battle("ch2_hangzhou_pavilion", "")
-			if is_ten_ch and not bool(cur_fl.get("ch5_yunzhou_map_done", false)):
-				_open_story_theatre("story_ch2_hangzhou_pre", start_hz_duel)
+				var boon_hz := Chapter1FullJourneyDirector.active_hangzhou_boon_from_flags(fl_hz)
+				_launch_ch2_battle("ch2_hangzhou_pavilion", boon_hz)
+			if not pending_hz.is_empty():
+				_open_story_theatre(pending_hz, start_hz_duel)
 			else:
 				start_hz_duel.call()
 		"_story_ch5_post_duel":
@@ -7877,7 +7943,11 @@ func _run_hangzhou_main_act(act_id: String, battle_only := false) -> void:
 			_open_city_battle_trial("hangzhou")
 		elif b_kind == "ch2_stop":
 			_pending_hangzhou_post_story_id = str(act.get("post_story_id", ""))
-			_launch_ch2_battle(str(act.get("ch2_stop_id", "")), "")
+			var hz_stop := str(act.get("ch2_stop_id", ""))
+			var hz_boon := ""
+			if hz_stop == "ch2_hangzhou_pavilion" and _session != null and _session.state.get("flags") is Dictionary:
+				hz_boon = Chapter1FullJourneyDirector.active_hangzhou_boon_from_flags(_session.state["flags"] as Dictionary)
+			_launch_ch2_battle(hz_stop, hz_boon)
 		elif b_kind == "westlake_view":
 			_launch_westlake_view_battle(str(act.get("view_id", "")))
 	if battle_only and b_kind != "story_only":

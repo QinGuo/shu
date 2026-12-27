@@ -150,8 +150,11 @@ static func _build_poster_data(state: Dictionary, verdict: Dictionary) -> Dictio
 		stance_lbl,
 		str(verdict.get("martial_journey", "青松入门剑基，以剑守心。")),
 	]
-	if martial_line.length() > 74:
-		martial_line = martial_line.substr(0, 73) + "…"
+	var sw_imp: Dictionary = verdict.get("sword_imprints", {}) as Dictionary
+	if bool(sw_imp.get("has_imprints", false)):
+		martial_line += "\n剑风：%s" % str(sw_imp.get("style_title", ""))
+	if martial_line.length() > 92:
+		martial_line = martial_line.substr(0, 91) + "…"
 
 	var trace_lines: Array[String] = []
 	for item_v: Variant in (verdict.get("highlights", []) as Array):

@@ -364,8 +364,8 @@ func _test_ab_milestone() -> void:
 		"story_ch5_m5_gushan chains both choices to story_ch5_l4_shushan_letter")
 	var ch5_l4 := ChapterLoaderCls.get_scene("story_ch5_l4_shushan_letter", {})
 	var ch5_l4_ch: Array = ch5_l4.get("choices", []) as Array
-	_check(ch5_l4_ch.size() >= 2 and str((ch5_l4_ch[0] as Dictionary).get("next_action", "")) == "story_ch5_m5_fire_and_c4" and str((ch5_l4_ch[1] as Dictionary).get("next_action", "")) == "story_ch5_m5_fire_and_c4",
-		"story_ch5_l4_shushan_letter chains both choices to story_ch5_m5_fire_and_c4")
+	_check(ch5_l4_ch.size() >= 2 and str((ch5_l4_ch[0] as Dictionary).get("next_action", "")) == "" and str((ch5_l4_ch[1] as Dictionary).get("next_action", "")) == "",
+		"story_ch5_l4_shushan_letter ends Stage 1 cleanly and returns to Hangzhou scroll")
 	var sess_c2l4 := SessionCls.new()
 	sess_c2l4.configure(_pack)
 	JourneyDirCls.apply_story_choice("story_ch5_m5_gushan", 1, sess_c2l4.state, sess_c2l4.persona_state, sess_c2l4.chronicle_ledger)

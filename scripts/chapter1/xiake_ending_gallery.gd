@@ -1526,6 +1526,11 @@ func _build_verdict_tab(stage: Control) -> void:
 	poster_row.add_child(poster_btn)
 
 	var saved_txt := "、".join(saved_arr) if not saved_arr.is_empty() else "本局行迹尚短，尚未载入具名所救百姓。"
+	var imp_d: Dictionary = _verdict_data.get("sword_imprints", {}) as Dictionary
+	var imp_stamps: Array = imp_d.get("stamps", []) as Array
+	var imp_body := str(imp_d.get("summary", "本局未录逐拍问剑印记，唯凭手中青锋走过山水。"))
+	if not imp_stamps.is_empty():
+		imp_body += "\n" + "\n".join(imp_stamps)
 	var rows := [
 		["一 · 凡人出身", str(orig_d.get("text", ""))],
 		["二 · 武学经历", str(_verdict_data.get("martial_journey", ""))],
@@ -1538,7 +1543,8 @@ func _build_verdict_tab(stage: Control) -> void:
 		["九 · 曾经造成的伤害", str(harm_d.get("summary", ""))],
 		["十 · 最大遗憾", str(_verdict_data.get("deepest_regret", ""))],
 		["十一 · 人生高光", "\n".join(hl_arr)],
-		["十二 · 最终结局", "%s（%s）\n%s" % [str(fin_d.get("title", "")), str(fin_d.get("badge", "")), str(fin_d.get("others", ""))]],
+		["十二 · 此世剑印（实战成名剑风）", imp_body],
+		["十三 · 最终结局", "%s（%s）\n%s" % [str(fin_d.get("title", "")), str(fin_d.get("badge", "")), str(fin_d.get("others", ""))]],
 	]
 	for pair: Array in rows:
 		var card := PanelContainer.new()

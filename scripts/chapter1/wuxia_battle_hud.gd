@@ -316,6 +316,7 @@ var _courtyard_tip: Label
 var _mentor_review_jump: Button
 var _wentian_trial := false
 var _chengdu_arena_trial := false
+var _sanctum_trial_kind := ""
 const WENTIAN_RESULTS := {
 	"guard": "并肩护剑", "dodge": "让剑落空", "break": "出招截势", "stone_break": "剑石断招",
 	"stone": "剑石破罡", "friendly_fire": "借剑反击", "hit": "重剑命中",
@@ -323,6 +324,30 @@ const WENTIAN_RESULTS := {
 const CHENGDU_ARENA_RESULTS := {
 	"guard": "并肩接刀", "dodge": "让刀落空", "break": "出招破刀", "stone_break": "斩锁断刀",
 	"stone": "斩锁破罡", "friendly_fire": "借刀反制", "hit": "硬接重刀",
+}
+const HANGZHOU_PAVILION_RESULTS := {
+	"guard": "并肩护伞", "dodge": "让雨落空", "break": "截断十招", "stone_break": "展伞破招",
+	"stone": "借伞回气", "friendly_fire": "借势反击", "hit": "硬接十招",
+}
+const CANGXUAN_ALTAR_RESULTS := {
+	"guard": "并肩护碑", "dodge": "让锋避星", "break": "破势镇坛", "stone_break": "星石断招",
+	"stone": "星石共鸣", "friendly_fire": "借阵反制", "hit": "硬接古剑",
+}
+const TIANHENG_SUMMIT_RESULTS := {
+	"guard": "并肩抵岳", "dodge": "错步避锋", "break": "截断归寂", "stone_break": "破柱解阵",
+	"stone": "破柱夺势", "friendly_fire": "借丝反制", "hit": "硬接重岳",
+}
+const NORTH_PASS_RESULTS := {
+	"guard": "并肩守关", "dodge": "让锤避雪", "break": "迎锋截锤", "stone_break": "退楔开闸",
+	"stone": "冲阵破甲", "friendly_fire": "借势破敌", "hit": "硬接玄铁",
+}
+const SANCTUM_HUD_SPECS := {
+	"wentian": {"p1": "问天初式", "p2": "问天二式", "boss": "玄霄", "mech": "靠近青石断招，气血最多+3 · 余%d", "mech_done": "青石已尽 · 绕背出招可截势", "dodge": "走开避剑，或"},
+	"chengdu_arena": {"p1": "西川初刀", "p2": "西川第三刀", "boss": "陆沉舟", "mech": "靠近[2,1]玄铁暗锁断刀（气血+3·真气+15）", "mech_done": "暗锁已断 · 绕背出招可破刀", "dodge": "走开避刀，或"},
+	"hangzhou_pavilion": {"p1": "听剑初式", "p2": "十招终式", "boss": "谢清秋", "mech": "靠近[2,1]碧荷诱饵伞借影破招（气血+3·真气+15）", "mech_done": "诱饵伞已展 · 绕背出招可截势", "dodge": "走开避扇，或"},
+	"cangxuan_altar": {"p1": "苍玄初式", "p2": "星河裂坛", "boss": "沉元", "mech": "靠近北辰/南明星石破罡共鸣 · 余%d", "mech_done": "双石已鸣 · 合击破开护门剑罡", "dodge": "走开避锋，或"},
+	"tianheng_summit": {"p1": "止戈初式", "p2": "天衡归寂", "boss": "萧止戈", "mech": "靠近归茶锁柱/断丝柱解阵 · 余%d", "mech_done": "双柱已破 · 趁势截断归寂", "dodge": "走开避岳，或"},
+	"north_pass": {"p1": "破城初式", "p2": "铁浮屠连锤", "boss": "铁兵统领", "mech": "靠近水门木楔/火油桩退楔断势 · 余%d", "mech_done": "木楔已退 · 正面决战守住北关", "dodge": "走开避锤，或"},
 }
 var _settlement_grade_lbl: Label
 var _settlement_grade_box: PanelContainer
@@ -535,6 +560,7 @@ func _build() -> void:
 	var battle_view := controller.get_parent() if is_instance_valid(controller) else null
 	_wentian_trial = battle_view != null and battle_view.get_meta("wentian_trial", false)
 	_chengdu_arena_trial = battle_view != null and battle_view.get_meta("chengdu_arena_trial", false)
+	_sanctum_trial_kind = str(battle_view.get_meta("sanctum_trial_kind", "chengdu_arena" if _chengdu_arena_trial else ("wentian" if _wentian_trial else ""))) if battle_view != null else ""
 	if battle_view != null and battle_view.get_meta("mentor_review_enabled", false):
 		_courtyard_tip = _label("", 17, INK_JADE)
 		_courtyard_tip.name = "CourtyardQiReceipt"
@@ -2307,11 +2333,20 @@ static func resolve_portrait_texture(id: String, mood: String = "smile", unit_na
 		if stripped_ally in ["situ_qingmo", "li_cangya", "canglan_ke", "chisong_zi", "hua_qianluo", "pei_qingci", "liu_qianshang", "shen_qiushui"]:
 			bust_cid = stripped_ally
 	var path := ""
+	var fallback_path := str(PORTRAITS.get(lookup, PORTRAITS["jiang"] if lookup == "" else ""))
 	if not bust_cid.is_empty():
 		var mkey := mood if mood in ["smile", "fierce", "worried"] else "smile"
 		path = str(BUST_MOOD_PORTRAITS.get("%s_%s" % [bust_cid, mkey], ""))
+		if not path.is_empty() and not ResourceLoader.exists(path):
+			for alt_m: String in ["smile", "fierce", "worried"]:
+				var alt_p := str(BUST_MOOD_PORTRAITS.get("%s_%s" % [bust_cid, alt_m], ""))
+				if not alt_p.is_empty() and ResourceLoader.exists(alt_p):
+					path = alt_p
+					break
+			if not ResourceLoader.exists(path):
+				path = fallback_path
 	if path.is_empty():
-		path = str(PORTRAITS.get(lookup, PORTRAITS["jiang"] if lookup == "" else ""))
+		path = fallback_path
 	if path.is_empty():
 		return null
 	if _static_portrait_cache.has(path):
@@ -2319,7 +2354,7 @@ static func resolve_portrait_texture(id: String, mood: String = "smile", unit_na
 	var tex: Texture2D = null
 	if ResourceLoader.exists(path):
 		tex = load(path) as Texture2D
-	_static_portrait_cache[path] = tex
+		_static_portrait_cache[path] = tex
 	return tex
 
 
@@ -2687,7 +2722,7 @@ func show_battle_settlement(summary: Dictionary) -> void:
 
 	if is_instance_valid(_mentor_review_jump):
 		var fact: Dictionary = controller.get_parent().call("wentian_review_fact" if _wentian_trial else "mentor_review_fact")
-		var labels := CHENGDU_ARENA_RESULTS if _chengdu_arena_trial else (WENTIAN_RESULTS if _wentian_trial else {"guard": "护翼", "together": "并肩", "flank": "夹击", "gate": "破栅", "friendly_fire": "借刀", "dodge": "避招"})
+		var labels := _sanctum_results_table() if _wentian_trial else {"guard": "护翼", "together": "并肩", "flank": "夹击", "gate": "破栅", "friendly_fire": "借刀", "dodge": "避招"}
 		var label := str(labels.get(fact.get("kind", ""), "交手"))
 		var beat := int(fact.get("beat", 0))
 		_mentor_review_jump.visible = beat > 0
@@ -2715,25 +2750,38 @@ func hide_battle_settlement() -> void:
 		visible = false
 
 
+func _sanctum_results_table() -> Dictionary:
+	match _sanctum_trial_kind:
+		"chengdu_arena": return CHENGDU_ARENA_RESULTS
+		"hangzhou_pavilion": return HANGZHOU_PAVILION_RESULTS
+		"cangxuan_altar": return CANGXUAN_ALTAR_RESULTS
+		"tianheng_summit": return TIANHENG_SUMMIT_RESULTS
+		"north_pass": return NORTH_PASS_RESULTS
+		_: return WENTIAN_RESULTS
+
+
 func _wentian_hint(w: Dictionary, skills: Array) -> String:
-	var res_tbl := CHENGDU_ARENA_RESULTS if _chengdu_arena_trial else WENTIAN_RESULTS
+	var res_tbl := _sanctum_results_table()
+	var skey := _sanctum_trial_kind if SANCTUM_HUD_SPECS.has(_sanctum_trial_kind) else ("chengdu_arena" if _chengdu_arena_trial else "wentian")
+	var spec: Dictionary = SANCTUM_HUD_SPECS[skey] as Dictionary
 	var ap_tail := "｜托管中按 [B] 可随时接手" if bool(_last_snapshot.get("auto_pilot", false)) else ""
-	var title := ("西川初刀" if w.phase == 1 else "西川第三刀") if _chengdu_arena_trial else ("问天初式" if w.phase == 1 else "问天二式")
+	var title := str(spec["p1"]) if int(w.phase) == 1 else str(spec["p2"])
 	if w.protected:
 		title += " · 本回合守至%d血" % int(w.get("floor_hp", 0))
 	else:
 		title += " · 可破阵"
 	var line := str(res_tbl.get(w.result, "趁势出剑"))
-	var stone_hint := "靠近[2,1]玄铁暗锁断刀（气血+3·真气+15）" if _chengdu_arena_trial else ("靠近青石断招，气血最多+3 · 余%d" % w.stones)
-	var tip := stone_hint if w.stones > 0 else ("暗锁已断 · 绕背出招可破刀" if _chengdu_arena_trial else "青石已尽 · 绕背出招可截势")
+	var mech_fmt := str(spec["mech"])
+	var stone_hint := (mech_fmt % int(w.stones)) if "%d" in mech_fmt else mech_fmt
+	var tip := stone_hint if int(w.stones) > 0 else str(spec["mech_done"])
 	if w.locked:
 		line = "%s · 红格%d伤" % [w.label, w.damage]
 		if w.in_danger:
 			line += " · 并肩减4" if w.guarded else " · 走出红格"
-			tip = ("走开避刀，或" + stone_hint) if (w.stones > 0 and _chengdu_arena_trial) else ("走开避剑，或靠近青石断招 · 余%d" % w.stones if w.stones > 0 else "相邻可减4，绕背出招可截势")
+			tip = (str(spec["dodge"]) + stone_hint) if int(w.stones) > 0 else "相邻可减4，绕背出招可截势"
 			for skill: Dictionary in skills:
 				if skill.usable and skill.id in ["tiaoyue_break", "tinglan_seal"]:
-					tip += "\n%s命中%s也能破势" % [skill.label, "陆沉舟" if _chengdu_arena_trial else "玄霄"]
+					tip += "\n%s命中%s也能破势" % [skill.label, str(spec["boss"])]
 					break
 		elif w.occupant < 0:
 			line += " · 已让开"

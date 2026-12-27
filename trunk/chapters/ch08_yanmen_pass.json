@@ -83,6 +83,17 @@
       "backdrop": "res://assets/art/battle_plates/plate_north_pass_snow.webp",
       "cg_path": "res://assets/art/ending_cgs/cg_story_north_pass_snow.webp",
       "allow_skip": false,
+      "reply_speaker": "冯六 · 萧止戈",
+      "reply_npc_id": "xiaozhige",
+      "north_pass_replies": {
+        "stone_break": "冯六喘息着指着冰水翻涌的西涵洞笑道：「第{beat}拍您那一剑退开逆木楔、开闸泄水，正是周师傅当年留下的后门活路！连塞外铁兵统领的阵脚都叫寒渠冲塌了！」",
+        "stone": "萧止戈按着重剑赞叹：「第{beat}拍抢先拔开死闸逆楔，用整条水渠卸去了玄铁重甲之威！」",
+        "dodged": "萧止戈沉声笑道：「第{beat}拍在雪墙边让开那记裂关重锤，稳住阵脚才能护住城门后的百姓。」",
+        "guarded": "萧止戈望见满城并肩血衣：「第{beat}拍寸步不让护住身侧同袍——北关没破，山河脊梁没断！」",
+        "break": "萧止戈畅快大笑：「第{beat}拍正面截断铁兵统领的破城连锤，从天衡到雁门，到底是你赢了！」",
+        "hit": "冯六红着眼眶道：「第{beat}拍硬接玄铁重锤仍守在死闸前头，这条命与这座城，都是您救下来的！」",
+        "default": "雪霁关开，众人齐望东方初升朝阳。"
+      },
       "beats": [
         {
           "speaker": "沈听岚",

@@ -279,6 +279,9 @@ static func generate(state: Dictionary, persona: RefCounted = null, chronicle: R
 	if highlights.is_empty():
 		highlights.append("尚未录得重大节点战绩，行迹仍在青石山道展开。")
 
+	# 11.5 Sword Imprints (strictly zero-hallucination from authentic battle-beat chronicle facts)
+	var sword_imprints := _build_sword_imprints(entries)
+
 	# 12. Final ending
 	var sec_final_ending := {
 		"id": str(end_info.get("id", "ending_north_pass_guardians")),
@@ -287,7 +290,7 @@ static func generate(state: Dictionary, persona: RefCounted = null, chronicle: R
 		"others": str(end_info.get("others", "")),
 	}
 
-	# 13. Personalized Verdict Poem (4-part synthesis)
+	# 13. Personalized Verdict Poem (4-part synthesis + authentic combat signature when recorded)
 	var p_title := str(sec_persona["title"])
 	var route_tail := (
 		"独坐补瓦茶寮，满座噤声无语；纵保疆土周全，身畔已无一盏热茶。"
@@ -300,9 +303,16 @@ static func generate(state: Dictionary, persona: RefCounted = null, chronicle: R
 			)
 		)
 	)
-	var sec_poem := "%s行迹渐明（%s）；自茶寮【%s】起念，历蜀道烟火而至于天衡【%s】；归宿落在%s；%s" % [
+	var imprint_line := ""
+	if bool(sword_imprints.get("has_imprints", false)):
+		imprint_line = "此世成名剑风：【%s】（实录 %d 战关键拍）；" % [
+			str(sword_imprints.get("style_title", "")),
+			int((sword_imprints.get("stamps", []) as Array).size()),
+		]
+	var sec_poem := "%s行迹渐明（%s）；%s自茶寮【%s】起念，历蜀道烟火而至于天衡【%s】；归宿落在%s；%s" % [
 		p_title,
 		str(sec_persona["phase_arc"]),
+		imprint_line,
 		oath_lbl.split("（")[0],
 		stance_lbl,
 		str(end_info.get("short_title", "同行江湖")),
@@ -321,8 +331,84 @@ static func generate(state: Dictionary, persona: RefCounted = null, chronicle: R
 		"harms_caused": sec_harms,
 		"deepest_regret": regret,
 		"highlights": highlights,
+		"sword_imprints": sword_imprints,
 		"final_ending": sec_final_ending,
 		"verdict_poem": sec_poem,
 		"closing_inscription": CLOSING_INSCRIPTION,
 		"theme_tone": "cold_ink" if eff_route in ["iron", "opera"] else "warm_gold",
+	}
+
+
+static func _build_sword_imprints(entries: Array[Dictionary]) -> Dictionary:
+	const DUEL_WITNESS_DEFS := [
+		["ev_courtyard_mentor", "松院试锋"],
+		["ev_wentian_witness", "问天剑坛"],
+		["ev_chengdu_arena_witness", "锦官夜战"],
+		["ev_hangzhou_pavilion_witness", "西湖听剑"],
+		["ev_cangxuan_altar_witness", "苍玄古坛"],
+		["ev_tianheng_summit_witness", "天衡绝顶"],
+		["ev_north_pass_witness", "雁门北关"],
+	]
+	const KIND_LABELS := {
+		"stone_break": "借物断招",
+		"stone": "借物破罡",
+		"gate": "破栅借势",
+		"friendly_fire": "借刀反制",
+		"guarded": "并肩接锋",
+		"together": "并肩合击",
+		"guard": "护翼守阵",
+		"dodged": "让锋落空",
+		"dodge": "慢半步避招",
+		"break": "迎锋截势",
+		"flank": "绕背夹击",
+		"hit": "正面硬撼",
+	}
+	var buckets := {"mechanism": 0, "guard": 0, "dodge": 0, "direct": 0}
+	var stamps: Array[String] = []
+	for ddef: Array in DUEL_WITNESS_DEFS:
+		var ev_id := str(ddef[0])
+		var duel_lbl := str(ddef[1])
+		for e: Dictionary in entries:
+			if str(e.get("event_id", "")) != ev_id:
+				continue
+			var args: Dictionary = e.get("args", {}) as Dictionary
+			var beat := int(args.get("beat", 0))
+			if beat <= 0:
+				continue
+			var kind := str(args.get("kind", "hit"))
+			var k_lbl := str(KIND_LABELS.get(kind, "正面交锋"))
+			if kind in ["stone_break", "stone", "gate", "friendly_fire"]:
+				buckets["mechanism"] = int(buckets["mechanism"]) + 1
+			elif kind in ["guarded", "together", "guard"]:
+				buckets["guard"] = int(buckets["guard"]) + 1
+			elif kind in ["dodged", "dodge"]:
+				buckets["dodge"] = int(buckets["dodge"]) + 1
+			else:
+				buckets["direct"] = int(buckets["direct"]) + 1
+			stamps.append("【%s】第 %d 拍 · %s" % [duel_lbl, beat, k_lbl])
+			break
+	if stamps.is_empty():
+		return {
+			"has_imprints": false,
+			"style_title": "青锋留白",
+			"summary": "本局未录逐拍问剑印记，唯凭手中青锋走过山水。",
+			"stamps": [],
+			"counts": buckets,
+		}
+	var style_title := "迎锋截势·快剑断浪"
+	var best_val := int(buckets["direct"])
+	if int(buckets["mechanism"]) >= best_val and int(buckets["mechanism"]) > 0:
+		style_title = "借物破局·机巧入剑"
+		best_val = int(buckets["mechanism"])
+	if int(buckets["guard"]) > best_val:
+		style_title = "并肩护人·同袍共担"
+		best_val = int(buckets["guard"])
+	if int(buckets["dodge"]) > best_val:
+		style_title = "让锋避格·慢半步制敌"
+	return {
+		"has_imprints": true,
+		"style_title": style_title,
+		"summary": "成名剑风：【%s】（共录 %d 战关键拍）" % [style_title, stamps.size()],
+		"stamps": stamps,
+		"counts": buckets,
 	}

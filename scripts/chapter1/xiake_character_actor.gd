@@ -1076,14 +1076,14 @@ static func normalize_char_id(raw_id: String, speaker_name: String = "") -> Stri
 static func _load_cached(path: String) -> Texture2D:
 	if path.is_empty():
 		return null
-	if _tex_cache.has(path):
+	if _tex_cache.has(path) and _tex_cache[path] != null:
 		return _tex_cache[path] as Texture2D
-	if ResourceLoader.exists(path):
-		var res := load(path)
-		if res is Texture2D:
-			_tex_cache[path] = res
-			return res as Texture2D
-	_tex_cache[path] = null
+	if not ResourceLoader.exists(path):
+		return null
+	var res := load(path)
+	if res is Texture2D:
+		_tex_cache[path] = res
+		return res as Texture2D
 	return null
 
 
@@ -1097,7 +1097,15 @@ static func get_bust_expression_texture(p_char_id: String, expr_id: String) -> T
 		bust_key = "worried"
 	var key := "%s_%s" % [cid, bust_key]
 	if BUST_EXPR_PATHS.has(key):
-		return _load_cached(str(BUST_EXPR_PATHS[key]))
+		var hit := _load_cached(str(BUST_EXPR_PATHS[key]))
+		if hit != null:
+			return hit
+	for alt_key: String in ["smile", "fierce", "worried"]:
+		var ak := "%s_%s" % [cid, alt_key]
+		if BUST_EXPR_PATHS.has(ak):
+			var alt_tex := _load_cached(str(BUST_EXPR_PATHS[ak]))
+			if alt_tex != null:
+				return alt_tex
 	return null
 
 

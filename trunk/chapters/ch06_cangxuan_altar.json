@@ -152,6 +152,17 @@
       "backdrop": "res://assets/art/battle_plates/plate_cangxuan_ruins.webp",
       "cg_path": "res://assets/art/ending_cgs/cg_story_qingcheng_fire.webp",
       "allow_skip": false,
+      "reply_speaker": "苍玄剑灵 · 沉元（余音）",
+      "reply_npc_id": "cangyuan",
+      "altar_replies": {
+        "stone_break": "石坪余音未散：「方才第{beat}拍借北辰南明星石震破裂坛剑罡——既已学会借双石之力，也莫忘了双门影里那一念。」",
+        "stone": "石坪余音轻响：「方才第{beat}拍引动古坛星石护持同门，确与当年只知独扛的故人不同。」",
+        "dodged": "石坪余音清越：「方才第{beat}拍避开星河裂坛锋芒，静心者方能看清二十年旧灰。」",
+        "guarded": "石坪余音温和：「方才第{beat}拍与同门并肩抵住裂坛重剑——这份相护，正补了当年那一扇门外的遗憾。」",
+        "break": "石坪余音激越：「方才第{beat}拍正面截断古坛剑势，锐气可嘉，唯愿不忘善恶分寸。」",
+        "hit": "石坪余音沉凝：「方才第{beat}拍硬承星河裂坛仍不倒下，如今便读一读这份青帛自陈罢。」",
+        "default": "石坪余音渐息，三人齐齐望向那卷盖着蜀山副印的青帛自陈。"
+      },
       "beats": [
         {
           "speaker": "【旁白】",

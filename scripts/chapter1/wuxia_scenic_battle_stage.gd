@@ -3450,7 +3450,13 @@ func _build_scenic_mechanisms() -> void:
 		var ring_mat := StandardMaterial3D.new()
 		ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		var is_done := cell in activated
-		var active_col := Color("#ff8a3d") if eff_kind == "iron_lock" else Color("#79d8ff")
+		var active_col := Color("#79d8ff")
+		if eff_kind in ["iron_lock", "fire_wedge"]:
+			active_col = Color("#ff8a3d")
+		elif eff_kind == "decoy_umbrella":
+			active_col = Color("#58d8b2")
+		elif eff_kind == "sluice_wedge":
+			active_col = Color("#74c9f5")
 		var done_col := Color("#66e2b4")
 		var c_now := done_col if is_done else active_col
 		ring_mat.albedo_color = Color(c_now.r, c_now.g, c_now.b, 0.42 if is_done else 0.85)
@@ -3512,6 +3518,64 @@ func _build_scenic_mechanisms() -> void:
 			cable_mesh.position = Vector3(0.0, 1.54, 0.0)
 			cable_mesh.visible = not is_done
 			root_m.add_child(cable_mesh)
+		elif eff_kind == "decoy_umbrella":
+			var bamboo_mat := StandardMaterial3D.new()
+			bamboo_mat.albedo_color = Color("#6f5838")
+			bamboo_mat.roughness = 0.72
+			var shaft_m := CylinderMesh.new()
+			shaft_m.top_radius = 0.024
+			shaft_m.bottom_radius = 0.028
+			shaft_m.height = 0.92
+			var shaft := MeshInstance3D.new()
+			shaft.mesh = shaft_m
+			shaft.material_override = bamboo_mat
+			shaft.position = Vector3(0.0, 0.45, 0.0)
+			shaft.rotation_degrees = Vector3(14.0, 0.0, -18.0)
+			root_m.add_child(shaft)
+			var canopy_mat := StandardMaterial3D.new()
+			canopy_mat.albedo_color = Color("#3e8f77") if not is_done else Color("#5e7b70")
+			canopy_mat.roughness = 0.58
+			canopy_mat.emission_enabled = not is_done
+			canopy_mat.emission = Color("#46b898")
+			canopy_mat.emission_energy_multiplier = 0.28
+			var canopy_m := CylinderMesh.new()
+			canopy_m.top_radius = 0.04
+			canopy_m.bottom_radius = 0.44
+			canopy_m.height = 0.16
+			var canopy := MeshInstance3D.new()
+			canopy.mesh = canopy_m
+			canopy.material_override = canopy_mat
+			canopy.position = Vector3(0.14, 0.86, 0.10)
+			canopy.rotation_degrees = Vector3(14.0, 0.0, -18.0)
+			root_m.add_child(canopy)
+		elif eff_kind in ["sluice_wedge", "fire_wedge"]:
+			var timber_mat := StandardMaterial3D.new()
+			timber_mat.albedo_color = Color("#5a3b2a") if eff_kind == "sluice_wedge" else Color("#4a251d")
+			timber_mat.roughness = 0.78
+			if eff_kind == "fire_wedge":
+				timber_mat.emission_enabled = not is_done
+				timber_mat.emission = Color("#d94c1f")
+				timber_mat.emission_energy_multiplier = 0.65
+			var wedge_m := BoxMesh.new()
+			wedge_m.size = Vector3(0.26, 0.72, 0.22)
+			var wedge := MeshInstance3D.new()
+			wedge.mesh = wedge_m
+			wedge.material_override = timber_mat
+			wedge.position = Vector3(0.0, 0.36, 0.0)
+			wedge.rotation_degrees = Vector3(0.0, 12.0, -12.0)
+			root_m.add_child(wedge)
+			var band_mat := StandardMaterial3D.new()
+			band_mat.albedo_color = Color("#637b87") if eff_kind == "sluice_wedge" else Color("#ff8a3d")
+			band_mat.metallic = 0.70
+			band_mat.roughness = 0.35
+			var band_m := BoxMesh.new()
+			band_m.size = Vector3(0.32, 0.10, 0.28)
+			var band := MeshInstance3D.new()
+			band.mesh = band_m
+			band.material_override = band_mat
+			band.position = Vector3(0.0, 0.50, 0.0)
+			band.rotation_degrees = Vector3(0.0, 12.0, -12.0)
+			root_m.add_child(band)
 		else:
 			var stone_mat := StandardMaterial3D.new()
 			stone_mat.albedo_color = Color("#5d6a6c")

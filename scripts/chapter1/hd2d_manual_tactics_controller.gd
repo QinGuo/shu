@@ -766,7 +766,7 @@ func _restore_hidden_for_manual() -> void:
 
 
 func _init_unit_states() -> void:
-	if (_view.name == "WentianBossSkirmish" or bool(_view.get_meta("chengdu_arena_trial", false))) and _battle is WentianBossRules and _battle.sanctum_boss >= 0:
+	if (_view.name == "WentianBossSkirmish" or bool(_view.get_meta("wentian_trial", false)) or bool(_view.get_meta("chengdu_arena_trial", false))) and _battle is WentianBossRules and _battle.sanctum_boss >= 0:
 		_wentian = _battle as WentianBossRules
 		_wentian.sanctum_active = true
 		if not _wentian.mechanism_triggered.is_connected(_on_wentian_stone):
@@ -1715,11 +1715,19 @@ func _wentian_hud_state() -> Dictionary:
 	}
 
 
-func _on_wentian_stone(_cell: Vector2i, _label: String) -> void:
+func _on_wentian_stone(_cell: Vector2i, label: String) -> void:
 	# Stone damage is applied before any other targets in a multi-hit art.
+	var cleared := false
 	if _enemy_locked_intents.erase(_wentian.sanctum_boss):
+		cleared = true
+	for ei_v: Variant in _enemy_locked_intents.keys().duplicate():
+		var ei := int(ei_v)
+		if ei >= 0 and ei < _wentian.units.size() and int(_wentian.units[ei].get("interrupted_beat", -1)) > int(_wentian.tick):
+			_enemy_locked_intents.erase(ei)
+			cleared = true
+	if cleared:
 		_battle_stats.charge_breaks += 1
-		_record_highlight("第%d合 · 剑石共鸣打断玄霄" % _manual_round)
+		_record_highlight("第%d合 · %s破招打断" % [_manual_round, label])
 		_sync_wentian_lock_grid()
 
 
@@ -3017,17 +3025,24 @@ func _seed_enemy_locked_intents_for_round() -> void:
 		var lock := _wentian.start_sanctum_round()
 		if not lock.is_empty():
 			_enemy_locked_intents[_wentian.sanctum_boss] = lock
-		if _wentian.sanctum_kind == "chengdu_arena" and (_wentian.boss_phase >= 2 or lock.is_empty()):
-			var arch_idx := _wentian._unit_index_by_id("ch2_chengdu_archer")
-			if arch_idx >= 0:
-				var au: Dictionary = _wentian.units[arch_idx]
-				if int(au.get("hp", 0)) > 0 and int(au.get("mo_stun_turns", 0)) <= 0 and int(au.get("interrupted_beat", -1)) < int(_wentian.tick):
+		var secondary_uid := ""
+		match _wentian.sanctum_kind:
+			"chengdu_arena": secondary_uid = "ch2_chengdu_archer"
+			"hangzhou_pavilion": secondary_uid = "xihu_flute_scholar"
+			"cangxuan_altar": secondary_uid = "ch2_altar_guard"
+			"tianheng_summit": secondary_uid = "boss_moxiaosheng"
+			"north_pass": secondary_uid = "court_corrupt_envoy"
+		if not secondary_uid.is_empty() and (_wentian.boss_phase >= 2 or lock.is_empty() or _wentian.sanctum_kind == "tianheng_summit"):
+			var sec_idx := _wentian._unit_index_by_id(secondary_uid)
+			if sec_idx >= 0:
+				var su: Dictionary = _wentian.units[sec_idx]
+				if int(su.get("hp", 0)) > 0 and int(su.get("mo_stun_turns", 0)) <= 0 and int(su.get("interrupted_beat", -1)) < int(_wentian.tick):
 					var avoid_t := int(lock.get("target_idx", -1)) if not lock.is_empty() else -1
-					var arch_lock := _compute_enemy_lock_spec(arch_idx, avoid_t)
-					if arch_lock.is_empty() and avoid_t >= 0:
-						arch_lock = _compute_enemy_lock_spec(arch_idx)
-					if not arch_lock.is_empty():
-						_enemy_locked_intents[arch_idx] = arch_lock
+					var sec_lock := _compute_enemy_lock_spec(sec_idx, avoid_t)
+					if sec_lock.is_empty() and avoid_t >= 0:
+						sec_lock = _compute_enemy_lock_spec(sec_idx)
+					if not sec_lock.is_empty():
+						_enemy_locked_intents[sec_idx] = sec_lock
 		return
 	if _battle == null or _battle.has_meta("puzzle_spec") or _battle.has_meta("ch0_tutorial_skirmish"):
 		return

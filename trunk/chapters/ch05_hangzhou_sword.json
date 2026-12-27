@@ -84,7 +84,7 @@
       "choices": [
         {
           "label": "★ 尊重林楚汐亲自渡湖见老船工，留下来帮她用蜂蜡铜针补稳碧荷伞骨（信任/情意+）",
-          "flags": {"rm_active": true, "rm_c2_a": false, "heroine_chuxi_1_done": true},
+          "flags": {"rm_active": true, "rm_c2_a": false, "heroine_chuxi_1_done": true, "ch5_gushan_done": true},
           "stats": {"affinity_chuxi": 6, "mood": 6},
           "persona_obs": {"id": "obs_ch5_c2l4", "phase": "p2", "deltas": {"TF": -1, "EI": 1}},
           "chronicle_event": {
@@ -99,7 +99,7 @@
         },
         {
           "label": "坚持替林楚汐代渡西湖见老船工，怕她独自涉险（理解+1）",
-          "flags": {"rm_active": true, "rm_c2_a": true, "heroine_chuxi_1_done": true},
+          "flags": {"rm_active": true, "rm_c2_a": true, "heroine_chuxi_1_done": true, "ch5_gushan_done": true},
           "stats": {"understanding": 1},
           "persona_obs": {"id": "obs_ch5_c2l4", "phase": "p2", "deltas": {"TF": 1, "JP": 1}},
           "chronicle_event": {
@@ -152,8 +152,8 @@
             "summary": "临安雨夜给留守蜀山查档的沈听岚附去私信报平安，约定两头照应。",
             "args": {"private": true}
           },
-          "next_action": "story_ch5_m5_fire_and_c4",
-          "finish_msg": "信鸽顶雨展翼西去；天尚未亮，听雨阁方向却骤然映起冲天火光！"
+          "next_action": "",
+          "finish_msg": "已阅蜀山家书，可先在临安游历西湖十景、访茶墨铺面或断桥寻伞，备妥再赴听剑楼十招之约。"
         },
         {
           "label": "只按师门公文例式逐条回复查案进度与铁楔字号，末页空白不提私话",
@@ -167,8 +167,8 @@
             "summary": "临安雨夜仅按公文例式回复沈听岚急信，未留私语。",
             "args": {"private": false}
           },
-          "next_action": "story_ch5_m5_fire_and_c4",
-          "finish_msg": "公文竹筒才封蜡送出，听雨阁方向骤然冲起滚滚浓烟！"
+          "next_action": "",
+          "finish_msg": "公文已封蜡送出，可先在临安游历整备，待听雨阁警兆起时再赴听剑楼之约。"
         }
       ]
     },
@@ -206,7 +206,7 @@
       "choices": [
         {
           "label": "★ 遮去五户活人住址栏 · 先把陈裁缝与竹篱井阿婆护进安全院（「活着才算证据」）",
-          "flags": {"rm_active": true, "rm_c4_post": false},
+          "flags": {"rm_active": true, "rm_c4_post": false, "ch5_fire_c4_done": true},
           "stats": {"affinity_chuxi": 6, "mood": 6},
           "persona_obs": {"id": "obs_ch5_c4", "phase": "p2", "deltas": {"TF": -1, "SN": 1}},
           "chronicle_event": {
@@ -221,7 +221,7 @@
         },
         {
           "label": "★ 原账一字不改照贴长街 · 逼幕后管事狗急跳墙（暗影蒙尘 +25 · 理解 +2）",
-          "flags": {"rm_active": true, "rm_c4_post": true},
+          "flags": {"rm_active": true, "rm_c4_post": true, "ch5_fire_c4_done": true},
           "stats": {"understanding": 2, "affinity_chuxi": -2},
           "persona_obs": {"id": "obs_ch5_c4", "phase": "p2", "deltas": {"TF": 1, "JP": -1}},
           "chronicle_event": {
@@ -283,7 +283,8 @@
             "summary": "陪顾云舟乘乌篷船实测钱塘空营河汊水深与废桩，坐实官军虚报兵籍。",
             "args": {"method": "survey"}
           },
-          "finish_msg": "水尺落笔生实，西岸所谓接防官营不过是一排长满青苔的空木桩。"
+          "finish_msg": "水尺落笔生实，西岸所谓接防官营不过是一排长满青苔的空木桩。",
+          "next_action": "story_ch5_xie_pavilion_prep"
         },
         {
           "label": "【茶楼市井】邀西湖退伍老纤夫喝碗桂花龙井闲聊三月漕运旧事，听清从未有北兵过境",
@@ -297,7 +298,8 @@
             "summary": "与顾云舟于雨巷茶寮请退伍老纤夫饮茶叙旧，从水路民生口碑印证官军未曾过境。",
             "args": {"method": "tavern"}
           },
-          "finish_msg": "老纤夫笑着拍腿道「官船若真来过三回，早把我们纤道踩成宽街咯」，线索一听便明！"
+          "finish_msg": "老纤夫笑着拍腿道「官船若真来过三回，早把我们纤道踩成宽街咯」，线索一听便明！",
+          "next_action": "story_ch5_xie_pavilion_prep"
         },
         {
           "label": "【账图互核】把顾云舟三月风向水程笔记与听雨阁焦账当场比对，推出运单伪造破绽",
@@ -311,7 +313,47 @@
             "summary": "协助顾云舟将山图水程与听雨阁焦边暗账并排推演，锁定官印时间差。",
             "args": {"method": "deduce"}
           },
-          "finish_msg": "日期水程互相戳破，杜承简与北境马市的暗中手脚已露端倪！"
+          "finish_msg": "日期水程互相戳破，杜承简与北境马市的暗中手脚已露端倪！",
+          "next_action": "story_ch5_xie_pavilion_prep"
+        }
+      ]
+    },
+    "story_ch5_xie_pavilion_prep": {
+      "chapter": "第五章 · 听剑楼登台前策",
+      "title": "碧荷诱饵伞 · 十招听雨破局之法",
+      "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
+      "allow_skip": true,
+      "beats": [
+        {
+          "speaker": "顾云舟",
+          "kind": "dialogue",
+          "npc_id": "yunzhou",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "雨幕笼住平湖秋月白玉台，顾云舟合扇指向栏边：「谢楼主立下十回合约战，后排那位烟雨琴剑客苏清商还会趁隙以弦锋封位。不过你留神 [2,1] 栏边斜倚的那柄碧荷诱饵伞——只要靠过去挑开伞骨，便能借影替身、震散她的护体剑罡并回气补血！」"
+        },
+        {
+          "speaker": "谢清秋",
+          "kind": "dialogue",
+          "npc_id": "xie_qingqiu",
+          "hero_expr": "proud",
+          "npc_expr": "happy",
+          "npc_emote": "qi",
+          "fx": "sword_draw",
+          "text": "谢清秋按剑临栏一笑：「江湖耳目就在岸边看着，切莫手下留情。半血之后我便转入烟雨扇剑合流，江少侠打算如何破我这听剑十招？」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "迎着烟雨抢攻，十招之内以快破巧（本战攻击 +1） ▶",
+          "flags": {"ch5_xie_prep_done": true, "ch5_boon_atk": true, "ch5_boon_qi": false, "ch5_boon_city": false},
+          "finish_msg": "剑锋蓄锐，准备直破听剑十招！"
+        },
+        {
+          "label": "听雨定息守住气海，伺栏边碧荷伞借影破招（初始真气 +25） ▶",
+          "flags": {"ch5_xie_prep_done": true, "ch5_boon_atk": false, "ch5_boon_qi": true, "ch5_boon_city": false},
+          "finish_msg": "气海充盈，留心碧荷伞位与苏清商弦锋！"
         }
       ]
     },
@@ -320,6 +362,15 @@
       "title": "十招无声掩护 · 谁见过接防官军？",
       "backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
       "allow_skip": false,
+      "pavilion_replies": {
+        "stone_break": "谢清秋合扇拍案笑道：「第{beat}拍那一挑，正中栏边碧荷诱饵伞！借伞影破我烟雨锁格，连湖面暗哨都看呆了一瞬——十年前我答应老船工保下伞篓女娃，今日总算后继有人。」",
+        "stone": "谢清秋目光一亮：「第{beat}拍你借栏边碧荷伞展影回气，步法从容不迫，把江湖暗探的视线全引在我扇面上——好极！」",
+        "dodged": "谢清秋收扇轻叹：「第{beat}拍听风让开我那一格落雨刺，慢半步却步步踩在空当里——不愧是蜀山传人。」",
+        "guarded": "谢清秋颔首赞叹：「第{beat}拍你与同门并肩硬扛我扇剑合流，寸步不让护住身侧，这份交情足教湖畔暗探忌惮。」",
+        "break": "谢清秋抚扇朗笑：「第{beat}拍正面截断我听剑连势，痛快！这一卷《墨竹点穴扇》托付你再合适不过。」",
+        "hit": "谢清秋合扇叹服：「第{beat}拍硬接十招锋芒仍不露乱象，蜀山剑骨果然沉稳。扇谱与船册便尽数交给你了。」",
+        "default": "谢清秋把斜倚二楼作诱饵的碧荷油纸伞连同《墨竹点穴扇》递给你：「十年前我答应过那老船工——只要他还得躲，便不说是谁保下了那伞篓里的女娃。扇谱托付你了。」"
+      },
       "beats": [
         {
           "speaker": "谢清秋",
@@ -352,7 +403,8 @@
       ],
       "choices": [
         {
-          "label": "记紧「谁见过接防官军」的惊心空白，携苍玄残页即刻动身会师江南古坛",
+          "label": "★ 接过《墨竹点穴扇》立时装配，携苍玄残页即刻动身会师江南古坛",
+          "equip_martial_slot": "fan_ink",
           "flags": {"journey_hangzhou_cleared": true},
           "stats": {"understanding": 2, "sword": 2},
           "persona_obs": {"id": "obs_ch5_post", "phase": "p2", "deltas": {"SN": -1, "JP": 1}},
@@ -363,7 +415,21 @@
             "summary": "听剑楼十招掩护林楚汐渡湖取得船册副页，灯前叠单识破「无接防官军」与杜承简画皮，旋开伞柄取出苍玄残页。",
             "args": {}
           },
-          "finish_msg": "接得《墨竹点穴扇》并勘破官军接防伪局，直赴苍玄古坛！"
+          "finish_msg": "接得并装配《墨竹点穴扇》，勘破官军接防伪局，直赴苍玄古坛！"
+        },
+        {
+          "label": "收下扇谱留待整备，保持当前配招携残页动身苍玄古坛",
+          "flags": {"journey_hangzhou_cleared": true},
+          "stats": {"understanding": 2, "sword": 2},
+          "persona_obs": {"id": "obs_ch5_post", "phase": "p2", "deltas": {"SN": -1, "JP": 1}},
+          "chronicle_event": {
+            "id": "ev_ch5_lamp_deduction",
+            "chapter": 5,
+            "tag": "灯前叠单",
+            "summary": "听剑楼十招掩护林楚汐渡湖取得船册副页，灯前叠单识破「无接防官军」与杜承简画皮，旋开伞柄取出苍玄残页。",
+            "args": {}
+          },
+          "finish_msg": "收妥《墨竹点穴扇》秘谱与残页，直赴苍玄古坛！"
         }
       ]
     }

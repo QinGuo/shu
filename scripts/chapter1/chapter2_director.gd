@@ -402,7 +402,7 @@ static func make_ch2_board(stop_id: String, state: Dictionary, free_practice: bo
 		def["mechanisms"] = [
 			{"id": "overhead_iron_lock", "name": "观台玄铁暗锁", "pos": [2, 1], "effect_kind": "iron_lock"},
 		]
-	var board: WoodenSession.WoodenFormation = WentianRules.new() if stop_id in ["ch2_chengdu_arena", "ch2_ancient_altar", "ch2_tianheng_summit"] else CourtyardRules.new()
+	var board: WoodenSession.WoodenFormation = WentianRules.new() if stop_id in ["ch2_chengdu_arena", "ch2_hangzhou_pavilion", "ch2_ancient_altar", "ch2_tianheng_summit"] else CourtyardRules.new()
 	board.cover_available = true
 	board.record_opening = true
 	board.record_south_blocks = true
@@ -411,6 +411,14 @@ static func make_ch2_board(stop_id: String, state: Dictionary, free_practice: bo
 		return null
 	if stop_id == "ch2_chengdu_arena":
 		board.set_meta("chengdu_arena_trial", true)
+		board.set_meta("sanctum_trial_kind", "chengdu_arena")
+	elif stop_id == "ch2_hangzhou_pavilion":
+		board.beat_limit = int(def.get("round_limit", 10))
+		board.set_meta("sanctum_trial_kind", "hangzhou_pavilion")
+	elif stop_id == "ch2_ancient_altar":
+		board.set_meta("sanctum_trial_kind", "cangxuan_altar")
+	elif stop_id == "ch2_tianheng_summit":
+		board.set_meta("sanctum_trial_kind", "tianheng_summit")
 	if stop_id in ["ch2_ancient_altar", "ch2_tianheng_summit"] and board.has_method("unlock_wentian_sword_art"):
 		board.call("unlock_wentian_sword_art")
 	var prof := Chapter1BuildSystem.compute_combat_profile(state, free_practice)
@@ -433,8 +441,13 @@ static func make_ch2_board(stop_id: String, state: Dictionary, free_practice: bo
 		prof["bonus_power"] = int(prof.get("bonus_power", 0)) + 2
 		prof["start_qi"] = mini(100, int(prof.get("start_qi", 65)) + 15)
 	elif boon_id == "city_hz":
-		prof["start_qi"] = mini(100, int(prof.get("start_qi", 65)) + 30)
+		prof["bonus_power"] = int(prof.get("bonus_power", 0)) + 1
+		prof["start_qi"] = mini(100, int(prof.get("start_qi", 65)) + 15)
 		prof["damage_reduction"] = int(prof.get("damage_reduction", 0)) + 1
+	elif boon_id == "prep_atk":
+		prof["bonus_power"] = int(prof.get("bonus_power", 0)) + 1
+	elif boon_id == "prep_qi":
+		prof["start_qi"] = mini(100, int(prof.get("start_qi", 65)) + 25)
 	elif boon_id == "city_altar":
 		prof["bonus_power"] = int(prof.get("bonus_power", 0)) + 2
 		prof["start_qi"] = mini(100, int(prof.get("start_qi", 65)) + 30)

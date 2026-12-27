@@ -546,14 +546,16 @@ const STORY_SCENES: Dictionary = {
 			{
 				"label": "★ 退半步问楚汐十招够不够，并回红缨私信补齐干姜单（楚汐 +8 · 红缨 +6） ▶",
 				"stats": {"affinity_chuxi": 8, "affinity_hongying": 6},
-				"flags": {"rm_active": true, "rm_c2_a": false, "rm_h5_official": false},
-				"finish_msg": "既护楚汐分寸又答红缨私信，执剑过桥赴十招之约！",
+				"flags": {"rm_active": true, "rm_c2_a": false, "rm_h5_official": false, "ch2_hangzhou_pre_done": true},
+				"next_action": "story_ch5_xie_pavilion_prep",
+				"finish_msg": "既护楚汐分寸又答红缨私信，执剑过桥赴听剑楼前策！",
 			},
 			{
 				"label": "强撑代楚汐出头，对红缨仅复一纸公文（剑术 +1）",
 				"stats": {"sword": 1},
-				"flags": {"rm_active": true, "rm_c2_a": true, "rm_h5_official": true},
-				"finish_msg": "孤身抢步过桥赴十招之约！",
+				"flags": {"rm_active": true, "rm_c2_a": true, "rm_h5_official": true, "ch2_hangzhou_pre_done": true},
+				"next_action": "story_ch5_xie_pavilion_prep",
+				"finish_msg": "孤身抢步过桥赴听剑楼前策！",
 			},
 		],
 	},
@@ -562,6 +564,15 @@ const STORY_SCENES: Dictionary = {
 		"title": "墨竹生风 · 十招既定",
 		"backdrop": "res://assets/art/battle_plates/plate_hangzhou_westlake.webp",
 		"allow_skip": true,
+		"pavilion_replies": {
+			"stone_break": "谢清秋收扇轻笑：「第{beat}拍那一挑，正中栏边碧荷诱饵伞！借伞影破我烟雨锁格，「墨竹点穴扇」与西湖赏格请尽数收好。」",
+			"stone": "谢清秋目光一亮：「第{beat}拍借栏边碧荷伞展影回气，步法从容，「墨竹点穴扇」请尽数收好。」",
+			"dodged": "谢清秋收扇轻叹：「第{beat}拍听风让开我那一格落雨刺，慢半步却步步踩在空当里——不愧是蜀山传人。」",
+			"guarded": "谢清秋颔首赞叹：「第{beat}拍与同门并肩硬扛我扇剑合流，寸步不让护住身侧，这份交情令人钦服。」",
+			"break": "谢清秋抚扇朗笑：「第{beat}拍正面截断我听剑连势，痛快！这一卷《墨竹点穴扇》托付你再合适不过。」",
+			"hit": "谢清秋合扇叹服：「第{beat}拍硬接十招锋芒仍不露乱象，「墨竹点穴扇」与西湖赏格尽数奉上。」",
+			"default": "谢清秋收扇轻叹：「十合之间既顾护背又借荷风回气，名不虚传！「墨竹点穴扇」与西湖赏格，请尽数收好。」",
+		},
 		"beats": [
 			{
 				"speaker": "谢清秋",
@@ -598,15 +609,16 @@ const STORY_SCENES: Dictionary = {
 		],
 		"choices": [
 			{
-				"label": "遮去街坊活人门牌、宁舍两箱旧契保住无辜（楚汐 +8 · 心情 +6） ▶",
+				"label": "★ 遮去街坊活人门牌并立时装配《墨竹点穴扇》（楚汐 +8 · 心情 +6） ▶",
+				"equip_martial_slot": "fan_ink",
 				"stats": {"affinity_chuxi": 8, "mood": 6},
-				"flags": {"rm_active": true, "rm_c4_post": false},
-				"finish_msg": "护住长街无辜街坊，抄完真名副本辞别临安！",
+				"flags": {"rm_active": true, "rm_c4_post": false, "ch2_hangzhou_post_done": true},
+				"finish_msg": "护住长街无辜街坊并装配《墨竹点穴扇》，辞别临安！",
 			},
 			{
 				"label": "原页直贴长街逼出幕后主使（感悟 +2 · 蒙尘 +25 · 楚汐贴址裂痕）",
 				"stats": {"understanding": 2},
-				"flags": {"rm_active": true, "rm_c4_post": true},
+				"flags": {"rm_active": true, "rm_c4_post": true, "ch2_hangzhou_post_done": true},
 				"finish_msg": "原页直贴长街（蒙尘 +25 · 楚汐疏离退五步），返回江湖舆图。",
 			},
 		],
@@ -671,6 +683,17 @@ const STORY_SCENES: Dictionary = {
 		"title": "苍玄剑鸣 · 出蜀归真",
 		"backdrop": "res://assets/art/battle_plates/plate_cangxuan_ruins.webp",
 		"allow_skip": true,
+		"reply_speaker": "苍玄剑主 · 沉元",
+		"reply_npc_id": "cangyuan",
+		"altar_replies": {
+			"stone_break": "苍玄剑主颔首叹服：「第{beat}拍你借北辰南明星石共鸣截断我裂坛剑罡，二十载未见如此通透的破阵眼界！」",
+			"stone": "苍玄剑主微笑收剑：「第{beat}拍踏动星石破我护体剑罡，星宿双石合鸣之景今朝重现。」",
+			"dodged": "苍玄剑主赞道：「第{beat}拍听风让开古剑天落，慢半步而心不乱。」",
+			"guarded": "苍玄剑主朗声赞叹：「第{beat}拍与同门并肩硬扛星河裂坛，此阵之破正当如此！」",
+			"break": "苍玄剑主抚剑大笑：「第{beat}拍正面截断我归元剑势，蜀山后辈锋芒已成！」",
+			"hit": "苍玄剑主收剑道：「第{beat}拍硬承古坛重锋而不折，苍玄剑意尽付于你。」",
+			"default": "苍玄剑主收剑颔首：「北辰南明双石合鸣，二十载未见此景！」",
+		},
 		"beats": [
 			{
 				"speaker": "苍玄剑主",
@@ -1632,6 +1655,17 @@ const STORY_SCENES: Dictionary = {
 		"backdrop": "res://assets/art/battle_plates/plate_wentian_terrace.webp",
 		"cg_path": "res://assets/art/ending_cgs/cg_story_villains_showdown.webp",
 		"allow_skip": true,
+		"reply_speaker": "萧止戈 · 莫笑生",
+		"reply_npc_id": "xiaozhige",
+		"summit_replies": {
+			"stone_break": "萧止戈低眉望向崩裂的锁柱：「第{beat}拍你借归茶嵌扣与断丝落柱一齐震开我二人的归寂幻丝……原来破相止戈，靠的从不是谁更狠。」",
+			"stone": "莫笑生轻笑拾起碎瓷：「第{beat}拍便先把阵柱拨动了——江湖棋局，到底是你比我多看了一步。」",
+			"dodged": "萧止戈缓缓吐气：「第{beat}拍让开我那式百斤镇岳，无锋重剑砸进空雪里，也砸醒了我二十年执念。」",
+			"guarded": "萧止戈目光骤暖：「第{beat}拍你们并肩死守红格之内寸步不退——这便是归寂永远封不住的人心！」",
+			"break": "萧止戈收剑叹息：「第{beat}拍正面截断我归寂重岳，痛快。江砚秋，北关风雪交给你了。」",
+			"hit": "萧止戈颔首：「第{beat}拍正面接住无锋重岳仍不倒下，蜀山脊梁果然不断。」",
+			"default": "萧止戈久久凝望碎瓷与重剑，轻声叹服。",
+		},
 		"beats": [
 			{
 				"kind": "narration",
@@ -1757,6 +1791,17 @@ const STORY_SCENES: Dictionary = {
 		"backdrop": "res://assets/art/battle_plates/plate_wentian_terrace.webp",
 		"cg_path": "res://assets/art/ending_cgs/cg_story_north_pass_snow.webp",
 		"allow_skip": true,
+		"reply_speaker": "叶知闲 · 萧止戈",
+		"reply_npc_id": "mentor",
+		"north_pass_replies": {
+			"stone_break": "萧止戈望向雪下汹涌寒渠哈哈大笑：「第{beat}拍那一退逆楔、开闸放水，正中冯六留下的旧水门图纸！连铁浮屠都被冲散了阵脚。」",
+			"stone": "萧止戈颔首赞道：「第{beat}拍便先拔开了关前逆楔，用山川水利破死铁，痛快！」",
+			"dodged": "叶知闲微笑拍了拍徒儿肩头：「第{beat}拍在雪墙边让开那记破城重锤，慢半步的本事到底救了一整座关城。」",
+			"guarded": "萧止戈望向并肩死战的四道身影：「第{beat}拍并肩顶住铁锤重压不退半寸——山河脊梁，原就在这一步里！」",
+			"break": "叶知闲眼中满是欣慰：「第{beat}拍正面截断塞外统领破城锤势，从松院到雁门，你果然独当一面了。」",
+			"hit": "萧止戈朗笑：「第{beat}拍硬撼玄铁重锤仍屹立北关城头，痛快！」",
+			"default": "群侠并肩守住北关，雪霁天晴。",
+		},
 		"beats": [
 			{
 				"kind": "narration",
@@ -4011,18 +4056,71 @@ static func active_chengdu_boon_from_flags(flags: Dictionary) -> String:
 	return "atk"
 
 
-static func _inject_chengdu_arena_reply(scene: Dictionary, flags: Dictionary) -> void:
+## Stage 1: Gushan old bookshop -> Shushan urgent letter (returns to Hangzhou scroll)
+## Stage 2: Tingyu fire & C4 ledger -> Yunzhou map survey -> Xie Qingqiu pavilion prep (launches ch2_hangzhou_pavilion)
+static func pending_hangzhou_pre_duel_scene(flags: Dictionary) -> String:
+	if bool(flags.get("ch2_hangzhou_won", false)):
+		return ""
+	var ten := bool(flags.get("ch0_completed", false)) or bool(flags.get("campaign_ten_chapter", false))
+	if ten:
+		if not bool(flags.get("ch5_gushan_done", false)):
+			return "story_ch5_m5_gushan"
+		if not bool(flags.get("ch5_l4_letter_done", false)):
+			return "story_ch5_l4_shushan_letter"
+		if not bool(flags.get("ch5_fire_c4_done", false)):
+			return "story_ch5_m5_fire_and_c4"
+		if not bool(flags.get("ch5_yunzhou_map_done", false)):
+			return "story_ch5_q_yunzhou_map"
+		if not bool(flags.get("ch5_xie_prep_done", false)):
+			return "story_ch5_xie_pavilion_prep"
+		return ""
+	if not bool(flags.get("ch2_hangzhou_pre_done", false)):
+		return "story_ch2_hangzhou_pre"
+	if not bool(flags.get("ch5_xie_prep_done", false)):
+		return "story_ch5_xie_pavilion_prep"
+	return ""
+
+
+static func active_hangzhou_boon_from_flags(flags: Dictionary) -> String:
+	if bool(flags.get("ch5_boon_atk", false)):
+		return "prep_atk"
+	if bool(flags.get("ch5_boon_qi", false)):
+		return "prep_qi"
+	if bool(flags.get("ch5_boon_city", false)) or bool(flags.get("shop_hz_longjing_bought", false)) or bool(flags.get("shop_hz_ink_bought", false)) or bool(flags.get("westlake_view_autumn_moon_won", false)) or bool(flags.get("westlake_view_sudi_chunxiao_won", false)):
+		return "city_hz"
+	return ""
+
+
+static func _inject_fact_reply(scene: Dictionary, replies_key: String, fact_key: String, flags: Dictionary, beat_idx: int = 0, append_if_missing := false) -> void:
 	if scene.is_empty():
 		return
-	var replies: Variant = scene.get("arena_replies", {})
+	var replies: Variant = scene.get(replies_key, {})
 	if not (replies is Dictionary) or (replies as Dictionary).is_empty():
 		return
-	var fact: Dictionary = flags.get("_chengdu_arena_fact", {})
-	var reply := str((replies as Dictionary).get(str(fact.get("kind", "")), ""))
-	if int(fact.get("beat", 0)) > 0 and not reply.is_empty():
-		var beats: Array = scene.get("beats", [])
-		if not beats.is_empty() and beats[0] is Dictionary:
-			beats[0]["text"] = reply.format(fact.merged({"beat": int(fact.beat)}, true))
+	var fact: Dictionary = flags.get(fact_key, {})
+	if int(fact.get("beat", 0)) <= 0:
+		return
+	var reply := str((replies as Dictionary).get(str(fact.get("kind", "")), (replies as Dictionary).get("default", "")))
+	if reply.is_empty():
+		return
+	var formatted := reply.format(fact.merged({"beat": int(fact.beat)}, true))
+	var beats: Array = scene.get("beats", [])
+	if beat_idx >= 0 and beat_idx < beats.size() and beats[beat_idx] is Dictionary and not append_if_missing:
+		beats[beat_idx]["text"] = formatted
+	elif append_if_missing:
+		beats.append({
+			"speaker": str(scene.get("reply_speaker", "【战局回响】")),
+			"kind": "dialogue",
+			"npc_id": str(scene.get("reply_npc_id", "tinglan")),
+			"hero_expr": "proud",
+			"npc_expr": "happy",
+			"npc_emote": "sparkle",
+			"text": formatted,
+		})
+
+
+static func _inject_chengdu_arena_reply(scene: Dictionary, flags: Dictionary) -> void:
+	_inject_fact_reply(scene, "arena_replies", "_chengdu_arena_fact", flags, 0, false)
 
 
 static func _append_departure_memory(scene: Dictionary, flags: Dictionary) -> void:
@@ -4055,6 +4153,14 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 			_append_l5_confession_beat(m_sc, flags)
 		if mapped_id == "story_ch4_m4_post_trial":
 			_inject_chengdu_arena_reply(m_sc, flags)
+		if mapped_id == "story_ch5_m5_post_duel":
+			_inject_fact_reply(m_sc, "pavilion_replies", "_hangzhou_pavilion_fact", flags, 0, false)
+		if mapped_id in ["story_ch6_c5_l5_confession", "story_ch6_l5_rain_firepit"]:
+			_inject_fact_reply(m_sc, "altar_replies", "_cangxuan_altar_fact", flags, -1, true)
+		if mapped_id == "story_ch7_m7_summit_post":
+			_inject_fact_reply(m_sc, "summit_replies", "_tianheng_summit_fact", flags, -1, true)
+		if mapped_id in ["story_ch8_m8_north_pass_post", "story_ch8_m10_dark_iron_post", "story_ch8_m10_dark_opera_post"]:
+			_inject_fact_reply(m_sc, "north_pass_replies", "_north_pass_fact", flags, -1, true)
 		if not m_sc.is_empty():
 			return m_sc
 	for ch_i: int in range(10):
@@ -4078,6 +4184,14 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 					_append_l5_confession_beat(ext_sc, flags)
 				if scene_id == "story_ch4_m4_post_trial":
 					_inject_chengdu_arena_reply(ext_sc, flags)
+				if scene_id == "story_ch5_m5_post_duel":
+					_inject_fact_reply(ext_sc, "pavilion_replies", "_hangzhou_pavilion_fact", flags, 0, false)
+				if scene_id in ["story_ch6_c5_l5_confession", "story_ch6_l5_rain_firepit"]:
+					_inject_fact_reply(ext_sc, "altar_replies", "_cangxuan_altar_fact", flags, -1, true)
+				if scene_id == "story_ch7_m7_summit_post":
+					_inject_fact_reply(ext_sc, "summit_replies", "_tianheng_summit_fact", flags, -1, true)
+				if scene_id in ["story_ch8_m8_north_pass_post", "story_ch8_m10_dark_iron_post", "story_ch8_m10_dark_opera_post"]:
+					_inject_fact_reply(ext_sc, "north_pass_replies", "_north_pass_fact", flags, -1, true)
 				if scene_id == "story_ch4_lu_arena_prep":
 					var prep_choices: Array = (ext_sc.get("choices", []) as Array).duplicate(true)
 					var has_city_boon := bool(flags.get("shop_cd_tassel_bought", false)) or bool(flags.get("shop_cd_mengding_bought", false)) or bool(flags.get("bashu_view_wuhou_shrine_won", false))
@@ -4096,6 +4210,23 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 							"finish_msg": "祝红缨横枪跃上石阶：「走，会会陆刀主的三刀与那帮暗桩！」",
 						})
 					ext_sc["choices"] = prep_choices
+				elif scene_id == "story_ch5_xie_pavilion_prep":
+					var hz_choices: Array = (ext_sc.get("choices", []) as Array).duplicate(true)
+					var has_hz_boon := bool(flags.get("shop_hz_longjing_bought", false)) or bool(flags.get("shop_hz_ink_bought", false)) or bool(flags.get("westlake_view_autumn_moon_won", false)) or bool(flags.get("westlake_view_sudi_chunxiao_won", false))
+					if has_hz_boon:
+						hz_choices.append({
+							"label": "★ 携临安龙井茶韵与西湖剑心登楼（本战攻击 +1 · 初始真气 +15 · 减伤 +1） ▶",
+							"flags": {"ch5_xie_prep_done": true, "ch5_boon_atk": false, "ch5_boon_qi": false, "ch5_boon_city": true},
+							"finish_msg": "茶香清心、西湖水韵入剑，稳步登听剑楼！",
+						})
+					if bool(flags.get("heroine_chuxi_1_done", false)) and not bool(flags.get("rm_c4_post", false)):
+						hz_choices.append({
+							"label": "★ 请林楚汐携碧荷伞同登听剑水榭（切换同行：林楚汐 · 初始真气 +25） ▶",
+							"select_companion": "chuxi",
+							"flags": {"ch5_xie_prep_done": true, "ch5_boon_atk": false, "ch5_boon_qi": true, "ch5_boon_city": false},
+							"finish_msg": "林楚汐执伞并肩而行：「谢楼主既借我伞影掩护，我便陪你守这十招！」",
+						})
+					ext_sc["choices"] = hz_choices
 				return ext_sc
 	var d: Dictionary = (STORY_SCENES.get(scene_id, {}) as Dictionary).duplicate(true)
 	if d.is_empty():
@@ -4104,7 +4235,15 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 		_append_departure_memory(d, flags)
 	elif scene_id == "story_ch2_chengdu_post":
 		_inject_chengdu_arena_reply(d, flags)
-	elif scene_id == "story_arrive_chengdu":
+	elif scene_id == "story_ch2_hangzhou_post":
+		_inject_fact_reply(d, "pavilion_replies", "_hangzhou_pavilion_fact", flags, 0, false)
+	elif scene_id == "story_tianheng_summit_post":
+		_inject_fact_reply(d, "summit_replies", "_tianheng_summit_fact", flags, -1, true)
+	elif scene_id == "story_ch3_north_pass_post":
+		_inject_fact_reply(d, "north_pass_replies", "_north_pass_fact", flags, -1, true)
+	if scene_id in ["story_ch2_altar_post", "story_journey_epilogue"]:
+		_inject_fact_reply(d, "altar_replies", "_cangxuan_altar_fact", flags, -1, true)
+	if scene_id == "story_arrive_chengdu":
 		var call_line: Dictionary = ChapterLoaderCls.load_chapter("ch04").get("bridge_call", {})
 		if not call_line.is_empty():
 			d.beats.append(call_line)
@@ -4454,9 +4593,16 @@ static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, s
 				next_id = "_journey_city_battle_hangzhou"
 				next_lbl = "★ 第五章 · 迎战断桥西湖试剑"
 			elif not hz_duel:
-				hint = "西湖初试告捷！先过「孤山长街暗账」主线剧情，再赴听剑楼接谢清秋十招。"
 				next_id = "_journey_ch2_hangzhou"
-				next_lbl = "★ 第五章 · 西湖剧情与战谢清秋"
+				if not bool(flags.get("ch5_l4_letter_done", false)):
+					hint = "西湖初试告捷！先过「孤山旧书铺与蜀山急信」，阅毕可自由游历西湖再赴听剑楼十招之约。"
+					next_lbl = "★ 第五章 · 孤山旧书铺与急信"
+				elif not bool(flags.get("ch5_yunzhou_map_done", false)):
+					hint = "已阅家书，可游西湖十景或访茶墨铺面备战；就绪后续行「听雨阁大火与补图」，迎战谢清秋！"
+					next_lbl = "★ 第五章 · 听雨阁大火与补图"
+				else:
+					hint = "山图已补！整备完毕即赴听剑楼，借栏边碧荷诱饵伞破谢清秋十招！"
+					next_lbl = "★ 第五章 · 听剑楼战谢清秋"
 			else:
 				hint = "听剑楼十招胜出！揭破谢清秋旧藏密录，直指第六章苍玄古坛。"
 				next_id = "_story_ch5_post_duel"
@@ -4529,7 +4675,12 @@ static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, s
 	var hz_next_lbl := "★ 断桥西湖试剑"
 	if hz_trial and not hz_duel:
 		hz_next_id = "_journey_ch2_hangzhou"
-		hz_next_lbl = "★ 西湖暗卷 · 战谢清秋"
+		if not bool(flags.get("ch5_l4_letter_done", false)):
+			hz_next_lbl = "★ 孤山焙书 · 阅急信"
+		elif not bool(flags.get("ch5_yunzhou_map_done", false)):
+			hz_next_lbl = "★ 听雨暗账 · 补西湖图"
+		else:
+			hz_next_lbl = "★ 听剑前策 · 战谢清秋"
 	elif hz_duel and not hz_cleared:
 		hz_next_id = "_story_ch5_post_duel"
 		hz_next_lbl = "★ 听剑收官 · 赴苍玄古坛"
@@ -4801,7 +4952,16 @@ static func apply_story_choice(scene_id: String, choice_idx: int, state: Diction
 			or (trial_scene == "story_ch4_m4_post_trial" and bool(flags.get("journey_chengdu_cleared", false)))
 			or (trial_scene == "story_ch2_chengdu_post" and bool(flags.get("ch2_chengdu_post_done", false)))
 		)
-		if ch4_dup:
+		var ch5_dup := (
+			(trial_scene == "story_ch5_m5_gushan" and bool(flags.get("ch5_gushan_done", false)))
+			or (trial_scene == "story_ch5_l4_shushan_letter" and bool(flags.get("ch5_l4_letter_done", false)))
+			or (trial_scene == "story_ch5_m5_fire_and_c4" and bool(flags.get("ch5_fire_c4_done", false)))
+			or (trial_scene == "story_ch5_q_yunzhou_map" and bool(flags.get("ch5_yunzhou_map_done", false)))
+			or (trial_scene == "story_ch2_hangzhou_pre" and bool(flags.get("ch2_hangzhou_pre_done", false)))
+			or (trial_scene == "story_ch5_m5_post_duel" and bool(flags.get("journey_hangzhou_cleared", false)))
+			or (trial_scene == "story_ch2_hangzhou_post" and bool(flags.get("ch2_hangzhou_post_done", false)))
+		)
+		if ch4_dup or ch5_dup:
 			return {"ok": false, "message": "这一段已记入行旅，请从当前目标继续。"}
 	var choices: Array = def.get("choices", []) as Array
 	var msg := ""

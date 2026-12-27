@@ -1,5 +1,25 @@
 # 开发流程与扩展计划
 
+## 2026-12-27 · 听雨断闸·此世剑印（第四轮超高/高 ROI 全量打磨）
+
+- **ROI #1 · 第五章杭州《十招听雨·孤山叠单》体验对齐**：
+  - 十章杭州护试后拆分为两段式城内节奏：第一段（`story_ch5_m5_gushan` → `story_ch5_l4_shushan_letter`）结束后 `next_action=""` 返回西湖长卷整备；第二段（`story_ch5_m5_fire_and_c4` → `story_ch5_q_yunzhou_map` → 新增 `story_ch5_xie_pavilion_prep` 登台前策，含杭州风物/西湖剑心 `city_hz` 动态加成及林楚汐助战邀约）衔接听剑楼十招约战；补齐 `journey_mode` 第五章逐幕幂等防刷。
+  - 新增 `pending_hangzhou_pre_duel_scene`、`active_hangzhou_boon_from_flags`、十章入杭默认同行切顾云舟（保留手动改选），以及七章 `story_ch2_hangzhou_pre` → `story_ch5_xie_pavilion_prep` 与战后 `story_ch2_hangzhou_post` 触发对齐。
+  - `ch2_hangzhou_pavilion` 升级为 `WentianBossRules`（`sanctum_kind="hangzhou_pavilion"`、`beat_limit=10` 实装十回合制、开放 `[2,1]` 处「栏边碧荷诱饵伞」`decoy_umbrella` 破罡断招回血 +3/回气 +15、二阶段两格扇剑合流 + `xihu_flute_scholar` 副锁格），战后按真实关键拍（`ev_hangzhou_pavilion_witness`）回应 `第{beat}拍`，选项一支持一键装配《墨竹点穴扇》（`fan_ink`）。
+- **ROI #2 · 终章《江湖判词》「此世剑印」零幻觉实录**：
+  - [shu_verdict_generator.gd](../scripts/chapter1/shu_verdict_generator.gd) 新增 `_build_sword_imprints()`，仅依据 `chronicle_ledger` 真实战局印记（松院/问天/万里桥/听剑楼/苍玄/天衡/雁门）归纳成名剑风（「借物破局·机巧入剑」「并肩护人·同袍共担」「让锋避格·慢半步制敌」「迎锋截势·快剑断浪」；无记录时保持「青锋留白」不臆造），写入判词诗并在 [xiake_ending_gallery.gd](../scripts/chapter1/xiake_ending_gallery.gd) 新增「十二 · 此世剑印（实战成名剑风）」（终章顺延为十三）与 3:4 海报同步呈现。
+- **ROI #3 · `index.pck` 36 MB 预算瘦身与分包去重**：
+  - [build_chapter1_web.py](../tools/build_chapter1_web.py) 将 5 套冗余/旧实验字库、54 张非开局且非静态 `preload` 半身像、6 张后期/可选战场底图（`cangxuan_ruins` / `tianheng_summit` / `north_pass_snow` / `autumn_arena` / `qingcheng_gate` / `century_music_square`）迁入分包，并在紧凑档对 `hd2d_poses_allies/bosses/rivals` 对齐 `1× size_limit=1792`（`--hd-lan` 保留全分辨率 2×）；同步修复 `cd`/`hz` 闭包未排除 `sword_arts` 资产引发的跨包重复。
+  - 实测紧凑包：`index.pck` **`35.66 MB` → `30.82 / 36.00 MB`（-4.84 MB，余量 5.18 MB）**；`hangzhou.pck` **`65.70 / 68.50 MB`**；`chengdu.pck` **`55.42 MB`**；`sword_arts.pck` **`15.77 MB`**；启动三件套 gzip **`43.86 MB` → `38.98 MB`**；itch 净包 **`178.85 MB`**。同步补齐 [wuxia_battle_hud.gd](../scripts/chapter1/wuxia_battle_hud.gd)、[xiake_character_actor.gd](../scripts/chapter1/xiake_character_actor.gd) 与 [xiake_cast_dossier_overlay.gd](../scripts/chapter1/xiake_cast_dossier_overlay.gd) 分包加载前空缓存防护与回退，以及论剑塔/每日试剑 `ensure_stage_plate_loaded` 校验。
+- **ROI #4 & #5 · 第六/七/八章终战首领机制与雁门水门逆木楔**：
+  - 启用 `ch2_ancient_altar`（`cangxuan_altar`）、`ch2_tianheng_summit`（`tianheng_summit` 双首领副锁 + 双柱齐破）与 `ch3_north_pass_finale`（`north_pass` 三路线机关：正线双「水门逆木楔」→ `三楔尽退·寒潮灌阵`、孤锋线单「千斤断闸栓」、奇袭线双「火油木楔」→ `双桩连爆·火吞连营`，100% 保留 `phase4` 既有单位/拒马不变式），在 [wuxia_scenic_battle_stage.gd](../scripts/chapter1/wuxia_scenic_battle_stage.gd) 渲染 3D 碧荷伞、木楔与火油桩；战后分别记录 `ev_cangxuan_altar_witness`、`ev_tianheng_summit_witness`、`ev_north_pass_witness` 并写入第六/七/八章战后对白（修复 `story_ch2_altar_post` `elif` 遮蔽 L5 动态质问的顺序问题）。
+- **ROI #6 · 字库重建与 VoxCPM2 增量流式配音**：
+  - 重建全部 11 套圆体字库并执行 `godot --headless --path . --import` 刷新 `.fontdata` 缓存（`ShuChapter1Serif.otf` 2855 字形，全仓 451 文件 / 2706 字符 `missing=0`）。
+  - 导出 694 条语料并经 `agy-heavy-run` 串行增量合成（新增 8 条），最终 `.local/voices/manifest.json` 覆盖 **838 条 `.ogg` 语音 / 819 个文本索引键 / 11137.0s / 93.57 MB**（包体零膨胀，SHA-256 与 HD-LAN `web/voices/manifest.json` 一致）。注：重跑 dry-run 余 3 条 `story_ch2` 占位/模板待核对条目。
+- **验证与证据**（Godot 4.7.2，独立 `XDG_DATA_HOME`，日志与浏览器证据见 `/home/x1-lite/game-qa/runs/shu/jianghu-r4-20261227/`）：
+  - 新增 [chapter1_r4_jianghu_climax_test.gd](../tests/chapter1_r4_jianghu_climax_test.gd) **50/0**；回归全绿：`fast_smoke_test` **91/0**（断言 15→21 分包底图）、`chapter1_chengdu_lu_arena_test` **39/0**、`chapter1_wentian_departure_test` 跨进程 **79/0 × 2**、`phase4_full_matrix_test` **499/0**（断言更新为杭州一段式停驻）、`romance_state_machine_test` **158/0**、`story_graph_audit_test` 4 路线 **225/0**、`verify_all_quests_and_ui_audit` **4583/0**（0 警告、0 缺字、0 UI 碰撞、0 孤儿节点）、`chapter1_full_e2e_test` **1771/0**（0 `INCENSE_OUTLINE` 孤立字符串）。
+  - 验证边界：无头浏览器实测覆盖紧凑包三视口与高清预览包桌面端启动/资源校验；Mac mini 硬件加速、真机触控、音频实听与中后期全程手操仍待玩家确认。
+
 ## 2026-12-27 · 三刀断锁·锦官夜账（第三轮打磨与试玩交付）
 
 - 接续前两轮未提交工作树，将第四章护船后的长串演剧拆为两段式城内节奏：第一段（万里桥暗铁账 → 醉仙居九灯 → 封埠放船决断）后回成都长卷逛坊整备，第二段接唐小棠夜市巡诊与新增 `story_ch4_lu_arena_prep` 登台方略（按条件开放成都风物/武侯八阵 `city_cd` 加成及十章放船线祝红缨助战），并补齐 `journey_mode` 逐幕幂等防刷。

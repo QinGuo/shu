@@ -3,7 +3,7 @@
   "id": "shu_chapter1",
   "version": "1.0.0",
   "previous_checkpoints": {
-    "1.0.0": ["e11ace01cc93edbf9882cf837c94824b2376a959d5c949c0bb26a0799b49cb68", "7ade9c7912b37342e14818e7ecac6d4ac9505ac9423720c1293fcbc34a6ee974", "e85f54c6b7e8d36127547147ac06b309315141e64533fda6b14f40fbf8dc252e"]
+    "1.0.0": ["e11ace01cc93edbf9882cf837c94824b2376a959d5c949c0bb26a0799b49cb68", "7ade9c7912b37342e14818e7ecac6d4ac9505ac9423720c1293fcbc34a6ee974", "e85f54c6b7e8d36127547147ac06b309315141e64533fda6b14f40fbf8dc252e", "6cf6ab0bf359c3ccb848ab230ec80f3788eb047bdf5d5d3825efbdcc651a968e"]
   },
   "title": "蜀 · 蜀山三日",
   "subtitle": "山中养成、集镇见闻与松院试锋",
@@ -587,7 +587,19 @@
     "companion_ally_li_cangya": false,
     "companion_ally_xiaozhige": false,
     "companion_ally_moxiaosheng": false,
-    "equip_charm_jianxin_gourd": false
+    "equip_charm_jianxin_gourd": false,
+    "ch5_gushan_done": false,
+    "ch5_fire_c4_done": false,
+    "ch5_xie_prep_done": false,
+    "ch5_companion_auto_set": false,
+    "ch5_boon_atk": false,
+    "ch5_boon_qi": false,
+    "ch5_boon_city": false,
+    "ch2_hangzhou_pre_done": false,
+    "ch2_hangzhou_post_done": false,
+    "ch6_altar_witnessed": false,
+    "ch7_summit_witnessed": false,
+    "ch8_north_pass_witnessed": false
   },
   "theme": {
     "accent": "#397C78",

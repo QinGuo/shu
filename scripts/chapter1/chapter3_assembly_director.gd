@@ -8,6 +8,7 @@ class_name Chapter3AssemblyDirector
 
 const SAVE_PATH := "user://shu_chapter3_assembly.json"
 const CourtyardHumanRules := preload("res://scripts/chapter1/courtyard_human_rules.gd")
+const WentianRules := preload("res://scripts/chapter1/wentian_boss_rules.gd")
 const BuildSystem := preload("res://scripts/chapter1/chapter1_build_system.gd")
 const ScenicStage := preload("res://scripts/chapter1/wuxia_scenic_battle_stage.gd")
 const MonthDirector := preload("res://scripts/chapter1/xiake_month_director.gd")
@@ -469,8 +470,23 @@ static func make_ch3_board(chapter: Dictionary, stop_id: String, state: Dictiona
 		if eu is Dictionary:
 			new_units.append((eu as Dictionary).duplicate(true))
 	definition["units"] = new_units
+	if stop_id == "ch3_north_pass_finale":
+		if np_route == "iron":
+			definition["mechanisms"] = [
+				{"id": "gate_iron_deadbolt", "name": "城门千斤断闸栓", "pos": [2, 1], "effect_kind": "sluice_wedge"},
+			]
+		elif np_route == "opera":
+			definition["mechanisms"] = [
+				{"id": "camp_fire_wedge_a", "name": "敌营火油木楔", "pos": [2, 1], "effect_kind": "fire_wedge"},
+				{"id": "camp_fire_wedge_b", "name": "粮道引火暗桩", "pos": [3, 3], "effect_kind": "fire_wedge"},
+			]
+		else:
+			definition["mechanisms"] = [
+				{"id": "culvert_wedge_west", "name": "西涵洞逆木楔", "pos": [2, 1], "effect_kind": "sluice_wedge"},
+				{"id": "culvert_wedge_east", "name": "东水门死闸楔", "pos": [3, 3], "effect_kind": "sluice_wedge"},
+			]
 
-	var board := CourtyardHumanRules.new()
+	var board: CourtyardHumanRules = WentianRules.new() if stop_id == "ch3_north_pass_finale" else CourtyardHumanRules.new()
 	board.cover_available = (np_route != "iron")
 	board.record_opening = true
 	board.record_south_blocks = (np_route != "iron")
@@ -545,5 +561,6 @@ static func make_ch3_board(chapter: Dictionary, stop_id: String, state: Dictiona
 	board.set_meta("ch3_stop_id", stop_id)
 	if stop_id == "ch3_north_pass_finale":
 		board.set_meta("north_pass_route", np_route)
+		board.set_meta("sanctum_trial_kind", "north_pass")
 	board.set_meta("scenic_stage_id", str(spec.get("stage_id", ScenicStage.stage_id_for_battle(stop_id))))
 	return board

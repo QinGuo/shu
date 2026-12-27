@@ -31,12 +31,7 @@ CORE_SEEDS = [
     "assets/fonts/ShuCultivationEngineSerif.ttf",
     "assets/fonts/ShuChapter1Serif.otf",
     "assets/fonts/ShuCultivationSwordSerif.ttf",
-    "assets/fonts/ShuDemoSerif.ttf",
-    "assets/fonts/ShuDialogueLabSerif.ttf",
-    "assets/fonts/ShuFirstJourneySerif.ttf",
-    "assets/fonts/ShuChengduDistrictSerif.ttf",
     "assets/fonts/ShuChengduHUDSerif.ttf",
-    "assets/fonts/ShuHangzhouSerif.ttf",
     "assets/art/icon.svg",
     "assets/art/battlefield_cover/sword-court.webp",
     "assets/art/battlefield_cover/pine-courtyard.webp",
@@ -108,6 +103,12 @@ SUBPACK_SHUSHAN_PLATES = {
     "assets/art/battle_plates/plate_shushan_waterfall.webp",
     "assets/art/battle_plates/plate_shushan_snow_peak.webp",
     "assets/art/battle_plates/plate_shushan_alchemy.webp",
+    "assets/art/battle_plates/plate_cangxuan_ruins.webp",
+    "assets/art/battle_plates/plate_tianheng_summit.webp",
+    "assets/art/battle_plates/plate_north_pass_snow.webp",
+    "assets/art/battle_plates/plate_autumn_arena.webp",
+    "assets/art/battle_plates/plate_qingcheng_gate.webp",
+    "assets/art/battle_plates/plate_century_music_square.webp",
 }
 SUBPACK_CHENGDU_PLATES = {
     "assets/art/battle_plates/plate_chengdu_brocade.webp",
@@ -125,6 +126,33 @@ SUBPACK_HANGZHOU_PLATES = {
 }
 ALL_SUBPACK_BATTLE_PLATES = SUBPACK_SHUSHAN_PLATES | SUBPACK_CHENGDU_PLATES | SUBPACK_HANGZHOU_PLATES
 
+CORE_KEEP_BUSTS = {
+    "jiang_smile.webp", "jiang_fierce.webp", "jiang_worried.webp",
+    "yezhixian_smile.webp", "yezhixian_fierce.webp", "yezhixian_worried.webp",
+    "tinglan_smile.webp", "tinglan_fierce.webp", "tinglan_worried.webp",
+    "xiaotang_smile.webp", "xiaotang_fierce.webp", "xiaotang_worried.webp",
+    "yunzhou_smile.webp", "yunzhou_fierce.webp", "yunzhou_worried.webp",
+    "uncle_liu_smile.webp", "uncle_liu_fierce.webp", "uncle_liu_worried.webp",
+    "tea_doctor_smile.webp", "tea_doctor_fierce.webp", "tea_doctor_worried.webp",
+    "xuanxiao_smile.webp", "xuanxiao_fierce.webp", "xuanxiao_worried.webp",
+    # Static preload(...) busts kept in core so Web startup never misses preloads:
+    "luchenzhou_fierce.webp",
+    "xieqingqiu_smile.webp",
+    "cangyuan_fierce.webp",
+    "guantao_smile.webp",
+    "chuxi_smile.webp",
+    "hongying_smile.webp",
+}
+SUBPACK_SWORD_ARTS_BUSTS = {
+    f"assets/art/chapter1_cast/busts/{p.name}"
+    for p in (ROOT / "assets/art/chapter1_cast/busts").glob("*.webp")
+    if p.is_file() and p.name not in CORE_KEEP_BUSTS
+}
+RELOCATED_LEGACY_FONTS = {
+    "assets/fonts/ShuDemoSerif.ttf",
+    "assets/fonts/ShuDialogueLabSerif.ttf",
+}
+
 CITY_CORE_EXCLUDES = {
     "games/shu_release_catalog.json",
     "games/shu_hangzhou_catalog.json",
@@ -133,6 +161,9 @@ CITY_CORE_EXCLUDES = {
     "scripts/chapter1/chapter1_hangzhou_host_view.gd",
     "addons/cultivation_mode/shu_release_city_view.gd",
     "addons/cultivation_mode/shu_hangzhou_mode_view.gd",
+    "assets/fonts/ShuHangzhouSerif.ttf",
+    "assets/fonts/ShuChengduDistrictSerif.ttf",
+    "assets/fonts/ShuFirstJourneySerif.ttf",
     "assets/art/chapter1_cast/uncle_guantao.svg",
     "assets/art/chapter1_cast/disciple_xiaotang.svg",
     "assets/art/chapter1_cast/disciple_yunzhou.svg",
@@ -140,7 +171,7 @@ CITY_CORE_EXCLUDES = {
     "assets/art/chengdu_city_banks/jinjiang_bridge.webp",
     "assets/art/chengdu_city_loops/market_bridge.webp",
     "assets/art/hangzhou_gushan/plum-album.webp",
-} | ALL_SUBPACK_BATTLE_PLATES
+} | ALL_SUBPACK_BATTLE_PLATES | SUBPACK_SWORD_ARTS_BUSTS | RELOCATED_LEGACY_FONTS
 
 CHENGDU_SEEDS = [
     "games/shu_release_catalog.json",
@@ -150,6 +181,8 @@ CHENGDU_SEEDS = [
     "assets/fonts/ShuChengduFirstStreetSerif.ttf",
     "assets/fonts/ShuChengduSerif.ttf",
     "assets/fonts/ShuChengduSouthgateSerif.ttf",
+    "assets/fonts/ShuChengduDistrictSerif.ttf",
+    "assets/fonts/ShuFirstJourneySerif.ttf",
 ]
 CHENGDU_DIRS = ["games/shu_release", "assets/art/chengdu_first_street_walk"]
 
@@ -159,6 +192,7 @@ HANGZHOU_SEEDS = [
     "addons/cultivation_mode/shu_hangzhou_mode_view.gd",
     "assets/fonts/ShuHupaoSerif.ttf",
     "assets/fonts/ShuJiuxiSerif.ttf",
+    "assets/fonts/ShuHangzhouSerif.ttf",
 ]
 HANGZHOU_DIRS = ["games/shu_hangzhou", "assets/art/hangzhou_hupao"]
 
@@ -267,17 +301,36 @@ def collect_split_closures() -> tuple[set[str], set[str], set[str], set[str], se
         for f in (ROOT / pref).glob("*.png")
         if f.is_file()
     }
-    cd = ((collect_closure(CHENGDU_SEEDS, CHENGDU_DIRS) | town_vol_pngs | SUBPACK_CHENGDU_PLATES) - core)
-    hz = (collect_closure(HANGZHOU_SEEDS, HANGZHOU_DIRS, exclude_prefixes=TOWN_VOL_PREFIXES) | SUBPACK_HANGZHOU_PLATES) - core
+    cd_excl = (
+        SUBPACK_SWORD_ARTS_BUSTS
+        | SUBPACK_SHUSHAN_PLATES
+        | SUBPACK_HANGZHOU_PLATES
+        | RELOCATED_LEGACY_FONTS
+        | {"assets/fonts/ShuHangzhouSerif.ttf"}
+    )
+    hz_excl = (
+        SUBPACK_SWORD_ARTS_BUSTS
+        | SUBPACK_SHUSHAN_PLATES
+        | SUBPACK_CHENGDU_PLATES
+        | RELOCATED_LEGACY_FONTS
+        | {"assets/fonts/ShuChengduDistrictSerif.ttf", "assets/fonts/ShuFirstJourneySerif.ttf"}
+    )
+    cd = ((collect_closure(CHENGDU_SEEDS, CHENGDU_DIRS, exclude_files=cd_excl) | town_vol_pngs | SUBPACK_CHENGDU_PLATES) - core)
+    hz = (collect_closure(HANGZHOU_SEEDS, HANGZHOU_DIRS, exclude_files=hz_excl, exclude_prefixes=TOWN_VOL_PREFIXES) | SUBPACK_HANGZHOU_PLATES) - core
     stage_glbs = [
         f.relative_to(ROOT).as_posix()
         for f in (ROOT / "assets/art/battle_stages_3d").glob("stage_*.glb")
         if f.is_file()
     ]
-    sword = (collect_closure(stage_glbs, SWORD_ARTS_DIRS + SWORD_ARTS_EXTRA_DIRS) | SUBPACK_SHUSHAN_PLATES) - core
-    leaked = core & ALL_SUBPACK_BATTLE_PLATES
+    sword = (
+        collect_closure(stage_glbs, SWORD_ARTS_DIRS + SWORD_ARTS_EXTRA_DIRS)
+        | SUBPACK_SHUSHAN_PLATES
+        | SUBPACK_SWORD_ARTS_BUSTS
+        | RELOCATED_LEGACY_FONTS
+    ) - core
+    leaked = core & (ALL_SUBPACK_BATTLE_PLATES | SUBPACK_SWORD_ARTS_BUSTS)
     if leaked:
-        raise RuntimeError(f"Subpack battle plates leaked into core index.pck: {sorted(leaked)}")
+        raise RuntimeError(f"Subpack assets leaked into core index.pck: {sorted(leaked)[:12]}")
     union_all = core | cd | hz | sword
     return core, cd, hz, sword, union_all
 
@@ -750,6 +803,8 @@ def main() -> None:
                     q, slim = 0.38, 1024
                 elif rel.endswith(("hd2d_poses_heroines.webp", "hd2d_poses_villains.webp")):
                     q, slim = 0.38, 2688
+                elif rel.endswith(("hd2d_poses_allies.webp", "hd2d_poses_bosses.webp", "hd2d_poses_rivals.webp")):
+                    q, slim = 0.38, 1792
                 elif rel.endswith("hd2d_poses_jiang.webp"):
                     q, slim = 0.38, 3584
                 elif rel.endswith(("boss_moxiaosheng.webp", "boss_xiaozhige.webp")):

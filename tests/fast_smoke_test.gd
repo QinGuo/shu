@@ -614,7 +614,7 @@ func _mod_mainline_15_scenic_integration(pack: Dictionary) -> void:
 		var fake_path := "res://assets/art/" + "battle_plates/" + str(spec.get("file", ""))
 		if str(StreamerCls.stage_id_for_plate_path(fake_path)) != stg_id:
 			plate_map_ok = false
-	_check(StreamerCls.NEW_SCENIC_PLATE_PACK.size() == 15 and plate_map_ok, "CityPackStreamer.stage_id_for_plate_path maps all 15 sub-pack plates")
+	_check(StreamerCls.NEW_SCENIC_PLATE_PACK.size() == 21 and plate_map_ok, "CityPackStreamer.stage_id_for_plate_path maps all 21 sub-pack plates")
 
 	var st1 := {"scene": "tingyu_corridor", "stats": {}, "counts": {}, "flags": {"campaign_ten_chapter": true, "ch0_completed": true}}
 	var j1 := JourneyCls.compute_status(st1)
