@@ -197,6 +197,10 @@ func restore(candidate: Dictionary) -> Dictionary:
 				migrated.erase("romance")
 			elif migrated.has("romance"):
 				migrated.erase("romance")
+			# 旧十章档没有城内位置。已办完成都差事的只补抵达，不把人拉回城。
+			if not fl.has("journey_in_chengdu") and fl.get("journey_departed_shushan", false):
+				if fl.get("chengdu_escort_won", false) or fl.get("ch2_chengdu_won", false) or fl.get("journey_chengdu_cleared", false):
+					fl["journey_chengdu_arrived"] = true
 			var init_f: Dictionary = _dict_or_empty(pack.get("initial_flags", {}))
 			for fk: Variant in init_f.keys():
 				if not fl.has(fk):
@@ -255,6 +259,8 @@ func courtyard_human_unlocked() -> bool:
 
 func wentian_boss_unlocked() -> bool:
 	var flags: Dictionary = state.get("flags", {})
+	if is_journey_mode() and bool(flags.get("courtyard_story_pending", false)):
+		return false
 	if is_slice_mode() and (Chapter1SliceDirector.is_act3_done(state) or bool(flags.get("courtyard_human_tried", false))):
 		return true
 	if is_journey_mode() and (bool(flags.get("courtyard_human_won", false)) or bool(flags.get("courtyard_human_tried", false))):
@@ -387,10 +393,35 @@ func cancel_wentian_boss() -> void:
 	state.revision = int(state.revision) + 1
 
 
-func finish_wentian_boss(operation_id: String = "") -> Dictionary:
+func wentian_review_fact() -> Dictionary:
+	for entry: Dictionary in chronicle_ledger.call("events_by_chapter", 3):
+		if entry.get("event_id") == "ev_wentian_witness":
+			return entry.get("args", {})
+	return {}
+
+
+func record_chengdu_arena_fact(review_fact: Dictionary) -> void:
+	if chronicle_ledger == null or int(review_fact.get("beat", 0)) <= 0:
+		return
+	var summary := "万里桥第%d拍 · %s与%s" % [int(review_fact.beat), str(review_fact.get("actor", "")), str(review_fact.get("target", ""))]
+	chronicle_ledger.call("record", "ev_chengdu_arena_witness", 4, "川蜀武林会", summary, review_fact)
+	save_narrative_sidecar()
+
+
+func chengdu_arena_review_fact() -> Dictionary:
+	if chronicle_ledger == null:
+		return {}
+	for entry: Dictionary in chronicle_ledger.call("events_by_chapter", 4):
+		if entry.get("event_id") == "ev_chengdu_arena_witness":
+			return entry.get("args", {})
+	return {}
+
+
+func finish_wentian_boss(operation_id: String = "", review_fact: Dictionary = {}) -> Dictionary:
 	if not is_wentian_boss_active():
 		return _failure("当前不在问天剑坛试炼中。", "wrong_phase")
 	var won := wentian_boss_board.outcome in ["胜", "victory"]
+	var first_win := won and is_journey_mode() and not bool(state.flags.get("wentian_boss_won", false))
 	var inherited := won or bool(wentian_boss_board.get("wentian_unlocked"))
 	var settle_action := WENTIAN_BOSS_PASS if won else WENTIAN_BOSS_CLOSE
 	wentian_boss_board = null
@@ -404,6 +435,10 @@ func finish_wentian_boss(operation_id: String = "") -> Dictionary:
 	state = _dict_or_empty(prepared.get("state")).duplicate(true)
 	if inherited:
 		state.flags["wentian_sword_inherited"] = true
+	if first_win and int(review_fact.get("beat", 0)) > 0:
+		var summary := "问天第%d拍 · %s与%s" % [int(review_fact.beat), review_fact.actor, review_fact.target]
+		chronicle_ledger.call("record", "ev_wentian_witness", 3, "问天剑坛", summary, review_fact)
+		save_narrative_sidecar()
 	last_error = ""
 	return _dict_or_empty(prepared.get("result")).duplicate(true)
 
@@ -456,10 +491,18 @@ func cancel_courtyard_human() -> void:
 	state.revision = int(state.revision) + 1
 
 
-func finish_courtyard_human(operation_id: String = "") -> Dictionary:
+func courtyard_review_fact() -> Dictionary:
+	for entry: Dictionary in chronicle_ledger.call("events_by_chapter", 2):
+		if entry.get("event_id") == "ev_courtyard_mentor":
+			return entry.get("args", {})
+	return {}
+
+
+func finish_courtyard_human(operation_id: String = "", review_fact: Dictionary = {}) -> Dictionary:
 	if not is_courtyard_human_active():
 		return _failure("当前不在松院真人交锋中。", "wrong_phase")
 	var won := courtyard_human_board.outcome in ["胜", "victory"]
+	var first_trial := won and is_journey_mode() and not bool(state.flags.get("courtyard_human_won", false))
 	var settle_action := COURTYARD_HUMAN_PASS if won else COURTYARD_HUMAN_CLOSE
 	courtyard_human_board = null
 	_courtyard_human_active = false
@@ -470,6 +513,15 @@ func finish_courtyard_human(operation_id: String = "") -> Dictionary:
 	if not bool(prepared.get("ok", false)):
 		return _failure(str(prepared.get("reason", "结算失败")), str(prepared.get("code", "settle_failed")))
 	state = _dict_or_empty(prepared.get("state")).duplicate(true)
+	if first_trial:
+		state.flags["courtyard_story_pending"] = true
+		state.flags["courtyard_review_pending"] = true
+		if int(review_fact.get("beat", 0)) > 0:
+			var summary := "松院第%d拍 · %s" % [int(review_fact.beat), str(review_fact.get("actor", ""))]
+			if not str(review_fact.get("target", "")).is_empty():
+				summary += "与" + str(review_fact.target)
+			chronicle_ledger.call("record", "ev_courtyard_mentor", 2, "松院问剑", summary, review_fact)
+			save_narrative_sidecar()
 	last_error = ""
 	return _dict_or_empty(prepared.get("result")).duplicate(true)
 
@@ -540,12 +592,37 @@ func record_city_return(city_id: String, summary: Dictionary) -> String:
 			Chapter1BuildSystem.add_stat(state, "silver", 40, false)
 		if city_id == "chengdu":
 			fl["chengdu_visited"] = true
+			var cd_roam_flags: Dictionary = summary.get("flags", {}) as Dictionary if summary.get("flags") is Dictionary else {}
+			var cd_bridge := {
+				"ferry_light_closed": ["sub_cd_ferry_lantern_done", "side_sub_cd_ferry_lantern"],
+				"rain_page_closed": ["sub_cd_rain_page_done", "side_sub_cd_rain_page"],
+				"scale_note_closed": ["sub_cd_two_scales_done", "side_sub_cd_two_scales"],
+				"brocade_note_closed": ["sub_cd_brocade_sign_done", "side_sub_cd_brocade_sign"],
+			}
+			var cd_dir_cls: GDScript = null
+			for rf_k: String in cd_bridge.keys():
+				if bool(cd_roam_flags.get(rf_k, false)) or bool(summary.get(rf_k, false)):
+					var pair_cd: Array = cd_bridge[rf_k] as Array
+					var target_cd_f := str(pair_cd[0])
+					if fl.has(target_cd_f):
+						fl[target_cd_f] = true
+					if cd_dir_cls == null:
+						cd_dir_cls = load("res://scripts/chapter1/chengdu_bashu_views_director.gd") as GDScript
+					if cd_dir_cls != null:
+						cd_dir_cls.call("record_side_done", str(pair_cd[1]))
 			if in_month and fl.has("month_relic_chengdu") and not bool(fl.get("month_relic_chengdu", false)):
 				fl["month_relic_chengdu"] = true
 				Chapter1BuildSystem.add_stat(state, "sword", 2, false)
 				new_relic_note = " 携回「锦官剑谱残页」（剑术 +2 · 战攻 +2 · 下旬解锁专属回馈）！"
 		elif city_id == "hangzhou":
 			fl["hangzhou_visited"] = true
+			var hz_roam_flags: Dictionary = summary.get("flags", {}) as Dictionary if summary.get("flags") is Dictionary else {}
+			if bool(hz_roam_flags.get("liangzhu_dream_helped", false)) or bool(summary.get("liangzhu_dream_helped", false)):
+				if fl.has("sub_hz_liangzhu_dream_done"):
+					fl["sub_hz_liangzhu_dream_done"] = true
+				var wl_dir_cls: GDScript = load("res://scripts/chapter1/westlake_ten_views_director.gd") as GDScript
+				if wl_dir_cls != null:
+					wl_dir_cls.call("record_side_done", "side_sub_liangzhu_dream")
 			if in_month and fl.has("month_relic_hangzhou") and not bool(fl.get("month_relic_hangzhou", false)):
 				fl["month_relic_hangzhou"] = true
 				Chapter1BuildSystem.add_stat(state, "understanding", 2, false)

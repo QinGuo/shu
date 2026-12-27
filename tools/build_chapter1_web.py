@@ -724,15 +724,15 @@ def main() -> None:
             elif is_title_hi:
                 q, slim = 0.88, 1920
             elif rel == "assets/art/xiake_ui/century_park_bg.webp":
-                q, slim = 0.55, 1536
+                q, slim = 0.48, 1440
             elif rel == "assets/art/xiake_ui/song_dynasty_grand_map.webp":
-                q, slim = 0.70, 1600
+                q, slim = 0.58, 1440
             elif rel.startswith("assets/art/ending_cgs/cg_ending_"):
                 q, slim = 0.41, 896
             elif is_story_cg:
                 q, slim = 0.38, 768
             elif is_cast_bust:
-                q, slim = 0.66, 512
+                q, slim = 0.50, 448
             elif "jiang_sword_cycle/" in rel and not is_char_norm:
                 q, slim = 0.26, 0
             elif "hd2d_combat_poses" in rel and is_char_norm:
@@ -790,7 +790,7 @@ def main() -> None:
 
 [application]
 config/name="蜀道侠客行"
-config/version="0.5.0-chapter1"
+config/version="1.0.0"
 run/main_scene="res://scenes/chapter1.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/art/icon.svg"
@@ -805,9 +805,14 @@ window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 
+[gui]
+theme/default_font_hinting=2
+theme/default_font_subpixel_positioning=0
+
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+2d/snap/snap_2d_transforms_to_pixel=true
 lights_and_shadows/directional_shadow/size=4096
 lights_and_shadows/directional_shadow/size.mobile=4096
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
@@ -816,6 +821,9 @@ lights_and_shadows/positional_shadow/atlas_size=4096
 lights_and_shadows/positional_shadow/atlas_size.mobile=4096
 textures/default_filters/use_nearest_mipmap_filter=false
 environment/defaults/default_clear_color=Color(0.93, 0.90, 0.83, 1)
+
+[editor]
+import/use_multiple_threads=false
 """
     (stage_dir / "project.godot").write_text(project_godot, encoding="utf-8")
 
@@ -895,6 +903,9 @@ progressive_web_app/enabled=false
 [application]
 config/name="蜀道侠客行 · 双城分包"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[editor]
+import/use_multiple_threads=false
 """
     populate_sub_stage(stage_dir, stage_core, core_files, project_godot, export_presets, True)
     populate_sub_stage(stage_dir, stage_chengdu, cd_files, sub_project_godot, export_presets, False)

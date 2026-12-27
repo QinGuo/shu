@@ -363,19 +363,12 @@ func _layout_camera_drift() -> Vector2:
 func _transition_seconds() -> float:
 	return float(_layout.get("transition_ms", 0)) / 1000.0
 
-func _restart_camera_drift(generation: int) -> void:
+func _restart_camera_drift(_generation: int) -> void:
 	if _drift_tween != null and _drift_tween.is_running():
 		_drift_tween.kill()
+	_drift_tween = null
 	var drift := _layout_camera_drift()
-	var home := Vector2(-IMAGE_OVERSCAN.x - drift.x, -IMAGE_OVERSCAN.y - drift.y)
-	backdrop.position = home
-	_drift_tween = create_tween().set_loops()
-	_drift_tween.tween_property(backdrop, "position", home + drift, 18.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_drift_tween.tween_property(backdrop, "position", home, 18.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_drift_tween.tween_callback(func():
-		if not _is_current(generation) and visible and _drift_tween != null and _drift_tween.is_running():
-			_drift_tween.kill()
-	)
+	backdrop.position = Vector2(-IMAGE_OVERSCAN.x - drift.x * 0.5, -IMAGE_OVERSCAN.y - drift.y * 0.5)
 
 func _cancel_tweens() -> void:
 	if _transition_tween != null and _transition_tween.is_running():

@@ -3,6 +3,44 @@
   "chapter_id": "ch02",
   "title": "第二章 · 山门试锋与铁楔钝痕",
   "scenes": {
+    "story_ch2_mentor_review": {
+      "chapter": "第二章 · 松院问剑",
+      "title": "慢半步 · 师徒收剑",
+      "backdrop": "res://assets/art/stroll_scenes/stroll_corridor.webp",
+      "allow_skip": true,
+      "beats": [
+        {
+          "speaker": "江砚秋",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "neutral",
+          "text": "师父，您坐得那么远，也瞧清了？"
+        },
+        {
+          "speaker": "叶知闲",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "happy",
+          "text": "瞧清了。来，把剑搁下。下一回出剑，想想收招时，脚下还有没有路。"
+        }
+      ],
+      "lesson_taken": "师父，听雨时您说，出剑别抢那一步。方才在松院，您看清了么？",
+      "lesson_skipped": "师父，我自个儿试了一回。可有哪一步，您想让我再走一遍？",
+      "replies": {
+        "friendly_fire": "第{beat}拍，{actor}这一招，倒叫自己人{target}挨了。人会走，落刀的地方却早已定了。下回，先看那块地。",
+        "dodge": "第{beat}拍，{actor}蓄足了力，却扑了个空。你看，刀落下来之前，脚下就有了答案。",
+        "guard": "第{beat}拍，{actor}替{target}护住了侧翼。你记着，肯给身边人留一步，有时比多递一剑还难。",
+        "together": "第{beat}拍，{actor}出手时，{partner}就在身边。两个人的气接得上，下一剑才不必急。",
+        "flank": "第{beat}拍，{actor}从侧背攻向{target}。若只盯着剑尖，哪瞧得见这条路？",
+        "gate": "第{beat}拍，{actor}破开了木栅。路一开，对面也能过来。换你再走一回，会站在哪儿？",
+        "neutral": "第{beat}拍，{actor}这一招落在{target}身上。先别急着算伤了几分。收招时，下一步还走得开么？"
+      },
+      "finish_flags": {
+        "courtyard_review_pending": false
+      },
+      "finish_msg": "收好木剑，听岚还在松院等你。",
+      "next_action": "story_shushan_after_courtyard"
+    },
     "story_ch2_m2_iron_wedge": {
       "chapter": "第二章 · 山门试锋",
       "title": "后山松崖 · 平口铁楔与那年守门",

@@ -70,6 +70,41 @@ func apply_companion_roster(comp_id: String) -> void:
 				{"id": "mo_ally_phantom", "label": "青城幻相", "effect": "finisher_aoe", "range": 2, "damage": 6, "aoe_all": true, "cooldown": 2, "description": "【青城幻相】三面残影齐出，横扫全场敌手。"},
 			]
 			chosen_companion = "mo_ally_break"
+		"ally_situ_qingmo":
+			companion_forms = [
+				{"id": "situ_ally_ink", "label": "判笔点墨", "effect": "pierce", "range": 2, "damage": 4, "cooldown": 0, "description": "【判笔点墨】二格清墨笔锋点破来势并回气。"},
+				{"id": "situ_ally_seal", "label": "藏经封招", "effect": "uppercut", "range": 2, "damage": 5, "break_guard": true, "cooldown": 1, "description": "【藏经封招】墨简横封打断敌方蓄势。"},
+				{"id": "situ_ally_scroll", "label": "万卷墨潮", "effect": "finisher_aoe", "range": 2, "damage": 6, "aoe_all": true, "cooldown": 2, "description": "【万卷墨潮】书卷罡风席卷敌阵。"},
+			]
+			chosen_companion = "situ_ally_seal"
+		"ally_canglan_ke":
+			companion_forms = [
+				{"id": "canglan_ally_wave", "label": "叠浪阔斩", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0, "description": "【叠浪阔斩】阔刀怒涛近身重劈并回气。"},
+				{"id": "canglan_ally_push", "label": "惊涛震岸", "effect": "push", "range": 1, "damage": 6, "push_distance": 1, "break_guard": true, "cooldown": 1, "description": "【惊涛震岸】重刀震退 1 格并借湿石加伤。"},
+				{"id": "canglan_ally_tide", "label": "三峡怒潮", "effect": "finisher_aoe", "range": 2, "damage": 6, "push_distance": 1, "aoe_all": true, "cooldown": 2, "description": "【三峡怒潮】刀气如浪席卷四周敌手。"},
+			]
+			chosen_companion = "canglan_ally_push"
+		"ally_hua_qianluo":
+			companion_forms = [
+				{"id": "hua_ally_needle", "label": "金梭飞针", "effect": "pierce", "range": 2, "damage": 4, "cooldown": 0, "description": "【金梭飞针】二格朱丝银针点穴穿刺。"},
+				{"id": "hua_ally_weave", "label": "蜀锦缚势", "effect": "uppercut", "range": 2, "damage": 5, "break_guard": true, "cooldown": 1, "description": "【蜀锦缚势】彩丝绞刃破防断蓄。"},
+				{"id": "hua_ally_brocade", "label": "天锦穿云", "effect": "finisher_aoe", "range": 2, "damage": 6, "aoe_all": true, "cooldown": 2, "description": "【天锦穿云】百道飞针织成杀阵覆盖敌群。"},
+			]
+			chosen_companion = "hua_ally_weave"
+		"ally_shen_qiushui":
+			companion_forms = [
+				{"id": "shen_ally_maple", "label": "丹枫轻掠", "effect": "strike", "range": 1, "damage": 5, "cooldown": 0, "description": "【丹枫轻掠】细剑疾掠侧袭并回气。"},
+				{"id": "shen_ally_ripples", "label": "花港惊澜", "effect": "guard_strike", "range": 1, "damage": 5, "guard_after": true, "break_guard": true, "cooldown": 1, "description": "【花港惊澜】清波剑势破招并凝护体。"},
+				{"id": "shen_ally_autumn", "label": "秋水映枫", "effect": "finisher_aoe", "range": 2, "damage": 6, "aoe_all": true, "cooldown": 2, "description": "【秋水映枫】剑气若落枫飞舞扫荡敌阵。"},
+			]
+			chosen_companion = "shen_ally_ripples"
+		"ally_li_cangya":
+			companion_forms = [
+				{"id": "li_ally_heavy", "label": "断崖沉劈", "effect": "guard_strike", "range": 1, "damage": 5, "guard_after": true, "cooldown": 0, "description": "【断崖沉劈】古剑重击并固守前阵。"},
+				{"id": "li_ally_shatter", "label": "剑冢碎甲", "effect": "push", "range": 1, "damage": 6, "push_distance": 1, "break_guard": true, "cooldown": 1, "description": "【剑冢碎甲】碎盾破蓄并震退敌人。"},
+				{"id": "li_ally_roar", "label": "万剑齐鸣", "effect": "finisher_aoe", "range": 2, "damage": 7, "break_guard": true, "aoe_all": true, "cooldown": 2, "description": "【万剑齐鸣】剑冢古意全阵横扫。"},
+			]
+			chosen_companion = "li_ally_shatter"
 		_:
 			companion_forms = [
 				{"id": "tinglan_strike", "label": "青锋直刺", "effect": "strike", "range": 1, "damage": 4, "cooldown": 0, "description": "踏格凝霜弓步平刺。"},

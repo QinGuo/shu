@@ -86,13 +86,25 @@ func _infer_city_time_phase() -> String:
 	return "day"
 
 
+static func _sharpen_font_file(ff: FontFile, embolden_strength: float = 0.11) -> void:
+	if ff == null:
+		return
+	ff.hinting = TextServer.HINTING_NORMAL
+	ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	ff.set_embolden(0, embolden_strength)
+
+
 func _make_theme() -> Theme:
 	var result := super._make_theme()
 	if result != null and result.default_font != null:
 		var base := result.default_font.duplicate() as Font
+		if base is FontFile:
+			_sharpen_font_file(base as FontFile)
 		var fallbacks: Array[Font] = [base]
 		for f_prev: Font in base.fallbacks:
 			if f_prev != null and not fallbacks.has(f_prev):
+				if f_prev is FontFile:
+					_sharpen_font_file(f_prev as FontFile)
 				fallbacks.append(f_prev)
 		for p: String in [
 			"res://assets/fonts/ShuHangzhouSerif.ttf",
@@ -111,8 +123,11 @@ func _make_theme() -> Theme:
 			if ResourceLoader.exists(p):
 				var f := load(p) as Font
 				if f != null and not fallbacks.has(f):
+					if f is FontFile:
+						_sharpen_font_file(f as FontFile)
 					fallbacks.append(f)
 		var f_primary := HANGZHOU_TYPEFACE.duplicate() as FontFile
+		_sharpen_font_file(f_primary)
 		f_primary.fallbacks = fallbacks
 		result.default_font = f_primary
 	return result

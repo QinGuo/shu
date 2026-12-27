@@ -82,7 +82,7 @@ func frame(top_left: Vector2, view_size: Vector2, point: Vector2, stride: float,
 	var want_vp := Vector2i(vp_w, vp_h)
 	if viewport.size != want_vp:
 		viewport.size = want_vp
-	camera.size = (float(vp_h) / eff_scale) / PIXELS
+	camera.size = maxf(view_size.y, 1.0) / PIXELS
 	camera.position = logical_to_world(top_left + view_size * 0.5) + Vector3(0, 12, 12)
 	for actor: Node3D in actors.values():
 		actor.sync(point, stride, walking, elapsed)

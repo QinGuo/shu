@@ -1,7 +1,7 @@
 extends Control
 class_name ChengduChronicleOverlay
 
-## 锦官成都总志：五幕主线剧情 / 十一卷支线奇遇 / 巴蜀风物十景 统一总览浮窗
+## 锦官成都总志：五幕主线剧情 / 十六卷支线奇遇 / 巴蜀风物十景 统一总览浮窗
 
 signal visit_requested(view_id: String)
 signal story_requested(view_id: String)
@@ -120,10 +120,10 @@ func _build() -> void:
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", 2)
 	head.add_child(titles)
-	_title_lbl = _lbl("锦官成都总志" if narrow else "锦官成都总志 · 主线 / 支线 / 巴蜀风物", 16 if narrow else 21, INK)
+	_title_lbl = _lbl("锦官成都总志" if narrow else "锦官成都总志 · 城志 / 支线 / 巴蜀风物", 16 if narrow else 21, INK)
 	_title_lbl.clip_text = narrow
 	titles.add_child(_title_lbl)
-	_subtitle = _lbl("五幕巴蜀主线、十一卷锦里红颜支线与十大巴蜀名胜皆可于此直达。", 11 if narrow else 13, MUTED, true)
+	_subtitle = _lbl("城志五幕、锦里奇遇与巴蜀十景皆可于此直达。", 11 if narrow else 13, MUTED, true)
 	titles.add_child(_subtitle)
 
 	_title_badge = PanelContainer.new()
@@ -133,7 +133,7 @@ func _build() -> void:
 	_title_badge.add_child(_lbl("称号：锦官寻芳客", 15, CRIMSON))
 	head.add_child(_title_badge)
 
-	_progress_lbl = _lbl("主线 0/5 · 支线 0/11 · 风物战 0/10", 12 if narrow else 14, JADE)
+	_progress_lbl = _lbl("", 12 if narrow else 14, JADE)
 	_progress_lbl.visible = not narrow
 	head.add_child(_progress_lbl)
 
@@ -149,7 +149,7 @@ func _build() -> void:
 	_tab_row.add_theme_constant_override("separation", 5 if narrow else 8)
 	root.add_child(_tab_row)
 	for tab_spec: Array in [
-		["main", "TabBtn_main", "主线" if narrow else "主线剧情与决战"],
+		["main", "TabBtn_main", "城志" if narrow else "城志五幕与决战"],
 		["views", "TabBtn_views", "巴蜀十景" if narrow else "巴蜀风物志"],
 		["side", "TabBtn_side", "支线红颜" if narrow else "支线奇遇与红颜"],
 	]:
@@ -194,7 +194,7 @@ func _sync_responsive_size() -> void:
 	_win.offset_right = w * 0.5
 	_win.offset_bottom = h * 0.5
 	if is_instance_valid(_title_lbl):
-		_title_lbl.text = "锦官成都总志" if narrow else "锦官成都总志 · 主线 / 支线 / 巴蜀风物"
+		_title_lbl.text = "锦官成都总志" if narrow else "锦官成都总志 · 城志 / 支线 / 巴蜀风物"
 		_title_lbl.add_theme_font_size_override("font_size", 18 if narrow else 21)
 		_title_lbl.clip_text = narrow
 	if is_instance_valid(_progress_lbl):
@@ -246,11 +246,11 @@ func _render_active_tab() -> void:
 	var v_tot := int(_summary.get("total", 10))
 	var all_ok := bool(_summary.get("all_cleared", false))
 	_title_badge.visible = all_ok
-	_progress_lbl.text = "主线 %d/%d · 支线 %d/%d · 风物战 %d/%d" % [m_done, m_tot, s_done, s_tot, v_battles, v_tot]
+	_progress_lbl.text = "城志 %d/%d · 支线 %d/%d · 风物战 %d/%d" % [m_done, m_tot, s_done, s_tot, v_battles, v_tot]
 
 	var narrow_tabs := get_viewport().get_visible_rect().size.x < 680.0 if get_viewport() != null else false
 	var tab_labels := {
-		"main": ("主线 (%d/%d)" if narrow_tabs else "主线剧情与决战 (%d/%d)") % [m_done, m_tot],
+		"main": ("城志 (%d/%d)" if narrow_tabs else "城志五幕与决战 (%d/%d)") % [m_done, m_tot],
 		"views": ("十景 (%d/%d)" if narrow_tabs else "巴蜀风物志 (剧 %d/%d · 战 %d/%d)") % ([v_battles, v_tot] if narrow_tabs else [v_stories, v_tot, v_battles, v_tot]),
 		"side": ("支线 (%d/%d)" if narrow_tabs else "支线奇遇与红颜 (%d/%d)") % [s_done, s_tot],
 	}
@@ -270,10 +270,10 @@ func _render_active_tab() -> void:
 
 	_sync_responsive_size()
 	if _active_tab == "main":
-		_subtitle.text = "成都五幕核心主线：顺幕推进可直入过场剧情、武侯论刀与锦官试台决战，完成后可重温。"
+		_subtitle.text = "城志五幕可按顺序游历，完成后可重温。合上总志，即可回到城中继续行程。"
 		_populate_main_acts()
 	elif _active_tab == "side":
-		_subtitle.text = "锦官十一卷支线：涵盖祝红缨四幕红颜线、万里桥与蜀锦织坊奇遇、试剑坊说书与群像夜话。"
+		_subtitle.text = "锦官十六卷支线：涵盖祝红缨四幕红颜线、万里桥与蜀锦织坊奇遇、试剑坊说书、群像夜话与罗城市井篇。"
 		_populate_side_quests()
 	else:
 		_subtitle.text = "十处巴蜀风物名胜皆含专属过场剧情与独设 3D 战棋，可一键直达实景。"

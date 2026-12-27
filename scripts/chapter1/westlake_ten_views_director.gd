@@ -1807,6 +1807,43 @@ const HANGZHOU_SIDE_QUESTS: Array[Dictionary] = [
 		"flag": "",
 		"summary": "战前乘夜舫饮新酒，青伞映月下倾吐各自少年侠气与归途心愿。",
 	},
+	{
+		"id": "side_sub_liangzhu_dream",
+		"category": "市井",
+		"title": "支线十二 · 良渚一梦（史前水泽）",
+		"place": "钱塘水泽 · 仿琮书案",
+		"companion": "林楚汐",
+		"companion_id": "chuxi",
+		"kind": "story",
+		"story_id": "story_sub_hz_liangzhu_dream",
+		"flag": "sub_hz_liangzhu_dream_done",
+		"roam_flag": "liangzhu_dream_helped",
+		"summary": "偕林楚汐访仿琮书案入梦，与泽边稻生同察水口护堤、抢收早稻。",
+	},
+	{
+		"id": "side_sub_hz_east_lantern",
+		"category": "市井",
+		"title": "支线十三 · 东岸水路（长桥编篮）",
+		"place": "长桥水口 · 白堤东岸",
+		"companion": "柳千盏",
+		"companion_id": "liu_qianshang",
+		"kind": "story",
+		"story_id": "story_sub_hz_east_lantern",
+		"flag": "sub_hz_east_lantern_done",
+		"summary": "偕柳千盏过长桥察两道水路，听蒋晓藻与姚荻青说清柳篮旧孔与水草去路。",
+	},
+	{
+		"id": "side_sub_hz_north_umbrella",
+		"category": "市井",
+		"title": "支线十四 · 北岸渡线（纸背旧埠）",
+		"place": "孤山北岸 · 旧纸书棚",
+		"companion": "沈秋水",
+		"companion_id": "shen_qiushui",
+		"kind": "story",
+		"story_id": "story_sub_hz_north_umbrella",
+		"flag": "sub_hz_north_umbrella_done",
+		"summary": "偕沈秋水访宋知书与严背文，辨明薄纸背面那截冲失的旧渡桩水线。",
+	},
 ]
 
 
@@ -1991,6 +2028,9 @@ static func hangzhou_quest_summary(
 		var fkey := str(sq.get("flag", ""))
 		if fkey != "":
 			ok = ok or bool(state_flags.get(fkey, false))
+		var rkey := str(sq.get("roam_flag", ""))
+		if rkey != "":
+			ok = ok or bool(state_flags.get(rkey, false))
 		var st_id := str(sq.get("story_id", ""))
 		if st_id != "":
 			ok = ok or bool(viewed_theatre.get(st_id, false))

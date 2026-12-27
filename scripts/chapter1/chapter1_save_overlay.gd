@@ -10,6 +10,9 @@ signal closed()
 
 const Chapter1SessionScript := preload("res://scripts/chapter1/chapter1_session.gd")
 const MonthDirector := preload("res://scripts/chapter1/xiake_month_director.gd")
+const JourneyDirector := preload("res://scripts/chapter1/chapter1_full_journey_director.gd")
+const SliceDirector := preload("res://scripts/chapter1/chapter1_slice_director.gd")
+const NARROW_WIDTH := 840.0
 const WestLakeTenViewsDirector := preload("res://scripts/chapter1/westlake_ten_views_director.gd")
 const ChengduBashuViewsDirector := preload("res://scripts/chapter1/chengdu_bashu_views_director.gd")
 
@@ -39,6 +42,7 @@ var _slots_vbox: VBoxContainer
 var _code_input: LineEdit
 var _feedback_lbl: Label
 var _card_panel: PanelContainer
+var _narrow := false
 var last_restored_chronicles: Dictionary = {}
 var has_restored_chronicles: bool = false
 
@@ -112,6 +116,11 @@ func _sync_card_size() -> void:
 		return
 	var vp := get_viewport().get_visible_rect().size
 	if vp.x <= 0.0 or vp.y <= 0.0:
+		return
+	if _narrow != (vp.x < NARROW_WIDTH):
+		var draft := _code_input.text if is_instance_valid(_code_input) else ""
+		_rebuild_ui()
+		_code_input.text = draft
 		return
 	_card_panel.custom_minimum_size = Vector2(
 		minf(960.0, maxf(320.0, vp.x - 18.0)),
@@ -296,8 +305,66 @@ func _scene_label(scene_id: String) -> String:
 	return scene_id
 
 
+## Only project the selected volume's saved state. Never start/restore a session to label a slot.
+func _slot_summary(rec: Dictionary) -> String:
+	if not (rec.get("snapshot") is Dictionary):
+		return "空卷 —— 尚未存入任何行旅进度。"
+	var snap := (rec.snapshot as Dictionary).duplicate()
+	for key: String in ["flags", "stats", "counts"]:
+		if not (snap.get(key) is Dictionary):
+			snap[key] = {}
+	var flags: Dictionary = snap.flags
+	var stats: Dictionary = snap.stats
+	var scene := _scene_label(str(snap.get("scene", rec.get("scene", ""))))
+	var progress := "【正篇三日】第 %d 日" % int(snap.get("day", rec.get("day", 1)))
+	var goal := ""
+	var details: PackedStringArray = []
+	if MonthDirector.is_year_mode(snap) or bool(rec.get("year_mode", false)):
+		var turn := int(rec.get("year_turn", MonthDirector.current_turn(snap)))
+		var season := str(rec.get("season_name", _season_name_for_turn(turn)))
+		progress = "【蜀山一年】第 %d/12 月 · %s" % [turn, season] if turn <= 12 else "【蜀山一年】岁终结业"
+		if MonthDirector.is_year_mode(snap):
+			goal = MonthDirector.next_milestone_hint(snap)
+		details.append("剑路「%s」· 四季情义 %d 幕" % [str(rec.get("style_name", "松风正剑")), int(rec.get("year_bonds", MonthDirector.completed_year_bond_count(snap)))])
+	elif MonthDirector.is_month_mode(snap):
+		progress = "【蜀山一月】%s" % str(MonthDirector.turn_meta_for_state(snap).full_label)
+		goal = MonthDirector.next_milestone_hint(snap)
+	elif bool(flags.get("journey_mode", false)) or bool(flags.get("campaign_ten_chapter", false)) or bool(flags.get("ch0_completed", false)):
+		var status := JourneyDirector.compute_status(snap)
+		var route := "十章主线" if bool(status.get("ten_chapter_mode", false)) else "七章速通"
+		var chapter := str(status.chapter_title).replace("第 ", "第").replace(" 章", "章")
+		progress = "【%s】%s" % [route, chapter]
+		if bool(flags.get("journey_in_chengdu", false)):
+			scene = "成都 · 万里桥" if str(status.next_action_id) == "_journey_city_battle_chengdu" else "成都"
+		goal = str(status.next_action_label).trim_prefix("★ ").trim_prefix("▶ ")
+		goal = goal.trim_prefix(chapter.get_slice(" · ", 0) + " · ")
+	elif bool(flags.get("slice_mode", false)) or bool(rec.get("slice_mode", false)):
+		var act := SliceDirector.compute_slice_status(snap)
+		progress = "【剑心录切片】已通关" if act.all_done else "【剑心录切片】第 %d/4 幕" % int(act.current_act)
+		goal = str(act.next_action_label).trim_prefix("▶ ").trim_prefix("★ ").trim_prefix("◆ ")
+	if not scene.is_empty():
+		progress += " ｜ " + scene
+	if stats.has("silver"):
+		progress += " · %d 文" % int(stats.silver)
+	if not goal.is_empty():
+		progress += "\n下一步 · " + goal
+	for key: String in ["sword_name", "companion_name"]:
+		if not str(rec.get(key, "")).is_empty():
+			details.append(str(rec[key]))
+	var cd := int(rec.get("cd_main", 0))
+	var hz := int(rec.get("hz_main", 0))
+	if cd > 0 or hz > 0:
+		details.append("成都%d/5 杭州%d/5" % [cd, hz])
+	if not str(rec.get("saved_at", "")).is_empty():
+		details.append(str(rec.saved_at))
+	if not details.is_empty():
+		progress += "\n" + " · ".join(details)
+	return progress
+
+
 func _rebuild_ui() -> void:
 	for ch: Node in get_children():
+		remove_child(ch)
 		ch.queue_free()
 
 	var center := CenterContainer.new()
@@ -308,7 +375,8 @@ func _rebuild_ui() -> void:
 	card.name = "SaveBookCard"
 	_card_panel = card
 	var vp_init := get_viewport().get_visible_rect().size if (is_inside_tree() and get_viewport() != null) else Vector2(1280.0, 720.0)
-	var is_mobile_narrow := vp_init.x < 680.0
+	var is_mobile_narrow := vp_init.x < NARROW_WIDTH
+	_narrow = is_mobile_narrow
 	var card_style := WuxiaUiPolish.scroll_panel_style(PAPER, Color(0.66, 0.63, 0.52, 0.72), 12, 1, 14 if is_mobile_narrow else 22, true)
 	card.add_theme_stylebox_override("panel", card_style)
 	center.add_child(card)
@@ -324,7 +392,7 @@ func _rebuild_ui() -> void:
 	outer_vbox.add_child(header)
 
 	var title := Label.new()
-	title.text = "行旅存档簿 · 三卷与存档码"
+	title.text = "行旅存档簿" if is_mobile_narrow else "行旅存档簿 · 三卷与存档码"
 	title.add_theme_font_size_override("font_size", 20 if is_mobile_narrow else 26)
 	title.add_theme_color_override("font_color", INK)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL if is_mobile_narrow else Control.SIZE_SHRINK_BEGIN
@@ -386,6 +454,7 @@ func _rebuild_ui() -> void:
 
 	var ctitle := Label.new()
 	ctitle.text = "便携存档码（复制后可贴入任意浏览器或新版本续玩）"
+	ctitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ctitle.add_theme_font_size_override("font_size", 17)
 	ctitle.add_theme_color_override("font_color", INK)
 	cv.add_child(ctitle)
@@ -401,9 +470,9 @@ func _rebuild_ui() -> void:
 	_code_input.custom_minimum_size.y = 38 if is_mobile_narrow else 34
 	crow.add_child(_code_input)
 
-	var btn_box: Container = HBoxContainer.new() if is_mobile_narrow else (crow as Container)
+	var btn_box: Container = HFlowContainer.new() if is_mobile_narrow else (crow as Container)
 	if is_mobile_narrow:
-		(btn_box as HBoxContainer).add_theme_constant_override("separation", 6)
+		btn_box.add_theme_constant_override("h_separation", 6)
 		crow.add_child(btn_box)
 
 	var exp_btn := Button.new()
@@ -442,16 +511,16 @@ func _rebuild_ui() -> void:
 
 func _populate_slots() -> void:
 	for ch: Node in _slots_vbox.get_children():
+		_slots_vbox.remove_child(ch)
 		ch.queue_free()
 
-	var vp_s := get_viewport().get_visible_rect().size if (is_inside_tree() and get_viewport() != null) else Vector2(1280.0, 720.0)
-	var is_mobile_narrow := vp_s.x < 680.0
+	var is_mobile_narrow := _narrow
 	var can_save := _can_save_active()
 	for i in range(1, 4):
 		var rec := read_slot(i)
 		var has_data := not rec.is_empty() and rec.get("snapshot") is Dictionary
 		var snap_d: Dictionary = rec.get("snapshot", {}) as Dictionary if has_data else {}
-		var is_yr_slot := has_data and (bool(rec.get("year_mode", false)) or MonthDirector.is_year_mode(snap_d))
+		var is_yr_slot := has_data and (bool(rec.get("year_mode", false)) or (snap_d.get("flags") is Dictionary and MonthDirector.is_year_mode(snap_d)))
 		var row_panel := PanelContainer.new()
 		var st := StyleBoxFlat.new()
 		st.bg_color = Color("#e4efe8") if is_yr_slot else (CARD_BG if has_data else CARD_EMPTY)
@@ -477,41 +546,10 @@ func _populate_slots() -> void:
 		t_lbl.add_theme_color_override("font_color", INK)
 		info_v.add_child(t_lbl)
 
-		var cd_m := int(rec.get("cd_main", 0))
-		var hz_m := int(rec.get("hz_main", 0))
-		var city_tag := (" · 成都%d/5 杭州%d/5" % [cd_m, hz_m]) if (cd_m > 0 or hz_m > 0) else ""
 		var d_lbl := Label.new()
-		if is_yr_slot:
-			var y_turn := int(rec.get("year_turn", MonthDirector.current_turn(snap_d)))
-			var s_name := str(rec.get("season_name", _season_name_for_turn(y_turn)))
-			var st_name := str(rec.get("style_name", "松风正剑"))
-			var y_bonds := int(rec.get("year_bonds", MonthDirector.completed_year_bond_count(snap_d)))
-			d_lbl.text = "【蜀山一年 · 第 %d/12 月 · %s】 剑路「%s」· 四季情义 %d 幕 · 执剑「%s」· 同门「%s」%s ｜ 存录：%s" % [
-				y_turn,
-				s_name,
-				st_name,
-				y_bonds,
-				str(rec.get("sword_name", "青松木剑")),
-				str(rec.get("companion_name", "沈听岚")),
-				city_tag,
-				str(rec.get("saved_at", "")),
-			]
-			d_lbl.add_theme_color_override("font_color", JADE)
-		elif has_data:
-			var tag := "【剑心录切片】" if bool(rec.get("slice_mode", false)) else "【正篇三日】"
-			d_lbl.text = "%s 第 %d 日 · %s ｜ 执剑「%s」· 同门「%s」%s ｜ 存录：%s" % [
-				tag,
-				int(rec.get("day", 1)),
-				_scene_label(str(rec.get("scene", ""))),
-				str(rec.get("sword_name", "青松木剑")),
-				str(rec.get("companion_name", "沈听岚")),
-				city_tag,
-				str(rec.get("saved_at", "")),
-			]
-			d_lbl.add_theme_color_override("font_color", Color("#3a4b43"))
-		else:
-			d_lbl.text = "空卷 —— 尚未存入任何行旅进度。"
-			d_lbl.add_theme_color_override("font_color", MUTED)
+		d_lbl.name = "SaveSlotSummary_%d" % i
+		d_lbl.text = _slot_summary(rec)
+		d_lbl.add_theme_color_override("font_color", JADE if is_yr_slot else (INK if has_data else MUTED))
 		d_lbl.add_theme_font_size_override("font_size", 15)
 		d_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		info_v.add_child(d_lbl)

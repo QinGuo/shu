@@ -40,6 +40,8 @@ var _opera_stage: Control
 var _opera_cue_key: String = ""
 var _exiting: bool = false
 var _journey_banner: PanelContainer
+var _bridge_escort_pending := false
+var _city_chrome_enabled := true
 var _night_ensemble_prompt: PanelContainer
 var _night_prompt_dismissed: bool = false
 var _chronicle_btn: Button
@@ -58,6 +60,12 @@ const CHENGDU_SECONDARY_TOOLS := [
 	"ChengduEnsembleEmbersButton",
 	"ChengduDailyBoardButton",
 ]
+const CHENGDU_NARROW_TOOLS := [
+	"CityJournalButton",
+	"ChengduBattleTrialButton",
+	"ChengduWorldMapButton",
+	"ChengduExitHostButton",
+]
 
 
 func _init() -> void:
@@ -70,13 +78,24 @@ func _create_session(_pack: Dictionary) -> RefCounted:
 	return ChengduSession.new()
 
 
+static func _sharpen_font_file(ff: FontFile, embolden_strength: float = 0.11) -> void:
+	if ff == null:
+		return
+	ff.hinting = TextServer.HINTING_NORMAL
+	ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	ff.set_embolden(0, embolden_strength)
+
+
 func _make_theme() -> Theme:
 	var theme := super._make_theme()
 	if theme.default_font != null:
 		var font := theme.default_font.duplicate() as FontFile
+		_sharpen_font_file(font)
 		var fallbacks: Array[Font] = []
 		for f_prev: Font in font.fallbacks:
 			if f_prev != null and not fallbacks.has(f_prev):
+				if f_prev is FontFile:
+					_sharpen_font_file(f_prev as FontFile)
 				fallbacks.append(f_prev)
 		for p: String in [
 			JOURNEY_FONT_PATH,
@@ -95,6 +114,8 @@ func _make_theme() -> Theme:
 			if ResourceLoader.exists(p):
 				var f := load(p) as Font
 				if f != null and not fallbacks.has(f):
+					if f is FontFile:
+						_sharpen_font_file(f as FontFile)
 					fallbacks.append(f)
 		font.fallbacks = fallbacks
 		theme.default_font = font
@@ -218,8 +239,13 @@ func _inject_chengdu_hud_buttons() -> void:
 	if not is_instance_valid(_city_view):
 		return
 	var tools := _city_view.get("_hud_tools") as HBoxContainer
-	if tools == null or tools.find_child("ChengduExitHostButton", true, false) != null:
+	if tools == null or tools.has_node("ChengduMoreToolsButton"):
 		return
+	# The city rebuilds its tools on every district change. Never keep stale callbacks.
+	if is_instance_valid(_more_tools_box):
+		for old in _more_tools_box.get_children():
+			_more_tools_box.remove_child(old)
+			old.queue_free()
 	var menu_btn := tools.find_child("CityMenuButton", true, false) as Button
 	var insert_at := menu_btn.get_index() if menu_btn != null else tools.get_child_count()
 
@@ -236,7 +262,7 @@ func _inject_chengdu_hud_buttons() -> void:
 	var chron_btn: Button = _city_view.call("_make_button", "★ 成都志 %d/5·%d/10" % [int(sum_c.get("main_cleared", 0)), int(sum_c.get("both_done", 0))], "ChengduChronicleButton", func() -> void:
 		open_chengdu_quests_requested.emit("main")
 	, false) as Button
-	chron_btn.tooltip_text = "打开「锦官成都总志」：五幕主线剧情与决战、十一卷红颜支线、巴蜀风物十景"
+	chron_btn.tooltip_text = "打开锦官成都总志，游览城志五幕、支线奇遇与巴蜀十景。"
 	chron_btn.add_theme_color_override("font_color", Color("#7d2e20"))
 	_chronicle_btn = chron_btn
 	tools.add_child(chron_btn)
@@ -341,9 +367,14 @@ func _inject_chengdu_hud_buttons() -> void:
 		pst.set_corner_radius_all(8)
 		pst.set_content_margin_all(8)
 		pop.add_theme_stylebox_override("panel", pst)
+		var scroll := ScrollContainer.new()
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		scroll.follow_focus = true
+		pop.add_child(scroll)
 		var box := VBoxContainer.new()
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		box.add_theme_constant_override("separation", 6)
-		pop.add_child(box)
+		scroll.add_child(box)
 		if _theme_resource != null:
 			pop.theme = _theme_resource
 		add_child(pop)
@@ -361,39 +392,78 @@ func _sync_responsive_city_chrome() -> void:
 	if vp.x <= 0.0:
 		return
 	var compact := vp.x < 1520.0
+	var narrow := vp.x < 760.0
 	if is_instance_valid(_city_view):
 		var tools := _city_view.get("_hud_tools") as HBoxContainer
 		if tools != null and is_instance_valid(_more_tools_box) and is_instance_valid(_more_tools_btn):
 			_more_tools_btn.visible = compact
-			if compact:
-				for bname: String in CHENGDU_SECONDARY_TOOLS:
-					var b := tools.get_node_or_null(bname) as Button
-					if b != null:
-						tools.remove_child(b)
-						b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-						_more_tools_box.add_child(b)
-			else:
-				if is_instance_valid(_more_tools_popover):
-					_more_tools_popover.visible = false
-				var map_b := tools.get_node_or_null("ChengduWorldMapButton")
-				var ins := map_b.get_index() if map_b != null else tools.get_child_count()
-				for bname: String in CHENGDU_SECONDARY_TOOLS:
-					var b := _more_tools_box.get_node_or_null(bname) as Button
-					if b != null:
-						_more_tools_box.remove_child(b)
-						b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-						tools.add_child(b)
-						tools.move_child(b, ins)
-						ins += 1
+			if not compact:
+				_more_tools_popover.hide()
+			_more_tools_popover.offset_top = 116 if vp.x < 1120 else 68
+			_more_tools_popover.offset_bottom = minf(vp.y - 12, _more_tools_popover.offset_top + (516 if narrow else 316))
+			for bname: String in CHENGDU_SECONDARY_TOOLS + CHENGDU_NARROW_TOOLS:
+				var folded := compact if bname in CHENGDU_SECONDARY_TOOLS else narrow
+				var from_box: BoxContainer = tools if folded else _more_tools_box
+				var b := from_box.get_node_or_null(bname) as Button
+				if b == null:
+					continue
+				b.reparent(_more_tools_box if folded else tools, false)
+				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL if folded else Control.SIZE_SHRINK_CENTER
+				if not folded:
+					tools.move_child(b, 1 if bname == "CityJournalButton" else _more_tools_btn.get_index())
+			for b: Button in tools.get_children():
+				b.add_theme_font_size_override("font_size", 16 if narrow else 18)
+			var trial := ui_control("ChengduBattleTrialButton") as Button
+			if is_instance_valid(trial):
+				trial.visible = not _bridge_escort_pending
+			_refresh_chengdu_header_btn()
 			_city_view.call_deferred("_layout_chrome")
 
-	var narrow := vp.x < 720.0
 	if is_instance_valid(_main_quest_bar):
 		_main_quest_bar.offset_left = 12 if narrow else 18
 		_main_quest_bar.offset_right = 12 + minf(612.0, vp.x - 24.0) if narrow else minf(630.0, vp.x - 24.0)
 	if is_instance_valid(_bashu_spot_banner):
 		_bashu_spot_banner.offset_left = 12 if narrow else 18
 		_bashu_spot_banner.offset_right = 12 + minf(572.0, vp.x - 24.0) if narrow else minf(590.0, vp.x - 24.0)
+	_layout_journey_controls(vp)
+
+
+func set_city_chrome_enabled(enabled: bool) -> void:
+	_city_chrome_enabled = enabled
+	if not enabled and is_instance_valid(_more_tools_popover):
+		_more_tools_popover.hide()
+	_layout_journey_controls(get_viewport_rect().size)
+
+
+func _layout_journey_controls(vp: Vector2) -> void:
+	var pill := get_node_or_null("CityCompanionBanterPill") as PanelContainer
+	var show_hud := _city_chrome_enabled and str(_snapshot().get("phase", "")) == "ready"
+	for item in [_journey_banner, _bashu_spot_banner, _night_ensemble_prompt, pill]:
+		if is_instance_valid(item):
+			item.visible = show_hud
+	if is_instance_valid(_main_quest_bar):
+		_main_quest_bar.visible = show_hud and not _bridge_escort_pending
+	if not is_instance_valid(_journey_banner):
+		return
+	# Anchor the actual minimum height, including wrapped text, above the bottom edge.
+	_journey_banner.offset_left = 12
+	_journey_banner.offset_right = minf(vp.x - 12, 466)
+	_journey_banner.offset_top = -14
+	_journey_banner.offset_bottom = -14
+	if not is_instance_valid(pill):
+		return
+	var stacked := vp.x < 770
+	pill.grow_vertical = Control.GROW_DIRECTION_END if stacked else Control.GROW_DIRECTION_BEGIN
+	pill.set_anchors_preset(Control.PRESET_TOP_RIGHT if stacked else Control.PRESET_BOTTOM_RIGHT)
+	pill.offset_left = -minf(vp.x - (12 if stacked else 478), 446)
+	pill.offset_right = -12
+	var edge := -88 if is_instance_valid(_night_ensemble_prompt) else -14
+	if stacked:
+		edge = 118
+		if is_instance_valid(_main_quest_bar) and _main_quest_bar.visible:
+			edge = ceili(_main_quest_bar.get_rect().end.y) + 10
+	pill.offset_top = edge
+	pill.offset_bottom = edge
 
 
 func _layout_dye_court_stage() -> void:
@@ -528,17 +598,39 @@ func set_journey_banner(info: Dictionary) -> void:
 			_journey_banner.get_parent().remove_child(_journey_banner)
 		_journey_banner.queue_free()
 		_journey_banner = null
+	_bridge_escort_pending = str(info.get("next_id", "")) == "_journey_city_battle_chengdu"
 	if info.is_empty():
+		_sync_responsive_city_chrome()
 		return
+	var display := info.duplicate()
+	if _bridge_escort_pending:
+		display["steps"] = ["击退唐震和弓手，护船家与货船靠岸。\n松院看落点，问天断蓄势。避开箭路，破轰天雷。"]
+		display["heroine_hint"] = ""
+		display["next_label"] = "万里桥护船战 ▶"
+	elif not str(info.get("heroine_hint", "")).is_empty():
+		display["heroine_hint"] = "也可到锦里醉仙居结识祝红缨。"
 	var DirectorCls := preload("res://scripts/chapter1/chapter1_full_journey_director.gd")
 	_journey_banner = DirectorCls.build_city_campaign_banner(
-		info,
+		display,
 		false,
 		func() -> void: city_story_requested.emit("chengdu"),
 		func(aid: String) -> void: journey_action_requested.emit(aid)
 	)
 	_journey_banner.theme = _theme_resource
+	_journey_banner.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	for line: Label in _journey_banner.find_children("*", "Label", true, false):
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for chip: Button in _journey_banner.find_children("BannerScenicBtn_*", "Button", true, false):
+		chip.custom_minimum_size = Vector2(0, 34)
+	var story := _journey_banner.find_child("BannerCityStoryBtn", true, false) as Button
+	if _bridge_escort_pending and not bool(info.get("heroine_met", false)):
+		story.text = "结识红缨"
+		story.tooltip_text = str(info.get("heroine_hint", ""))
+	var next := _journey_banner.find_child("BannerNextBattleBtn", true, false) as Button
+	if next != null:
+		next.custom_minimum_size.y = 44
 	add_child(_journey_banner)
+	_sync_responsive_city_chrome()
 
 
 func _refresh_night_ensemble_prompt() -> void:
@@ -644,6 +736,8 @@ func _refresh_chengdu_header_btn() -> void:
 	if is_instance_valid(_chronicle_btn):
 		var sum := _quest_summary()
 		_chronicle_btn.text = "★ 成都志 %d/5·%d/10" % [int(sum.get("main_cleared", 0)), int(sum.get("both_done", 0))]
+		if get_viewport_rect().size.x < 760.0:
+			_chronicle_btn.text = "成都志"
 
 
 func _refresh_chengdu_main_quest_bar() -> void:
@@ -715,6 +809,7 @@ func _refresh_chengdu_main_quest_bar() -> void:
 		p.theme = _theme_resource
 	add_child(p)
 	_main_quest_bar = p
+	p.resized.connect(func() -> void: _layout_journey_controls(get_viewport_rect().size))
 	_sync_responsive_city_chrome()
 
 

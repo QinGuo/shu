@@ -337,7 +337,7 @@ func _audit_all_quests_and_assets() -> Dictionary:
 			{"ch0_completed": true},
 			{"journey_initiated": true},
 			{"courtyard_human_won": true, "ch2_workshop_resolved": true},
-			{"wentian_boss_won": true, "journey_departed_shushan": true},
+			{"wentian_boss_won": true, "journey_departed_shushan": true, "ch3_fengliu_knife_found": true},
 			{"journey_chengdu_arrived": true, "chengdu_escort_won": true, "ch2_chengdu_won": true, "journey_chengdu_cleared": true},
 			{"journey_hangzhou_arrived": true, "hangzhou_visited": true, "hangzhou_trial_won": true, "ch2_hangzhou_won": true, "journey_hangzhou_cleared": true},
 			{"ch2_altar_won": true, "ch6_l5_firepit_done": true},

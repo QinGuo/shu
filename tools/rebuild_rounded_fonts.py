@@ -233,8 +233,8 @@ def _update_import_params(font_name: str) -> None:
     if not imp_path.is_file():
         return
     txt = imp_path.read_text(encoding="utf-8")
-    txt = re.sub(r"(?m)^hinting=\d+$", "hinting=1", txt)
-    txt = re.sub(r"(?m)^subpixel_positioning=\d+$", "subpixel_positioning=1", txt)
+    txt = re.sub(r"(?m)^hinting=\d+$", "hinting=2", txt)
+    txt = re.sub(r"(?m)^subpixel_positioning=\d+$", "subpixel_positioning=0", txt)
     imp_path.write_text(txt, encoding="utf-8")
 
 

@@ -23,6 +23,7 @@ static var _play_seq: int = 0
 static var _pending_play: Dictionary = {}
 static var _busy_until_msec: int = 0
 static var _manifest_waiters: Array[Callable] = []
+static var _cdn_disabled: bool = false
 
 
 static func is_manifest_loaded() -> bool:
@@ -42,6 +43,35 @@ static func notify_when_manifest_ready(cb: Callable) -> void:
 
 static func _is_headless() -> bool:
 	return DisplayServer.get_name() == "headless"
+
+
+static func resolve_voices_root_url(base_href: String, cdn_override: String = "") -> String:
+	var ov := cdn_override.strip_edges()
+	if not ov.is_empty() and (ov.begins_with("http://") or ov.begins_with("https://") or ov.begins_with("/")):
+		if not ov.ends_with("/"):
+			ov += "/"
+		return ov
+	var b := base_href.strip_edges()
+	if b.is_empty():
+		b = "/"
+	if not b.ends_with("/"):
+		b += "/"
+	return b + "voices/"
+
+
+static func _web_voice_cdn_override() -> String:
+	if not OS.has_feature("web"):
+		return ""
+	var has_win := bool(JavaScriptBridge.eval("typeof window !== 'undefined' && window.location ? true : false", true))
+	if not has_win:
+		return ""
+	var raw: Variant = JavaScriptBridge.eval("(function(){try{var p=new URLSearchParams(window.location.search).get('voice_cdn');if(p)return p;if(typeof window.SHU_VOICE_CDN_URL==='string'&&window.SHU_VOICE_CDN_URL)return window.SHU_VOICE_CDN_URL;}catch(_e){}return '';})()", true)
+	return str(raw) if raw != null else ""
+
+
+static func _active_web_voices_root() -> String:
+	var ov := "" if _cdn_disabled else _web_voice_cdn_override()
+	return resolve_voices_root_url(_web_base_url(), ov)
 
 
 static func _web_base_url() -> String:
@@ -103,13 +133,19 @@ static func prefetch_manifest(host: Node) -> void:
 	if host.get_node_or_null(MANIFEST_HTTP_NAME) != null:
 		return
 	_manifest_loading = true
+	var used_cdn := (not _cdn_disabled and not _web_voice_cdn_override().is_empty())
 	var http := HTTPRequest.new()
 	http.name = MANIFEST_HTTP_NAME
 	http.use_threads = false
 	http.timeout = 15.0
-	var url := "%svoices/manifest.json?v=%d" % [_web_base_url(), int(Time.get_unix_time_from_system())]
+	var url := "%smanifest.json?v=%d" % [_active_web_voices_root(), int(Time.get_unix_time_from_system())]
+	var h_ref: WeakRef = weakref(host)
 	http.request_completed.connect(func(result: int, code: int, _hdr: PackedStringArray, body: PackedByteArray) -> void:
 		_manifest_loading = false
+		if is_instance_valid(http):
+			if http.get_parent() != null:
+				http.get_parent().remove_child(http)
+			http.queue_free()
 		if result == HTTPRequest.RESULT_SUCCESS and code >= 200 and code < 300 and body.size() > 0:
 			_parse_manifest_text(body.get_string_from_utf8())
 			_flush_pending_play()
@@ -118,11 +154,17 @@ static func prefetch_manifest(host: Node) -> void:
 			for cb: Callable in waiters:
 				if cb.is_valid():
 					cb.call()
+		elif used_cdn and not _cdn_disabled:
+			_cdn_disabled = true
+			var h := h_ref.get_ref() as Node
+			if h != null and is_instance_valid(h) and h.is_inside_tree():
+				prefetch_manifest(h)
+			else:
+				_pending_play.clear()
+				_manifest_waiters.clear()
 		else:
 			_pending_play.clear()
 			_manifest_waiters.clear()
-		if is_instance_valid(http):
-			http.queue_free()
 	)
 	host.add_child(http)
 	var err := http.request(url)
@@ -238,7 +280,7 @@ static func _play_clip_resolved(host: Node, clip_id: String, extra_db: float, my
 	http.name = "WuxiaVoiceFetch_%d" % my_seq
 	http.use_threads = false
 	http.timeout = 18.0
-	var url := "%svoices/%s.ogg" % [_web_base_url(), clip_id]
+	var url := "%s%s.ogg" % [_active_web_voices_root(), clip_id]
 	var h_ref: WeakRef = weakref(host)
 	http.request_completed.connect(func(result: int, code: int, _hdr: PackedStringArray, body: PackedByteArray) -> void:
 		if result == HTTPRequest.RESULT_SUCCESS and code >= 200 and code < 300 and body.size() > 128:

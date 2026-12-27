@@ -1,6 +1,7 @@
 extends Node3D
 ## Contact-depth source-pixel silhouettes, calibrated for this moving camera.
 const PAINT = preload("res://assets/art/chengdu_southgate_walk_20261114/background.png")
+const LOGICAL_PAINT_SIZE := Vector2(1536.0, 1024.0)
 const SHADER = preload("res://addons/cultivation_mode/dock_corner_furniture.gdshader")
 
 func setup(stage: Node, pieces: Array) -> void:
@@ -17,7 +18,7 @@ func setup(stage: Node, pieces: Array) -> void:
 			var at := Vector2(point[0],point[1])
 			outline.append(at)
 			vertices.append(Vector3(at.x/stage.PIXELS,(float(piece.ground_y)-at.y)/(stage.PIXELS*cos(PI/4)),ground.z))
-			uv.append(at/PAINT.get_size())
+			uv.append(at/LOGICAL_PAINT_SIZE)
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = vertices

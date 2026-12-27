@@ -10,6 +10,7 @@ signal launch_requested(mode_id: String)
 const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
 const WuxiaUiPolish := preload("res://scripts/chapter1/wuxia_ui_polish.gd")
 const VisualWidgets := preload("res://scripts/chapter1/wuxia_visual_widgets.gd")
+const JourneyDirector := preload("res://scripts/chapter1/chapter1_full_journey_director.gd")
 
 const PAPER := Color(0.97, 0.95, 0.91, 0.92)
 const CARD_BG := Color(0.98, 0.96, 0.92, 0.80)
@@ -23,7 +24,7 @@ const GOLD_BRIGHT := Color("#b88d3a")
 const TABS: Array[Dictionary] = [
 	{
 		"title": "一 · 游玩路线",
-		"summary": "七章主线流向与三大起点",
+		"summary": "十章看全程，七章从拜师直入山门",
 		"cards": [
 			{
 				"badge": "新手首推",
@@ -31,9 +32,9 @@ const TABS: Array[Dictionary] = [
 				"icon": "res://assets/art/xiake_ui/icon_martial.webp",
 				"thumb": "res://assets/art/stroll_scenes/stroll_corridor.webp",
 				"seal": "sword",
-				"title": "完整江湖 · 全七章",
-				"tags": ["拜师立志", "双城战棋", "多结局"],
-				"body": "蜀山入道 → 成都杭州 → 苍玄终战",
+				"title": "完整江湖 · 十章主线",
+				"tags": ["溪畔夜雨", "天衡绝顶", "雁门北关"],
+				"body": "雨夜与师父相逢，拜师习剑，再赴双城追查旧案。",
 			},
 			{
 				"badge": "多周目经营",
@@ -194,7 +195,7 @@ func select_tab(tab_idx: int) -> void:
 	_current_tab = clampi(tab_idx, 0, TABS.size() - 1)
 	var tab_def: Dictionary = TABS[_current_tab]
 	if is_instance_valid(_subtitle_lbl):
-		_subtitle_lbl.text = "%s  ·  按 [1]-[4] 切换页签 · [Esc] 收起" % str(tab_def.get("summary", ""))
+		_subtitle_lbl.text = "%s  ·  [1]-[4] 切换页签" % str(tab_def.get("summary", ""))
 
 	for idx: int in range(_tab_buttons.size()):
 		var tb := _tab_buttons[idx]
@@ -217,7 +218,7 @@ func select_tab(tab_idx: int) -> void:
 	var diag: Control
 	match _current_tab:
 		0:
-			diag = VisualWidgets.JourneyRouteDiagram.new()
+			diag = _route_overview()
 		1:
 			diag = VisualWidgets.KeycapBoardDiagram.new()
 		2:
@@ -227,11 +228,13 @@ func select_tab(tab_idx: int) -> void:
 	_content_box.add_child(diag)
 
 	# Zone 2: 3-Column Visual Illustrated Cards
-	var cards_row := HBoxContainer.new()
+	var cards_row := GridContainer.new()
 	cards_row.name = "GuideCardsGrid"
+	cards_row.columns = 1 if _narrow else 3
 	cards_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cards_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cards_row.add_theme_constant_override("separation", 10)
+	cards_row.add_theme_constant_override("h_separation", 10)
+	cards_row.add_theme_constant_override("v_separation", 10)
 	_content_box.add_child(cards_row)
 
 	var cards: Array = tab_def.get("cards", []) as Array
@@ -241,6 +244,39 @@ func select_tab(tab_idx: int) -> void:
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		cards_row.add_child(card)
+
+
+func _route_overview() -> Control:
+	var overview := PanelContainer.new()
+	overview.name = "GuideVisualDiagram"
+	overview.add_theme_stylebox_override("panel", _box_style(Color("#efe7d6"), GOLD, 6, 1, 12))
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 8)
+	overview.add_child(rows)
+	var chapters := GridContainer.new()
+	chapters.name = "GuideTenChapters"
+	chapters.columns = 2 if _narrow else 5
+	chapters.add_theme_constant_override("h_separation", 6)
+	chapters.add_theme_constant_override("v_separation", 6)
+	rows.add_child(chapters)
+	for chapter: Dictionary in JourneyDirector.TEN_CHAPTERS:
+		var label := Label.new()
+		label.text = "%s · %s" % [chapter.num, chapter.title]
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.add_theme_font_size_override("font_size", 15)
+		label.add_theme_color_override("font_color", Color("#fff8e4"))
+		var accent := CRIMSON if chapter == JourneyDirector.TEN_CHAPTERS.front() else TEAL
+		label.add_theme_stylebox_override("normal", _box_style(accent, GOLD, 4, 1, 6))
+		chapters.add_child(label)
+	var short_route := Label.new()
+	short_route.name = "GuideSevenChapters"
+	short_route.text = "七章速通 · 跳过序章，由蜀山拜师起步。苍玄古坛后围炉收卷，不再前往天衡和雁门。"
+	short_route.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	short_route.add_theme_font_size_override("font_size", 15)
+	short_route.add_theme_color_override("font_color", INK)
+	rows.add_child(short_route)
+	return overview
 
 
 func _box_style(bg: Color, brd: Color, radius: int, bw: int, pad: int) -> StyleBoxFlat:
@@ -253,7 +289,11 @@ func _box_style(bg: Color, brd: Color, radius: int, bw: int, pad: int) -> StyleB
 	return s
 
 
+var _narrow := false
+
+
 func _build_ui() -> void:
+	_narrow = is_inside_tree() and get_viewport_rect().size.x < 1000
 	for ch: Node in get_children():
 		remove_child(ch)
 		ch.queue_free()
@@ -274,8 +314,8 @@ func _build_ui() -> void:
 
 	var modal := PanelContainer.new()
 	modal.name = "HomeGuideModal"
-	modal.anchor_left = 0.12
-	modal.anchor_right = 0.88
+	modal.anchor_left = 0.02 if _narrow else 0.12
+	modal.anchor_right = 1.0 - modal.anchor_left
 	modal.anchor_top = 0.08
 	modal.anchor_bottom = 0.92
 	modal.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -298,13 +338,14 @@ func _build_ui() -> void:
 
 	var title_l := Label.new()
 	title_l.name = "HomeGuideTitleLabel"
-	title_l.text = "◆ 初入蜀山 · 新手江湖引导与玩法指南"
+	title_l.text = "◆ 新手指南" if _narrow else "◆ 初入蜀山 · 新手江湖引导与玩法指南"
 	title_l.add_theme_font_size_override("font_size", 22)
 	title_l.add_theme_color_override("font_color", CRIMSON)
 	title_v.add_child(title_l)
 
 	_subtitle_lbl = Label.new()
 	_subtitle_lbl.name = "HomeGuideSubtitleLabel"
+	_subtitle_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_subtitle_lbl.add_theme_font_size_override("font_size", 15)
 	_subtitle_lbl.add_theme_color_override("font_color", TEAL)
 	title_v.add_child(_subtitle_lbl)
@@ -323,9 +364,10 @@ func _build_ui() -> void:
 	hdr.add_child(close_btn)
 
 	# 4 Interactive Tab Buttons
-	var tab_row := HBoxContainer.new()
+	var tab_row := GridContainer.new()
+	tab_row.columns = 2 if _narrow else 4
 	tab_row.name = "HomeGuideTabRow"
-	tab_row.add_theme_constant_override("separation", 8)
+	tab_row.add_theme_constant_override("h_separation", 8)
 	root_v.add_child(tab_row)
 
 	for ti: int in range(TABS.size()):
@@ -362,13 +404,15 @@ func _build_ui() -> void:
 	footer.add_theme_stylebox_override("panel", _box_style(CARD_BG, GOLD, 8, 1, 10))
 	root_v.add_child(footer)
 
-	var f_row := HBoxContainer.new()
-	f_row.add_theme_constant_override("separation", 8)
+	var f_row := GridContainer.new()
+	f_row.columns = 2 if _narrow else 4
+	f_row.add_theme_constant_override("h_separation", 8)
+	f_row.add_theme_constant_override("v_separation", 8)
 	footer.add_child(f_row)
 
 	var j_btn := Button.new()
 	j_btn.name = "GuideQuickStartJourneyButton"
-	j_btn.text = "★ 立刻开启完整江湖（首推）"
+	j_btn.text = "首推 · 十章" if _narrow else "★ 首推 · 十章完整江湖"
 	j_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	j_btn.custom_minimum_size.y = 40
 	j_btn.focus_mode = Control.FOCUS_ALL
@@ -377,12 +421,25 @@ func _build_ui() -> void:
 	j_btn.add_theme_stylebox_override("hover", _box_style(CRIMSON.lightened(0.1), Color("#fff1b5"), 6, 2, 7))
 	for cname_j: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		j_btn.add_theme_color_override(cname_j, Color("#fff8e4"))
-	j_btn.pressed.connect(func() -> void: launch_requested.emit("journey"))
+	j_btn.pressed.connect(func() -> void: launch_requested.emit("prologue_slice"))
 	f_row.add_child(j_btn)
+
+	var seven_btn := Button.new()
+	seven_btn.name = "GuideQuickStartSevenButton"
+	seven_btn.text = "七章速通" if _narrow else "七章速通 · 直入山门"
+	seven_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	seven_btn.custom_minimum_size.y = 40
+	seven_btn.add_theme_font_size_override("font_size", 16)
+	seven_btn.add_theme_stylebox_override("normal", _box_style(TEAL, GOLD, 6, 2, 7))
+	seven_btn.add_theme_stylebox_override("hover", _box_style(TEAL.lightened(0.1), GOLD_BRIGHT, 6, 2, 7))
+	for key: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		seven_btn.add_theme_color_override(key, Color("#fff8e4"))
+	seven_btn.pressed.connect(func() -> void: launch_requested.emit("journey"))
+	f_row.add_child(seven_btn)
 
 	var m_btn := Button.new()
 	m_btn.name = "GuideQuickStartMonthButton"
-	m_btn.text = "开启蜀山一月养成"
+	m_btn.text = "蜀山一月养成"
 	m_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	m_btn.custom_minimum_size.y = 40
 	m_btn.focus_mode = Control.FOCUS_ALL
@@ -397,7 +454,8 @@ func _build_ui() -> void:
 	var c_btn := Button.new()
 	c_btn.name = "GuideQuickStartChengduButton"
 	c_btn.text = "先逛成都城"
-	c_btn.custom_minimum_size = Vector2(150, 40)
+	c_btn.custom_minimum_size = Vector2(108, 40)
+	c_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	c_btn.focus_mode = Control.FOCUS_ALL
 	c_btn.add_theme_font_size_override("font_size", 16)
 	c_btn.add_theme_stylebox_override("normal", _box_style(Color("#26434a"), Color("#94d2bd"), 6, 2, 7))

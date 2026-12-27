@@ -5,6 +5,7 @@ const NORTH := preload("res://assets/art/chengdu_first_street_20261114/north.png
 const SOUTH := preload("res://assets/art/chengdu_southgate_walk_20261114/background.png")
 const Travel := preload("res://addons/cultivation_mode/shu_chengdu_travel.gd")
 const WORLD := Vector2(1536, 1824)
+const PLATE_LOGICAL := Vector2(1536.0, 1024.0)
 const FIRST_STREET_ORIGIN := 800.0
 var destinations: Dictionary
 var player: Vector2
@@ -30,8 +31,9 @@ func _draw() -> void:
 	var inset := (size - WORLD * factor) / 2.0
 	var field := Rect2(inset, WORLD * factor)
 	draw_rect(field, Color("#f2e7d0"))
-	draw_texture_rect_region(NORTH, Rect2(inset, Vector2(1536, FIRST_STREET_ORIGIN) * factor), Rect2(0, 0, 1536, FIRST_STREET_ORIGIN), Color(1, 1, 1, 0.80))
-	draw_texture_rect_region(SOUTH, Rect2(inset + Vector2(0, FIRST_STREET_ORIGIN) * factor, SOUTH.get_size() * factor), Rect2(Vector2.ZERO, SOUTH.get_size()), Color(1, 1, 1, 0.80))
+	var north_src_h := NORTH.get_height() * (FIRST_STREET_ORIGIN / PLATE_LOGICAL.y)
+	draw_texture_rect_region(NORTH, Rect2(inset, Vector2(PLATE_LOGICAL.x, FIRST_STREET_ORIGIN) * factor), Rect2(0.0, 0.0, NORTH.get_width(), north_src_h), Color(1, 1, 1, 0.80))
+	draw_texture_rect_region(SOUTH, Rect2(inset + Vector2(0, FIRST_STREET_ORIGIN) * factor, PLATE_LOGICAL * factor), Rect2(Vector2.ZERO, SOUTH.get_size()), Color(1, 1, 1, 0.80))
 	draw_rect(field, Color("#85775d"), false, 1.0)
 	for stop: Dictionary in destinations.values():
 		if stop.id in ["bench", "herb"] and not stop.visited:

@@ -5463,13 +5463,7 @@ class _StrollParallaxLayer extends Control:
 		_t += delta
 		if _pulse_timer > 0.0:
 			_pulse_timer = maxf(0.0, _pulse_timer - delta)
-		if _enable_parallax and size.x > 100.0 and size.y > 100.0:
-			var vp_m := get_local_mouse_position()
-			var norm_m := Vector2(clampf((vp_m.x / size.x) - 0.5, -0.5, 0.5), clampf((vp_m.y / size.y) - 0.5, -0.5, 0.5))
-			var target_off := norm_m * Vector2(-18.0, -8.0)
-			_parallax_offset = _parallax_offset.lerp(target_off, minf(1.0, delta * 5.0))
-		else:
-			_parallax_offset = Vector2.ZERO
+		_parallax_offset = Vector2.ZERO
 		queue_redraw()
 
 	func _draw() -> void:

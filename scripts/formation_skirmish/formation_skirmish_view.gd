@@ -105,10 +105,17 @@ var _review_totals: Label
 var _review_actions: ItemList
 var _review_close_up: Button
 var _review_replay_button: Button
+var _review_scroll: ScrollContainer
+var _review_tab_bar: HBoxContainer
+var _review_previous: Button
+var _review_next: Button
 var _review_tabs: Array[Button] = []
 var _review_rows: Array[Dictionary] = []
 var _review_frames: Array[Dictionary] = []
 var _review_beat_index := 0
+var _mentor_choice := Vector2i(-1, -1)
+var _mentor_pick: Button
+var _mentor_links: VBoxContainer
 var _result_status := ""
 
 
@@ -627,7 +634,7 @@ func _show_exchange_cue(events: Array[Dictionary], landed: bool) -> void:
 		_set_exchange_cue(lead.index, "紧结", XUAN_JADE)
 		_set_exchange_cue(lead.target, "耐久 +%d" % lead.amount, XUAN_JADE)
 		return
-	var move_name := str(lead.get("form", lead.get("basic_attack", {}).get("label", "出手")))
+	var move_name := Review.attack_name(lead)
 	_set_exchange_cue(lead.index, move_name, XUAN_ATTACK)
 	for event: Dictionary in events:
 		if not landed:
@@ -691,6 +698,11 @@ func _advance_or_reset() -> void:
 		_court_line.hide()
 	_deploy_cells.clear()
 	_review_rows.clear()
+	_mentor_choice = Vector2i(-1, -1)
+	if is_instance_valid(_mentor_links):
+		_field.remove_child(_mentor_links)
+		_mentor_links.queue_free()
+		_mentor_links = null
 	_completed_beat = {}
 	for index in _battle.deploy_count:
 		_deploy_cells.append(_battle.units[index].cell)
@@ -920,6 +932,8 @@ func _after_beat(events: Array[Dictionary]) -> void:
 		if _live_roster != null:
 			_live_roster.hide()
 			_battle_footer.show()
+		if _deployment_goal != null and not _review_rows.is_empty() and _review_rows.back().has("manual_round"):
+			_deployment_goal.hide()
 		_show_result()
 		if _court_line != null:
 			_court_line.set_line(_closing_court_line())
@@ -928,6 +942,123 @@ func _after_beat(events: Array[Dictionary]) -> void:
 		if enable_battle_review and not _review_rows.is_empty():
 			_result_status = _status.text
 			_review_button.show()
+			if get_meta("mentor_review_enabled", false) or get_meta("wentian_trial", false):
+				_build_contact_links()
+
+
+# Read back the surviving action groups, never a second log that undo can leave stale.
+func courtyard_tip() -> String:
+	for i in range(_review_rows.size() - 1, -1, -1):
+		var row := _review_rows[i]
+		for action: Dictionary in row.events:
+			var receipt := Review.qi_receipt(action, row.before)
+			if not receipt.is_empty():
+				return "第%d拍 · %s" % [row.beat, receipt]
+	return "相邻出剑可回气，走出锁格可避招。"
+
+
+func mentor_review_fact() -> Dictionary:
+	if get_meta("mentor_review_enabled", false):
+		var at := _mentor_choice
+		if at.x < 0 or at.x >= _review_rows.size():
+			at = Review.lesson_moment(_review_rows)
+		if at.x >= 0:
+			var fact := Review.mentor_fact(_review_rows[at.x], at.y)
+			if not fact.is_empty():
+				return fact
+	return {"kind": "neutral", "beat": 0, "actor": "", "target": "", "damage": 0, "partner": ""}
+
+
+func wentian_review_fact() -> Dictionary:
+	if get_meta("wentian_trial", false):
+		var at := Review.wentian_moment(_review_rows)
+		if at.x >= 0:
+			return Review.wentian_fact(_review_rows[at.x], at.y)
+	return {}
+
+
+func open_wentian_moment() -> void:
+	if get_meta("wentian_trial", false):
+		_open_contact(Review.wentian_moment(_review_rows))
+
+
+func _build_contact_links() -> void:
+	if is_instance_valid(_mentor_links):
+		return
+	var rows := _field.contact_snapshot()
+	if rows.is_empty() or int(rows.front().get("action", -1)) < 0:
+		return
+	_mentor_links = VBoxContainer.new()
+	_mentor_links.name = "MentorContactLinks"
+	_mentor_links.anchor_left = 0.5
+	_mentor_links.anchor_right = 1.0
+	_mentor_links.offset_right = -14
+	_mentor_links.offset_top = 10
+	_mentor_links.add_theme_constant_override("separation", 2)
+	_field.add_child(_mentor_links)
+	for row: Dictionary in rows:
+		var moment := Vector2i(int(row.beat) - 1, int(row.action))
+		var link := _button("回看  " + str(row.text), "ContactReview_%d_%d" % [moment.x + 1, moment.y], _open_contact.bind(moment))
+		link.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		link.clip_text = true
+		link.tooltip_text = str(row.text)
+		link.custom_minimum_size.y = 38
+		_mentor_links.add_child(link)
+
+
+func _open_contact(at: Vector2i) -> void:
+	if _running or at.x < 0 or at.x >= _review_rows.size() or at.y < 0 or at.y >= _review_rows[at.x].events.size():
+		return
+	var hud := _field.get_node_or_null("WuxiaBattleHud")
+	if hud != null and hud.visible:
+		hud.call("hide_battle_settlement")
+	if _review_footer == null or not _review_footer.visible:
+		_open_review()
+	_select_review_event(at.x, at.y)
+
+
+func open_mentor_moment() -> void:
+	if get_meta("mentor_review_enabled", false):
+		_open_contact(Review.lesson_moment(_review_rows))
+
+
+func _add_mentor_review_controls() -> void:
+	var row := _review_actions.get_parent() as HBoxContainer
+	if row == null:
+		row = HBoxContainer.new()
+		_review_footer.add_child(row)
+		_review_actions.reparent(row, false)
+		_review_actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var choices := VBoxContainer.new()
+	row.add_child(choices)
+	var at := Review.lesson_moment(_review_rows)
+	var jump := _button("关键 · 第%d拍" % (at.x + 1), "MentorKeyBeat", open_mentor_moment)
+	jump.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	jump.disabled = at.x < 0
+	choices.add_child(jump)
+	if _battle.outcome in ["胜", "victory"]:
+		_mentor_pick = _button("带回问剑", "MentorPickBeat", _keep_mentor_action)
+		_mentor_pick.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		choices.add_child(_mentor_pick)
+
+
+func _keep_mentor_action() -> void:
+	var selected := _review_actions.get_selected_items()
+	if selected.is_empty() or Review.mentor_fact(_review_rows[_review_beat_index], selected[0]).is_empty():
+		return
+	_mentor_choice = Vector2i(_review_beat_index, selected[0])
+	_sync_mentor_choice(selected[0])
+	_set_hint("已记下第 %d 拍，收下回报后带回问剑。" % (_review_beat_index + 1))
+	_hint.show()
+
+
+func _sync_mentor_choice(index: int) -> void:
+	if not is_instance_valid(_mentor_pick):
+		return
+	var chosen := _mentor_choice == Vector2i(_review_beat_index, index)
+	_mentor_pick.text = "已记第%d拍" % (_review_beat_index + 1) if chosen else "带回问剑"
+	_mentor_pick.disabled = chosen or Review.mentor_fact(_review_rows[_review_beat_index], index).is_empty()
+	_mentor_pick.tooltip_text = "收剑后请师父点评这次交手。移步需选中出手或避招的一拍。"
 
 
 func _open_review() -> void:
@@ -935,6 +1066,9 @@ func _open_review() -> void:
 		return
 	if _review_footer == null:
 		_build_review()
+		if get_meta("mentor_review_enabled", false):
+			_add_mentor_review_controls()
+	_sync_review_tabs()
 	_set_reviewing(true)
 	_select_review_beat(0)
 	_review_actions.grab_focus()
@@ -947,11 +1081,18 @@ func _build_review() -> void:
 	var controls := HBoxContainer.new()
 	controls.add_theme_constant_override("separation", 7)
 	_review_footer.add_child(controls)
-	for index in _review_beat_count():
-		var button := _button("第 %d 拍" % (index + 1), "ReviewBeat_%d" % index, _select_review_beat.bind(index))
-		button.toggle_mode = true
-		controls.add_child(button)
-		_review_tabs.append(button)
+	_review_previous = _button("上一拍", "ReviewPreviousBeat", func() -> void: _select_review_beat(_review_beat_index - 1))
+	controls.add_child(_review_previous)
+	_review_scroll = ScrollContainer.new()
+	_review_scroll.name = "ReviewBeatScroll"
+	_review_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_review_scroll.follow_focus = true
+	controls.add_child(_review_scroll)
+	_review_tab_bar = HBoxContainer.new()
+	_review_tab_bar.add_theme_constant_override("separation", 7)
+	_review_scroll.add_child(_review_tab_bar)
+	_review_next = _button("下一拍", "ReviewNextBeat", func() -> void: _select_review_beat(_review_beat_index + 1))
+	controls.add_child(_review_next)
 	_review_totals = _label("", 19, XUAN_JADE)
 	_review_totals.name = "FormationReviewTotals"
 	_review_totals.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -988,6 +1129,20 @@ func _build_review() -> void:
 	_review_footer.add_child(_review_actions)
 
 
+func _sync_review_tabs() -> void:
+	var count := _review_beat_count()
+	_review_previous.visible = count > 5
+	_review_next.visible = count > 5
+	_review_scroll.custom_minimum_size = Vector2(mini(430, 88 * count), 52)
+	for index in range(_review_tabs.size(), count):
+		var button := _button("第 %d 拍" % (index + 1), "ReviewBeat_%d" % index, _select_review_beat.bind(index))
+		button.toggle_mode = true
+		_review_tab_bar.add_child(button)
+		_review_tabs.append(button)
+	for index in _review_tabs.size():
+		_review_tabs[index].visible = index < count
+
+
 func _review_beat_count() -> int:
 	return _review_rows.size()
 
@@ -1003,11 +1158,15 @@ func _select_review_beat(index: int) -> void:
 	for beat in _review_tabs.size():
 		_review_tabs[beat].disabled = beat >= rows.size()
 		_review_tabs[beat].set_pressed_no_signal(beat == _review_beat_index)
-	_status.text = "复盘 · 第 %d 拍" % row.beat
+	_review_previous.disabled = _review_beat_index == 0
+	_review_next.disabled = _review_beat_index == rows.size() - 1
+	_review_scroll.ensure_control_visible.call_deferred(_review_tabs[_review_beat_index])
+	_status.text = "复盘 · 第 %d 拍 · 行动前" % row.beat
 	_review_totals.text = Review.totals(row)
 	_review_frames = Review.frames(row)
 	_review_actions.clear()
 	if _review_frames.is_empty():
+		_sync_mentor_choice(-1)
 		_review_actions.add_item("本拍无人移动或出手")
 		_review_actions.set_item_selectable(0, false)
 		_field.show_review({"units": row.before, "action": {}})
@@ -1021,6 +1180,7 @@ func _select_review_beat(index: int) -> void:
 
 
 func _select_review_action(index: int) -> void:
+	_sync_mentor_choice(index)
 	_field.show_review(_review_frames[index])
 	_refresh_review_replay_button()
 
@@ -1085,10 +1245,14 @@ func _refresh_review_replay_button() -> void:
 
 
 func _set_reviewing(reviewing: bool) -> void:
+	if is_instance_valid(_mentor_links):
+		_mentor_links.visible = not reviewing
 	_battle_footer.visible = not reviewing
 	_leave.visible = not reviewing
 	_review_button.visible = not reviewing
 	_review_footer.visible = reviewing
+	if _deployment_goal != null and not _review_rows.is_empty() and _review_rows.back().has("manual_round"):
+		_deployment_goal.hide()
 	if _court_line != null:
 		_court_line.set_line("" if reviewing else _closing_court_line())
 
@@ -1143,6 +1307,7 @@ func _button(copy: String, node_name: String, activate: Callable) -> Button:
 	button.add_theme_color_override("font_color", XUAN_INK)
 	button.add_theme_color_override("font_hover_color", XUAN_JADE)
 	button.add_theme_color_override("font_pressed_color", XUAN_JADE)
+	button.add_theme_color_override("font_hover_pressed_color", XUAN_INK)
 	button.add_theme_color_override("font_focus_color", XUAN_INK)
 	button.add_theme_color_override("font_disabled_color", XUAN_MUTE)
 	button.add_theme_stylebox_override("normal", _paper(Color(0.97, 0.95, 0.91, 0.78), Color(0.58, 0.66, 0.62, 0.62), 1))

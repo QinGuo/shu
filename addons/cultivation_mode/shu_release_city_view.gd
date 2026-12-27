@@ -471,6 +471,8 @@ func _focus_if_available(control: Control) -> void:
 
 
 func _enable_background_input(enabled: bool) -> void:
+	if is_instance_valid(chapter_view) and chapter_view.has_method("set_city_chrome_enabled"):
+		chapter_view.call("set_city_chrome_enabled", enabled)
 	if is_instance_valid(_town_walker):
 		_town_walker.active = enabled and _snapshot().phase == "ready" and _confirmation.is_empty()
 		if not enabled:
@@ -1073,6 +1075,10 @@ func _layout_chrome() -> void:
 			label.text = "\n".join(lines)
 		_toast.reset_size()
 		_toast.position = Vector2(inset, viewport.y - _toast.size.y - inset)
+		# Keep interaction feedback above the campaign controls at the riverbank.
+		var banner := chapter_view.get_node_or_null("CampaignCityBanner") as Control
+		if is_instance_valid(banner) and banner.visible:
+			_toast.position.y = maxf(114, viewport.y - maxf(banner.size.y, banner.get_combined_minimum_size().y) - _toast.size.y - 24)
 
 
 func _layout_portrait() -> void:

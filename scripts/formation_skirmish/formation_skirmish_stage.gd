@@ -886,7 +886,7 @@ func _land_staged_attack(attack: Array[Dictionary]) -> void:
 			if impact_feedback and hit.get("cover", {}).has("cell"):
 				cells[hit.cover.cell] = GUARD_INK
 		_set_ground_action(cells)
-	var sweep_label := str(attack[0].get("form", ""))
+	var sweep_label := FormationReview.attack_name(attack[0])
 	var contacts: Array[Dictionary] = []
 	for hit: Dictionary in attack:
 		var index: int = hit.target
@@ -982,13 +982,23 @@ func _play_hit_reaction(hit: Dictionary, remaining: int) -> void:
 		reaction.chain().tween_property(figure, "rotation:z", 0.0, 0.12).set_trans(Tween.TRANS_SINE)
 
 
+func contact_snapshot() -> Array[Dictionary]:
+	return _contact_log.duplicate(true)
+
+
+func restore_contacts(rows: Array) -> void:
+	_contact_log.assign(rows.duplicate(true))
+	_pending_push_log = {}
+	_strike_layer.queue_redraw()
+
+
 func _record_contact(event: Dictionary, previous := 0, remaining := 0, sweep_label := "") -> void:
 	if not show_contact_log or is_replaying_review():
 		return
 	var copy := FormationReview.describe(event, _battle.units, previous, remaining, sweep_label)
 	var ink := HIT_INK if _battle.units[event.index].team == 1 else GUARD_INK
-	var prefix := "第 %d 拍 · " % _battle.tick
-	var row := {"text": prefix + copy, "ink": ink}
+	var prefix := "第 %d 拍 · " % int(event.get("review_beat", _battle.tick))
+	var row := {"text": prefix + copy, "ink": ink, "beat": int(event.get("review_beat", 0)), "action": int(event.get("review_action", -1))}
 	if show_push_landings and event.has("push"):
 		row.resolved_text = row.text
 		row.text = prefix + FormationReview.describe(event, _battle.units, previous, remaining, sweep_label, false)
@@ -1356,7 +1366,7 @@ func _draw_opening(canvas: Control) -> void:
 			_draw_forecast_arrow(canvas, act.from, act.to, HIT_INK, false)
 			var copy := "%s · %s受击 %d" % [actor.short_name, target.short_name, act.damage]
 			if act.get("effect") == "push" or (act.get("interrupted", false) and act.has("form")):
-				copy = "%s · %s · %s受击 %d" % [actor.short_name, str(act.get("form", act.get("form_label", "招式"))), target.short_name, act.damage]
+				copy = "%s · %s · %s受击 %d" % [actor.short_name, FormationReview.attack_name(act), target.short_name, act.damage]
 				copy += _forecast_push_note(canvas, act)
 			var mitigation := _mitigation_text(act, target.short_name)
 			if not mitigation.is_empty():
@@ -1415,7 +1425,7 @@ func _draw_duel_opening(canvas: Control) -> void:
 			continue
 		_draw_forecast_arrow(canvas, act.from, act.to, ink, false, 4.0)
 		var target: Dictionary = _battle.units[act.target]
-		var label := str(act.get("form", act.get("basic_attack", {}).get("label", "出手")))
+		var label := FormationReview.attack_name(act)
 		var copy := "%s · %s · %s %d→%d" % [actor.short_name, label, target.short_name, before, health[act.target]]
 		if act.get("cover", {}).has("cell"):
 			_draw_cover_contact(canvas, act.cover.cell, act.to, GUARD_INK)
@@ -1567,6 +1577,8 @@ func _caption_top_inset() -> float:
 
 
 func _draw_contact_log(canvas: Control) -> void:
+	if has_node("MentorContactLinks"):
+		return
 	var font := get_theme_default_font()
 	var width := 0.0
 	for row: Dictionary in _contact_log:
@@ -1686,10 +1698,12 @@ func _draw_form(canvas: Control, hit: Dictionary, elapsed: float, alpha: float, 
 	var to := _project_cell(hit.to, 0.93)
 	var blade := Color(FORM_LIGHT, alpha)
 	var actor: Dictionary = _battle.units[hit.index]
-	var hit_form := str(hit.get("form", hit.get("form_label", "招式")))
+	var hit_form := FormationReview.attack_name(hit)
 	var hit_effect := str(hit.get("effect", ""))
 	var sweep_arr: Array = hit.get("sweep_cells", []) as Array
 	var copy := "%s · %s" % [actor.short_name, hit_form]
+	if hit.has("review_beat") and hit.type == "hit" and hit.target != hit.index:
+		copy += " · %s受击 %d" % [_battle.units[hit.target].short_name, int(hit.damage)]
 	match hit_effect:
 		"pierce":
 			blade = Color(THRUST_INK, alpha)

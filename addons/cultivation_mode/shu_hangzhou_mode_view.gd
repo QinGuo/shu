@@ -730,6 +730,16 @@ func _build_snow_study(parent: VBoxContainer, event: Dictionary) -> void:
 			answer.disabled = false)
 
 
+func _scaled_plate_crop(tex: Texture2D, crop: Array) -> Rect2:
+	var sx := 1.0
+	var sy := 1.0
+	if tex != null:
+		var ts := tex.get_size()
+		sx = ts.x / 1536.0
+		sy = ts.y / 1024.0
+	return Rect2(float(crop[0]) * sx, float(crop[1]) * sy, float(crop[2]) * sx, float(crop[3]) * sy)
+
+
 func _build_garden_frames(parent: VBoxContainer, event: Dictionary) -> void:
 	parent.add_child(_make_label(event.title, 19, CINNABAR, false))
 	parent.add_child(_make_label(event.text, 20, INK))
@@ -746,7 +756,7 @@ func _build_garden_frames(parent: VBoxContainer, event: Dictionary) -> void:
 		var crop: Array = _route.frames[option.id]
 		var atlas := AtlasTexture.new()
 		atlas.atlas = painting
-		atlas.region = Rect2(crop[0], crop[1], crop[2], crop[3])
+		atlas.region = _scaled_plate_crop(painting, crop)
 		atlas.filter_clip = true
 		var sample := TextureRect.new()
 		sample.texture = atlas
@@ -807,7 +817,7 @@ func _build_qiantang_baskets(parent: VBoxContainer, state: Dictionary, event: Di
 		var crop: Array = basket.crop
 		var picture := AtlasTexture.new()
 		picture.atlas = BASKET_ART
-		picture.region = Rect2(crop[0], crop[1], crop[2], crop[3])
+		picture.region = _scaled_plate_crop(BASKET_ART, crop)
 		picture.filter_clip = true
 		var button := _make_button("", "QiantangBasket_" + id, func():
 			selected.id = id

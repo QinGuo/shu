@@ -405,7 +405,8 @@ func setup(params: Dictionary) -> void:
 		var fl_g := _flags()
 		var guide_msg := "点击地面 / WASD 漫步 · E 交谈 · 底部习剑"
 		if is_journey_g and not is_early_month_g:
-			guide_msg = "左侧金框可一键推进十章主线 · 点击地面/WASD漫步 · 底部习武游历"
+			var route := "十章主线" if bool(fl_g.get("campaign_ten_chapter", false)) or bool(fl_g.get("ch0_completed", false)) else "七章速通"
+			guide_msg = "%s · 点左侧金框推进 · 点地漫步 · 底部习武" % route
 		elif is_early_month_g:
 			if int(st_g.get("sword", 0)) < 2 and int(st_g.get("cultivation", 0)) < 2:
 				guide_msg = "第1步 · 点底部【习武】练一式剑法，或点左侧【推进下月】"
@@ -572,6 +573,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	box.offset_right = 446
 	box.offset_bottom = 390
 	box.mouse_filter = Control.MOUSE_FILTER_PASS
+	box.oversampling_with_scale = CanvasItem.OVERSAMPLING_WITH_SCALE_ENABLED
 	box.z_index = 26
 	add_child(box)
 
@@ -594,9 +596,9 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	var top_r := HBoxContainer.new()
 	top_r.add_theme_constant_override("separation", 6)
 	pv.add_child(top_r)
-	var t_lbl := _lbl(_hero_title_text(), 15, Color("#4a3b2c"))
+	var t_lbl := _lbl(_hero_title_text(), 15, Color("#2b2118"))
 	top_r.add_child(t_lbl)
-	var style_lbl := _lbl("· " + str(_profile.get("style_name", "松风正剑")), 14, Color("#2b5c4b"), false, "StyleQuickLabel")
+	var style_lbl := _lbl("· " + str(_profile.get("style_name", "松风正剑")), 15, Color("#1e4a3b"), false, "StyleQuickLabel")
 	style_lbl.tooltip_text = "%s\n已习武学 %d/%d 式（%s）｜%s" % [
 		str(_profile.get("style_desc", "")),
 		int(_profile.get("unlocked_skill_count", 1)),
@@ -605,7 +607,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		str(_profile.get("next_skill_hint", "")),
 	]
 	top_r.add_child(style_lbl)
-	var g_lbl := _lbl("功体：" + str(_profile.get("gongti_name", "无名吐纳")), 14, Color("#45574f"), false, "GongtiQuickLabel")
+	var g_lbl := _lbl("功体：" + str(_profile.get("gongti_name", "无名吐纳")), 15, Color("#24362e"), false, "GongtiQuickLabel")
 	g_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	g_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top_r.add_child(g_lbl)
@@ -618,8 +620,8 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	var bot_r := HBoxContainer.new()
 	bot_r.add_theme_constant_override("separation", 10)
 	pv.add_child(bot_r)
-	bot_r.add_child(_lbl("江砚秋", 18, Color("#231b14")))
-	var sil_lbl := _lbl("钱文  %d 文" % int(st.get("silver", 0)), 15, Color("#5f4118"), false, "SilverLabel")
+	bot_r.add_child(_lbl("江砚秋", 18, Color("#1c150f")))
+	var sil_lbl := _lbl("钱文  %d 文" % int(st.get("silver", 0)), 15, Color("#472f0e"), false, "SilverLabel")
 	sil_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sil_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	bot_r.add_child(sil_lbl)
@@ -640,7 +642,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	for ap: Array in [["听岚", "affinity_tinglan"], ["小棠", "affinity_xiaotang"], ["云舟", "affinity_yunzhou"]]:
 		var av := int(st.get(str(ap[1]), 0))
 		var mark := "★" if av >= 60 else "·"
-		var al := _lbl("%s%s%d" % [str(ap[0]), mark, av], 13, CINNABAR if av >= 60 else Color("#23372e"), false, "Affinity_" + str(ap[1]))
+		var al := _lbl("%s%s%d" % [str(ap[0]), mark, av], 14, CINNABAR if av >= 60 else Color("#182921"), false, "Affinity_" + str(ap[1]))
 		aff_row.add_child(al)
 	sub_h.add_child(aff_row)
 
@@ -649,7 +651,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 	qb.name = "LeftQuickBuildButton"
 	qb.text = ("经脉+%d" % avail_pts) if avail_pts > 0 else "行囊[K]"
 	qb.focus_mode = Control.FOCUS_ALL
-	qb.add_theme_font_size_override("font_size", 13)
+	qb.add_theme_font_size_override("font_size", 14)
 	var qb_tex: String = TEX_VERANDA_BTN_ADVANCE if avail_pts > 0 else TEX_VERANDA_BTN_OVERVIEW
 	qb.add_theme_stylebox_override("normal", _vtex_style(qb_tex, 14, 14, 8, 8, 9, 9, 2, 2))
 	qb.add_theme_stylebox_override("hover", _vtex_style(qb_tex, 14, 14, 8, 8, 9, 9, 2, 2, Color(1.06, 1.04, 0.96, 1.0)))
@@ -721,8 +723,8 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		jcol_btn.name = "JourneyCollapseButton"
 		jcol_btn.text = "展开" if slice_collapsed else "收起"
 		jcol_btn.add_theme_font_size_override("font_size", 13)
-		jcol_btn.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3))
-		jcol_btn.add_theme_color_override("font_color", Color("#2d241b"))
+		jcol_btn.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3, Color(1.06, 1.04, 0.98, 1.0)))
+		jcol_btn.add_theme_color_override("font_color", Color("#1c150e"))
 		jcol_btn.pressed.connect(func() -> void:
 			slice_collapsed = not slice_collapsed
 			_invoke_cb("sync_ui_state", [open_popover_id, force_stats_scroll, slice_collapsed])
@@ -732,7 +734,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		if not slice_collapsed:
 			var stepper := VisualWidgets.JourneyMiniStepper.new(j_info.get("chapters", []) as Array)
 			jv.add_child(stepper)
-			jv.add_child(_lbl(str(j_info.get("chapter_title", "")) + " · " + str(j_info.get("hint", "")), 15, Color("#443a2e"), true))
+			jv.add_child(_lbl(str(j_info.get("chapter_title", "")) + " · " + str(j_info.get("hint", "")), 15, Color("#28211a"), true))
 			var jnext_lbl := str(j_info.get("next_action_label", ""))
 			var jnext_id := str(j_info.get("next_action_id", ""))
 			if not jnext_lbl.is_empty():
@@ -747,6 +749,27 @@ func _build_top_left_hud(params: Dictionary) -> void:
 				jb.add_theme_color_override("font_color", Color("#193026"))
 				jb.pressed.connect(func() -> void: _invoke_cb("journey_advance", [jnext_id]))
 				jv.add_child(jb)
+			var extra: Array = j_info.get("trial_actions", [])
+			if not extra.is_empty():
+				var choices := HBoxContainer.new()
+				choices.name = "JourneyTrialChoices"
+				choices.add_theme_constant_override("separation", 6)
+				jv.add_child(choices)
+				for item: Array in extra:
+					var action_id := str(item[0])
+					var option := Button.new()
+					option.name = "Trial_" + action_id
+					option.text = str(item[1])
+					option.disabled = bool(params.get("input_locked", false))
+					option.custom_minimum_size.y = 40
+					option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+					option.add_theme_font_size_override("font_size", 15)
+					option.add_theme_color_override("font_color", Color("#193026"))
+					option.add_theme_stylebox_override("normal", _pill_style(Color("#f5ecd5"), GOLD))
+					option.add_theme_stylebox_override("hover", _pill_style(JADE, GOLD))
+					option.add_theme_color_override("font_hover_color", Color("#fff9eb"))
+					option.pressed.connect(func() -> void: _invoke_cb("journey_advance", [action_id]))
+					choices.add_child(option)
 			var sh_nodes: Array = j_info.get("shushan_scenic_nodes", []) as Array
 			if not sh_nodes.is_empty():
 				var sc_row := HFlowContainer.new()
@@ -791,15 +814,15 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		sl_hdr.add_theme_constant_override("separation", 6)
 		sl_v.add_child(sl_hdr)
 		var act_i := mini(4, int(sl_info.get("act", 1)))
-		var hl := _lbl("◆ 四幕切片 · 第 %d/4 幕" % act_i, 14, Color("#261f18"))
+		var hl := _lbl("◆ 四幕切片 · 第 %d/4 幕" % act_i, 15, Color("#1f1812"))
 		hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sl_hdr.add_child(hl)
 		var col_btn := Button.new()
 		col_btn.name = "SliceCollapseButton"
 		col_btn.text = "展开" if slice_collapsed else "收起"
 		col_btn.add_theme_font_size_override("font_size", 13)
-		col_btn.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3))
-		col_btn.add_theme_color_override("font_color", Color("#2d241b"))
+		col_btn.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3, Color(1.06, 1.04, 0.98, 1.0)))
+		col_btn.add_theme_color_override("font_color", Color("#1c150e"))
 		col_btn.pressed.connect(func() -> void:
 			slice_collapsed = not slice_collapsed
 			_invoke_cb("sync_ui_state", [open_popover_id, force_stats_scroll, slice_collapsed])
@@ -807,7 +830,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		)
 		sl_hdr.add_child(col_btn)
 		if not slice_collapsed:
-			sl_v.add_child(_lbl(str(sl_info.get("hint", "")), 14, Color("#443a2e"), true))
+			sl_v.add_child(_lbl(str(sl_info.get("hint", "")), 15, Color("#28211a"), true))
 			var next_lbl := str(sl_info.get("next_action_label", ""))
 			var next_id := str(sl_info.get("next_action_id", ""))
 			if not next_lbl.is_empty():
@@ -815,7 +838,7 @@ func _build_top_left_hud(params: Dictionary) -> void:
 				sb.name = "SliceQuickAdvanceButton"
 				sb.text = next_lbl
 				sb.disabled = bool(params.get("input_locked", false))
-				sb.add_theme_font_size_override("font_size", 14)
+				sb.add_theme_font_size_override("font_size", 15)
 				sb.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 12, 12, 4, 4))
 				sb.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_ADVANCE, 18, 18, 10, 10, 12, 12, 4, 4, Color(1.06, 1.05, 0.98, 1.0)))
 				sb.add_theme_color_override("font_color", Color("#193026"))
@@ -852,9 +875,9 @@ func _build_top_left_hud(params: Dictionary) -> void:
 		mcol_btn.name = "MonthTrackerCollapseBtn"
 		mcol_btn.text = "展开" if slice_collapsed else "收起"
 		mcol_btn.add_theme_font_size_override("font_size", 13)
-		mcol_btn.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3))
-		mcol_btn.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3, Color(1.04, 1.02, 0.96, 1.0)))
-		mcol_btn.add_theme_color_override("font_color", Color("#2c241b"))
+		mcol_btn.add_theme_stylebox_override("normal", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3, Color(1.06, 1.04, 0.98, 1.0)))
+		mcol_btn.add_theme_stylebox_override("hover", _vtex_style(TEX_VERANDA_BTN_OVERVIEW, 14, 14, 8, 8, 10, 10, 3, 3, Color(1.10, 1.07, 1.00, 1.0)))
+		mcol_btn.add_theme_color_override("font_color", Color("#1c150e"))
 		mcol_btn.pressed.connect(func() -> void:
 			slice_collapsed = not slice_collapsed
 			_invoke_cb("sync_ui_state", [open_popover_id, force_stats_scroll, slice_collapsed])
@@ -880,13 +903,13 @@ func _build_top_left_hud(params: Dictionary) -> void:
 				sp.custom_minimum_size.y = 26
 				var stab_tex: String = TEX_VERANDA_SEASON_ACTIVE if cur_x else TEX_VERANDA_SEASON_NORMAL
 				sp.add_theme_stylebox_override("panel", _vtex_style(stab_tex, 10, 10, 3, 7, 6, 6, 3, 5))
-				var sl := _lbl("%s%s" % [xun_names[xi], seg_dots], 13, Color("#fffef4") if cur_x else Color("#352c22"))
+				var sl := _lbl("%s%s" % [xun_names[xi], seg_dots], 13, Color("#fffef4") if cur_x else Color("#221b14"))
 				sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				sp.add_child(sl)
 				seg_row.add_child(sp)
 
 			var m_mood := MonthDirector.mood_multiplier_info(mood)
-			mv.add_child(_lbl("心境：%s（%s）｜预告：%s" % [str(m_mood["tag"]), str(m_mood["pct"]), MonthDirector.next_milestone_hint(_state)], 13, Color("#4b4033"), true))
+			mv.add_child(_lbl("心境：%s（%s）｜预告：%s" % [str(m_mood["tag"]), str(m_mood["pct"]), MonthDirector.next_milestone_hint(_state)], 14, Color("#28211a"), true))
 
 			var btn_row := HBoxContainer.new()
 			btn_row.add_theme_constant_override("separation", 6)
@@ -957,6 +980,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 	box.offset_top = 18
 	box.offset_bottom = 264
 	box.mouse_filter = Control.MOUSE_FILTER_PASS
+	box.oversampling_with_scale = CanvasItem.OVERSAMPLING_WITH_SCALE_ENABLED
 	box.z_index = 26
 	add_child(box)
 
@@ -996,7 +1020,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 		qb.text = str(q_item[0])
 		qb.disabled = locked
 		qb.focus_mode = Control.FOCUS_ALL
-		qb.add_theme_font_size_override("font_size", 14)
+		qb.add_theme_font_size_override("font_size", 15)
 		_apply_bamboo_btn(qb, false)
 		if step1_dim and str(q_item[1]) == "HudQuickStrollButton":
 			qb.modulate.a = 0.72
@@ -1084,7 +1108,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 	sub_rack.name = "HudDispatchStrip"
 	sub_rack.anchor_left = 1.0
 	sub_rack.anchor_right = 1.0
-	sub_rack.offset_left = -580 if month_on else -460
+	sub_rack.offset_left = -612 if month_on else -492
 	sub_rack.offset_right = -88
 	sub_rack.offset_top = 48
 	sub_rack.offset_bottom = 84
@@ -1100,7 +1124,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 		var cur_m_t := MonthDirector.current_turn(_state)
 		q_adv.text = ("推进下月 ▶" if cur_m_t < max_t_h else "岁终结业 ▶") if is_yr_h else ("推进旬回 ▶" if cur_m_t < max_t_h else "月终结业 ▶")
 		q_adv.disabled = locked
-		q_adv.add_theme_font_size_override("font_size", 13)
+		q_adv.add_theme_font_size_override("font_size", 14)
 		_apply_bamboo_btn(q_adv, cur_m_t >= max_t_h)
 		q_adv.pressed.connect(func() -> void: _invoke_cb("month_advance"))
 		sub_rack.add_child(q_adv)
@@ -1109,7 +1133,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 	disp_btn.name = "HudQuickDispatchButton"
 	disp_btn.text = "传书 %d/6" % done_d
 	disp_btn.disabled = locked
-	disp_btn.add_theme_font_size_override("font_size", 13)
+	disp_btn.add_theme_font_size_override("font_size", 14)
 	_apply_bamboo_btn(disp_btn, false)
 	disp_btn.pressed.connect(func() -> void: _open_popover("dispatch"))
 	sub_rack.add_child(disp_btn)
@@ -1119,7 +1143,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 	tod_hud_btn.name = "HudCycleTodButton"
 	tod_hud_btn.text = "%s · 候时" % str(tod_m["short"])
 	tod_hud_btn.disabled = locked
-	tod_hud_btn.add_theme_font_size_override("font_size", 13)
+	tod_hud_btn.add_theme_font_size_override("font_size", 14)
 	_apply_bamboo_btn(tod_hud_btn, false)
 	tod_hud_btn.pressed.connect(func() -> void: _invoke_cb("cycle_tod"))
 	sub_rack.add_child(tod_hud_btn)
@@ -1129,7 +1153,7 @@ func _build_top_right_hud(params: Dictionary) -> void:
 	scenic_btn.text = "赏景"
 	scenic_btn.tooltip_text = "隐去界面，静赏蜀山四季与案头微景"
 	scenic_btn.disabled = locked
-	scenic_btn.add_theme_font_size_override("font_size", 13)
+	scenic_btn.add_theme_font_size_override("font_size", 14)
 	_apply_bamboo_btn(scenic_btn, false)
 	scenic_btn.pressed.connect(func() -> void: _toggle_scenic_mode(true))
 	sub_rack.add_child(scenic_btn)
@@ -2899,6 +2923,12 @@ func _build_training_easel(phase: String) -> void:
 		dlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(dlbl)
 
+	if phase == "result" and bool(_flags().get("journey_mode", false)) and aid in ["pine_wind", "rising_peak"]:
+		var record := Chapter1BuildSystem.trial_practice_summary(_state, aid)
+		var practice := _lbl(record, 16, JADE, true)
+		practice.name = "TrialPracticeSummary"
+		practice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(practice)
 	var mlbl := _lbl(msg if phase == "result" else "正在演练身法招式……", 16, INK, true)
 	mlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(mlbl)
@@ -3621,8 +3651,8 @@ class _MoodPortraitMedallion extends Control:
 			_pop_t = minf(1.0, _pop_t + delta * 4.5)
 		if is_instance_valid(_face_rect) and _face_rect.size.x > 4.0:
 			_face_rect.pivot_offset = _face_rect.size * 0.5
-			var sc := 1.02 + sin(_t * 2.6) * 0.025 + sin(_pop_t * PI) * 0.07
-			_face_rect.scale = Vector2(sc, sc)
+			var pop := sin(_pop_t * PI) * 0.06 if _pop_t < 1.0 else 0.0
+			_face_rect.scale = Vector2(1.0 + pop, 1.0 + pop)
 		queue_redraw()
 
 	func _gui_input(event: InputEvent) -> void:
@@ -3660,11 +3690,11 @@ class _StaminaGourd extends Control:
 		var font := get_theme_default_font()
 		var txt := "%d" % energy
 		var tsize := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, 14)
-		var ty := cy + 5.0
-		var tx := cx - tsize.x * 0.5
+		var ty := roundf(cy + 5.0)
+		var tx := roundf(cx - tsize.x * 0.5)
 		# Crisp dark-outlined cream numeral centered on the integrated golden gourd bulb
-		for ox: float in [-1.2, 1.2]:
-			for oy: float in [-1.2, 1.2]:
+		for ox: float in [-1.0, 1.0]:
+			for oy: float in [-1.0, 1.0]:
 				draw_string(font, Vector2(tx + ox, ty + oy), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#241409"))
 		draw_string(font, Vector2(tx, ty), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#fff8e0"))
 
@@ -3686,15 +3716,9 @@ class _CalendarLantern extends Control:
 			clicked.emit()
 			accept_event()
 
-	func _process(delta: float) -> void:
-		if not is_visible_in_tree():
-			return
-		_t += delta
-		queue_redraw()
-
 	func _draw() -> void:
 		var cx := size.x * 0.5
-		var sway := sin(_t * 1.9) * (2.6 if _hovered else 1.4)
+		var sway := 0.0
 		# Hand-painted glowing crimson palace lantern
 		var l_tex: Texture2D = XiakeCultivationStage._vtex(TEX_VERANDA_LANTERN)
 		if l_tex != null:
@@ -3705,17 +3729,18 @@ class _CalendarLantern extends Control:
 			draw_texture_rect(l_tex, Rect2(cx - lw * 0.5 + sway * 0.15, 0.0, lw, lh), false, l_mod)
 		var font := get_theme_default_font()
 		var lines := day_text.split("\n")
-		var step_y := 13.5 if lines.size() >= 3 else 16.0
+		var lantern_fs := 13 if lines.size() >= 3 else 14
+		var step_y := 14.0 if lines.size() >= 3 else 16.0
 		var start_y := 36.0 if lines.size() >= 3 else 39.0
 		for li in lines.size():
-			var ch_w := font.get_string_size(lines[li], HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
-			var lx := cx + sway * 0.15 - ch_w * 0.5
-			var ly := start_y + li * step_y
-			draw_string(font, Vector2(lx + 1.0, ly + 1.0), lines[li], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.28, 0.05, 0.03, 0.88))
-			draw_string(font, Vector2(lx, ly), lines[li], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#fff2bc"))
+			var ch_w := font.get_string_size(lines[li], HORIZONTAL_ALIGNMENT_LEFT, -1, lantern_fs).x
+			var lx := roundf(cx - ch_w * 0.5)
+			var ly := roundf(start_y + li * step_y)
+			draw_string(font, Vector2(lx + 1.0, ly + 1.0), lines[li], HORIZONTAL_ALIGNMENT_LEFT, -1, lantern_fs, Color(0.28, 0.05, 0.03, 0.90))
+			draw_string(font, Vector2(lx, ly), lines[li], HORIZONTAL_ALIGNMENT_LEFT, -1, lantern_fs, Color("#fff2bc"))
 
 		# Hanging wooden chapter & month/slot plaque directly below lantern
-		var tag_cx := cx + sway * 0.25
+		var tag_cx := roundf(cx)
 		var p_tex: Texture2D = XiakeCultivationStage._vtex(TEX_VERANDA_YEAR_PLAQUE)
 		if p_tex != null:
 			var ph := 124.0
@@ -3723,17 +3748,17 @@ class _CalendarLantern extends Control:
 			var p_top := 90.0
 			var p_mod := Color(1.05, 1.03, 0.98, 1.0) if _hovered else Color.WHITE
 			draw_texture_rect(p_tex, Rect2(tag_cx - pw * 0.5, p_top, pw, ph), false, p_mod)
-			var slot_fs := 10 if slot_text.length() >= 4 else 11
+			var slot_fs := 11 if slot_text.length() >= 4 else 13
 			var slot_w := font.get_string_size(slot_text, HORIZONTAL_ALIGNMENT_LEFT, -1, slot_fs).x
-			draw_string(font, Vector2(tag_cx - slot_w * 0.5, p_top + 46.0), slot_text, HORIZONTAL_ALIGNMENT_LEFT, -1, slot_fs, Color("#4a3827"))
-			draw_line(Vector2(tag_cx - 14.0, p_top + 52.0), Vector2(tag_cx + 14.0, p_top + 52.0), Color(0.55, 0.43, 0.30, 0.55), 1.0)
+			draw_string(font, Vector2(roundf(tag_cx - slot_w * 0.5), p_top + 46.0), slot_text, HORIZONTAL_ALIGNMENT_LEFT, -1, slot_fs, Color("#2c1f14"))
+			draw_line(Vector2(tag_cx - 14.0, p_top + 52.0), Vector2(tag_cx + 14.0, p_top + 52.0), Color(0.48, 0.36, 0.24, 0.62), 1.0)
 			var sc_line := scene_text.substr(0, mini(3, scene_text.length()))
-			var sc_w := font.get_string_size(sc_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-			draw_string(font, Vector2(tag_cx - sc_w * 0.5, p_top + 69.0), sc_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#241b13"))
+			var sc_w := font.get_string_size(sc_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+			draw_string(font, Vector2(roundf(tag_cx - sc_w * 0.5), p_top + 70.0), sc_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#1a130d"))
 			if scene_text.length() > 3:
 				var sc_tail := scene_text.substr(3, 3)
-				var st_w := font.get_string_size(sc_tail, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-				draw_string(font, Vector2(tag_cx - st_w * 0.5, p_top + 83.0), sc_tail, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#241b13"))
+				var st_w := font.get_string_size(sc_tail, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+				draw_string(font, Vector2(roundf(tag_cx - st_w * 0.5), p_top + 85.0), sc_tail, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#1a130d"))
 
 
 class _PurpleTasselScroll extends Control:
@@ -3813,11 +3838,10 @@ class _CommandIconTile extends Button:
 			draw_texture_rect(vslip_tex, Rect2(lbl_x - 2.0, 6.0, 24.0, h - 12.0), false, Color(1.0, 1.0, 1.0, 0.72))
 		var font := get_theme_default_font()
 		var chars := vlabel.split("\n")
-		var ink_c := Color(0.49, 0.14, 0.09, alpha) if is_active else (Color(0.32, 0.19, 0.10, alpha) if _hovered else Color(0.15, 0.11, 0.09, alpha))
+		var ink_c := Color(0.49, 0.12, 0.08, alpha) if is_active else (Color(0.28, 0.15, 0.08, alpha) if _hovered else Color(0.11, 0.08, 0.06, alpha))
 		for ci in chars.size():
-			var yp := 38.0 + ci * 22.0
-			draw_string(font, Vector2(lbl_x + 2.5, yp + 0.8), chars[ci], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.98, 0.95, 0.88, 0.65 * alpha))
-			draw_string(font, Vector2(lbl_x + 2.0, yp), chars[ci], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, ink_c)
+			var yp := roundf(38.0 + ci * 22.0)
+			draw_string(font, Vector2(roundf(lbl_x + 2.0), yp), chars[ci], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, ink_c)
 
 		# Hand-painted pictorial icon artwork on the right area
 		if icon_tex != null:
@@ -3861,12 +3885,11 @@ class _SubReturnDiamondTile extends Button:
 	func _draw() -> void:
 		var h := size.y
 		var font := get_theme_default_font()
-		var ret_ink := Color("#6f1d14") if _hovered else Color("#261e17")
+		var ret_ink := Color("#6f1d14") if _hovered else Color("#1c1510")
 		for ci in 2:
 			var ch := "返" if ci == 0 else "回"
-			var yp := 38.0 + ci * 22.0
-			draw_string(font, Vector2(6.5, yp + 0.8), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.98, 0.95, 0.88, 0.72))
-			draw_string(font, Vector2(6.0, yp), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, ret_ink)
+			var yp := roundf(38.0 + ci * 22.0)
+			draw_string(font, Vector2(6.0, yp), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, ret_ink)
 
 		# Tilted crimson cinnabar return diamond matching Song Xuan-paper scroll
 		var dc := Vector2(60.0, h * 0.50 - 2.5 * _hover_t)
@@ -3932,10 +3955,9 @@ class _SubCommandTile extends Button:
 		var chars := vlabel.split("\n")
 		var step_y := 18.0 if chars.size() >= 3 else 22.0
 		var base_y := 28.0 if chars.size() >= 3 else 36.0
-		var ink_c := Color(0.35, 0.17, 0.10, alpha) if _hovered else Color(0.16, 0.12, 0.09, alpha)
+		var ink_c := Color(0.32, 0.14, 0.08, alpha) if _hovered else Color(0.12, 0.09, 0.07, alpha)
 		for ci in chars.size():
-			draw_string(font, Vector2(lbl_x + 2.5, base_y + ci * step_y + 0.8), chars[ci], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.98, 0.95, 0.88, 0.65 * alpha))
-			draw_string(font, Vector2(lbl_x + 2.0, base_y + ci * step_y), chars[ci], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, ink_c)
+			draw_string(font, Vector2(roundf(lbl_x + 2.0), roundf(base_y + ci * step_y)), chars[ci], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, ink_c)
 
 		if icon_tex != null:
 			var tsz := icon_tex.get_size()
@@ -3963,7 +3985,7 @@ class _SectSealBadge extends Control:
 		draw_circle(c, r - 3.0, Color("#f4ead4"), false, 1.5)
 		var font := get_theme_default_font()
 		for i in seal_text.length():
-			draw_string(font, Vector2(c.x - 6.0, c.y - 12.0 + i * 16.0), seal_text.substr(i, 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff7e2"))
+			draw_string(font, Vector2(roundf(c.x - 6.0), roundf(c.y - 12.0 + i * 16.0)), seal_text.substr(i, 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff7e2"))
 
 
 class _VerticalInkStatCol extends Control:
@@ -3985,9 +4007,9 @@ class _VerticalInkStatCol extends Control:
 		var font := get_theme_default_font()
 		var chars := label_txt.split("\n")
 		for ci in chars.size():
-			draw_string(font, Vector2(4.0, 14.0 + ci * 13.0), chars[ci], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#2a221b"))
-		var bar_top := 12.0 + chars.size() * 13.0
-		var bar_h := maxf(18.0, size.y - bar_top - 4.0)
+			draw_string(font, Vector2(4.0, roundf(25.0 + ci * 14.0)), chars[ci], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#1e1711"))
+		var bar_top := 16.0 + chars.size() * 14.0
+		var bar_h := maxf(14.0, size.y - bar_top - (24.0 if delta != 0 else 12.0))
 		var bx := 7.0
 		draw_rect(Rect2(bx, bar_top, 6.0, bar_h), Color(0.75, 0.69, 0.56, 0.45))
 		var ease_t := 1.0 - pow(1.0 - _anim_t, 2.0)
@@ -3999,7 +4021,7 @@ class _VerticalInkStatCol extends Control:
 		draw_rect(Rect2(bx, bar_top + bar_h - fh, 6.0, fh), col)
 		if delta != 0:
 			var ds := ("+%d" % delta) if delta > 0 else ("%d" % delta)
-			draw_string(font, Vector2(0.0, size.y - 1.0), ds, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#b83328") if delta > 0 else Color("#4a5e78"))
+			draw_string(font, Vector2(0.0, roundf(size.y - 10.0)), ds, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#b83328") if delta > 0 else Color("#354860"))
 
 
 class _WoodenEaselFrame extends Control:
@@ -4067,7 +4089,7 @@ class _EaselActivityActor extends Control:
 		draw_rect(Rect2(w - 42, 6, 30, 82), Color("#9a2c22"))
 		draw_rect(Rect2(w - 40, 8, 26, 78), Color("#fff5dc"), false, 1.2)
 		for i in mini(4, action_label.length()):
-			draw_string(font, Vector2(w - 34, 24 + i * 18), action_label.substr(i, 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#fff7e2"))
+			draw_string(font, Vector2(roundf(w - 34.0), roundf(24.0 + i * 18.0)), action_label.substr(i, 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#fff7e2"))
 
 		var tex: Texture2D = XiakeCharacterActor.get_expression_texture("jiang", "serious" if is_sword else ("happy" if is_bond or is_rest else "serious"), TEX_JIANG_STAND)
 		var region := Rect2()
@@ -4147,7 +4169,7 @@ class _EaselActivityActor extends Control:
 				var ds := deltas[di]
 				var pos := Vector2(16.0, 42.0 + di * 26.0 - rise * 12.0)
 				draw_rect(Rect2(pos.x - 4.0, pos.y - 14.0, 108.0, 20.0), Color(0.96, 0.92, 0.83, 0.86 * alpha))
-				draw_string(font, pos, ds + (" 增" if "+" in ds else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.62, 0.18, 0.12, alpha))
+				draw_string(font, pos.round(), ds + (" 增" if "+" in ds else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.62, 0.18, 0.12, alpha))
 
 
 class _TypewriterRevealer extends Control:

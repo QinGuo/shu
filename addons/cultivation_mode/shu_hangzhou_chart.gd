@@ -151,8 +151,15 @@ func _art_rect() -> Rect2:
 	return Rect2((size - extent) * 0.5 + _pan, extent)
 
 
+func _logical_chart_size() -> Vector2:
+	var sz: Array = _view_map.get("size", [])
+	if sz.size() >= 2:
+		return Vector2(float(sz[0]), float(sz[1]))
+	return _chart.get_size()
+
+
 func _point(rect: Rect2, coords: Array) -> Vector2:
-	return rect.position + Vector2(coords[0], coords[1]) * rect.size / _chart.get_size()
+	return rect.position + Vector2(coords[0], coords[1]) * rect.size / _logical_chart_size()
 
 
 func _coordinates(place: Dictionary) -> Array:

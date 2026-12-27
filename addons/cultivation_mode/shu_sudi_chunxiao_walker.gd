@@ -79,7 +79,9 @@ func _sit_on_bench(actor: Node3D) -> void:
 
 	var pelvis := rig.to_global(rig.get_bone_global_pose(rig.find_bone("pelvis")).origin)
 	var seat_on_screen := _seat_pelvis - camera_top_left
-	var correction := seat_on_screen - (_stage.camera as Camera3D).unproject_position(pelvis)
+	var vp_size := Vector2(_stage.viewport.size).max(Vector2.ONE)
+	var unprojected := (_stage.camera as Camera3D).unproject_position(pelvis) * (view_size / vp_size)
+	var correction := seat_on_screen - unprojected
 	actor.position += _stage.logical_to_world(correction)
 
 

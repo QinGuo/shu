@@ -2,6 +2,24 @@
   "schema_version": 1,
   "chapter_id": "ch03",
   "title": "第三章 · 问天剑坛与一百二十文",
+  "departure_memory": {
+    "speaker": "叶知闲",
+    "kind": "dialogue",
+    "npc_id": "mentor",
+    "hero_expr": "thoughtful",
+    "npc_expr": "happy",
+    "npc_emote": "none",
+    "text": "「砚秋，下山过万里桥，记得慢半步。桥上有挑担的，有抱孩子的，先给人留条路。」",
+    "replies": {
+      "break": "「第{beat}拍，{actor}赶在玄霄出剑前破了招。过万里桥，也先看谁要动手，别只盯着剑尖。」",
+      "stone_break": "「第{beat}拍，{actor}借剑石断了玄霄的势。下山过万里桥，也抬眼看看身边能借什么力。」",
+      "dodge": "「第{beat}拍，{actor}让开了玄霄落剑的地方。万里桥上人挤人，记得给旁人也留一步。」",
+      "guard": "「第{beat}拍，{actor}替{target}分担了玄霄的剑势。万里桥上若有人背后无路，你就站到他身旁去。」",
+      "hit": "「第{beat}拍，{target}挨了玄霄一剑。师父看得手心冒汗。过万里桥前，答应我，能让的先让半步。」",
+      "friendly_fire": "「第{beat}拍，玄霄的剑竟误伤了{target}。万里桥上可有行人，引开剑锋，先看身后。」",
+      "stone": "「第{beat}拍，{actor}用上了坛边的剑石。下山过万里桥，也记得先看看脚下。」"
+    }
+  },
   "scenes": {
     "story_ch3_m3_flashback": {
       "chapter": "第三章 · 问天剑坛",

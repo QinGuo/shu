@@ -89,6 +89,21 @@ var _before_drop: Wooden
 var _accepted_drop_plan: Dictionary
 
 
+func _closing_court_line() -> String:
+	if not get_meta("wentian_trial", false):
+		return super._closing_court_line()
+	if _battle.outcome not in ["胜", "victory"]:
+		return "再来一回。先让开红格，把青石留给第二剑。"
+	match str(wentian_review_fact().get("kind", "")):
+		"guard": return "方才那一剑，一个人接，哪有两个人接得稳。"
+		"dodge": return "只慢半步，剑就落空了。师父若是看见……"
+		"stone_break", "stone": return "听，剑石还在响。你竟把这座山也请来助阵了。"
+		"break": return "剑还没落，你就找到了空门。"
+		"friendly_fire": return "咱俩让开了，他的剑却收不住。"
+		"hit": return "下一回，别拿肩头去试他的剑。"
+	return "剑声停了。"
+
+
 func _init() -> void:
 	stage_script = WoodenStage
 
@@ -1144,11 +1159,16 @@ func _update_routes() -> void:
 		button.text = "%s · %s" % [arena.units[index].short_name, "走南路" if arena.is_south_route(index) else mid_label]
 	if _route_assignment != null:
 		_route_assignment.visible = not _running and arena.tick == 0
-		_route_assignment.text = "%s    %s" % [_routes[0].text, _routes[1].text]
+		var assignments: PackedStringArray = []
+		for route: Button in _routes:
+			assignments.append(route.text)
+		_route_assignment.text = "    ".join(assignments)
 		if show_form_in_summary:
 			_route_assignment.text += "    ·    起手 %s" % arena.form(arena.chosen).label
 	if _split_routes_button != null:
-		_split_routes_button.text = "交换分工" if arena.is_south_route(0) != arena.is_south_route(1) else "改为分路"
+		_split_routes_button.visible = _routes.size() >= 2
+		if _routes.size() >= 2:
+			_split_routes_button.text = "交换分工" if arena.is_south_route(0) != arena.is_south_route(1) else "改为分路"
 	if _cover_button != null:
 		_cover_button.disabled = _running or arena.tick > 0 or not arena.cover_available
 		_cover_button.set_pressed_no_signal(arena.cover_order)

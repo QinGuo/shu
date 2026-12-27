@@ -282,7 +282,7 @@ func _show_loss_feedback() -> void:
 		var event: Dictionary = row.events[hit]
 		var health: int = row.before[0].hp
 		_loss_review_button.text = "第 %d 拍失血 %d→%d · 回看" % [row.beat, health, health - event.damage]
-		_loss_review_button.tooltip_text = str(event.get("form", event.get("basic_attack", {}).get("label", "出手")))
+		_loss_review_button.tooltip_text = Review.attack_name(event)
 		break
 	_retry_suggestion = _duel.retry_suggestion(_deploy_cells[0], enable_opening_orders)
 	if _retry_suggestion.get("change", "") == "cell":
@@ -498,6 +498,11 @@ func _after_result() -> void:
 
 
 func _battle_status() -> String:
+	if not _review_rows.is_empty() and _review_rows.back().has("manual_round"):
+		var current: Dictionary = _review_rows.back()
+		if _duel.outcome.is_empty():
+			return "第 %d 回合 · 第 %d 拍" % [current.manual_round, current.beat]
+		return "共 %d 回合 · %d 拍" % [current.manual_round, current.beat]
 	return "第 %d/%d 拍" % [_duel.tick, _duel.beat_limit]
 
 
@@ -579,6 +584,10 @@ func _show_result() -> void:
 	var status := _duel.win_text if _duel.outcome == "胜" else _duel.loss_text
 	if enable_defeat_coaching:
 		status = VERDICTS.get(_duel.outcome, status)
+	# Long victory dialogue must not increase the minimum width of the entire battle panel.
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_status.size_flags_stretch_ratio = 3.0
 	_status.text = "%s   ·   %s" % [status, _battle_status()]
 	_start.text = "再试一局" if practice_mode else "收下回报"
 	_leave.text = _leave_label() if practice_mode else "收下回报"

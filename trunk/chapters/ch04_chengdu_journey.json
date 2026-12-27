@@ -2,6 +2,15 @@
   "schema_version": 1,
   "chapter_id": "ch04",
   "title": "第四章 · 锦官行旅与万里桥风波",
+  "bridge_call": {
+    "speaker": "江砚秋",
+    "kind": "dialogue",
+    "npc_id": "guantao",
+    "hero_expr": "determined",
+    "npc_expr": "serious",
+    "npc_emote": "qi",
+    "text": "桥下忽然响起急促的梆子声。「师叔，那边有人要凿船！武林会的帖子先替我收着，我去护船家上岸。」"
+  },
   "scenes": {
     "story_ch4_arrive_chengdu": {
       "chapter": "第四章 · 抵达锦官城",
@@ -38,7 +47,10 @@
           "text": "「正要查清成都水路官铁底细——祝掌柜尽管开路，左翼水道交给我！」"
         }
       ],
-      "choices": []
+      "choices": [],
+      "finish_label": "踏上万里桥 · 准备护船 ▶",
+      "finish_flags": {"journey_chengdu_arrived": true, "journey_in_chengdu": true},
+      "finish_msg": "已抵成都万里桥。先护船家，再查官铁来路。"
     },
     "story_ch4_m4_bridge": {
       "chapter": "第四章 · 锦官城万里桥",
@@ -84,7 +96,7 @@
       "choices": [
         {
           "label": "喝完三文钱醪糟汤，先随祝红缨回醉仙居对账点灯再看扣船公文",
-          "flags": {"heroine_hongying_1_done": true, "city_story_cd_bridge_done": true},
+          "flags": {"heroine_hongying_1_done": true, "city_story_cd_bridge_done": true, "ch4_bridge_ledger_done": true},
           "stats": {"affinity_hongying": 4, "mood": 6},
           "persona_obs": {"id": "obs_ch4_bridge", "phase": "p2", "deltas": {"EI": 1, "SN": 1}},
           "chronicle_event": {
@@ -191,7 +203,7 @@
       "choices": [
         {
           "label": "★ 放行急药船 · 按商栈互助担下风险：「救命药一刻不能耽误，官铁漏网我们用腿追回来！」",
-          "flags": {"rm_active": true, "rm_h4_seal": false},
+          "flags": {"rm_active": true, "rm_h4_seal": false, "ch4_port_decision_done": true},
           "stats": {"affinity_hongying": 6, "mood": 6},
           "persona_obs": {"id": "obs_ch4_h4", "phase": "p2", "deltas": {"TF": -1, "JP": -1}},
           "chronicle_event": {
@@ -201,12 +213,12 @@
             "summary": "拒绝借官威封埠，在万里桥冒风险放行川西急需的救命药船，保住红缨商栈信诺。",
             "args": {"decision": "release"}
           },
-            "finish_msg": "保住鲜药抢运入城，祝红缨眼中亮起信任：「这才像敢扛事的同道！」",
-            "next_action": "story_ch4_q_xiaotang_clinic"
+            "finish_msg": "保住鲜药抢运入城，祝红缨眼中亮起信任！可先在锦官城整备 [K] 或探武侯祠，再赴夜市巡诊与陆沉舟三刀之约。",
+            "next_action": ""
           },
           {
             "label": "★ 强硬封埠扣船 · 先断绝一切私铁流出（暗影蒙尘 +25 · 攻势激增）",
-            "flags": {"rm_active": true, "rm_h4_seal": true},
+            "flags": {"rm_active": true, "rm_h4_seal": true, "ch4_port_decision_done": true},
             "stats": {"attack": 2, "understanding": 1, "affinity_hongying": -2},
             "persona_obs": {"id": "obs_ch4_h4", "phase": "p2", "deltas": {"TF": 1, "JP": 1}},
             "chronicle_event": {
@@ -216,8 +228,8 @@
               "summary": "坚持动用铁令封锁万里桥码头彻查走私官铁，致药船延误损毁，祝红缨心冷收回商栈备用铜钥匙。",
               "args": {"decision": "seal"}
             },
-            "finish_msg": "铁链哗啦封死港口，走私头目无处遁形——可祝红缨枪尖挑走封条，声音冷得像冰。",
-            "next_action": "story_ch4_q_xiaotang_clinic"
+            "finish_msg": "铁链哗啦封死港口，祝红缨声音冷得像冰。可先在锦官城整备 [K]，再赴夜市巡诊与陆沉舟三刀之约。",
+            "next_action": ""
           }
       ]
     },
@@ -268,7 +280,8 @@
             "summary": "陪唐小棠在锦官夜市辨明湿寒急瘴并当街熬汤救治十余名码头挑夫。",
             "args": {"method": "medical"}
           },
-          "finish_msg": "热汤一下肚挑夫便止了冷颤，唐小棠额角沾灰却笑得格外明亮。"
+          "finish_msg": "热汤一下肚挑夫便止了冷颤，唐小棠额角沾灰却笑得格外明亮。",
+          "next_action": "story_ch4_lu_arena_prep"
         },
         {
           "label": "【商栈人情】亮出醉仙居名帖向老药铺赊齐苍术陈皮、手写实账平息囤药风波",
@@ -282,7 +295,8 @@
             "summary": "借醉仙居信用替唐小棠担保赊齐紧缺药材并记清街坊账目，稳住锦官夜市。",
             "args": {"method": "merchant"}
           },
-          "finish_msg": "老药铺当场开柜放药，满街商贩与挑夫纷纷齐声道谢。"
+          "finish_msg": "老药铺当场开柜放药，满街商贩与挑夫纷纷齐声道谢。",
+          "next_action": "story_ch4_lu_arena_prep"
         },
         {
           "label": "【观察破谣】顺水渍追查湿霉樟木来源并当众揪出借谣抬价的泼皮，护住小棠药摊",
@@ -296,7 +310,47 @@
             "summary": "勘明湿霉源头当街拆穿囤药造谣者，护助唐小棠义诊顺利收尾。",
             "args": {"method": "investigate"}
           },
-          "finish_msg": "谣言不攻自破，挑夫们服下药汤后纷纷安稳散去。"
+          "finish_msg": "谣言不攻自破，挑夫们服下药汤后纷纷安稳散去。",
+          "next_action": "story_ch4_lu_arena_prep"
+        }
+      ]
+    },
+    "story_ch4_lu_arena_prep": {
+      "chapter": "第四章 · 川蜀武林会",
+      "title": "万里桥比武台 · 三刀与高台铁缆",
+      "backdrop": "res://assets/art/battle_plates/plate_chengdu_wanli.webp",
+      "allow_skip": true,
+      "beats": [
+        {
+          "speaker": "陆沉舟",
+          "kind": "dialogue",
+          "npc_id": "lu_chenzhou",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "fx": "sword_draw",
+          "text": "比武台鼓声骤歇，陆沉舟提厚背重刀立定石坪：「蜀山少侠既敢替锦官百姓出头，且接我西川三刀！锦江神射手会在三格之外盯紧你侧翼——莫要大意。」"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "dialogue",
+          "npc_id": "xiaotang",
+          "hero_expr": "determined",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "你压低嗓音提醒同行：「抬头看二楼悬梁——[2,1] 处那座观台玄铁暗锁正绷得笔直！台下暗桩想逼陆前辈失手伤人。战中贴近或斩断玄铁暗锁，便能震碎他的护体刀罡、打断第三刀蓄势！」"
+        }
+      ],
+      "choices": [
+        {
+          "label": "★ 观摩西川重刀起势 · 蓄锐登台（本战攻击 +1） ▶",
+          "flags": {"ch4_boon_atk": true, "ch4_boon_qi": false, "ch4_boon_city": false},
+          "finish_msg": "看准重刀落点与高台铁缆，提剑登台！"
+        },
+        {
+          "label": "静心调匀听雨内息 · 聚气登台（本战初始真气 +20） ▶",
+          "flags": {"ch4_boon_atk": false, "ch4_boon_qi": true, "ch4_boon_city": false},
+          "finish_msg": "内息澄明充盈，从容登台应战！"
         }
       ]
     },
@@ -305,6 +359,15 @@
       "title": "三刀破玄铁锁 · 焦边暗账与赤卫玄铁令",
       "backdrop": "res://assets/art/battle_plates/plate_autumn_arena.webp",
       "allow_skip": false,
+      "arena_replies": {
+        "stone_break": "比武台三刀定胜负，第{beat}拍你直取观台玄铁暗锁，一剑斩断天衡暗桩扣住的断缆机括！陆沉舟第三刀顺势劈裂残锁，收刀朗笑：「好眼力！第{beat}拍那一剑既破我刀罡，又护住看台百姓——这卷西川《断水斩浪刀》，托付给你了！」",
+        "break": "比武台三刀交锋，第{beat}拍你正面硬撼破开陆沉舟刀势！他顺势反劈观台玄铁暗锁，震落悬梁危机，拱手赞道：「第{beat}拍断招干脆利落！这卷西川《断水斩浪刀》，托付给你了！」",
+        "dodge": "比武台三刀凌厉，第{beat}拍你侧步让开重刀锁格，反叫暗桩机括露了破绽！陆沉舟收刀大笑：「第{beat}拍让刀极稳，蜀山步法名不虚传——这卷《断水斩浪刀》，请收好！」",
+        "guard": "比武台风声急骤，第{beat}拍你与同门并肩硬接下沉重刀锋，替台下百姓稳住阵脚！陆沉舟颔首收刀：「第{beat}拍并肩担刀，有义气！这卷《断水斩浪刀》，托付给你了！」",
+        "stone": "比武台局势险峻，第{beat}拍你率先震断观台玄铁暗锁，拆去天衡暗桩的机关！陆沉舟赞声收刀：「识得机关便不坠人局——这卷西川《断水斩浪刀》，托付给你了！」",
+        "friendly_fire": "比武台刀箭交错，第{beat}拍你借势引刀反制敌阵，看台众人齐声叫好！陆沉舟收刀拱手：「第{beat}拍借力打力好本事——这卷《断水斩浪刀》，托付给你了！」",
+        "hit": "比武台三刀定音，第{beat}拍硬接过西川重刀后，你一眼看破台下暗桩扣住悬梁玄铁缆！陆沉舟顺势劈裂残锁，拱手道：「硬骨头好眼力——这卷《断水斩浪刀》，托付给你了！」"
+      },
       "beats": [
         {
           "speaker": "陆沉舟",
@@ -333,11 +396,35 @@
           "npc_expr": "serious",
           "npc_emote": "sparkle",
           "text": "次日送别东渡船头，祝红缨留在成都坐镇三十二家商栈与护住周师傅，临行前把祖父遗下的那块「赤卫玄铁令」拍进你掌心：「替我带到临安孤山查清十年前谁卖了老赤卫——查完之后，务必捎车送还于我，我在川西等你北上。」"
+        },
+        {
+          "speaker": "叶知闲 · 蜀山回音",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "happy",
+          "npc_expr": "happy",
+          "npc_emote": "heart",
+          "text": "登船前余观涛从锦官驿匣取出一枚薄笺——竟是叶知闲预先托蜀道商栈留下的嘱托：「出山第一阵，不必求快；能看清刀后之人，便算没白喝听雨廊的茶。」信封夹层里还静静折着沈听岚备下的一块松脂擦剑布。"
         }
       ],
       "choices": [
         {
-          "label": "收妥赤卫玄铁令与半本焦边暗账，沿江东渡赴临安（立誓护周师傅安危）",
+          "label": "★ 当场将《断水斩浪刀》装入剑匣，并托驿马捎一封锦官家书回蜀山听雨廊 ▶",
+          "equip_martial_slot": "blade_wave",
+          "flags": {"journey_chengdu_cleared": true, "ch4_shushan_home_letter_sent": true},
+          "stats": {"sword": 2, "affinity_hongying": 3, "affinity_tinglan": 2},
+          "persona_obs": {"id": "obs_ch4_post", "phase": "p2", "deltas": {"SN": 1, "TF": -1}},
+          "chronicle_event": {
+            "id": "ev_ch4_lu_reversal",
+            "chapter": 4,
+            "tag": "锦官反转",
+            "summary": "试剑台识破机括逼试，承接《断水斩浪刀》并装入剑匣，捎家书回蜀山后携半本《天衡暗账》与赤卫玄铁令赴临安。",
+            "args": {"home_letter": true}
+          },
+          "finish_msg": "已捎家书回听雨廊并收妥赤卫玄铁令与半本《天衡暗账》，买舟东下临安西湖！"
+        },
+        {
+          "label": "收妥谱卷与赤卫玄铁令，暂不改动剑匣配招，沿江东渡赴临安",
           "flags": {"journey_chengdu_cleared": true},
           "stats": {"sword": 2, "affinity_hongying": 3},
           "persona_obs": {"id": "obs_ch4_post", "phase": "p2", "deltas": {"SN": 1, "TF": -1}},
@@ -345,8 +432,8 @@
             "id": "ev_ch4_lu_reversal",
             "chapter": 4,
             "tag": "锦官反转",
-            "summary": "试剑台识破机括逼试，承接《断水斩浪刀》与半本焦边《天衡暗账》，受祝红缨托付赤卫玄铁令赴临安。",
-            "args": {}
+            "summary": "试剑台识破机括逼试，承接《断水斩浪刀》谱卷与半本焦边《天衡暗账》，受祝红缨托付赤卫玄铁令赴临安。",
+            "args": {"home_letter": false}
           },
           "finish_msg": "接过赤卫玄铁令与半本《天衡暗账》，买舟东下临安西湖！"
         }

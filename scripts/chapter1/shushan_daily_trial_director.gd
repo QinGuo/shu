@@ -77,6 +77,28 @@ const DAILY_MODIFIERS: Array[Dictionary] = [
 		"awaken_combo": true,
 		"score_bonus": 120,
 	},
+	{
+		"id": "mod_grandmaster_gambit",
+		"title": "宗师试剑",
+		"desc": "二周目宗师难度：敌阵全员 +6 气血与 +2 护盾，但开局满气 100 且解锁二阶合击。",
+		"start_qi": 100,
+		"round_limit": 5,
+		"enemy_hp_delta": 6,
+		"enemy_shield_delta": 2,
+		"awaken_combo": true,
+		"score_bonus": 260,
+	},
+	{
+		"id": "mod_qi_drought_edge",
+		"title": "枯禅破障",
+		"desc": "压气砺剑：开战仅 60 真气，考验善用地利格回气与绕背积势决胜。",
+		"start_qi": 60,
+		"round_limit": 5,
+		"enemy_hp_delta": 3,
+		"enemy_shield_delta": 1,
+		"awaken_combo": false,
+		"score_bonus": 240,
+	},
 ]
 
 const ENEMY_SQUADS: Array[Dictionary] = [

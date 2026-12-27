@@ -64,8 +64,9 @@ func _settle_staged_push(shove: Dictionary) -> void:
 	super._settle_staged_push(shove)
 	if _exchange_readout.get("event", {}).get("push", {}) != shove:
 		return
-	if not str(shove.blocker).is_empty():
-		_exchange_readout.detail += " · " + str(shove.blocker)
+	var blocker := str(shove.get("blocker", ""))
+	if not blocker.is_empty():
+		_exchange_readout.detail += " · " + blocker
 	elif shove.steps > 0:
 		_exchange_readout.detail += " · 击退 %d 格" % shove.steps
 	_strike_layer.queue_redraw()

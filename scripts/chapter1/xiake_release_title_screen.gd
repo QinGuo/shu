@@ -50,6 +50,7 @@ var _selected_mode: String = "journey"
 var _compendium_drawer: Control
 var _compendium_btn: Button
 var _onboarding_modal: Control
+var _confirm_start: Button
 var _mode_cards: Dictionary = {}
 var _diff_buttons: Dictionary = {}
 var _diff_desc_lbl: Label
@@ -75,18 +76,6 @@ func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	z_index = 25
-
-
-func _process(delta: float) -> void:
-	if not is_instance_valid(_bg_far_rect):
-		return
-	_parallax_t += delta
-	var dx := sin(_parallax_t * 0.35) * 8.0
-	var dy := cos(_parallax_t * 0.24) * 2.5
-	_bg_far_rect.offset_left = dx
-	_bg_far_rect.offset_right = dx
-	_bg_far_rect.offset_top = dy
-	_bg_far_rect.offset_bottom = dy
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -249,10 +238,7 @@ func setup(ctx: Dictionary) -> void:
 		var art := TextureRect.new()
 		art.name = "ReleaseCoverArt"
 		art.texture = mountains_tex
-		art.anchor_left = -0.02
-		art.anchor_right = 1.02
-		art.anchor_top = -0.02
-		art.anchor_bottom = 1.02
+		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -643,7 +629,7 @@ func _build_onboarding_modal() -> void:
 	title_box.add_theme_constant_override("separation", 2)
 	hdr.add_child(title_box)
 	title_box.add_child(_lbl("启程引路 · 选择你的蜀山之路", 24, Color("#24201b")))
-	title_box.add_child(_lbl("先定主线篇章与手感预设，亦可随时在游戏内「系统设置」调整。", 15, Color("#4b5a52")))
+	title_box.add_child(_lbl("初次游玩推荐十章。开局后可在「系统设置」调整难度与速度。", 15, Color("#4b5a52")))
 	var cls_b := _btn("返回封面", "CloseOnboardingBtn", _close_onboarding_modal, Color("#e8dec8"), Color("#dfd0b2"), Color("#9a855c"), 1, Color("#2b261f"), 13, 36)
 	hdr.add_child(cls_b)
 
@@ -659,7 +645,7 @@ func _build_onboarding_modal() -> void:
 			"OnboardModeJourneyBtn",
 			"完整江湖 · 十章主线",
 			"首推",
-			"【十章全程配音】从第零章溪畔夜雨起程 → 蜀山拜师 → 成都/杭州双城 → 苍玄古坛 → 天衡绝顶 → 雁门北关 → 江湖判词",
+			"从第零章「溪畔夜雨」起，随师父登蜀山。游双城，过苍玄古坛，再赴天衡绝顶、雁门北关。",
 		],
 		[
 			"year",
@@ -780,7 +766,8 @@ func _build_onboarding_modal() -> void:
 	var pro_cb := func() -> void:
 		_close_onboarding_modal()
 		_invoke("on_start_journey")
-	var pro_btn := _btn("七章速通（跳序章直入山门）", "OnboardStartPrologueBtn", pro_cb, Color("#255849"), Color("#2f6e5b"), GOLD, 1, CREAM_INK, 13, 44)
+	var pro_btn := _btn("七章速通 · 从拜师到围炉", "OnboardStartPrologueBtn", pro_cb, Color("#255849"), Color("#2f6e5b"), GOLD, 1, CREAM_INK, 14, 44)
+	pro_btn.tooltip_text = "跳过序章，从第一章蜀山拜师起步。苍玄古坛之后围炉收卷。"
 	foot.add_child(pro_btn)
 
 	var f_sp := Control.new()
@@ -793,14 +780,16 @@ func _build_onboarding_modal() -> void:
 			_invoke("on_start_year")
 		else:
 			_invoke("on_start_prologue")
-	var start_b := _btn("★  踏入蜀山，开启江湖 ▶", "OnboardConfirmStartBtn", start_cb, VERMILION, VERMILION_HOVER, GOLD_BRIGHT, 2, CREAM_INK, 16, 48)
-	start_b.custom_minimum_size.x = 260
-	foot.add_child(start_b)
+	_confirm_start = _btn("", "OnboardConfirmStartBtn", start_cb, VERMILION, VERMILION_HOVER, GOLD_BRIGHT, 2, CREAM_INK, 16, 48)
+	_confirm_start.custom_minimum_size.x = 260
+	foot.add_child(_confirm_start)
 
 	_sync_onboarding_visuals()
 
 
 func _sync_onboarding_visuals() -> void:
+	if is_instance_valid(_confirm_start):
+		_confirm_start.text = "开启蜀山一年养成 ▶" if _selected_mode == "year" else "开启十章 · 从溪畔夜雨起 ▶"
 	for mid: String in _mode_cards.keys():
 		var info := _mode_cards[mid] as Dictionary
 		var b := info["btn"] as Button

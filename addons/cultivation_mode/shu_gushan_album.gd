@@ -57,6 +57,10 @@ func show_frame(id: String) -> void:
 	frame = id
 	var crop := AtlasTexture.new()
 	crop.atlas = SHEET
-	crop.region = REGIONS[id]
+	var r: Rect2 = REGIONS[id]
+	var ts := SHEET.get_size()
+	var sx := ts.x / 1536.0
+	var sy := ts.y / 1024.0
+	crop.region = Rect2(r.position.x * sx, r.position.y * sy, r.size.x * sx, r.size.y * sy)
 	crop.filter_clip = true
 	_ink.texture = crop

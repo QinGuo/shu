@@ -128,9 +128,10 @@ func _rebuild() -> void:
 	hdr.add_child(_btn("合上 [Esc]", "TowerCloseButton", func() -> void: closed.emit(), false))
 
 	# Companion Bar
-	var comp_bar := HBoxContainer.new()
+	var comp_bar := HFlowContainer.new()
 	comp_bar.name = "TowerCompanionBar"
-	comp_bar.add_theme_constant_override("separation", 8)
+	comp_bar.add_theme_constant_override("h_separation", 6)
+	comp_bar.add_theme_constant_override("v_separation", 5)
 	root.add_child(comp_bar)
 	var cl := _lbl("战前点将：", 15, INK)
 	cl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -151,9 +152,10 @@ func _rebuild() -> void:
 	var oaths_active: Array = _run.get("oaths", []) as Array
 	var cur_cleared := int(_run.get("cleared_floors", 0))
 	var oaths_locked := cur_cleared > 0 or bool(_run.get("completed", false))
-	var oath_bar := HBoxContainer.new()
+	var oath_bar := HFlowContainer.new()
 	oath_bar.name = "TowerOathBar"
-	oath_bar.add_theme_constant_override("separation", 6)
+	oath_bar.add_theme_constant_override("h_separation", 6)
+	oath_bar.add_theme_constant_override("v_separation", 5)
 	root.add_child(oath_bar)
 	var olbl := _lbl("试剑之约：", 15, CRIMSON)
 	olbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER

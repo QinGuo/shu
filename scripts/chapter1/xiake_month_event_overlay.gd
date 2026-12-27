@@ -1453,8 +1453,8 @@ class _EventInkCol extends Control:
 		var font := get_theme_default_font()
 		var chars := label_txt.split("\n")
 		for ci in chars.size():
-			draw_string(font, Vector2(4.0, 13.0 + ci * 12.0), chars[ci], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#2a221b"))
-		var bar_top := 12.0 + chars.size() * 12.0
+			draw_string(font, Vector2(4.0, roundf(14.0 + ci * 13.0)), chars[ci], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#1e1711"))
+		var bar_top := 13.0 + chars.size() * 13.0
 		var bar_h := maxf(16.0, size.y - bar_top - 4.0)
 		var bx := 7.0
 		draw_rect(Rect2(bx, bar_top, 6.0, bar_h), Color(0.74, 0.68, 0.54, 0.45))
@@ -1467,7 +1467,7 @@ class _EventInkCol extends Control:
 		draw_rect(Rect2(bx, bar_top + bar_h - fh, 6.0, fh), col)
 		if delta != 0:
 			var ds := ("+%d" % delta) if delta > 0 else ("%d" % delta)
-			draw_string(font, Vector2(0.0, size.y - 1.0), ds, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#b83328") if delta > 0 else Color("#4a5e78"))
+			draw_string(font, Vector2(0.0, roundf(size.y - 1.0)), ds, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#b83328") if delta > 0 else Color("#354860"))
 
 
 class _EventStatsScrollBar extends Control:

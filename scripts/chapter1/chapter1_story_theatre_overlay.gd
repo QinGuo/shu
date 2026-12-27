@@ -743,10 +743,8 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	if is_instance_valid(_bg_rect) and _bg_rect.size.x > 16.0 and _bg_rect.size.y > 16.0:
-		_ken_burns_t += delta
-		var zoom := (1.032 + 0.024 * sin(_ken_burns_t * 0.22)) if _has_story_cg else (1.012 + 0.010 * sin(_ken_burns_t * 0.18))
-		_bg_rect.pivot_offset = _bg_rect.size * 0.5 + Vector2(sin(_ken_burns_t * 0.16) * 18.0, cos(_ken_burns_t * 0.13) * 10.0)
-		_bg_rect.scale = Vector2(zoom, zoom)
+		_bg_rect.pivot_offset = _bg_rect.size * 0.5
+		_bg_rect.scale = Vector2.ONE
 	if not _typing_done and is_instance_valid(_text_lbl):
 		_typing_chars += delta * TYPEWRITER_CPS
 		var total_chars := _text_lbl.get_total_character_count()

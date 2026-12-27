@@ -15,10 +15,10 @@ const SCENE_WALK_BOUNDS := {
 }
 
 const NPC_NAMES := {
-	"tinglan": "苏听岚",
+	"tinglan": "沈听岚",
 	"xiaotang": "唐小棠",
 	"yunzhou": "顾云舟",
-	"mentor": "叶师叔",
+	"mentor": "师父叶知闲",
 	"guantao": "余观涛",
 }
 
@@ -159,11 +159,21 @@ func _build_prompt_pill() -> void:
 	var sb_h := sb.duplicate() as StyleBoxFlat
 	sb_h.border_color = ACCENT_CRIMSON
 	_prompt_pill.add_theme_stylebox_override("hover", sb_h)
-	_prompt_pill.pressed.connect(func() -> void:
-		if not _nearest_npc.is_empty():
-			npc_interact_requested.emit(str(_nearest_npc.get("id", "")))
-	)
+	_prompt_pill.pressed.connect(_interact_with_nearest)
 	add_child(_prompt_pill)
+
+
+func _interact_with_nearest() -> void:
+	if _locked or _popover_open or _nearest_npc.is_empty():
+		return
+	var cid := str(_nearest_npc.get("id", ""))
+	if cid == "mentor":
+		# Use the scene's availability and action binding, including later mentor lessons.
+		var button := _nearest_npc.get("btn") as Button
+		if is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled:
+			button.pressed.emit()
+		return
+	npc_interact_requested.emit(cid)
 
 
 func _sync_initial_layout() -> void:
@@ -228,7 +238,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var ke := event as InputEventKey
 		if ke.pressed and not ke.echo and ke.keycode in [KEY_E, KEY_ENTER]:
 			if not _nearest_npc.is_empty():
-				npc_interact_requested.emit(str(_nearest_npc.get("id", "")))
+				_interact_with_nearest()
 				get_viewport().set_input_as_handled()
 
 
@@ -356,6 +366,10 @@ func _update_nearest_npc() -> void:
 		var rect: TextureRect = entry.get("rect") as TextureRect
 		if not is_instance_valid(rect) or not rect.visible:
 			continue
+		if entry.id == "mentor":
+			var button := entry.get("btn") as Button
+			if not is_instance_valid(button) or not button.is_visible_in_tree() or button.disabled:
+				continue
 		var n_cx := rect.position.x + rect.size.x * 0.5
 		var dx := absf(hero_cx - n_cx)
 		if dx < best_dx:

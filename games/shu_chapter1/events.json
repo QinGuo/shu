@@ -39,7 +39,7 @@
         "options": [
           {
             "id": "take_lesson",
-            "label": "坐下来，随师父调息（精力8 · 1时辰）",
+            "label": "调息 1 时辰 · 精力−8，理解+1，下次练剑修为+6",
             "next": "lesson_taken",
             "action": "claim_mentor_lesson",
             "conditions": {
@@ -92,7 +92,8 @@
         "type": "end",
         "text": "这番话先记在心里。下一次修习，看看剑势是否更稳。",
         "set_flags": {
-          "mentor_lesson_heard": true
+          "mentor_lesson_heard": true,
+          "journey_mentor_seen": true
         }
       }
     }

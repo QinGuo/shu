@@ -23,6 +23,34 @@
     "result": "你走近叶知闲，听他讲起方才那一剑。",
     "character": "mentor_zhixian"
   },
+  "journey_mentor_tip": {
+    "label": "慢半步 · 听师父说剑",
+    "description": "先听一席话，再选随师父调息或自行练剑。调息耗 1 时辰、8 精力，理解 +1，下次练剑修为 +6。",
+    "scenes": [
+      "tingyu_corridor"
+    ],
+    "menu": true,
+    "duration": 0,
+    "costs": {},
+    "gains": {},
+    "conditions": {
+      "stats_gte": {},
+      "flags": {
+        "journey_mode": true,
+        "journey_initiated": true,
+        "journey_mentor_seen": false,
+        "mentor_lesson_accepted": false,
+        "courtyard_human_won": false
+      }
+    },
+    "set_flags": {},
+    "once_key": "",
+    "bonuses": [],
+    "event": "mentor_tip",
+    "target_scene": "",
+    "result": "你走近叶知闲，听他讲起方才那一剑。",
+    "character": "mentor_zhixian"
+  },
   "claim_mentor_lesson": {
     "label": "随师父调息",
     "description": "选择坐下听雨调息，消耗8精力、推进1时辰、理解+1；下一套剑法可验证一次+6修为。",

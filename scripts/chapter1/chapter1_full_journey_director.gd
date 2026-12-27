@@ -167,7 +167,7 @@ const STORY_SCENES: Dictionary = {
 				"hero_expr": "proud",
 				"npc_expr": "happy",
 				"npc_emote": "sparkle",
-				"text": "松院收剑入鞘，沈听岚赞许点头：「绕背破招与合击章法已有几分火候，师父说你已够格登问天剑坛一试真锋。」",
+				"text": "松院收剑入鞘，沈听岚赞许点头：「师父看了咱们这一场，说你已够格登问天剑坛一试真锋。」",
 			},
 			{
 				"speaker": "叶知闲",
@@ -270,7 +270,7 @@ const STORY_SCENES: Dictionary = {
 		],
 		"finish_label": "★ 步入成都长卷 · 开始游历与战斗 ▶",
 		"finish_stats": {"mood": 8},
-		"finish_flags": {"journey_chengdu_arrived": true, "chengdu_visited": true},
+		"finish_flags": {"journey_chengdu_arrived": true, "chengdu_visited": true, "journey_in_chengdu": true},
 		"finish_msg": "已抵达成都城！可自由逛坊市、点「★ 城中偶遇」或从左下主线战牌开战。",
 	},
 	"story_arrive_hangzhou": {
@@ -417,14 +417,16 @@ const STORY_SCENES: Dictionary = {
 			{
 				"label": "★ 放行药船、替祝红缨担下偏仓夜查，再战陆沉舟（红缨情义 +8 · 心情 +6） ▶",
 				"stats": {"affinity_hongying": 8, "mood": 6},
-				"flags": {"rm_active": true, "rm_h4_seal": false},
-				"finish_msg": "放行药船并接过偏仓夜账，随即拔剑迎战陆沉舟！",
+				"flags": {"rm_active": true, "rm_h4_seal": false, "ch2_chengdu_pre_done": true},
+				"next_action": "story_ch4_lu_arena_prep",
+				"finish_msg": "放行药船并接过偏仓夜账，先定登台方略再战陆沉舟！",
 			},
 			{
 				"label": "冷心落锁、强封万里桥码头再登比武台（剑术 +2 · 蒙尘 +25 · 红缨裂痕）",
 				"stats": {"sword": 2},
-				"flags": {"rm_active": true, "rm_h4_seal": true},
-				"finish_msg": "强封万里桥码头（蒙尘 +25），带冷锋登上锦官比武台！",
+				"flags": {"rm_active": true, "rm_h4_seal": true, "ch2_chengdu_pre_done": true},
+				"next_action": "story_ch4_lu_arena_prep",
+				"finish_msg": "强封万里桥码头（蒙尘 +25），先定登台方略再登锦官比武台！",
 			},
 		],
 	},
@@ -433,6 +435,15 @@ const STORY_SCENES: Dictionary = {
 		"title": "断水斩浪 · 刀剑相赠",
 		"backdrop": "res://assets/art/battle_plates/plate_chengdu_wanli.webp",
 		"allow_skip": true,
+		"arena_replies": {
+			"stone_break": "陆沉舟收刀朗笑：「第{beat}拍那一剑直取观台玄铁暗锁，既破我刀罡又断暗桩夹制！这路「断水斩浪刀」残卷便托付给你了。」",
+			"break": "陆沉舟收刀赞叹：「第{beat}拍正面破开重刀蓄势，干脆利落！这路「断水斩浪刀」残卷便托付给你了。」",
+			"dodge": "陆沉舟收刀大笑：「第{beat}拍侧步让刀不贪半步，蜀山步法果然稳健！这路「断水斩浪刀」残卷便托付给你了。」",
+			"guard": "陆沉舟收刀颔首：「第{beat}拍与同门并肩稳接重刀，有骨气有义气！这路「断水斩浪刀」残卷便托付给你了。」",
+			"stone": "陆沉舟拱手赞道：「第{beat}拍先斩玄铁暗锁拆局，眼力不在刀锋之下！这路「断水斩浪刀」残卷便托付给你了。」",
+			"friendly_fire": "陆沉舟大笑收刀：「第{beat}拍借势反制刀箭夹击，好胆色！这路「断水斩浪刀」残卷便托付给你了。」",
+			"hit": "陆沉舟将厚背重刀收入鞘中：「第{beat}拍硬接我西川重刀稳住阵脚！这路「断水斩浪刀」残卷便托付给你了。」",
+		},
 		"beats": [
 			{
 				"speaker": "陆沉舟",
@@ -469,15 +480,16 @@ const STORY_SCENES: Dictionary = {
 		],
 		"choices": [
 			{
-				"label": "留醉仙居喝汤对账，并回听岚一封私信报平安（红缨 +6 · 听岚 +6） ▶",
+				"label": "★ 当场将《断水斩浪刀》装入剑匣，留醉仙居喝汤并回听岚私信报平安（红缨 +6 · 听岚 +6） ▶",
+				"equip_martial_slot": "blade_wave",
 				"stats": {"affinity_hongying": 6, "affinity_tinglan": 6},
-				"flags": {"rm_active": true, "rm_h2_b": false, "rm_l4_official": false},
+				"flags": {"rm_active": true, "rm_h2_b": false, "rm_l4_official": false, "ch2_chengdu_post_done": true, "ch4_shushan_home_letter_sent": true},
 				"finish_msg": "饮完暖汤又寄出私信，收剑记名返回江湖舆图！",
 			},
 			{
 				"label": "抱拳辞行早赴东路，仅按公文例式回函蜀山（感悟 +1）",
 				"stats": {"understanding": 1},
-				"flags": {"rm_active": true, "rm_h2_b": true, "rm_l4_official": true},
+				"flags": {"rm_active": true, "rm_h2_b": true, "rm_l4_official": true, "ch2_chengdu_post_done": true},
 				"finish_msg": "只复公文即刻启程，返回江湖舆图。",
 			},
 		],
@@ -3308,6 +3320,583 @@ const STORY_SCENES: Dictionary = {
 		],
 		"finish_label": "★ 护鼎试火 · 丹霞炼炉坪 ▶",
 	},
+	# --- 临安 / 锦官市井支线（源自 story/sub/）---
+	"story_sub_hz_liangzhu_dream": {
+		"chapter": "临安市井 · 良渚一梦",
+		"title": "良渚一梦 · 史前水泽",
+		"backdrop": "res://assets/art/battle_plates/plate_hangzhou_three_pools.webp",
+		"allow_skip": true,
+		"beats": [
+			{
+				"kind": "narration",
+				"speaker": "【旁白】",
+				"npc_id": "chuxi",
+				"hero_expr": "surprised",
+				"npc_expr": "thoughtful",
+				"npc_emote": "none",
+				"text": "书案上的仿琮玉镇微凉，江砚秋与林楚汐恍惚入梦，眼前化作烟波浩渺的良渚水泽。田埂外风起水凉，背着旧苇席的种稻人稻生正焦急俯察堤脚。",
+			},
+			{
+				"speaker": "林楚汐",
+				"npc_id": "chuxi",
+				"hero_expr": "thoughtful",
+				"npc_expr": "serious",
+				"npc_emote": "qi",
+				"text": "林楚汐蹲身按了按湿泥：「土先发凉，暗水已沿稻田水口往里渗。稻生叔守着阿母留下的苇席，怕是一夜都不敢合眼。」",
+			},
+			{
+				"speaker": "林楚汐",
+				"npc_id": "chuxi",
+				"hero_expr": "serious",
+				"npc_expr": "happy",
+				"npc_emote": "sparkle",
+				"text": "「砚秋，趁天光未亮——我们是先帮稻生垫土护住水口堤脚，还是先帮他把近水一茬早稻抢收上高坡？」",
+			},
+		],
+		"choices": [
+			{
+				"label": "先垫石封土护住水口，替整片稻泽守住根基",
+				"stats": {"cultivation": 2},
+				"flags": {"sub_hz_liangzhu_dream_done": true},
+				"persona_obs": {"id": "sub_hz_liangzhu_dike", "deltas": {"SN": 1, "JP": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_hz_liangzhu_dream", "chapter": 5, "tag": "市井", "summary": "在良渚水泽梦境中偕林楚汐垫石护堤，稳住水口。"},
+				"finish_msg": "修为 +2 · 已记下「良渚水泽 · 护堤」见闻。",
+				"react_beats": [
+					{
+						"speaker": "林楚汐",
+						"npc_id": "chuxi",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「堤脚稳住了，水声也缓了下来。梦醒之后，这方仿琮玉镇怕是还带着苇草清香。」",
+					},
+				],
+			},
+			{
+				"label": "先助稻生抢收近水早稻，保住今岁口粮",
+				"stats": {"cultivation": 1, "mood": 5},
+				"flags": {"sub_hz_liangzhu_dream_done": true},
+				"persona_obs": {"id": "sub_hz_liangzhu_harvest", "deltas": {"TF": -1, "EI": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_hz_liangzhu_dream", "chapter": 5, "tag": "市井", "summary": "在良渚水泽梦境中偕林楚汐抢收早稻，保住农家生计。"},
+				"finish_msg": "修为 +1 · 心情 +5 · 已记下「良渚水泽 · 抢稻」见闻。",
+				"react_beats": [
+					{
+						"speaker": "林楚汐",
+						"npc_id": "chuxi",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「稻生连声道谢，把新编的草绳塞给我们记路。原来千里烟波里，人情总比传说更暖。」",
+					},
+				],
+			},
+		],
+		"finish_label": "★ 收起仿琮梦记 ▶",
+	},
+	"story_sub_hz_east_lantern": {
+		"chapter": "临安市井 · 东岸水路",
+		"title": "东岸水路 · 长桥编篮",
+		"backdrop": "res://assets/art/battle_plates/plate_hangzhou_lotus_yard.webp",
+		"allow_skip": true,
+		"beats": [
+			{
+				"kind": "narration",
+				"speaker": "【旁白】",
+				"npc_id": "liu_qianshang",
+				"hero_expr": "neutral",
+				"npc_expr": "happy",
+				"npc_emote": "none",
+				"text": "柳浪闻莺转过长桥水口，两道水流在石墩旁分合。提着酒葫芦的柳千盏斜倚柳干，朝岸边低头看叶的蒋晓藻与补篮的姚荻青抬了抬下巴。",
+			},
+			{
+				"speaker": "柳千盏",
+				"npc_id": "liu_qianshang",
+				"hero_expr": "thoughtful",
+				"npc_expr": "happy",
+				"npc_emote": "sparkle",
+				"text": "柳千盏笑吟吟晃着酒盏：「小友瞧仔仔细细——桥洞里的落叶打转又退回芦脚，柳篮底下的旧孔反倒是用来放水的。世间不少裂口与旧孔，混在一起最难辨。」",
+			},
+			{
+				"speaker": "柳千盏",
+				"npc_id": "liu_qianshang",
+				"hero_expr": "happy",
+				"npc_expr": "happy",
+				"npc_emote": "none",
+				"text": "「趁水面还浅，你打算先帮蒋晓藻清开松枝留记号，还是帮姚荻青沿旧孔补一道柳边？」",
+			},
+		],
+		"choices": [
+			{
+				"label": "帮蒋晓藻清开外侧断草，插两道短枝记水流",
+				"stats": {"body": 2, "silver": 18},
+				"flags": {"sub_hz_east_lantern_done": true},
+				"persona_obs": {"id": "sub_hz_east_channel", "deltas": {"SN": 1, "TF": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_hz_east_lantern", "chapter": 5, "tag": "市井", "summary": "偕柳千盏察长桥水口并插枝留记，助蒋晓藻辨清回水。"},
+				"finish_msg": "体魄 +2 · 钱文 +18 · 已记下「东岸水路」见闻。",
+				"react_beats": [
+					{
+						"speaker": "柳千盏",
+						"npc_id": "liu_qianshang",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「留一半水草好藏鱼，清一半浅水好行舟。你小子懂得顺势，比我喝的醉荷酿还顺喉！」",
+					},
+				],
+			},
+			{
+				"label": "帮姚荻青绕过旧孔补牢裂柳，守住姐姐留的法子",
+				"stats": {"cultivation": 1, "silver": 18},
+				"flags": {"sub_hz_east_lantern_done": true},
+				"persona_obs": {"id": "sub_hz_east_basket", "deltas": {"TF": -1, "JP": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_hz_east_lantern", "chapter": 5, "tag": "市井", "summary": "偕柳千盏沿旧孔补好裂柳篮，替姚荻青保住疏水旧艺。"},
+				"finish_msg": "修为 +1 · 钱文 +18 · 已记下「白堤柳篮」见闻。",
+				"react_beats": [
+					{
+						"speaker": "柳千盏",
+						"npc_id": "liu_qianshang",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「旧孔仍在，新边已牢。剑招亦然，留得住旧根基，才接得起新风浪。」",
+					},
+				],
+			},
+		],
+		"finish_label": "★ 收起东岸水记 ▶",
+	},
+	"story_sub_hz_north_umbrella": {
+		"chapter": "临安市井 · 北岸渡线",
+		"title": "北岸渡线 · 纸背旧埠",
+		"backdrop": "res://assets/art/battle_plates/plate_hangzhou_autumn_moon.webp",
+		"allow_skip": true,
+		"beats": [
+			{
+				"kind": "narration",
+				"speaker": "【旁白】",
+				"npc_id": "shen_qiushui",
+				"hero_expr": "neutral",
+				"npc_expr": "serious",
+				"npc_emote": "none",
+				"text": "孤山北岸的旧纸书棚迎着晚风。纸铺掌柜宋知书将一张薄纸举在夕光下，背面透出一条直抵旧石埠的斜线，偏偏在临水处断了一截。",
+			},
+			{
+				"speaker": "沈秋水",
+				"npc_id": "shen_qiushui",
+				"hero_expr": "thoughtful",
+				"npc_expr": "serious",
+				"npc_emote": "qi",
+				"text": "沈秋水指尖点在严背文摊开的旧校本上：「年款早过今岁新画。原来那截空白不是漏笔，是被大水冲走的旧水埠。」",
+			},
+			{
+				"speaker": "沈秋水",
+				"npc_id": "shen_qiushui",
+				"hero_expr": "serious",
+				"npc_expr": "happy",
+				"npc_emote": "none",
+				"text": "「明早买主便要取纸，纸工还等工钱。江少侠看，是细摹渡线将原纸交还纸工，还是把原图留在铺里、另给买主换新纸？」",
+			},
+		],
+		"choices": [
+			{
+				"label": "连同断线细摹入校本，原纸归还纸工",
+				"stats": {"sword": 2, "mood": 4},
+				"flags": {"sub_hz_north_umbrella_done": true},
+				"persona_obs": {"id": "sub_hz_north_copy", "deltas": {"SN": -1, "JP": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_hz_north_umbrella", "chapter": 5, "tag": "市井", "summary": "偕沈秋水细摹旧埠断线入校本，原纸与工钱一并归还纸工。"},
+				"finish_msg": "剑术 +2 · 心情 +4 · 已记下「纸背渡线」见闻。",
+				"react_beats": [
+					{
+						"speaker": "沈秋水",
+						"npc_id": "shen_qiushui",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「缺处不补，反见真迹。少侠这份分寸，令沈某佩服。」",
+					},
+				],
+			},
+			{
+				"label": "原图留铺供路人翻阅，另取新纸交买主",
+				"stats": {"cultivation": 2, "mood": 4},
+				"flags": {"sub_hz_north_umbrella_done": true},
+				"persona_obs": {"id": "sub_hz_north_keep", "deltas": {"EI": 1, "TF": -1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_hz_north_umbrella", "chapter": 5, "tag": "市井", "summary": "偕沈秋水将旧渡原图留在北岸书铺，让过客也能见纸背旧史。"},
+				"finish_msg": "修为 +2 · 心情 +4 · 已记下「北岸旧册」见闻。",
+				"react_beats": [
+					{
+						"speaker": "沈秋水",
+						"npc_id": "shen_qiushui",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「此后买不起一刀纸的过路人，也能在这檐下看一眼昔年渡口。好一段风雅。」",
+					},
+				],
+			},
+		],
+		"finish_label": "★ 收起北岸纸记 ▶",
+	},
+	"story_sub_cd_ferry_lantern": {
+		"chapter": "锦官市井 · 合江夜渡",
+		"title": "合江夜渡 · 给晚船留盏灯",
+		"backdrop": "res://assets/art/battle_plates/plate_chengdu_wanli.webp",
+		"allow_skip": true,
+		"beats": [
+			{
+				"kind": "narration",
+				"speaker": "【旁白】",
+				"npc_id": "pei_qingci",
+				"hero_expr": "neutral",
+				"npc_expr": "happy",
+				"npc_emote": "none",
+				"text": "暮色漫上合江亭两江会流处，送花姑娘白汶鱼拎着小篮候在石埠边，点灯人晁青正将最后一块竹路签系上湿木桩。",
+			},
+			{
+				"speaker": "裴清辞",
+				"npc_id": "pei_qingci",
+				"hero_expr": "thoughtful",
+				"npc_expr": "happy",
+				"npc_emote": "sparkle",
+				"text": "裴清辞拂袖低叹：「玉局观重九药市刚散，晚归船户全凭晁青这盏风灯认准回水弯道。江湖剑光千丈，有时还不及渡口一盏稳灯。」",
+			},
+			{
+				"speaker": "裴清辞",
+				"npc_id": "pei_qingci",
+				"hero_expr": "happy",
+				"npc_expr": "serious",
+				"npc_emote": "none",
+				"text": "「风起得早，江少侠要帮忙把灯笼再挂高半尺避浪，还是先陪白汶鱼把路签核对清楚、写明停船时辰？」",
+			},
+		],
+		"choices": [
+			{
+				"label": "垫稳木桩将风灯挂高半尺，让晚船远望不迷",
+				"stats": {"cultivation": 2, "silver": 16},
+				"flags": {"sub_cd_ferry_lantern_done": true},
+				"persona_obs": {"id": "sub_cd_ferry_raise", "deltas": {"SN": 1, "TF": -1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_cd_ferry_lantern", "chapter": 4, "tag": "市井", "summary": "偕裴清辞加固合江亭木桩并挂高风灯，替晚船照亮两江弯道。"},
+				"finish_msg": "修为 +2 · 钱文 +16 · 已记下「合江留灯」见闻。",
+				"react_beats": [
+					{
+						"speaker": "裴清辞",
+						"npc_id": "pei_qingci",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「灯高一寸，夜渡之人便早一分安心。此情胜似佳诗。」",
+					},
+				],
+			},
+			{
+				"label": "细核小东门路签与更牌，写明末船靠岸次序",
+				"stats": {"sword": 1, "silver": 16},
+				"flags": {"sub_cd_ferry_lantern_done": true},
+				"persona_obs": {"id": "sub_cd_ferry_tally", "deltas": {"JP": 1, "TF": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_cd_ferry_lantern", "chapter": 4, "tag": "市井", "summary": "偕裴清辞核对合江路签与更牌，护送末班渡船有序靠岸。"},
+				"finish_msg": "剑术 +1 · 钱文 +16 · 已记下「合江路签」见闻。",
+				"react_beats": [
+					{
+						"speaker": "裴清辞",
+						"npc_id": "pei_qingci",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「次序分明，船户不必争渡，白姑娘的花篮也顺顺当当送回了祖母家。」",
+					},
+				],
+			},
+		],
+		"finish_label": "★ 收起合江灯记 ▶",
+	},
+	"story_sub_cd_luo_cat": {
+		"chapter": "锦官市井 · 罗城檐影",
+		"title": "罗城檐影 · 橘猫巡街",
+		"backdrop": "res://assets/art/battle_plates/plate_chengdu_caotang.webp",
+		"allow_skip": true,
+		"beats": [
+			{
+				"kind": "narration",
+				"speaker": "【旁白】",
+				"npc_id": "xiaotang",
+				"hero_expr": "happy",
+				"npc_expr": "happy",
+				"npc_emote": "sparkle",
+				"text": "罗城首街的面摊刚揭开蒸笼，一缕麦香顺着青瓦飘散。一只圆滚滚的橘猫轻巧跃下屋檐，乖乖蹲在热气腾腾的炉灶旁。",
+			},
+			{
+				"speaker": "唐小棠",
+				"npc_id": "xiaotang",
+				"hero_expr": "happy",
+				"npc_expr": "happy",
+				"npc_emote": "sparkle",
+				"text": "唐小棠双眼一亮，压低声音笑：「师兄快看！罗师傅说它天天闻着面香就来报到，熟客都叫它罗城小巡官呢！」",
+			},
+			{
+				"speaker": "唐小棠",
+				"npc_id": "xiaotang",
+				"hero_expr": "happy",
+				"npc_expr": "thoughtful",
+				"npc_emote": "none",
+				"text": "「等罗师傅忙完这一锅，咱们是留点温水鱼干放在檐下，还是跟罗师傅打听它平常都去哪几条巷子？」",
+			},
+		],
+		"choices": [
+			{
+				"label": "静静置一碟温水鱼干，不惊扰这小家伙晒太阳",
+				"stats": {"mood": 5, "body": 1},
+				"flags": {"sub_cd_luo_cat_done": true},
+				"persona_obs": {"id": "sub_cd_cat_quiet", "deltas": {"EI": -1, "TF": -1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_cd_luo_cat", "chapter": 4, "tag": "市井", "summary": "在罗城首街面摊与唐小棠悄悄照料巡街橘猫，偷得半刻闲情。"},
+				"finish_msg": "心情 +5 · 体魄 +1 · 已记下「罗城橘猫」见闻。",
+				"react_beats": [
+					{
+						"speaker": "唐小棠",
+						"npc_id": "xiaotang",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「它眯着眼蹭了下你的靴边！师兄，这趟下山可真值！」",
+					},
+				],
+			},
+			{
+				"label": "坐在摊前陪罗师傅聊两句街坊趣事，记下巷口路况",
+				"stats": {"mood": 4, "cultivation": 1},
+				"flags": {"sub_cd_luo_cat_done": true},
+				"persona_obs": {"id": "sub_cd_cat_chat", "deltas": {"EI": 1, "SN": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_cd_luo_cat", "chapter": 4, "tag": "市井", "summary": "偕唐小棠在面摊听罗师傅闲话街坊，熟稔罗城巷陌。"},
+				"finish_msg": "心情 +4 · 修为 +1 · 已记下「罗城早面」见闻。",
+				"react_beats": [
+					{
+						"speaker": "唐小棠",
+						"npc_id": "xiaotang",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「热汤下肚，连赶路的疲乏都没啦！下回咱们还来找这只胖橘猫！」",
+					},
+				],
+			},
+		],
+		"finish_label": "★ 收起橘猫手札 ▶",
+	},
+	"story_sub_cd_rain_page": {
+		"chapter": "锦官市井 · 一页雨痕",
+		"title": "青羊石阶 · 一页雨痕",
+		"backdrop": "res://assets/art/battle_plates/plate_chengdu_qingyang.webp",
+		"allow_skip": true,
+		"beats": [
+			{
+				"kind": "narration",
+				"speaker": "【旁白】",
+				"npc_id": "yunzhou",
+				"hero_expr": "neutral",
+				"npc_expr": "serious",
+				"npc_emote": "none",
+				"text": "骤雨刚停，大西门石工邵砾与补漆工秦芮守在青羊廊檐下，案上一张泛黄的修门记页角被雨水浸晕，老匠人的尺寸墨迹几欲散开。",
+			},
+			{
+				"speaker": "顾云舟",
+				"npc_id": "yunzhou",
+				"hero_expr": "thoughtful",
+				"npc_expr": "serious",
+				"npc_emote": "qi",
+				"text": "顾云舟轻声抚平吸水棉纸：「百花潭边湿气重，这一页记着旧城门榫卯与补漆次序。若不及时抢护，往后重修便少了一份真凭。」",
+			},
+			{
+				"speaker": "顾云舟",
+				"npc_id": "yunzhou",
+				"hero_expr": "serious",
+				"npc_expr": "happy",
+				"npc_emote": "none",
+				"text": "「纸尚潮软，你是要我用干压法先吸干雨痕再补抄一份，还是先请邵砾口述旧工并校对门缝实物？」",
+			},
+		],
+		"choices": [
+			{
+				"label": "以吸湿棉纸轻压保住原页，再逐字誊抄副本",
+				"stats": {"cultivation": 2, "sword": 1},
+				"flags": {"sub_cd_rain_page_done": true},
+				"persona_obs": {"id": "sub_cd_rain_press", "deltas": {"JP": 1, "SN": -1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_cd_rain_page", "chapter": 4, "tag": "市井", "summary": "偕顾云舟压干并誊抄修门记，替青羊工匠留住原始笔迹。"},
+				"finish_msg": "修为 +2 · 剑术 +1 · 已记下「一页雨痕」见闻。",
+				"react_beats": [
+					{
+						"speaker": "顾云舟",
+						"npc_id": "yunzhou",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「字迹竟保住九成！旧纸留雨痕，新纸续匠心，两全其美。」",
+					},
+				],
+			},
+			{
+				"label": "随邵砾核对大西门石缝实物，把实测尺寸补注页背",
+				"stats": {"body": 1, "cultivation": 2},
+				"flags": {"sub_cd_rain_page_done": true},
+				"persona_obs": {"id": "sub_cd_rain_measure", "deltas": {"SN": 1, "TF": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_cd_rain_page", "chapter": 4, "tag": "市井", "summary": "偕顾云舟实测石缝尺寸并补注页背，印证修门记旧法。"},
+				"finish_msg": "体魄 +1 · 修为 +2 · 已记下「修门实测」见闻。",
+				"react_beats": [
+					{
+						"speaker": "顾云舟",
+						"npc_id": "yunzhou",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「纸上得来与手上实量两相印证，往后石工再也不怕风吹雨淋。」",
+					},
+				],
+			},
+		],
+		"finish_label": "★ 收起修门雨记 ▶",
+	},
+	"story_sub_cd_two_scales": {
+		"chapter": "锦官市井 · 秤上两枚星",
+		"title": "大慈药市 · 秤上两枚星",
+		"backdrop": "res://assets/art/battle_plates/plate_chengdu_wuhou.webp",
+		"allow_skip": true,
+		"beats": [
+			{
+				"kind": "narration",
+				"speaker": "【旁白】",
+				"npc_id": "chisong_zi",
+				"hero_expr": "neutral",
+				"npc_expr": "serious",
+				"npc_emote": "none",
+				"text": "大慈寺香药市里药香与松木屑交融。竹秤匠夏松蹙眉盯着一杆旧秤杆，木匠郑槐捧着药匣站在一旁，书舍的交接单上赫然记着两枚并排的秤星。",
+			},
+			{
+				"speaker": "赤松子",
+				"npc_id": "chisong_zi",
+				"hero_expr": "surprised",
+				"npc_expr": "angry",
+				"npc_emote": "exclaim",
+				"text": "赤松子哼了一声摸着火纹药杖：「药材差半分都能改药性！老夫平生最恨糊涂秤，还好夏松自己先停手喊停核对！」",
+			},
+			{
+				"speaker": "赤松子",
+				"npc_id": "chisong_zi",
+				"hero_expr": "thoughtful",
+				"npc_expr": "happy",
+				"npc_emote": "none",
+				"text": "「小子，你看是先按重药匣复称补足分量，还是先把交接单上的两枚星痕原样注明、交回书舍留档？」",
+			},
+		],
+		"choices": [
+			{
+				"label": "当场重称药匣并校齐新秤星，确保无半分亏欠",
+				"stats": {"cultivation": 2, "silver": 20},
+				"flags": {"sub_cd_two_scales_done": true},
+				"persona_obs": {"id": "sub_cd_scales_reweigh", "deltas": {"TF": 1, "JP": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_cd_two_scales", "chapter": 4, "tag": "市井", "summary": "偕赤松子当场复称药匣并校齐秤星，护住大慈药市公信。"},
+				"finish_msg": "修为 +2 · 钱文 +20 · 已记下「秤上双星」见闻。",
+				"react_beats": [
+					{
+						"speaker": "赤松子",
+						"npc_id": "chisong_zi",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「好！秤平心更平，这才是医家与侠客该有的手底功夫！」",
+					},
+				],
+			},
+			{
+				"label": "保留双星来历并在交接单上详注，让来人自查明白",
+				"stats": {"sword": 1, "silver": 20},
+				"flags": {"sub_cd_two_scales_done": true},
+				"persona_obs": {"id": "sub_cd_scales_note", "deltas": {"SN": -1, "TF": -1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_cd_two_scales", "chapter": 4, "tag": "市井", "summary": "偕赤松子在交接单上详注两枚秤星来历，免生误会。"},
+				"finish_msg": "剑术 +1 · 钱文 +20 · 已记下「双星留档」见闻。",
+				"react_beats": [
+					{
+						"speaker": "赤松子",
+						"npc_id": "chisong_zi",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「哈哈，倒也细心！把疑处摊在明面上，比遮遮掩掩强上十倍！」",
+					},
+				],
+			},
+		],
+		"finish_label": "★ 收起药市秤记 ▶",
+	},
+	"story_sub_cd_brocade_sign": {
+		"chapter": "锦官市井 · 一匹锦的落款",
+		"title": "柳岸花机 · 一匹锦的落款",
+		"backdrop": "res://assets/art/battle_plates/plate_chengdu_brocade.webp",
+		"allow_skip": true,
+		"beats": [
+			{
+				"kind": "narration",
+				"speaker": "【旁白】",
+				"npc_id": "hua_qianluo",
+				"hero_expr": "neutral",
+				"npc_expr": "serious",
+				"npc_emote": "none",
+				"text": "锦官织坊的晒锦架在柳风里铺开彩霞。学徒丁素弦攥着一截红线发急，船户孟潮则一笔一划核对收货船簿，只因两包蜀锦模样相近、险些抹掉了织工姓氏。",
+			},
+			{
+				"speaker": "花千络",
+				"npc_id": "hua_qianluo",
+				"hero_expr": "thoughtful",
+				"npc_expr": "serious",
+				"npc_emote": "qi",
+				"text": "花千络指尖挑起锦边那股细红线冷哼：「丝尾留红线是素弦母亲教的记号。做锦的人熬坏了眼睛，凭什么落款只记坊名、不记手艺人名字？」",
+			},
+			{
+				"speaker": "祝红缨",
+				"npc_id": "hongying",
+				"hero_expr": "serious",
+				"npc_expr": "happy",
+				"npc_emote": "sparkle",
+				"text": "祝红缨抱臂点头：「这话我爱听！砚秋，趁船还没解缆，你帮孟潮补清这笔落款！」",
+			},
+		],
+		"choices": [
+			{
+				"label": "逐卷辨明红线记号，将丁素弦姓名端正写入船簿与锦签",
+				"stats": {"sword": 2, "silver": 22},
+				"flags": {"sub_cd_brocade_sign_done": true},
+				"persona_obs": {"id": "sub_cd_brocade_credit", "deltas": {"TF": -1, "JP": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_cd_brocade_sign", "chapter": 4, "tag": "市井", "summary": "偕花千络与祝红缨辨明红线记号，在船簿上补齐织工丁素弦落款。"},
+				"finish_msg": "剑术 +2 · 钱文 +22 · 已记下「蜀锦落款」见闻。",
+				"react_beats": [
+					{
+						"speaker": "花千络",
+						"npc_id": "hua_qianluo",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「红线不乱，名字不埋。少侠这份利落劲儿，值得我织坊送你一寸锦绦。」",
+					},
+				],
+			},
+			{
+				"label": "请孟潮把往后收货单全改留织工一栏，永不漏名",
+				"stats": {"cultivation": 2, "silver": 22},
+				"flags": {"sub_cd_brocade_sign_done": true},
+				"persona_obs": {"id": "sub_cd_brocade_rule", "deltas": {"SN": -1, "EI": 1}, "phase": "p2"},
+				"chronicle_event": {"id": "sub_cd_brocade_sign", "chapter": 4, "tag": "市井", "summary": "偕花千络与祝红缨定下收货单留名新规，长久护住织工署名。"},
+				"finish_msg": "修为 +2 · 钱文 +22 · 已记下「柳岸新簿」见闻。",
+				"react_beats": [
+					{
+						"speaker": "祝红缨",
+						"npc_id": "hongying",
+						"hero_expr": "happy",
+						"npc_expr": "happy",
+						"npc_emote": "sparkle",
+						"text": "「痛快！改一页簿子不算本事，立住往后的规矩才算侠气！」",
+					},
+				],
+			},
+		],
+		"finish_label": "★ 收起锦坊落款记 ▶",
+	},
 }
 
 
@@ -3375,6 +3964,83 @@ static func _mapped_ch0_campaign_scene_id(scene_id: String, flags: Dictionary) -
 	return ""
 
 
+## Each choice is saved before opening the next theatre. Use settled flags, never
+## the last mounted overlay, to resume a refresh in the middle of the crossing.
+static func pending_departure_scene(flags: Dictionary) -> String:
+	if not bool(flags.get("wentian_boss_won", false)):
+		return ""
+	var ten := bool(flags.get("ch0_completed", false)) or bool(flags.get("campaign_ten_chapter", false))
+	if not bool(flags.get("journey_departed_shushan", false)):
+		if ten and bool(flags.get("wentian_clue_found", false)):
+			return "story_ch3_l3_departure_tea"
+		return "story_depart_shushan"
+	if bool(flags.get("journey_chengdu_arrived", false)):
+		return ""
+	if ten and not bool(flags.get("ch3_fengliu_knife_found", false)):
+		return "story_ch3_s4_fengliu_knife"
+	return "story_arrive_chengdu"
+
+
+## Two-stage Chengdu Ch4 pre-duel flow:
+## Stage 1: bridge ledger -> nine lamps -> port medicine-boat decision (returns to city scroll)
+## Stage 2: night-market clinic -> Lu Chenzhou arena prep (launches ch2_chengdu_arena)
+static func pending_chengdu_pre_duel_scene(flags: Dictionary) -> String:
+	if bool(flags.get("ch2_chengdu_won", false)):
+		return ""
+	var ten := bool(flags.get("ch0_completed", false)) or bool(flags.get("campaign_ten_chapter", false))
+	if ten:
+		if not bool(flags.get("ch4_bridge_ledger_done", false)) and not bool(flags.get("city_story_cd_bridge_done", false)):
+			return "story_ch4_m4_bridge"
+		if not bool(flags.get("ch4_h2_nine_lamps_done", false)):
+			return "story_ch4_h2_nine_lamps"
+		if not bool(flags.get("ch4_port_decision_done", false)):
+			return "story_ch4_h1_h4_decision"
+		if not bool(flags.get("ch4_xiaotang_clinic_done", false)):
+			return "story_ch4_q_xiaotang_clinic"
+		return "story_ch4_lu_arena_prep"
+	if not bool(flags.get("ch2_chengdu_pre_done", false)):
+		return "story_ch2_chengdu_pre"
+	return "story_ch4_lu_arena_prep"
+
+
+static func active_chengdu_boon_from_flags(flags: Dictionary) -> String:
+	if bool(flags.get("ch4_boon_city", false)):
+		return "city_cd"
+	if bool(flags.get("ch4_boon_qi", false)):
+		return "qi"
+	return "atk"
+
+
+static func _inject_chengdu_arena_reply(scene: Dictionary, flags: Dictionary) -> void:
+	if scene.is_empty():
+		return
+	var replies: Variant = scene.get("arena_replies", {})
+	if not (replies is Dictionary) or (replies as Dictionary).is_empty():
+		return
+	var fact: Dictionary = flags.get("_chengdu_arena_fact", {})
+	var reply := str((replies as Dictionary).get(str(fact.get("kind", "")), ""))
+	if int(fact.get("beat", 0)) > 0 and not reply.is_empty():
+		var beats: Array = scene.get("beats", [])
+		if not beats.is_empty() and beats[0] is Dictionary:
+			beats[0]["text"] = reply.format(fact.merged({"beat": int(fact.beat)}, true))
+
+
+static func _append_departure_memory(scene: Dictionary, flags: Dictionary) -> void:
+	if scene.is_empty():
+		return
+	var line: Dictionary = ChapterLoaderCls.load_chapter("ch03").get("departure_memory", {})
+	if line.is_empty():
+		return
+	var fact: Dictionary = flags.get("_wentian_fact", {})
+	var reply: String = line.replies.get(str(fact.get("kind", "")), "")
+	line.erase("replies")
+	if not reply.is_empty() and int(fact.get("beat", 0)) > 0:
+		if ("{actor}" not in reply or not str(fact.get("actor", "")).is_empty()) and ("{target}" not in reply or not str(fact.get("target", "")).is_empty()):
+			line.text = reply.format(fact.merged({"beat": int(fact.beat)}, true))
+	# Append only. The existing dialogue and recorded voice indices stay intact.
+	scene.beats.append(line)
+
+
 static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Dictionary:
 	if scene_id.begins_with("story_westlake_"):
 		return WestLakeTenViews.get_story_scene(scene_id, str(flags.get("_westlake_backdrop_override", "")), flags)
@@ -3383,21 +4049,66 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 	var mapped_id := _mapped_ch0_campaign_scene_id(scene_id, flags)
 	if not mapped_id.is_empty():
 		var m_sc := ChapterLoaderCls.get_scene(mapped_id, flags)
+		if mapped_id == "story_ch3_m3_flashback":
+			_append_departure_memory(m_sc, flags)
 		if mapped_id == "story_ch6_l5_rain_firepit":
 			_append_l5_confession_beat(m_sc, flags)
+		if mapped_id == "story_ch4_m4_post_trial":
+			_inject_chengdu_arena_reply(m_sc, flags)
 		if not m_sc.is_empty():
 			return m_sc
 	for ch_i: int in range(10):
 		if scene_id.begins_with("story_ch%d_" % ch_i):
 			var ext_sc := ChapterLoaderCls.get_scene(scene_id, flags)
 			if not ext_sc.is_empty():
+				if scene_id == "story_ch3_m3_flashback":
+					_append_departure_memory(ext_sc, flags)
+				if scene_id == "story_ch2_mentor_review":
+					var beats: Array = ext_sc["beats"]
+					if bool(flags.get("mentor_lesson_accepted", false)):
+						beats[0]["text"] = ext_sc["lesson_taken"]
+					elif bool(flags.get("journey_mentor_seen", false)):
+						beats[0]["text"] = ext_sc["lesson_skipped"]
+					var fact: Dictionary = flags.get("_mentor_fact", {})
+					var reply := str(ext_sc["replies"].get(str(fact.get("kind", "")), ""))
+					if int(fact.get("beat", 0)) > 0 and not reply.is_empty():
+						# JSON restores numbers as floats. Keep the saved fact intact.
+						beats[1]["text"] = reply.format(fact.merged({"beat": int(fact.beat)}, true))
 				if scene_id == "story_ch6_l5_rain_firepit":
 					_append_l5_confession_beat(ext_sc, flags)
+				if scene_id == "story_ch4_m4_post_trial":
+					_inject_chengdu_arena_reply(ext_sc, flags)
+				if scene_id == "story_ch4_lu_arena_prep":
+					var prep_choices: Array = (ext_sc.get("choices", []) as Array).duplicate(true)
+					var has_city_boon := bool(flags.get("shop_cd_tassel_bought", false)) or bool(flags.get("shop_cd_mengding_bought", false)) or bool(flags.get("bashu_view_wuhou_shrine_won", false))
+					if has_city_boon:
+						prep_choices.append({
+							"label": "★ 携成都风物与武侯八阵定力登台（本战攻击 +2 · 初始真气 +15） ▶",
+							"flags": {"ch4_boon_atk": false, "ch4_boon_qi": false, "ch4_boon_city": true},
+							"finish_msg": "剑穗生风、八阵入心，战意大盛登台！",
+						})
+					var is_ten_prep := bool(flags.get("ch0_completed", false)) or bool(flags.get("campaign_ten_chapter", false))
+					if is_ten_prep and bool(flags.get("heroine_hongying_1_done", false)) and not bool(flags.get("rm_h4_seal", false)):
+						prep_choices.append({
+							"label": "★ 邀祝红缨提红缨枪并肩登台拆局（切换同行：祝红缨 · 本战攻击 +1） ▶",
+							"select_companion": "hongying",
+							"flags": {"ch4_boon_atk": true, "ch4_boon_qi": false, "ch4_boon_city": false},
+							"finish_msg": "祝红缨横枪跃上石阶：「走，会会陆刀主的三刀与那帮暗桩！」",
+						})
+					ext_sc["choices"] = prep_choices
 				return ext_sc
 	var d: Dictionary = (STORY_SCENES.get(scene_id, {}) as Dictionary).duplicate(true)
 	if d.is_empty():
 		return d
-	if scene_id == "story_ch3_north_pass_pre":
+	if scene_id == "story_depart_shushan":
+		_append_departure_memory(d, flags)
+	elif scene_id == "story_ch2_chengdu_post":
+		_inject_chengdu_arena_reply(d, flags)
+	elif scene_id == "story_arrive_chengdu":
+		var call_line: Dictionary = ChapterLoaderCls.load_chapter("ch04").get("bridge_call", {})
+		if not call_line.is_empty():
+			d.beats.append(call_line)
+	elif scene_id == "story_ch3_north_pass_pre":
 		var stance := str(flags.get("sword_heart_stance", ""))
 		if stance.is_empty():
 			if bool(flags.get("jianxin_choice_blade", false)):
@@ -3521,6 +4232,9 @@ static func get_story_scene(scene_id: String, flags: Dictionary = {}) -> Diction
 				"text": l5_q,
 			})
 			d["beats"] = beats_l5
+	var bdrop_chk := str(d.get("backdrop", ""))
+	if bdrop_chk.begins_with("res://assets/art/battle_plates/") and not ResourceLoader.exists(bdrop_chk):
+		d["backdrop"] = "res://assets/art/stroll_scenes/stroll_bamboo_pavilion.webp"
 	return d
 
 
@@ -3582,16 +4296,59 @@ static func scenic_progress_summary(flags: Dictionary) -> Dictionary:
 	return {"cleared": cleared, "total": total, "shushan": counts["shushan"], "chengdu": counts["chengdu"], "hangzhou": counts["hangzhou"]}
 
 
+# Both campaigns share the trial, then resume their own authored scenes.
+static func _trial_step(flags: Dictionary, scene_id: String, drills: int, sword: int, ten: bool) -> Dictionary:
+	if bool(flags.get("courtyard_human_won", false)):
+		if bool(flags.get("courtyard_review_pending", false)):
+			return {"id": "_story_mentor_review", "label": "回听雨廊 · 松院问剑", "hint": "师父还在等你，带着刚才那一拍去问他。"}
+		if not ten:
+			return {"id": "_story_ch2_after_courtyard", "label": "与听岚说说慢半寸", "hint": "听岚收了剑，似乎还有话要说。"}
+		if bool(flags.get("courtyard_workshop_duel_pending", false)):
+			return {"id": "_story_workshop_duel", "label": "青石封坊 · 护住木凿", "hint": "暗探尚未退去，回封坊助周师傅一臂之力。"}
+		if bool(flags.get("ch2_workshop_resolved", false)):
+			return {"id": "_story_slow_half_inch", "label": "松崖夜话 · 慢半寸", "hint": "带一碗热汤，去松崖找听岚。"}
+		if bool(flags.get("ch2_wedge_inspected", false)):
+			return {"id": "_story_workshop", "label": "夜探青石封坊", "hint": "带上平口铁楔，查一查周师傅的旧居。"}
+		return {"id": "_story_ch2_after_courtyard", "label": "查铁楔与青石封坊", "hint": "回松崖验看那枚生铁楔。"}
+	var tried := bool(flags.get("courtyard_human_tried", false))
+	var duel := "_journey_courtyard_battle"
+	var can_duel := sword >= 2 or drills > 0 or bool(flags.get("mentor_lesson_heard", false))
+	var lesson := scene_id == "tingyu_corridor" and not bool(flags.get("journey_mentor_seen", false)) and not bool(flags.get("mentor_lesson_accepted", false))
+	var buffs := bool(flags.get("breathing_hint", false))
+	var second := []
+	if not tried and lesson:
+		second.append(["journey_mentor_tip", "慢半步 · 请教师父"])
+		if can_duel and drills == 0:
+			second.append(["go_to_mountain", "自行练剑"])
+			return {"id": duel, "label": "松院试锋 · 2v2", "hint": "可先点师父听雨，再去后山练一剑。", "extra": second}
+	if not tried and (buffs or drills == 0):
+		if scene_id == "back_mountain":
+			second.append(["rising_peak", "挑月剑 · 贴身断招"])
+			if can_duel:
+				second.append([duel, "直赴松院"])
+			return {"id": "pine_wind", "label": "松风剑 · 直线穿两格", "hint": "任选一式 · 1 时辰，精力 22，剑术 +10" + ("，调息修为 +6" if buffs else ""), "extra": second}
+		if scene_id == "tingyu_corridor":
+			if can_duel:
+				second.append([duel, "直赴松院"])
+			return {"id": "go_to_mountain", "label": "去后山练剑", "hint": "调息已就，下次练剑修为 +6。" if buffs else ("点师父听雨，也可自行练剑或直接试锋。" if lesson else "去后山试一剑，或直接试锋。"), "extra": second}
+		if not can_duel or buffs:
+			return {"id": "return_to_corridor", "label": "返回听雨廊", "hint": "从听雨廊前往后山练剑。"}
+	return {"id": duel, "label": "再试松院 · 2v2" if tried else "松院试锋 · 2v2", "hint": "再看一眼锁定格。并肩能回气，离开落刀处能避招。", "extra": second}
+
+
 static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, stats: Dictionary, scene_id: String, drills: int) -> Dictionary:
 	var ch0_done := bool(flags.get("ch0_completed", false))
 	var ch1_done := ch0_done and bool(flags.get("journey_initiated", false))
-	var ch2_done := ch1_done and bool(flags.get("courtyard_human_won", false)) and bool(flags.get("ch2_workshop_resolved", false))
+	var ch2_done := ch1_done and bool(flags.get("courtyard_human_won", false)) and bool(flags.get("ch2_workshop_resolved", false)) and not bool(flags.get("courtyard_story_pending", false))
+	var departure_scene := pending_departure_scene(flags)
 	var ch3_done := ch2_done and bool(flags.get("wentian_boss_won", false)) and bool(flags.get("journey_departed_shushan", false))
-
+	# A settled later chapter from an older save must never rewind to the knife.
 	var cd_escort := bool(flags.get("chengdu_escort_won", false))
 	var cd_duel := bool(flags.get("ch2_chengdu_won", false))
 	var cd_cleared := bool(flags.get("journey_chengdu_cleared", false))
 	var cd_heroine := bool(flags.get("heroine_hongying_1_done", false))
+	if departure_scene == "story_ch3_s4_fengliu_knife" and not (cd_duel and cd_cleared):
+		ch3_done = false
 	var ch4_done := ch3_done and cd_duel and cd_cleared
 
 	var hz_trial := bool(flags.get("hangzhou_trial_won", false))
@@ -3629,6 +4386,7 @@ static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, s
 	var next_id := ""
 	var next_lbl := ""
 	var hint := ""
+	var trial: Dictionary = {}
 	match cur_ch:
 		0:
 			hint = "续行第零章「溪畔夜雨茶寮」，择定出身并突围救老丈，启程拜入蜀山。"
@@ -3639,23 +4397,10 @@ static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, s
 			next_id = "_story_shushan_initiation"
 			next_lbl = "★ 第一章 · 蜀山拜师入道"
 		2:
-			if not bool(flags.get("courtyard_human_won", false)):
-				if drills < 1 and int(stats.get("sword", 0)) < 2:
-					hint = "先赴后山剑坪习练一式基础剑法，并可按 [K] 配装经脉。"
-					if scene_id != "back_mountain":
-						next_id = "go_to_mountain" if scene_id == "tingyu_corridor" else "return_to_corridor"
-						next_lbl = "▶ 第二章 · 前往后山剑坪习剑"
-					else:
-						next_id = "pine_wind"
-						next_lbl = "▶ 第二章 · 习练松风剑式"
-				else:
-					hint = "剑招初熟！可先按 [K] 配装经脉，随后迎战松院真人 2v2 试锋。"
-					next_id = "_journey_courtyard_battle"
-					next_lbl = "★ 第二章 · 开启松院 2v2 试锋"
-			else:
-				hint = "松院既胜！前去验看生铁楔旧物并夜赴青石封坊探查工坊暗线。"
-				next_id = "_story_ch2_after_courtyard"
-				next_lbl = "★ 第二章 · 查铁楔与青石封坊"
+			trial = _trial_step(flags, scene_id, drills, int(stats.get("sword", 0)), true)
+			next_id = str(trial.id)
+			next_lbl = str(trial.label)
+			hint = str(trial.hint)
 		3:
 			if not bool(flags.get("wentian_boss_won", false)):
 				hint = "青石封坊脉络渐明！按 [K] 整备药散名剑，直登问天剑坛迎战玄霄。"
@@ -3665,19 +4410,36 @@ static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, s
 				hint = "已破问天剑罡！回廊听陈年回响、领师门路引，再拾冯六木刻刀出蜀。"
 				next_id = "_story_depart_shushan"
 				next_lbl = "★ 第三章 · 辞别师门出蜀赴成都"
+				if departure_scene == "story_ch3_l3_departure_tea":
+					hint = "云舟已核过官铁印纹，小棠的药也收好了。回听雨廊喝杯姜茶，向师父辞行。"
+					next_lbl = "回廊辞行 · 领路引"
+				elif departure_scene == "story_ch3_s4_fengliu_knife":
+					hint = "路引与一百二十文已收妥。镇口茶棚外，货车旁掉下了什么？"
+					next_lbl = "镇口茶棚 · 拾起旧物"
 		4:
 			if not bool(flags.get("journey_chengdu_arrived", false)):
 				hint = "携冯六刻刀顺道南行！入成都锦官城，逛五十四坊并追查赤卫铁料。"
 				next_id = "_journey_enter_chengdu"
 				next_lbl = "★ 第四章 · 乘舟入成都游历开战"
+			elif not bool(flags.get("journey_in_chengdu", false)):
+				hint = "万里桥的渡船还在，回成都接着走。"
+				next_id = "_journey_enter_chengdu"
+				next_lbl = "返回成都 · 万里桥"
 			elif not cd_escort:
-				hint = "正在成都：先战「万里桥头夜雨护船」（亦可点城中「★ 结识红缨」预热）。"
+				hint = "祝红缨守在栈桥，船家还在箭下。先护住这条船，再查官铁来路。"
 				next_id = "_journey_city_battle_chengdu"
 				next_lbl = "★ 第四章 · 迎战万里桥护船"
 			elif not cd_duel:
-				hint = "护船既胜！先过「醉仙居暗账与药铺」主线剧情，再战西川刀主陆沉舟。"
 				next_id = "_journey_ch2_chengdu"
-				next_lbl = "★ 第四章 · 锦官剧情与战陆沉舟"
+				if not bool(flags.get("ch4_port_decision_done", false)):
+					hint = "护船既胜！先过「醉仙居暗账与封埠决断」，整备后赴夜市巡诊与陆沉舟三刀之约。"
+					next_lbl = "★ 第四章 · 暗账封埠 · 战陆沉舟"
+				elif not bool(flags.get("ch4_xiaotang_clinic_done", false)):
+					hint = "醉仙居封埠决断已定！可先在锦官城逛铺整备 [K] 或探武侯祠，再点战牌赴夜市巡诊与陆沉舟三刀之约。"
+					next_lbl = "★ 第四章 · 夜市巡诊 · 战陆沉舟"
+				else:
+					hint = "巡诊既毕！拟定登台方略，迎战西川刀主陆沉舟与观台玄铁暗锁。"
+					next_lbl = "★ 第四章 · 登台方略 · 战陆沉舟"
 			else:
 				hint = "陆沉舟已败！收妥赤卫玄铁令与焦边暗账，准备东渡杭州。"
 				next_id = "_story_ch4_post_trial"
@@ -3750,7 +4512,12 @@ static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, s
 	var cd_next_lbl := "★ 万里桥护船战"
 	if cd_escort and not cd_duel:
 		cd_next_id = "_journey_ch2_chengdu"
-		cd_next_lbl = "★ 暗账剧情 · 战陆沉舟"
+		if not bool(flags.get("ch4_port_decision_done", false)):
+			cd_next_lbl = "★ 暗账封埠 · 战陆沉舟"
+		elif not bool(flags.get("ch4_xiaotang_clinic_done", false)):
+			cd_next_lbl = "★ 夜市巡诊 · 战陆沉舟"
+		else:
+			cd_next_lbl = "★ 登台方略 · 战陆沉舟"
 	elif cd_duel and not cd_cleared:
 		cd_next_id = "_story_ch4_post_trial"
 		cd_next_lbl = "★ 破局余响 · 领密账出蜀"
@@ -3785,6 +4552,7 @@ static func _compute_ten_chapter_status(_state: Dictionary, flags: Dictionary, s
 		"chapters": rows,
 		"hint": hint,
 		"next_action_id": next_id,
+		"trial_actions": trial.get("extra", []),
 		"next_action_label": next_lbl,
 		"shushan_scenic_nodes": sh_nodes,
 		"scenic_progress": sc_prog,
@@ -3830,7 +4598,7 @@ static func compute_status(state: Dictionary) -> Dictionary:
 		return _compute_ten_chapter_status(state, flags, stats, scene_id, drills)
 
 	var init_done := bool(flags.get("journey_initiated", false))
-	var ch2_done := init_done and bool(flags.get("courtyard_human_won", false))
+	var ch2_done := init_done and bool(flags.get("courtyard_human_won", false)) and not bool(flags.get("courtyard_story_pending", false))
 	var ch3_done := ch2_done and bool(flags.get("wentian_boss_won", false)) and bool(flags.get("journey_departed_shushan", false))
 
 	var cd_escort := bool(flags.get("chengdu_escort_won", false))
@@ -3865,24 +4633,17 @@ static func compute_status(state: Dictionary) -> Dictionary:
 	var next_id := ""
 	var next_lbl := ""
 	var hint := ""
+	var trial: Dictionary = {}
 	match cur_ch:
 		1:
 			hint = "完成山门拜师仪式，立下习剑志向并获师父叶知闲传剑。"
 			next_id = "_story_shushan_initiation"
 			next_lbl = "★ 第一章 · 完成拜师入道"
 		2:
-			if drills < 1 and int(stats.get("sword", 0)) < 2:
-				hint = "先赴后山剑坪习练一式基础剑法，并可按 [K] 点亮周天经脉。"
-				if scene_id != "back_mountain":
-					next_id = "go_to_mountain" if scene_id == "tingyu_corridor" else "return_to_corridor"
-					next_lbl = "▶ 第二章 · 前往后山剑坪习剑"
-				else:
-					next_id = "pine_wind"
-					next_lbl = "▶ 习练松风剑式"
-			else:
-				hint = "剑招初熟！可先按 [K] 配装经脉，随后直接迎战松院真人 2v2 试锋。"
-				next_id = "_journey_courtyard_battle"
-				next_lbl = "★ 第二章 · 开启松院 2v2 试锋"
+			trial = _trial_step(flags, scene_id, drills, int(stats.get("sword", 0)), false)
+			next_id = str(trial.id)
+			next_lbl = str(trial.label)
+			hint = str(trial.hint)
 		3:
 			if not bool(flags.get("wentian_boss_won", false)):
 				hint = "松院已胜！按 [K] 备好名剑药散，直登问天剑坛迎战守坛剑灵玄霄。"
@@ -3897,10 +4658,12 @@ static func compute_status(state: Dictionary) -> Dictionary:
 				hint = "出蜀首站抵达成都！入城逛五十四坊、破「万里桥护船」并战西川刀主陆沉舟。"
 				next_id = "_journey_enter_chengdu"
 				next_lbl = "★ 第四章 · 乘舟入成都游历开战"
+			elif not bool(flags.get("journey_in_chengdu", false)):
+				hint = "万里桥的渡船还在，回成都接着走。"
+				next_id = "_journey_enter_chengdu"
+				next_lbl = "返回成都 · 万里桥"
 			elif not cd_escort:
-				hint = "正在成都游历：请先打响「万里桥头夜雨护船」（亦可点右上「★ 城中偶遇」）。"
-				if not cd_heroine:
-					hint = "正在成都游历：先点右上「★ 城中偶遇」到锦里醉仙居结识女掌柜祝红缨，再打响「万里桥头夜雨护船」。"
+				hint = "万里桥下有人要凿船，先护船家上岸。醉仙居的祝掌柜也可稍后再访。"
 				next_id = "_journey_city_battle_chengdu"
 				next_lbl = "★ 迎战成都 · 万里桥护船"
 			else:
@@ -3970,6 +4733,8 @@ static func compute_status(state: Dictionary) -> Dictionary:
 		"chapters": rows,
 		"hint": hint,
 		"next_action_id": next_id,
+		"trial_actions": trial.get("extra", []),
+		"tracker_header": "◆ 七章速通 · 第 %d/7 章" % cur_ch,
 		"next_action_label": next_lbl,
 		"shushan_scenic_nodes": scenic_nodes_for_region("shushan", flags, cur_ch if cur_ch <= 3 else (9 if cur_ch == 7 else -1)),
 		"scenic_progress": sc_prog7,
@@ -4009,6 +4774,35 @@ static func apply_story_choice(scene_id: String, choice_idx: int, state: Diction
 	var def := get_story_scene(scene_id, flags)
 	if def.is_empty():
 		return {"ok": false, "message": "未找到剧情章节。"}
+	var trial_scene := str(def.get("scene_id", scene_id))
+	if bool(flags.get("journey_mode", false)) and trial_scene in [
+		"story_depart_shushan", "story_ch3_m3_flashback", "story_ch3_l3_departure_tea",
+		"story_ch3_s4_fengliu_knife", "story_arrive_chengdu", "story_ch4_arrive_chengdu",
+	]:
+		var expected := pending_departure_scene(flags)
+		var mapped := _mapped_ch0_campaign_scene_id(expected, flags)
+		if trial_scene != (mapped if not mapped.is_empty() else expected):
+			return {"ok": false, "message": "请从当前行旅接续，路引与盘缠只领一次。"}
+	var trial_done := bool(flags.get("courtyard_story_complete", false))
+	if trial_scene == "story_ch2_mentor_review" and not bool(flags.get("courtyard_review_pending", false)):
+		return {"ok": false, "message": "此番问剑已经记下。"}
+	if trial_scene in ["story_ch2_m2_iron_wedge", "story_ch2_q_ferry_workshop", "story_shushan_after_courtyard", "story_ch2_l2_slow_half_inch"]:
+		var wedge_done := trial_scene == "story_ch2_m2_iron_wedge" and bool(flags.get("ch2_wedge_inspected", false))
+		var workshop_done := trial_scene == "story_ch2_q_ferry_workshop" and bool(flags.get("ch2_workshop_resolved", false))
+		if trial_done or bool(flags.get("courtyard_review_pending", false)) or wedge_done or workshop_done:
+			return {"ok": false, "message": "这一段已记入行旅，请从当前目标继续。"}
+	if bool(flags.get("journey_mode", false)):
+		var ch4_dup := (
+			(trial_scene == "story_ch4_m4_bridge" and bool(flags.get("ch4_bridge_ledger_done", false)))
+			or (trial_scene == "story_ch4_h2_nine_lamps" and bool(flags.get("ch4_h2_nine_lamps_done", false)))
+			or (trial_scene == "story_ch4_h1_h4_decision" and bool(flags.get("ch4_port_decision_done", false)))
+			or (trial_scene == "story_ch4_q_xiaotang_clinic" and bool(flags.get("ch4_xiaotang_clinic_done", false)))
+			or (trial_scene == "story_ch2_chengdu_pre" and bool(flags.get("ch2_chengdu_pre_done", false)))
+			or (trial_scene == "story_ch4_m4_post_trial" and bool(flags.get("journey_chengdu_cleared", false)))
+			or (trial_scene == "story_ch2_chengdu_post" and bool(flags.get("ch2_chengdu_post_done", false)))
+		)
+		if ch4_dup:
+			return {"ok": false, "message": "这一段已记入行旅，请从当前目标继续。"}
 	var choices: Array = def.get("choices", []) as Array
 	var msg := ""
 	var next_action := str(def.get("next_action", ""))
@@ -4061,6 +4855,14 @@ static func apply_story_choice(scene_id: String, choice_idx: int, state: Diction
 		if ch.has("next_action"):
 			next_action = str(ch.get("next_action", ""))
 		msg = str(ch.get("finish_msg", "已立定志向！"))
+		var sel_comp := str(ch.get("select_companion", "")).strip_edges()
+		if not sel_comp.is_empty():
+			BuildSystem.select_companion(flags, state, sel_comp, false)
+		var eq_slot := str(ch.get("equip_martial_slot", "")).strip_edges()
+		if not eq_slot.is_empty():
+			var eq_res := BuildSystem.quick_equip_martial_slot(flags, state, eq_slot, false)
+			if bool(eq_res.get("ok", false)):
+				msg += "（%s）" % str(eq_res.get("message", ""))
 	else:
 		var st_g2: Dictionary = def.get("finish_stats", {}) as Dictionary
 		_apply_story_stat_gains(state, st_g2)
@@ -4071,6 +4873,12 @@ static func apply_story_choice(scene_id: String, choice_idx: int, state: Diction
 				continue
 			flags[k2_str] = f_s2[fk2]
 		msg = str(def.get("finish_msg", "剧情推进完成！"))
+	if trial_scene in ["story_shushan_after_courtyard", "story_ch2_l2_slow_half_inch"]:
+		flags["courtyard_story_pending"] = false
+		flags["courtyard_story_complete"] = true
+	elif trial_scene == "story_ch2_q_ferry_workshop":
+		flags["courtyard_story_pending"] = true
+		flags["courtyard_workshop_duel_pending"] = next_action == "ch2_workshop_skirmish"
 	return {
 		"ok": true,
 		"message": msg,

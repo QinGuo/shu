@@ -119,6 +119,11 @@ const PORTRAITS := {
 	"pei_qingci": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
 	"liu_qianshang": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
 	"shen_qiushui": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
+	"ally_situ_qingmo": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+	"ally_li_cangya": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"ally_canglan_ke": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+	"ally_hua_qianluo": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"ally_shen_qiushui": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
 }
 
 const BUST_MOOD_PORTRAITS := {
@@ -183,29 +188,29 @@ const BUST_MOOD_PORTRAITS := {
 	"tea_doctor_fierce": "res://assets/art/chapter1_cast/busts/tea_doctor_fierce.webp",
 	"tea_doctor_worried": "res://assets/art/chapter1_cast/busts/tea_doctor_worried.webp",
 	"situ_qingmo_smile": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
-	"situ_qingmo_fierce": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
-	"situ_qingmo_worried": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
-	"li_cangya_smile": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"situ_qingmo_fierce": "res://assets/art/chapter1_cast/busts/situ_qingmo_fierce.webp",
+	"situ_qingmo_worried": "res://assets/art/chapter1_cast/busts/situ_qingmo_worried.webp",
+	"li_cangya_smile": "res://assets/art/chapter1_cast/busts/li_cangya_smile.webp",
 	"li_cangya_fierce": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
-	"li_cangya_worried": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"li_cangya_worried": "res://assets/art/chapter1_cast/busts/li_cangya_worried.webp",
 	"canglan_ke_smile": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
-	"canglan_ke_fierce": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
-	"canglan_ke_worried": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
-	"chisong_zi_smile": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+	"canglan_ke_fierce": "res://assets/art/chapter1_cast/busts/canglan_ke_fierce.webp",
+	"canglan_ke_worried": "res://assets/art/chapter1_cast/busts/canglan_ke_worried.webp",
+	"chisong_zi_smile": "res://assets/art/chapter1_cast/busts/chisong_zi_smile.webp",
 	"chisong_zi_fierce": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
-	"chisong_zi_worried": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
-	"hua_qianluo_smile": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"chisong_zi_worried": "res://assets/art/chapter1_cast/busts/chisong_zi_worried.webp",
+	"hua_qianluo_smile": "res://assets/art/chapter1_cast/busts/hua_qianluo_smile.webp",
 	"hua_qianluo_fierce": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
-	"hua_qianluo_worried": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"hua_qianluo_worried": "res://assets/art/chapter1_cast/busts/hua_qianluo_worried.webp",
 	"pei_qingci_smile": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
-	"pei_qingci_fierce": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
-	"pei_qingci_worried": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+	"pei_qingci_fierce": "res://assets/art/chapter1_cast/busts/pei_qingci_fierce.webp",
+	"pei_qingci_worried": "res://assets/art/chapter1_cast/busts/pei_qingci_worried.webp",
 	"liu_qianshang_smile": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
-	"liu_qianshang_fierce": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
-	"liu_qianshang_worried": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+	"liu_qianshang_fierce": "res://assets/art/chapter1_cast/busts/liu_qianshang_fierce.webp",
+	"liu_qianshang_worried": "res://assets/art/chapter1_cast/busts/liu_qianshang_worried.webp",
 	"shen_qiushui_smile": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
-	"shen_qiushui_fierce": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
-	"shen_qiushui_worried": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
+	"shen_qiushui_fierce": "res://assets/art/chapter1_cast/busts/shen_qiushui_fierce.webp",
+	"shen_qiushui_worried": "res://assets/art/chapter1_cast/busts/shen_qiushui_worried.webp",
 }
 
 var _weapon_swap_btn: Button
@@ -307,6 +312,18 @@ var _banter_tween: Tween
 var _banter_pop_tween: Tween
 var _settlement_panel: PanelContainer
 var _settlement_visible: bool = false
+var _courtyard_tip: Label
+var _mentor_review_jump: Button
+var _wentian_trial := false
+var _chengdu_arena_trial := false
+const WENTIAN_RESULTS := {
+	"guard": "并肩护剑", "dodge": "让剑落空", "break": "出招截势", "stone_break": "剑石断招",
+	"stone": "剑石破罡", "friendly_fire": "借剑反击", "hit": "重剑命中",
+}
+const CHENGDU_ARENA_RESULTS := {
+	"guard": "并肩接刀", "dodge": "让刀落空", "break": "出招破刀", "stone_break": "斩锁断刀",
+	"stone": "斩锁破罡", "friendly_fire": "借刀反制", "hit": "硬接重刀",
+}
 var _settlement_grade_lbl: Label
 var _settlement_grade_box: PanelContainer
 var _settlement_title_lbl: Label
@@ -514,6 +531,17 @@ func _bar(fill: Color, w: float, tex_kind: String = "") -> ProgressBar:
 func _build() -> void:
 	for ch: Node in get_children():
 		ch.queue_free()
+
+	var battle_view := controller.get_parent() if is_instance_valid(controller) else null
+	_wentian_trial = battle_view != null and battle_view.get_meta("wentian_trial", false)
+	_chengdu_arena_trial = battle_view != null and battle_view.get_meta("chengdu_arena_trial", false)
+	if battle_view != null and battle_view.get_meta("mentor_review_enabled", false):
+		_courtyard_tip = _label("", 17, INK_JADE)
+		_courtyard_tip.name = "CourtyardQiReceipt"
+		_courtyard_tip.offset_left = 16
+		_courtyard_tip.offset_top = 48
+		_courtyard_tip.add_theme_stylebox_override("normal", _mist_style(IVORY_ACTIVE, BRD_JADE, 8, 1, 12.0, 12.0, 6.0, 6.0))
+		add_child(_courtyard_tip)
 
 	# Top: turn order bamboo rail + hanging tokens
 	_top_panel = PanelContainer.new()
@@ -918,6 +946,8 @@ func _build() -> void:
 	_action_box.name = "HudActionBox"
 	_action_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_action_box.add_theme_constant_override("separation", 5)
+	_action_box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_action_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_action_box.anchor_left = 1.0
 	_action_box.anchor_right = 1.0
 	_action_box.anchor_top = 1.0
@@ -1491,6 +1521,15 @@ func _build() -> void:
 	_settlement_stats_row.add_theme_constant_override("separation", 8)
 	sv.add_child(_settlement_stats_row)
 
+	if is_instance_valid(_courtyard_tip) or _wentian_trial:
+		_mentor_review_jump = Button.new()
+		_mentor_review_jump.name = "SettlementKeyBeat"
+		_mentor_review_jump.custom_minimum_size.y = 44
+		_mentor_review_jump.add_theme_font_size_override("font_size", 17)
+		_apply_pill_btn_skin(_mentor_review_jump, false)
+		_mentor_review_jump.pressed.connect(battle_view.open_wentian_moment if _wentian_trial else battle_view.open_mentor_moment)
+		sv.add_child(_mentor_review_jump)
+
 	var s_btn_row := HBoxContainer.new()
 	s_btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	s_btn_row.add_theme_constant_override("separation", 10)
@@ -1499,7 +1538,7 @@ func _build() -> void:
 	dismiss_b.name = "SettlementDismissBtn"
 	dismiss_b.text = "观战复盘"
 	dismiss_b.focus_mode = Control.FOCUS_NONE
-	dismiss_b.custom_minimum_size = Vector2(114, 38)
+	dismiss_b.custom_minimum_size = Vector2(114, 44)
 	dismiss_b.add_theme_font_size_override("font_size", 16)
 	_apply_scroll_btn_skin(dismiss_b, false)
 	dismiss_b.pressed.connect(hide_battle_settlement)
@@ -1509,7 +1548,7 @@ func _build() -> void:
 	leave_b.name = "SettlementLeaveBtn"
 	leave_b.text = "收剑结算"
 	leave_b.focus_mode = Control.FOCUS_NONE
-	leave_b.custom_minimum_size = Vector2(128, 38)
+	leave_b.custom_minimum_size = Vector2(128, 44)
 	leave_b.add_theme_font_size_override("font_size", 17)
 	_apply_scroll_btn_skin(leave_b, true)
 	leave_b.pressed.connect(func() -> void:
@@ -1523,7 +1562,7 @@ func _build() -> void:
 	rematch_b.name = "SettlementRematchBtn"
 	rematch_b.text = "再战此局"
 	rematch_b.focus_mode = Control.FOCUS_NONE
-	rematch_b.custom_minimum_size = Vector2(110, 38)
+	rematch_b.custom_minimum_size = Vector2(110, 44)
 	rematch_b.add_theme_font_size_override("font_size", 16)
 	_apply_pill_btn_skin(rematch_b, false)
 	rematch_b.pressed.connect(func() -> void:
@@ -1728,6 +1767,9 @@ func _apply_responsive_hud() -> void:
 
 
 func show_turn_banner(title: String, is_enemy := false) -> void:
+	# The persistent round badge and lock card already identify the turn on the altar.
+	if _wentian_trial:
+		return
 	if not is_instance_valid(_turn_banner) or not is_instance_valid(_turn_banner_lbl):
 		return
 	var col := INK_VERMILION if is_enemy else INK_JADE
@@ -1808,6 +1850,10 @@ func show_combo_cutin(ally_id: String, title: String, subtitle: String) -> void:
 		_cutin_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.24, 0.08, 0.12, 0.96), Color("#ffdf73"), 12, 2, 10))
 	else:
 		_cutin_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.14, 0.09, 0.16, 0.95), Color("#b892ff"), 12, 2, 10))
+	if _wentian_trial:
+		_banter_bubble.hide()
+		_dramatic_panel.hide()
+		_break_stamp.hide()
 	_cutin_panel.visible = true
 	if is_instance_valid(_skill_banner):
 		if _skill_banner_tween != null and _skill_banner_tween.is_valid():
@@ -1898,6 +1944,12 @@ func show_dramatic_cutin(mode: String, actor_id: String, title: String, subtitle
 			_dramatic_right_rect.visible = is_enemy_cutin and tex != null
 			_dramatic_right_rect.texture = tex if is_enemy_cutin else null
 
+	if _wentian_trial:
+		_banter_bubble.hide()
+		_cutin_panel.hide()
+		if _break_stamp.visible:
+			_dramatic_sub_lbl.text = _break_stamp_title.text
+			_break_stamp.hide()
 	_dramatic_panel.visible = true
 	if is_instance_valid(_skill_banner):
 		if _skill_banner_tween != null and _skill_banner_tween.is_valid():
@@ -1957,11 +2009,13 @@ func _is_top_banner_busy() -> bool:
 
 func _sync_coach_banner_visibility() -> void:
 	if is_instance_valid(_coach_banner):
-		_coach_banner.visible = _coach_wanted and not _is_top_banner_busy()
+		_coach_banner.visible = _hud_was_shown and not _settlement_visible and _coach_wanted and not _is_top_banner_busy()
 
 
 func show_battle_banter_bubble(speaker_id: String, speaker_name: String, text: String, mood_hint: String = "") -> void:
 	if not is_instance_valid(_banter_bubble):
+		return
+	if _wentian_trial and (_is_top_banner_busy() or _break_stamp.visible):
 		return
 	var banter_mood := mood_hint if mood_hint in ["smile", "fierce", "worried"] else ""
 	if banter_mood.is_empty():
@@ -2033,6 +2087,14 @@ func show_break_stamp(kind: String, target_name: String, detail: String, target_
 	if is_instance_valid(_break_stamp_sub):
 		_break_stamp_sub.text = "%s · %s" % [target_name, detail]
 	flash_impact(accent, 0.24, 0.22)
+	if _wentian_trial:
+		_banter_bubble.hide()
+		_skill_banner.hide()
+		if _dramatic_panel.visible:
+			_dramatic_sub_lbl.text = ttl
+			return
+		if _cutin_panel.visible:
+			_cutin_panel.hide()
 	_break_stamp.visible = true
 	_break_stamp.modulate = Color(1, 1, 1, 1)
 	if not is_inside_tree():
@@ -2057,6 +2119,10 @@ func show_skill_calligraphy(actor_name: String, skill_label: String, is_hero := 
 		return
 	if (is_instance_valid(_dramatic_panel) and _dramatic_panel.visible) or (is_instance_valid(_cutin_panel) and _cutin_panel.visible):
 		return
+	if _wentian_trial:
+		if _break_stamp.visible:
+			return
+		_banter_bubble.hide()
 	var s_seal := str(_last_snapshot.get("style_seal_text", "剑"))
 	_skill_banner_seal.text = (s_seal.substr(0, 1) if (is_hero and not s_seal.is_empty()) else ("剑" if is_hero else "敌"))
 	if is_instance_valid(_skill_banner_portrait):
@@ -2236,6 +2302,10 @@ static func resolve_portrait_texture(id: String, mood: String = "smile", unit_na
 		bust_cid = "tea_doctor"
 	elif lookup in ["situ_qingmo", "li_cangya", "canglan_ke", "chisong_zi", "hua_qianluo", "pei_qingci", "liu_qianshang", "shen_qiushui"]:
 		bust_cid = lookup
+	elif lookup.begins_with("ally_"):
+		var stripped_ally := lookup.substr(5)
+		if stripped_ally in ["situ_qingmo", "li_cangya", "canglan_ke", "chisong_zi", "hua_qianluo", "pei_qingci", "liu_qianshang", "shen_qiushui"]:
+			bust_cid = stripped_ally
 	var path := ""
 	if not bust_cid.is_empty():
 		var mkey := mood if mood in ["smile", "fierce", "worried"] else "smile"
@@ -2487,6 +2557,9 @@ func _set_combat_hud_visible(show_hud: bool) -> void:
 	elif show_hud:
 		modulate.a = 1.0
 	if not show_hud:
+		if is_instance_valid(_courtyard_tip):
+			_courtyard_tip.hide()
+		_coach_wanted = false
 		if is_instance_valid(_tools_popover):
 			_tools_popover.visible = false
 		if is_instance_valid(_puzzle_banner):
@@ -2612,6 +2685,13 @@ func show_battle_settlement(summary: Dictionary) -> void:
 			tv.add_child(cap_l)
 			_settlement_stats_row.add_child(tile)
 
+	if is_instance_valid(_mentor_review_jump):
+		var fact: Dictionary = controller.get_parent().call("wentian_review_fact" if _wentian_trial else "mentor_review_fact")
+		var labels := CHENGDU_ARENA_RESULTS if _chengdu_arena_trial else (WENTIAN_RESULTS if _wentian_trial else {"guard": "护翼", "together": "并肩", "flank": "夹击", "gate": "破栅", "friendly_fire": "借刀", "dodge": "避招"})
+		var label := str(labels.get(fact.get("kind", ""), "交手"))
+		var beat := int(fact.get("beat", 0))
+		_mentor_review_jump.visible = beat > 0
+		_mentor_review_jump.text = "回看第 %d 拍 · %s%s" % [beat, label, " · 可带回问剑" if won and not _wentian_trial else ""]
 	_settlement_visible = true
 	visible = true
 	_set_combat_hud_visible(false)
@@ -2635,6 +2715,36 @@ func hide_battle_settlement() -> void:
 		visible = false
 
 
+func _wentian_hint(w: Dictionary, skills: Array) -> String:
+	var res_tbl := CHENGDU_ARENA_RESULTS if _chengdu_arena_trial else WENTIAN_RESULTS
+	var ap_tail := "｜托管中按 [B] 可随时接手" if bool(_last_snapshot.get("auto_pilot", false)) else ""
+	var title := ("西川初刀" if w.phase == 1 else "西川第三刀") if _chengdu_arena_trial else ("问天初式" if w.phase == 1 else "问天二式")
+	if w.protected:
+		title += " · 本回合守至%d血" % int(w.get("floor_hp", 0))
+	else:
+		title += " · 可破阵"
+	var line := str(res_tbl.get(w.result, "趁势出剑"))
+	var stone_hint := "靠近[2,1]玄铁暗锁断刀（气血+3·真气+15）" if _chengdu_arena_trial else ("靠近青石断招，气血最多+3 · 余%d" % w.stones)
+	var tip := stone_hint if w.stones > 0 else ("暗锁已断 · 绕背出招可破刀" if _chengdu_arena_trial else "青石已尽 · 绕背出招可截势")
+	if w.locked:
+		line = "%s · 红格%d伤" % [w.label, w.damage]
+		if w.in_danger:
+			line += " · 并肩减4" if w.guarded else " · 走出红格"
+			tip = ("走开避刀，或" + stone_hint) if (w.stones > 0 and _chengdu_arena_trial) else ("走开避剑，或靠近青石断招 · 余%d" % w.stones if w.stones > 0 else "相邻可减4，绕背出招可截势")
+			for skill: Dictionary in skills:
+				if skill.usable and skill.id in ["tiaoyue_break", "tinglan_seal"]:
+					tip += "\n%s命中%s也能破势" % [skill.label, "陆沉舟" if _chengdu_arena_trial else "玄霄"]
+					break
+		elif w.occupant < 0:
+			line += " · 已让开"
+			tip = "红格仍在，别让同门踏进去"
+		else:
+			line += " · 格中有人"
+			tip = "重锋随格落，尽快断招或移开"
+		tip += ap_tail
+	return "%s\n%s\n%s" % [title, line, tip]
+
+
 func refresh() -> void:
 	if controller == null or not is_instance_valid(controller):
 		return
@@ -2652,6 +2762,9 @@ func refresh() -> void:
 		_set_combat_hud_visible(false)
 		return
 	_set_combat_hud_visible(true)
+	if is_instance_valid(_courtyard_tip):
+		_courtyard_tip.text = str(st.get("courtyard_tip", ""))
+		_courtyard_tip.visible = not _courtyard_tip.text.is_empty()
 	_round_badge.text = "第 %d 回合" % int(st.get("round", 1))
 	if is_instance_valid(_momentum_pill) and is_instance_valid(_momentum_lbl):
 		var brk_n := int(st.get("charge_breaks", 0)) + int(st.get("lock_dodges", 0)) + int(st.get("friendly_fire_tricks", 0)) + int(st.get("collision_chains", 0))
@@ -2689,7 +2802,15 @@ func refresh() -> void:
 	_sync_guide_panel(st)
 	var t_info: Dictionary = st.get("terrain", {}) as Dictionary
 	if is_instance_valid(_terrain_panel) and is_instance_valid(_terrain_lbl):
-		if t_info.is_empty():
+		var wt: Dictionary = st.get("wentian", {})
+		if _wentian_trial and not wt.is_empty():
+			_terrain_panel.add_theme_stylebox_override("panel", _mist_style(IVORY_ACTIVE, BRD_JADE, 9, 1, 14.0, 14.0, 7.0, 7.0))
+			_terrain_lbl.name = "WentianSwordHint"
+			_terrain_lbl.add_theme_font_size_override("font_size", 18)
+			_terrain_lbl.add_theme_color_override("font_color", VERMILION_INK if wt.locked and wt.occupant >= 0 else INK_JADE)
+			_terrain_lbl.text = _wentian_hint(wt, st.get("skills", []))
+			_terrain_panel.visible = true
+		elif t_info.is_empty():
 			_terrain_panel.visible = false
 		else:
 			_terrain_panel.add_theme_stylebox_override("panel", _mist_style(Color(0.93, 0.96, 0.94, 0.76), Color(0.54, 0.69, 0.63, 0.62), 10, 1, 14.0, 14.0, 6.0, 6.0))
@@ -2704,7 +2825,7 @@ func refresh() -> void:
 		if intents_arr.is_empty() or _settlement_visible:
 			_intent_panel.visible = false
 		else:
-			_intent_box.add_child(_label("◆ 敌阵下回合意图", 11, VERMILION_INK))
+			_intent_box.add_child(_label("◆ 敌方意图" if _wentian_trial else "◆ 敌阵下回合意图", 11, VERMILION_INK))
 			for idx_int: int in mini(3, intents_arr.size()):
 				var itd_e := intents_arr[idx_int] as Dictionary
 				var chg_flag := bool(itd_e.get("charging", false))
@@ -2783,19 +2904,19 @@ func refresh() -> void:
 	if is_instance_valid(_coach_banner) and is_instance_valid(_coach_banner_lbl):
 		var c_step := int(st.get("first_battle_coach_step", 4))
 		var c_done := bool(st.get("first_battle_coach_done", false)) or SettingsStore.is_first_battle_coach_done()
-		var show_coach := active and not _settlement_visible and not c_done and c_step >= 1 and c_step <= 3 and not (is_instance_valid(_puzzle_banner) and _puzzle_banner.visible)
-		_coach_wanted = show_coach
+		var show_coach := active and phase == "player_input" and not bool(st.get("auto_pilot", false)) and not _settlement_visible and not c_done and c_step >= 1 and c_step <= 3 and not (is_instance_valid(_puzzle_banner) and _puzzle_banner.visible)
+		_coach_wanted = show_coach and not _wentian_trial
 		_sync_coach_banner_visibility()
 		if show_coach:
 			var sub_top_c := (is_instance_valid(_dual_boss_bar) and _dual_boss_bar.visible)
 			_coach_banner.offset_top = 152 if sub_top_c else 118
 			match c_step:
 				1:
-					_coach_banner_lbl.text = "【初阵指引 1/3】点击青蓝高亮格走位绕背，或直接点选下方武学先手试招"
+					_coach_banner_lbl.text = "【初阵指引 1/3】点击金色六角格走位，按 Z 撤步，也可直接选招"
 				2:
 					_coach_banner_lbl.text = "【初阵指引 2/3】点选底部招式圆盘（或按 1–6）锁定红色目标释放武学"
 				3:
-					_coach_banner_lbl.text = "【初阵指引 3/3】点右下「调息完毕」结束回合，或点上方「自动推演」托管速战"
+					_coach_banner_lbl.text = "【初阵指引 3/3】点右下「调息」结束行动，或按 B 托管"
 	var bkey := "%d:%s:%d" % [int(st.get("round", 1)), phase, int(st.get("active_hero", -1))]
 	if bkey != _last_banner_key and (phase == "player_input" or phase == "animating_enemy"):
 		_last_banner_key = bkey
@@ -3180,7 +3301,9 @@ func _skill_slot(sk: Dictionary, player_turn: bool) -> Button:
 	var b := Button.new()
 	b.name = "HudSkill_" + str(sk.get("id", ""))
 	b.focus_mode = Control.FOCUS_NONE
-	var slot_px := 58 if _is_narrow else 78
+	var vp_w_sk := get_viewport_rect().size.x if is_inside_tree() else 1440.0
+	var ultra_narrow := _is_narrow and vp_w_sk > 0.0 and vp_w_sk < 430.0
+	var slot_px := (62 if ultra_narrow else 64) if _is_narrow else 78
 	b.custom_minimum_size = Vector2(slot_px, slot_px)
 	b.text = ""
 	var lbl := str(sk.get("label", "")).replace("★", "")
@@ -3195,7 +3318,7 @@ func _skill_slot(sk: Dictionary, player_turn: bool) -> Button:
 	var is_sel := bool(sk.get("selected", false))
 	var is_usable := bool(sk.get("usable", false)) and player_turn
 	var is_combo := bool(sk.get("combo", false))
-	var rad := 29 if _is_narrow else 39
+	var rad := int(slot_px / 2)
 
 	var norm_bg := Color(0.97, 0.95, 0.91, 0.78)
 	var norm_brd := Color(0.56, 0.66, 0.61, 0.66)
@@ -3244,7 +3367,7 @@ func _skill_slot(sk: Dictionary, player_turn: bool) -> Button:
 	name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	name_l.text = short
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_l.add_theme_font_size_override("font_size", 14 if _is_narrow else 17)
+	name_l.add_theme_font_size_override("font_size", 15 if _is_narrow else 17)
 	name_l.add_theme_color_override("font_color", Color("#8a2f1d") if is_sel else (Color("#1a211d") if is_usable else Color("#7d7b74")))
 	name_l.add_theme_color_override("font_outline_color", Color(1.0, 0.99, 0.96, 0.55))
 	name_l.add_theme_constant_override("outline_size", 1)

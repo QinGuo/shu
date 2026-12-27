@@ -188,14 +188,3 @@ class _LivePortraitCard extends PanelContainer:
 			badge.add_child(lbl)
 			clip.add_child(badge)
 			tooltip_text = char_name if role_str.is_empty() else ("%s · %s" % [char_name, role_str])
-
-	func _process(delta: float) -> void:
-		if not is_visible_in_tree():
-			return
-		_time += delta
-		if is_instance_valid(_tex_rect):
-			var breath := sin(_time * 2.2)
-			_tex_rect.scale = Vector2(1.0 + breath * 0.010, 1.0 + breath * 0.016)
-			_tex_rect.position.y = -2.0 - breath * 1.4
-		if is_instance_valid(_sheen):
-			_sheen.color.a = 0.04 + 0.04 * (0.5 + 0.5 * sin(_time * 1.4))

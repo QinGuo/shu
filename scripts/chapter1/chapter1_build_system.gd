@@ -494,6 +494,19 @@ const CHARMS: Array[Dictionary] = [
 		"unlock_desc": "成都祝红缨羁绊第2幕「烈火微寒」可得",
 		"effect_desc": "刻有古蜀图腾的青铜玄铁令：攻击 +3，侧背袭伤害 +14%。",
 	},
+	{
+		"id": "charm_jianxin_gourd",
+		"flag": "equip_charm_jianxin_gourd",
+		"name": "剑心酒葫芦",
+		"tag": "宗师传承",
+		"rarity": "legendary",
+		"set_id": "set_wentian",
+		"story_only": true,
+		"stat_tags": ["血+6", "初真气+24", "回气+6"],
+		"stats": {"hp": 6, "start_qi": 24, "turn_qi": 6},
+		"unlock_desc": "开启二周目传承，或连胜「飞瀑洗剑潭」与「曲院风荷」宗师试剑可得",
+		"effect_desc": "酒暖剑心：气血 +6，初真气 +24，每回合回气 +6；战中特技「剑心酒暖」首回合再充 +10 真气！",
+	},
 ]
 
 const RELIC_PASSIVES: Dictionary = {
@@ -506,6 +519,7 @@ const RELIC_PASSIVES: Dictionary = {
 	"sword_xihu_plum": {"id": "sword_xihu_plum", "name": "暗香剑意", "short": "暗香", "color_hex": "#ff9ec4", "desc": "直线穿刺或扇面招式命中时附「失明 1」"},
 	"armor_shujin_cloud": {"id": "armor_shujin_cloud", "name": "云锦轻身", "short": "云锦", "color_hex": "#7ae6c4", "desc": "每回合走位落步自动回复 +6 真气"},
 	"charm_hupao_spring": {"id": "charm_hupao_spring", "name": "灵泉润脉", "short": "灵泉", "color_hex": "#6be0ff", "desc": "每回合开始自动润脉回血 +2"},
+	"charm_jianxin_gourd": {"id": "charm_jianxin_gourd", "name": "剑心酒暖", "short": "酒暖", "color_hex": "#ffd37a", "desc": "开战首回合酒气冲脉额外 +10 真气"},
 }
 
 const COMPANION_RELICS: Dictionary = {
@@ -650,6 +664,56 @@ const NGPLUS_SPECIAL_COMPANIONS: Array[Dictionary] = [
 		"unlock_desc": "二周目传承或胜出天衡绝顶/雁门北关终章后解锁（自由试武全开）",
 		"effect_desc": "特权助战同伴：绯丝牵引破招断势，擅侧背突刺与青城幻相全阵压制。",
 	},
+	{
+		"id": "ally_situ_qingmo",
+		"flag": "companion_ally_situ_qingmo",
+		"name": "司徒清墨 · 藏经墨阵",
+		"unit_name": "司徒清墨",
+		"hp": 25,
+		"reach": 2,
+		"unlock_desc": "胜出「藏经松阁 · 墨剑论经」或二周目传承解锁（自由试武全开）",
+		"effect_desc": "名宿助战同伴：判笔墨阵二格控场，擅破蓄封招与全队回气。",
+	},
+	{
+		"id": "ally_canglan_ke",
+		"flag": "companion_ally_canglan_ke",
+		"name": "苍澜客 · 沧浪阔刀",
+		"unit_name": "苍澜客",
+		"hp": 27,
+		"reach": 1,
+		"unlock_desc": "胜出「飞瀑洗剑潭」或二周目传承解锁（自由试武全开）",
+		"effect_desc": "名宿助战同伴：阔刀怒涛重斩震退破盾，擅借湿石地形强推敌军。",
+	},
+	{
+		"id": "ally_hua_qianluo",
+		"flag": "companion_ally_hua_qianluo",
+		"name": "花千络 · 蜀锦飞针",
+		"unit_name": "花千络",
+		"hp": 23,
+		"reach": 2,
+		"unlock_desc": "胜出成都「蜀锦织坊」或二周目传承解锁（自由试武全开）",
+		"effect_desc": "名宿助战同伴：金梭朱丝二格穿刺破防，擅绕背点穴与连环飞针。",
+	},
+	{
+		"id": "ally_shen_qiushui",
+		"flag": "companion_ally_shen_qiushui",
+		"name": "沈秋水 · 丹枫名剑",
+		"unit_name": "沈秋水",
+		"hp": 25,
+		"reach": 1,
+		"unlock_desc": "胜出杭州「花港观鱼」或二周目传承解锁（自由试武全开）",
+		"effect_desc": "名宿助战同伴：枫影细剑迅疾游走，擅侧袭碎盾与护身回气。",
+	},
+	{
+		"id": "ally_li_cangya",
+		"flag": "companion_ally_li_cangya",
+		"name": "厉苍崖 · 剑冢重锋",
+		"unit_name": "厉苍崖",
+		"hp": 28,
+		"reach": 1,
+		"unlock_desc": "胜出「剑陵断崖」或二周目传承解锁（自由试武全开）",
+		"effect_desc": "名宿助战同伴：古剑重斩撼山破甲，擅震碎重盾与大范围剑气横扫。",
+	},
 ]
 
 
@@ -657,10 +721,8 @@ static func all_companions_for(state: Dictionary, free_practice := false) -> Arr
 	var out: Array[Dictionary] = []
 	for c: Dictionary in COMPANIONS:
 		out.append(c)
-	var flags: Dictionary = (state.get("flags", {}) as Dictionary) if not state.is_empty() else get_sandbox_flags()
-	var ng_ok := free_practice or bool(flags.get("ngplus_villain_allies_unlocked", false)) or bool(get_sandbox_flags().get("ngplus_villain_allies_unlocked", false))
-	if ng_ok:
-		for sc: Dictionary in NGPLUS_SPECIAL_COMPANIONS:
+	for sc: Dictionary in NGPLUS_SPECIAL_COMPANIONS:
+		if free_practice or is_companion_unlocked(str(sc.get("id", "")), state, false):
 			out.append(sc)
 	return out
 
@@ -927,6 +989,100 @@ const COMBO_SKILLS := {
 		"form": "tianren_finisher",
 		"desc": "【双侠合击】40真气/间隔3 · 与红缨相邻可发，赤焰银杏扫清三格敌军并碎盾破招！",
 	},
+	"ally_xiaozhige": {
+		"id": "combo_xiaozhige_bastion",
+		"label": "★玄铁破军斩",
+		"qi": 40,
+		"cd": 3,
+		"range": 2,
+		"shape": "cross",
+		"mult": 1.72,
+		"breaks": true,
+		"shatter_shield": true,
+		"ward": true,
+		"form": "tianren_finisher",
+		"desc": "【双侠合击】40真气/间隔3 · 与萧止戈相邻可发，重剑合璧碎盾破蓄并护体！",
+	},
+	"ally_moxiaosheng": {
+		"id": "combo_moxiaosheng_veil",
+		"label": "★无影诡扇阵",
+		"qi": 40,
+		"cd": 3,
+		"range": 2,
+		"shape": "ring2",
+		"mult": 1.66,
+		"breaks": true,
+		"inflict": {"blind": 1, "flaw": 1},
+		"form": "nine_heavens_thunder",
+		"desc": "【双侠合击】40真气/间隔3 · 与莫笑生相邻可发，红丝幻相笼罩敌阵致盲留破绽！",
+	},
+	"ally_situ_qingmo": {
+		"id": "combo_situ_ink_seal",
+		"label": "★墨简封天阵",
+		"qi": 40,
+		"cd": 3,
+		"range": 3,
+		"shape": "cross",
+		"mult": 1.64,
+		"breaks": true,
+		"inflict": {"inner": 2},
+		"form": "nine_heavens_thunder",
+		"desc": "【双侠合击】40真气/间隔3 · 与司徒清墨相邻可发，三格墨简十字封招致内伤！",
+	},
+	"ally_canglan_ke": {
+		"id": "combo_canglan_surge",
+		"label": "★三峡叠浪斩",
+		"qi": 40,
+		"cd": 3,
+		"range": 2,
+		"shape": "arc3",
+		"mult": 1.74,
+		"push": 2,
+		"shatter_shield": true,
+		"form": "tianren_finisher",
+		"desc": "【双侠合击】40真气/间隔3 · 与苍澜客相邻可发，怒涛刀势震退两格并碎盾！",
+	},
+	"ally_hua_qianluo": {
+		"id": "combo_hua_silk_shuttle",
+		"label": "★朱丝金梭阵",
+		"qi": 40,
+		"cd": 3,
+		"range": 3,
+		"shape": "pierce2",
+		"mult": 1.68,
+		"breaks": true,
+		"inflict": {"flaw": 1, "blind": 1},
+		"form": "dual_taiji_array",
+		"desc": "【双侠合击】40真气/间隔3 · 与花千络相邻可发，金梭穿刺破绽致盲！",
+	},
+	"ally_shen_qiushui": {
+		"id": "combo_shen_maple_wave",
+		"label": "★丹枫惊澜剑",
+		"qi": 40,
+		"cd": 3,
+		"range": 2,
+		"shape": "cross",
+		"mult": 1.68,
+		"heal": 4,
+		"ward": true,
+		"inflict": {"flaw": 1},
+		"form": "dual_taiji_array",
+		"desc": "【双侠合击】40真气/间隔3 · 与沈秋水相邻可发，枫影十字连斩并护体回血！",
+	},
+	"ally_li_cangya": {
+		"id": "combo_li_cliff_blades",
+		"label": "★断崖万剑鸣",
+		"qi": 40,
+		"cd": 3,
+		"range": 2,
+		"shape": "ring2",
+		"mult": 1.78,
+		"breaks": true,
+		"shatter_shield": true,
+		"inflict": {"flaw": 1},
+		"form": "tianren_finisher",
+		"desc": "【双侠合击】40真气/间隔3 · 与厉苍崖相邻可发，断崖剑气横扫碎盾破势！",
+	},
 }
 
 const WEAPON_INSCRIPTIONS: Array[Dictionary] = [
@@ -1167,6 +1323,7 @@ const SWORD_STYLES: Array[Dictionary] = [
 		"name": "松风正剑",
 		"short": "松风",
 		"archetype": "稳守反击",
+		"tactical_role": "【定位：护体稳阵 · 并肩硬接重刀】",
 		"battle_tag": "松风正剑 · 稳守",
 		"accent_hex": "#66e2b4",
 		"banner_bg_hex": "#163b2f",
@@ -1198,6 +1355,7 @@ const SWORD_STYLES: Array[Dictionary] = [
 		"name": "听雨快剑",
 		"short": "听雨",
 		"archetype": "轻灵连击",
+		"tactical_role": "【定位：+1步机动 · 瞬身切后断锁/猎弓】",
 		"battle_tag": "听雨快剑 · 连击",
 		"accent_hex": "#68d8ff",
 		"banner_bg_hex": "#122b3d",
@@ -1227,6 +1385,7 @@ const SWORD_STYLES: Array[Dictionary] = [
 		"name": "苍崖重剑",
 		"short": "苍崖",
 		"archetype": "沉锋破甲",
+		"tactical_role": "【定位：破甲碎罡 · 正面强断首领蓄势】",
 		"battle_tag": "苍崖重剑 · 破甲",
 		"accent_hex": "#ffb258",
 		"banner_bg_hex": "#3d2212",
@@ -1580,6 +1739,20 @@ static func roll_random_talent(flags: Dictionary) -> Dictionary:
 	rng.randomize()
 	var pick := pool[rng.randi_range(0, pool.size() - 1)]
 	return select_talent(flags, pick)
+
+
+static func trial_practice_summary(state: Dictionary, action_id: String) -> String:
+	var equipped := equipped_skill_ids(state.get("flags", {}), state, false)
+	var lines: Array[String] = []
+	for sid: String in (["songfeng_pierce", "tiaoyue_break"] if action_id == "pine_wind" else ["tiaoyue_break", "songfeng_pierce"]):
+		var name := str(_martial_slot_meta(sid).label)
+		var use := "直线穿两格" if sid == "songfeng_pierce" else "近身断蓄势"
+		var status := "尚未习得"
+		if is_martial_slot_unlocked(sid, state, false):
+			var rank := str(skill_mastery_info(state, sid, false).label)
+			status = rank + (" · 已入匣" if sid in equipped else " · 待入匣")
+		lines.append("%s · %s ｜ %s" % [name, use, status])
+	return "\n".join(lines)
 
 
 static func skill_mastery_info(state: Dictionary, skill_id: String, free_practice: bool) -> Dictionary:
@@ -2288,6 +2461,8 @@ static func is_charm_unlocked(charm_id: String, state: Dictionary, free_practice
 			return bool(flags.get("equip_charm_chuxi_calamus", false)) or bool(flags.get("heroine_chuxi_1_done", false))
 		"charm_hongying_token":
 			return bool(flags.get("equip_charm_hongying_token", false)) or bool(flags.get("heroine_hongying_2_done", false))
+		"charm_jianxin_gourd":
+			return bool(flags.get("equip_charm_jianxin_gourd", false)) or bool(flags.get("ngplus_inherited", false)) or (bool(flags.get("spar_waterfall_pool_won", false)) and bool(flags.get("westlake_view_lotus_yard_won", false)))
 	return false
 
 
@@ -2295,18 +2470,30 @@ static func is_companion_unlocked(comp_id: String, state: Dictionary, free_pract
 	if free_practice or comp_id == "tinglan":
 		return true
 	var flags: Dictionary = state.get("flags", {})
+	var sb_f: Dictionary = get_sandbox_flags()
 	var is_slice := bool(flags.get("slice_mode", false))
+	var ng_all := bool(flags.get("ngplus_villain_allies_unlocked", false)) or bool(sb_f.get("ngplus_villain_allies_unlocked", false)) or bool(flags.get("ch2_tianheng_summit_won", false)) or bool(flags.get("ch3_north_pass_won", false))
 	match comp_id:
 		"xiaotang":
-			return bool(flags.get("xiaotang_met", false)) or bool(flags.get("herb_lore_learned", false)) or bool(flags.get("herb_delivery_done", false)) or bool(flags.get("chengdu_visited", false)) or bool(flags.get("bond_xiaotang_40_done", false)) or (is_slice and bool(flags.get("town_visited", false)))
+			return bool(flags.get("xiaotang_met", false)) or bool(flags.get("herb_lore_learned", false)) or bool(flags.get("herb_delivery_done", false)) or bool(flags.get("chengdu_visited", false)) or bool(flags.get("journey_chengdu_arrived", false)) or bool(flags.get("bond_xiaotang_40_done", false)) or (is_slice and bool(flags.get("town_visited", false)))
 		"yunzhou":
 			return bool(flags.get("yunzhou_met", false)) or bool(flags.get("archive_sense_learned", false)) or bool(flags.get("bookstall_studied", false)) or bool(flags.get("hangzhou_visited", false)) or bool(flags.get("bond_yunzhou_40_done", false)) or (is_slice and bool(flags.get("mountain_gate_visited", false)))
 		"chuxi":
 			return bool(flags.get("heroine_chuxi_1_done", false)) or bool(flags.get("hangzhou_visited", false)) or bool(flags.get("companion_chuxi", false)) or get_stat(state, "affinity_chuxi", false) >= 20
 		"hongying":
-			return bool(flags.get("heroine_hongying_1_done", false)) or bool(flags.get("chengdu_visited", false)) or bool(flags.get("companion_hongying", false)) or get_stat(state, "affinity_hongying", false) >= 20
+			return bool(flags.get("heroine_hongying_1_done", false)) or bool(flags.get("chengdu_visited", false)) or bool(flags.get("journey_chengdu_arrived", false)) or bool(flags.get("companion_hongying", false)) or get_stat(state, "affinity_hongying", false) >= 20
 		"ally_xiaozhige", "ally_moxiaosheng":
-			return bool(flags.get("ngplus_villain_allies_unlocked", false)) or bool(get_sandbox_flags().get("ngplus_villain_allies_unlocked", false)) or bool(flags.get("ch2_tianheng_summit_won", false)) or bool(flags.get("ch3_north_pass_won", false))
+			return ng_all
+		"ally_situ_qingmo":
+			return ng_all or bool(flags.get("companion_ally_situ_qingmo", false)) or bool(flags.get("spar_cangjing_pavilion_won", false)) or bool(sb_f.get("spar_cangjing_pavilion_won", false))
+		"ally_canglan_ke":
+			return ng_all or bool(flags.get("companion_ally_canglan_ke", false)) or bool(flags.get("spar_waterfall_pool_won", false)) or bool(sb_f.get("spar_waterfall_pool_won", false))
+		"ally_hua_qianluo":
+			return ng_all or bool(flags.get("companion_ally_hua_qianluo", false)) or bool(flags.get("bashu_view_brocade_guild_won", false)) or bool(sb_f.get("bashu_view_brocade_guild_won", false))
+		"ally_shen_qiushui":
+			return ng_all or bool(flags.get("companion_ally_shen_qiushui", false)) or bool(flags.get("westlake_view_huagang_won", false)) or bool(sb_f.get("westlake_view_huagang_won", false))
+		"ally_li_cangya":
+			return ng_all or bool(flags.get("companion_ally_li_cangya", false)) or bool(flags.get("spar_jianzhong_cliff_won", false)) or bool(sb_f.get("spar_jianzhong_cliff_won", false))
 	return false
 
 
@@ -2374,11 +2561,11 @@ static func is_martial_slot_unlocked(slot_id: String, state: Dictionary, free_pr
 				or int(stats.get("sword", 0)) >= 12
 			)
 		"blade_wave":
-			return bool(flags.get("chengdu_escort_won", false)) or int(stats.get("sword", 0)) >= 18 or bool(flags.get("ngplus_blade_unlocked", false)) or bool(flags.get("sq_stele_3_done", false))
+			return bool(flags.get("chengdu_escort_won", false)) or bool(flags.get("ch2_chengdu_won", false)) or int(stats.get("sword", 0)) >= 18 or bool(flags.get("ngplus_blade_unlocked", false)) or bool(flags.get("sq_stele_3_done", false))
 		"palm_soft":
 			return int(stats.get("cultivation", 0)) >= 15 or bool(flags.get("art_tea_won", false)) or bool(flags.get("ngplus_palm_unlocked", false)) or bool(flags.get("sq_herb_3_done", false))
 		"fan_ink":
-			return bool(flags.get("hangzhou_trial_won", false)) or int(stats.get("understanding", 0)) >= 15 or bool(flags.get("event_yunzhou_bond_done", false)) or bool(flags.get("ngplus_fan_unlocked", false)) or bool(flags.get("sq_market_3_done", false))
+			return bool(flags.get("hangzhou_trial_won", false)) or bool(flags.get("ch2_hangzhou_won", false)) or int(stats.get("understanding", 0)) >= 15 or bool(flags.get("event_yunzhou_bond_done", false)) or bool(flags.get("ngplus_fan_unlocked", false)) or bool(flags.get("sq_market_3_done", false))
 	return false
 
 
@@ -2641,12 +2828,12 @@ static func is_companion_relic_unlocked(comp_id: String, state: Dictionary, free
 
 
 static func compute_companion_growth(comp_id: String, state: Dictionary, flags: Dictionary, free_practice: bool) -> Dictionary:
-	if comp_id in ["ally_xiaozhige", "ally_moxiaosheng"]:
+	if comp_id.begins_with("ally_"):
 		return {
 			"id": comp_id,
 			"affinity": 60,
 			"tier_idx": 2,
-			"tier_label": "并肩特援",
+			"tier_label": "名宿助阵" if comp_id not in ["ally_xiaozhige", "ally_moxiaosheng"] else "并肩特援",
 			"hp_bonus": 0,
 			"power_bonus": 0,
 			"skill_mult_bonus": 0.0,
@@ -3150,10 +3337,9 @@ static func compare_equipment_item(slot_kind: String, candidate_id: String, flag
 
 
 static func active_companion_id(flags: Dictionary) -> String:
-	if bool(flags.get("companion_ally_xiaozhige", false)):
-		return "ally_xiaozhige"
-	if bool(flags.get("companion_ally_moxiaosheng", false)):
-		return "ally_moxiaosheng"
+	for aid: String in ["ally_xiaozhige", "ally_moxiaosheng", "ally_situ_qingmo", "ally_canglan_ke", "ally_hua_qianluo", "ally_shen_qiushui", "ally_li_cangya"]:
+		if bool(flags.get("companion_" + aid, false)):
+			return aid
 	if bool(flags.get("companion_chuxi", false)):
 		return "chuxi"
 	if bool(flags.get("companion_hongying", false)):
@@ -3290,6 +3476,11 @@ static func select_companion(flags: Dictionary, state: Dictionary, comp_id: Stri
 	flags["companion_hongying"] = (comp_id == "hongying")
 	flags["companion_ally_xiaozhige"] = (comp_id == "ally_xiaozhige")
 	flags["companion_ally_moxiaosheng"] = (comp_id == "ally_moxiaosheng")
+	flags["companion_ally_situ_qingmo"] = (comp_id == "ally_situ_qingmo")
+	flags["companion_ally_canglan_ke"] = (comp_id == "ally_canglan_ke")
+	flags["companion_ally_hua_qianluo"] = (comp_id == "ally_hua_qianluo")
+	flags["companion_ally_shen_qiushui"] = (comp_id == "ally_shen_qiushui")
+	flags["companion_ally_li_cangya"] = (comp_id == "ally_li_cangya")
 	for c: Dictionary in COMPANIONS + NGPLUS_SPECIAL_COMPANIONS:
 		if str(c["id"]) == comp_id:
 			return {"ok": true, "message": "已邀同门「%s」共赴阵前！" % str(c["unit_name"])}
@@ -3320,6 +3511,47 @@ static func toggle_martial_slot(flags: Dictionary, state: Dictionary, slot_id: S
 	return {"ok": true, "equipped": true, "message": "已将「%s」装入战前剑匣！" % target_lbl}
 
 
+static func quick_equip_martial_slot(flags: Dictionary, state: Dictionary, slot_id: String, free_practice := false) -> Dictionary:
+	if not is_martial_slot_unlocked(slot_id, state, free_practice):
+		return {"ok": false, "message": "该武学尚未习得。"}
+	var meta := _martial_slot_meta(slot_id)
+	if meta.is_empty():
+		return {"ok": false, "message": "未知武学"}
+	var target_flag := str(meta["flag"])
+	var target_lbl := str(meta["label"])
+	if bool(flags.get(target_flag, false)):
+		return {"ok": true, "equipped": true, "message": "「%s」已在战前剑匣中" % target_lbl}
+	var cur_eq := equipped_skill_ids(flags, state, free_practice)
+	if cur_eq.size() < MAX_EQUIPPED_SKILLS:
+		flags[target_flag] = true
+		return {"ok": true, "equipped": true, "message": "已将「%s」装入剑匣（%d/%d）" % [target_lbl, cur_eq.size() + 1, MAX_EQUIPPED_SKILLS]}
+	for sid_keep: String in cur_eq:
+		var keep_meta := _martial_slot_meta(sid_keep)
+		if not keep_meta.is_empty():
+			flags[str(keep_meta["flag"])] = true
+	var swapped_id := cur_eq[cur_eq.size() - 1]
+	var swapped_meta := _martial_slot_meta(swapped_id)
+	if not swapped_meta.is_empty():
+		flags[str(swapped_meta["flag"])] = false
+	flags[target_flag] = true
+	return {
+		"ok": true,
+		"equipped": true,
+		"swapped_out": swapped_id,
+		"message": "已替下「%s」，将「%s」装入剑匣（可按 [K] 随时调整）" % [str(swapped_meta.get("label", swapped_id)), target_lbl],
+	}
+
+
+static func _apply_skill_discount(skill: Dictionary, discount: int, sources: PackedStringArray) -> void:
+	if discount <= 0:
+		return
+	var base := int(skill["qi"])
+	var cost := maxi(5, base - discount)
+	skill["qi"] = cost
+	var amount := "%d真气（基础%d，%s减%d）" % [cost, base, "、".join(sources), base - cost]
+	skill["desc"] = str(skill["desc"]).replace("%d真气" % base, amount)
+
+
 static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Dictionary:
 	var flags: Dictionary = get_sandbox_flags() if (free_practice or state.is_empty()) else state.get("flags", {})
 	var sword_id := active_sword_id(flags)
@@ -3347,7 +3579,7 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 	var backstab_bonus_pct := 0.0
 	var pierce_break_mult := 1.0
 	var ultimate_mult := 1.0
-	var qi_discount_agile := 0
+	var qi_discount_sources := PackedStringArray()
 	var basic_extra_qi := 0
 	var extra_shield_shatter := 0
 	var first_cast_qi_refund := 0
@@ -3504,7 +3736,7 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 		"talent_qinggong":
 			bonus_move_range += 1
 			backstab_bonus_pct += 0.20
-			qi_discount_agile += 5
+			qi_discount_sources.append(str(talent_meta["name"]))
 
 	var mood_val := get_stat(state, "mood", free_practice)
 	if mood_val >= 70:
@@ -3557,7 +3789,7 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 		"style_tingyu":
 			bonus_move_range += 1
 			backstab_bonus_pct += 0.18
-			qi_discount_agile += 5
+			qi_discount_sources.append(str(style_meta["name"]))
 			style_followup_pct = 0.35
 		"style_cangya":
 			bonus_power += 3
@@ -3581,7 +3813,7 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 			bonus_power += 2
 			extra_shield_shatter += 1
 
-	var combo_unlocked := bool(flags.get("combo_%s_unlocked" % comp_id, false)) or get_stat(state, companion_affinity_key(comp_id), free_practice) >= 60
+	var combo_unlocked := comp_id.begins_with("ally_") or bool(flags.get("combo_%s_unlocked" % comp_id, false)) or get_stat(state, companion_affinity_key(comp_id), free_practice) >= 60
 	var combo_skill: Dictionary = (COMBO_SKILLS[comp_id] as Dictionary).duplicate(true) if (combo_unlocked and COMBO_SKILLS.has(comp_id)) else {}
 	var bond60_flag := "bond_%s_60_done" % comp_id
 	if not combo_skill.is_empty() and (bool(flags.get("stroll_combo_%s" % comp_id, false)) or bool(flags.get(bond60_flag, false))):
@@ -3629,7 +3861,7 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 				bonus_power += 1
 			"insc_xingyun":
 				bonus_move_range += 1
-				qi_discount_agile += 5
+				qi_discount_sources.append(insc_name)
 				backstab_bonus_pct += 0.12
 			"insc_qingxin":
 				bonus_turn_qi += 6
@@ -3681,7 +3913,7 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 			basic_extra_qi += 5
 		"sword_stream_steel":
 			bonus_power += 2
-			qi_discount_agile += 5
+			qi_discount_sources.append(sword_name)
 		"sword_forged_bronze":
 			bonus_power += 3 + (1 if bool(flags.get("art_forge_master", false)) else 0)
 			first_cast_qi_refund += 5
@@ -3700,12 +3932,12 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 			bonus_power += 4
 			bonus_move_range += 1
 			backstab_bonus_pct += 0.18
-			qi_discount_agile += 5
+			qi_discount_sources.append(sword_name)
 		"sword_xihu_plum":
 			bonus_power += 4
 			bonus_start_qi += 15
 			backstab_bonus_pct += 0.15
-			qi_discount_agile += 5
+			qi_discount_sources.append(sword_name)
 
 	# Armor
 	var armor_name := "听雨青衫"
@@ -3769,7 +4001,7 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 		"charm_longjing_jade":
 			bonus_start_qi += 20
 			bonus_meditate_heal += 4
-			qi_discount_agile += 5
+			qi_discount_sources.append(charm_name)
 		"charm_wentian_seal":
 			bonus_start_qi += 20
 			first_cast_qi_refund += 8
@@ -3872,6 +4104,7 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 			break
 	var comp_relic_active := (comp_growth.get("relic", {}) as Dictionary).duplicate(true) if bool(comp_growth.get("relic_unlocked", false)) else {}
 
+	var qi_discount_agile := 5 * qi_discount_sources.size()
 	var skill_ids := equipped_skill_ids(flags, state, free_practice)
 	var skill_defs: Array[Dictionary] = []
 	for sid: String in skill_ids:
@@ -3883,10 +4116,13 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 				copy["mastery_label"] = str(mastery["label"])
 				copy["mult"] = float(copy.get("mult", 1.0)) + float(mastery["mult_bonus"])
 				var m_qi_disc := int(mastery["qi_discount"])
-				var base_qi := int(copy.get("qi", 0))
+				var sources := PackedStringArray()
 				if sid in ["songfeng_pierce", "huilan_sweep", "xieying_step"]:
-					base_qi = maxi(5, base_qi - qi_discount_agile)
-				copy["qi"] = maxi(5, base_qi - m_qi_disc)
+					sources = qi_discount_sources.duplicate()
+				var discount := 5 * sources.size() + m_qi_disc
+				if m_qi_disc > 0:
+					sources.append("熟练度")
+				_apply_skill_discount(copy, discount, sources)
 				if int(copy.get("cd", 0)) > 0 and cooldown_reduction > 0:
 					copy["cd"] = maxi(1, int(copy["cd"]) - cooldown_reduction)
 				skill_defs.append(copy)
@@ -3896,7 +4132,7 @@ static func compute_combat_profile(state: Dictionary, free_practice: bool) -> Di
 	var sig_locked_hint := "" if sig_unlocked else "剑术达 7 或修为达 6 领悟「★松风守势」"
 	if not sig_skill.is_empty():
 		if style_id == "style_tingyu" and qi_discount_agile > 0:
-			sig_skill["qi"] = maxi(5, int(sig_skill.get("qi", 25)) - mini(5, qi_discount_agile))
+			_apply_skill_discount(sig_skill, 5, PackedStringArray([str(style_meta["name"])]))
 		if int(sig_skill.get("cd", 0)) > 0 and cooldown_reduction > 0:
 			sig_skill["cd"] = maxi(1, int(sig_skill["cd"]) - cooldown_reduction)
 
@@ -4054,7 +4290,7 @@ static func apply_profile_to_board(board: RefCounted, profile: Dictionary) -> vo
 
 	if units.size() > 1 and units[1] is Dictionary:
 		var ally: Dictionary = units[1]
-		if int(ally.get("team", 1)) == 0 and not bool(ally.get("cargo", false)) and str(ally.get("id", "")) in ["tinglan", "xiaotang", "yunzhou", "chuxi", "hongying", "ally_xiaozhige", "ally_moxiaosheng"]:
+		if int(ally.get("team", 1)) == 0 and not bool(ally.get("cargo", false)) and (str(ally.get("id", "")) in ["tinglan", "xiaotang", "yunzhou", "chuxi", "hongying"] or str(ally.get("id", "")).begins_with("ally_")):
 			var comp_id := str(profile.get("companion_id", "tinglan"))
 			var spar_tgt := str(board.get_meta("fellow_spar_target")) if board.has_meta("fellow_spar_target") else ""
 			var active_reach := int(profile.get("companion_reach", 1))
@@ -4086,6 +4322,16 @@ static func apply_profile_to_board(board: RefCounted, profile: Dictionary) -> vo
 					ally["short_name"] = "萧止戈"
 				"ally_moxiaosheng":
 					ally["short_name"] = "莫笑生"
+				"ally_situ_qingmo":
+					ally["short_name"] = "清墨"
+				"ally_canglan_ke":
+					ally["short_name"] = "苍澜"
+				"ally_hua_qianluo":
+					ally["short_name"] = "千络"
+				"ally_shen_qiushui":
+					ally["short_name"] = "秋水"
+				"ally_li_cangya":
+					ally["short_name"] = "苍崖"
 				_:
 					ally["short_name"] = "听岚"
 			var hv := str(profile.get("heroine_weapon", ""))

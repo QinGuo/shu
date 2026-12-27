@@ -22,6 +22,7 @@ var _sanctum_time: float = 0.0
 var _banner_panel: PanelContainer
 var _banner_label: Label
 var _banner_timer: float = 0.0
+var _before_awakening := ""
 
 
 func _default_scenic_stage_id() -> String:
@@ -70,6 +71,8 @@ func _connect_boss_signals() -> void:
 		_battle.connect("boss_charging_started", _on_boss_charging_started)
 	if _battle.has_signal("mechanism_triggered"):
 		_battle.connect("mechanism_triggered", _on_mechanism_triggered)
+	if _battle.has_signal("wentian_snapshot_restored"):
+		_battle.connect("wentian_snapshot_restored", _on_snapshot_restored)
 
 
 func _standee_spec_for(index: int) -> Dictionary:
@@ -265,7 +268,7 @@ func _process(delta: float) -> void:
 			ring.position.y = 0.72 + sin(_sanctum_time * 2.4) * 0.06
 
 	if _battle != null and _battle.units.size() > 2:
-		var bu: Dictionary = _battle.units[2]
+		var bu: Dictionary = _battle.units[2] if _review_frame.is_empty() else _review_frame.units[2]
 		var alive := int(bu.get("hp", 0)) > 0
 		if is_instance_valid(_boss_shield_ring):
 			_boss_shield_ring.visible = alive and int(bu.get("sword_shield", 0)) > 0
@@ -278,6 +281,8 @@ func _process(delta: float) -> void:
 
 
 func _on_boss_phase_awakened(_phase_num: int, _title: String) -> void:
+	if _realism != null:
+		_before_awakening = _realism.current_weather_preset()
 	set_courtyard_weather("sunset_glow")
 	var is_cangyuan := _battle != null and _battle.units.size() > 2 and str(_battle.units[2].get("id", "")) == "ch2_cangyuan_boss"
 	if _figures.size() > 2 and _vfx != null:
@@ -296,25 +301,44 @@ func _on_boss_charging_started(skill_label: String) -> void:
 	_show_sanctum_banner("【玄霄蓄势】" + skill_label)
 
 
+func _on_snapshot_restored() -> void:
+	for cell: Vector2i in _monolith_nodes:
+		_set_stone_lit(cell, cell in _battle.get("activated_cells"))
+	if int(_battle.get("boss_phase")) == 1 and not _before_awakening.is_empty():
+		set_courtyard_weather(_before_awakening)
+		_before_awakening = ""
+	_banner_timer = 0.0
+	_banner_panel.hide()
+
+
+func _set_stone_lit(cell: Vector2i, lit: bool) -> void:
+	if not _monolith_nodes.has(cell):
+		return
+	var info: Dictionary = _monolith_nodes[cell]
+	info.activated = lit
+	var mat := info.mat as StandardMaterial3D
+	var omni := info.light as OmniLight3D
+	mat.albedo_color = Color(1.0, 0.86, 0.38, 0.92) if lit else Color(0.42, 0.94, 0.98, 0.85)
+	mat.emission = Color("#ffe074") if lit else Color("#5ef2ff")
+	omni.light_color = Color("#ffd56b") if lit else Color("#5ef2ff")
+	omni.light_energy = 1.45 if lit else 0.95
+
+
 func _on_mechanism_triggered(cell: Vector2i, label: String) -> void:
-	if _monolith_nodes.has(cell):
-		var info: Dictionary = _monolith_nodes[cell]
-		info["activated"] = true
-		var mat := info["mat"] as StandardMaterial3D
-		var omni := info["light"] as OmniLight3D
-		if mat != null:
-			mat.albedo_color = Color(1.0, 0.86, 0.38, 0.92)
-			mat.emission = Color("#ffe074")
-		if omni != null:
-			omni.light_color = Color("#ffd56b")
-			omni.light_energy = 1.45
+	_set_stone_lit(cell, true)
 	if _figures.size() > 2 and _vfx != null:
 		var bp := (_figures[2] as Node3D).position + Vector3(0.0, 0.95, 0.0)
 		_vfx.spawn_impact_flash_and_sparks_3d(bp, Vector3.DOWN, Color("#ffe074"), 1.4, true)
-	_show_sanctum_banner("【%s共鸣】天降破罡雷落，震碎玄霄护体剑罡并回气 +3！" % label)
+	if _battle.units[2].get("id") == "boss_xuanxiao":
+		_show_sanctum_banner("%s · 破罡，全队气血最多 +3" % label)
+	else:
+		_show_sanctum_banner("%s · 剑石共鸣" % label)
 
 
 func _show_sanctum_banner(txt: String) -> void:
+	# The manual altar already reports the new phase / remaining stones in its HUD.
+	if _battle != null and bool(_battle.get("sanctum_active")):
+		return
 	_banner_timer = 3.2
 	if is_instance_valid(_banner_panel) and is_instance_valid(_banner_label):
 		_banner_label.text = txt

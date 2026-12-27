@@ -4560,13 +4560,18 @@ func _test_shushan_month_cultivation(packed_scene: PackedScene) -> void:
 		var hg_ov2 := v_hg.get("_home_guide_overlay") as Control
 		hg_step2_ok = hg_ov2 != null and int(hg_ov2.get("_current_tab")) == 2
 		if hg_ov2 != null:
-			var qj := hg_ov2.find_child("GuideQuickStartJourneyButton", true, false) as Button
+			var qj := hg_ov2.find_child("GuideQuickStartSevenButton", true, false) as Button
 			if qj != null:
 				qj.pressed.emit()
 				await process_frame
 				await process_frame
 	var hg_sess := v_hg.get("_session") as RefCounted
-	var hg_launch_ok := hg_sess != null and bool(hg_sess.call("is_journey_mode")) and v_hg.get("_home_guide_overlay") == null
+	var hg_story := v_hg.get("_story_theatre_overlay") as Control
+	var hg_launch_ok := (
+		hg_sess != null and bool(hg_sess.call("is_journey_mode")) and v_hg.get("_home_guide_overlay") == null
+		and hg_story != null and str(hg_story.get("_scene_id")) == "story_shushan_initiation"
+		and not bool(hg_sess.get("state")["flags"].get("campaign_ten_chapter", false))
+	)
 	v_hg.call("_open_build_overlay", true)
 	await process_frame
 	var b_ov_vis := v_hg.get("_build_overlay") as Control
@@ -4582,7 +4587,32 @@ func _test_shushan_month_cultivation(packed_scene: PackedScene) -> void:
 	v_hg.queue_free()
 	await process_frame
 	_check(hg_mounts_ok and hg_tabs_ok and hg_closed_ok and hg_step2_ok and hg_launch_ok and has_b_gauges and has_c_prog,
-		"Homepage onboarding mounts WelcomeCard/Actors/Stations/Steps cleanly without orphan labels, opens HomeGuideModal tabs 0..3 with diagrams, Build gauges, Codex progress bar, and launches Full Journey cleanly")
+		"Homepage guide opens all diagrams, Build gauges, Codex progress bar and the seven-chapter route at the mountain gate")
+
+	# The recommended route starts in the teahouse. Use its own fresh campaign.
+	var v_ten := packed_scene.instantiate()
+	v_ten.save_base_dir = "user://test_runs/e2e_ten_" + hg_tag
+	v_ten.set("city_save_prefix", "user://test_runs/e2e_tencity_" + hg_tag)
+	v_ten.set("save_slots_dir", "user://test_runs/e2e_tenslots_" + hg_tag)
+	v_ten.set("legacy_path", "user://test_runs/e2e_tenleg_" + hg_tag + ".json")
+	root.add_child(v_ten)
+	await process_frame
+	v_ten.call("_open_home_guide")
+	await process_frame
+	var guide_ten := v_ten.get("_home_guide_overlay") as Control
+	var ten_btn := guide_ten.find_child("GuideQuickStartJourneyButton", true, false) as Button if guide_ten != null else null
+	if ten_btn != null:
+		ten_btn.pressed.emit()
+		await process_frame
+		await process_frame
+	var ten_sess := v_ten.get("_session") as RefCounted
+	var ten_story := v_ten.get("_story_theatre_overlay") as Control
+	_check(ten_sess != null and bool(ten_sess.call("is_journey_mode")) and v_ten.get("_home_guide_overlay") == null
+		and ten_story != null and str(ten_story.get("_scene_id")) == "story_ch0_teahouse_open"
+		and bool(ten_sess.get("state")["flags"].get("campaign_ten_chapter", false)),
+		"Recommended guide route opens the ten-chapter teahouse prologue in a fresh campaign")
+	v_ten.queue_free()
+	await process_frame
 
 	v.set("_session", sess2)
 	v.set("_view_mode", "library")
@@ -4740,8 +4770,8 @@ func _test_tracks_3_4_forge_bond_puzzles(packed_scene: PackedScene, cat_pack: Di
 	_check(bd_cd != null and bd_hz != null and str(ScenicCls.stage_id_for_battle("spar_chengdu_teahouse")) == "stage_market_street",
 		"City street duels spar_chengdu_teahouse & spar_hangzhou_gushan configure cleanly")
 
-	# 4. Shushan Puzzle Director (all 8 puzzles + isolated save persistence)
-	_check(PuzzleDir.PUZZLES.size() == 8, "ShushanPuzzleDirector defines 8 tactical endgame puzzles")
+	# 4. Shushan Puzzle Director (all 16 puzzles + isolated save persistence)
+	_check(PuzzleDir.PUZZLES.size() == 16, "ShushanPuzzleDirector defines 16 tactical endgame puzzles")
 	for p_item: Dictionary in PuzzleDir.PUZZLES:
 		var p_id := str(p_item["id"])
 		var pb := PuzzleDir.make_puzzle_board(cat_pack, p_id, {}, true)
@@ -5601,8 +5631,8 @@ func _test_tracks_1_2_3_daily_ambient_puzzles(packed_scene: PackedScene, cat_pac
 	var pz_ov := v.find_child("ShushanPuzzleOverlay", true, false) as Control
 	var pz_prog := pz_ov.find_child("PuzzleProgressLabel", true, false) as Label if pz_ov != null else null
 	var pz8_btn := pz_ov.find_child("PuzzleLaunchBtn_pz_westlake_lotus_stride", true, false) as Button if pz_ov != null else null
-	_check(pz_ov != null and pz_prog != null and "/ 8" in pz_prog.text and pz8_btn != null,
-		"ShushanPuzzleOverlay displays 8 puzzles including pz_westlake_lotus_stride")
+	_check(pz_ov != null and pz_prog != null and "/ 16" in pz_prog.text and pz8_btn != null,
+		"ShushanPuzzleOverlay displays 16 puzzles including pz_westlake_lotus_stride")
 	v.call("_close_puzzle_overlay")
 	await process_frame
 
@@ -5661,6 +5691,9 @@ func _test_all4_tactics_slim_city_bond(packed_scene: PackedScene, cat_pack: Dict
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(ms_path))
 	var ch_host := ChengduHost.new()
 	var hz_host := HangzhouHost.new()
+	# _ready parents the street ambience, market calls and landmark audio.
+	hz_host.save_base_dir = "user://test_runs/e2e_hz_trial_%d" % Time.get_ticks_usec()
+	root.add_child(hz_host)
 	_check(ch_host.has_signal("open_daily_trial_requested") and hz_host.has_signal("open_daily_trial_requested"),
 		"Chengdu & Hangzhou hosts expose open_daily_trial_requested signal for tea-house board")
 	ch_host.free()
@@ -5771,8 +5804,8 @@ func _test_all4_presets_mobile_sandbox_release(packed_scene: PackedScene, cat_pa
 	# Track 3: Custom Sandbox Arena Director, Overlay & live battle launch + [R] relaunch
 	_check(SandboxDir.available_stages().size() >= 12
 		and SandboxDir.available_squads().size() >= 8
-		and SandboxDir.available_modifiers().size() == 5,
-		"ShushanSandboxArenaDirector exposes >= 12 stages, >= 8 squads, and 5 modifiers")
+		and SandboxDir.available_modifiers().size() == 7,
+		"ShushanSandboxArenaDirector exposes >= 12 stages, >= 8 squads, and 7 modifiers")
 	var s_cfg := {
 		"stage_id": "stage_hangzhou_westlake",
 		"companion_id": "yunzhou",
@@ -6428,9 +6461,12 @@ func _test_all4_codex_layout_save_city_link(_packed_scene: PackedScene, cat_pack
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(ach_tmp))
 
 	# Track 2: Chapter 2 horizontal header buttons & Chapter 3 responsive sizing
+	# Both full-rect overlays use the viewport, not their pre-tree size, for breakpoints.
+	var chapter_viewport := SubViewport.new()
+	chapter_viewport.size = Vector2i(1440, 900)
+	root.add_child(chapter_viewport)
 	var ch2_ov := Ch2Ov.new()
-	ch2_ov.size = Vector2(1440.0, 900.0)
-	root.add_child(ch2_ov)
+	chapter_viewport.add_child(ch2_ov)
 	ch2_ov.present(Ch2Dir.load_progress(), {}, false, null, st_yr["flags"] as Dictionary, "", st_yr)
 	await process_frame
 	var hdr_box := ch2_ov.find_child("Chapter2HeaderButtons", true, false)
@@ -6438,13 +6474,17 @@ func _test_all4_codex_layout_save_city_link(_packed_scene: PackedScene, cat_pack
 	ch2_ov.queue_free()
 
 	var ch3_ov := Ch3Ov.new()
-	ch3_ov.size = Vector2(1440.0, 900.0)
-	root.add_child(ch3_ov)
+	chapter_viewport.add_child(ch3_ov)
 	ch3_ov.present(Ch3Dir.load_progress(), false, null, st_yr)
 	await process_frame
-	ch3_ov.size = Vector2(640.0, 700.0)
+	chapter_viewport.size = Vector2i(640, 700)
 	await process_frame
-	ch3_ov.queue_free()
+	var ch3_frame := ch3_ov.find_child("Chapter3Frame", true, false) as Control
+	_check(ch3_frame != null and ch3_ov.get_viewport_rect().size == Vector2(640, 700)
+		and ch3_frame.custom_minimum_size == Vector2(624, 684),
+		"Chapter 3 frame recomputes its margins after a viewport resize to 640x700")
+	chapter_viewport.queue_free()
+	await process_frame
 
 	# Track 3: Save slot Year Mode summary + Settings 3x speed & reset audio
 	var save_dir := "user://e2e_yr_save_%d" % Time.get_ticks_usec()
@@ -7084,6 +7124,8 @@ func _test_cities_and_battle_polish_e2e(packed_scene: PackedScene) -> void:
 
 	var hz_host_cls := preload("res://scripts/chapter1/chapter1_hangzhou_host_view.gd")
 	var hz_host := hz_host_cls.new()
+	hz_host.save_base_dir = "user://test_runs/e2e_hz_theme_%d" % Time.get_ticks_usec()
+	root.add_child(hz_host)
 	var hz_theme: Theme = hz_host._make_theme()
 	var hz_fb_paths: Array[String] = []
 	if hz_theme != null and hz_theme.default_font is FontFile:
@@ -9572,7 +9614,7 @@ func _test_all4_theatre_cutin_sandbox_park_e2e() -> void:
 	)
 	park_s.queue_free()
 	_check(
-		base_comps.size() == 5 and all_comps.size() == 7
+		base_comps.size() == 5 and all_comps.size() == 12
 		and str(np_spec.get("companion_id", "")) == "ally_xiaozhige"
 		and np_enemies.size() == 3
 		and np_board != null and (np_board.get("units") as Array).size() >= 5
@@ -11541,7 +11583,7 @@ func _test_itch_web_pwa_release_and_save_dual_backup_e2e() -> void:
 
 	var hz_main_acts: Array = WLDirCls.call("all_main_acts") as Array
 	var hz_side_qs: Array = WLDirCls.call("all_side_quests") as Array
-	var hz_quests_valid := hz_main_acts.size() == 5 and hz_side_qs.size() == 11
+	var hz_quests_valid := hz_main_acts.size() == 5 and hz_side_qs.size() == 14
 	var wl_q_tmp := "user://e2e_hangzhou_quests_" + str(Time.get_ticks_usec()) + ".json"
 	for mitem: Variant in hz_main_acts:
 		var m := mitem as Dictionary
@@ -11574,11 +11616,11 @@ func _test_itch_web_pwa_release_and_save_dual_backup_e2e() -> void:
 	_check(
 		hz_quests_valid
 		and int(hz_sum.get("main_cleared", 0)) == 5
-		and int(hz_sum.get("side_cleared", 0)) == 11
+		and int(hz_sum.get("side_cleared", 0)) == 14
 		and bool(hz_sum.get("all_hangzhou_done", false))
 		and main_tab_ok
 		and side_tab_ok,
-		"Hangzhou Chronicle unifies 5 main acts, 11 side quests, and 10 West Lake views across all 3 tabs"
+		"Hangzhou Chronicle unifies 5 main acts, 14 side quests, and 10 West Lake views across all 3 tabs"
 	)
 	wl_ov.queue_free()
 
@@ -11633,7 +11675,7 @@ func _test_itch_web_pwa_release_and_save_dual_backup_e2e() -> void:
 
 	var cd_main_acts: Array = CDDirCls.call("all_main_acts") as Array
 	var cd_side_qs: Array = CDDirCls.call("all_side_quests") as Array
-	var cd_quests_valid := cd_main_acts.size() == 5 and cd_side_qs.size() == 11
+	var cd_quests_valid := cd_main_acts.size() == 5 and cd_side_qs.size() == 16
 	var cd_q_tmp := "user://e2e_chengdu_quests_" + str(Time.get_ticks_usec()) + ".json"
 	for mitem_c: Variant in cd_main_acts:
 		var mc := mitem_c as Dictionary
@@ -11666,11 +11708,11 @@ func _test_itch_web_pwa_release_and_save_dual_backup_e2e() -> void:
 	_check(
 		cd_quests_valid
 		and int(cd_sum.get("main_cleared", 0)) == 5
-		and int(cd_sum.get("side_cleared", 0)) == 11
+		and int(cd_sum.get("side_cleared", 0)) == 16
 		and bool(cd_sum.get("all_chengdu_done", false))
 		and cd_main_tab_ok
 		and cd_side_tab_ok,
-		"Chengdu Chronicle unifies 5 main acts, 11 side quests, and 10 Bashu views across all 3 tabs"
+		"Chengdu Chronicle unifies 5 main acts, 16 side quests, and 10 Bashu views across all 3 tabs"
 	)
 	cd_ov.queue_free()
 
@@ -11841,3 +11883,75 @@ func _test_itch_web_pwa_release_and_save_dual_backup_e2e() -> void:
 	_check(is_instance_valid(st_ov) and st_ov.visible, "open_scenic_stage_story_and_battle opens interactive story theatre for stage_shushan_cangjing")
 	vs_g.queue_free()
 	await process_frame
+
+	# Verify Milestones 1, 2, 3: 84-bust 3-mood Battle HUD, Voice CDN resolver, 8 story/sub sidequests, 5 ally_* master companions + combos, interactive terrain & heirloom
+	var moods_distinct_ok := true
+	for m_id: String in new_cast_ids:
+		var t_sm: Texture2D = HudCls2.call("resolve_portrait_texture", m_id, "smile", "") as Texture2D
+		var t_fi: Texture2D = HudCls2.call("resolve_portrait_texture", m_id, "fierce", "") as Texture2D
+		var t_wo: Texture2D = HudCls2.call("resolve_portrait_texture", m_id, "worried", "") as Texture2D
+		if t_sm == null or t_fi == null or t_wo == null or t_sm == t_fi or t_sm == t_wo or t_fi == t_wo:
+			moods_distinct_ok = false
+	_check(moods_distinct_ok and HudCls2.call("resolve_portrait_texture", "ally_situ_qingmo", "fierce", "") != null,
+		"Milestone 1: Battle HUD resolves 3 distinct mood busts for all 8 new masters & ally_* aliases")
+
+	var VoiceCls := load("res://scripts/chapter1/wuxia_voice_streamer.gd") as GDScript
+	var v_rel: String = str(VoiceCls.call("resolve_voices_root_url", "https://example.com/game", ""))
+	var v_cdn: String = str(VoiceCls.call("resolve_voices_root_url", "https://example.com/game/", "https://cdn.example.net/shu/voices"))
+	var v_bad: String = str(VoiceCls.call("resolve_voices_root_url", "http://127.0.0.1:18825/", "invalid-url"))
+	_check(v_rel == "https://example.com/game/voices/" and v_cdn == "https://cdn.example.net/shu/voices/" and v_bad == "http://127.0.0.1:18825/voices/",
+		"Milestone 1: WuxiaVoiceStreamer.resolve_voices_root_url handles relative, CDN override, and invalid fallback")
+
+	var sub_scenes := [
+		"story_sub_hz_liangzhu_dream",
+		"story_sub_hz_east_lantern",
+		"story_sub_hz_north_umbrella",
+		"story_sub_cd_ferry_lantern",
+		"story_sub_cd_luo_cat",
+		"story_sub_cd_rain_page",
+		"story_sub_cd_two_scales",
+		"story_sub_cd_brocade_sign",
+	]
+	var PersonaCls := load("res://scripts/chapter1/shu_persona_state.gd") as GDScript
+	var ChronCls := load("res://scripts/chapter1/shu_chronicle_ledger.gd") as GDScript
+	var p_m2: RefCounted = PersonaCls.new()
+	var c_m2: RefCounted = ChronCls.new()
+	var st_m2 := {"stats": {"energy": 80, "mood": 50, "sword": 5, "cultivation": 5, "body": 5, "silver": 20}, "flags": {}}
+	var m2_ok := true
+	for sub_id: String in sub_scenes:
+		var sd2: Dictionary = JourneyCls2.call("get_story_scene", sub_id, {}) as Dictionary
+		if sd2.is_empty() or (sd2.get("beats", []) as Array).size() < 3 or (sd2.get("choices", []) as Array).size() < 2:
+			m2_ok = false
+		var r2: Dictionary = JourneyCls2.call("apply_story_choice", sub_id, 0, st_m2, p_m2, c_m2) as Dictionary
+		if not bool(r2.get("ok", false)):
+			m2_ok = false
+	_check(m2_ok and (c_m2.get("entries") as Array).size() == 8 and (p_m2.get("observed_ids") as Array).size() == 8,
+		"Milestone 2: All 8 story/sub scenes resolve and record ShuPersonaState + ShuChronicleLedger")
+
+	var BuildM3 := load("res://scripts/chapter1/chapter1_build_system.gd") as GDScript
+	var SbxM3 := load("res://scripts/chapter1/shushan_sandbox_arena_director.gd") as GDScript
+	var new_allies := ["ally_situ_qingmo", "ally_canglan_ke", "ally_hua_qianluo", "ally_shen_qiushui", "ally_li_cangya"]
+	var m3_allies_ok: bool = (BuildM3.call("all_companions_for", {}, true) as Array).size() == 12
+	var m3_combos: Dictionary = BuildM3.get_script_constant_map().get("COMBO_SKILLS", {}) as Dictionary
+	for aid: String in new_allies:
+		if not m3_combos.has(aid) or not bool(BuildM3.call("is_companion_unlocked", aid, {"flags": {"ngplus_villain_allies_unlocked": true}}, false)):
+			m3_allies_ok = false
+		var b_m3: RefCounted = SbxM3.call("make_sandbox_board", test_pack, {
+			"stage_id": "stage_shushan_cangjing",
+			"companion_id": aid,
+			"squad_id": "squad_cangxuan_guard",
+			"modifier_id": "mod_none",
+		}, {}, true) as RefCounted
+		if b_m3 == null or (b_m3.get("units") as Array).size() < 4:
+			m3_allies_ok = false
+	var ScenicM3 := load("res://scripts/chapter1/wuxia_scenic_battle_stage.gd") as GDScript
+	var st_mech: Dictionary = ScenicM3.get_script_constant_map().get("STAGE_TERRAIN_MECHANICS", {}) as Dictionary
+	var m3_terrain_ok := (
+		int((st_mech.get("stage_shushan_jianzhong", {}) as Dictionary).get("extra_shatter", 0)) == 1
+		and int((st_mech.get("stage_shushan_snow_peak", {}) as Dictionary).get("turn_shield", 0)) == 1
+		and int((st_mech.get("stage_shushan_alchemy", {}) as Dictionary).get("splash_adj_dmg", 0)) == 2
+		and int((st_mech.get("stage_hangzhou_autumn_moon", {}) as Dictionary).get("extra_shatter", 0)) == 1
+	)
+	var gourd_ok := bool(BuildM3.call("is_charm_unlocked", "charm_jianxin_gourd", {"flags": {"ngplus_inherited": true}}, false))
+	_check(m3_allies_ok and m3_terrain_ok and gourd_ok,
+		"Milestone 3: 5 ally_* master companions (12 total), duo combos, interactive terrain keys & NG+ heirloom charm verify cleanly")

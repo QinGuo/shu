@@ -1,5 +1,47 @@
 # 开发流程与扩展计划
 
+## 2026-12-27 · 三刀断锁·锦官夜账（第三轮打磨与试玩交付）
+
+- 接续前两轮未提交工作树，将第四章护船后的长串演剧拆为两段式城内节奏：第一段（万里桥暗铁账 → 醉仙居九灯 → 封埠放船决断）后回成都长卷逛坊整备，第二段接唐小棠夜市巡诊与新增 `story_ch4_lu_arena_prep` 登台方略（按条件开放成都风物/武侯八阵 `city_cd` 加成及十章放船线祝红缨助战），并补齐 `journey_mode` 逐幕幂等防刷。
+- 十章入蜀自动将默认同行从留山的沈听岚切为同舟唐小棠（保留手动改选）；保持第二轮 `chengdu_visited` 首次返城 +40 钱文时机，改为通过 `journey_chengdu_arrived` 解锁小棠与红缨。同时在 `games/shu_chapter1/game.json` 保留第二轮指纹 `e85f54c6b7e8d36127547147ac06b309315141e64533fda6b14f40fbf8dc252e` 并补齐此前缺失的 `companion_ally_xiaozhige`、`companion_ally_moxiaosheng` 初始旗标，消除切同伴后的读档校验失败。
+- 陆沉舟首领战（`ch2_chengdu_arena`）在 `Chapter2Director.make_ch2_board` 内挂载 `WentianBossRules` 与 `[2, 1]` 处的 `观台玄铁暗锁`（不动原始 `chapter2_encounters.json`，隔离论剑塔）。一阶段保护半血转阶段下限，二阶段觉醒两格重劈 `第三刀·断浪裂台斩`（不解问天归真剑）并配合神射手副锁格；贴近暗锁可破罡断刀、回血 +3、回气 +15。`WuxiaScenicBattleStage` 绘制 3D 绞盘铁缆与光环。
+- 战斗操控与反馈：`Esc` 先取消非默认选招/待确认格，常态下需 3 秒内连按两次才暂离；托管 `[B]` 优先贴近未触发机关并给出接手提示；结算与战后对白引用实际关键拍号（`第{beat}拍`），补充「叶知闲 · 蜀山回音」家书与一键将《断水斩浪刀》装入四格剑匣（满格自动替下末槽）。剑法三流派卡片新增战术定位说明，并提示新获跨派武学入匣。
+- 技术与触控收尾：`INCENSE_OUTLINE` 移入 `incense_silhouette()` 消除长测退出字符串回收诊断；Web 导出脚本为主/分包工程补 `import/use_multiple_threads=false`，紧凑与 HD-LAN 两次导出均零 `-11` 重试；微调紧凑模式 `century_park_bg.webp` / `song_dynasty_grand_map.webp` 参数；窄屏/竖屏招式钮放大至 `62/64px`、结算按钮最小高度增至 `44px`。
+- 验证（Godot 4.7.2，独立 `XDG_DATA_HOME`）：新增 [chapter1_chengdu_lu_arena_test.gd](../tests/chapter1_chengdu_lu_arena_test.gd) 39/0；连同前两轮与全量回归共 15 套测试全绿（`chapter1_full_e2e_test` 1771/0、`verify_all_quests_and_ui_audit` 4529/0、`story_graph_audit_test` 217/0、`phase4_full_matrix_test` 496/0、`romance_state_machine_test` 158/0、`chapter1_wentian_departure_test` 59/0 + 20/0 等），`INCENSE_OUTLINE` 孤立字符串 0 条。
+- 紧凑包（`.local/build/shu-chengdu-r3-20261227/web`）`index.pck = 35.66 / 36.00 MB`、启动 gzip `43.80 MB`、`hangzhou.pck = 65.65 / 68.50 MB`；HD-LAN 包（`.local/build/chapter1-web-hd/web`）同步刷新供 `0.0.0.0:18825` 试玩。Chrome 无头三视口及带种启动均 `ready=true`、零报错零警告。证据见本机 `~/game-qa/runs/shu/chengdu-r3-20261227/验收.md`。
+- 验证边界：无头浏览器实测覆盖标题三视口与进入拜师演剧，未在 Chrome 内手工打完成都新流程实时 WebGL 对局；Mac mini 硬件加速、音频听感、真机触控及杭州后段全程实玩待玩家确认。
+
+## 2026-12-27 · 问天剑坛与万里桥（第二轮本机试玩）
+
+- 登坛时，同门接上松院那一拍。玄霄锁住实际站位，初式原伤 12，二式 15。走开会让剑落空，换人踏入仍会中剑；与同门并肩可减 4。可用挑月破势、截风断脉等破招。两枚青色剑石各可触发一次，破罡、为存活同门各补最多 3 点气血，触发后转金。首轮即使高伤也要等第二次预告后才能击败玄霄。
+- 结算按已保留的战报选最近一次有效应对，未应对则记录实际中剑或剑石。点击可定位到具体拍和动作。正式行旅首胜记入现有行记，叶知闲在原对白末尾说一句临别嘱托。文字原稿见[第三章](../trunk/chapters/ch03_wentian_departure.json)和[第四章](../trunk/chapters/ch04_chengdu_journey.json)，已有语音顺序不变。
+- 七章、十章保留各自的出山选项与奖励。十章顺接镇口茶棚、刻刀与万里桥。桥头说明护船对象，打开地图、手札或菜单时停用底层行动。卷内标明城内位置和下一步。刷新可回成都，主动回山后留在山上。新增位置标记缺失时不自动搬动已完成成都差事的旧档；旧十章若无抵达或后续记录，可能补看一次成都开场。
+- 新增[问天规则](../tests/chapter1_wentian_tactics_test.gd)、[实战回看](../tests/chapter1_wentian_review_test.gd)、[出山与跨进程读档](../tests/chapter1_wentian_departure_test.gd)、[万里桥界面](../tests/chapter1_chengdu_bridge_hud_test.gd)专项。用独立 XDG_DATA_HOME 测试，跨进程套件的 `-- write` 和 `-- read` 共享同一个临时目录。
+- 最终包重跑首章完整综合 1771 项、十章剧情图 209 项、14 组专项 1915 项，各自零失败。专项与综合有重叠，剧情图的四条路线有部分战斗指定胜负。两项长测退出各留一条 INCENSE_OUTLINE 字符串诊断，无 ObjectDB 或资源占用报错。成都分包导出首次返回 -11，自动重试成功，四包内 3844 项通过校验。
+- Chrome 两个隔离新档各打到成都志 1/5。七章让剑落空后交托管，问天 4 回合 14 拍。十章并肩、借石后接回手操，挑月破势 4 回合 10 拍，临别师评点出第 10 拍。两线刷新可续护船，均 2 回合 8 拍获胜。SH-01 至 SH-05 仍通过。
+- 通用检查工具的临时服务器对音频工作线程返回 403，直接访问本机交付地址的三种视口均返回 200。静音软件 WebGL 下两线护船后回城各见 6 条缓冲区警告，未阻碍继续。硬件、真机、音频听感和后期浏览器流程仍待验。完整证据见本机 `~/game-qa/runs/shu/wentian-final-20261227/验收.md`。
+
+## 2026-12-27 · 慢半步·松院问剑（本机试玩）
+
+- 标题与新手指南区分十章完整江湖、七章速通。行旅存档簿由卷内快照推导路线、章节、地点、钱文和下一步，保留原有装配、时间和存档码。旧卷信息不足时不臆测进度。
+- 七章、十章拜师后都可点听雨廊的叶知闲。调息用 1 时辰、精力 8、理解 +1，仅下一次练剑多得 6 修为。自行练剑或直接进松院也能推进。后山结算列出招式、熟练度和入匣情况。
+- 松院首次正式试锋在换人后保留施招者的真气明细。复盘可选一拍「带回问剑」，直接收场也会从有效记录中选一拍。撤回、免费演练和失败不写师评。重试可先换装。读回战场快照时按当拍气血恢复站姿与可见性。
+- 首胜结算把一条事实记入现有行记。叶知闲按该拍给出文字点评，缺少记录时用中性台词。点评本身不追加奖励。七章回到听岚原有选择，十章保留铁楔、封坊和「慢半寸」。剧情原稿见 [第二章](../trunk/chapters/ch02_shushan_trial.json)。
+- 专项覆盖 [师徒与双线存读档](../tests/chapter1_mentor_journey_test.gd)、[养成入口](../tests/chapter1_mentor_entry_test.gd)、[战斗与复盘](../tests/chapter1_battle_review_test.gd) 和 [标题与存档簿](../tests/chapter1_journey_entry_save_test.gd)。完整回归分别使用 [首章综合测试](../tests/chapter1_full_e2e_test.gd) 和 [剧情图审计](../tests/story_graph_audit_test.gd)，两者都使用独立的临时 XDG_DATA_HOME。
+- 最终导出使用 Godot 4.7.2，目录为 `.local/build/shu-wenjian-r2-20261227/`，含语音的本地包为 `shu-slow-step-web.zip`。启动三文件 gzip 43.84 MB。九项专项套件共 1,417 项断言，首章综合 1,771 项，十章四路线剧情审计 209 项，各自零失败。综合与审计均退出 0，未再报告对象或资源未释放，详细模式各有 1 条 `INCENSE_OUTLINE` 字符串未回收诊断。
+- Chrome 隔离试玩。七章练松风与直接试锋分别以 3 回合 11 拍、4 回合 14 拍获胜，读回两卷并核对师评前后续接。十章从溪畔夜雨入山，自练挑月剑，试锋后经铁楔、封坊、听岚到问天，卷二恢复后打过剑坛，进入第四章成都万里桥。浏览器复测为软件 WebGL、静音、模拟触控。竖屏显示偏小。图文证据在 `/home/x1-lite/game-qa/runs/shu/wenjian-r2-20261227/report.html`。未提交、未发布。
+- 待玩家试听与实玩确认。一倍速下能否看懂并肩回气和离开锁定格的取舍，师父说到的是否是自己想问的那一剑，是否愿意换一种走法再试一次。
+
+## 2026-12-27 · 松院战斗与逐拍复盘
+
+- 手操和托管每次演出前记录战场快照，战报与复盘共用拍号。双方完成一轮行动计一个回合，结算区分回合和拍数。撤步和重拍一并撤销对应的复盘记录。
+- 初战引导按金色格说明移动，托管与战后隐藏。招式按钮、说明和真气判定共用实际消耗，注明减免来源。战斗栏向内扩展，收场对白换行，长局可用上一拍、下一拍逐步核对。
+- 专项回归见 [chapter1_battle_review_test.gd](../tests/chapter1_battle_review_test.gd)。在 Linux 使用独立的临时存档运行。Web 复测按 960×600、1152×720、1280×720 确认转向和收场按钮完整，核对首拍松木栅 6→0、倒序切拍、收场末击与战后对白。
+
+```sh
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . --script tests/chapter1_battle_review_test.gd
+```
+
 ## 2026-12-02 · 蜀山三日首章（M1 + M2 + M3 阶段交付）
 
 整合完成《蜀》第一章「蜀山三日」（`v0.5.0-chapter1`），将单一正式入口切换到 [scenes/chapter1.tscn](../scenes/chapter1.tscn)，并构建独立轻量化 Web 导出包。

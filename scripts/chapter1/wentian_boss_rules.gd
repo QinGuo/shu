@@ -11,6 +11,15 @@ signal boss_phase_awakened(phase_num: int, phase_title: String)
 signal boss_charging_started(skill_label: String)
 signal mechanism_triggered(cell: Vector2i, label: String)
 signal wentian_art_unlocked()
+signal wentian_snapshot_restored()
+
+# Several other encounters reuse this class, including the dual masters.
+# Only the actual altar starts this manual lock cycle.
+var sanctum_kind := ""
+var sanctum_boss := -1
+var sanctum_active := false
+var sanctum_result := ""
+var sanctum_lock: Dictionary = {}
 
 var boss_phase: int = 1
 var wentian_unlocked: bool = false
@@ -41,6 +50,16 @@ func configure(definition: Dictionary) -> Dictionary:
 	var res := super.configure(definition)
 	if not res.ok:
 		return res
+	var def_id := str(definition.get("id", ""))
+	if def_id == "wentian_boss_sanctum":
+		sanctum_kind = "wentian"
+		sanctum_boss = _unit_index_by_id("boss_xuanxiao")
+	elif def_id == "ch2_chengdu_arena":
+		sanctum_kind = "chengdu_arena"
+		sanctum_boss = _unit_index_by_id("ch2_lu_chenzhou")
+	else:
+		sanctum_kind = ""
+		sanctum_boss = -1
 	_reset_boss_mechanics()
 	return res
 
@@ -52,6 +71,9 @@ func reset() -> void:
 
 func _reset_boss_mechanics() -> void:
 	boss_phase = 1
+	sanctum_active = false
+	sanctum_result = ""
+	sanctum_lock = {}
 	activated_cells.clear()
 	var boss_i := _boss_index()
 	if boss_i >= 0:
@@ -59,10 +81,107 @@ func _reset_boss_mechanics() -> void:
 		units[boss_i]["charging"] = false
 
 
+func start_sanctum_round() -> Dictionary:
+	var boss: Dictionary = units[sanctum_boss]
+	sanctum_lock = {}
+	if int(boss.hp) <= 0:
+		return {}
+	if int(boss.get("interrupted_beat", -1)) <= tick:
+		boss.erase("interrupted_beat")
+	# Always give both sides a turn at each transition. Later casts are three rounds apart.
+	if int(boss.get("telegraphed_phase", 0)) == boss_phase and tick - int(boss.get("last_telegraph", 0)) < 3:
+		return {}
+	var target := 0 if int(units[0].hp) > 0 else 1
+	var cells: Array[Vector2i] = [units[target].cell]
+	var label := "裂天重剑" if boss_phase == 1 else "万剑归一"
+	var dmg := 12 if boss_phase == 1 else 15
+	if sanctum_kind == "chengdu_arena":
+		label = "初刀·西川开山斩" if boss_phase == 1 else "第三刀·断浪裂台斩"
+		dmg = 10 if boss_phase == 1 else 13
+		if boss_phase >= 2:
+			var t_cell: Vector2i = units[target].cell
+			var extra_cell := Vector2i(-1, -1)
+			var best_score := 999
+			var other_ally_cell := Vector2i(-1, -1)
+			for ai: int in units.size():
+				if ai != target and int(units[ai].get("team", 1)) == 0 and int(units[ai].get("hp", 0)) > 0:
+					other_ally_cell = units[ai].cell
+					break
+			var t_ax := _axial(t_cell)
+			for d_ax: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
+				var nb := _offset(t_ax + d_ax)
+				if nb.x < 0 or nb.y < 0 or nb.x >= board_size.x or nb.y >= board_size.y:
+					continue
+				if nb in obstacles or nb == boss.cell:
+					continue
+				var sc := distance(nb, other_ally_cell) if other_ally_cell.x >= 0 else distance(nb, boss.cell)
+				if sc < best_score:
+					best_score = sc
+					extra_cell = nb
+			if extra_cell.x >= 0:
+				cells.append(extra_cell)
+	boss["charging"] = true
+	boss["charging_label"] = label
+	boss["last_telegraph"] = tick
+	boss["telegraphed_phase"] = boss_phase
+	sanctum_lock = {
+		"cells": cells, "label": label, "damage": dmg,
+		"target_idx": target, "target_name": str(units[target].short_name),
+		"range": distance(boss.cell, cells[0]), "phase": boss_phase,
+	}
+	return sanctum_lock
+
+
+func sanctum_protected() -> bool:
+	return sanctum_active and int(units[sanctum_boss].get("telegraphed_phase", 0)) < 2
+
+
+func damage_capacity(unit: Dictionary) -> int:
+	# Stop at the stance change for the rest of this player round, including follow-ups.
+	if str(unit.get("id", "")) in ["boss_xuanxiao", "ch2_lu_chenzhou"] and sanctum_protected():
+		return maxi(0, int(unit.hp) - int(unit.max_hp) / 2)
+	return int(unit.hp)
+
+
+func resolve_sanctum_lock(event: Dictionary, kind: String) -> void:
+	if sanctum_lock.is_empty():
+		return
+	event["wentian"] = kind
+	event["locked_target"] = sanctum_lock.target_idx
+	event["locked_cells"] = sanctum_lock.cells.duplicate()
+	event["lock_phase"] = sanctum_lock.phase
+	event["lock_damage"] = sanctum_lock.damage
+	if not event.has("aoe_cells"):
+		event["aoe_cells"] = sanctum_lock.cells.duplicate()
+	units[sanctum_boss]["charging"] = false
+	sanctum_lock = {}
+	sanctum_result = kind
+
+
+func sanctum_snapshot() -> Dictionary:
+	return {
+		"activated": activated_cells.duplicate(), "phase": boss_phase,
+		"result": sanctum_result, "lock": sanctum_lock.duplicate(true), "unlocked": wentian_unlocked,
+		"forms": learned_forms.duplicate(true), "chosen": chosen, "forced": _forced_next_jiang,
+	}
+
+
+func restore_sanctum_snapshot(saved: Dictionary) -> void:
+	activated_cells.assign(saved.activated)
+	boss_phase = saved.phase
+	sanctum_result = saved.result
+	sanctum_lock = saved.lock.duplicate(true)
+	wentian_unlocked = saved.unlocked
+	learned_forms.assign(saved.forms.duplicate(true))
+	chosen = saved.chosen
+	_forced_next_jiang = saved.forced
+	wentian_snapshot_restored.emit()
+
+
 func _boss_index() -> int:
 	for i in units.size():
 		var uid := str(units[i].get("id", ""))
-		if uid == "boss_xuanxiao" or uid == "ch2_cangyuan_boss":
+		if uid == "boss_xuanxiao" or uid == "ch2_cangyuan_boss" or uid == "ch2_lu_chenzhou":
 			return i
 	return 2 if units.size() > 2 else -1
 
@@ -119,11 +238,17 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 		strike_label = "归茶嵌扣·归寂阵滞"
 	elif eff_kind == "silk_anchor":
 		strike_label = "断丝落剑·破相夺势"
+	elif eff_kind == "iron_lock":
+		strike_label = "斩缆断锁·悬梁反震"
 
 	# Ally buffs / heals by monolith star kind
+	var heals := {}
 	for i in units.size():
 		if int(units[i].get("team", 1)) == 0 and int(units[i].get("hp", 0)) > 0:
-			units[i]["hp"] = mini(int(units[i].get("max_hp", 28)), int(units[i]["hp"]) + heal_amt)
+			var previous := int(units[i]["hp"])
+			units[i]["hp"] = mini(int(units[i].get("max_hp", 28)), previous + heal_amt)
+			if sanctum_active and int(units[i].hp) > previous:
+				heals[i] = int(units[i].hp) - previous
 			if eff_kind == "beichen":
 				units[i]["power"] = int(units[i].get("power", 5)) + 1
 				units[i]["sword_shield"] = maxi(int(units[i].get("sword_shield", 0)), 1)
@@ -131,6 +256,8 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 				units[i]["sword_shield"] = maxi(int(units[i].get("sword_shield", 0)), 1)
 			elif eff_kind == "nanming" and units[i].has("qi"):
 				units[i]["qi"] = mini(100, int(units[i].get("qi", 0)) + 20)
+			elif eff_kind == "iron_lock" and units[i].has("qi"):
+				units[i]["qi"] = mini(100, int(units[i].get("qi", 0)) + 15)
 
 	# Target Boss for this monolith
 	var bi := _boss_index()
@@ -148,7 +275,7 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 			units[bi]["shield"] = 0
 		units[bi]["charging"] = false
 		units[bi]["interrupted_beat"] = tick + 1
-		var dmg := mini(int(units[bi]["hp"]), 5)
+		var dmg := mini(damage_capacity(units[bi]), 5)
 		units[bi]["hp"] = int(units[bi]["hp"]) - dmg
 		if int(units[bi]["hp"]) <= 0:
 			defeats.append(str(units[bi].get("name", "守坛剑灵·玄霄")))
@@ -164,6 +291,15 @@ func trigger_arena_mechanism(mech_cell: Vector2i, actor_index: int, events: Arra
 		}
 		if eff_kind == "nanming":
 			strike_ev["qi_bonus"] = 20
+		elif eff_kind == "iron_lock":
+			strike_ev["qi_bonus"] = 15
+		if sanctum_active:
+			strike_ev["wentian"] = "stone"
+			strike_ev["stone_id"] = m_entry.id
+			strike_ev["heals"] = heals
+			if not sanctum_lock.is_empty():
+				resolve_sanctum_lock(strike_ev, "stone_break")
+				strike_ev.form_label += "·断招"
 		events.append(strike_ev)
 		_check_phase_transition()
 
@@ -248,8 +384,11 @@ func _check_phase_transition() -> void:
 		boss_phase = 2
 		boss_u["sword_shield"] = 2
 		boss_u["power"] = int(boss_u.get("power", 5)) + 1
-		unlock_wentian_sword_art()
-		boss_phase_awakened.emit(2, "万剑剑罡觉醒")
+		if sanctum_kind == "chengdu_arena":
+			boss_phase_awakened.emit(2, "西川三刀·断浪裂台势")
+		else:
+			unlock_wentian_sword_art()
+			boss_phase_awakened.emit(2, "万剑剑罡觉醒")
 
 
 func advance() -> Array[Dictionary]:
@@ -277,7 +416,12 @@ func advance_enemy_phase_only(_hero_facings: Dictionary = {}) -> Array[Dictionar
 		var actor: Dictionary = units[idx]
 		if int(actor.get("hp", 0)) <= 0 or int(actor.get("team", 0)) != 1:
 			continue
+		if sanctum_active and bool(actor.get("cargo", false)):
+			continue
 		if int(actor.get("_locked_fired_tick", -1)) == tick:
+			continue
+		if sanctum_active and idx == sanctum_boss and int(actor.get("interrupted_beat", -1)) >= tick:
+			# A broken telegraph spends the boss action. Do not substitute a normal attack.
 			continue
 		if idx == _boss_index() and bool(actor.get("charging", false)):
 			# Unleash charged AoE strike if not interrupted!
@@ -312,6 +456,8 @@ func advance_enemy_phase_only(_hero_facings: Dictionary = {}) -> Array[Dictionar
 
 
 func _update_boss_charge_cycle() -> void:
+	if sanctum_active:
+		return
 	var bi := _boss_index()
 	if bi < 0 or int(units[bi].get("hp", 0)) <= 0 or not outcome.is_empty():
 		return

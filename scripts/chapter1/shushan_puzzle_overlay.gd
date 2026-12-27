@@ -118,7 +118,7 @@ func _rebuild() -> void:
 	var title_v := VBoxContainer.new()
 	title_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title_v.add_theme_constant_override("separation", 2)
-	title_v.add_child(_lbl("蜀山残局谱 · 八局定格战棋", 25, INK))
+	title_v.add_child(_lbl("蜀山残局谱 · 十六局定格战棋", 25, INK))
 	var cleared_n := Director.cleared_count(_progress)
 	var prog_lbl := _lbl("已破残局 %d / %d 局 ｜ 限回合巧用破蓄碎盾、地形玄机与二阶合击破阵" % [cleared_n, Director.PUZZLES.size()], 15, JADE)
 	prog_lbl.name = "PuzzleProgressLabel"

@@ -1406,6 +1406,70 @@ const CHENGDU_SIDE_QUESTS: Array[Dictionary] = [
 		"flag": "",
 		"summary": "夜访锦江百草坪煎药守炉，众人分工采药备战，默契渐成。",
 	},
+	{
+		"id": "side_sub_cd_ferry_lantern",
+		"category": "市井",
+		"title": "支线十二 · 合江夜渡（给晚船留盏灯）",
+		"place": "合江亭渡口 · 石埠木桩",
+		"companion": "裴清辞",
+		"companion_id": "pei_qingci",
+		"kind": "story",
+		"story_id": "story_sub_cd_ferry_lantern",
+		"flag": "sub_cd_ferry_lantern_done",
+		"roam_flag": "ferry_light_closed",
+		"summary": "偕裴清辞助白汶鱼与点灯人晁青核对路签，为合江末班渡船留好一盏风灯。",
+	},
+	{
+		"id": "side_sub_cd_luo_cat",
+		"category": "市井",
+		"title": "支线十三 · 罗城檐影（橘猫巡街）",
+		"place": "罗城首街 · 面摊屋檐",
+		"companion": "唐小棠",
+		"companion_id": "xiaotang",
+		"kind": "story",
+		"story_id": "story_sub_cd_luo_cat",
+		"flag": "sub_cd_luo_cat_done",
+		"summary": "偕唐小棠在罗城首街面摊与熟客闲坐片刻，看护粮橘猫如何熟门熟路巡街。",
+	},
+	{
+		"id": "side_sub_cd_rain_page",
+		"category": "市井",
+		"title": "支线十四 · 青羊石阶（一页雨痕）",
+		"place": "青羊宫外 · 廊檐抄书案",
+		"companion": "顾云舟",
+		"companion_id": "yunzhou",
+		"kind": "story",
+		"story_id": "story_sub_cd_rain_page",
+		"flag": "sub_cd_rain_page_done",
+		"roam_flag": "rain_page_closed",
+		"summary": "偕顾云舟与大西门石工邵砾护住被雨打湿的修门记，保住青羊老匠工笔迹。",
+	},
+	{
+		"id": "side_sub_cd_two_scales",
+		"category": "市井",
+		"title": "支线十五 · 大慈药市（秤上两枚星）",
+		"place": "大慈寺街 · 竹秤药摊",
+		"companion": "赤松子",
+		"companion_id": "chisong_zi",
+		"kind": "story",
+		"story_id": "story_sub_cd_two_scales",
+		"flag": "sub_cd_two_scales_done",
+		"roam_flag": "scale_note_closed",
+		"summary": "偕赤松子助竹秤匠夏松与木匠郑槐复核两枚秤星与药匣交接单。",
+	},
+	{
+		"id": "side_sub_cd_brocade_sign",
+		"category": "市井",
+		"title": "支线十六 · 柳岸花机（一匹锦的落款）",
+		"place": "锦官织坊 · 柳岸晒锦架",
+		"companion": "花千络",
+		"companion_id": "hua_qianluo",
+		"kind": "story",
+		"story_id": "story_sub_cd_brocade_sign",
+		"flag": "sub_cd_brocade_sign_done",
+		"roam_flag": "brocade_note_closed",
+		"summary": "偕花千络与祝红缨帮学徒丁素弦核对柳岸船户孟潮收簿，补回织工红线落款。",
+	},
 ]
 
 
@@ -1929,6 +1993,9 @@ static func chengdu_quest_summary(
 		var fkey := str(sq.get("flag", ""))
 		if fkey != "":
 			ok = ok or bool(state_flags.get(fkey, false))
+		var rkey := str(sq.get("roam_flag", ""))
+		if rkey != "":
+			ok = ok or bool(state_flags.get(rkey, false))
 		var st_id := str(sq.get("story_id", ""))
 		if st_id != "":
 			ok = ok or bool(viewed_theatre.get(st_id, false))

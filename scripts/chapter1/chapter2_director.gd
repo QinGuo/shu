@@ -398,13 +398,19 @@ static func make_ch2_board(stop_id: String, state: Dictionary, free_practice: bo
 	if not all.has(stop_id):
 		return null
 	var def := (all[stop_id] as Dictionary).duplicate(true)
-	var board: WoodenSession.WoodenFormation = WentianRules.new() if stop_id in ["ch2_ancient_altar", "ch2_tianheng_summit"] else CourtyardRules.new()
+	if stop_id == "ch2_chengdu_arena":
+		def["mechanisms"] = [
+			{"id": "overhead_iron_lock", "name": "观台玄铁暗锁", "pos": [2, 1], "effect_kind": "iron_lock"},
+		]
+	var board: WoodenSession.WoodenFormation = WentianRules.new() if stop_id in ["ch2_chengdu_arena", "ch2_ancient_altar", "ch2_tianheng_summit"] else CourtyardRules.new()
 	board.cover_available = true
 	board.record_opening = true
 	board.record_south_blocks = true
 	board.record_review = true
 	if not board.configure(def).ok:
 		return null
+	if stop_id == "ch2_chengdu_arena":
+		board.set_meta("chengdu_arena_trial", true)
 	if stop_id in ["ch2_ancient_altar", "ch2_tianheng_summit"] and board.has_method("unlock_wentian_sword_art"):
 		board.call("unlock_wentian_sword_art")
 	var prof := Chapter1BuildSystem.compute_combat_profile(state, free_practice)

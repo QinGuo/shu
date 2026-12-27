@@ -41,8 +41,16 @@ func _new_navigation() -> RefCounted:
 func _painting_origin() -> Vector2:
 	return Vector2.ZERO
 
+const PAINTING_LOGICAL_SIZE := Vector2(1536.0, 1024.0)
+
+func _painting_logical_size() -> Vector2:
+	if _layout_data.has("image_size"):
+		var sz: Array = _layout_data.image_size
+		return Vector2(float(sz[0]), float(sz[1]))
+	return PAINTING_LOGICAL_SIZE
+
 func _world_size() -> Vector2:
-	return _painting_texture().get_size()
+	return _painting_logical_size()
 
 func _painting_texture() -> Texture2D:
 	return PAINT
@@ -100,14 +108,20 @@ func setup(host: RefCounted, map_id: String, map: Dictionary, font: Font, enable
 	add_child(_actors)
 	_foreground = Node2D.new()
 	add_child(_foreground)
+	var logical_plate := _painting_logical_size()
+	var tex_size := _paint.texture.get_size() if _paint.texture != null else logical_plate
+	var uv_scale := Vector2(tex_size.x / maxf(logical_plate.x, 1.0), tex_size.y / maxf(logical_plate.y, 1.0))
 	for outline: Array in _layout_data.occluders:
 		var piece := Polygon2D.new()
 		var points := PackedVector2Array()
+		var uvs := PackedVector2Array()
 		for p: Array in outline:
-			points.append(Vector2(p[0],p[1]))
+			var pt := Vector2(p[0], p[1])
+			points.append(pt)
+			uvs.append(pt * uv_scale)
 		piece.texture = _paint.texture
 		piece.polygon = points
-		piece.uv = points
+		piece.uv = uvs
 		_foreground.add_child(piece)
 	for id: String in definition.interactions:
 		var button := Button.new()
@@ -338,7 +352,7 @@ func _compute_actor_oversample() -> float:
 
 func _present() -> void:
 	_paint.position = logical_to_local(_painting_origin())
-	_paint.size = _paint.texture.get_size()*_map_scale()
+	_paint.size = _painting_logical_size()*_map_scale()
 	if _paint.material is ShaderMaterial:
 		_paint.material.set_shader_parameter("elapsed",float(visual_state.elapsed))
 	_shadows.position = logical_to_local(_painting_origin())

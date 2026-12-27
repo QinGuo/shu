@@ -174,11 +174,12 @@ const STAGE_TERRAIN_MECHANICS := {
 	"stage_shushan_jianzhong": {
 		"id": "jianzhong_remnant_edge",
 		"title": "古剑共鸣",
-		"short_rule": "残剑格攻击+25%并破绽",
+		"short_rule": "残剑格攻击+25%破绽且碎盾+1",
 		"color": "#ffbe73",
 		"cells": [Vector2i(2, 1), Vector2i(3, 2), Vector2i(2, 3)],
 		"atk_bonus_pct": 0.25,
 		"inflict_flaw": true,
+		"extra_shatter": 1,
 	},
 	"stage_shushan_waterfall": {
 		"id": "waterfall_mist_push",
@@ -192,20 +193,22 @@ const STAGE_TERRAIN_MECHANICS := {
 	"stage_shushan_snow_peak": {
 		"id": "snow_peak_starlight",
 		"title": "星台寒罡",
-		"short_rule": "阵眼格获护体并回气+15",
+		"short_rule": "阵眼格获护体+1盾并回气+15",
 		"color": "#9ee2ff",
 		"cells": [Vector2i(2, 1), Vector2i(3, 1), Vector2i(2, 2)],
 		"turn_ward": true,
+		"turn_shield": 1,
 		"turn_qi": 15,
 	},
 	"stage_shushan_alchemy": {
 		"id": "alchemy_furnace_heat",
 		"title": "丹火烈锋",
-		"short_rule": "炉火格攻击+20%并回血+3",
+		"short_rule": "炉火格攻击+20%回血+3且溅射2伤",
 		"color": "#ff9e72",
 		"cells": [Vector2i(1, 1), Vector2i(2, 2), Vector2i(4, 2)],
 		"atk_bonus_pct": 0.20,
 		"turn_heal": 3,
+		"splash_adj_dmg": 2,
 	},
 	# --- 成都新增 5 景 ---
 	"stage_chengdu_brocade": {
@@ -220,10 +223,11 @@ const STAGE_TERRAIN_MECHANICS := {
 	"stage_chengdu_wuhou": {
 		"id": "wuhou_cypress_ward",
 		"title": "古柏忠义",
-		"short_rule": "柏影格获护体且攻击+15%",
+		"short_rule": "柏影格获护体+1盾且攻击+15%",
 		"color": "#96e0a2",
 		"cells": [Vector2i(1, 1), Vector2i(3, 1), Vector2i(2, 3)],
 		"turn_ward": true,
+		"turn_shield": 1,
 		"atk_bonus_pct": 0.15,
 	},
 	"stage_chengdu_caotang": {
@@ -238,11 +242,12 @@ const STAGE_TERRAIN_MECHANICS := {
 	"stage_chengdu_qingyang": {
 		"id": "qingyang_bagua_array",
 		"title": "八卦道坛",
-		"short_rule": "阵眼格攻击+20%并回血+3",
+		"short_rule": "阵眼格攻击+20%回血+3且震卦溅射2伤",
 		"color": "#ffd66b",
 		"cells": [Vector2i(2, 1), Vector2i(2, 2), Vector2i(3, 2)],
 		"atk_bonus_pct": 0.20,
 		"turn_heal": 3,
+		"splash_adj_dmg": 2,
 	},
 	"stage_chengdu_xuetao": {
 		"id": "xuetao_paper_gale",
@@ -257,20 +262,22 @@ const STAGE_TERRAIN_MECHANICS := {
 	"stage_hangzhou_lotus_yard": {
 		"id": "lotus_wine_breeze",
 		"title": "风荷酒香",
-		"short_rule": "荷风酒格回气+18并清异常",
+		"short_rule": "荷风酒格回气+18获1盾并清异常",
 		"color": "#f6b2c6",
 		"cells": [Vector2i(1, 1), Vector2i(2, 2), Vector2i(4, 2)],
 		"turn_qi": 18,
+		"turn_shield": 1,
 		"cleanse": true,
 	},
 	"stage_hangzhou_autumn_moon": {
 		"id": "autumn_moon_mirror",
 		"title": "秋月镜台",
-		"short_rule": "镜月格攻击+20%并回气+12",
+		"short_rule": "镜月格攻击+20%回气+12且碎盾+1",
 		"color": "#a8d8ff",
 		"cells": [Vector2i(2, 1), Vector2i(3, 2), Vector2i(2, 3)],
 		"atk_bonus_pct": 0.20,
 		"turn_qi": 12,
+		"extra_shatter": 1,
 	},
 	"stage_hangzhou_huagang": {
 		"id": "huagang_koi_flow",
@@ -2324,6 +2331,7 @@ var _century_park_decals_root: Node3D
 var _century_park_decals: Array[Dictionary] = []
 var _battle_weather_overlay: Control
 var _scenic_craft_root: Node3D
+var _mechanism_beacons: Array[Dictionary] = []
 var _scenic_time: float = 0.0
 var _scenic_motes: Array[Dictionary] = []
 var _ember_mats: Array[StandardMaterial3D] = []
@@ -3417,6 +3425,115 @@ func _build_scenic_stage(stage_id: String) -> void:
 	_install_center_medallion_if_needed(stage_id)
 	_install_scenic_obstacles(stage_id, mat_table)
 	_dress_scenic_stage_atmosphere(stage_id, mat_table)
+	_build_scenic_mechanisms()
+
+
+func _build_scenic_mechanisms() -> void:
+	_mechanism_beacons.clear()
+	if _scenic_craft_root == null or _battle == null or _battle.get("mechanisms") == null:
+		return
+	var activated: Array = _battle.get("activated_cells") if _battle.get("activated_cells") != null else []
+	for mc_v: Variant in _battle.mechanisms:
+		if not (mc_v is Dictionary):
+			continue
+		var mc := mc_v as Dictionary
+		if not mc.has("cell"):
+			continue
+		var cell: Vector2i = mc["cell"] as Vector2i
+		var eff_kind := str(mc.get("effect_kind", "standard"))
+		var wp := _world_position(cell)
+		var root_m := Node3D.new()
+		root_m.name = "ScenicMechanism_%d_%d" % [cell.x, cell.y]
+		root_m.position = wp
+		_scenic_craft_root.add_child(root_m)
+
+		var ring_mat := StandardMaterial3D.new()
+		ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		var is_done := cell in activated
+		var active_col := Color("#ff8a3d") if eff_kind == "iron_lock" else Color("#79d8ff")
+		var done_col := Color("#66e2b4")
+		var c_now := done_col if is_done else active_col
+		ring_mat.albedo_color = Color(c_now.r, c_now.g, c_now.b, 0.42 if is_done else 0.85)
+		ring_mat.emission_enabled = true
+		ring_mat.emission = c_now
+		ring_mat.emission_energy_multiplier = 0.55 if is_done else 1.85
+		var torus := TorusMesh.new()
+		torus.inner_radius = 0.28
+		torus.outer_radius = 0.36
+		var ring := MeshInstance3D.new()
+		ring.mesh = torus
+		ring.material_override = ring_mat
+		ring.position = Vector3(0.0, 0.05, 0.0)
+		ring.scale = Vector3(1.0, 0.16, 1.0)
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root_m.add_child(ring)
+
+		var cable_mesh: MeshInstance3D = null
+		var cable_mat: StandardMaterial3D = null
+		if eff_kind == "iron_lock":
+			var iron_mat := StandardMaterial3D.new()
+			iron_mat.albedo_color = Color("#2f3136")
+			iron_mat.metallic = 0.78
+			iron_mat.roughness = 0.38
+			var post_m := CylinderMesh.new()
+			post_m.top_radius = 0.13
+			post_m.bottom_radius = 0.18
+			post_m.height = 0.56
+			var post := MeshInstance3D.new()
+			post.mesh = post_m
+			post.material_override = iron_mat
+			post.position = Vector3(0.0, 0.28, 0.0)
+			root_m.add_child(post)
+
+			var cap_m := CylinderMesh.new()
+			cap_m.top_radius = 0.21
+			cap_m.bottom_radius = 0.21
+			cap_m.height = 0.08
+			var cap := MeshInstance3D.new()
+			cap.mesh = cap_m
+			cap.material_override = iron_mat
+			cap.position = Vector3(0.0, 0.54, 0.0)
+			root_m.add_child(cap)
+
+			cable_mat = StandardMaterial3D.new()
+			cable_mat.albedo_color = Color("#4c433e") if is_done else Color("#d98b52")
+			cable_mat.metallic = 0.72
+			cable_mat.roughness = 0.35
+			cable_mat.emission_enabled = not is_done
+			cable_mat.emission = Color("#ff8a3d")
+			cable_mat.emission_energy_multiplier = 0.75
+			var cab_m := CylinderMesh.new()
+			cab_m.top_radius = 0.025
+			cab_m.bottom_radius = 0.025
+			cab_m.height = 2.0
+			cable_mesh = MeshInstance3D.new()
+			cable_mesh.mesh = cab_m
+			cable_mesh.material_override = cable_mat
+			cable_mesh.position = Vector3(0.0, 1.54, 0.0)
+			cable_mesh.visible = not is_done
+			root_m.add_child(cable_mesh)
+		else:
+			var stone_mat := StandardMaterial3D.new()
+			stone_mat.albedo_color = Color("#5d6a6c")
+			stone_mat.roughness = 0.72
+			var st_m := BoxMesh.new()
+			st_m.size = Vector3(0.24, 0.85, 0.24)
+			var st_n := MeshInstance3D.new()
+			st_n.mesh = st_m
+			st_n.material_override = stone_mat
+			st_n.position = Vector3(0.0, 0.425, 0.0)
+			root_m.add_child(st_n)
+
+		_mechanism_beacons.append({
+			"cell": cell,
+			"done": is_done,
+			"ring_mat": ring_mat,
+			"ring": ring,
+			"cable": cable_mesh,
+			"cable_mat": cable_mat,
+			"active_col": active_col,
+			"done_col": done_col,
+		})
 
 
 func _ensure_banner_wind_shader() -> void:
@@ -3944,6 +4061,25 @@ func _spawn_scenic_motes(col: Color, count: int, mode: String) -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	_scenic_time += delta
+	if not _mechanism_beacons.is_empty() and _battle != null and _battle.get("activated_cells") != null:
+		var act_list: Array = _battle.get("activated_cells")
+		for mb: Dictionary in _mechanism_beacons:
+			var now_done := (mb["cell"] as Vector2i) in act_list
+			if now_done != bool(mb["done"]):
+				mb["done"] = now_done
+				var col: Color = mb["done_col"] if now_done else mb["active_col"]
+				var rmat := mb["ring_mat"] as StandardMaterial3D
+				if rmat != null:
+					rmat.albedo_color = Color(col.r, col.g, col.b, 0.42 if now_done else 0.85)
+					rmat.emission = col
+					rmat.emission_energy_multiplier = 0.55 if now_done else 1.85
+				var cab := mb.get("cable") as Node3D
+				if cab != null:
+					cab.visible = not now_done
+			elif not now_done:
+				var rmat_p := mb["ring_mat"] as StandardMaterial3D
+				if rmat_p != null:
+					rmat_p.emission_energy_multiplier = 1.65 + 0.55 * sin(_scenic_time * 3.8)
 	var dt_b := minf(delta, 0.05)
 	if absf(_blast_wind_pos) > 0.0005 or absf(_blast_wind_vel) > 0.0005 or _blast_wind_mag > 0.001:
 		_blast_wind_vel += (-58.0 * _blast_wind_pos - 7.8 * _blast_wind_vel) * dt_b

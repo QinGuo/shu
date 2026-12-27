@@ -196,6 +196,8 @@ static func _merge_extended_legacy(cur: Dictionary, flags: Dictionary) -> void:
 	if bool(flags.get("ch3_north_pass_won", false)):
 		cur["north_pass_cleared"] = true
 		cur["ngplus_villain_allies_unlocked"] = true
+	if bool(flags.get("equip_charm_jianxin_gourd", false)) or (bool(flags.get("spar_waterfall_pool_won", false)) and bool(flags.get("westlake_view_lotus_yard_won", false))):
+		cur["heirloom_jianxin_gourd"] = true
 
 
 static func sync_legacy_from_progress(state: Dictionary = {}, path := LEGACY_PATH, ch3_path := Chapter3Dir.SAVE_PATH) -> Dictionary:
@@ -338,6 +340,10 @@ static func apply_to_new_run(session: RefCounted, path := LEGACY_PATH, force_inh
 	if v_allies_ok:
 		sb_flags["ngplus_villain_allies_unlocked"] = true
 		flags["ngplus_villain_allies_unlocked"] = true
+	if bool(leg.get("heirloom_jianxin_gourd", false)) or int(leg.get("clears", 0)) > 0:
+		sb_flags["equip_charm_jianxin_gourd"] = true
+		if flags.has("equip_charm_jianxin_gourd"):
+			flags["equip_charm_jianxin_gourd"] = true
 	return {
 		"applied": true,
 		"silver": bonus_silver,

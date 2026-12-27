@@ -21,6 +21,11 @@ const SANDBOX_COMPANIONS: Array[Dictionary] = [
 const SANDBOX_PRIVILEGE_COMPANIONS: Array[Dictionary] = [
 	{"id": "ally_xiaozhige", "name": "萧止戈", "desc": "百斤无锋重剑 · 震退断兵护阵"},
 	{"id": "ally_moxiaosheng", "name": "莫笑生", "desc": "绯红傀儡丝 × 青城幻相 · 牵引破招"},
+	{"id": "ally_situ_qingmo", "name": "司徒清墨", "desc": "藏经墨阵 · 判笔封招回气"},
+	{"id": "ally_canglan_ke", "name": "苍澜客", "desc": "沧浪阔刀 · 叠浪震退碎盾"},
+	{"id": "ally_hua_qianluo", "name": "花千络", "desc": "蜀锦飞针 · 二格穿刺破防"},
+	{"id": "ally_shen_qiushui", "name": "沈秋水", "desc": "丹枫名剑 · 迅疾侧袭护体"},
+	{"id": "ally_li_cangya", "name": "厉苍崖", "desc": "剑冢重锋 · 碎甲震阵破蓄"},
 ]
 
 const SANDBOX_SQUADS: Array[Dictionary] = [
@@ -814,7 +819,7 @@ static func music_square_tier_meta(tier_id := "beasts") -> Dictionary:
 
 static func make_music_square_duel_config(comp_id := "tinglan", tier_id := "beasts") -> Dictionary:
 	var comp_meta: Dictionary = SANDBOX_COMPANIONS[0]
-	for c: Dictionary in SANDBOX_COMPANIONS:
+	for c: Dictionary in all_sandbox_companions():
 		if str(c.get("id", "")) == comp_id:
 			comp_meta = c
 			break
@@ -1028,6 +1033,16 @@ static func _build_configured_board(chapter: Dictionary, spec: Dictionary, state
 					ud["short_name"] = "萧止戈"
 				"ally_moxiaosheng":
 					ud["short_name"] = "莫笑生"
+				"ally_situ_qingmo":
+					ud["short_name"] = "清墨"
+				"ally_canglan_ke":
+					ud["short_name"] = "苍澜"
+				"ally_hua_qianluo":
+					ud["short_name"] = "千络"
+				"ally_shen_qiushui":
+					ud["short_name"] = "秋水"
+				"ally_li_cangya":
+					ud["short_name"] = "苍崖"
 				_:
 					ud["short_name"] = "听岚"
 			ud["pos"] = (spec.get("ally_pos", [1, 1]) as Array).duplicate()

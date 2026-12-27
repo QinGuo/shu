@@ -3114,7 +3114,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"initial_facing": -1.0,
 			"height": 1.70,
 		}
-	if id == "situ_qingmo":
+	if id in ["situ_qingmo", "ally_situ_qingmo"]:
 		return {
 			"idle_tex": TEX_POSES_ALLIES,
 			"idle_normal_tex": TEX_POSES_ALLIES_NORM,
@@ -3130,10 +3130,10 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"natural_facing": 1.0,
-			"initial_facing": -1.0,
+			"initial_facing": 1.0 if id.begins_with("ally_") else -1.0,
 			"height": 1.72,
 		}
-	if id == "li_cangya":
+	if id in ["li_cangya", "ally_li_cangya"]:
 		return {
 			"idle_tex": TEX_LU_CHENZHOU,
 			"idle_normal_tex": TEX_LU_CHENZHOU_NORM,
@@ -3149,10 +3149,10 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"natural_facing": -1.0,
-			"initial_facing": -1.0,
+			"initial_facing": 1.0 if id.begins_with("ally_") else -1.0,
 			"height": 1.78,
 		}
-	if id == "canglan_ke":
+	if id in ["canglan_ke", "ally_canglan_ke"]:
 		return {
 			"idle_tex": TEX_XIHU_SWORD,
 			"idle_normal_tex": TEX_XIHU_SWORD_NORM,
@@ -3168,7 +3168,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"natural_facing": -1.0,
-			"initial_facing": -1.0,
+			"initial_facing": 1.0 if id.begins_with("ally_") else -1.0,
 			"height": 1.74,
 		}
 	if id == "chisong_zi":
@@ -3198,7 +3198,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"initial_facing": -1.0,
 			"height": 1.82,
 		}
-	if id == "hua_qianluo":
+	if id in ["hua_qianluo", "ally_hua_qianluo"]:
 		return {
 			"idle_tex": TEX_XIE_QINGQIU,
 			"idle_normal_tex": TEX_XIE_QINGQIU_NORM,
@@ -3214,7 +3214,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"natural_facing": -1.0,
-			"initial_facing": -1.0,
+			"initial_facing": 1.0 if id.begins_with("ally_") else -1.0,
 			"height": 1.68,
 		}
 	if id == "pei_qingci":
@@ -3255,7 +3255,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"initial_facing": -1.0,
 			"height": 1.76,
 		}
-	if id == "shen_qiushui":
+	if id in ["shen_qiushui", "ally_shen_qiushui"]:
 		return {
 			"idle_tex": TEX_XIE_QINGQIU,
 			"idle_normal_tex": TEX_XIE_QINGQIU_NORM,
@@ -3271,7 +3271,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"natural_facing": -1.0,
-			"initial_facing": -1.0,
+			"initial_facing": 1.0 if id.begins_with("ally_") else -1.0,
 			"height": 1.70,
 		}
 	if id == "ch2_xie_qingqiu":
@@ -4689,6 +4689,16 @@ func _face(actor: Node3D, direction: Vector3) -> void:
 		_standees[index].set_facing_world(direction)
 
 
+func show_review(frame: Dictionary) -> void:
+	super.show_review(frame)
+	if frame.is_empty() or not use_hd2d_standees:
+		return
+	# The parent restores actor transforms, but a fallen card keeps its own tilt and tint.
+	for index: int in _standees:
+		if int(frame.units[index].hp) > 0:
+			_standees[index].reset_pose()
+
+
 func present(battle: Rules, deploying: bool, selected: int, events: Array[Dictionary] = []) -> void:
 	if _showcase_active and deploying and events.is_empty():
 		return
@@ -4814,7 +4824,7 @@ func _strike(event: Dictionary) -> void:
 	var unit_id := str(_battle.units[idx].get("id", ""))
 	if event.has("form"):
 		var fid := str(event.get("form_id", ""))
-		live_combat_move_cast.emit(idx, fid, str(event.form))
+		live_combat_move_cast.emit(idx, fid, FormationReview.attack_name(event))
 		var co := 1 if effect == "dual_taiji" else -1
 		_spawn_3d_move_spectacle(idx, co, t_indices, effect, FORM_LIGHT if is_ally else HIT_INK)
 		if _vfx != null:
@@ -4838,7 +4848,7 @@ func _strike(event: Dictionary) -> void:
 				badge = "【松门快刀】"
 				banner_col = BLADE_INK
 			if not _is_modern_wuxia_hud_active():
-				_vfx.show_cutin(badge, "%s · %s" % [actor_name, str(event.form)], "", banner_col, 0.78 if is_ult else 0.52)
+				_vfx.show_cutin(badge, "%s · %s" % [actor_name, FormationReview.attack_name(event)], "", banner_col, 0.78 if is_ult else 0.52)
 			if is_ult:
 				_vfx.pulse_camera(0.09, -0.18, 0.34)
 	else:
@@ -5285,7 +5295,7 @@ func _draw_form(canvas: Control, hit: Dictionary, elapsed: float, alpha: float, 
 	var to := _project_cell(hit.to, 0.90)
 	var actor: Dictionary = _battle.units[hit.index]
 	var is_ally := int(actor.team) == 0
-	var copy := "%s · %s" % [actor.short_name, hit.form]
+	var copy := "%s · %s" % [actor.short_name, FormationReview.attack_name(hit)]
 	var blade := Color(FORM_LIGHT if is_ally else HIT_INK, alpha)
 
 	match effect:

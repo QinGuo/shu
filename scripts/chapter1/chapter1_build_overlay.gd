@@ -796,9 +796,11 @@ func _build_martial_pane(flags: Dictionary, state: Dictionary, profile: Dictiona
 		var st_origin := ("已参透 · " + str(st_d["unlock_desc"])) if unlocked_s else ("参悟途径：" + str(st_d["unlock_desc"]))
 		if st_id == "style_songfeng" and not sig_lock_hint.is_empty():
 			st_origin += " ｜ " + sig_lock_hint
+		var role_prefix := str(st_d.get("tactical_role", ""))
+		var st_eff_txt := (role_prefix + "\n" + str(st_d["effect_desc"])) if not role_prefix.is_empty() else str(st_d["effect_desc"])
 		var scard := _make_item_card(
 			"%s（%s）" % [str(st_d["name"]), str(st_d["archetype"])],
-			str(st_d["effect_desc"]),
+			st_eff_txt,
 			st_origin,
 			"★ 运剑中" if active_s else ("换路" if unlocked_s else "未通"),
 			active_s,
@@ -841,7 +843,16 @@ func _build_martial_pane(flags: Dictionary, state: Dictionary, profile: Dictiona
 	_add_section_header(_martial_pane, "三、战前剑匣配招（已习得 %d / %d 式 · 已入匣 %d / %d 式 · 境界【%s】· 外加 [1]基础剑式）" % [unlocked_cnt, total_cnt, eq_ids.size(), Chapter1BuildSystem.MAX_EQUIPPED_SKILLS, m_realm])
 	var next_hint_lbl := Label.new()
 	next_hint_lbl.name = "MartialProgressHintLabel"
-	next_hint_lbl.text = str(profile.get("next_skill_hint", ""))
+	var hint_txt := str(profile.get("next_skill_hint", ""))
+	if not _free_practice:
+		var cross_tips: Array[String] = []
+		if Chapter1BuildSystem.is_martial_slot_unlocked("blade_wave", state, _free_practice) and not ("blade_wave" in eq_ids):
+			cross_tips.append("★ 新获西川跨派刀法《断水斩浪刀》可点选入匣")
+		if Chapter1BuildSystem.is_martial_slot_unlocked("fan_ink", state, _free_practice) and not ("fan_ink" in eq_ids):
+			cross_tips.append("★ 新获江南跨派扇法《墨竹点穴扇》可点选入匣")
+		if not cross_tips.is_empty():
+			hint_txt = (" ｜ ".join(cross_tips)) + ("\n" + hint_txt if not hint_txt.is_empty() else "")
+	next_hint_lbl.text = hint_txt
 	next_hint_lbl.add_theme_font_size_override("font_size", 14)
 	next_hint_lbl.add_theme_color_override("font_color", CRIMSON if not _free_practice else JADE)
 	next_hint_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

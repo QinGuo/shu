@@ -273,7 +273,7 @@ func _render_active_tab() -> void:
 		_subtitle.text = "杭州城五幕核心主线：顺幕推进可直入过场剧情、水月镜阵与钱塘决战，完成后可重复重温。"
 		_populate_main_acts()
 	elif _active_tab == "side":
-		_subtitle.text = "临安十一卷支线：涵盖林楚汐四幕红颜线、孤山虎跑奇遇、茶肆说书与群像夜话。"
+		_subtitle.text = "临安十四卷支线：涵盖林楚汐四幕红颜线、孤山虎跑奇遇、茶肆说书、群像夜话与良渚水泽市井篇。"
 		_populate_side_quests()
 	else:
 		_subtitle.text = "每景皆含专属过场剧情与独设 3D 战棋阵眼；已抵达杭州时亦可直赴实景。"

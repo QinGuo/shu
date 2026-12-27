@@ -316,11 +316,21 @@ func _prefetch_voice_manifest_web() -> void:
 	WuxiaVoiceStreamer.prefetch_manifest(self)
 
 
+static func _sharpen_font_file(ff: FontFile, embolden_strength: float = 0.11) -> void:
+	if ff == null:
+		return
+	ff.hinting = TextServer.HINTING_NORMAL
+	ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	ff.set_embolden(0, embolden_strength)
+
+
 func _make_theme() -> Theme:
 	var t := super._make_theme()
 	var primary := load(FONT_PATH) as FontFile
 	if primary != null:
+		_sharpen_font_file(primary)
 		var composite := primary.duplicate() as FontFile
+		_sharpen_font_file(composite)
 		var fallbacks: Array[Font] = []
 		for path: String in [
 			"res://assets/fonts/ShuChapter1Serif.otf",
@@ -334,6 +344,8 @@ func _make_theme() -> Theme:
 			if ResourceLoader.exists(path):
 				var f := load(path) as Font
 				if f != null:
+					if f is FontFile:
+						_sharpen_font_file(f as FontFile)
 					fallbacks.append(f)
 		var sys_font := SystemFont.new()
 		sys_font.font_names = PackedStringArray([
@@ -2342,7 +2354,13 @@ func _sync_companion_court_line(view: Control) -> void:
 			stage_id = str((fld as Object).get("scenic_stage_id"))
 	var fellow_target := str(board.get_meta("fellow_spar_target", ""))
 	var resolved_opening := ""
-	if not fellow_target.is_empty() and FELLOW_SPAR_COURT_LINES.has(fellow_target):
+	if view.get_meta("wentian_trial", false):
+		match str(view.get_meta("wentian_lesson", "")):
+			"guard", "together": resolved_opening = "松院那回，咱俩就是并肩接的剑。靠近我，能少挨四点。"
+			"dodge", "friendly_fire": resolved_opening = "还记得松院那一步吗？让开红格，留给他的剑。"
+			"gate", "flank": resolved_opening = "松院能破阵，这里也能。绕到他背后，趁蓄势断招。"
+			_: resolved_opening = "红格锁地。让开，或与我并肩接剑。靠近青石也能断招。"
+	elif not fellow_target.is_empty() and FELLOW_SPAR_COURT_LINES.has(fellow_target):
 		resolved_opening = str(FELLOW_SPAR_COURT_LINES[fellow_target])
 	elif not stage_id.is_empty() and STAGE_COURT_OPENING_LINES.has(stage_id):
 		resolved_opening = str(STAGE_COURT_OPENING_LINES[stage_id])
@@ -2545,6 +2563,10 @@ func _open_wentian_boss_view(board: WoodenSession.WoodenFormation, formal: bool)
 	_configure_wooden_view(view)
 	_configure_formation_presentation(view)
 	view.stage_script = WentianBossHd2dStage
+	var ch1 := _session as Chapter1Session
+	view.set_meta("wentian_trial", true)
+	if formal and ch1 != null and ch1.is_journey_mode():
+		view.set_meta("wentian_lesson", ch1.courtyard_review_fact().get("kind", ""))
 	view.courtyard_hour = _clock_position_text(_snapshot(), false) if formal else "申时"
 	view.setup(board)
 	if formal:
@@ -2570,6 +2592,8 @@ func _open_courtyard_human_view(board: WoodenSession.WoodenFormation, formal: bo
 	_configure_formation_presentation(view)
 	view.stage_script = CourtyardHumanStage
 	view.courtyard_hour = _clock_position_text(_snapshot(), false) if formal else "辰时"
+	var ch1 := _session as Chapter1Session
+	view.set_meta("mentor_review_enabled", formal and ch1 != null and ch1.is_journey_mode() and not bool(ch1.state.flags.get("courtyard_human_won", false)))
 	view.setup(board)
 	if formal:
 		view.closed.connect(_on_courtyard_human_closed.bind(view, board))
@@ -3085,7 +3109,7 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 		_attach_battle_music_and_manual_tactics(view, view._leave.get_parent(), view._leave, start_showcase)
 
 	if board.has_signal("wentian_art_unlocked"):
-		board.connect("wentian_art_unlocked", func() -> void:
+		var on_art_unlocked := func() -> void:
 			if not is_instance_valid(jiang_pills) or jiang_buttons.has("wentian_sever_illusion"):
 				return
 			var wbtn := Button.new()
@@ -3106,7 +3130,13 @@ func _decorate_courtyard_human_view(view: WoodenView, board: WoodenSession.Woode
 			jiang_pills.add_child(wbtn)
 			jiang_buttons["wentian_sever_illusion"] = wbtn
 			sync_move_ui.call()
-		)
+		# The callback captures the RefCounted board through sync_move_ui. Remove
+		# only this view's connection, including when the art never unlocks.
+		board.connect("wentian_art_unlocked", on_art_unlocked)
+		view.tree_exiting.connect(func() -> void:
+			if board.is_connected("wentian_art_unlocked", on_art_unlocked):
+				board.disconnect("wentian_art_unlocked", on_art_unlocked)
+		, CONNECT_ONE_SHOT)
 
 	_sync_music_suite()
 
@@ -3136,7 +3166,7 @@ func _on_wentian_boss_closed(view: WoodenView, board: WoodenSession.WoodenFormat
 	if ch1 != null and ch1.is_wentian_boss_active():
 		if not str(board.outcome).is_empty():
 			won_w = str(board.outcome) in ["胜", "victory"]
-			var res := ch1.finish_wentian_boss()
+			var res := ch1.finish_wentian_boss("", view.wentian_review_fact() if won_w else {})
 			if bool(res.get("ok", false)):
 				if won_w:
 					_reward_battle_win(false, 50)
@@ -3155,8 +3185,8 @@ func _on_wentian_boss_closed(view: WoodenView, board: WoodenSession.WoodenFormat
 	if ch1 != null and ch1.is_journey_mode() and won_w:
 		if _store != null and bool(ch1.call("can_save")):
 			_store.call("save_session", ch1)
-		if not bool((ch1.state.get("flags", {}) as Dictionary).get("journey_departed_shushan", false)):
-			_open_story_theatre("story_depart_shushan", func() -> void: _on_journey_advance("_journey_enter_chengdu"))
+		if not Chapter1FullJourneyDirector.pending_departure_scene(ch1.state.flags).is_empty():
+			_resume_wentian_journey()
 			return
 	if show_month_rep and not settlement_seen and not report_data.is_empty():
 		report_data["battle_title"] = "问天古坛 · 玄霄试剑"
@@ -3169,28 +3199,30 @@ func _on_courtyard_human_closed(view: WoodenView, board: WoodenSession.WoodenFor
 	if _formation != view:
 		return
 	var ch1 := _session as Chapter1Session
-	var won_h := false
+	var begin_review := false
 	if ch1 != null and ch1.is_courtyard_human_active():
 		if not str(board.outcome).is_empty():
-			won_h = str(board.outcome) in ["胜", "victory"]
-			var res := ch1.finish_courtyard_human()
+			var won_h := str(board.outcome) in ["胜", "victory"]
+			var first := bool(view.get_meta("mentor_review_enabled", false))
+			var fact: Dictionary = view.call("mentor_review_fact") if first and won_h and view.has_method("mentor_review_fact") else {}
+			var res := ch1.finish_courtyard_human("", fact)
 			if bool(res.get("ok", false)):
 				if won_h:
 					_reward_battle_win(false)
+					begin_review = first and bool(ch1.state.flags.get("courtyard_review_pending", false))
 				_set_status(str(res.get("message", "松院真人交锋已结算。")), false)
 				if ch1.is_journey_mode() and str(ch1.state.get("phase", "")) == "result":
 					ch1.call("acknowledge_result")
+					if _store != null and ch1.can_save():
+						_store.call("save_session", ch1)
 			else:
 				_set_status(str(res.get("reason", "结算未完成。")), true)
 		else:
 			ch1.cancel_courtyard_human()
 	_close_formation()
 	_render()
-	if ch1 != null and ch1.is_journey_mode() and won_h:
-		if _store != null and bool(ch1.call("can_save")):
-			_store.call("save_session", ch1)
-		if not bool((ch1.state.get("flags", {}) as Dictionary).get("wentian_boss_won", false)):
-			_open_story_theatre("story_shushan_after_courtyard")
+	if begin_review:
+		_open_story_theatre("story_ch2_mentor_review")
 
 
 func _open_three_day_summary() -> void:
@@ -3286,10 +3318,28 @@ func _close_chapter2_overlay() -> void:
 	_sync_music_suite()
 
 
+func _ensure_chengdu_journey_companion() -> void:
+	var ch1 := _session as Chapter1Session
+	if ch1 == null or not ch1.is_journey_mode():
+		return
+	var fl: Dictionary = ch1.state.get("flags", {}) as Dictionary
+	var changed := false
+	var is_ten := bool(fl.get("ch0_completed", false)) or bool(fl.get("campaign_ten_chapter", false))
+	if is_ten and not bool(fl.get("ch4_companion_auto_set", false)):
+		fl["ch4_companion_auto_set"] = true
+		changed = true
+		if Chapter1BuildSystem.active_companion_id(fl) == "tinglan":
+			Chapter1BuildSystem.select_companion(fl, ch1.state, "xiaotang", false)
+	if changed and _store != null and bool(ch1.call("can_save")):
+		_store.call("save_session", ch1)
+
+
 func _launch_ch2_battle(stop_id: String, boon_id: String) -> void:
 	if _formation != null:
 		return
 	var free_p := not (_ch2_from_campaign and _session != null)
+	if not free_p and stop_id.begins_with("ch2_chengdu"):
+		_ensure_chengdu_journey_companion()
 	var st := _snapshot() if not free_p else {}
 	var board := Chapter2Director.make_ch2_board(stop_id, st, free_p, boon_id)
 	if board == null:
@@ -3308,6 +3358,9 @@ func _launch_ch2_battle(stop_id: String, boon_id: String) -> void:
 	_configure_formation_presentation(view)
 	_apply_scenic_stage_to_view(view, scenic_id)
 	view.courtyard_hour = str(WuxiaScenicBattleStage.catalog_entry(scenic_id).get("hour", "申时"))
+	if stop_id == "ch2_chengdu_arena":
+		view.set_meta("wentian_trial", true)
+		view.set_meta("chengdu_arena_trial", true)
 	view.setup(board)
 	view.closed.connect(_on_ch2_battle_closed.bind(view, board, stop_id))
 	_formation = view
@@ -3344,9 +3397,12 @@ func _on_ch2_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 		_reward_battle_win(free_p, sil)
 		reward_msg = Chapter2Director.apply_stop_rewards(stop_id, _session, free_p)
 		if not free_p and _session is Chapter1Session:
-			var c_flags: Dictionary = (_session as Chapter1Session).state.get("flags", {}) as Dictionary
+			var ch1_win := _session as Chapter1Session
+			var c_flags: Dictionary = ch1_win.state.get("flags", {}) as Dictionary
 			match stop_id:
-				"ch2_chengdu_arena": c_flags["ch2_chengdu_won"] = true
+				"ch2_chengdu_arena":
+					c_flags["ch2_chengdu_won"] = true
+					ch1_win.record_chengdu_arena_fact(view.wentian_review_fact())
 				"ch2_hangzhou_pavilion": c_flags["ch2_hangzhou_won"] = true
 				"ch2_ancient_altar": c_flags["ch2_altar_won"] = true
 				"ch2_ngplus_guantao": c_flags["ch2_guantao_won"] = true
@@ -3417,6 +3473,10 @@ func _on_ch2_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 		var c_fl_after := ch1_after.state.get("flags", {}) as Dictionary
 		var is_ten_ch_after := bool(c_fl_after.get("ch0_completed", false)) or bool(c_fl_after.get("campaign_ten_chapter", false))
 		if stop_id == "ch2_chengdu_arena" and is_ten_ch_after and not bool(c_fl_after.get("journey_chengdu_cleared", false)) and pending_cd_post != "story_ch2_chengdu_post":
+			_open_story_theatre("story_ch2_chengdu_post", func() -> void:
+				_sync_city_journey_banner()
+			)
+		elif stop_id == "ch2_chengdu_arena" and not is_ten_ch_after and not bool(c_fl_after.get("ch2_chengdu_post_done", false)) and pending_cd_post != "story_ch2_chengdu_post":
 			_open_story_theatre("story_ch2_chengdu_post", func() -> void:
 				_sync_city_journey_banner()
 			)
@@ -3641,6 +3701,9 @@ func _launch_puzzle_battle(puzzle_id: String) -> void:
 		return
 	var spec := ShushanPuzzleDirector.puzzle_by_id(puzzle_id)
 	var scenic_id := str(spec.get("stage_id", WuxiaScenicBattleStage.stage_id_for_battle(puzzle_id)))
+	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
+		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_puzzle_battle(puzzle_id))
+		return
 	_last_battle_launch = {"kind": "puzzle", "puzzle_id": puzzle_id, "is_free": is_free}
 	_human_duel_formal = not is_free
 	var view := WoodenView.new()
@@ -4426,6 +4489,15 @@ func _on_ch3_battle_closed(view: WoodenView, board: WoodenSession.WoodenFormatio
 
 func _on_battle_rematch_requested(open_build: bool) -> void:
 	var spec_snap := _last_battle_launch.duplicate(true)
+	# Unsettled formal attempts must leave their session battle before opening
+	# the loadout or redrawing. A retry creates a fresh board with the same save.
+	var ch1 := _session as Chapter1Session
+	if ch1 != null and not bool(spec_snap.get("is_free", true)):
+		match str(spec_snap.get("kind", "")):
+			"courtyard":
+				ch1.cancel_courtyard_human()
+			"wentian":
+				ch1.cancel_wentian_boss()
 	_close_formation()
 	if spec_snap.is_empty():
 		return
@@ -4443,6 +4515,9 @@ func _on_battle_rematch_requested(open_build: bool) -> void:
 
 func _relaunch_battle_from_spec(spec: Dictionary) -> void:
 	var kind := str(spec.get("kind", ""))
+	if kind in ["courtyard", "wentian"] and not bool(spec.get("is_free", true)):
+		_run_action("begin_courtyard_human_duel" if kind == "courtyard" else "begin_wentian_boss_trial")
+		return
 	match kind:
 		"ch3":
 			_launch_ch3_battle(str(spec.get("stop_id", "ch3_round1_blade_sect")), bool(spec.get("use_rec_comp", true)))
@@ -4528,7 +4603,7 @@ func _request_full_journey_start() -> void:
 		_confirmation = {
 			"index": 0,
 			"mode": "journey",
-			"message": "开启《蜀道侠客行 · 完整江湖篇》（蜀山拜师→成都→杭州七章全流程），会替换当前运行中的进度。是否确认？"
+			"message": "开启《蜀道侠客行 · 七章速通》（蜀山拜师→成都→杭州七章全流程），会替换当前运行中的进度。是否确认？"
 		}
 		_selected_index = 0
 		_set_status("请先确认如何处理当前进度。")
@@ -4544,7 +4619,7 @@ func _request_prologue_slice_start() -> void:
 		_confirmation = {
 			"index": 0,
 			"mode": "prologue_slice",
-			"message": "开启《第零章·溪畔夜雨 → 第一章·蜀山拜师》序章纵切，会替换当前运行中的进度。是否确认？"
+			"message": "开启《蜀道侠客行 · 十章主线》（第零章溪畔夜雨起程），会替换当前运行中的进度。是否确认？"
 		}
 		_selected_index = 0
 		_set_status("请先确认如何处理当前进度。")
@@ -4698,7 +4773,7 @@ func _perform_launch(index: int, mode: String) -> void:
 					parts_j.append("问天旧剑")
 				_set_status("★ 剑心传承开启二周目江湖！（%s）" % (" · ".join(parts_j) if not parts_j.is_empty() else "传承已就绪"), false)
 			else:
-				_set_status("已开启《蜀道侠客行 · 完整江湖篇》！先完成蜀山山门拜师立志。", false)
+				_set_status("已开启《蜀道侠客行 · 七章速通》！先完成蜀山山门拜师立志。", false)
 			_render()
 			_play_ink_transition("初入蜀山 · 新启江湖")
 			_open_story_theatre("story_shushan_initiation")
@@ -4744,8 +4819,29 @@ func _perform_launch(index: int, mode: String) -> void:
 			if not pend.is_empty():
 				_open_month_event(str(pend["id"]))
 		return
+	var previous_session := _session
 	super._perform_launch(index, mode)
 	_reset_martial_snapshot()
+	if mode == "continue" and _session != previous_session:
+		_resume_wentian_journey()
+
+
+## The mountain remains the cultivation session's scene. Only the campaign flag
+## restores the city host, so an explicit trip back to the mountain stays there.
+func _resume_wentian_journey(enter_city := false) -> void:
+	var ch1 := _session as Chapter1Session
+	if ch1 == null or not ch1.is_journey_mode() or _view_mode != "game" or ch1.state.get("phase") != "ready":
+		return
+	if is_instance_valid(_story_theatre_overlay) or is_instance_valid(_formation) or is_instance_valid(_active_city_host):
+		return
+	var flags: Dictionary = ch1.state.flags
+	var pending := Chapter1FullJourneyDirector.pending_departure_scene(flags)
+	if not pending.is_empty():
+		var status := Chapter1FullJourneyDirector.compute_status(ch1.state)
+		if status.next_action_id in ["_story_depart_shushan", "_journey_enter_chengdu"]:
+			_open_story_theatre(pending, _resume_wentian_journey)
+	elif bool(flags.get("journey_chengdu_arrived", false)) and (enter_city or bool(flags.get("journey_in_chengdu", false))):
+		_open_city_host("chengdu", true)
 
 
 func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) -> void:
@@ -4760,6 +4856,12 @@ func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) ->
 		st_flags["_westlake_backdrop_override"] = _pending_westlake_backdrop
 	if not _pending_bashu_backdrop.is_empty():
 		st_flags["_bashu_backdrop_override"] = _pending_bashu_backdrop
+	if scene_id == "story_ch2_mentor_review" and _session is Chapter1Session:
+		st_flags["_mentor_fact"] = (_session as Chapter1Session).courtyard_review_fact()
+	if scene_id in ["story_depart_shushan", "story_ch3_m3_flashback"] and _session is Chapter1Session:
+		st_flags["_wentian_fact"] = (_session as Chapter1Session).wentian_review_fact()
+	if scene_id in ["story_ch2_chengdu_post", "story_ch4_m4_post_trial"] and _session is Chapter1Session:
+		st_flags["_chengdu_arena_fact"] = (_session as Chapter1Session).chengdu_arena_review_fact()
 	var peek_sc := Chapter1FullJourneyDirector.get_story_scene(scene_id, st_flags)
 	var peek_plate_sid := CityPackStreamer.stage_id_for_plate_path(str(peek_sc.get("backdrop", "")))
 	if not peek_plate_sid.is_empty() and not CityPackStreamer.is_stage_plate_ready(peek_plate_sid):
@@ -4773,8 +4875,10 @@ func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) ->
 	add_child(ov)
 	_story_theatre_overlay = ov
 	ov.scene_completed.connect(func(sid: String, cidx: int) -> void:
-		_on_story_theatre_completed(sid, cidx, on_done_cb)
-	)
+		# An old button may still emit in the frame before queue_free().
+		if _story_theatre_overlay == ov:
+			_on_story_theatre_completed(sid, cidx, on_done_cb)
+	, CONNECT_ONE_SHOT)
 	ov.early_ending_reached.connect(func(eid: String, flag_name: String, title_txt: String) -> void:
 		Chapter1NgPlus.record_early_ending(eid, title_txt, legacy_path)
 		var ch1_ee := _session as Chapter1Session
@@ -4786,7 +4890,10 @@ func _open_story_theatre(scene_id: String, on_done_cb: Callable = Callable()) ->
 				ch1_ee.chronicle_ledger.call("record", "ev_" + eid, 0, "分岔", "曾在抉择中触及「%s」后回溯本心。" % title_txt, {"ending_id": eid})
 			ch1_ee.save_narrative_sidecar()
 	)
-	ov.closed.connect(_close_story_theatre)
+	ov.closed.connect(func() -> void:
+		if _story_theatre_overlay == ov:
+			_close_story_theatre()
+	)
 	var ch1_ctx := _session as Chapter1Session
 	if ch1_ctx != null and ch1_ctx.persona_state != null:
 		var p_ev_st: Dictionary = ch1_ctx.persona_state.call("evaluate") as Dictionary
@@ -4817,6 +4924,8 @@ func _open_home_guide(tab_idx: int = 0) -> void:
 		_close_home_guide()
 		if mode_id == "journey":
 			_request_full_journey_start()
+		elif mode_id == "prologue_slice":
+			_request_prologue_slice_start()
 		elif mode_id == "month":
 			_request_month_cultivation_start()
 		elif mode_id == "chengdu":
@@ -4853,8 +4962,12 @@ func _on_story_theatre_completed(scene_id: String, choice_idx: int, on_done_cb: 
 			ChengduBashuViewsDirector.record_side_done(str(sq_cd.get("id", "")))
 	var ch1 := _session as Chapter1Session
 	var next_action := ""
-	if ch1 != null:
+	if ch1 != null and _view_mode == "game":
 		var res := Chapter1FullJourneyDirector.apply_story_choice(scene_id, choice_idx, ch1.state, ch1.persona_state, ch1.chronicle_ledger)
+		if not bool(res.get("ok", false)):
+			_set_status(str(res.get("message", "")), true)
+			_render()
+			return
 		ch1.save_narrative_sidecar()
 		next_action = str(res.get("next_action", ""))
 		if _store != null and bool(ch1.call("can_save")):
@@ -4960,6 +5073,7 @@ func _on_ch2_workshop_skirmish_closed(view: WoodenView, board: WoodenSession.Woo
 	var ch1 := _session as Chapter1Session
 	var won := str(board.outcome) in ["胜", "victory"]
 	if ch1 != null:
+		ch1.state.flags["courtyard_workshop_duel_pending"] = false
 		if won:
 			if ch1.state.get("flags") is Dictionary:
 				(ch1.state["flags"] as Dictionary)["ch2_workshop_duel_won"] = true
@@ -5064,6 +5178,14 @@ func _on_journey_advance(action_id: String) -> void:
 			if ch1.state.get("stats") is Dictionary:
 				(ch1.state["stats"] as Dictionary)["energy"] = maxi(20, int((ch1.state["stats"] as Dictionary).get("energy", 0)))
 			_run_action("begin_courtyard_human_duel")
+		"_story_mentor_review":
+			_open_story_theatre("story_ch2_mentor_review")
+		"_story_workshop":
+			_open_story_theatre("story_ch2_q_ferry_workshop")
+		"_story_workshop_duel":
+			_launch_ch2_workshop_skirmish()
+		"_story_slow_half_inch":
+			_open_story_theatre("story_ch2_l2_slow_half_inch")
 		"_story_ch2_after_courtyard":
 			_open_story_theatre("story_shushan_after_courtyard")
 		"_journey_wentian_battle":
@@ -5073,20 +5195,10 @@ func _on_journey_advance(action_id: String) -> void:
 			if ch1.state.get("stats") is Dictionary:
 				(ch1.state["stats"] as Dictionary)["energy"] = maxi(20, int((ch1.state["stats"] as Dictionary).get("energy", 0)))
 			_run_action("begin_wentian_boss_trial")
-		"_story_depart_shushan":
-			_open_story_theatre("story_depart_shushan", func() -> void:
-				var fl_now: Dictionary = ch1.state.get("flags", {}) as Dictionary
-				if not (bool(fl_now.get("ch0_completed", false)) or bool(fl_now.get("campaign_ten_chapter", false))):
-					_on_journey_advance("_journey_enter_chengdu")
-			)
-		"_journey_enter_chengdu":
+		"_story_depart_shushan", "_journey_enter_chengdu":
 			if is_instance_valid(_active_city_host) and _active_city_id != "chengdu":
 				_close_city_host(_active_city_id, _active_city_host.call("exploration_summary"))
-			var cd_arrived := bool((ch1.state.get("flags", {}) as Dictionary).get("journey_chengdu_arrived", false))
-			if not cd_arrived:
-				_open_story_theatre("story_arrive_chengdu", func() -> void: _open_city_host("chengdu", true))
-			else:
-				_open_city_host("chengdu", true)
+			_resume_wentian_journey(true)
 		"_journey_enter_hangzhou":
 			if is_instance_valid(_active_city_host) and _active_city_id != "hangzhou":
 				_close_city_host(_active_city_id, _active_city_host.call("exploration_summary"))
@@ -5102,11 +5214,19 @@ func _on_journey_advance(action_id: String) -> void:
 			_city_from_campaign = true
 			_open_city_battle_trial("hangzhou")
 		"_journey_ch2_chengdu":
+			var pending_cd := Chapter1FullJourneyDirector.pending_chengdu_pre_duel_scene(cur_fl)
 			var start_cd_duel := func() -> void:
+				var fl_now: Dictionary = ch1.state.get("flags", {}) as Dictionary
+				var post_pending := Chapter1FullJourneyDirector.pending_chengdu_pre_duel_scene(fl_now)
+				if is_ten_ch and post_pending == "story_ch4_q_xiaotang_clinic":
+					_sync_city_journey_banner()
+					_render()
+					return
 				_ch2_from_campaign = true
-				_launch_ch2_battle("ch2_chengdu_arena", "")
-			if is_ten_ch and not bool(cur_fl.get("ch4_xiaotang_clinic_done", false)):
-				_open_story_theatre("story_ch2_chengdu_pre", start_cd_duel)
+				var boon_cd := Chapter1FullJourneyDirector.active_chengdu_boon_from_flags(fl_now)
+				_launch_ch2_battle("ch2_chengdu_arena", boon_cd)
+			if not pending_cd.is_empty():
+				_open_story_theatre(pending_cd, start_cd_duel)
 			else:
 				start_cd_duel.call()
 		"_story_ch4_post_trial":
@@ -6770,6 +6890,10 @@ func _choose_option(option_id: String, captured_operation_id: String) -> void:
 func _acknowledge_result() -> void:
 	_xiake_prev_stats.clear()
 	super._acknowledge_result()
+	var ch1 := _session as Chapter1Session
+	if ch1 != null and ch1.is_journey_mode() and _store != null and ch1.can_save() and str(ch1.state.phase) == "ready":
+		if bool(ch1.state.flags.get("journey_initiated", false)) and not bool(ch1.state.flags.get("courtyard_human_won", false)):
+			_store.call("save_session", ch1)
 
 
 func _open_save_overlay() -> void:
@@ -6816,6 +6940,12 @@ func _on_save_snapshot_restored(snapshot: Dictionary, label: String) -> void:
 	if not bool(r_res.get("ok", false)):
 		_set_status("读取存档失败：" + str(r_res.get("reason", "状态不匹配")), true)
 		return
+	# Discard the old view only after restore succeeds. Loading another roll
+	# is not a city return and must not pay out its exploration rewards.
+	_close_story_theatre()
+	if is_instance_valid(_active_city_host):
+		_song_map_return_landmark = ""
+		_close_city_host()
 	if has_chron:
 		Chapter1SaveOverlay.apply_dual_city_bundle(chron_bundle)
 		if _session != null and _session.has_method("import_narrative_bundle") and chron_bundle.get("narrative") is Dictionary:
@@ -6831,6 +6961,7 @@ func _on_save_snapshot_restored(snapshot: Dictionary, label: String) -> void:
 	_set_status("已从「%s」恢复行旅进度！" % label, false)
 	_sync_music_suite()
 	_render()
+	_resume_wentian_journey()
 
 
 func _open_codex_overlay() -> void:
@@ -7180,8 +7311,14 @@ func _on_song_map_travel_requested(action_id: String) -> void:
 func _open_city_host(city_id: String, from_campaign: bool) -> void:
 	if is_instance_valid(_active_city_host) or is_instance_valid(_formation):
 		return
+	var ch1 := _session as Chapter1Session
+	if city_id == "chengdu" and from_campaign and ch1 != null and ch1.is_journey_mode():
+		if not Chapter1FullJourneyDirector.pending_departure_scene(ch1.state.flags).is_empty():
+			_resume_wentian_journey()
+			return
 	CityPackStreamer.ensure_city_loaded(self, city_id, _theme_resource, func() -> void:
-		_mount_loaded_city_host(city_id, from_campaign)
+		if not from_campaign or (_session == ch1 and _view_mode == "game"):
+			_mount_loaded_city_host(city_id, from_campaign)
 	)
 
 
@@ -7194,6 +7331,8 @@ func _mount_loaded_city_host(city_id: String, from_campaign: bool) -> void:
 	_close_slice_finale()
 	_active_city_id = city_id
 	_city_from_campaign = from_campaign
+	if city_id == "chengdu" and from_campaign:
+		_ensure_chengdu_journey_companion()
 	var host: Control = CityPackStreamer.instantiate_city_host(city_id)
 	if host == null:
 		_active_city_id = ""
@@ -7252,6 +7391,8 @@ func _mount_loaded_city_host(city_id: String, from_campaign: bool) -> void:
 	if _atmosphere != null:
 		_atmosphere.park_stages()
 	add_child(host)
+	if from_campaign and city_id == "chengdu":
+		_save_chengdu_location(true)
 	_install_city_companion_follower(host, city_id, from_campaign)
 	_mount_city_companion_banner(host, city_id, from_campaign)
 	_sync_city_journey_banner()
@@ -7393,6 +7534,19 @@ func _mount_city_companion_banner(host: Control, city_id: String, from_campaign:
 	hbox.add_child(cls)
 
 
+func _save_chengdu_location(in_city: bool) -> void:
+	var ch1 := _session as Chapter1Session
+	if ch1 == null or not ch1.is_journey_mode() or not bool(ch1.state.flags.get("journey_chengdu_arrived", false)):
+		return
+	if bool(ch1.state.flags.get("journey_in_chengdu", false)) == in_city:
+		return
+	ch1.state.flags["journey_in_chengdu"] = in_city
+	if _store != null and ch1.can_save():
+		var result: Dictionary = _store.call("save_session", ch1)
+		if not bool(result.get("ok", false)):
+			_set_status(str(result.get("reason", "未能保存行旅位置。")), true)
+
+
 func _on_city_host_exit_requested(summary: Dictionary, city_id: String) -> void:
 	_close_city_host(city_id, summary)
 
@@ -7427,6 +7581,8 @@ func _close_city_host(city_id: String = "", summary: Dictionary = {}) -> void:
 				msg_parts.append("★ 双城游历新立里程碑：%s！" % "、".join(ms_titles))
 	if not msg_parts.is_empty():
 		_set_status(" ｜ ".join(msg_parts), false)
+	if was_campaign and city_id == "chengdu":
+		_save_chengdu_location(false)
 	_sync_music_suite()
 	_render()
 	if not _song_map_return_landmark.is_empty():
@@ -7501,6 +7657,16 @@ func _on_shushan_spar_closed(view: WoodenView, board: WoodenSession.WoodenFormat
 		sb_flags[flag_name] = true
 		if sess_flags.has(flag_name):
 			sess_flags[flag_name] = true
+		var spar_ally_map := {
+			"spar_cangjing_pavilion_won": "companion_ally_situ_qingmo",
+			"spar_waterfall_pool_won": "companion_ally_canglan_ke",
+			"spar_jianzhong_cliff_won": "companion_ally_li_cangya",
+		}
+		if spar_ally_map.has(flag_name):
+			var af_k := str(spar_ally_map[flag_name])
+			sb_flags[af_k] = true
+			if sess_flags.has(af_k):
+				sess_flags[af_k] = true
 		var flags: Dictionary = sb_flags if sess_flags.is_empty() else sess_flags
 		var silver_gain := int(spec.get("silver_first", 50)) if first_win else int(spec.get("silver_repeat", 25))
 		var is_master_run := bool(flags.get("month_master_mode", false))
@@ -7878,6 +8044,10 @@ func _on_westlake_view_battle_closed(view: WoodenView, board: WoodenSession.Wood
 			var hz_fk := "westlake_view_" + view_id + "_won"
 			if hz_fl.has(hz_fk):
 				hz_fl[hz_fk] = true
+			if view_id == "huagang":
+				if hz_fl.has("companion_ally_shen_qiushui"):
+					hz_fl["companion_ally_shen_qiushui"] = true
+				Chapter1BuildSystem.get_sandbox_flags()["companion_ally_shen_qiushui"] = true
 			if bool(rec.get("first_time", false)) and (_session as Chapter1Session).chronicle_ledger != null:
 				(_session as Chapter1Session).chronicle_ledger.call("record", "ev_scenic_hz_" + view_id, 5, "西湖十景", "胜出「%s」。" % str(item.get("name", view_id)), {"view_id": view_id})
 				(_session as Chapter1Session).save_narrative_sidecar()
@@ -7994,6 +8164,14 @@ func _run_chengdu_main_act(act_id: String, battle_only := false) -> void:
 			_launch_ch2_battle(str(act.get("ch2_stop_id", "")), "")
 		elif b_kind == "bashu_view":
 			_launch_bashu_view_battle(str(act.get("view_id", "")))
+	# The journey arrival and 成都志第一幕 share one scene. After arrival,
+	# both entry points lead to the escort, never a second arrival settlement.
+	if act_id == "cd_main_1" and _city_from_campaign and _session is Chapter1Session and (_session as Chapter1Session).is_journey_mode():
+		if bool(_session.state.flags.get("journey_chengdu_arrived", false)):
+			launch_battle.call()
+		else:
+			_set_status("先在问天剑坛试锋、辞别师门，再来万里桥护船。", false)
+		return
 	if battle_only and b_kind != "story_only":
 		launch_battle.call()
 		return
@@ -8147,6 +8325,10 @@ func _on_bashu_view_battle_closed(view: WoodenView, board: WoodenSession.WoodenF
 			var cd_fk := "bashu_view_" + view_id + "_won"
 			if cd_fl.has(cd_fk):
 				cd_fl[cd_fk] = true
+			if view_id == "brocade_guild":
+				if cd_fl.has("companion_ally_hua_qianluo"):
+					cd_fl["companion_ally_hua_qianluo"] = true
+				Chapter1BuildSystem.get_sandbox_flags()["companion_ally_hua_qianluo"] = true
 			if bool(rec.get("first_time", false)) and (_session as Chapter1Session).chronicle_ledger != null:
 				(_session as Chapter1Session).chronicle_ledger.call("record", "ev_scenic_cd_" + view_id, 4, "巴蜀十景", "胜出「%s」。" % str(item.get("name", view_id)), {"view_id": view_id})
 				(_session as Chapter1Session).save_narrative_sidecar()

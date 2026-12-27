@@ -1,16 +1,16 @@
 // Scene-specific source-pixel silhouette in the unchanged 2146 x 733 desk art.
 // The transparent upper area keeps the original fine lid edges; the traced
 // lower outline excludes tabletop pixels when the censer is rendered taller.
-const vec2 INCENSE_OUTLINE[26] = vec2[26](
- vec2(1149.,315.), vec2(1351.,315.), vec2(1351.,425.), vec2(1340.,425.),
- vec2(1337.,442.), vec2(1326.,458.), vec2(1310.,467.), vec2(1318.,480.),
- vec2(1310.,500.), vec2(1296.,500.), vec2(1290.,481.), vec2(1269.,481.),
- vec2(1264.,497.), vec2(1255.,506.), vec2(1234.,506.), vec2(1224.,498.),
- vec2(1223.,482.), vec2(1215.,480.), vec2(1206.,498.), vec2(1190.,498.),
- vec2(1182.,490.), vec2(1183.,466.), vec2(1172.,461.), vec2(1160.,446.),
- vec2(1158.,425.), vec2(1149.,425.)
-);
 float incense_silhouette(vec2 p) {
+ const vec2 INCENSE_OUTLINE[26] = vec2[26](
+  vec2(1149.,315.), vec2(1351.,315.), vec2(1351.,425.), vec2(1340.,425.),
+  vec2(1337.,442.), vec2(1326.,458.), vec2(1310.,467.), vec2(1318.,480.),
+  vec2(1310.,500.), vec2(1296.,500.), vec2(1290.,481.), vec2(1269.,481.),
+  vec2(1264.,497.), vec2(1255.,506.), vec2(1234.,506.), vec2(1224.,498.),
+  vec2(1223.,482.), vec2(1215.,480.), vec2(1206.,498.), vec2(1190.,498.),
+  vec2(1182.,490.), vec2(1183.,466.), vec2(1172.,461.), vec2(1160.,446.),
+  vec2(1158.,425.), vec2(1149.,425.)
+ );
  bool inside = false;
  float distance_to_edge = 1000.;
  for (int i = 0; i < 26; i++) {
