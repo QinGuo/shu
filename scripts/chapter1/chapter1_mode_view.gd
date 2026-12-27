@@ -1431,8 +1431,8 @@ func _build_chapter_actions(pack: Dictionary) -> PanelContainer:
 	trials_inner.add_child(tea_walk_btn)
 
 	var park_direct_btn := _make_direct_feature_btn(
-		"★ 世纪公园 · 现代彩蛋与全员20角色调试广场",
-		"喷泉草坪 / 镜天湖 / 世纪钟 / 银杏道 · 全20人自由交谈与即时3D开战",
+		"★ 世纪公园 · 现代彩蛋与全员28角色调试广场",
+		"喷泉草坪 / 镜天湖 / 世纪钟 / 银杏道 · 全28人自由交谈与即时3D开战",
 		"DebugOpenCenturyParkButton",
 		_open_century_park,
 		Color("#1f5a47"),

@@ -1,7 +1,7 @@
 {
   "purpose": "Compact lossless-WebP RGB foreground prop alpha (R), baseline UV Y (G), and silhouette peek (B) masks for Y-sort roaming and 3D dynamic occlusion.",
   "generator": "tools/bake_foreground_occluder_masks.py",
-  "total_bytes": 178750,
+  "total_bytes": 530592,
   "masks": {
     "assets/art/occluder_masks/tea_sword_terrace_occ.webp": {
       "file": "assets/art/occluder_masks/tea_sword_terrace_occ.webp",
@@ -32,9 +32,9 @@
         960,
         288
       ],
-      "bytes": 17806,
-      "coverage_pct": 22.34,
-      "sha256": "396840bfa2a49b00a0e5b84b558b7230f061977165ef80748acac0bf91b0a6de"
+      "bytes": 19344,
+      "coverage_pct": 22.35,
+      "sha256": "bac4f21341041c67dd4b20034b301de656b0c67d7298f1c93c2594f80ca144c7"
     },
     "assets/art/occluder_masks/plate_shushan_courtyard_occ.webp": {
       "file": "assets/art/occluder_masks/plate_shushan_courtyard_occ.webp",
@@ -43,9 +43,9 @@
         688,
         384
       ],
-      "bytes": 23906,
-      "coverage_pct": 10.13,
-      "sha256": "8aaaf99abb373cccd4207752fea5f9775b31066665a5e9de2ad3bbd743b63e89"
+      "bytes": 21692,
+      "coverage_pct": 10.0,
+      "sha256": "1d4cae6e066b40f8f00ad15d03ab0581650f82102090d027523707d4a6b84862"
     },
     "assets/art/occluder_masks/plate_tingyu_rain_occ.webp": {
       "file": "assets/art/occluder_masks/plate_tingyu_rain_occ.webp",
@@ -54,9 +54,9 @@
         688,
         384
       ],
-      "bytes": 34718,
-      "coverage_pct": 12.56,
-      "sha256": "2b5c752345601a8e91f23d6225a5566c85fcdcfcb3dfac3f5ed1494f967c68f2"
+      "bytes": 34358,
+      "coverage_pct": 11.88,
+      "sha256": "4f4d489897d9366702df2c7c1c1e7f6117f455a980c50afe21125598ad8d8301"
     },
     "assets/art/occluder_masks/plate_bamboo_pavilion_occ.webp": {
       "file": "assets/art/occluder_masks/plate_bamboo_pavilion_occ.webp",
@@ -65,9 +65,9 @@
         688,
         384
       ],
-      "bytes": 13236,
-      "coverage_pct": 8.47,
-      "sha256": "5acb64ef168a64586b1b4fcecb958795b713eae97fb80c404495dd9d5d6f359c"
+      "bytes": 14690,
+      "coverage_pct": 8.53,
+      "sha256": "36ff44b561ca55a40cf54383a84f098ecb301b2768d827b491aaf0df4c4d3d13"
     },
     "assets/art/occluder_masks/plate_herb_valley_occ.webp": {
       "file": "assets/art/occluder_masks/plate_herb_valley_occ.webp",
@@ -76,9 +76,9 @@
         688,
         384
       ],
-      "bytes": 10402,
-      "coverage_pct": 6.34,
-      "sha256": "ac96658e2ba7a3fb7bd3826d662d99c74ed03e8dba2b9102c2d2f01bdc43310e"
+      "bytes": 10580,
+      "coverage_pct": 6.45,
+      "sha256": "ac7321cf3180e7e6dc9f6f4a983fc9f8281b0b812316453cd56ae60ca12c8f0e"
     },
     "assets/art/occluder_masks/plate_market_street_occ.webp": {
       "file": "assets/art/occluder_masks/plate_market_street_occ.webp",
@@ -98,9 +98,9 @@
         688,
         384
       ],
-      "bytes": 10702,
-      "coverage_pct": 13.59,
-      "sha256": "f2a55e671cec3420c15be3db682ad814137bf8d2d9a99a64923235e76596d935"
+      "bytes": 7700,
+      "coverage_pct": 13.62,
+      "sha256": "ab2dffe95877a59c97b2792008f4058d46c046569733f799b6104f3f91fe5076"
     },
     "assets/art/occluder_masks/plate_chengdu_wanli_occ.webp": {
       "file": "assets/art/occluder_masks/plate_chengdu_wanli_occ.webp",
@@ -120,9 +120,9 @@
         688,
         384
       ],
-      "bytes": 21530,
-      "coverage_pct": 20.31,
-      "sha256": "b6d16d2941b6dcedb2527e0423d46ec69fdc1ddc46204081c2f61ce9a70c6f17"
+      "bytes": 21426,
+      "coverage_pct": 19.46,
+      "sha256": "a4358645deea637c511717fe4a17db97786a60e12965b7677f8e1584ce48c311"
     },
     "assets/art/occluder_masks/plate_cangxuan_ruins_occ.webp": {
       "file": "assets/art/occluder_masks/plate_cangxuan_ruins_occ.webp",
@@ -131,9 +131,9 @@
         688,
         384
       ],
-      "bytes": 10190,
-      "coverage_pct": 20.34,
-      "sha256": "f4fa17fdd1990db6a3fdc890d078cb025382fd8d5e42be15905d83eb84c94e82"
+      "bytes": 6794,
+      "coverage_pct": 20.35,
+      "sha256": "05521126340723993ebfffc6b6f0a391d90e59263bfda96d8cd63edc696f6926"
     },
     "assets/art/occluder_masks/plate_qingcheng_gate_occ.webp": {
       "file": "assets/art/occluder_masks/plate_qingcheng_gate_occ.webp",
@@ -142,9 +142,9 @@
         688,
         384
       ],
-      "bytes": 11520,
-      "coverage_pct": 14.96,
-      "sha256": "b9e4613859ceab49197147be67f995aa1e7c8cddf18c6b95b80bfc26e6531fa7"
+      "bytes": 8860,
+      "coverage_pct": 14.97,
+      "sha256": "8b860b73b55975342cdb4a43dd2afa7fadd6243ae78f5964b62c24c1b81065f8"
     },
     "assets/art/occluder_masks/plate_autumn_arena_occ.webp": {
       "file": "assets/art/occluder_masks/plate_autumn_arena_occ.webp",
@@ -164,9 +164,174 @@
         688,
         384
       ],
-      "bytes": 3590,
-      "coverage_pct": 5.71,
-      "sha256": "0b396d5ac41be8534009e714b4f3d2cb4a09d5ce46f6068014ddd37f97a83f17"
+      "bytes": 4634,
+      "coverage_pct": 5.55,
+      "sha256": "f05c0c7dc629dfe2aec2d3c18de780b1394415a94b3ba48cd5101273f6b0a06a"
+    },
+    "assets/art/occluder_masks/plate_shushan_cangjing_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_shushan_cangjing_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_shushan_cangjing.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 60384,
+      "coverage_pct": 20.69,
+      "sha256": "09e9f2a0a4e9d501b8b3c607b335cf9c29f6b02f29887ccf682b45b0ca55a4e2"
+    },
+    "assets/art/occluder_masks/plate_shushan_jianzhong_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_shushan_jianzhong_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_shushan_jianzhong.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 8284,
+      "coverage_pct": 12.0,
+      "sha256": "eb4a4eefadd2ec80fafc88b11f37e74640a8eadf8b58c1b623dd9e778586e8fd"
+    },
+    "assets/art/occluder_masks/plate_shushan_waterfall_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_shushan_waterfall_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_shushan_waterfall.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 22206,
+      "coverage_pct": 21.4,
+      "sha256": "d25c996e90c26071802589a5ce7120eb93836d5f11d76de2088770172a800305"
+    },
+    "assets/art/occluder_masks/plate_shushan_snow_peak_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_shushan_snow_peak_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_shushan_snow_peak.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 1216,
+      "coverage_pct": 10.91,
+      "sha256": "5c5e175d16a70f6cea13ce6fa30f56b89d9743b3641ea6af4660bb94b9efb66f"
+    },
+    "assets/art/occluder_masks/plate_shushan_alchemy_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_shushan_alchemy_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_shushan_alchemy.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 23336,
+      "coverage_pct": 10.99,
+      "sha256": "b5ef63b198eb8532f12878474b02ce671e7e45b294ab11b3ba763655f6e6068e"
+    },
+    "assets/art/occluder_masks/plate_chengdu_brocade_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_chengdu_brocade_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_chengdu_brocade.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 11804,
+      "coverage_pct": 10.42,
+      "sha256": "21fa43d21c0a449381bbd9c9d047d693a8d1b577bbb58017b9f2f50d6fbaece8"
+    },
+    "assets/art/occluder_masks/plate_chengdu_wuhou_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_chengdu_wuhou_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_chengdu_wuhou.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 27026,
+      "coverage_pct": 10.99,
+      "sha256": "369be1cad36dc01ef5cac60b381e49eb8c63f3ce40791e6dbdbef56516bd10ec"
+    },
+    "assets/art/occluder_masks/plate_chengdu_caotang_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_chengdu_caotang_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_chengdu_caotang.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 31972,
+      "coverage_pct": 10.86,
+      "sha256": "92c4b06c5430a595fd5e23776a604430c734ec1a24e9b44bb7b63e403737fdf1"
+    },
+    "assets/art/occluder_masks/plate_chengdu_qingyang_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_chengdu_qingyang_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_chengdu_qingyang.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 21704,
+      "coverage_pct": 7.64,
+      "sha256": "04490fb4d04494a6185b2fe64959f55492844ffe4eb7832718a96e16f632ac83"
+    },
+    "assets/art/occluder_masks/plate_chengdu_xuetao_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_chengdu_xuetao_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_chengdu_xuetao.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 37786,
+      "coverage_pct": 12.58,
+      "sha256": "fe30e0e552af2c40e2532bdcbf9ec0b7d0174211d11e9bfdce41a67d37247b1a"
+    },
+    "assets/art/occluder_masks/plate_hangzhou_lotus_yard_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_hangzhou_lotus_yard_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_hangzhou_lotus_yard.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 478,
+      "coverage_pct": 6.96,
+      "sha256": "817f7470895b94cd7c8e3d012403c9fdabde5b2559421a0eb1df9ff2f558a9d3"
+    },
+    "assets/art/occluder_masks/plate_hangzhou_autumn_moon_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_hangzhou_autumn_moon_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_hangzhou_autumn_moon.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 15008,
+      "coverage_pct": 4.69,
+      "sha256": "6afe37e436953106048c4d13f829e50b032541b879a0b00232b64e1003e5e05d"
+    },
+    "assets/art/occluder_masks/plate_hangzhou_huagang_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_hangzhou_huagang_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_hangzhou_huagang.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 51936,
+      "coverage_pct": 25.68,
+      "sha256": "781fdbd5da4ba14e70cbd421c3da3e917db5bc94042f52b349c637f5a82427a2"
+    },
+    "assets/art/occluder_masks/plate_hangzhou_leifeng_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_hangzhou_leifeng_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_hangzhou_leifeng.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 33010,
+      "coverage_pct": 12.54,
+      "sha256": "b19f208d740fb7f219b016da7118481069b5d5739cf788a866c34569e21f9c2a"
+    },
+    "assets/art/occluder_masks/plate_hangzhou_three_pools_occ.webp": {
+      "file": "assets/art/occluder_masks/plate_hangzhou_three_pools_occ.webp",
+      "derived_from": "assets/art/battle_plates/plate_hangzhou_three_pools.webp",
+      "size": [
+        688,
+        384
+      ],
+      "bytes": 13214,
+      "coverage_pct": 11.49,
+      "sha256": "ce793aa816a4471c7a404f354e19a12656afcfc3a6c9e59a745260e4ad45d861"
     }
   }
 }

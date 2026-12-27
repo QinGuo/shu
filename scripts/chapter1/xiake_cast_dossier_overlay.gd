@@ -2,7 +2,7 @@ extends PanelContainer
 class_name XiakeCastDossierOverlay
 
 ## 宋韵宣纸「蜀山人物志」群像立绘列传图鉴：
-##   - 收录蜀山师门（6 位）、双城红颜（2 位）、江湖名宿劲敌（8 位）、山野故旧（4 位）共 20 位人物
+##   - 收录蜀山师门（8 位）、双城红颜（2 位）、江湖名宿劲敌（14 位）、山野故旧（4 位）共 28 位人物
 ##   - 展示高清立绘 / 篆印徽章、剑路兵刃、名言警句、实时同门情义（山门/四季/合击）、红颜身世解密档案与动态解锁生平轶事
 
 signal closed()
@@ -91,6 +91,30 @@ const BUST_EXPR_MAP := {
 	"tea_doctor_smile": "res://assets/art/chapter1_cast/busts/tea_doctor_smile.webp",
 	"tea_doctor_fierce": "res://assets/art/chapter1_cast/busts/tea_doctor_fierce.webp",
 	"tea_doctor_worried": "res://assets/art/chapter1_cast/busts/tea_doctor_worried.webp",
+	"situ_qingmo_smile": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+	"situ_qingmo_fierce": "res://assets/art/chapter1_cast/busts/situ_qingmo_fierce.webp",
+	"situ_qingmo_worried": "res://assets/art/chapter1_cast/busts/situ_qingmo_worried.webp",
+	"li_cangya_smile": "res://assets/art/chapter1_cast/busts/li_cangya_smile.webp",
+	"li_cangya_fierce": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+	"li_cangya_worried": "res://assets/art/chapter1_cast/busts/li_cangya_worried.webp",
+	"canglan_ke_smile": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+	"canglan_ke_fierce": "res://assets/art/chapter1_cast/busts/canglan_ke_fierce.webp",
+	"canglan_ke_worried": "res://assets/art/chapter1_cast/busts/canglan_ke_worried.webp",
+	"chisong_zi_smile": "res://assets/art/chapter1_cast/busts/chisong_zi_smile.webp",
+	"chisong_zi_fierce": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+	"chisong_zi_worried": "res://assets/art/chapter1_cast/busts/chisong_zi_worried.webp",
+	"hua_qianluo_smile": "res://assets/art/chapter1_cast/busts/hua_qianluo_smile.webp",
+	"hua_qianluo_fierce": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+	"hua_qianluo_worried": "res://assets/art/chapter1_cast/busts/hua_qianluo_worried.webp",
+	"pei_qingci_smile": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+	"pei_qingci_fierce": "res://assets/art/chapter1_cast/busts/pei_qingci_fierce.webp",
+	"pei_qingci_worried": "res://assets/art/chapter1_cast/busts/pei_qingci_worried.webp",
+	"liu_qianshang_smile": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+	"liu_qianshang_fierce": "res://assets/art/chapter1_cast/busts/liu_qianshang_fierce.webp",
+	"liu_qianshang_worried": "res://assets/art/chapter1_cast/busts/liu_qianshang_worried.webp",
+	"shen_qiushui_smile": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
+	"shen_qiushui_fierce": "res://assets/art/chapter1_cast/busts/shen_qiushui_fierce.webp",
+	"shen_qiushui_worried": "res://assets/art/chapter1_cast/busts/shen_qiushui_worried.webp",
 }
 
 const CHARACTERS: Array[Dictionary] = [
@@ -726,6 +750,222 @@ const CHARACTERS: Array[Dictionary] = [
 		"ensemble_scene_id_2": "story_ensemble_umbrella_and_wine",
 		"ensemble_scene_label_2": "▶ 合演剧场 · 《听雨伞与红缨酒》",
 	},
+	{
+		"id": "situ_qingmo",
+		"name": "司徒清墨",
+		"title": "藏经宿老 · 守阁执简",
+		"seal": "清墨",
+		"group": "sect",
+		"faction": "蜀山剑门 · 藏经阁",
+		"weapon": "古竹简 · 守阁青铜长剑",
+		"signature": "墨简穿云 · 古谱封穴",
+		"portrait": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+		"accent": Color("#4a6661"),
+		"quote": "「纸上剑理终归是墨痕；能于青石坪上接住三行残谱，才算读活了蜀山古卷。」",
+		"bio": "守候蜀山藏经阁数十载的雅致宿老，终日与泛黄竹简、历代剑谱校注为伴。与掌门叶知闲相交半生，平日少离阁门，一旦出手便以静制躁、专锁后辈急功浮气。",
+		"lore_beats": [
+			{"flag": "", "title": "阁前墨香", "text": "晨光穿银杏洒满藏经阁石坪，常与叶知闲对坐校勘《蜀道残谱》。"},
+			{"flag": "spar_cangjing_pavilion_won", "title": "青石证谱", "text": "于藏经阁前青石坪亲自考校定桩与变招，见后辈踏稳墨韵方才含笑收简。"},
+		],
+		"depth_profile": {
+			"surface": "捧着古竹简、言辞温润慢缓的藏经阁白发老学究。",
+			"secret": "早年曾将数卷易致走火入魔的险谱亲手封入夹壁，只留中正平和之本予门下弟子。",
+			"beauty": "哪怕面对急切求胜的少年，也总愿多留半盏茶的耐心，把破绽拆成几句平实话点透。",
+			"shadow": "常自责当年未能拦住离山旧友，生怕自己守住了一屋书卷却守不住活生生的人心。",
+			"peer_quote": "叶知闲：「清墨师兄看着只在翻书，真若动起守阁剑来，山门里没几个接得稳。」",
+		},
+		"ensemble_scene_id": "story_ensemble_secret_keepers",
+		"ensemble_scene_label": "▶ 合演剧场 · 《藏经斋夜捉暗手》",
+	},
+	{
+		"id": "chisong_zi",
+		"name": "赤松子",
+		"title": "丹霞炼师 · 护炉老道",
+		"seal": "赤松",
+		"group": "sect",
+		"faction": "蜀山外院 · 丹霞炼炉坪",
+		"weapon": "火纹青铜重药杖",
+		"signature": "九转丹火劈 · 药气归元",
+		"portrait": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+		"accent": Color("#9c4d2e"),
+		"quote": "「炉火讲个烈字，药性讲个诚字！若心浮手抖，再好的灵露也熬成一锅苦灰！」",
+		"bio": "长驻蜀山丹霞炼炉坪的爽朗老道，红棕长须常沾炉灰，扛一柄沉甸甸的青铜重药杖。嘴上总嫌百草园小辈乱改方子，背地里却最护短，每逢下山必往弟子包里多塞几丸保命丹。",
+		"lore_beats": [
+			{"flag": "", "title": "炉坪火光", "text": "申时丹霞映红青铜大丹炉，炼药之余常以重药杖考校门人筋骨气血。"},
+			{"flag": "spar_alchemy_court_won", "title": "丹火印许", "text": "见江砚秋护住小棠连破丹火烈锋，哈哈大笑赠出秘炼九转甘露散。"},
+		],
+		"depth_profile": {
+			"surface": "脾气火暴、动不动吹胡子怒目的炼丹坪大嗓门老道。",
+			"secret": "唐小棠改出的几张平民止血散方子，其实都是他深夜偷偷替着补齐君臣药引。",
+			"beauty": "嘴硬心软，凡有门人远行赴险，连夜不睡也要守着炉火多炼两丸护心丹。",
+			"shadow": "早年曾有一炉急火误药险些伤及同门，从此立誓再不许半点浮躁靠近丹炉。",
+			"peer_quote": "唐小棠：「赤松师叔骂人嗓门大得像打雷，可每次我手划破了，第一个冲过来包扎的就是他！」",
+		},
+		"ensemble_scene_id": "story_ensemble_jinjiang_herb_night",
+		"ensemble_scene_label": "▶ 合演剧场 · 《锦江夜验百草箱》",
+	},
+	{
+		"id": "li_cangya",
+		"name": "厉苍崖",
+		"title": "剑陵狂客 · 守碑孤刃",
+		"seal": "苍崖",
+		"group": "rivals",
+		"faction": "蜀山后崖 · 残剑云台",
+		"weapon": "断崖玄铁阔刃",
+		"signature": "断崖裂云斩 · 残锋问骨",
+		"portrait": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+		"accent": Color("#5c6368"),
+		"quote": "「葬在这片崖上的前辈，哪个当年不曾骄傲？说！你练剑是为青史虚名，还是敢替身后人挡刃！」",
+		"bio": "独坐蜀山后崖残剑云台的孤绝剑客，灰白长发束于脑后，披风历风雪而不换。他替数十柄无主古剑守陵十年，只愿向每一位登崖试剑的后来者讨一个不虚伪的回答。",
+		"lore_beats": [
+			{"flag": "", "title": "残碑孤影", "text": "暮霞染金残剑云台，数十柄无主古剑随山风齐鸣，他独坐碑下擦拭玄铁阔刃。"},
+			{"flag": "spar_jianzhong_cliff_won", "title": "剑骨相托", "text": "于古剑共鸣格正面接下江砚秋剑锋后，难得舒眉一笑，认可其护人之心。"},
+		],
+		"depth_profile": {
+			"surface": "言语锐利、浑身带着风霜冷硬气的后崖守陵狂客。",
+			"secret": "崖上插着的无主断剑里，有一半是他当年亲手送葬的昔日同行旧友遗兵。",
+			"beauty": "绝不向名头低头，却肯替从未相识的小辈死守一段不讨好、不弯腰的真剑骨。",
+			"shadow": "长年困在故人离去的遗憾里，总怀疑天下真侠早随那一代人埋进了云雾。",
+			"peer_quote": "余观涛：「苍崖性子硬得像块生铁，可若叫他挑一个值得托付后背的人，眼力比谁都准。」",
+		},
+		"ensemble_scene_id": "story_ensemble_twin_altars_resonance",
+		"ensemble_scene_label": "▶ 合演剧场 · 《双坛剑魄共鸣》",
+	},
+	{
+		"id": "canglan_ke",
+		"name": "苍澜客",
+		"title": "三峡水剑 · 逐浪侠士",
+		"seal": "苍澜",
+		"group": "rivals",
+		"faction": "川江三峡 · 水剑一脉",
+		"weapon": "青江浪锋剑",
+		"signature": "三峡推浪 · 逆水截锋",
+		"portrait": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+		"accent": Color("#2e6688"),
+		"quote": "「三峡急流教会我一件事——剑若跟着水势走，便无坚不克，无滞不破！」",
+		"bio": "逆川江急流而上的爽朗青年剑客，一袭蓝白水波交领衣衫，笑意清朗坦荡。平生最爱寻各地激流瀑布试剑，闻蜀山洗剑潭水势灵动，特来拜会切磋。",
+		"lore_beats": [
+			{"flag": "", "title": "逆流而来", "text": "携青江锋刃自三峡乘舟入川，于飞瀑水雾间独自演练推浪剑步。"},
+			{"flag": "spar_waterfall_pool_won", "title": "洗剑知己", "text": "与江砚秋在水岸青石激战数合，欢喜互换川江水道消息与破浪心得。"},
+		],
+		"depth_profile": {
+			"surface": "笑容爽利、爱找急流瀑布比试身手的江湖自在少年剑客。",
+			"secret": "早年曾是三峡纤夫之子，靠一根竹竿借水势卸力悟出了如今名动江上的推浪剑。",
+			"beauty": "直爽重义，遇上船帮遇险或河道塞船，往往收起长剑先跳水帮忙拉绳。",
+			"shadow": "过于迷信顺势快变，偶尔遇到死守不退的硬阵时容易急于求变而露出破绽。",
+			"peer_quote": "陆沉舟：「这小子剑法像三峡春汛，轻快凶猛，偏偏心里还留着江边纤夫那股实在劲！」",
+		},
+		"ensemble_scene_id": "story_ensemble_wanli_scabbard",
+		"ensemble_scene_label": "▶ 合演剧场 · 《万里桥典鞘换酒》",
+	},
+	{
+		"id": "hua_qianluo",
+		"name": "花千络",
+		"title": "锦官绣刃 · 金梭堂主",
+		"seal": "千络",
+		"group": "rivals",
+		"faction": "成都府 · 金梭堂",
+		"weapon": "夺丝金梭刃 · 赤锦丝",
+		"signature": "飞锦夺丝 · 朱线锁步",
+		"portrait": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+		"accent": Color("#a8342b"),
+		"quote": "「锦官织坊的头批金丝，凭什么只供世家作华衣？我金梭堂出的价，每一文都落进绣娘口袋！」",
+		"bio": "高马尾赤发带、着朱红金纹蜀锦短衣的干练女堂主，指间牵着细密如剑的赤红锦线，另一手暗扣金梭短刃。在成都盐帮与织坊之间行事果断凌厉，人称锦官绣刃。",
+		"lore_beats": [
+			{"flag": "", "title": "蜀锦争锋", "text": "朱霞垂锦间现身蜀锦织坊，欲拦下北运天蚕丝为堂中绣坊争活路。"},
+			{"flag": "bashu_view_brocade_guild_won", "title": "知止同心", "text": "听明北境军士冬甲急用后干脆收梭让路，与蜀山同门化敌为友。"},
+		],
+		"depth_profile": {
+			"surface": "出手冷辣、算计分毫必争的盐帮金梭堂女堂主。",
+			"secret": "她争高价抢丝，只为保住织坊里数十户失去青壮的老幼绣娘不被恶商压低工钱。",
+			"beauty": "一旦听明白事情轻重关乎边关寒士，毫不迟疑舍弃重金承诺，亲手放行头批金丝。",
+			"shadow": "多年独撑堂口，对官商门派天生带着十成戒心，绝不肯轻信任何空口许诺。",
+			"peer_quote": "祝红缨：「别看花堂主眼神利得像刀子，锦里城南好几家织娘孤儿，都是她暗里照应的！」",
+		},
+		"ensemble_scene_id": "story_ensemble_umbrella_and_wine",
+		"ensemble_scene_label": "▶ 合演剧场 · 《听雨伞与红缨酒》",
+	},
+	{
+		"id": "pei_qingci",
+		"name": "裴清辞",
+		"title": "浣花诗剑 · 草堂隐士",
+		"seal": "清辞",
+		"group": "rivals",
+		"faction": "成都府 · 杜甫草堂",
+		"weapon": "素玉竹诗剑",
+		"signature": "秋风破茅剑 · 竹露清心",
+		"portrait": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+		"accent": Color("#467568"),
+		"quote": "「安得广屋千万间——工部诗有大仁，江湖剑亦当如此。今日不伤一竹一叶，以剑代诗请教！」",
+		"bio": "长发玉簪、一袭淡青竹纹长衫的成都草堂隐士，日常捧诗卷伴修竹清露，腰畔却佩着一柄温润素玉剑。不争江湖虚名，唯敬胸怀民生的仁者之剑。",
+		"lore_beats": [
+			{"flag": "", "title": "竹径吟风", "text": "晨光斜落杜甫草堂茅檐，合上诗卷笑迎前来拜会的蜀山弟子。"},
+			{"flag": "bashu_view_dufu_caotang_won", "title": "以诗证剑", "text": "与江砚秋、顾云舟于修竹间点到为止过招，赞其剑意中正有草堂风骨。"},
+		],
+		"depth_profile": {
+			"surface": "超然物外、只与诗卷清竹作伴的草堂淡雅文士。",
+			"secret": "每逢川西水患秋荒，他总会默默抄书换银，暗中送到草堂外的施粥棚与茅舍。",
+			"beauty": "哪怕动剑相试，也绝不踩折一枝新竹、不惊飞一只林鸟，风骨清朗如玉。",
+			"shadow": "常在入世济民与避世清修之间反复自省，最怕清谈文字救不了眼前寒苦之人。",
+			"peer_quote": "顾云舟：「与裴兄对剑恰似品雨前清茶，看似无声无息，却句句直叩剑心根本。」",
+		},
+		"ensemble_scene_id": "story_ensemble_three_blades_night",
+		"ensemble_scene_label": "▶ 合演剧场 · 《松崖三剑之夜》",
+	},
+	{
+		"id": "liu_qianshang",
+		"name": "柳千盏",
+		"title": "醉荷狂客 · 酒剑散仙",
+		"seal": "千盏",
+		"group": "rivals",
+		"faction": "临安府 · 曲院风荷",
+		"weapon": "秋水阔剑 · 青瓷酒碗",
+		"signature": "醉踏风荷 · 荷香剑旋",
+		"portrait": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+		"accent": Color("#3b7365"),
+		"quote": "「想讨坊里压箱底的十年荷花酒？先接老夫三招醉步踏荷！谁溅湿酒坛半滴就算败！」",
+		"bio": "碧荷敞领长衫、红布束腰的西湖自在酒剑客，左手总托一只青瓷酒碗，右肩斜靠秋水阔剑。终日醉倚曲院风荷廊桥，看似散漫不羁，脚下步法却稳如巨石、滴酒不洒。",
+		"lore_beats": [
+			{"flag": "", "title": "醉倚荷廊", "text": "曲院酒香扑鼻，仰头饮尽半碗荷花酒笑拦求酒访客。"},
+			{"flag": "westlake_view_lotus_yard_won", "title": "醇酒论交", "text": "护住酒坛未洒半滴后痛快开坛，邀江砚秋与唐小棠共饮并授醉步卸力法门。"},
+		],
+		"depth_profile": {
+			"surface": "爱酒如命、爱拿陈年酒坛考校后辈的曲院醉汉狂客。",
+			"secret": "早年曾是北境军中探路剑手，厌烦了同袍虚耗后归隐西湖，拿酒香盖住旧日风雪梦。",
+			"beauty": "洒脱痛快、重情重诺，只要认可了对方的侠心，压箱底的好酒说开就开。",
+			"shadow": "嘴上说再不管天下是非，每闻雁门北关传信时，手指总下意识按紧阔剑剑柄。",
+			"peer_quote": "谢清秋：「柳先生看似醉得连路都走不直，可西湖边三年来没人能震洒他碗里半滴酒。」",
+		},
+		"ensemble_scene_id": "story_ensemble_westlake_tea_scroll",
+		"ensemble_scene_label": "▶ 合演剧场 · 《断桥茶烟护残卷》",
+	},
+	{
+		"id": "shen_qiushui",
+		"name": "沈秋水",
+		"title": "丹枫剑隐 · 花港园主",
+		"seal": "秋水",
+		"group": "rivals",
+		"faction": "临安府 · 花港观鱼",
+		"weapon": "秋水细剑",
+		"signature": "红鲤穿波 · 惊澜不染",
+		"portrait": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
+		"accent": Color("#9c4237"),
+		"quote": "「观这池锦鲤『游而不惊水纹』，剑亦如是——至快至灵之招，往往落地无声。」",
+		"bio": "素白剑衣外披丹枫披帛的西湖花港园主，黑发白带簪朱珠，神情静如秋水。平日倚栏观鱼赏枫，出手却迅疾轻灵如红鲤穿波，是西湖鲜为人知的快剑剑隐。",
+		"lore_beats": [
+			{"flag": "", "title": "枫桥观鲤", "text": "红枫飘落清池锦鲤之间，倚栏微笑静候江南传闻里的轻灵剑客。"},
+			{"flag": "westlake_view_huagang_won", "title": "无声印剑", "text": "与江砚秋、顾云舟试招罢，微笑赠出丹枫剑穗，称其步法已得几分静气。"},
+		],
+		"depth_profile": {
+			"surface": "淡泊清冷、终日倚在花港枫桥边安静观鱼的女园主。",
+			"secret": "早年曾一剑逼退闹市恶霸护下整座鱼港，收剑后便再不与外人提自己过往名号。",
+			"beauty": "极爱护寻常安宁与草木生机，纵然比武切磋也力求不惊扰水下锦鲤与落枫。",
+			"shadow": "性情过于内向疏离，习惯独自立在热闹之外，少有人能走近她平静表象后的心事。",
+			"peer_quote": "林楚汐：「秋水姐的步法像枫叶落进湖心，连听剑楼师姐都常去向她请教起势呢。」",
+		},
+		"ensemble_scene_id": "story_ensemble_westlake_tea_scroll",
+		"ensemble_scene_label": "▶ 合演剧场 · 《断桥茶烟护残卷》",
+	},
 ]
 
 var _state: Dictionary = {}
@@ -843,6 +1083,22 @@ static func is_character_met(spec: Dictionary, state: Dictionary, sandbox: bool)
 			return bool(flags.get("heroine_chuxi_1_done", false)) or bool(flags.get("hangzhou_visited", false)) or int((state.get("stats", {}) as Dictionary).get("affinity_chuxi", 0)) > 0
 		"hongying":
 			return bool(flags.get("heroine_hongying_1_done", false)) or bool(flags.get("chengdu_visited", false)) or int((state.get("stats", {}) as Dictionary).get("affinity_hongying", 0)) > 0
+		"situ_qingmo":
+			return bool(flags.get("spar_cangjing_pavilion_won", false))
+		"chisong_zi":
+			return bool(flags.get("spar_alchemy_court_won", false))
+		"li_cangya":
+			return bool(flags.get("spar_jianzhong_cliff_won", false))
+		"canglan_ke":
+			return bool(flags.get("spar_waterfall_pool_won", false))
+		"hua_qianluo":
+			return bool(flags.get("bashu_view_brocade_guild_won", false))
+		"pei_qingci":
+			return bool(flags.get("bashu_view_dufu_caotang_won", false))
+		"liu_qianshang":
+			return bool(flags.get("westlake_view_lotus_yard_won", false))
+		"shen_qiushui":
+			return bool(flags.get("westlake_view_huagang_won", false))
 	return false
 
 

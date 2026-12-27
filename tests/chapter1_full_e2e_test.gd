@@ -6490,7 +6490,18 @@ func _test_all4_codex_layout_save_city_link(_packed_scene: PackedScene, cat_pack
 func _test_cast_dossier_overlay(packed_scene: PackedScene, _cat_pack: Dictionary) -> void:
 	const CastDossier := preload("res://scripts/chapter1/xiake_cast_dossier_overlay.gd")
 
-	_check(CastDossier.CHARACTERS.size() == 20, "XiakeCastDossierOverlay defines 20 named wuxia characters")
+	_check(CastDossier.CHARACTERS.size() == 28, "XiakeCastDossierOverlay defines 28 named wuxia characters")
+	const ActorCls28 := preload("res://scripts/chapter1/xiake_character_actor.gd")
+	var distinct_bust_ok := true
+	var bad_bust_ids: Array[String] = []
+	for cid28: String in ["situ_qingmo", "li_cangya", "canglan_ke", "chisong_zi", "hua_qianluo", "pei_qingci", "liu_qianshang", "shen_qiushui"]:
+		var ps := str(ActorCls28.BUST_EXPR_PATHS.get(cid28 + "_smile", ""))
+		var pf := str(ActorCls28.BUST_EXPR_PATHS.get(cid28 + "_fierce", ""))
+		var pw := str(ActorCls28.BUST_EXPR_PATHS.get(cid28 + "_worried", ""))
+		if ps == pf or ps == pw or pf == pw or not ResourceLoader.exists(ps) or not ResourceLoader.exists(pf) or not ResourceLoader.exists(pw):
+			distinct_bust_ok = false
+			bad_bust_ids.append(cid28)
+	_check(distinct_bust_ok, "All 8 new characters have 3 distinct emotion busts on disk (28x3=84): bad=%s" % ",".join(bad_bust_ids))
 	for cspec: Dictionary in CastDossier.CHARACTERS:
 		var pp := str(cspec.get("portrait", ""))
 		if not pp.is_empty():
@@ -7247,7 +7258,7 @@ func _test_heroines_chuxi_hongying_e2e(packed_scene: PackedScene) -> void:
 			close_s.pressed.emit()
 			await process_frame
 
-	_check(CastDossier.CHARACTERS.size() == 20, "CastDossier total characters equals 20")
+	_check(CastDossier.CHARACTERS.size() == 28, "CastDossier total characters equals 28")
 	v.queue_free()
 	await process_frame
 
@@ -7601,18 +7612,18 @@ func _test_century_park_hub_e2e(packed_scene: PackedScene) -> void:
 	lib.call("_open_century_park")
 	await process_frame
 	var park: ParkScript = lib.get("_century_park_stage") as ParkScript
-	_check(park != null and park.visible and park.get_npc_count() == 20,
-		"CenturyParkStage opens cleanly with all 20 characters")
+	_check(park != null and park.visible and park.get_npc_count() == 28,
+		"CenturyParkStage opens cleanly with all 28 characters")
 
 	if park != null:
 		var spr_map: Dictionary = park.get("_npc_sprites")
-		var heights_ok := spr_map.size() == 20
+		var heights_ok := spr_map.size() == 28
 		for nid_chk: String in park.get_npc_ids():
 			var nspr := spr_map.get(nid_chk, null) as TextureRect
 			if nspr == null or nspr.texture == null or nspr.size.y < 146.0 or nspr.size.y > 168.0:
 				heights_ok = false
 				break
-		_check(heights_ok, "All 20 Century Park NPCs mount valid textures with normalized height in [146, 168]")
+		_check(heights_ok, "All 28 Century Park NPCs mount valid textures with normalized height in [146, 168]")
 
 		var pspr := park.get("_player_sprite") as TextureRect
 		var jm_spr := (park.get("_npc_sprites") as Dictionary).get("jiang_mirror", null) as TextureRect
@@ -7713,7 +7724,7 @@ func _test_century_park_hub_e2e(packed_scene: PackedScene) -> void:
 		var duo_cfg := park.build_duel_config("moxiaosheng", true)
 		var duo_board := SandboxDir.make_custom_duel_board(chapter_pack, duo_cfg, {}, true)
 		_check(all_ok and duo_board != null and duo_board.units.size() >= 4,
-			"All 20 Century Park characters + Tianheng Duo compile to valid 3D duel boards")
+			"All 28 Century Park characters + Tianheng Duo compile to valid 3D duel boards")
 
 		# Live launch duel against Ye Zhixian (verifying mentor_ye standee) then close back to park
 		var ye_cfg := park.build_duel_config("ye_zhixian", false)
@@ -7740,8 +7751,8 @@ func _test_century_park_hub_e2e(packed_scene: PackedScene) -> void:
 
 		# Music Square Rabbit & Snake full martial arts practice duel
 		var msq_btn := park.find_child("ParkMusicSquareDuelBtn", true, false) as Button
-		_check(msq_btn != null and park.get_npc_count() == 20,
-			"CenturyParkStage mounts ParkMusicSquareDuelBtn while keeping PARK_CAST at 20")
+		_check(msq_btn != null and park.get_npc_count() == 28,
+			"CenturyParkStage mounts ParkMusicSquareDuelBtn while keeping PARK_CAST at 28")
 		var msq_cfg := SandboxDir.make_music_square_duel_config("chuxi", "beasts")
 		var mo_cfg := SandboxDir.make_music_square_duel_config("tinglan", "moxiaosheng")
 		var xiao_cfg := SandboxDir.make_music_square_duel_config("hongying", "xiaozhige")
@@ -8384,14 +8395,14 @@ func _test_century_park_fgh_extreme_polish_e2e() -> void:
 	var prefl := park.find_child("PlayerPlanarReflection", true, false) as TextureRect if park != null else null
 	var fg_par := park.find_child("CenturyParkForegroundParallax", true, false) as Control if park != null else null
 	var npc_sprs: Dictionary = park.get("_npc_sprites") if park != null else {}
-	var npcs_shaded := npc_sprs.size() == 20
+	var npcs_shaded := npc_sprs.size() == 28
 	for n_v: Variant in npc_sprs.values():
 		var ns := n_v as TextureRect
 		if ns == null or not (ns.material is ShaderMaterial) or ns.size.y < 146.0 or ns.size.y > 168.0:
 			npcs_shaded = false
 			break
 	_check(prefl != null and fg_par != null and npcs_shaded,
-		"Scheme F+G: Century Park mounts PlayerPlanarReflection, 1.24x ForegroundParallax & harmonized ShaderMaterial on all 20 NPCs")
+		"Scheme F+G: Century Park mounts PlayerPlanarReflection, 1.24x ForegroundParallax & harmonized ShaderMaterial on all 28 NPCs")
 
 	var foliage_ok := false
 	var inertia_ok := false
@@ -8988,7 +8999,7 @@ func _test_four_tracks_polish_e2e() -> void:
 	var l_clamped: Vector2 = park_nav.call("_clamp_walkable", Vector2(1280.0, 720.0))
 	var npc_list := ParkCls.get_script_constant_map().get("PARK_CAST", []) as Array
 	var park_holes := ParkCls.get_script_constant_map().get("PARK_HOLE_POLYS", []) as Array
-	var all_npcs_clear := npc_list.size() == 20
+	var all_npcs_clear := npc_list.size() == 28
 	for n_raw: Variant in npc_list:
 		var np: Vector2 = (n_raw as Dictionary).get("pos", Vector2.ZERO) as Vector2
 		var np_c: Vector2 = park_nav.call("_clamp_walkable", np)
@@ -8996,7 +9007,7 @@ func _test_four_tracks_polish_e2e() -> void:
 			all_npcs_clear = false
 			break
 	_check(not bool(NavCls.call("point_in_poly", f_clamped, park_holes[0])) and l_clamped.y >= 794.0 and all_npcs_clear,
-		"CenturyParkStage keeps fountain coping, lake basin & all 20 PARK_CAST NPCs cleanly navigated")
+		"CenturyParkStage keeps fountain coping, lake basin & all 28 PARK_CAST NPCs cleanly navigated")
 	park_nav.queue_free()
 
 	var SceneCls := load("res://scenes/chapter1.tscn") as PackedScene
@@ -10059,7 +10070,7 @@ func _test_all4_ensemble_ach_banter_mobile_dossier20_e2e() -> void:
 	# 4. All 20/20 cast dossier characters have 5-field depth_profile & responsive layout adapts cleanly
 	var CdCls: GDScript = load("res://scripts/chapter1/xiake_cast_dossier_overlay.gd") as GDScript
 	var chars_all := CdCls.get_script_constant_map().get("CHARACTERS", []) as Array
-	var all20_ok := (chars_all.size() == 20)
+	var all20_ok := (chars_all.size() == 28)
 	for c_it: Variant in chars_all:
 		if not (c_it is Dictionary):
 			all20_ok = false
@@ -10086,7 +10097,7 @@ func _test_all4_ensemble_ach_banter_mobile_dossier20_e2e() -> void:
 	var has_su_port := cd_mob.find_child("CastDepthProfileCard", true, false) != null
 	sv_mob.queue_free()
 	_check(all20_ok and has_su_land and has_su_port and mode_land == "compact_land" and mode_port == "narrow_port",
-		"All 20/20 Cast Dossier entries have depth_profile and adapt to 844x390 compact_land & 390x844 narrow_port")
+		"All 28/28 Cast Dossier entries have depth_profile and adapt to 844x390 compact_land & 390x844 narrow_port")
 	await process_frame
 
 
@@ -10630,7 +10641,7 @@ func _test_all20_cast_busts_and_battle_hud_realtime_3moods_e2e() -> void:
 	var expr_bar := cd.get("_expr_bar") as Control
 	var expr_btns := cd.get("_expr_btns") as Dictionary
 	var p_rect := cd.get("_portrait_rect") as TextureRect
-	var all20_dossier_ok := (chars_arr.size() == 20)
+	var all20_dossier_ok := (chars_arr.size() == 28)
 	for sp_v: Variant in chars_arr:
 		if not (sp_v is Dictionary):
 			continue
@@ -10664,16 +10675,16 @@ func _test_all20_cast_busts_and_battle_hud_realtime_3moods_e2e() -> void:
 			break
 	cd.queue_free()
 	await process_frame
-	_check(all20_dossier_ok, "XiakeCastDossierOverlay exposes 3-mood CastExprBar with 3 distinct bust textures for all 20/20 characters")
+	_check(all20_dossier_ok, "XiakeCastDossierOverlay exposes 3-mood CastExprBar with 3 distinct bust textures for all 28/28 characters")
 
-	# 3. All 20/20 CenturyParkStage NPCs show busts & newly wired NPCs dynamically switch 3 moods
+	# 3. All 28/28 CenturyParkStage NPCs show busts & newly wired NPCs dynamically switch 3 moods
 	var ParkCls: GDScript = load("res://scripts/chapter1/century_park_stage.gd") as GDScript
 	var park := ParkCls.new() as Control
 	root.add_child(park)
 	await process_frame
 	var pk_cast := ParkCls.get_script_constant_map().get("PARK_CAST", []) as Array
 	var pk_port := park.get("_interact_portrait") as TextureRect
-	var park20_ok := (pk_cast.size() == 20 and pk_port != null)
+	var park20_ok := (pk_cast.size() == 28 and pk_port != null)
 	for pspec_v: Variant in pk_cast:
 		if not (pspec_v is Dictionary):
 			continue
@@ -10701,7 +10712,7 @@ func _test_all20_cast_busts_and_battle_hud_realtime_3moods_e2e() -> void:
 			break
 	park.queue_free()
 	await process_frame
-	_check(park20_ok and pk_switch_ok, "All 20/20 CenturyParkStage NPCs display busts and newly wired NPCs switch smile/worried/fierce dynamically")
+	_check(park20_ok and pk_switch_ok, "All 28/28 CenturyParkStage NPCs display busts and newly wired NPCs switch smile/worried/fierce dynamically")
 
 	# 4. Real-time Battle HUD 3-mood reactivity across HeroMoodBadge, IntentUnitAvatar, HoverUnitPortrait, SkillBannerPortrait, BreakTargetPortrait & Settlement
 	var MockCtrl := GDScript.new()
@@ -10974,7 +10985,7 @@ func _test_all3_story_busts_hitstop_feel_and_ch23_expansion_e2e() -> void:
 		and ch3_strip_ok and ch3_dramas == ["story_ensemble_twin_altars_resonance"]
 		and Ch3Dir2.STOPS.size() == 3
 		and (AchDir2.get_script_constant_map().get("ACHIEVEMENTS", []) as Array).size() == 25,
-		"Deepened Ch2/Ch3 stories, 3 new Ensembles, 20/20 Dossier & Park Ensemble buttons, and Ch2/Ch3 cast strips verify cleanly")
+		"Deepened Ch2/Ch3 stories, 3 new Ensembles, 28/28 Dossier & Park Ensemble buttons, and Ch2/Ch3 cast strips verify cleanly")
 	await process_frame
 
 

@@ -165,3 +165,20 @@
 ### 3. 通用剧场/闲逛底图“纯空景（Empty Plate）”铁律与开局 CG 进首包
 - **严禁背景画死路人**：`assets/art/stroll_scenes/*.webp`（听雨回廊、百草药圃、翠竹凉亭、蜀山古街、松崖云海，以及新增的雨夜茶寮 `stroll_teahouse_rain.webp`）等叠加前景立绘的通用背景图，必须为 100% 无人的纯空景建筑山水；早期画死的写实比例白衣路人已通过百炼 `qwen-image-3.0-pro` 全部擦除并无缝修复。
 - **开局必看剧情 CG 纳入首包 + 异步立绘隐藏**：将 `cg_story_baishi.webp` 与 `cg_story_ch0_teahouse_rain.webp` 直接加入 [build_chapter1_web.py](../tools/build_chapter1_web.py) 的 `core` 集合，保证十章主线、七章江湖篇及一月/一年养成模式首帧即显示正确奉茶拜师 CG（紧凑档 `index.pck = 35.87 / 36.00 MB`）。同时在 [chapter1_story_theatre_overlay.gd](../scripts/chapter1/chapter1_story_theatre_overlay.gd) 与 [xiake_month_event_overlay.gd](../scripts/chapter1/xiake_month_event_overlay.gd) 的 `ensure_sword_arts_loaded` 回调中同步隐藏前景双人立绘槽并柔化雾层，防止后续章节异步 CG 就绪后出现立绘叠画。
+
+---
+
+## 十、2026-12-26 · `v1.0.0-rc1` 二十九景 × 二十八群像 × 二十一声纹收官沉淀
+
+### 1. 84 张全员三情绪半身像（Bailian 白底洪水填充透明化管线）
+- 对新增 8 位原创名宿（司徒清墨、厉苍崖、苍澜客、赤松子、花千络、裴清辞、柳千盏、沈秋水）沿用既有单张 `1024×1024` RGBA 半身像作为底图参考，经 `qwen-image-3.0-pro`（`--workers 2`、`--watermark false --prompt-extend false`）补生 16 张同源兄弟情绪（`smile / fierce / worried`），达成全员 **`28 × 3 = 84` 张**。
+- 后处理统一采用 **边界洪水填充白底抠图**（`cmin >= 238 & sat <= 18` 种子区域）+ **2px 软抗锯齿过渡带** + **底部 `42px` 纵向渐隐**，严防眼白与素白衣袖被误掏空；拼图（`8×3` 暖宣纸 `#F5F0E6` 底）逐帧目视验收后再入库，同步接入 `XiakeCharacterActor.BUST_EXPR_PATHS` 与 `XiakeCastDossierOverlay.BUST_EXPR_MAP`。
+
+### 2. 21 声纹双模型离线 TTS 扩展与防误匹配红线
+- X1 Lite 默认 `python3` 为 `cp315`，而本地缓存 PyTorch/TTS wheel 面向 `cp312`；离线调用须显式指定 `uv run --offline --python 3.12 --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match`。
+- [build_voice_slice.py](../tools/build_voice_slice.py) 扩充至 **21 位**声纹：新增 `hua_qianluo`、`shen_qiushui` 纳入 `FEMALE_SPEAKERS`（基频硬门控 `< 248 Hz` 并软化感叹号防止滑入尖细音）；**关键防错**：必须在 `s.startswith("沈")` 前显式匹配 `"沈秋水"` / `"秋水"`，防止与 `沈听岚` 串音。
+- 增量补生采用 `VoxCPM2` 双分片并行（`--shard 0/2` & `--shard 1/2`，各 `--threads 8`）后 `--manifest-only` 归并；`corpus_export.json` 与 `trunk/chapters/ch00..ch09_*.json` 实时台词统一以 `md5(display_text.strip())[:12]` 索引并校验 100% 命中。
+
+### 3. 桌面独立版外置 `voices/` 目录探测与 `v1.0.0-rc1` 发布对齐
+- [wuxia_voice_streamer.gd](../scripts/chapter1/wuxia_voice_streamer.gd) 的 `_desktop_voice_dir()` 在 `res://.local/voices` 与 `user://voices` 之间增加 **`OS.get_executable_path().get_base_dir().path_join("voices")`**，使导出的 Windows / Linux 独立桌面包无需打大 `.pck` 即可自动读取同级外置 `voices/` 流式语音包。
+- 统一升版 `project.godot`（`1.0.0-rc1`）与 `export_presets.cfg`（`1.0.0.0`，`蜀道侠客行`），并将人物志、世纪公园、发行指南与里程碑文档同步至 **十章主线 × 29 名景战场 × 28 全规格群像 × 35 支线原稿 × 21 声纹**。

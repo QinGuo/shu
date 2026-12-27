@@ -64,6 +64,9 @@ static func _desktop_voice_dir() -> String:
 	var local_dir := ProjectSettings.globalize_path("res://.local/voices")
 	if FileAccess.file_exists(local_dir.path_join("manifest.json")):
 		return local_dir
+	var exe_dir := OS.get_executable_path().get_base_dir().path_join("voices")
+	if FileAccess.file_exists(exe_dir.path_join("manifest.json")):
+		return exe_dir
 	var user_dir := ProjectSettings.globalize_path("user://voices")
 	if FileAccess.file_exists(user_dir.path_join("manifest.json")):
 		return user_dir

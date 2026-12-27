@@ -106,3 +106,13 @@
    - 全量无头 E2E（[chapter1_full_e2e_test.gd](file:///home/x1-lite/Work/agy/games/shu/tests/chapter1_full_e2e_test.gd)）：**`CHAPTER1_FULL_E2E: 1618 checks, 0 failures`**，`0` `SCRIPT ERROR`。
    - WebGL 四分包体：`index.pck = 35.69 MB`（≤ 36.0 MB）、`hangzhou.pck = 67.21 MB`（≤ 68.5 MB）、`chengdu.pck = 90.48 MB`、`sword_arts.pck = 13.59 MB`。
    - 系统制作踩坑宝典已沉淀至 [PRODUCTION_EXPERIENCE_PLAYBOOK.md](file:///home/x1-lite/Work/agy/games/shu/docs/PRODUCTION_EXPERIENCE_PLAYBOOK.md)。
+
+---
+
+## 七、2026-12-26 `v1.0.0-rc1` 全里程碑收官增量
+
+1. **单仓统一架构**：原独立 `sub` 仓库全部 35 组支线原稿已完整合入 [story/sub/README.md](file:///home/x1-lite/Work/agy/games/shu/story/sub/README.md)。
+2. **十章主线 × 29 名景战场大合流**：新增蜀山 5 景、成都巴蜀 5 景、杭州西湖 5 景共 **15 座**新 3D HD-2D 实景舞台（总计 **29 座**），全面接入 `Ch01`–`Ch09` 十章主线与自由演武沙盘，并通过 `DISPLAY=:0` 硬件 OpenGL 实拍巡检。
+3. **28 位全规格群像闭环**：新增司徒清墨、厉苍崖、苍澜客、赤松子、花千络、裴清辞、柳千盏、沈秋水 **8 位原创名宿**，补齐缺失的 16 张情绪半身像（达成 **28 × 3 = 84 张**），全量收录至 **人物志（28 人）** 与 **世纪公园（28 人）**。
+4. **21 声纹包外流式全配音 2.0**：`voice_bible_v1.json` 扩充至 **21 位**黄金母带，补生 `104` 条新增及修订主线/名景对白，实现 `trunk/chapters/ch00..ch09` 与 `corpus_export.json` 全量覆盖；桌面版 `WuxiaVoiceStreamer` 新增 exe 同级 `voices/` 目录探测。
+5. **跨平台发布产物**：同步升级版本号 `1.0.0-rc1`，更新公网紧凑包（`chapter1-web` / `shu-itch-web.zip`）、Mac mini 4K 满血预览包（`chapter1-web-hd`）及 `Windows Desktop` 独立导出包。

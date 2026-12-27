@@ -38,7 +38,7 @@ CFG_VALUE = 2.0
 INFERENCE_TIMESTEPS = 8
 TARGET_RMS = 0.095
 PEAK_LIMIT = 0.92
-FEMALE_SPEAKERS = {"chuxi", "xiaotang", "hongying", "tinglan", "xie_qingqiu"}
+FEMALE_SPEAKERS = {"chuxi", "xiaotang", "hongying", "tinglan", "xie_qingqiu", "hua_qianluo", "shen_qiushui"}
 FEMALE_MAX_F0 = 255.0
 
 VARIANT_KEYS = (
@@ -65,6 +65,14 @@ DEFAULT_CONTROLS = {
     "moxiaosheng": "语气散漫戏谑，似笑非笑",
     "lu_chenzhou": "语气浑厚阳刚，干脆痛快",
     "xie_qingqiu": "真声温润沉静，从容淡雅",
+    "situ_qingmo": "语气儒雅沉静，语速舒缓有书卷气",
+    "li_cangya": "语气粗粝低沉，刚毅有力",
+    "canglan_ke": "语气爽朗豪迈，清亮利落",
+    "chisong_zi": "语气洪亮浑厚，豪爽热忱",
+    "hua_qianluo": "真声自然偏低，干练冷艳不尖细",
+    "pei_qingci": "语气清雅温润，从容有诗意",
+    "liu_qianshang": "语气醇厚洒脱，豪迈微带笑意",
+    "shen_qiushui": "真声沉静清润，淡雅不甜腻",
 }
 
 BATTLE_BARKS: list[tuple[str, str, str, str]] = [
@@ -86,6 +94,14 @@ BATTLE_BARKS: list[tuple[str, str, str, str]] = [
 
 PROSE_SPEAKER_CUES: list[tuple[tuple[str, ...], str]] = [
     (("江砚秋", "你顺口", "你站在", "你收起", "你接过", "你低声", "你轻声", "你笑道", "你开口", "你抱拳", "你拱手", "你咬牙"), "jiang"),
+    (("沈秋水", "秋水姐"), "shen_qiushui"),
+    (("司徒清墨", "清墨师兄", "司徒"), "situ_qingmo"),
+    (("厉苍崖", "苍崖"), "li_cangya"),
+    (("苍澜客", "苍澜"), "canglan_ke"),
+    (("赤松子", "赤松"), "chisong_zi"),
+    (("花千络", "花堂主", "千络"), "hua_qianluo"),
+    (("裴清辞", "裴兄", "清辞"), "pei_qingci"),
+    (("柳千盏", "柳先生", "千盏"), "liu_qianshang"),
     (("林楚汐", "楚汐", "林姑娘"), "chuxi"),
     (("祝红缨", "红缨", "祝掌柜"), "hongying"),
     (("沈听岚", "听岚", "沈师姐", "大师姐"), "tinglan"),
@@ -123,8 +139,8 @@ def sanitize_spoken_text(spk: str, text: str) -> str:
     # Remove stray leading/trailing punctuation artifacts like "——" or "："
     s = re.sub(r"^[\s，,；;：:——\-—]+", "", s)
     s = re.sub(r"[\s，,；;：:——\-—]+$", "", s)
-    # Anti-夹子音 safeguard: soften exclamation marks for xiaotang and chuxi so F0 stays < 255 Hz.
-    if spk in ("xiaotang", "chuxi"):
+    # Anti-夹子音 safeguard: soften exclamation marks for young female speakers so F0 stays < 255 Hz.
+    if spk in ("xiaotang", "chuxi", "hua_qianluo", "shen_qiushui"):
         s = s.replace("！", "。").replace("!", "。")
     return s.strip()
 
@@ -165,6 +181,22 @@ def map_dialogue_speaker(speaker_lbl: str) -> tuple[str, str]:
         return "lu_chenzhou", DEFAULT_CONTROLS["lu_chenzhou"]
     if any(k in s for k in ("谢清秋", "琴师", "画舫", "侍女", "少女", "姑娘", "阿婆")):
         return "xie_qingqiu", DEFAULT_CONTROLS["xie_qingqiu"]
+    if "司徒清墨" in s or "清墨" in s:
+        return "situ_qingmo", DEFAULT_CONTROLS["situ_qingmo"]
+    if "厉苍崖" in s or "苍崖" in s:
+        return "li_cangya", DEFAULT_CONTROLS["li_cangya"]
+    if "苍澜客" in s or "苍澜" in s:
+        return "canglan_ke", DEFAULT_CONTROLS["canglan_ke"]
+    if "赤松子" in s or "赤松" in s:
+        return "chisong_zi", DEFAULT_CONTROLS["chisong_zi"]
+    if "花千络" in s or "千络" in s:
+        return "hua_qianluo", DEFAULT_CONTROLS["hua_qianluo"]
+    if "裴清辞" in s or "清辞" in s:
+        return "pei_qingci", DEFAULT_CONTROLS["pei_qingci"]
+    if "柳千盏" in s or "千盏" in s:
+        return "liu_qianshang", DEFAULT_CONTROLS["liu_qianshang"]
+    if "沈秋水" in s or "秋水" in s:
+        return "shen_qiushui", DEFAULT_CONTROLS["shen_qiushui"]
     if s.startswith("沈"):
         return "tinglan", DEFAULT_CONTROLS["tinglan"]
     if s.startswith("唐"):

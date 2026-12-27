@@ -3,8 +3,8 @@ class_name CenturyParkStage
 
 ## 现代彩蛋与全角色调试广场（上海世纪公园）：
 ##   - 3000x900 现代山水漫游全景：音乐喷泉草坪 · 镜天湖栈道 · 世纪钟广场 · 银杏决战道
-##   - 全 20 位《蜀道侠客行》核心角色同园现身：可自由行走、WASD/点击交互、查看现代彩蛋对白
-##   - 支持一键任选「搭档 × 11 大名景战场」，对全 20 位角色及「天衡双煞」随时发起 3D 战棋切磋
+##   - 全 28 位《蜀道侠客行》核心角色同园现身：可自由行走、WASD/点击交互、查看现代彩蛋对白
+##   - 支持一键任选「搭档 × 名景战场」，对全 28 位角色及「天衡双煞」随时发起 3D 战棋切磋
 
 signal closed()
 signal battle_requested(duel_cfg: Dictionary)
@@ -143,6 +143,14 @@ const PARK_AMBIENT_CHATTER := {
 	"xiaozhige": "重剑无锋，大巧不工。",
 	"boss_xuanxiao": "难得下山晒一晒晴光。",
 	"boss_cangyuan": "银杏飘金，正宜试剑。",
+	"situ_qingmo": "馆里旧书，可读千年。",
+	"canglan_ke": "这喷泉水势，像极三峡。",
+	"chisong_zi": "好大的铜锅，借来熬丹。",
+	"liu_qianshang": "荷塘夜风，正宜小酌。",
+	"shen_qiushui": "湖鲤不惊，水韵静好。",
+	"hua_qianluo": "这身丝缎，织法绝妙。",
+	"pei_qingci": "草坪清风，也入诗行。",
+	"li_cangya": "银杏如铁，剑骨长存。",
 }
 
 const PARK_CAST: Array[Dictionary] = [
@@ -489,7 +497,159 @@ const PARK_CAST: Array[Dictionary] = [
 			"「江砚秋，连你出蜀之后见过的最高摩天楼都能同框入画，这方天地倒真奇妙。」",
 			"「只是细看古今棋局，守剑人最怕的从不是外敌锋芒，而是后来者迷失了自己的本心。」",
 			"「少废话——准备好接住苍玄百年双罡剑界了么？亮剑吧！」",
-			"「园里二十人皆可一战，我也在此替你压阵看门。调试新招、检验数值，尽管挑我出手。」",
+			"「园里二十八人皆可一战，我也在此替你压阵看门。调试新招、检验数值，尽管挑我出手。」",
+		],
+	},
+	{
+		"id": "situ_qingmo", "name": "司徒清墨", "role": "藏经宿老 · 湖畔校书", "seal": "清墨", "zone": "fountain",
+		"pos": Vector2(138.0, 828.0), "facing": 1.0, "natural_facing": 1.0, "visual_h": 158.0,
+		"tex": "res://assets/art/chapter1_cast/hd2d_poses_allies.webp", "region": Rect2(125, 1177, 241, 424),
+		"portrait": "res://assets/art/chapter1_cast/busts/situ_qingmo_smile.webp",
+		"enemy_id": "situ_qingmo", "enemy_name": "司徒清墨 · 藏经宿老", "short_name": "司徒清墨",
+		"weapon": "sword", "hp": 32, "shield": 2,
+		"attack": {"label": "墨简穿云刺", "effect": "pierce", "range": 2, "damage": 5},
+		"arsenal": [
+			{"id": "sq_seal", "label": "古谱封穴", "effect": "strike", "range": 2, "damage": 5, "cooldown": 2},
+		],
+		"line_moods": ["smile", "worried", "fierce", "smile"],
+		"lines": [
+			"「听闻现代人把整座藏经阁都装进了一块掌中玻璃里，老夫倒真想翻翻那页『电子剑谱』。」",
+			"「不过纸墨书香与青石坪定桩，还是得亲手练在筋骨上才踏实。」",
+			"「既来公园闲逛，不妨先接老夫三行墨简穿云，看看手腕有没有松开？」",
+			"「有空回蜀山银杏坪坐坐，叶师兄新焙的茶还温着呢。」",
+		],
+	},
+	{
+		"id": "canglan_ke", "name": "苍澜客", "role": "三峡水剑 · 喷泉观浪", "seal": "苍澜", "zone": "fountain",
+		"pos": Vector2(465.0, 842.0), "facing": 1.0, "natural_facing": 1.0, "visual_h": 156.0,
+		"tex": "res://assets/art/chapter1_cast/hd2d_poses_allies.webp", "region": Rect2(144, 632, 215, 426),
+		"portrait": "res://assets/art/chapter1_cast/busts/canglan_ke_smile.webp",
+		"enemy_id": "canglan_ke", "enemy_name": "苍澜客 · 三峡水剑", "short_name": "苍澜客",
+		"weapon": "sword", "hp": 30, "shield": 1,
+		"attack": {"label": "三峡推浪", "effect": "push", "range": 1, "damage": 6},
+		"arsenal": [
+			{"id": "cl_wave", "label": "逆水截锋", "effect": "push", "range": 2, "damage": 5, "cooldown": 2},
+		],
+		"line_moods": ["smile", "smile", "fierce", "worried"],
+		"lines": [
+			"「哈哈，这音乐喷泉一窜高起来，水花扑面还真有点三峡滩头那股劲！」",
+			"「要是在洗剑潭也装一套会响的泉眼，我能练到天黑不歇气。」",
+			"「来来来，站稳脚跟，尝尝我刚借喷泉节奏悟出的推浪快剑！」",
+			"「顺便一提，刚才草坪边打太极的老前辈底盘太稳了，我都不敢轻易推他。」",
+		],
+	},
+	{
+		"id": "chisong_zi", "name": "赤松子", "role": "丹霞炼师 · 草坪晒药", "seal": "赤松", "zone": "fountain",
+		"pos": Vector2(780.0, 845.0), "facing": -1.0, "natural_facing": 1.0, "visual_h": 160.0,
+		"tex": "res://assets/art/chapter1_cast/hd2d_poses_bosses.webp", "region": Rect2(96, 1226, 291, 386),
+		"portrait": "res://assets/art/chapter1_cast/busts/chisong_zi_fierce.webp",
+		"enemy_id": "chisong_zi", "enemy_name": "赤松子 · 丹霞炼师", "short_name": "赤松子",
+		"weapon": "staff", "hp": 34, "shield": 2,
+		"attack": {"label": "九转丹火劈", "effect": "push", "range": 1, "damage": 6},
+		"arsenal": [
+			{"id": "cs_flame", "label": "药气归元", "effect": "strike", "range": 1, "damage": 5, "cooldown": 2},
+		],
+		"line_moods": ["smile", "worried", "fierce", "smile"],
+		"lines": [
+			"「好太阳！正好摊开几味干草晒一晒——就是护卫大哥说草坪上不许生铜炉！」",
+			"「小棠这孩子又躲在咖啡亭偷喝冰饮，待会儿准得喝老夫两碗姜汤才行。」",
+			"「想活动筋骨？接得住老道这根火纹重药杖，算你气血过关！」",
+			"「练武先养气，记住了，别总空着肚子啃冷饭。」",
+		],
+	},
+	{
+		"id": "liu_qianshang", "name": "柳千盏", "role": "醉荷狂客 · 湖畔独酌", "seal": "千盏", "zone": "lake",
+		"pos": Vector2(1065.0, 848.0), "facing": 1.0, "natural_facing": 1.0, "visual_h": 160.0,
+		"tex": "res://assets/art/chapter1_cast/hd2d_poses_rivals.webp", "region": Rect2(29, 145, 339, 380),
+		"portrait": "res://assets/art/chapter1_cast/busts/liu_qianshang_smile.webp",
+		"enemy_id": "liu_qianshang", "enemy_name": "柳千盏 · 醉荷狂客", "short_name": "柳千盏",
+		"weapon": "sword", "hp": 31, "shield": 1,
+		"attack": {"label": "醉踏风荷", "effect": "push", "range": 1, "damage": 6},
+		"arsenal": [
+			{"id": "lq_spin", "label": "荷香剑旋", "effect": "uppercut", "range": 1, "damage": 6, "cooldown": 2},
+		],
+		"line_moods": ["smile", "smile", "fierce", "worried"],
+		"lines": [
+			"「这镜天湖风一吹，倒是与西湖曲院风荷有八分神似——独缺一坛十年荷花酒！」",
+			"「咖啡亭里倒是有气泡饮，冰冰凉凉凑合过过酒兴，哈哈。」",
+			"「谁敢来接老夫三招醉步？洒了我青瓷碗里半滴水，可就得请客！」",
+			"「少侠啊，酒醒之后仍能守住本心，才算真痛快。」",
+		],
+	},
+	{
+		"id": "shen_qiushui", "name": "沈秋水", "role": "丹枫剑隐 · 栈道观鱼", "seal": "秋水", "zone": "lake",
+		"pos": Vector2(1385.0, 848.0), "facing": -1.0, "natural_facing": -1.0, "visual_h": 154.0,
+		"tex": "res://assets/art/chapter1_cast/hd2d_poses_rivals.webp", "region": Rect2(75, 687, 309, 382),
+		"portrait": "res://assets/art/chapter1_cast/busts/shen_qiushui_smile.webp",
+		"enemy_id": "shen_qiushui", "enemy_name": "沈秋水 · 丹枫剑隐", "short_name": "沈秋水",
+		"weapon": "sword", "hp": 29, "shield": 1,
+		"attack": {"label": "红鲤穿波", "effect": "pierce", "range": 2, "damage": 5},
+		"arsenal": [
+			{"id": "sq_ripple", "label": "惊澜不染", "effect": "strike", "range": 1, "damage": 6, "cooldown": 2},
+		],
+		"line_moods": ["smile", "smile", "fierce", "worried"],
+		"lines": [
+			"「湖畔锦鲤倒自在，见游人投食也不惊慌，正合我那套无声快剑。」",
+			"「刚才林楚汐妹妹把油纸伞借我遮阳，倒像又回到花港观鱼的秋午。」",
+			"「若想比比谁收招更轻、落点更稳，随时可以起势过招。」",
+			"「风急水乱之时，记得留住心底那一寸清静。」",
+		],
+	},
+	{
+		"id": "hua_qianluo", "name": "花千络", "role": "锦官绣刃 · 广场采风", "seal": "千络", "zone": "clock",
+		"pos": Vector2(1830.0, 848.0), "facing": 1.0, "natural_facing": 1.0, "visual_h": 154.0,
+		"tex": "res://assets/art/chapter1_cast/hd2d_poses_heroines.webp", "region": Rect2(68, 901, 248, 303),
+		"portrait": "res://assets/art/chapter1_cast/busts/hua_qianluo_fierce.webp",
+		"enemy_id": "hua_qianluo", "enemy_name": "花千络 · 锦官绣刃", "short_name": "花千络",
+		"weapon": "blade", "hp": 30, "shield": 1,
+		"attack": {"label": "飞锦夺丝", "effect": "pierce", "range": 2, "damage": 6},
+		"arsenal": [
+			{"id": "hq_silk", "label": "朱线锁步", "effect": "strike", "range": 2, "damage": 5, "cooldown": 2},
+		],
+		"line_moods": ["smile", "worried", "fierce", "smile"],
+		"lines": [
+			"「这座大钟广场逛街的姑娘衣裳配色倒是讲究，回头得带回去给锦官绣娘瞧瞧新花样。」",
+			"「祝红缨那个急性子跑太快，也不怕把红缨流苏缠在栏杆上。」",
+			"「少侠既来切磋，可别被我这根赤红锦线绕住了步子！」",
+			"「该算的账一文不让，该护的人一步不退——做生意和练武是一个理儿。」",
+		],
+	},
+	{
+		"id": "pei_qingci", "name": "裴清辞", "role": "浣花诗剑 · 广场吟风", "seal": "清辞", "zone": "clock",
+		"pos": Vector2(2110.0, 848.0), "facing": -1.0, "natural_facing": 1.0, "visual_h": 156.0,
+		"tex": "res://assets/art/chapter1_cast/hd2d_poses_allies.webp", "region": Rect2(144, 632, 215, 426),
+		"portrait": "res://assets/art/chapter1_cast/busts/pei_qingci_smile.webp",
+		"enemy_id": "pei_qingci", "enemy_name": "裴清辞 · 浣花诗剑", "short_name": "裴清辞",
+		"weapon": "sword", "hp": 30, "shield": 2,
+		"attack": {"label": "秋风破茅剑", "effect": "strike", "range": 1, "damage": 5},
+		"arsenal": [
+			{"id": "pq_bamboo", "label": "竹露清心", "effect": "pierce", "range": 2, "damage": 5, "cooldown": 2},
+		],
+		"line_moods": ["smile", "worried", "fierce", "smile"],
+		"lines": [
+			"「广楼千万间，今日在此处得见游人笑语盈盈，工部先贤若见，想来亦会展颜。」",
+			"「刚才与顾云舟聊了半盏茶，此间棋局算学与杜诗气象竟颇有相通之处。」",
+			"「此处人声虽盛，然不伤草木一叶，不妨以剑代诗与少侠试招三合。」",
+			"「愿天下风雪寒士，皆有遮风避雨之地。」",
+		],
+	},
+	{
+		"id": "li_cangya", "name": "厉苍崖", "role": "剑陵狂客 · 银杏驻剑", "seal": "苍崖", "zone": "ginkgo",
+		"pos": Vector2(2495.0, 845.0), "facing": 1.0, "natural_facing": 1.0, "visual_h": 162.0,
+		"tex": "res://assets/art/chapter1_cast/hd2d_poses_rivals.webp", "region": Rect2(29, 145, 339, 380),
+		"portrait": "res://assets/art/chapter1_cast/busts/li_cangya_fierce.webp",
+		"enemy_id": "li_cangya", "enemy_name": "厉苍崖 · 剑陵狂客", "short_name": "厉苍崖",
+		"weapon": "blade", "hp": 34, "shield": 2,
+		"attack": {"label": "断崖裂云斩", "effect": "push", "range": 1, "damage": 7},
+		"arsenal": [
+			{"id": "lc_cleave", "label": "残锋问骨", "effect": "uppercut", "range": 1, "damage": 6, "cooldown": 2},
+		],
+		"line_moods": ["smile", "worried", "fierce", "smile"],
+		"lines": [
+			"「这满地银杏金黄，倒叫我想起蜀山后崖落叶盖碑的傍晚。」",
+			"「只要还有后来者肯替无辜人挡一刀，那些葬在崖上的旧兵刃就没白旧。」",
+			"「来吧！让我看看你如今的剑骨，比在残剑云台那回硬了多少！」",
+			"「痛快！能在这等太平草坪上切磋，比守着孤碑强百倍。」",
 		],
 	},
 ]
@@ -1397,7 +1557,7 @@ func _build_hud() -> void:
 
 	var tag_p := PanelContainer.new()
 	tag_p.add_theme_stylebox_override("panel", _song_style(PARK_TEAL, PARK_GOLD, 5, 1, 8, 3))
-	tag_p.add_child(_lbl("彩蛋调试广场 · 全员20位", 14, Color("#fff8e8")))
+	tag_p.add_child(_lbl("彩蛋调试广场 · 全员28位", 14, Color("#fff8e8")))
 	tr.add_child(tag_p)
 
 	_zone_plaque_lbl = _lbl("世纪公园 · 音乐喷泉草坪", 17, INK_DARK)
@@ -2081,6 +2241,14 @@ const PARK_ENSEMBLE_SCENES: Dictionary = {
 	"boss_xuanxiao": {"scene_id": "story_ensemble_twin_altars_resonance", "label": "★ 合演《双坛剑魄共鸣》"},
 	"boss_cangyuan": {"scene_id": "story_ensemble_twin_altars_resonance", "label": "★ 合演《双坛剑魄共鸣》"},
 	"jiang_mirror": {"scene_id": "story_ensemble_twin_altars_resonance", "label": "★ 合演《双坛剑魄共鸣》"},
+	"situ_qingmo": {"scene_id": "story_ensemble_secret_keepers", "label": "★ 合演《藏经斋夜捉暗手》"},
+	"chisong_zi": {"scene_id": "story_ensemble_jinjiang_herb_night", "label": "★ 合演《锦江夜验百草箱》"},
+	"li_cangya": {"scene_id": "story_ensemble_twin_altars_resonance", "label": "★ 合演《双坛剑魄共鸣》"},
+	"canglan_ke": {"scene_id": "story_ensemble_wanli_scabbard", "label": "★ 合演《万里桥典鞘换酒》"},
+	"hua_qianluo": {"scene_id": "story_ensemble_umbrella_and_wine", "label": "★ 合演《听雨伞与红缨酒》"},
+	"pei_qingci": {"scene_id": "story_ensemble_three_blades_night", "label": "★ 合演《松崖三剑之夜》"},
+	"liu_qianshang": {"scene_id": "story_ensemble_westlake_tea_scroll", "label": "★ 合演《断桥茶烟护残卷》"},
+	"shen_qiushui": {"scene_id": "story_ensemble_westlake_tea_scroll", "label": "★ 合演《断桥茶烟护残卷》"},
 }
 
 func get_active_dialog_mood() -> String:
