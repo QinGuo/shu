@@ -391,3 +391,20 @@ static func is_busy_on(host: Node) -> bool:
 		if pl != null and pl.playing:
 			return true
 	return Time.get_ticks_msec() < _busy_until_msec
+
+
+static func sample_voice_energy_on(host: Node) -> float:
+	if _is_headless() or host == null or not is_instance_valid(host):
+		return 0.0
+	var pl := host.get_node_or_null(PLAYER_NODE_NAME) as AudioStreamPlayer
+	if pl == null or not pl.playing or pl.stream == null:
+		return 0.0
+	var pos := pl.get_playback_position()
+	var dur := pl.stream.get_length()
+	var tail_gate := clampf((dur - pos) / 0.16, 0.0, 1.0) if dur > 0.2 else 1.0
+	var bus_env := 0.0
+	var peak_db := AudioServer.get_bus_peak_volume_left_db(0, 0)
+	if is_finite(peak_db) and peak_db > -52.0:
+		bus_env = clampf((peak_db + 44.0) / 28.0, 0.0, 1.0)
+	var syl_env := clampf(0.48 + 0.34 * sin(pos * 27.0) + 0.26 * sin(pos * 43.0 + 1.1), 0.0, 1.0) * (0.65 + 0.35 * sin(pos * 9.5))
+	return clampf(maxf(bus_env, syl_env * 0.82) * tail_gate, 0.0, 1.0)

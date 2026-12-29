@@ -26,6 +26,22 @@ void fragment() {
 	vec4 color = texture(TEXTURE,UV+(effects_enabled ? offset/vec2(1536.0,1024.0) : vec2(0.0)));
 	float ripples = ring(p,vec2(1165.0,739.0),0.0)+ring(p,vec2(1165.0,739.0),0.5);
 	ripples += ring(p,vec2(1415.0,711.0),0.2)+ring(p,vec2(1415.0,711.0),0.7);
-	if (effects_enabled) { color.rgb += vec3(0.10,0.11,0.08)*ripples*water_color; }
+	if (effects_enabled) {
+		color.rgb += vec3(0.10,0.11,0.08)*ripples*water_color;
+		// Subtle golden water shimmer along river/canal surface
+		float glint = smoothstep(0.68,0.96,sin(p.x*0.095+elapsed*1.8)*cos(p.y*0.13-elapsed*1.35));
+		float glint_pin = smoothstep(0.88,0.99,sin(p.x*0.21-elapsed*2.4+p.y*0.07)*cos(p.y*0.24+elapsed*1.9));
+		color.rgb += vec3(0.98,0.88,0.58)*(glint*0.055+glint_pin*0.11)*river*water_color;
+		// Soft drifting cloud gobo modulation (0.93..1.03) across rooftops & flagstones
+		float cw1 = sin((UV.x*3.2+UV.y*1.7)-elapsed*0.068);
+		float cw2 = cos((UV.x*1.8-UV.y*2.6)-elapsed*0.045+1.2);
+		float cloud_m = smoothstep(-0.35,0.75,cw1*0.58+cw2*0.42);
+		color.rgb *= mix(0.93,1.03,cloud_m);
+		// Gentle warm eaves-lantern breathing
+		float lum = dot(color.rgb,vec3(0.299,0.587,0.114));
+		float warm_lamp = step(color.b*1.35,color.r)*step(color.g*1.08,color.r)*smoothstep(0.46,0.80,lum);
+		float flk = (sin(elapsed*4.9+UV.x*17.0)*0.6+sin(elapsed*10.4-UV.y*13.0)*0.4)*0.10;
+		color.rgb *= (1.0+warm_lamp*flk);
+	}
 	COLOR = color;
 }

@@ -24,6 +24,7 @@ const WuxiaVfx := preload("res://scripts/chapter1/hd2d_wuxia_vfx.gd")
 const WuxiaHexGrid := preload("res://scripts/chapter1/wuxia_tactical_hex_grid.gd")
 const CourtyardRealism := preload("res://scripts/chapter1/courtyard_realism_enhancer.gd")
 const WuxiaAudio := preload("res://scripts/chapter1/wuxia_combat_audio.gd")
+const SettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
 const SHADER_CINEMATIC_POST := preload("res://scripts/chapter1/hd2d_cinematic_post.gdshader")
 
 const TEX_JIANG_STAND := preload("res://assets/art/chapter1_cast/jiang_idle_unified.webp")
@@ -489,6 +490,7 @@ func _apply_weather_info(info: Dictionary) -> void:
 	if _wuxia_audio != null:
 		_wuxia_audio.set_wet_rain_mode(wet > 0.5)
 	if _post_mat != null:
+		_post_mat.set_shader_parameter("cas_sharp", _effective_post_cas_sharp())
 		match pid:
 			"sunset_glow":
 				_post_mat.set_shader_parameter("bloom_strength", 0.10)
@@ -1481,11 +1483,21 @@ func add_pop(world_pos: Vector3, text: String, col: Color, delay := 0.0, force_c
 # ==============================================================================
 # FRAME STEPPING, 60FPS 3D-ANCHORED NAMEPLATES & OCCLUSION-FREE HP/QI BARS
 # ==============================================================================
+func _effective_post_cas_sharp() -> float:
+	var taps := int(SettingsStore.graphics_profile().get("shadow_taps", 12))
+	if taps >= 12:
+		return 0.26
+	if taps >= 6:
+		return 0.12
+	return 0.0
+
+
 func process_frame(delta: float) -> void:
 	_poll_keyboard_camera(delta)
 	_step_camera_rig_smoothing(delta)
 	if _post_mat != null:
 		_post_mat.set_shader_parameter("skill_vignette", _vignette_alpha)
+		_post_mat.set_shader_parameter("cas_sharp", _effective_post_cas_sharp())
 	if _realism != null:
 		var wt := _realism.get_wind_time()
 		var wg := _realism.get_wind_gust()

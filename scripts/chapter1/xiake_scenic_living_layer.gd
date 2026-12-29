@@ -102,6 +102,68 @@ func _draw_lantern_halo(pos: Vector2, base_r: float, col: Color, boost: float) -
 	draw_circle(pos, base_r * 0.52 * pulse, Color(1.0, 0.92, 0.72, 0.20 * a_mul))
 
 
+func _draw_feathered_beam(x_top_l: float, x_top_r: float, x_bot_l: float, x_bot_r: float, floor_y: float, bc: Color, alpha: float) -> void:
+	var pad_top := (x_top_r - x_top_l) * 0.48
+	var pad_bot := (x_bot_r - x_bot_l) * 0.56
+	var xt0 := x_top_l - pad_top
+	var xt3 := x_top_r + pad_top
+	var xb0 := x_bot_l - pad_bot
+	var xb3 := x_bot_r + pad_bot
+	var c_edge := Color(bc.r, bc.g, bc.b, 0.0)
+	var c_top := Color(bc.r, bc.g, bc.b, alpha)
+	var c_mid_bot := Color(bc.r, bc.g, bc.b, alpha * 0.08)
+	# 3-strip horizontal Gaussian-like feather (0 -> core -> 0) eliminates hard polygon side seams
+	draw_polygon(PackedVector2Array([Vector2(xt0, 0.0), Vector2(x_top_l, 0.0), Vector2(x_bot_l, floor_y), Vector2(xb0, floor_y)]), PackedColorArray([c_edge, c_top, c_mid_bot, c_edge]))
+	draw_polygon(PackedVector2Array([Vector2(x_top_l, 0.0), Vector2(x_top_r, 0.0), Vector2(x_bot_r, floor_y), Vector2(x_bot_l, floor_y)]), PackedColorArray([c_top, c_top, c_mid_bot, c_mid_bot]))
+	draw_polygon(PackedVector2Array([Vector2(x_top_r, 0.0), Vector2(xt3, 0.0), Vector2(xb3, floor_y), Vector2(x_bot_r, floor_y)]), PackedColorArray([c_top, c_edge, c_edge, c_mid_bot]))
+
+
+func _draw_veranda_season_life(w: float, h: float, floor_y: float) -> void:
+	match season_id:
+		"blossom":
+			for i in 6:
+				var px := fposmod(float(i) * 187.0 + _t * (22.0 + float(i % 3) * 8.0) + sin(_t * 1.3 + float(i)) * 22.0, w + 60.0) - 30.0
+				var py := fposmod(float(i) * 94.0 + _t * (24.0 + float(i % 2) * 9.0), floor_y)
+				var rot := _t * 1.8 + float(i) * 1.1
+				draw_set_transform(Vector2(px, py), rot, Vector2(1.5, 0.72))
+				draw_circle(Vector2.ZERO, 4.2, Color(0.98, 0.76, 0.82, 0.62))
+				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		"maple":
+			for i in 6:
+				var px := fposmod(float(i) * 203.0 + _t * (30.0 + float(i % 3) * 10.0) + sin(_t * 1.5 + float(i)) * 26.0, w + 60.0) - 30.0
+				var py := fposmod(float(i) * 88.0 + _t * (28.0 + float(i % 2) * 10.0), floor_y)
+				var rot := _t * 2.1 + float(i) * 0.9
+				var d := Vector2(cos(rot), sin(rot)) * 5.8
+				draw_line(Vector2(px, py) - d, Vector2(px, py) + d, Color(0.92, 0.34, 0.20, 0.66) if (i % 2 == 0) else Color(0.98, 0.68, 0.24, 0.58), 2.8, true)
+		"frost":
+			for i in 10:
+				var px := fposmod(float(i) * 149.0 + _t * (18.0 + float(i % 3) * 8.0) + sin(_t * 1.1 + float(i)) * 14.0, w + 40.0) - 20.0
+				var py := fposmod(float(i) * 73.0 + _t * (34.0 + float(i % 4) * 11.0), floor_y)
+				var r := 1.6 + float(i % 3) * 0.75
+				draw_circle(Vector2(px, py), r * 2.0, Color(0.92, 0.96, 1.0, 0.18))
+				draw_circle(Vector2(px, py), r, Color(0.97, 0.99, 1.0, 0.64))
+		"rain":
+			for i in 8:
+				var cyc := fmod(_t * (0.95 + float(i % 3) * 0.18) + float(i) * 0.17, 1.0)
+				var ex := w * (0.12 + float(i) * 0.105)
+				var start_y := h * 0.08
+				if cyc < 0.78:
+					var dy := lerpf(start_y, floor_y, cyc / 0.78)
+					draw_line(Vector2(ex, dy - 16.0), Vector2(ex, dy), Color(0.84, 0.94, 0.98, 0.42), 1.35, true)
+				else:
+					var sp := (cyc - 0.78) / 0.22
+					draw_set_transform(Vector2(ex, floor_y - 4.0), 0.0, Vector2(1.5, 0.42))
+					draw_arc(Vector2.ZERO, 3.0 + sp * 14.0, 0.0, TAU, 16, Color(0.86, 0.96, 1.0, (1.0 - sp) * 0.36), 1.2, true)
+					draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		"firefly":
+			for i in 8:
+				var fx := w * (0.14 + float(i) * 0.10) + sin(_t * (0.75 + float(i % 3) * 0.2) + float(i) * 1.4) * 28.0
+				var fy := h * (0.28 + float(i % 4) * 0.11) + cos(_t * 0.95 + float(i) * 1.8) * 16.0
+				var fa := 0.28 + 0.62 * (0.5 + 0.5 * sin(_t * 2.5 + float(i) * 1.7))
+				draw_circle(Vector2(fx, fy), 6.2, Color(0.84, 0.98, 0.46, fa * 0.18))
+				draw_circle(Vector2(fx, fy), 2.1, Color(0.96, 1.0, 0.66, fa * 0.76))
+
+
 func _draw() -> void:
 	var w := size.x
 	var h := size.y
@@ -113,9 +175,9 @@ func _draw() -> void:
 	var light_boost := 1.45 if tod_id == "night" else (1.28 if tod_id == "dusk" else 0.85)
 
 	if sid == "cultivation_veranda":
-		# 1. Volumetric seasonal + time-of-day light shafts pouring through corridor eaves
+		# 1. Two-layer feathered seasonal + time-of-day light shafts pouring through corridor eaves
 		var bc := _beam_color()
-		var b_alpha := 0.068 if tod_id == "morning" else (0.075 if tod_id == "dusk" else 0.048)
+		var b_alpha := 0.072 if tod_id == "morning" else (0.082 if tod_id == "dusk" else 0.052)
 		var shafts := [
 			[0.14, 0.25, 0.36, 0.50, 1.0],
 			[0.27, 0.37, 0.50, 0.64, 0.82],
@@ -123,13 +185,23 @@ func _draw() -> void:
 		]
 		for sh: Array in shafts:
 			var sway := sin(_t * 0.35 + float(sh[0]) * 4.0) * w * 0.008
-			var pts := PackedVector2Array([
-				Vector2(w * float(sh[0]) + sway, 0.0),
-				Vector2(w * float(sh[1]) + sway, 0.0),
-				Vector2(w * float(sh[3]) + sway * 1.4, floor_y),
-				Vector2(w * float(sh[2]) + sway * 1.4, floor_y),
-			])
-			draw_colored_polygon(pts, Color(bc.r, bc.g, bc.b, b_alpha * float(sh[4])))
+			_draw_feathered_beam(
+				w * float(sh[0]) + sway,
+				w * float(sh[1]) + sway,
+				w * float(sh[2]) + sway * 1.4,
+				w * float(sh[3]) + sway * 1.4,
+				floor_y,
+				bc,
+				b_alpha * float(sh[4])
+			)
+		# Floating sunlit golden dust motes inside veranda beams
+		for di: int in 10:
+			var du := 0.20 + float(di % 5) * 0.11 + sin(_t * 0.52 + float(di) * 1.3) * 0.018
+			var dv := 0.18 + float(di / 5) * 0.26 + cos(_t * 0.44 + float(di) * 1.9) * 0.028
+			var da := 0.18 + 0.20 * sin(_t * 1.9 + float(di) * 1.1)
+			draw_circle(Vector2(du * w, dv * h), 4.0, Color(bc.r, bc.g, bc.b, da * 0.32))
+			draw_circle(Vector2(du * w, dv * h), 1.8, Color(1.0, 0.96, 0.82, da))
+		_draw_veranda_season_life(w, h, floor_y)
 
 		# 2. Slow-drifting mountain mist ribbons across distant valley peaks behind balustrade
 		for mi: int in 4:
@@ -196,18 +268,12 @@ func _draw() -> void:
 			draw_circle(Vector2(sx, sy), 2.4, Color(0.72, 0.94, 0.88, sa))
 
 	elif "herb" in sid:
-		# Two diagonal sunlight shafts washing across terraced herb fields
+		# Two diagonal feathered sunlight shafts washing across terraced herb fields
 		var hb_col := _beam_color()
 		for bi: int in 2:
 			var sway_h := sin(_t * 0.4 + float(bi)) * 10.0
 			var x0 := w * (0.06 + float(bi) * 0.22) + sway_h
-			var pts := PackedVector2Array([
-				Vector2(x0, 0.0),
-				Vector2(x0 + w * 0.13, 0.0),
-				Vector2(x0 + w * 0.34, floor_y),
-				Vector2(x0 + w * 0.16, floor_y),
-			])
-			draw_colored_polygon(pts, Color(hb_col.r, hb_col.g, hb_col.b, 0.055 if night_or_dusk else 0.068))
+			_draw_feathered_beam(x0, x0 + w * 0.13, x0 + w * 0.16, x0 + w * 0.34, floor_y, hb_col, 0.060 if night_or_dusk else 0.074)
 		# Bronze alchemy cauldron rising herbal steam plume
 		_draw_steam_plume(Vector2(w * 0.768, h * 0.510), 4, 110.0, Color(0.95, 0.98, 0.94, 0.34), 0.27)
 		# Emerald pool & waterfall ripples
@@ -220,18 +286,12 @@ func _draw() -> void:
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	elif "bamboo" in sid:
-		# 3 angled Tyndall sunbeams pouring through bamboo canopy onto Go pavilion
+		# 3 angled feathered Tyndall sunbeams pouring through bamboo canopy onto Go pavilion
 		var bcol := _beam_color()
 		for bi: int in 3:
 			var sway_b := sin(_t * 0.38 + float(bi) * 1.1) * 12.0
 			var bx0 := w * (0.20 + float(bi) * 0.11) + sway_b
-			var pts := PackedVector2Array([
-				Vector2(bx0, 0.0),
-				Vector2(bx0 + w * 0.09, 0.0),
-				Vector2(bx0 + w * 0.32, floor_y),
-				Vector2(bx0 + w * 0.19, floor_y),
-			])
-			draw_colored_polygon(pts, Color(bcol.r, bcol.g, bcol.b, 0.062))
+			_draw_feathered_beam(bx0, bx0 + w * 0.09, bx0 + w * 0.19, bx0 + w * 0.32, floor_y, bcol, 0.068)
 		# Floating sunlit dust motes inside bamboo sunbeams
 		for di: int in 12:
 			var du := 0.34 + float(di % 4) * 0.085 + sin(_t * 0.65 + float(di)) * 0.015

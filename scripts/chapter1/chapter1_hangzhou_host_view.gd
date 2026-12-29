@@ -21,6 +21,7 @@ signal westlake_battle_requested(view_id: String)
 
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
 const WestLakeTenViews := preload("res://scripts/chapter1/westlake_ten_views_director.gd")
+const CityParallaxCls := preload("res://scripts/chapter1/city_roam_parallax_overlay.gd")
 
 var entered_from_campaign: bool = false
 var _exiting: bool = false
@@ -36,6 +37,7 @@ var _hz_tools_row: HBoxContainer
 var _more_tools_btn: Button
 var _more_tools_popover: PanelContainer
 var _more_tools_box: VBoxContainer
+var _parallax_overlay: CityParallaxCls
 
 const HANGZHOU_SECONDARY_TOOLS := [
 	"HangzhouBuildButton",
@@ -72,6 +74,18 @@ func _render() -> void:
 		_refresh_hangzhou_main_quest_bar()
 		_refresh_atlas_ten_view_box()
 		_refresh_night_ensemble_prompt()
+		_sync_city_parallax_overlay()
+
+
+func _sync_city_parallax_overlay() -> void:
+	if not is_inside_tree():
+		return
+	if _parallax_overlay == null or not is_instance_valid(_parallax_overlay):
+		_parallax_overlay = CityParallaxCls.new()
+		add_child(_parallax_overlay)
+	else:
+		move_child(_parallax_overlay, get_child_count() - 1)
+	_parallax_overlay.configure("hangzhou", _infer_city_time_phase(), self)
 
 
 func _infer_city_time_phase() -> String:

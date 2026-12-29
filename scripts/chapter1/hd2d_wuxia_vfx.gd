@@ -1372,6 +1372,8 @@ func spawn_command_swords_2d(caster_pos: Vector3, targets: Array[Vector3], prima
 # SUBTLE GROUNDED ACCENTS (Never obscure the 2D character silhouettes!)
 # ==============================================================================
 func trigger_sword_domain(focus_pos: Vector3, light_color: Color, duration := 0.95, dim_ratio := 0.58) -> void:
+	if _stage_host != null and is_instance_valid(_stage_host) and _stage_host.has_method("trigger_ink_domain_shift"):
+		_stage_host.call("trigger_ink_domain_shift", focus_pos, light_color, duration, 0.86)
 	if _domain_tween != null and _domain_tween.is_valid():
 		_domain_tween.kill()
 	_domain_tween = create_tween()

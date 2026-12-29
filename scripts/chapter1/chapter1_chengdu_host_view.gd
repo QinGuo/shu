@@ -20,6 +20,7 @@ signal bashu_battle_requested(view_id: String)
 
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
 const ChengduBashuViews := preload("res://scripts/chapter1/chengdu_bashu_views_director.gd")
+const CityParallaxCls := preload("res://scripts/chapter1/city_roam_parallax_overlay.gd")
 
 const Book := preload("res://addons/cultivation_mode/shu_book_paper.gd")
 const CityView := preload("res://addons/cultivation_mode/shu_release_city_view.gd")
@@ -51,6 +52,7 @@ var _chengdu_quest_summary: Dictionary = {}
 var _more_tools_btn: Button
 var _more_tools_popover: PanelContainer
 var _more_tools_box: VBoxContainer
+var _parallax_overlay: CityParallaxCls
 
 const CHENGDU_SECONDARY_TOOLS := [
 	"ChengduBuildButton",
@@ -183,6 +185,7 @@ func _render() -> void:
 				_refresh_chengdu_header_btn()
 				_refresh_chengdu_main_quest_bar()
 				_refresh_bashu_spot_banner()
+				_sync_city_parallax_overlay()
 				return
 			if is_instance_valid(_town_walker):
 				_town_walker.active = false
@@ -202,6 +205,7 @@ func _render() -> void:
 			_refresh_chengdu_header_btn()
 			_refresh_chengdu_main_quest_bar()
 			_refresh_bashu_spot_banner()
+			_sync_city_parallax_overlay()
 			return
 	if is_instance_valid(_city_view):
 		_city_view.hide()
@@ -221,6 +225,18 @@ func _render() -> void:
 		_refresh_bashu_spot_banner()
 	if _chengdu_sound != null:
 		_chengdu_sound.sync_state(_snapshot() if _view_mode == "game" else {}, not _confirmation.is_empty(), false)
+	_sync_city_parallax_overlay()
+
+
+func _sync_city_parallax_overlay() -> void:
+	if not is_inside_tree():
+		return
+	if _parallax_overlay == null or not is_instance_valid(_parallax_overlay):
+		_parallax_overlay = CityParallaxCls.new()
+		add_child(_parallax_overlay)
+	else:
+		move_child(_parallax_overlay, get_child_count() - 1)
+	_parallax_overlay.configure("chengdu", _infer_city_time_phase(), self)
 
 
 func _infer_city_time_phase() -> String:

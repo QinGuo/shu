@@ -24,6 +24,10 @@ uniform vec2 spell_light_uv = vec2(0.5, 0.55);
 uniform vec3 spell_light_col = vec3(0.5, 0.9, 1.0);
 uniform float spell_light_energy = 0.0;
 uniform float cloud_shadow_strength : hint_range(0.0, 1.0) = 0.0;
+uniform float ink_domain_strength : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 ink_domain_col = vec3(0.45, 0.94, 0.86);
+uniform float impact_flash : hint_range(0.0, 1.0) = 0.0;
+uniform vec2 impact_uv = vec2(0.5, 0.52);
 
 float _eval_cloud_band(vec2 p_uv, float t) {
 	float drift = t * 0.058;
@@ -152,6 +156,22 @@ void fragment() {
 		vec2 d_sp = (s_uv - spell_light_uv) * vec2(1.0, 1.65);
 		float falloff = exp(-dot(d_sp, d_sp) * 32.0);
 		out_col += spell_light_col * (falloff * spell_light_energy * 0.55) * (0.30 + 0.70 * out_col);
+	}
+	if (ink_domain_strength > 0.005) {
+		float d_lum = dot(out_col, vec3(0.299, 0.587, 0.114));
+		vec3 ink_wash = mix(vec3(0.07, 0.09, 0.11), vec3(0.88, 0.84, 0.76), smoothstep(0.06, 0.90, d_lum));
+		out_col = mix(out_col, ink_wash, 0.74 * ink_domain_strength);
+		float perim_d = distance(s_uv * vec2(1.35, 1.0), focus_uv * vec2(1.35, 1.0));
+		out_col *= (1.0 - smoothstep(0.18, 0.72, perim_d) * 0.26 * ink_domain_strength);
+		out_col += ink_domain_col * (exp(-perim_d * perim_d * 9.0) * 0.14 * ink_domain_strength);
+	}
+	if (impact_flash > 0.005) {
+		vec2 d_im = (s_uv - impact_uv) * vec2(1.35, 1.0);
+		float ang_im = atan(d_im.y, d_im.x);
+		float rays = smoothstep(0.55, 0.96, abs(sin(ang_im * 26.0))) * smoothstep(0.06, 0.42, length(d_im));
+		float f_lum = dot(out_col, vec3(0.299, 0.587, 0.114));
+		vec3 stark = mix(vec3(0.04, 0.05, 0.07), vec3(0.98, 0.95, 0.88), clamp(smoothstep(0.24, 0.72, f_lum) + rays * 0.45, 0.0, 1.0));
+		out_col = mix(out_col, stark, clamp(impact_flash * 0.68, 0.0, 0.68));
 	}
 	out_col *= modulate_tint.rgb;
 	COLOR = vec4(clamp(out_col, vec3(0.0), vec3(1.15)), base.a * mask_a * modulate_tint.a);

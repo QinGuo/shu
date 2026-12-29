@@ -12,6 +12,11 @@ uniform float saturation_boost : hint_range(0.8, 1.4) = 1.08;
 uniform float contrast_boost : hint_range(0.9, 1.25) = 1.04;
 uniform float skill_vignette : hint_range(0.0, 0.8) = 0.0;
 uniform float transparent_plate_clarity : hint_range(0.0, 1.0) = 0.0;
+uniform float cas_sharp : hint_range(0.0, 0.5) = 0.24;
+uniform float ink_domain_strength : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 ink_domain_accent = vec3(0.45, 0.94, 0.86);
+uniform float impact_flash : hint_range(0.0, 1.0) = 0.0;
+uniform vec2 impact_uv = vec2(0.5, 0.52);
 
 vec3 extract_bright(vec4 s, float thresh) {
 	float lum = dot(s.rgb, vec3(0.2126, 0.7152, 0.0722));
@@ -34,6 +39,17 @@ void fragment() {
 
 	vec3 scene_rgb = base.rgb;
 	float scene_a = base.a;
+	// 1b. Quality-gated 4K Contrast Adaptive Sharpening (inline taps, opaque core only to avoid alpha halos)
+	if (cas_sharp > 0.01 && dof_mask < 0.05 && base.a > 0.55) {
+		vec3 n_avg = (
+			texture(TEXTURE, UV + vec2(px.x, 0.0)).rgb +
+			texture(TEXTURE, UV - vec2(px.x, 0.0)).rgb +
+			texture(TEXTURE, UV + vec2(0.0, px.y)).rgb +
+			texture(TEXTURE, UV - vec2(0.0, px.y)).rgb
+		) * 0.25;
+		vec3 delta_c = clamp(scene_rgb - n_avg, vec3(-0.11), vec3(0.11));
+		scene_rgb = clamp(scene_rgb + delta_c * cas_sharp * smoothstep(0.55, 0.92, base.a), vec3(0.0), vec3(1.15));
+	}
 	if (dof_mask > 0.01) {
 		vec2 r_dof = px * (1.8 * dof_mask);
 		vec4 d0 = texture(TEXTURE, UV + vec2(r_dof.x, 0.0));
@@ -83,7 +99,18 @@ void fragment() {
 	float gray = dot(graded_rgb, vec3(0.2126, 0.7152, 0.0722));
 	graded_rgb = mix(vec3(gray), graded_rgb, saturation_boost);
 	graded_rgb = clamp((graded_rgb - vec3(0.46)) * contrast_boost + vec3(0.46), vec3(0.0), vec3(1.35));
+	if (ink_domain_strength > 0.01 && scene_a > 0.15) {
+		graded_rgb = clamp((graded_rgb - vec3(0.44)) * (1.0 + 0.12 * ink_domain_strength) + vec3(0.44), vec3(0.0), vec3(1.35));
+		graded_rgb += ink_domain_accent * (smoothstep(0.58, 0.92, lum) * 0.14 * ink_domain_strength);
+	}
 	scene_rgb = mix(scene_rgb, graded_rgb, smoothstep(0.02, 0.16, scene_a));
+	if (impact_flash > 0.01 && scene_a > 0.15) {
+		vec2 d_imp = (UV - impact_uv) * vec2(1.35, 1.0);
+		float rays_imp = smoothstep(0.62, 0.98, abs(sin(atan(d_imp.y, d_imp.x) * 24.0))) * smoothstep(0.06, 0.45, length(d_imp));
+		float bw = clamp(smoothstep(0.28, 0.66, lum) + rays_imp * 0.25, 0.0, 1.0);
+		vec3 stark = mix(vec3(0.04, 0.05, 0.07), vec3(1.0, 0.97, 0.90), bw);
+		scene_rgb = mix(scene_rgb, stark, clamp(impact_flash * 0.82, 0.0, 0.82) * smoothstep(0.10, 0.45, scene_a));
+	}
 
 	// 4. Gentle Atmospheric Edge Framing + Dynamic Ultimate-Skill Cinematic Vignette (masked by alpha when background plate is underneath)
 	vec2 vc = (UV - vec2(0.5)) * vec2(1.12, 1.04);

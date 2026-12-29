@@ -2946,6 +2946,14 @@ func _build_training_easel(phase: String) -> void:
 		cont.pressed.connect(func() -> void: _invoke_cb("acknowledge_result"))
 		v.add_child(cont)
 
+	if DisplayServer.get_name() != "headless":
+		var reveal := _EaselInkBleedRevealOverlay.new()
+		reveal.name = "EaselInkBleedRevealOverlay"
+		reveal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		reveal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		reveal.z_index = 4
+		easel.add_child(reveal)
+
 
 func _attach_ready_stage_actor_expressions(scene_surface: Control) -> void:
 	var st := _stats()
@@ -4277,3 +4285,28 @@ class _ComicSpeechBubble extends Control:
 		])
 		draw_colored_polygon(dpts, Color("#4ea8c8"))
 		draw_polyline(dpts + PackedVector2Array([dpts[0]]), Color("#22566b"), 1.3, true)
+
+
+class _EaselInkBleedRevealOverlay extends Control:
+	var _elapsed: float = 0.0
+	const DURATION := 0.38
+
+	func _process(delta: float) -> void:
+		_elapsed += delta
+		if _elapsed >= DURATION:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		if size.x < 24.0 or size.y < 24.0:
+			return
+		var prog := clampf(_elapsed / DURATION, 0.0, 1.0)
+		var eased := 1.0 - pow(1.0 - prog, 2.2)
+		var c := size * 0.5
+		var max_r := Vector2(size.x, size.y).length() * 0.58
+		var r := lerpf(28.0, max_r, eased)
+		var fade := 1.0 - eased
+		draw_arc(c, r, 0.0, TAU, 48, Color(0.96, 0.92, 0.82, fade * 0.48), 18.0 * fade + 2.0, true)
+		draw_arc(c, r * 0.92, 0.0, TAU, 40, Color(0.84, 0.66, 0.30, fade * 0.62), 3.2 * fade + 0.8, true)
+		draw_arc(c, r * 0.82, 0.0, TAU, 36, Color(0.16, 0.14, 0.12, fade * 0.28), 6.0 * fade + 1.0, true)

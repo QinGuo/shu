@@ -294,21 +294,35 @@ uniform float bottom_fade = 0.0;
 uniform float wind_amp = 0.0;
 uniform float wind_speed = 1.8;
 uniform float phase_offset = 0.0;
+uniform float listener_focus : hint_range(0.0, 1.0) = 1.0;
+uniform float voice_energy : hint_range(0.0, 1.0) = 0.0;
+uniform float blink_amount : hint_range(0.0, 1.0) = 0.0;
 
 void fragment() {
 	float sway_mask = pow(max(0.0, 1.0 - UV.y), 1.65);
 	float sway_wave = sin(TIME * wind_speed + UV.y * 5.2 + phase_offset);
 	vec2 sample_uv = UV + vec2(sway_wave * wind_amp * sway_mask * flip_sign, 0.0);
+	float speech_mask = smoothstep(0.22, 0.42, UV.y) * (1.0 - smoothstep(0.68, 0.92, UV.y)) * (1.0 - smoothstep(0.10, 0.34, abs(UV.x - 0.5)));
+	sample_uv.y -= voice_energy * 0.0024 * speech_mask;
 	if (sample_uv.x < 0.0 || sample_uv.x > 1.0 || sample_uv.y < 0.0 || sample_uv.y > 1.0) {
 		COLOR = vec4(0.0);
 	} else {
 		vec4 tex = texture(TEXTURE, sample_uv);
+		if (listener_focus < 0.98 && tex.a > 0.01) {
+			vec2 d_off = TEXTURE_PIXEL_SIZE * (1.45 * (1.0 - listener_focus));
+			vec4 d0 = texture(TEXTURE, clamp(sample_uv + vec2(d_off.x, 0.0), vec2(0.001), vec2(0.999)));
+			vec4 d1 = texture(TEXTURE, clamp(sample_uv - vec2(d_off.x, 0.0), vec2(0.001), vec2(0.999)));
+			vec4 d2 = texture(TEXTURE, clamp(sample_uv + vec2(0.0, d_off.y), vec2(0.001), vec2(0.999)));
+			vec4 d3 = texture(TEXTURE, clamp(sample_uv - vec2(0.0, d_off.y), vec2(0.001), vec2(0.999)));
+			tex = tex * 0.44 + (d0 + d1 + d2 + d3) * 0.14;
+		}
 		if (tex.a < 0.01) {
 			COLOR = vec4(0.0);
 		} else {
 			// Watercolor saturation harmonization + ambient color temperature
 			float luma = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
-			vec3 col = mix(vec3(luma), tex.rgb, sat_mult) * ambient_tint;
+			float eff_sat = sat_mult * mix(0.84, 1.0, listener_focus);
+			vec3 col = mix(vec3(luma), tex.rgb, eff_sat) * ambient_tint;
 
 			// Lift pure digital black ink outlines toward scene shadow hue so character lines blend into Song ink paintings
 			float dark_w = pow(clamp(1.0 - luma, 0.0, 1.0), 2.2);
@@ -330,7 +344,8 @@ void fragment() {
 			float a3 = (p3.x >= 0.0 && p3.x <= 1.0 && p3.y >= 0.0 && p3.y <= 1.0) ? texture(TEXTURE, p3).a : 0.0;
 			float edge = clamp(1.0 - (a1 * 0.65 + a2 * 0.35), 0.0, 1.0) * smoothstep(0.15, 0.68, tex.a);
 			edge *= (1.0 - smoothstep(0.90, 1.0, sample_uv.y) * 0.80);
-			col += rim_color * (edge * rim_strength * 0.72);
+			float spk_rim_mul = 1.0 + 0.32 * max(0.0, (listener_focus - 0.5) * 2.0) + voice_energy * 0.18;
+			col += rim_color * (edge * rim_strength * 0.72 * spk_rim_mul);
 
 			float wrap_edge = clamp(1.0 - min(a1, a3), 0.0, 1.0) * smoothstep(0.10, 0.72, tex.a);
 			col = mix(col, ambient_tint * 0.62 + rim_color * 0.42, clamp(wrap_edge * wrap_strength, 0.0, 0.55));
@@ -343,9 +358,15 @@ void fragment() {
 			float ao = smoothstep(0.90, 0.995, sample_uv.y) * foot_ao;
 			col *= (1.0 - clamp(ao, 0.0, 0.55));
 
-			// Atmospheric depth & ankle mist veil
-			float mist_mask = (0.32 + 0.68 * smoothstep(0.60, 0.99, sample_uv.y)) * mist_strength;
-			col = mix(col, mist_color, clamp(mist_mask, 0.0, 0.45));
+			// Subtle natural upper-face warm lash shadow during blink micro-beat
+			if (blink_amount > 0.01) {
+				float eye_band = smoothstep(0.16, 0.22, sample_uv.y) * (1.0 - smoothstep(0.27, 0.32, sample_uv.y)) * (1.0 - smoothstep(0.14, 0.32, abs(sample_uv.x - 0.5)));
+				col *= (1.0 - 0.045 * blink_amount * eye_band);
+			}
+
+			// Atmospheric depth & ankle mist veil + subtle listener recession veil
+			float mist_mask = (0.32 + 0.68 * smoothstep(0.60, 0.99, sample_uv.y)) * mist_strength + 0.07 * (1.0 - listener_focus);
+			col = mix(col, mist_color, clamp(mist_mask, 0.0, 0.48));
 
 			// Subtle shared Song-paper micro-grain anchored in texture space so grain never slides across ink lines
 			vec2 tex_px = floor(sample_uv / max(TEXTURE_PIXEL_SIZE, vec2(0.0001)) * 0.5);
@@ -399,11 +420,23 @@ uniform float grain_strength = 0.024;
 uniform float edge_vignette = 0.14;
 
 void fragment() {
-	float gn = fract(sin(dot(floor(FRAGCOORD.xy * 0.5), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+	vec2 fc = FRAGCOORD.xy;
+	// Song woven silk warp/weft micro-threads + Xuan-paper horizontal laid bamboo lines (`帘纹`)
+	float silk_weave = sin(fc.x * 1.5707963) * sin(fc.y * 1.5707963) * 0.5;
+	float laid_lines = sin(fc.y * 0.7853981) * 0.35;
+	// Soft multi-octave organic fiber mottling
+	vec2 m_uv = UV * 16.0;
+	float mottle = sin(m_uv.x * 1.7 + sin(m_uv.y * 2.1)) * cos(m_uv.y * 1.9 + m_uv.x * 0.8) * 0.45
+		+ sin(m_uv.x * 4.3 - m_uv.y * 3.7) * 0.25;
+	float tex_val = (silk_weave * 0.45 + laid_lines * 0.35 + mottle * 0.55);
+	// Warm sunlit top-left wash & restrained mineral-ink corner framing
+	float sun_tl = (1.0 - smoothstep(0.0, 0.72, distance(UV, vec2(0.08, 0.05)))) * 0.036;
 	vec2 d = UV - vec2(0.5, 0.5);
-	float vig = smoothstep(0.32, 0.88, dot(d, d) * 1.35) * edge_vignette;
-	float shade = clamp(abs(gn) * grain_strength + vig, 0.0, 0.28);
-	vec3 col = (gn >= 0.0) ? glaze_color : (glaze_color * 0.24);
+	float vig = smoothstep(0.30, 0.88, dot(d, d) * 1.38) * edge_vignette;
+	float shade = clamp(abs(tex_val) * grain_strength + vig + sun_tl, 0.0, 0.22);
+	vec3 warm_glaze = glaze_color * vec3(1.04, 1.01, 0.93);
+	vec3 col = mix(glaze_color * 0.26, warm_glaze, smoothstep(-0.35, 0.55, tex_val + sun_tl * 8.0));
+	col = mix(col, vec3(0.11, 0.10, 0.08), clamp(vig * 1.65, 0.0, 0.85));
 	COLOR = vec4(col, shade);
 }
 """
@@ -444,6 +477,10 @@ var _pose_off_y: float = 0.0
 var _pose_foot_offset: float = 0.0
 var _pose_is_bust: bool = false
 var _using_bust_art: bool = false
+var _voice_energy: float = 0.0
+var _blink_cooldown: float = 2.8
+var _blink_phase: float = 0.0
+var _blink_amount: float = 0.0
 
 
 func _ready() -> void:
@@ -504,6 +541,10 @@ func set_speaking(speaking: bool) -> void:
 
 func set_talking(talking: bool) -> void:
 	is_talking = talking
+
+
+func set_voice_energy(val: float) -> void:
+	_voice_energy = clampf(val, 0.0, 1.0)
 
 
 static func visual_profile(p_char_id: String) -> Dictionary:
@@ -1308,6 +1349,19 @@ func _process(delta: float) -> void:
 	_emote_t += delta
 	if _pop_t < 1.0:
 		_pop_t = minf(1.0, _pop_t + delta * 4.5)
+	if _blink_phase > 0.0:
+		_blink_phase += delta / 0.13
+		if _blink_phase >= 1.0:
+			_blink_phase = 0.0
+			_blink_amount = 0.0
+			_blink_cooldown = 3.4 + fmod(float(abs(char_id.hash())) * 0.73 + _t * 0.91, 2.2)
+		else:
+			_blink_amount = sin(_blink_phase * PI)
+	else:
+		_blink_cooldown -= delta
+		if _blink_cooldown <= 0.0:
+			_blink_phase = 0.001
+			_blink_amount = 0.0
 	var target_blend := 1.0 if is_speaking else 0.0
 	_speak_blend = lerpf(_speak_blend, target_blend, minf(1.0, delta * 9.0))
 	if absf(_speak_blend - target_blend) < 0.004:
@@ -1328,37 +1382,37 @@ func _compute_pose_metrics() -> Dictionary:
 	# Base scale anchored at bottom-center (steady when settled; one-shot pop on expression/line change)
 	var speak_scale := lerpf(0.93, 1.03, _speak_blend)
 	var pop := (sin(_pop_t * PI) * (1.0 - _pop_t * 0.35)) if _pop_t < 1.0 else 0.0
-	var sy := 1.0 + pop * 0.024
+	var sy := 1.0 + pop * 0.024 + _voice_energy * 0.0055
 	var sx := 1.0 - pop * 0.010
 	var off_x := 0.0
-	var off_y := 0.0
+	var off_y := -_voice_energy * 1.8 + _blink_amount * 1.4
 	var rot_rad := 0.0
 
 	match expression_id:
 		"happy", "proud":
-			off_y = -pop * 14.0
+			off_y += -pop * 14.0
 		"surprised":
 			var shake_decay := maxf(0.0, 1.0 - _pop_t * 1.15)
 			off_x = sin(_t * 44.0) * 5.0 * shake_decay
-			off_y = -pop * 18.0
+			off_y += -pop * 18.0
 			sy *= 1.0 + pop * 0.03
 		"serious":
 			var lean_dir := 1.0 if facing_right else -1.0
 			off_x = lean_dir * (10.0 * _speak_blend + pop * 10.0)
-			off_y = -pop * 6.0
+			off_y += -pop * 6.0
 			rot_rad = lean_dir * 0.018
 		"shy":
 			rot_rad = (-0.018 if facing_right else 0.018) * pop
-			off_y = -pop * 7.0
+			off_y += -pop * 7.0
 		"angry":
 			var ag_decay := maxf(0.0, 1.0 - _pop_t * 1.15)
 			off_x = sin(_t * 36.0) * 3.5 * ag_decay
-			off_y = -pop * 9.0
+			off_y += -pop * 9.0
 		"sweat", "tired":
-			off_y = 5.0 + pop * 5.0
+			off_y += 5.0 + pop * 5.0
 			rot_rad = -0.018 if facing_right else 0.018
 		_:
-			off_y = -pop * 7.0
+			off_y += -pop * 7.0
 
 	var prof := visual_profile(char_id)
 	var is_closeup := (framing_mode == "bust_closeup")
@@ -1421,6 +1475,10 @@ func _sync_render_layers() -> void:
 		prof["rim_strength"] = clampf(float(prof.get("rim_strength", 0.38)) + flicker, 0.16, 0.65)
 	var b_fade := 0.14 if framing_mode == "bust_closeup" else 0.0
 	apply_env_material_params(_env_material, prof, flip_sign, phase, is_bust, b_fade)
+	if _env_material != null:
+		_env_material.set_shader_parameter("listener_focus", _speak_blend)
+		_env_material.set_shader_parameter("voice_energy", _voice_energy)
+		_env_material.set_shader_parameter("blink_amount", _blink_amount)
 
 	if _sprite_rect != null and is_instance_valid(_sprite_rect):
 		_sprite_rect.texture = _active_tex
@@ -1429,15 +1487,15 @@ func _sync_render_layers() -> void:
 		_sprite_rect.position = Vector2(foot.x - draw_w * 0.5, foot.y - draw_h)
 		_sprite_rect.pivot_offset = Vector2(draw_w * 0.5, draw_h)
 		_sprite_rect.rotation = rot_rad
-		# Speaker clarity vs listener recession
-		var dim_r := 0.70 if framing_mode == "bust_closeup" else 0.76
-		var dim_g := 0.70 if framing_mode == "bust_closeup" else 0.74
-		var dim_b := 0.73 if framing_mode == "bust_closeup" else 0.71
+		# Speaker clarity vs optical listener recession (keep hue clear; shader handles soft defocus + rim)
+		var dim_r := 0.90 if framing_mode == "bust_closeup" else 0.88
+		var dim_g := 0.91 if framing_mode == "bust_closeup" else 0.89
+		var dim_b := 0.94 if framing_mode == "bust_closeup" else 0.92
 		_sprite_rect.modulate = Color(
 			lerpf(dim_r, 1.0, _speak_blend),
 			lerpf(dim_g, 1.0, _speak_blend),
 			lerpf(dim_b, 1.0, _speak_blend),
-			lerpf(0.92, 1.0, _speak_blend)
+			lerpf(0.95, 1.0, _speak_blend)
 		)
 	if _emote_layer != null and is_instance_valid(_emote_layer):
 		_emote_layer.queue_redraw()

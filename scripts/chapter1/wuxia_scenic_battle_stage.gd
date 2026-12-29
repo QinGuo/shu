@@ -2313,6 +2313,18 @@ var _spotlight_peak: float = 0.0
 var _combat_dof_timer: float = 0.0
 var _combat_dof_dur: float = 0.46
 var _combat_dof_peak: float = 0.0
+var _ink_domain_timer: float = 0.0
+var _ink_domain_dur: float = 0.92
+var _ink_domain_peak: float = 0.0
+var _ink_domain_col: Color = Color(0.45, 0.94, 0.86)
+var _impact_flash_timer: float = 0.0
+var _impact_flash_dur: float = 0.068
+var _impact_flash_peak: float = 0.0
+var _impact_uv: Vector2 = Vector2(0.5, 0.52)
+var _water_ripple_timer: float = 0.0
+var _water_ripple_dur: float = 0.65
+var _water_ripple_uv: Vector2 = Vector2(0.5, 0.55)
+var _lantern_blast_timer: float = 0.0
 var _ground_light_timer: float = 0.0
 var _ground_light_dur: float = 0.28
 var _ground_light_peak: float = 0.0
@@ -2503,6 +2515,12 @@ func switch_scenic_stage(next_stage_id: String) -> Dictionary:
 	_scenic_motes.clear()
 	_ember_mats.clear()
 	clear_century_park_battle_decals()
+	_ink_domain_timer = 0.0
+	_ink_domain_peak = 0.0
+	_impact_flash_timer = 0.0
+	_impact_flash_peak = 0.0
+	_water_ripple_timer = 0.0
+	_lantern_blast_timer = 0.0
 	_has_explicit_park_weather_override = false
 	century_park_weather_mood = "sunny"
 	if _realism != null and _realism.has_method("reset_dynamic_scenic_lights_and_materials"):
@@ -2584,7 +2602,13 @@ func _apply_stage_nextgen_profile(stage_id: String) -> void:
 		_century_park_plate_mat.set_shader_parameter("water_red_weight", float(lprof.get("water_red_weight", 0.88)))
 		_century_park_plate_mat.set_shader_parameter("lantern_flicker", float(lprof.get("lantern_flicker", 0.0)))
 		_century_park_plate_mat.set_shader_parameter("canopy_gobo", float(lprof.get("canopy_gobo", 0.0)))
-		_century_park_plate_mat.set_shader_parameter("cas_sharp", float(lprof.get("cas_sharp", 0.24)))
+		var base_cas := float(lprof.get("cas_sharp", 0.24))
+		var taps_cas := int(WuxiaSettingsStore.graphics_profile().get("shadow_taps", 12))
+		var eff_cas := 0.0 if taps_cas <= 4 else (base_cas * 1.15 if taps_cas >= 12 else base_cas * 0.72)
+		_century_park_plate_mat.set_shader_parameter("cas_sharp", eff_cas)
+		_century_park_plate_mat.set_shader_parameter("ink_domain_strength", 0.0)
+		_century_park_plate_mat.set_shader_parameter("impact_flash", 0.0)
+		_century_park_plate_mat.set_shader_parameter("water_ripple_prog", 0.0)
 		_century_park_plate_mat.set_shader_parameter("arena_focus", float(lprof.get("arena_focus", 0.42)))
 		_century_park_plate_mat.set_shader_parameter("haze_color", Vector3(hc.r, hc.g, hc.b))
 		_active_fg_sway = float(lprof.get("fg_sway", 0.45))
@@ -2674,6 +2698,12 @@ uniform vec3 spell_light_col = vec3(0.5, 0.9, 1.0);
 uniform float spell_light_energy = 0.0;
 uniform float cloud_shadow_strength : hint_range(0.0, 1.0) = 0.0;
 uniform float water_blast : hint_range(0.0, 1.5) = 0.0;
+uniform float ink_domain_strength : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 ink_domain_col = vec3(0.45, 0.94, 0.86);
+uniform float impact_flash : hint_range(0.0, 1.0) = 0.0;
+uniform vec2 impact_uv = vec2(0.5, 0.52);
+uniform vec2 water_ripple_uv = vec2(0.5, 0.55);
+uniform float water_ripple_prog : hint_range(0.0, 1.5) = 0.0;
 
 float _eval_cloud_band(vec2 p_uv, float t) {
 	float drift = t * 0.058;
@@ -2697,6 +2727,14 @@ void fragment() {
 			float w_wave1 = sin(UV.y * 82.0 - u_time * 2.1 + UV.x * 16.0);
 			float w_wave2 = cos(UV.x * 58.0 + u_time * 1.5 - UV.y * 24.0);
 			sample_uv = clamp(UV + vec2(w_wave1 * 0.0014, w_wave2 * 0.0007) * water_mask * (1.0 + water_blast * 0.95), vec2(0.001), vec2(0.999));
+			if (water_ripple_prog > 0.005 && water_ripple_prog < 1.05) {
+				vec2 d_wr = (UV - water_ripple_uv) * vec2(1.0, 2.2);
+				float r_wr = length(d_wr);
+				float target_r = water_ripple_prog * 0.24;
+				float band_wr = exp(-pow((r_wr - target_r) / 0.022, 2.0)) * (1.0 - clamp(water_ripple_prog, 0.0, 1.0));
+				vec2 dir_wr = (r_wr > 0.001) ? (d_wr / r_wr) : vec2(1.0, 0.0);
+				sample_uv = clamp(sample_uv + dir_wr * (band_wr * 0.0085 * water_mask), vec2(0.001), vec2(0.999));
+			}
 		}
 	}
 	vec4 base = texture(TEXTURE, sample_uv);
@@ -2734,7 +2772,12 @@ void fragment() {
 		float glint_pin = smoothstep(0.86, 0.99, sin(UV.x * 138.0 - u_time * 3.1 + UV.y * 42.0) * cos(UV.y * 162.0 + u_time * 2.5));
 		float warm_w = clamp(sunset_warmth + night_glow * 0.8 + lantern_flicker * 0.45, 0.0, 1.0);
 		vec3 spark_col = mix(vec3(0.76, 0.92, 1.0), vec3(1.0, 0.88, 0.58), warm_w);
-		col += spark_col * ((shimmer * 0.08 + glint_pin * 0.18 * (1.0 + water_blast * 0.45)) * water_mask);
+		float crest = 0.0;
+		if (water_ripple_prog > 0.005 && water_ripple_prog < 1.05) {
+			float r_wr2 = length((UV - water_ripple_uv) * vec2(1.0, 2.2));
+			crest = exp(-pow((r_wr2 - water_ripple_prog * 0.24) / 0.014, 2.0)) * (1.0 - clamp(water_ripple_prog, 0.0, 1.0)) * 0.34;
+		}
+		col += spark_col * ((shimmer * 0.08 + glint_pin * 0.18 * (1.0 + water_blast * 0.45) + crest) * water_mask);
 	}
 	float lum = dot(col, vec3(0.299, 0.587, 0.114));
 	if (lantern_flicker > 0.01) {
@@ -2773,6 +2816,22 @@ void fragment() {
 		vec2 d_sp = (UV - spell_light_uv) * vec2(1.0, 1.65);
 		float falloff = exp(-dot(d_sp, d_sp) * 32.0);
 		out_col += spell_light_col * (falloff * spell_light_energy * 0.55) * (0.30 + 0.70 * out_col);
+	}
+	if (ink_domain_strength > 0.005) {
+		float d_lum = dot(out_col, vec3(0.299, 0.587, 0.114));
+		vec3 ink_wash = mix(vec3(0.07, 0.09, 0.11), vec3(0.88, 0.84, 0.76), smoothstep(0.06, 0.90, d_lum));
+		out_col = mix(out_col, ink_wash, 0.74 * ink_domain_strength);
+		float perim_d = distance(UV * vec2(1.35, 1.0), focus_uv * vec2(1.35, 1.0));
+		out_col *= (1.0 - smoothstep(0.18, 0.72, perim_d) * 0.26 * ink_domain_strength);
+		out_col += ink_domain_col * (exp(-perim_d * perim_d * 9.0) * 0.14 * ink_domain_strength);
+	}
+	if (impact_flash > 0.005) {
+		vec2 d_im = (UV - impact_uv) * vec2(1.35, 1.0);
+		float ang_im = atan(d_im.y, d_im.x);
+		float rays = smoothstep(0.55, 0.96, abs(sin(ang_im * 26.0))) * smoothstep(0.06, 0.42, length(d_im));
+		float f_lum = dot(out_col, vec3(0.299, 0.587, 0.114));
+		vec3 stark = mix(vec3(0.04, 0.05, 0.07), vec3(0.98, 0.95, 0.88), clamp(smoothstep(0.24, 0.72, f_lum) + rays * 0.45, 0.0, 1.0));
+		out_col = mix(out_col, stark, clamp(impact_flash * 0.68, 0.0, 0.68));
 	}
 	COLOR = vec4(clamp(out_col, vec3(0.0), vec3(1.15)), base.a);
 }
@@ -2870,7 +2929,7 @@ func _sync_fg_occluder_plate_uniforms() -> void:
 	if _painted_plate_fg_mat == null:
 		return
 	if _century_park_plate_mat != null and century_park_cd_enabled:
-		for p_name: String in ["mood_tint", "sunset_warmth", "night_glow", "combat_dof_blur", "focus_uv", "u_time", "lantern_flicker", "arena_focus", "haze_color", "cloud_shadow_strength", "spell_light_uv", "spell_light_col", "spell_light_energy"]:
+		for p_name: String in ["mood_tint", "sunset_warmth", "night_glow", "combat_dof_blur", "focus_uv", "u_time", "lantern_flicker", "arena_focus", "haze_color", "cloud_shadow_strength", "spell_light_uv", "spell_light_col", "spell_light_energy", "ink_domain_strength", "ink_domain_col", "impact_flash", "impact_uv"]:
 			_painted_plate_fg_mat.set_shader_parameter(p_name, _century_park_plate_mat.get_shader_parameter(p_name))
 		_painted_plate_fg_mat.set_shader_parameter("fg_sway_strength", _active_fg_sway)
 		_painted_plate_fg_mat.set_shader_parameter("blast_wind_x", _blast_wind_pos)
@@ -2885,6 +2944,8 @@ func _sync_fg_occluder_plate_uniforms() -> void:
 		_painted_plate_fg_mat.set_shader_parameter("arena_focus", 0.0)
 		_painted_plate_fg_mat.set_shader_parameter("cloud_shadow_strength", 0.0)
 		_painted_plate_fg_mat.set_shader_parameter("spell_light_energy", 0.0)
+		_painted_plate_fg_mat.set_shader_parameter("ink_domain_strength", 0.0)
+		_painted_plate_fg_mat.set_shader_parameter("impact_flash", 0.0)
 
 
 func pulse_combat_wind_blast(world_pos: Vector3, dir_x := 0.0, strength := 0.9, _duration := 0.45) -> void:
@@ -2903,6 +2964,66 @@ func pulse_combat_wind_blast(world_pos: Vector3, dir_x := 0.0, strength := 0.9, 
 		var fall := clampf(1.0 - dist / 6.5, 0.25, 1.0)
 		if st.has_method("nudge_wind_impulse"):
 			st.call("nudge_wind_impulse", out_s * eff_s * 4.4 * fall)
+
+
+func pulse_world_qi_impulse(world_pos: Vector3, dir_xz := Vector2.RIGHT, strength := 0.9) -> void:
+	if not century_park_cd_enabled:
+		return
+	var eff_s := clampf(strength, 0.2, 1.5)
+	pulse_combat_wind_blast(world_pos, dir_xz.x, eff_s)
+	_lantern_blast_timer = maxf(_lantern_blast_timer, 0.55)
+	var uv_p := _project_world_to_plate_uv(Vector3(world_pos.x, 0.02, world_pos.z))
+	_water_ripple_uv = uv_p
+	_water_ripple_timer = _water_ripple_dur
+	if _century_park_plate_mat != null:
+		_century_park_plate_mat.set_shader_parameter("water_ripple_uv", _water_ripple_uv)
+		_century_park_plate_mat.set_shader_parameter("water_ripple_prog", 0.01)
+	if int(WuxiaSettingsStore.graphics_profile().get("shadow_taps", 12)) > 4 and is_instance_valid(_battle_weather_overlay):
+		var w_ov := _battle_weather_overlay as _CenturyParkBattleWeatherDraw
+		var scr_pt := _unproject_to_stage(world_pos + Vector3(0.0, 0.65, 0.0))
+		var d2 := dir_xz.normalized() if dir_xz.length_squared() > 0.001 else Vector2.RIGHT
+		w_ov.spawn_qi_burst(scr_pt, d2, scenic_stage_id, century_park_weather_mood, eff_s)
+
+
+func trigger_ink_domain_shift(world_pos: Vector3, accent_col: Color, duration := 0.92, strength := 0.88) -> void:
+	if not century_park_cd_enabled:
+		return
+	if int(WuxiaSettingsStore.graphics_profile().get("shadow_taps", 12)) <= 4:
+		return
+	_ensure_century_park_plate_shader()
+	_ink_domain_dur = maxf(0.28, duration)
+	_ink_domain_timer = _ink_domain_dur
+	_ink_domain_peak = clampf(strength, 0.0, 1.0)
+	_ink_domain_col = accent_col
+	var uv_p := _project_world_to_plate_uv(world_pos + Vector3(0.0, 0.65, 0.0))
+	if _century_park_plate_mat != null:
+		_century_park_plate_mat.set_shader_parameter("focus_uv", uv_p)
+		_century_park_plate_mat.set_shader_parameter("ink_domain_col", Vector3(accent_col.r, accent_col.g, accent_col.b))
+		_century_park_plate_mat.set_shader_parameter("ink_domain_strength", _ink_domain_peak)
+	if _post_mat != null:
+		_post_mat.set_shader_parameter("ink_domain_accent", Vector3(accent_col.r, accent_col.g, accent_col.b))
+		_post_mat.set_shader_parameter("ink_domain_strength", _ink_domain_peak)
+	_sync_fg_occluder_plate_uniforms()
+
+
+func trigger_wuxia_impact_frame(world_pos: Vector3, accent_col: Color, strength := 0.85) -> void:
+	if not century_park_cd_enabled:
+		return
+	if int(WuxiaSettingsStore.graphics_profile().get("shadow_taps", 12)) <= 4:
+		return
+	_ensure_century_park_plate_shader()
+	_impact_flash_dur = 0.068
+	_impact_flash_timer = _impact_flash_dur
+	_impact_flash_peak = clampf(strength, 0.0, 1.0)
+	_impact_uv = _project_world_to_plate_uv(world_pos + Vector3(0.0, 0.72, 0.0))
+	if _century_park_plate_mat != null:
+		_century_park_plate_mat.set_shader_parameter("impact_uv", _impact_uv)
+		_century_park_plate_mat.set_shader_parameter("impact_flash", _impact_flash_peak)
+	if _post_mat != null:
+		_post_mat.set_shader_parameter("impact_uv", _impact_uv)
+		_post_mat.set_shader_parameter("impact_flash", _impact_flash_peak)
+		_post_mat.set_shader_parameter("ink_domain_accent", Vector3(accent_col.r, accent_col.g, accent_col.b))
+	_sync_fg_occluder_plate_uniforms()
 
 
 func _project_world_to_plate_uv(world_pos: Vector3) -> Vector2:
@@ -2991,7 +3112,7 @@ void fragment() {
 	ALPHA = clamp(a * opacity, 0.0, 0.76);
 }
 """
-	while _century_park_decals.size() >= 18:
+	while _century_park_decals.size() >= 24:
 		var old_d := _century_park_decals.pop_front() as Dictionary
 		var old_n := old_d.get("node", null) as Node3D
 		if is_instance_valid(old_n):
@@ -3022,7 +3143,7 @@ void fragment() {
 	if dir_xz.length_squared() > 0.001:
 		mi.rotation.y = -atan2(dir_xz.y, dir_xz.x)
 	_century_park_decals_root.add_child(mi)
-	_century_park_decals.append({"node": mi, "mat": d_mat, "ttl": 14.0})
+	_century_park_decals.append({"node": mi, "mat": d_mat, "ttl": 180.0})
 
 
 func _ensure_boost_spotlight_overlay() -> void:
@@ -4194,6 +4315,57 @@ func _process(delta: float) -> void:
 			_century_park_plate_mat.set_shader_parameter("combat_dof_blur", 0.0)
 			if _painted_plate_fg_mat != null:
 				_painted_plate_fg_mat.set_shader_parameter("combat_dof_blur", 0.0)
+		if _ink_domain_timer > 0.0:
+			_ink_domain_timer = maxf(0.0, _ink_domain_timer - delta)
+			var id_t := _ink_domain_timer / maxf(0.01, _ink_domain_dur)
+			var id_env := clampf(minf(id_t / 0.28, 1.0) * minf((1.0 - id_t) / 0.14 + 0.18, 1.0), 0.0, 1.0)
+			var id_s := id_env * _ink_domain_peak
+			if _century_park_plate_mat != null:
+				_century_park_plate_mat.set_shader_parameter("ink_domain_strength", id_s)
+			if _painted_plate_fg_mat != null:
+				_painted_plate_fg_mat.set_shader_parameter("ink_domain_strength", id_s)
+			if _post_mat != null:
+				_post_mat.set_shader_parameter("ink_domain_strength", id_s)
+		else:
+			if _century_park_plate_mat != null:
+				_century_park_plate_mat.set_shader_parameter("ink_domain_strength", 0.0)
+			if _painted_plate_fg_mat != null:
+				_painted_plate_fg_mat.set_shader_parameter("ink_domain_strength", 0.0)
+			if _post_mat != null:
+				_post_mat.set_shader_parameter("ink_domain_strength", 0.0)
+		if _impact_flash_timer > 0.0:
+			_impact_flash_timer = maxf(0.0, _impact_flash_timer - delta)
+			var if_r := _impact_flash_timer / maxf(0.01, _impact_flash_dur)
+			var if_s := _impact_flash_peak if if_r > 0.48 else (if_r / 0.48) * _impact_flash_peak
+			if _century_park_plate_mat != null:
+				_century_park_plate_mat.set_shader_parameter("impact_flash", if_s)
+			if _painted_plate_fg_mat != null:
+				_painted_plate_fg_mat.set_shader_parameter("impact_flash", if_s)
+			if _post_mat != null:
+				_post_mat.set_shader_parameter("impact_flash", if_s)
+		else:
+			if _century_park_plate_mat != null:
+				_century_park_plate_mat.set_shader_parameter("impact_flash", 0.0)
+			if _painted_plate_fg_mat != null:
+				_painted_plate_fg_mat.set_shader_parameter("impact_flash", 0.0)
+			if _post_mat != null:
+				_post_mat.set_shader_parameter("impact_flash", 0.0)
+		if _water_ripple_timer > 0.0:
+			_water_ripple_timer = maxf(0.0, _water_ripple_timer - delta)
+			var wr_p := clampf(1.0 - _water_ripple_timer / maxf(0.01, _water_ripple_dur), 0.0, 1.0)
+			if _century_park_plate_mat != null:
+				_century_park_plate_mat.set_shader_parameter("water_ripple_prog", wr_p if _water_ripple_timer > 0.001 else 0.0)
+		elif _century_park_plate_mat != null:
+			_century_park_plate_mat.set_shader_parameter("water_ripple_prog", 0.0)
+		if _lantern_blast_timer > 0.0:
+			_lantern_blast_timer = maxf(0.0, _lantern_blast_timer - delta)
+			if _century_park_plate_mat != null:
+				var lprof_b := (STAGE_LIVING_PLATE_PROFILES.get(scenic_stage_id, STAGE_LIVING_PLATE_PROFILES["stage_pine_cliff"]) as Dictionary)
+				var base_lf := float(lprof_b.get("lantern_flicker", 0.0))
+				var boost_lf := minf(1.2, base_lf + (_lantern_blast_timer / 0.55) * 0.55)
+				_century_park_plate_mat.set_shader_parameter("lantern_flicker", boost_lf)
+				if _painted_plate_fg_mat != null:
+					_painted_plate_fg_mat.set_shader_parameter("lantern_flicker", boost_lf)
 		if _century_park_plate_mat != null:
 			_century_park_plate_mat.set_shader_parameter("u_time", _scenic_time)
 			_century_park_plate_mat.set_shader_parameter("water_blast", water_ripple)
@@ -4257,14 +4429,86 @@ class _CenturyParkBattleWeatherDraw extends Control:
 	var _t: float = 0.0
 	var wind_blast_x: float = 0.0
 	var _wind_drift_accum: float = 0.0
+	var _burst_particles: Array[Dictionary] = []
 
 	func has_micro_ecology() -> bool:
 		return weather_mood != "sunny" or not stage_id.is_empty()
+
+	func spawn_qi_burst(screen_pt: Vector2, dir_2d: Vector2, p_stage_id: String, p_mood: String, strength := 1.0) -> void:
+		var count := 10
+		var col := Color("#9be0a8")
+		var kind := "leaf"
+		if p_mood == "rain" or ("rain" in p_stage_id) or ("wanli" in p_stage_id) or ("waterfall" in p_stage_id):
+			col = Color("#b8e6ff")
+			kind = "drop"
+		elif p_mood == "north_snow" or ("snow" in p_stage_id):
+			col = Color("#eef6ff")
+			kind = "snow"
+		elif ("westlake" in p_stage_id) or ("lotus" in p_stage_id) or ("brocade" in p_stage_id):
+			col = Color("#f6b4c8")
+			kind = "petal"
+		elif p_mood == "autumn_leaves" or ("autumn" in p_stage_id) or ("cangjing" in p_stage_id) or ("ginkgo" in p_stage_id):
+			col = Color("#f5a642")
+			kind = "leaf"
+		elif p_mood == "tianheng_clouds" or ("alchemy" in p_stage_id) or ("jianzhong" in p_stage_id):
+			col = Color("#ffcf6e")
+			kind = "ember"
+		var base_dir := dir_2d.normalized() if dir_2d.length_squared() > 0.01 else Vector2.RIGHT
+		for i in count:
+			while _burst_particles.size() >= 36:
+				_burst_particles.pop_front()
+			var ang := base_dir.angle() + (float(i) - 4.5) * 0.24 + sin(_t * 17.0 + float(i) * 2.3) * 0.18
+			var spd := (120.0 + float((i * 37) % 140)) * clampf(strength, 0.5, 1.4)
+			var life := 0.65 + float(i % 4) * 0.08
+			_burst_particles.append({
+				"pos": screen_pt + Vector2(cos(ang), sin(ang)) * 12.0,
+				"vel": Vector2(cos(ang), sin(ang)) * spd + Vector2(0.0, -75.0 if kind == "ember" else -35.0),
+				"life": life,
+				"max_life": life,
+				"size": 3.4 + float(i % 3) * 1.4,
+				"rot": ang,
+				"col": col,
+				"kind": kind,
+			})
+
+	func _draw_qi_bursts() -> void:
+		for p: Dictionary in _burst_particles:
+			var r := clampf(float(p["life"]) / maxf(0.01, float(p["max_life"])), 0.0, 1.0)
+			var pos: Vector2 = p["pos"]
+			var c: Color = p["col"]
+			var sz := float(p["size"])
+			var rot := float(p["rot"])
+			var k := str(p["kind"])
+			var a := r * 0.85
+			if k == "drop":
+				var v: Vector2 = (p["vel"] as Vector2).normalized()
+				draw_line(pos - v * sz * 2.2, pos + v * sz * 1.4, Color(c.r, c.g, c.b, a), 1.6, true)
+			elif k == "ember" or k == "snow":
+				draw_circle(pos, sz * 1.7, Color(c.r, c.g, c.b, a * 0.24))
+				draw_circle(pos, sz * 0.85, Color(c.r, c.g, c.b, a))
+			else:
+				var d := Vector2(cos(rot), sin(rot)) * (sz * 1.55)
+				draw_line(pos - d, pos + d, Color(c.r, c.g, c.b, a), 2.5, true)
 
 	func step_time(t: float, blast_x := 0.0, dt := 0.016) -> void:
 		_t = t
 		wind_blast_x = blast_x
 		_wind_drift_accum += blast_x * dt * 210.0
+		if not _burst_particles.is_empty():
+			var keep: Array[Dictionary] = []
+			for p: Dictionary in _burst_particles:
+				var nl := float(p["life"]) - dt
+				if nl > 0.0:
+					p["life"] = nl
+					var v: Vector2 = p["vel"]
+					var k := str(p["kind"])
+					var drag := maxf(0.0, 1.0 - dt * 2.4)
+					v = v * drag + Vector2(blast_x * 95.0 + sin(_t * 6.0 + float(p["rot"])) * 24.0, -55.0 if k == "ember" else 110.0) * dt
+					p["vel"] = v
+					p["pos"] = (p["pos"] as Vector2) + v * dt
+					p["rot"] = float(p["rot"]) + dt * 4.2
+					keep.append(p)
+			_burst_particles = keep
 		queue_redraw()
 
 	func _draw_distant_birds(vp: Vector2) -> void:
@@ -4369,6 +4613,7 @@ class _CenturyParkBattleWeatherDraw extends Control:
 		_draw_distant_birds(vp)
 		_draw_incense_wisps(vp)
 		_draw_lantern_fireflies(vp)
+		_draw_qi_bursts()
 		if weather_mood == "sunny":
 			return
 		if weather_mood == "rain":

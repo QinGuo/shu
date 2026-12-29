@@ -14,6 +14,7 @@ const ScenicLivingLayer := preload("res://scripts/chapter1/xiake_scenic_living_l
 const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
 const EndingGalleryScript := preload("res://scripts/chapter1/xiake_ending_gallery.gd")
 const CityPackStreamerCls := preload("res://scripts/chapter1/city_pack_streamer.gd")
+const StoryTheatreCls := preload("res://scripts/chapter1/chapter1_story_theatre_overlay.gd")
 
 const TEX_LU := preload("res://assets/art/chapter1_cast/enemy_lu_chenzhou.webp")
 const TEX_XIE := preload("res://assets/art/chapter1_cast/enemy_xie_qingqiu.webp")
@@ -55,6 +56,17 @@ var _bubble_text_lbl: Label
 var _open_speaker_cid: String = "jiang"
 var _stats_scroll: _EventStatsScrollBar
 var _dlg_box: PanelContainer
+var _living_cg_mat: ShaderMaterial
+var _shade_mat: ShaderMaterial
+var _living_t: float = 0.0
+
+
+func _process(delta: float) -> void:
+	if not visible:
+		return
+	_living_t += delta
+	if _living_cg_mat != null:
+		_living_cg_mat.set_shader_parameter("u_time", _living_t)
 
 
 static func _bind_responsive_card(ov: Control, card: Control, max_w: float, max_h: float) -> void:
@@ -130,6 +142,8 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 		has_story_cg = bg_tex != null
 	if bg_tex == null:
 		bg_tex = StrollEncounters.scene_texture(str(_spec.get("scene_id", "stroll_corridor")))
+	var me_hint := "%s %s %s" % [cg_path, str(_spec.get("scene_id", "")), str(_spec.get("title", ""))]
+	_living_cg_mat = StoryTheatreCls.create_living_cg_material(me_hint)
 	if bg_tex != null:
 		var bg_rect := TextureRect.new()
 		bg_rect.name = "MonthEventBgRect"
@@ -139,10 +153,14 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 		bg_rect.scale = Vector2.ONE
 		bg_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		bg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bg_rect.material = _living_cg_mat
 		root_ctrl.add_child(bg_rect)
 
+	_shade_mat = StoryTheatreCls.create_ink_vignette_material(has_story_cg, Color(0.95, 0.84, 0.60))
 	var shade := ColorRect.new()
-	shade.color = Color(0.05, 0.04, 0.03, 0.14 if has_story_cg else 0.42)
+	shade.name = "MonthEventInkVignette"
+	shade.color = Color.WHITE
+	shade.material = _shade_mat
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root_ctrl.add_child(shade)
@@ -273,8 +291,8 @@ func open_event(session: RefCounted, event_id: String, theme_res: Theme = null) 
 				var cg_tex := load(cg_path) as Texture2D
 				if cg_tex != null:
 					bg_rect_ref.texture = cg_tex
-					if is_instance_valid(shade):
-						shade.color = Color(0.05, 0.04, 0.03, 0.14)
+					if _shade_mat != null:
+						_shade_mat.set_shader_parameter("is_cg", 1.0)
 					if is_instance_valid(stage_layer):
 						stage_layer.visible = false
 					if is_instance_valid(mist_strip):

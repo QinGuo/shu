@@ -9,6 +9,37 @@ const CITY_ROAD := Color("#346653")
 const LABEL_GAP := 9.0
 const FOCUS_RADIUS := 13.0
 const MAX_ZOOM := 3.0
+const SettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
+
+const CHART_LIVING_SCROLL_SHADER_CODE := """shader_type canvas_item;
+uniform float u_time = 0.0;
+uniform float fx_strength : hint_range(0.0, 1.0) = 1.0;
+
+void fragment() {
+	vec4 base = texture(TEXTURE, UV);
+	vec3 col = base.rgb;
+	if (fx_strength > 0.01 && base.a > 0.02) {
+		float cw1 = sin((UV.x * 3.4 + UV.y * 1.8) - u_time * 0.072);
+		float cw2 = cos((UV.x * 1.9 - UV.y * 2.5) - u_time * 0.048 + 1.3);
+		float cloud_m = smoothstep(-0.30, 0.78, cw1 * 0.56 + cw2 * 0.44);
+		col *= mix(1.0, mix(0.92, 1.04, cloud_m), fx_strength);
+		float water_m = smoothstep(-0.02, 0.10, col.b - col.r * 0.88) * smoothstep(-0.03, 0.09, col.g - col.r * 0.94);
+		if (water_m > 0.02) {
+			float rip1 = sin(UV.x * 46.0 + u_time * 1.25 + UV.y * 22.0) * cos(UV.y * 290.0 - u_time * 0.95);
+			float rip2 = sin(UV.x * 84.0 - u_time * 1.05 - UV.y * 38.0) * sin(UV.y * 420.0 + u_time * 1.15);
+			float sh = smoothstep(0.62, 0.96, rip1 * 0.62 + rip2 * 0.38);
+			col += vec3(0.96, 0.92, 0.72) * (sh * 0.048 * water_m * fx_strength);
+		}
+		float lum = dot(col, vec3(0.299, 0.587, 0.114));
+		float warm_m = step(col.b * 1.32, col.r) * step(col.g * 1.06, col.r) * smoothstep(0.48, 0.82, lum);
+		float flk = (sin(u_time * 4.4 + UV.x * 15.0) * 0.6 + sin(u_time * 9.8 - UV.y * 12.0) * 0.4) * 0.08 * fx_strength;
+		col *= (1.0 + warm_m * flk);
+	}
+	COLOR = vec4(clamp(col, vec3(0.0), vec3(1.10)), base.a);
+}
+"""
+
+static var _chart_living_shader: Shader = null
 
 var _atlas: Dictionary
 var _view_map: Dictionary
@@ -25,6 +56,9 @@ var _pan := Vector2.ZERO
 var _drag_start := Vector2.ZERO
 var _dragging := false
 var _moved := false
+var _atmo_t: float = 0.0
+var _chart_canvas: _LivingChartCanvas = null
+var _chart_mat: ShaderMaterial = null
 
 
 func setup(atlas: Dictionary, chart: Texture2D, font: Font, make_marker: Callable) -> void:
@@ -37,6 +71,20 @@ func setup(atlas: Dictionary, chart: Texture2D, font: Font, make_marker: Callabl
 	_font = font
 	clip_contents = true
 	mouse_default_cursor_shape = Control.CURSOR_DRAG
+	if _chart_canvas == null:
+		if _chart_living_shader == null:
+			_chart_living_shader = Shader.new()
+			_chart_living_shader.code = CHART_LIVING_SCROLL_SHADER_CODE
+		_chart_mat = ShaderMaterial.new()
+		_chart_mat.shader = _chart_living_shader
+		_chart_canvas = _LivingChartCanvas.new()
+		_chart_canvas.name = "LivingChartBaseCanvas"
+		_chart_canvas.owner_chart = self
+		_chart_canvas.material = _chart_mat
+		_chart_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_chart_canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(_chart_canvas)
+		move_child(_chart_canvas, 0)
 	for place: Dictionary in _atlas.places:
 		var marker: Button = make_marker.call(place)
 		add_child(marker)
@@ -44,6 +92,22 @@ func setup(atlas: Dictionary, chart: Texture2D, font: Font, make_marker: Callabl
 		_visible_places[place.id] = true
 	resized.connect(_resize_chart)
 	_layout_markers()
+
+
+func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		return
+	var lite_q := int(SettingsStore.graphics_profile().get("shadow_taps", 12)) <= 4
+	if _chart_mat != null:
+		_chart_mat.set_shader_parameter("fx_strength", 0.0 if lite_q else 1.0)
+	if lite_q:
+		return
+	_atmo_t += delta
+	if _chart_mat != null:
+		_chart_mat.set_shader_parameter("u_time", _atmo_t)
+	if is_instance_valid(_chart_canvas):
+		_chart_canvas.queue_redraw()
+	queue_redraw()
 
 
 func show_places(ids: Dictionary) -> void:
@@ -231,7 +295,27 @@ func _draw() -> void:
 	if _chart == null or minf(size.x, size.y) < 16.0:
 		return
 	var rect := _art_rect()
-	draw_texture_rect(_chart, rect, false)
+	if is_instance_valid(_chart_canvas):
+		_chart_canvas.queue_redraw()
+	else:
+		draw_texture_rect(_chart, rect, false)
+	if int(SettingsStore.graphics_profile().get("shadow_taps", 12)) > 4:
+		var par := _pan * 0.18
+		for mi in 3:
+			var mx := fposmod(float(mi) * 0.36 + _atmo_t * (0.012 + float(mi) * 0.004), 1.32) - 0.16
+			var my := 0.22 + float(mi) * 0.22 + sin(_atmo_t * 0.42 + float(mi) * 1.9) * 0.025
+			var mpt := rect.position + Vector2(mx * rect.size.x, my * rect.size.y) + par * 0.85
+			draw_set_transform(mpt, 0.0, Vector2(3.6, 0.42))
+			draw_circle(Vector2.ZERO, minf(size.x, size.y) * 0.075, Color(0.95, 0.94, 0.90, 0.10))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		var b_col := Color(0.18, 0.22, 0.24, 0.44)
+		for bi in 3:
+			var bx := fposmod(float(bi) * 290.0 + _atmo_t * (22.0 + float(bi) * 6.5) + par.x * 1.2, size.x + 120.0) - 60.0
+			var by := size.y * (0.16 + float(bi) * 0.14) + sin(_atmo_t * 0.72 + float(bi) * 2.1) * 9.0 + par.y * 0.6
+			var flap := sin(_atmo_t * 4.8 + float(bi) * 1.9) * 3.8
+			var c := Vector2(bx, by)
+			draw_line(c + Vector2(-5.5, -flap), c, b_col, 1.4, true)
+			draw_line(c, c + Vector2(5.5, -flap), b_col, 1.4, true)
 	_draw_routes(rect)
 	for place: Dictionary in _atlas.places:
 		var coords := _coordinates(place)
@@ -278,3 +362,16 @@ func _draw_routes(rect: Rect2) -> void:
 		else:
 			for index in range(1, points.size()):
 				draw_dashed_line(points[index - 1], points[index], Color(PIN_INK, 0.53), 1.5, 5.0, true, true)
+
+
+class _LivingChartCanvas extends Control:
+	var owner_chart: Control = null
+
+	func _draw() -> void:
+		if owner_chart == null or not is_instance_valid(owner_chart):
+			return
+		var tex: Texture2D = owner_chart.get("_chart") as Texture2D
+		if tex == null or minf(size.x, size.y) < 16.0:
+			return
+		var rect: Rect2 = owner_chart.call("_art_rect") as Rect2
+		draw_texture_rect(tex, rect, false)
