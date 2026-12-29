@@ -12,6 +12,7 @@ signal open_build_requested
 signal closed
 
 const Director := preload("res://scripts/chapter1/sword_tower_director.gd")
+const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
 
 const PAPER := Color(0.97, 0.95, 0.91, 0.92)
 const PAPER_CARD := Color(0.98, 0.96, 0.92, 0.80)
@@ -27,6 +28,7 @@ var _profile: Dictionary = {}
 var _legacy: Dictionary = {}
 var _state: Dictionary = {}
 var _free_practice: bool = true
+var achievements_save_path: String = AchDir.SAVE_PATH
 
 
 func _init() -> void:
@@ -93,13 +95,17 @@ func _rebuild() -> void:
 	for ch: Node in get_children():
 		ch.queue_free()
 
+	var ach_rec := AchDir.load_records(achievements_save_path)
+	var star_map: Dictionary = ach_rec.get("battle_stars", {}) as Dictionary
+	var total_3star := int(ach_rec.get("three_star_battles", 0))
+
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
 	var frame := PanelContainer.new()
 	frame.name = "SwordTowerFrame"
-	var vp := get_viewport_rect().size
+	var vp := get_viewport_rect().size if is_inside_tree() else Vector2(1440.0, 900.0)
 	frame.custom_minimum_size = Vector2(minf(1140.0, maxf(760.0, vp.x - 40.0)), minf(760.0, maxf(520.0, vp.y - 40.0)))
 	frame.add_theme_stylebox_override("panel", _style_box(PAPER, GOLD, 2, 10, 18))
 	center.add_child(frame)
@@ -116,13 +122,14 @@ func _rebuild() -> void:
 	title_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title_v.add_theme_constant_override("separation", 2)
 	title_v.add_child(_lbl("青城论剑塔 · 五层连战（含极境六·七层）", 24, INK))
-	title_v.add_child(_lbl("最高第 %d / %d 层 · 已登顶 %d 次 · 执剑「%s」%s" % [
+	title_v.add_child(_lbl("最高第 %d / %d 层 · 已登顶 %d 次 · 满星 %d 阵 · 执剑「%s」%s" % [
 		int(_legacy.get("tower_best_floor", 0)),
 		Director.total_floor_count(),
 		int(_legacy.get("tower_clears", 0)),
+		total_3star,
 		str(_profile.get("sword_name", "青松木剑")),
 		" ｜ ★ 登顶青城 · 蜀山剑首" if int(_legacy.get("tower_clears", 0)) > 0 else "",
-	], 13, JADE))
+	], 13, JADE, true))
 	hdr.add_child(title_v)
 	hdr.add_child(_btn("剑心行囊 [K]", "TowerBuildButton", func() -> void: open_build_requested.emit(), false))
 	hdr.add_child(_btn("重置塔局", "TowerResetButton", func() -> void: reset_run_requested.emit(), false))
@@ -201,8 +208,13 @@ func _rebuild() -> void:
 		vb.add_child(_lbl(str(fdef["title"]), 17, INK, true))
 		vb.add_child(_lbl(str(fdef["place"]), 14, MUTED, true))
 		vb.add_child(_lbl("守关：" + str(fdef["enemies_desc"]), 14, CRIMSON, true))
-		var st_txt := "★ 已破此层" if is_done else ("▶ 当前层" if is_cur else "待挑战")
-		vb.add_child(_lbl("%s · 赏 %d 钱" % [st_txt, int(fdef["silver"])], 14, JADE if is_done or is_cur else MUTED))
+		var f_stars := AchDir.best_stars_from_map(star_map, ["tower_floor_%d" % fn])
+		var st_txt := ""
+		if f_stars > 0:
+			st_txt = "%s %s" % [AchDir.star_badge_text(f_stars), "已破" if is_done else ("当前" if is_cur else "留星")]
+		else:
+			st_txt = "★ 已破此层" if is_done else ("▶ 当前层" if is_cur else "待挑战")
+		vb.add_child(_lbl("%s · 赏 %d 钱" % [st_txt, int(fdef["silver"])], 14, JADE if (is_done or is_cur or f_stars > 0) else MUTED, true))
 		floors_row.add_child(fp)
 
 	# Status + HP + active boons bar
@@ -322,7 +334,9 @@ func _rebuild() -> void:
 		var ab_vb := VBoxContainer.new()
 		ab_vb.add_theme_constant_override("separation", 3)
 		ab_panel.add_child(ab_vb)
-		ab_vb.add_child(_lbl("%s%s · %s" % [("★ 已破 · " if a_done else ""), str(afdef["title"]), str(afdef["place"])], 16, JADE if a_done else INK, true))
+		var af_stars := AchDir.best_stars_from_map(star_map, ["tower_floor_%d" % afn, "tower_f7" if afn == 7 else ""])
+		var af_prefix := ("%s 已破 · " % AchDir.star_badge_text(af_stars)) if (a_done and af_stars > 0) else (("★ 已破 · " if a_done else (AchDir.star_badge_text(af_stars) + " · " if af_stars > 0 else "")))
+		ab_vb.add_child(_lbl("%s%s · %s" % [af_prefix, str(afdef["title"]), str(afdef["place"])], 16, JADE if (a_done or af_stars > 0) else INK, true))
 		ab_vb.add_child(_lbl("对阵：%s · 赏格 %d 钱" % [str(afdef["enemies_desc"]), int(afdef["silver"])], 14, MUTED, true))
 		var ab_btn := _btn("再战第 %d 层" % afn if a_done else "迎战第 %d 层" % afn, "TowerLaunchApex%dBtn" % afn, func() -> void: launch_floor_requested.emit(afn), apex_unlocked and not a_done, not apex_unlocked)
 		ab_btn.custom_minimum_size.y = 32

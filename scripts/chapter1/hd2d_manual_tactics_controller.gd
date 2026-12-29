@@ -3068,7 +3068,7 @@ func _emit_reactive_tactical_banter(kind: String, speaker_idx: int) -> void:
 				line = "「清风拂荷，正好合你剑路！」"
 				voice_id = "bark_chuxi_duet"
 			"xiaotang":
-				line = "「药针已至，趁现在破他气门！」"
+				line = "「银针已落稳，趁此刻破他气门！」"
 				voice_id = "bark_xiaotang_duet"
 			"yunzhou":
 				line = "「棋眼既开，合击破局！」"
@@ -6188,6 +6188,9 @@ func build_settlement_summary() -> Dictionary:
 		terrain_title = str((_stage.call("get_terrain_spec") as Dictionary).get("title", ""))
 	var out_s := str(_battle.outcome) if _battle != null else ""
 	var b_id := str(_battle.get("id")) if (_battle != null and _battle.get("id") != null) else ""
+	var stage_meta_id := str(_battle.get_meta("scenic_stage_id", "")) if _battle != null else ""
+	if stage_meta_id.is_empty() and is_instance_valid(_view):
+		stage_meta_id = str(_view.get_meta("scenic_stage_id", ""))
 	return {
 		"won": out_s in ["胜", "victory"],
 		"outcome": out_s,
@@ -6208,7 +6211,7 @@ func build_settlement_summary() -> Dictionary:
 		"equipped_title": AchDir.equipped_title_label(),
 		"difficulty": str(SettingsStore.get_val("difficulty", "normal")),
 		"spar_id": str(_battle.get_meta("spar_id", b_id)) if _battle != null else "",
-		"stage_id": str(_battle.get_meta("scenic_stage_id", "")) if _battle != null else "",
+		"stage_id": stage_meta_id,
 		"is_puzzle": _battle != null and _battle.has_meta("puzzle_spec"),
 		"is_tutorial": _battle != null and _battle.has_meta("ch0_tutorial_skirmish"),
 		"all_arts_practice": _all_arts_practice,

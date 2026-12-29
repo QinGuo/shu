@@ -785,5 +785,57 @@ func _mod_tactical_upgrades_and_z_order() -> void:
 			bad_barks.append(bk + ":bad_ogg")
 	_check(bad_barks.is_empty(), "All 10 bespoke tactical/causality Ogg Vorbis barks decode (>0.4s) (bad: %s)" % ",".join(bad_barks))
 
+	# Verify full-game voice closure (manifest >= 851, ch2_01/ch2_02 + xiaotang F0 < 255.0)
+	var m_path := local_vdir.path_join("manifest.json")
+	var m_parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(m_path)) if FileAccess.file_exists(m_path) else null
+	var m_clips: Dictionary = (m_parsed as Dictionary).get("clips", {}) if m_parsed is Dictionary else {}
+	var ch2_keys := ["ch2_01_b00", "ch2_01_b01", "ch2_02_b00", "bark_xiaotang_duet"]
+	var bad_ch2: Array[String] = []
+	for ck: String in ch2_keys:
+		var cp := local_vdir.path_join(ck + ".ogg")
+		if not FileAccess.file_exists(cp):
+			bad_ch2.append(ck + ":missing")
+			continue
+		var st_c := AudioStreamOggVorbis.load_from_buffer(FileAccess.get_file_as_bytes(cp))
+		if st_c == null or st_c.get_length() <= 0.5:
+			bad_ch2.append(ck + ":short_or_bad")
+	var xt_f0 := float((m_clips.get("bark_xiaotang_duet", {}) as Dictionary).get("f0_hz", 999.0))
+	_check(m_clips.size() >= 852 and bad_ch2.is_empty() and xt_f0 >= 175.0 and xt_f0 < 255.0,
+		"Voice manifest closure (>=852 clips, actual=%d), ch2 beats decode (bad=%s), bark_xiaotang_duet f0=%.1f in [175,255)" % [m_clips.size(), ",".join(bad_ch2), xt_f0])
+
+	# Verify star badge helpers, deterministic tower_floor_N meta & overlay star rendering
+	_check(str(AchCls.call("star_badge_text", 3)) == "★★★"
+		and str(AchCls.call("star_badge_text", 2)) == "★★〇"
+		and str(AchCls.call("star_badge_text", 0)) == "",
+		"star_badge_text formats ★★★ / ★★〇 / empty cleanly without missing glyphs")
+	var TowerDirCls := load("res://scripts/chapter1/sword_tower_director.gd") as GDScript
+	var f2_board: RefCounted = TowerDirCls.call("make_floor_board", {"floor": 2}, {}, true)
+	_check(f2_board != null and str(f2_board.get_meta("spar_id", "")) == "tower_floor_2",
+		"SwordTowerDirector floor 2 board stamps deterministic spar_id=tower_floor_2")
+
+	var tmp_ov_ach := "user://smoke_ov_ach_%d.json" % Time.get_ticks_usec()
+	AchCls.call("claim_battle_star_reward", {"won": true, "spar_id": "tower_floor_1", "challenges": [{"done": true}, {"done": true}, {"done": true}]}, tmp_ov_ach)
+	var AchOvCls := load("res://scripts/chapter1/shushan_achievements_overlay.gd") as GDScript
+	var ach_ov := AchOvCls.new() as Control
+	ach_ov.call("present", {}, true, null, tmp_ov_ach)
+	var ach_lbl := ach_ov.find_child("AchProgressLabel", true, false) as Label
+	_check(ach_lbl != null and ach_lbl.text.contains("侠道满星 1 阵"),
+		"ShushanAchievementsOverlay header displays cumulative 侠道满星 count")
+	ach_ov.free()
+
+	var TowerOvCls := load("res://scripts/chapter1/sword_tower_overlay.gd") as GDScript
+	var tw_ov := TowerOvCls.new() as Control
+	tw_ov.set("achievements_save_path", tmp_ov_ach)
+	tw_ov.call("present", {"floor": 2, "cleared_floors": 1, "completed": false, "defeated": false, "boons": [], "oaths": []}, {"sword_name": "青松木剑"}, {"tower_best_floor": 1, "tower_clears": 0}, true)
+	var tw_found_star := false
+	for ch_lbl: Node in tw_ov.find_children("*", "Label", true, false):
+		if (ch_lbl as Label).text.contains("★★★"):
+			tw_found_star = true
+			break
+	_check(tw_found_star, "SwordTowerOverlay floor card renders persisted ★★★ badge")
+	tw_ov.free()
+	if FileAccess.file_exists(tmp_ov_ach):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_ov_ach))
+
 	ctrl.free()
 	print("  [MOD 7 tactical upgrades & z-order] %d ms" % (Time.get_ticks_msec() - t0))

@@ -43,6 +43,7 @@ var _profile: Dictionary = {}
 var _flags: Dictionary = {}
 var _state: Dictionary = {}
 var _last_won_stop: String = ""
+var achievements_save_path: String = AchDir.SAVE_PATH
 var _free_practice: bool = true
 var _selected_stop_id: String = ""
 var _detail_box: VBoxContainer
@@ -144,6 +145,9 @@ func _rebuild() -> void:
 	for ch: Node in get_children():
 		remove_child(ch)
 		ch.queue_free()
+	var ach_rec := AchDir.load_records(achievements_save_path)
+	var star_map: Dictionary = ach_rec.get("battle_stars", {}) as Dictionary
+	var total_3star := int(ach_rec.get("three_star_battles", 0))
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
@@ -173,10 +177,11 @@ func _rebuild() -> void:
 	title_v.add_theme_constant_override("separation", 2)
 	title_v.add_child(_lbl("第二章 · 出蜀入江湖", 21 if narrow else 26, INK, true))
 	var cleared := Director.cleared_count(_progress)
-	_progress_lbl = _lbl("同行同门「%s」 · 执剑「%s」 · 已破江湖三关 %d / 3" % [
+	_progress_lbl = _lbl("同行同门「%s」 · 执剑「%s」 · 已破江湖三关 %d / 3 · 侠道满星 %d 阵" % [
 		str(_profile.get("companion_name", "沈听岚")),
 		str(_profile.get("sword_name", "青松木剑")),
 		cleared,
+		total_3star,
 	], 12 if narrow else 13, JADE, true)
 	title_v.add_child(_progress_lbl)
 	hdr.add_child(title_v)
@@ -376,7 +381,8 @@ func _rebuild() -> void:
 		var vb := VBoxContainer.new()
 		vb.add_theme_constant_override("separation", 2)
 		p.add_child(vb)
-		vb.add_child(_lbl(str(st["title"]), 16, INK, true))
+		var st_stars := AchDir.best_stars_from_map(star_map, [sid])
+		vb.add_child(_lbl(str(st["title"]) + (("  " + AchDir.star_badge_text(st_stars)) if st_stars > 0 else ""), 16, INK, true))
 		vb.add_child(_lbl("守关：%s  ·  %s" % [str(st["boss"]), str(st["place"])], 13, CRIMSON, true))
 		vb.add_child(_lbl("赏格：%s" % str(st["reward_desc"]), 13, JADE, true))
 		var btn_txt := "★ 已破此关（可再战）" if won else ("查看行程与方略" if unlocked else "需先破成都、杭州两关")
@@ -407,7 +413,8 @@ func _rebuild() -> void:
 		var hvb := VBoxContainer.new()
 		hvb.add_theme_constant_override("separation", 2)
 		hp.add_child(hvb)
-		hvb.add_child(_lbl(str(hd["title"]), 15, CRIMSON, true))
+		var hd_stars := AchDir.best_stars_from_map(star_map, [hsid])
+		hvb.add_child(_lbl(str(hd["title"]) + (("  " + AchDir.star_badge_text(hd_stars)) if hd_stars > 0 else ""), 15, CRIMSON, true))
 		hvb.add_child(_lbl("守关：%s  ·  %s" % [str(hd["boss"]), str(hd["reward_desc"])], 13, INK, true))
 		var hbtn := _btn("★ 已破相（可再战）" if hwon else "查看红颜合战 · 破相演武", "Ch2StopBtn_" + hsid, func() -> void:
 			_selected_stop_id = hsid
@@ -431,7 +438,8 @@ func _rebuild() -> void:
 	var th_v := VBoxContainer.new()
 	th_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	th_v.add_theme_constant_override("separation", 1)
-	th_v.add_child(_lbl("★ 终局主线 · 天衡绝顶 · 归寂封剑" + ("（已破阵）" if th_won else ""), 15, CRIMSON))
+	var th_stars := AchDir.best_stars_from_map(star_map, ["ch2_tianheng_summit"])
+	th_v.add_child(_lbl("★ 终局主线 · 天衡绝顶 · 归寂封剑" + ("（已破阵）" if th_won else "") + ((" · " + AchDir.star_badge_text(th_stars)) if th_stars > 0 else ""), 15, CRIMSON, true))
 	th_v.add_child(_lbl("天衡尊者·萧止戈 × 残戏客·莫笑生 · 破除封剑大阵并揭开双煞终局真相（260 钱文 + 楚汐/红缨情义 +15）", 13, INK, true))
 	th_h.add_child(th_v)
 	var th_btn := _btn("★ 已破阵（可再战）" if th_won else "查看终局主线 · 决战天衡", "Ch2StopBtn_ch2_tianheng_summit", func() -> void:
@@ -585,7 +593,9 @@ func _rebuild() -> void:
 				var st_id := str(scd.get("stage_id", ""))
 				var fk := str(scd.get("flag", ""))
 				var done_sc := bool(_flags.get(fk, false))
-				var s_btn := _btn("%s %s · %s" % ["●" if done_sc else "◇", str(scd.get("short", "")), str(scd.get("who", ""))], "Ch2ScenicBtn_" + st_id, func() -> void:
+				var sc_stars := AchDir.best_stars_from_map(star_map, [fk.trim_suffix("_won"), st_id])
+				var sc_lead := AchDir.star_badge_text(sc_stars) if sc_stars > 0 else ("●" if done_sc else "◇")
+				var s_btn := _btn("%s %s · %s" % [sc_lead, str(scd.get("short", "")), str(scd.get("who", ""))], "Ch2ScenicBtn_" + st_id, func() -> void:
 					open_scenic_stage_requested.emit(st_id)
 				, false, false)
 				s_btn.custom_minimum_size.y = 30
@@ -678,7 +688,8 @@ func _rebuild() -> void:
 	var gv := VBoxContainer.new()
 	gv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gv.add_theme_constant_override("separation", 2)
-	gv.add_child(_lbl("★ 二周目 / 破关彩蛋 · 余观涛青松试剑" + ("（已胜出）" if g_won else ""), 17, JADE if guantao_open else MUTED))
+	var g_stars := AchDir.best_stars_from_map(star_map, ["ch2_ngplus_guantao"])
+	gv.add_child(_lbl("★ 二周目 / 破关彩蛋 · 余观涛青松试剑" + ("（已胜出）" if g_won else "") + ((" · " + AchDir.star_badge_text(g_stars)) if g_stars > 0 else ""), 17, JADE if guantao_open else MUTED, true))
 	gv.add_child(_lbl("通关任意周目或破开江湖任意一关即可解锁与余观涛师叔实战讨教。" if not guantao_open else "余观涛师叔已备好青松剑，随时可点击查看招式与接战。", 14, INK if guantao_open else MUTED, true))
 	gh.add_child(gv)
 	gh.add_child(_btn("查看切磋" if guantao_open else "尚未解锁", "Ch2StopBtn_ch2_ngplus_guantao", func() -> void:
@@ -753,13 +764,13 @@ class _JianghuInkWorldMap extends Control:
 		for ch: Node in get_children():
 			ch.queue_free()
 		var pins: Array[Dictionary] = [
-			{"id": "ch2_chengdu_arena", "name": "MapNode_ch2_chengdu_arena", "title": "一 · 成都万里桥", "u": 0.30, "v": 0.44, "won": bool(_progress.get("chengdu_won", false)), "locked": false},
-			{"id": "ch2_hangzhou_pavilion", "name": "MapNode_ch2_hangzhou_pavilion", "title": "二 · 杭州听剑楼", "u": 0.56, "v": 0.56, "won": bool(_progress.get("hangzhou_won", false)), "locked": false},
+			{"id": "ch2_chengdu_arena", "name": "MapNode_ch2_chengdu_arena", "title": "一 · 成都万里桥", "u": 0.34, "v": 0.42, "won": bool(_progress.get("chengdu_won", false)), "locked": false},
+			{"id": "ch2_hangzhou_pavilion", "name": "MapNode_ch2_hangzhou_pavilion", "title": "二 · 杭州听剑楼", "u": 0.57, "v": 0.56, "won": bool(_progress.get("hangzhou_won", false)), "locked": false},
 			{"id": "ch2_ancient_altar", "name": "MapNode_ch2_ancient_altar", "title": "三 · 江南古剑坛", "u": 0.80, "v": 0.36, "won": bool(_progress.get("altar_won", false)), "locked": not _free and not (bool(_progress.get("chengdu_won", false)) and bool(_progress.get("hangzhou_won", false)))},
-			{"id": "_tower", "name": "MapNode_tower", "title": "青城论剑塔", "u": 0.16, "v": 0.24, "won": false, "locked": false},
+			{"id": "_tower", "name": "MapNode_tower", "title": "青城论剑塔", "u": 0.15, "v": 0.22, "won": false, "locked": false},
 		]
 		if _guantao_open:
-			pins.append({"id": "ch2_ngplus_guantao", "name": "MapNode_guantao", "title": "★ 师叔试剑", "u": 0.15, "v": 0.72, "won": bool(_progress.get("guantao_won", false)), "locked": false})
+			pins.append({"id": "ch2_ngplus_guantao", "name": "MapNode_guantao", "title": "★ 师叔试剑", "u": 0.19, "v": 0.78, "won": bool(_progress.get("guantao_won", false)), "locked": false})
 
 		for p: Dictionary in pins:
 			var pid := str(p["id"])
@@ -778,8 +789,8 @@ class _JianghuInkWorldMap extends Control:
 			btn.anchor_bottom = v
 			btn.offset_left = -74
 			btn.offset_right = 74
-			btn.offset_top = -24
-			btn.offset_bottom = 24
+			btn.offset_top = -21
+			btn.offset_bottom = 21
 			var stamp := " [破]" if won else (" [锁]" if locked else "")
 			btn.text = str(p["title"]) + stamp
 			btn.add_theme_font_size_override("font_size", 14)
@@ -865,20 +876,20 @@ class _JianghuInkWorldMap extends Control:
 
 		# Courier Post Trail: Shushan -> Chengdu -> Hangzhou -> Ancient Altar
 		var pts: Array[Vector2] = [
-			Vector2(w * 0.09, h * 0.52),
-			Vector2(w * 0.30, h * 0.44),
-			Vector2(w * 0.56, h * 0.56),
+			Vector2(w * 0.06, h * 0.50),
+			Vector2(w * 0.34, h * 0.42),
+			Vector2(w * 0.57, h * 0.56),
 			Vector2(w * 0.80, h * 0.36),
 		]
 		for i: int in pts.size() - 1:
 			draw_dashed_line(pts[i], pts[i + 1], Color("#8e3929"), 2.5, 8.0)
-		draw_dashed_line(pts[0], Vector2(w * 0.16, h * 0.24), Color("#2d6355"), 2.0, 6.0)
+		draw_dashed_line(pts[0], Vector2(w * 0.15, h * 0.22), Color("#2d6355"), 2.0, 6.0)
 		if _guantao_open:
-			draw_dashed_line(pts[0], Vector2(w * 0.15, h * 0.72), Color("#b88e42"), 2.0, 5.0)
+			draw_dashed_line(pts[0], Vector2(w * 0.19, h * 0.78), Color("#b88e42"), 2.0, 5.0)
 
 		# Starting landmark seal: 蜀山山门
 		var font := get_theme_default_font()
 		draw_circle(pts[0], 11.0, Color("#2d6355"))
 		draw_circle(pts[0], 11.0, Color("#f7eed8"), false, 1.5)
-		draw_string(font, pts[0] + Vector2(-24.0, 26.0), "蜀山山门", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#2e2923"))
+		draw_string(font, Vector2(maxf(8.0, pts[0].x - 24.0), pts[0].y + 25.0), "蜀山山门", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#2e2923"))
 		draw_string(font, Vector2(w - 132.0, 22.0), "蜀道出川万里舆图", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#7c623d"))

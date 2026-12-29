@@ -493,6 +493,7 @@ static func make_ch3_board(chapter: Dictionary, stop_id: String, state: Dictiona
 	board.record_review = true
 	if not board.configure(definition).ok:
 		return null
+	board.set_meta("spar_id", stop_id)
 	if np_route == "iron":
 		board.deploy_count = 1
 

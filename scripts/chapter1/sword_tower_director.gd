@@ -475,6 +475,7 @@ static func make_floor_board(run: Dictionary, state: Dictionary, free_practice: 
 	board.record_review = true
 	if not board.configure(def).ok:
 		return null
+	board.set_meta("spar_id", "tower_floor_%d" % floor_num)
 	if floor_num >= 5 and board.has_method("unlock_wentian_sword_art"):
 		board.call("unlock_wentian_sword_art")
 	if floor_num == 6:

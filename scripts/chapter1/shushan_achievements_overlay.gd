@@ -116,9 +116,10 @@ func _rebuild() -> void:
 	var tot_n := int(_eval.get("total", 10))
 	var st_d: Dictionary = _eval.get("stats", {}) as Dictionary
 	var eq_title := str(_eval.get("equipped_title", ""))
-	var plbl := _lbl("已成名录 %d / %d ｜ 累计胜出 %d 场 · 破招碎盾 %d 次 · 闪电速胜 %d 次" % [
-		un_n, tot_n, int(st_d.get("wins", 0)), int(st_d.get("total_breaks", 0)), int(st_d.get("swift_wins", 0)),
-	], 13, JADE)
+	var three_star_n := Director.total_three_star_battles(_save_path)
+	var plbl := _lbl("已成名录 %d / %d ｜ 累计胜出 %d 场 · 破招 %d 次 · 速胜 %d 次 · 侠道满星 %d 阵" % [
+		un_n, tot_n, int(st_d.get("wins", 0)), int(st_d.get("total_breaks", 0)), int(st_d.get("swift_wins", 0)), three_star_n,
+	], 13, JADE, true)
 	plbl.name = "AchProgressLabel"
 	tv.add_child(plbl)
 	var eq_lbl := _lbl(

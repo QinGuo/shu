@@ -10,6 +10,7 @@ signal closed
 
 const Director := preload("res://scripts/chapter1/shushan_sandbox_arena_director.gd")
 const ScenicStage := preload("res://scripts/chapter1/wuxia_scenic_battle_stage.gd")
+const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
 
 const PAPER := Color("#f5eee0")
 const PAPER_CARD := Color("#ebe1cc")
@@ -21,6 +22,7 @@ const GOLD := Color("#b88e42")
 
 var _cfg: Dictionary = {}
 var _win: PanelContainer
+var achievements_save_path: String = AchDir.SAVE_PATH
 
 
 func _init() -> void:
@@ -110,6 +112,10 @@ func _rebuild() -> void:
 		remove_child(c)
 		c.queue_free()
 
+	var ach_rec := AchDir.load_records(achievements_save_path)
+	var star_map: Dictionary = ach_rec.get("battle_stars", {}) as Dictionary
+	var total_3star := int(ach_rec.get("three_star_battles", 0))
+
 	add_theme_stylebox_override("panel", _style_box(Color(0.05, 0.05, 0.04, 0.72), Color(0, 0, 0, 0), 0, 0, 0))
 
 	var center := CenterContainer.new()
@@ -137,7 +143,7 @@ func _rebuild() -> void:
 	var h_lbl := _lbl("自由演武沙盘 · 自选布阵开战", 24, INK, true)
 	h_lbl.name = "SandboxArenaTitle"
 	title_v.add_child(h_lbl)
-	title_v.add_child(_lbl("任择名景战场、同门搭档、敌手阵型与挑战词条，随时入阵试锋。", 14, JADE, true))
+	title_v.add_child(_lbl("任择名景战场、同门搭档、敌手阵型与挑战词条，随时入阵试锋。 ｜ 侠道满星 %d 阵" % total_3star, 14, JADE, true))
 	hdr.add_child(title_v)
 	hdr.add_child(_btn("合上 [Esc]", "CloseSandboxArenaButton", func() -> void: closed.emit(), false))
 
@@ -217,13 +223,17 @@ func _rebuild() -> void:
 	var cur_sq := str(_cfg.get("squad_id", "squad_cangxuan_guard"))
 	for sq_meta: Dictionary in Director.available_squads():
 		var sqid := str(sq_meta.get("id", ""))
-		sq_flow.add_child(_sel_btn(str(sq_meta.get("title", "")), "SandboxSquadBtn_" + sqid, sqid == cur_sq, func() -> void:
+		var sq_stars := AchDir.best_stars_matching_from_map(star_map, "sandbox_", "_" + sqid)
+		var sq_lbl := ("%s %s" % [str(sq_meta.get("title", "")), AchDir.star_badge_text(sq_stars)]) if sq_stars > 0 else str(sq_meta.get("title", ""))
+		sq_flow.add_child(_sel_btn(sq_lbl, "SandboxSquadBtn_" + sqid, sqid == cur_sq, func() -> void:
 			_cfg["squad_id"] = sqid
 			_rebuild()
 		))
-	var sq_prev := _lbl("当前敌阵：%s ｜ 限 %d 回合决胜" % [
+	var pair_stars := AchDir.best_stars_from_map(star_map, ["sandbox_%s_%s" % [cur_stage_id, cur_sq]])
+	var sq_prev := _lbl("当前敌阵：%s ｜ 限 %d 回合决胜%s" % [
 		str(spec.get("squad_desc", "")),
 		int(spec.get("round_limit", 5)),
+		(" ｜ 本景本阵最高 %s" % AchDir.star_badge_text(pair_stars)) if pair_stars > 0 else "",
 	], 12, INK, true)
 	sq_prev.name = "SandboxSquadPreview"
 	sq_v.add_child(sq_prev)

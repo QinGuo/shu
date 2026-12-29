@@ -31,6 +31,7 @@ var _free_practice: bool = true
 var _use_rec_comp: bool = true
 var _state_dict: Dictionary = {}
 var _frame: PanelContainer = null
+var achievements_save_path: String = AchDir.SAVE_PATH
 
 
 func _init() -> void:
@@ -109,6 +110,10 @@ func _rebuild() -> void:
 	for ch: Node in get_children():
 		ch.queue_free()
 
+	var ach_rec := AchDir.load_records(achievements_save_path)
+	var star_map: Dictionary = ach_rec.get("battle_stars", {}) as Dictionary
+	var total_3star := int(ach_rec.get("three_star_battles", 0))
+
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
@@ -137,7 +142,7 @@ func _rebuild() -> void:
 	tv.add_theme_constant_override("separation", 2)
 	tv.add_child(_lbl("第三章 · 中原武林大会", 20 if narrow else 25, INK))
 	var cleared_n := Director.cleared_count(_progress)
-	var plbl := _lbl("已破中原大会 %d / %d 阵 ｜ 接过三山十派车轮挑剑，问鼎当代剑首！" % [cleared_n, Director.STOPS.size()], 12 if narrow else 13, JADE, true)
+	var plbl := _lbl("已破中原大会 %d / %d 阵 · 侠道满星 %d 阵 ｜ 接过三山十派车轮挑剑，问鼎当代剑首！" % [cleared_n, Director.STOPS.size(), total_3star], 12 if narrow else 13, JADE, true)
 	plbl.name = "Chapter3ProgressLabel"
 	tv.add_child(plbl)
 	var ch2_prog := Ch2Dir.load_progress()
@@ -225,7 +230,8 @@ func _rebuild() -> void:
 		info.add_theme_constant_override("separation", 3)
 		row.add_child(info)
 
-		var badge := "★ 已胜 · " if won else ("未解锁 · " if not unlocked else "")
+		var r_stars := AchDir.best_stars_from_map(star_map, [sid])
+		var badge := ("%s 已胜 · " % AchDir.star_badge_text(r_stars) if r_stars > 0 else "★ 已胜 · ") if won else (("未解锁 · " if not unlocked else (AchDir.star_badge_text(r_stars) + " · " if r_stars > 0 else "")))
 		info.add_child(_lbl("%s%s ｜ %s" % [badge, str(st["title"]), str(st["place"])], 15 if narrow else 16, JADE if won else INK, true))
 		info.add_child(_lbl("对阵名宿：%s ｜ 首选助阵：%s ｜ 赏格：%d 钱文 + 称号「%s」" % [
 			str(st["boss"]), str(st["recommended_label"]), int(st["reward_silver"]), str(st["title_award"]),
@@ -283,7 +289,10 @@ func _rebuild() -> void:
 	np_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	np_info.add_theme_constant_override("separation", 3)
 	np_row.add_child(np_info)
+	var np_stars := AchDir.best_stars_from_map(star_map, [np_id])
 	var np_badge := "★ 已护北关 · " if np_won else ("须先胜第三阵或破天衡绝顶 · " if not np_open else "★ 终章合战 · ")
+	if np_stars > 0:
+		np_badge = AchDir.star_badge_text(np_stars) + " " + np_badge
 	np_info.add_child(_lbl("%s%s ｜ %s" % [np_badge, str(np_st["title"]), str(np_st["place"])], 15 if narrow else 16, JADE if np_won else CRIMSON, true))
 	np_info.add_child(_lbl("对阵大敌：%s ｜ 并肩阵容：%s ｜ 赏格：%d 钱文 + 称号「%s」" % [
 		str(np_st["boss"]), str(np_st["recommended_label"]), int(np_st["reward_silver"]), str(np_st["title_award"]),
@@ -319,8 +328,8 @@ func _rebuild() -> void:
 	np_col.add_child(np_lb)
 
 	# Grand Finale Cross-Chapter Summary Card
-	var ach_eval := AchDir.evaluate_all(_state_dict, _free_practice)
-	var theatre_n := (AchDir.load_records().get("theatre_scenes_viewed", []) as Array).size()
+	var ach_eval := AchDir.evaluate_all(_state_dict, _free_practice, achievements_save_path)
+	var theatre_n := (ach_rec.get("theatre_scenes_viewed", []) as Array).size()
 	var sum_card := PanelContainer.new()
 	sum_card.name = "Chapter3GrandFinaleSummaryCard"
 	sum_card.add_theme_stylebox_override("panel", _style_box(Color("#e8efe8") if np_won else Color("#f4ede0"), GOLD, 2, 8, 12))

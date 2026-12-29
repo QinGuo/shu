@@ -2740,7 +2740,7 @@ func show_battle_settlement(summary: Dictionary) -> void:
 				continue
 			var ch_d := ch_v as Dictionary
 			var done := bool(ch_d.get("done", false))
-			var star_txt := ("★ %s" if done else "○ %s") % str(ch_d.get("title", ""))
+			var star_txt := ("★ %s" if done else "〇 %s") % str(ch_d.get("title", ""))
 			var pill := PanelContainer.new()
 			pill.add_theme_stylebox_override("panel", _panel_style(Color("#362b16") if done else card_bg, Color("#e2b857") if done else card_brd, 8, 1, 6))
 			var sl := _label(star_txt, 13, Color("#ffe48c") if done else tile_cap_col)

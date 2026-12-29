@@ -97,7 +97,7 @@ BATTLE_BARKS: list[tuple[str, str, str, str]] = [
     ("bark_tinglan_guard", "tinglan", "沉稳护阵，寸步不退", "有我在侧，休想伤他分毫。"),
     ("bark_hongying_duet", "hongying", "明快豪爽，挺枪合击", "痛快，看我红缨破阵。"),
     ("bark_chuxi_duet", "chuxi", "真声沉静温润，从容合招", "清风拂荷，正好合你剑路。"),
-    ("bark_xiaotang_duet", "xiaotang", "正常中音真声，明快利落不尖细", "药针已至，趁现在破他气门。"),
+    ("bark_xiaotang_duet", "xiaotang", "正常中音真声，语速平稳温和不尖细", "银针已落稳，趁此刻破他气门。"),
     ("bark_yunzhou_duet", "yunzhou", "儒雅沉着，落子破局", "棋眼既开，合击破局！"),
     ("bark_causality_jinli_tea", "uncle_guantao", "热情爽朗的川西茶肆掌柜高声助阵", "少侠接剑，滚茶泼过去喽！"),
 ]

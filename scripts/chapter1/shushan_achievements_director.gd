@@ -195,6 +195,31 @@ static func total_three_star_battles(path := SAVE_PATH) -> int:
 	return int(load_records(path).get("three_star_battles", 0))
 
 
+static func star_badge_text(stars: int) -> String:
+	if stars <= 0:
+		return ""
+	var s := clampi(stars, 1, 3)
+	return "★".repeat(s) + "〇".repeat(3 - s)
+
+
+static func best_stars_from_map(star_map: Dictionary, keys: Array) -> int:
+	var best := 0
+	for k_v: Variant in keys:
+		var ks := str(k_v).strip_edges()
+		if not ks.is_empty():
+			best = maxi(best, int(star_map.get(ks, 0)))
+	return clampi(best, 0, 3)
+
+
+static func best_stars_matching_from_map(star_map: Dictionary, prefix: String, suffix := "") -> int:
+	var best := 0
+	for k_v: Variant in star_map.keys():
+		var ks := str(k_v)
+		if (prefix.is_empty() or ks.begins_with(prefix)) and (suffix.is_empty() or ks.ends_with(suffix)):
+			best = maxi(best, int(star_map.get(ks, 0)))
+	return clampi(best, 0, 3)
+
+
 static func record_sandbox_squad_win(squad_id: String, path := SAVE_PATH) -> Array[String]:
 	if squad_id.is_empty():
 		return []

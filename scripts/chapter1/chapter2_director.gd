@@ -409,6 +409,7 @@ static func make_ch2_board(stop_id: String, state: Dictionary, free_practice: bo
 	board.record_review = true
 	if not board.configure(def).ok:
 		return null
+	board.set_meta("spar_id", stop_id)
 	if stop_id == "ch2_chengdu_arena":
 		board.set_meta("chengdu_arena_trial", true)
 		board.set_meta("sanctum_trial_kind", "chengdu_arena")

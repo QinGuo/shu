@@ -7684,6 +7684,7 @@ func _open_shushan_spar_battle(spar_id: String, force_free := false) -> void:
 	if board == null:
 		_set_status("无法开启蜀山切磋。", true)
 		return
+	board.set_meta("spar_id", spar_id)
 	var spec: Dictionary = Chapter1Session.SHUSHAN_SPAR_SPECS.get(spar_id, Chapter1Session.SHUSHAN_SPAR_SPECS["spar_pine_cliff"])
 	var scenic_id := WuxiaScenicBattleStage.stage_id_for_battle(spar_id)
 	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
@@ -8064,6 +8065,7 @@ func _launch_westlake_view_battle(view_id: String) -> void:
 	if board == null:
 		_set_status("无法开启西湖十景试剑战局。", true)
 		return
+	board.set_meta("spar_id", "westlake_view_" + view_id)
 	var scenic_id := str(item.get("stage_id", "stage_hangzhou_westlake"))
 	if not CityPackStreamer.is_stage_plate_ready(scenic_id):
 		CityPackStreamer.ensure_stage_plate_loaded(self, scenic_id, _theme_resource, func() -> void: _launch_westlake_view_battle(view_id))
@@ -8346,6 +8348,7 @@ func _launch_bashu_view_battle(view_id: String) -> void:
 	var board := ChengduBashuViewsDirector.make_battle_board(pack, view_id, st, is_free)
 	if board == null:
 		return
+	board.set_meta("spar_id", "bashu_view_" + view_id)
 	_last_battle_launch = {"kind": "bashu_view", "view_id": view_id, "is_free": is_free}
 	_human_duel_formal = not is_free
 	var view := WoodenView.new()
