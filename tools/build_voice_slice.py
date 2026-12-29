@@ -90,6 +90,16 @@ BATTLE_BARKS: list[tuple[str, str, str, str]] = [
     ("bark_moxiaosheng_phantom", "moxiaosheng", "似笑非笑，冷嘲跌宕", "撕下画皮时，唱的不都是同一出荒唐戏？"),
     ("bark_luchenzhou_awaken", "lu_chenzhou", "浑厚阳刚，痛快豪迈", "痛快！万里桥头接我十成重刀！"),
     ("bark_xieqingqiu_awaken", "xie_qingqiu", "从容清雅女中音，不疾不徐", "烟雨起势，跟紧我这十招步法。"),
+    ("bark_jiang_crash", "jiang", "果断沉稳，震退破阵低喝", "震退撞阵，破绽已开！"),
+    ("bark_jiang_borrow", "jiang", "沉着冷峻，借力破敌", "借彼之刃，反破其阵！"),
+    ("bark_jiang_banner_break", "jiang", "清朗果断，一剑破眼", "阵眼已破，敌势瓦解！"),
+    ("bark_tinglan_duet", "tinglan", "冷静干练，剑随风至", "剑随风至，这一剑合得正好。"),
+    ("bark_tinglan_guard", "tinglan", "沉稳护阵，寸步不退", "有我在侧，休想伤他分毫。"),
+    ("bark_hongying_duet", "hongying", "明快豪爽，挺枪合击", "痛快，看我红缨破阵。"),
+    ("bark_chuxi_duet", "chuxi", "真声沉静温润，从容合招", "清风拂荷，正好合你剑路。"),
+    ("bark_xiaotang_duet", "xiaotang", "正常中音真声，明快利落不尖细", "药针已至，趁现在破他气门。"),
+    ("bark_yunzhou_duet", "yunzhou", "儒雅沉着，落子破局", "棋眼既开，合击破局！"),
+    ("bark_causality_jinli_tea", "uncle_guantao", "热情爽朗的川西茶肆掌柜高声助阵", "少侠接剑，滚茶泼过去喽！"),
 ]
 
 PROSE_SPEAKER_CUES: list[tuple[tuple[str, ...], str]] = [

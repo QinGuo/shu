@@ -71,7 +71,7 @@ func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	z_as_relative = false
-	z_index = 1350
+	z_index = 1365
 	var backdrop := StyleBoxFlat.new()
 	backdrop.bg_color = Color(0.16, 0.19, 0.17, 0.36)
 	add_theme_stylebox_override("panel", backdrop)

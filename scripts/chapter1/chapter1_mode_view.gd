@@ -2253,8 +2253,18 @@ func _attach_battle_music_and_manual_tactics(view: Control, header: Node, leave_
 		manual_ctrl.attach(view, inherited_w)
 		manual_ctrl.battle_settled.connect(func(summary: Dictionary) -> void:
 			var feats := ShushanAchievementsDirector.record_battle_feats(summary)
+			var s_rew: Dictionary = summary.get("star_reward", {}) as Dictionary
+			var bonus_sil := int(s_rew.get("bonus_silver", 0))
+			if bonus_sil > 0:
+				_reward_battle_win(_session == null, bonus_sil)
+			var parts: Array[String] = []
+			var s_lbl := str(s_rew.get("label", ""))
+			if not s_lbl.is_empty():
+				parts.append(s_lbl)
 			if not feats.is_empty():
-				_set_status("★ 功业碑立新名录：%s" % "、".join(feats), false)
+				parts.append("★ 功业碑立新名录：%s" % "、".join(feats))
+			if not parts.is_empty():
+				_set_status(" ｜ ".join(parts), false)
 		)
 		manual_ctrl.rematch_requested.connect(_on_battle_rematch_requested)
 		manual_ctrl.practice_tier_cycle_requested.connect(func(next_tier_id: String) -> void:

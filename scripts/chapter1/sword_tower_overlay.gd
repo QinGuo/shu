@@ -33,7 +33,8 @@ func _init() -> void:
 	name = "SwordTowerOverlay"
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	z_index = 49
+	z_as_relative = false
+	z_index = 1355
 	var bd := StyleBoxFlat.new()
 	bd.bg_color = Color(0.16, 0.19, 0.17, 0.36)
 	add_theme_stylebox_override("panel", bd)

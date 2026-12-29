@@ -1,5 +1,13 @@
 # 开发流程与扩展计划
 
+## 2026-12-28 · 侠道三星·阵眼流派与因果入阵（第五轮战术深度与零瑕疵收官）
+
+- **UI 层级与战斗底栏零瑕疵**：修正 `Chapter2JianghuOverlay`（`1350`）遮挡子面板问题，统一设置 `z_as_relative = false` 并分层排序（`SwordTowerOverlay` / `ShushanPuzzleOverlay` / `ShushanDailyTrialOverlay` `1355` < `Chapter1BuildOverlay` `1365` < `Settings` / `Save` / `Codex` `1370` < `StoryTheatreOverlay` `1390`）。修复 `WuxiaBattleHud` `_build()` 与 `_apply_responsive_layout()` 中 `HudActionBox` 宽度（桌面 `-348` / 平板 `-320`，`服药` / `调息` `SIZE_SHRINK_END`），彻底消除 `转向[Q]` / `换兵[E]` 右缘裁切。
+- **三大剑路机制质变**：`松风正剑`（合璧或护翼赠助阵同门 `护体` 2 回合且下招耗气 `-10`）、`听雨快剑`（避开敌方朱砂锁格令其落空时触发 `听雨残影` 回刺 `3` 伤并附 `湿缓`）、`苍崖重剑`（震退撞壁/撞碑/撞人/逼水返还 `+15` 真气并激起邻格 `2` 伤 `震岳余波` + `破绽`）。
+- **敌阵三大协同 AI 与阵眼地面纹章**：在常规手操战局（`_is_standard_tactical_battle()`，保持残局/序章/问天剑坛首领脚本 100% 确定性）实装 `铁卫护主-2`、`牵丝入锁!`、`阵眼鼓舞 & 阵眼崩裂`；并在 [wuxia_tactical_hex_grid.gd](../scripts/chapter1/wuxia_tactical_hex_grid.gd) 绘制淡金双环菱纹 `阵眼` 地面光环（击破后即时消散），头顶状态同步标注 `阵眼`。
+- **三星侠道绝技评定与赏银持久化**：新增 `evaluate_battle_challenges()`（`破阵克敌` / `巧破杀招` / `破背合璧`）与 `ShushanAchievementsDirector.claim_battle_star_reward()`（首成三星 `+28 文`、二星 `+12 文`、常规复战三星 `+6 文`，持久化 `battle_stars` 与 `three_star_battles`，保持既有 25 项 `ACHIEVEMENTS` 不变式），在战中 `★侠道` 徽标与结算卷轴 `SettlementChallengesRow` 实时展示。
+- **江湖因果入阵、打击感与 10 条专属战中语音**：实装蜀山《两盏旧茶》、锦官城「锦里茶肆泼茶助阵」（前排 `湿缓` + `破绽` + 本合震退 `+1`）、临安城「西湖画舫琴音破雾」（破锁回气）、药谷「百草香囊」（危机半血回血清暗伤）；强化撞壁/借刀非对称顿帧、`shield_break` 音效与镜头冲拳；使用本地 `VoxCPM2` 增量补录 10 条专属 Ogg Vorbis 战中接话/因果短语音（`bark_jiang_crash`、`bark_jiang_borrow`、`bark_jiang_banner_break`、`bark_tinglan_duet`、`bark_tinglan_guard`、`bark_hongying_duet`、`bark_chuxi_duet`、`bark_xiaotang_duet`、`bark_yunzhou_duet`、`bark_causality_jinli_tea`），`manifest.json` 扩展至 **848** 条流式语音（包体零膨胀）。
+
 ## 2026-12-27 · 听雨断闸·此世剑印（第四轮超高/高 ROI 全量打磨）
 
 - **ROI #1 · 第五章杭州《十招听雨·孤山叠单》体验对齐**：

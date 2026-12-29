@@ -21,6 +21,7 @@ const WuxiaVfx := preload("res://scripts/chapter1/hd2d_wuxia_vfx.gd")
 const WuxiaHexGrid := preload("res://scripts/chapter1/wuxia_tactical_hex_grid.gd")
 const CourtyardRealism := preload("res://scripts/chapter1/courtyard_realism_enhancer.gd")
 const WuxiaAudio := preload("res://scripts/chapter1/wuxia_combat_audio.gd")
+const SettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
 const SHADER_CINEMATIC_POST := preload("res://scripts/chapter1/hd2d_cinematic_post.gdshader")
 const ForegroundOcc := preload("res://scripts/chapter1/wuxia_foreground_occluder.gd")
 
@@ -1283,6 +1284,7 @@ func _apply_weather_info(info: Dictionary) -> void:
 	if _painted_plate_mode:
 		_ensure_painted_sky_transparent()
 	if _post_mat != null:
+		_post_mat.set_shader_parameter("cas_sharp", _effective_post_cas_sharp())
 		match pid:
 			"sunset_glow":
 				_post_mat.set_shader_parameter("bloom_strength", 0.10)
@@ -1323,6 +1325,15 @@ func set_damage_previews(preview_map: Dictionary) -> void:
 	_update_tags()
 
 
+func _effective_post_cas_sharp() -> float:
+	var taps := int(SettingsStore.graphics_profile().get("shadow_taps", 12))
+	if taps >= 12:
+		return 0.26
+	if taps >= 6:
+		return 0.12
+	return 0.0
+
+
 func _emit_century_park_clash_fx(atk_pos: Vector3, tgt_pos: Vector3, primary_col: Color, secondary_col: Color, decal_kind: String, tilt_deg := 24.0, is_heavy := false) -> void:
 	var cp_flag: Variant = get("century_park_cd_enabled")
 	if not (cp_flag is bool and (cp_flag as bool)):
@@ -1331,8 +1342,13 @@ func _emit_century_park_clash_fx(atk_pos: Vector3, tgt_pos: Vector3, primary_col
 		_vfx.call("spawn_century_park_ribbon_slash_3d", tgt_pos + Vector3(0.0, 0.88, 0.0), atk_pos, primary_col, secondary_col, tilt_deg, 1.28 if is_heavy else 1.08, is_heavy)
 	if has_method("spawn_century_park_battle_decal"):
 		call("spawn_century_park_battle_decal", tgt_pos, decal_kind, primary_col, Vector2(tgt_pos.x - atk_pos.x, tgt_pos.z - atk_pos.z))
+	if has_method("pulse_world_qi_impulse"):
+		var imp_dir := Vector2(tgt_pos.x - atk_pos.x, tgt_pos.z - atk_pos.z)
+		call("pulse_world_qi_impulse", tgt_pos, imp_dir, 1.15 if is_heavy else 0.72)
 	if is_heavy and has_method("trigger_boost_spotlight"):
 		call("trigger_boost_spotlight", tgt_pos, primary_col, 0.44, 0.90)
+	if is_heavy and has_method("trigger_wuxia_impact_frame"):
+		call("trigger_wuxia_impact_frame", tgt_pos, primary_col, 0.85)
 
 
 func trigger_impact_juice(attacker_idx: int, defender_indices: Array[int], heavy := false, callout := "", accent_hex := "") -> void:
@@ -1486,6 +1502,8 @@ func play_style_signature_fx(attacker_idx: int, defender_indices: Array[int], st
 	if has_method("trigger_boost_spotlight"):
 		var s_col := Color("#66e2b4") if style_id == "style_songfeng" else (Color("#68d8ff") if style_id == "style_tingyu" else Color("#ffb258"))
 		call("trigger_boost_spotlight", tgt_pos, s_col, 0.48, 1.0 if is_sig else 0.78)
+		if is_sig and has_method("trigger_ink_domain_shift"):
+			call("trigger_ink_domain_shift", tgt_pos, s_col, 0.88, 0.84)
 	var sig_col := Color("#66e2b4") if style_id == "style_songfeng" else (Color("#68d8ff") if style_id == "style_tingyu" else Color("#ffb258"))
 	var sig_dec := "lotus_frost" if style_id == "style_songfeng" else ("impact_crater" if style_id == "style_cangya" else "sword_slash")
 	_emit_century_park_clash_fx(atk_pos, tgt_pos, sig_col, sig_col.lightened(0.28), sig_dec, 26.0, is_sig)
@@ -2186,6 +2204,7 @@ func _process(delta: float) -> void:
 	_step_camera_rig_smoothing(delta)
 	if _post_mat != null:
 		_post_mat.set_shader_parameter("skill_vignette", _vignette_alpha)
+		_post_mat.set_shader_parameter("cas_sharp", _effective_post_cas_sharp())
 	if _realism != null:
 		var wt := _realism.get_wind_time()
 		var wg := _realism.get_wind_gust()
@@ -4984,8 +5003,9 @@ func _play_hit_reaction(hit: Dictionary, remaining: int) -> void:
 
 		var actor := _actors[idx]
 		var falls := remaining == 0 and not _keep_defeated_fighter(idx)
+		var form_lbl_pop := str(hit.get("form_label", ""))
+		var is_tactical_crash := ("借刀误伤" in form_lbl_pop) or ("撞人破背" in form_lbl_pop) or ("撞壁破背" in form_lbl_pop) or ("撞阵破背" in form_lbl_pop) or ("撞碑引雷" in form_lbl_pop)
 		if _live_battle and not bool(_battle.units[idx].get("cargo", false)):
-			var form_lbl_pop := str(hit.get("form_label", ""))
 			var pop_offset := Vector3(0.16 if is_backstab else 0.0, 1.32, 0.0)
 			if "借刀误伤" in form_lbl_pop:
 				_add_pop(target_pos + pop_offset, "借刀! −%d" % int(hit.damage), Color("#ff8a54"), 0.0, true, "break")
@@ -5033,6 +5053,15 @@ func _play_hit_reaction(hit: Dictionary, remaining: int) -> void:
 				_vfx.spawn_clash_sparks(target_pos + Vector3(0, 0.90, 0), Color("#fff2a6"), 1.05, impact_dir)
 				_vfx.directional_camera_punch(impact_dir, 0.065, -0.07, 0.18)
 			_standees[idx].play_parry_block(impact_dir, reaction)
+		elif is_tactical_crash and remaining > 0:
+			_apply_asymmetric_hitstop(attacker_idx, [idx], 0.092, true)
+			if _wuxia_audio != null:
+				_wuxia_audio.play_cue("shield_break", 0.9)
+				_wuxia_audio.play_cue("heavy_staff_slam", 0.4)
+			if _vfx != null:
+				_vfx.spawn_clash_sparks(target_pos + Vector3(0, 0.85, 0), Color("#ffbe5c"), 1.15, impact_dir, true)
+				_vfx.directional_camera_punch(impact_dir, 0.135, -0.17, 0.30)
+			_standees[idx].play_backstab_hit(impact_dir, remaining, reaction)
 		elif is_backstab and remaining > 0:
 			_apply_asymmetric_hitstop(attacker_idx, [idx], 0.088, true)
 			if _wuxia_audio != null:

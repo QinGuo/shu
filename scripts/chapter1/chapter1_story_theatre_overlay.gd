@@ -13,6 +13,128 @@ const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
 const WuxiaVoiceStreamer := preload("res://scripts/chapter1/wuxia_voice_streamer.gd")
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
 const CityPackStreamerCls := preload("res://scripts/chapter1/city_pack_streamer.gd")
+const SettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
+
+const LIVING_CG_SHADER_CODE := """shader_type canvas_item;
+uniform float u_time = 0.0;
+uniform float motion_strength : hint_range(0.0, 1.0) = 1.0;
+uniform float fire_flicker : hint_range(0.0, 1.0) = 0.0;
+uniform float water_shimmer : hint_range(0.0, 1.0) = 0.0;
+uniform float cas_sharp : hint_range(0.0, 0.4) = 0.18;
+
+void fragment() {
+	vec2 uv = UV;
+	if (motion_strength > 0.01) {
+		// Gentle breathing zoom + pan so borders never clip
+		vec2 drift = vec2(sin(u_time * 0.19) * 0.0055, cos(u_time * 0.13) * 0.0038) * motion_strength;
+		uv = (uv - vec2(0.5)) / (1.0 + 0.018 * motion_strength) + vec2(0.5) + drift;
+		// Peripheral hair/silk/foliage micro-wave (center faces remain rock-solid!)
+		float edge_m = smoothstep(0.24, 0.56, distance(UV, vec2(0.5, 0.42)));
+		float hem_m = smoothstep(0.62, 0.96, UV.y);
+		float sway_m = max(edge_m * 0.8, hem_m) * motion_strength;
+		uv.x += sin(u_time * 1.45 + UV.y * 7.5 + UV.x * 3.8) * 0.0011 * sway_m;
+		uv = clamp(uv, vec2(0.001), vec2(0.999));
+	}
+	vec4 base = texture(TEXTURE, uv);
+	vec3 col = base.rgb;
+	if (cas_sharp > 0.01) {
+		vec2 px = TEXTURE_PIXEL_SIZE;
+		vec3 n_avg = (
+			texture(TEXTURE, uv + vec2(px.x, 0.0)).rgb +
+			texture(TEXTURE, uv - vec2(px.x, 0.0)).rgb +
+			texture(TEXTURE, uv + vec2(0.0, px.y)).rgb +
+			texture(TEXTURE, uv - vec2(0.0, px.y)).rgb
+		) * 0.25;
+		col = clamp(col + clamp(col - n_avg, vec3(-0.08), vec3(0.08)) * cas_sharp, vec3(0.0), vec3(1.0));
+	}
+	float lum = dot(col, vec3(0.299, 0.587, 0.114));
+	if (fire_flicker > 0.01) {
+		float warm_m = step(col.b * 1.28, col.r) * step(col.g * 1.05, col.r) * smoothstep(0.46, 0.82, lum);
+		float flk = (sin(u_time * 4.8 + uv.x * 16.0) * 0.6 + sin(u_time * 10.3 - uv.y * 11.0) * 0.4) * 0.11 * fire_flicker;
+		col *= (1.0 + warm_m * flk);
+	}
+	if (water_shimmer > 0.01 && UV.y > 0.48) {
+		float cool_m = smoothstep(-0.03, 0.10, col.b - col.r * 0.92) * smoothstep(0.48, 0.66, UV.y);
+		float gl = smoothstep(0.68, 0.96, sin(uv.x * 76.0 + u_time * 2.1) * cos(uv.y * 104.0 - u_time * 1.6));
+		col += vec3(0.82, 0.94, 0.98) * (gl * 0.12 * cool_m * water_shimmer);
+	}
+	COLOR = vec4(clamp(col, vec3(0.0), vec3(1.08)), base.a);
+}
+"""
+
+const THEATRE_INK_VIGNETTE_SHADER_CODE := """shader_type canvas_item;
+uniform float is_cg : hint_range(0.0, 1.0) = 0.0;
+uniform float focus_side : hint_range(-1.0, 1.0) = 0.0;
+uniform vec3 speaker_halo_col = vec3(0.95, 0.82, 0.56);
+
+void fragment() {
+	float top_ink = (1.0 - smoothstep(0.0, 0.13, UV.y)) * 0.24;
+	float bot_ink = smoothstep(0.58, 0.96, UV.y) * mix(0.44, 0.34, is_cg);
+	float mid_base = mix(0.08, 0.03, is_cg);
+	float ink_a = clamp(mid_base + top_ink + bot_ink, 0.0, 0.64);
+	vec3 ink_col = vec3(0.06, 0.055, 0.05);
+	float halo_a = 0.0;
+	if (is_cg < 0.5 && abs(focus_side) > 0.05) {
+		float spk_x = (focus_side < 0.0) ? 0.23 : 0.77;
+		float lst_x = (focus_side < 0.0) ? 0.77 : 0.23;
+		float d_lst = distance(UV * vec2(1.15, 1.0), vec2(lst_x * 1.15, 0.46));
+		ink_a = clamp(ink_a + (1.0 - smoothstep(0.18, 0.56, d_lst)) * 0.12, 0.0, 0.68);
+		float d_spk = distance(UV * vec2(1.15, 1.0), vec2(spk_x * 1.15, 0.44));
+		halo_a = exp(-d_spk * d_spk * 6.5) * 0.13;
+	}
+	vec3 out_col = mix(ink_col, speaker_halo_col, clamp(halo_a / max(0.001, ink_a + halo_a), 0.0, 0.85));
+	float out_a = clamp(ink_a + halo_a * 0.55, 0.0, 0.72);
+	COLOR = vec4(out_col, out_a);
+}
+"""
+
+static var _living_cg_shader: Shader = null
+static var _ink_vignette_shader: Shader = null
+
+
+static func create_living_cg_material(scene_hint: String) -> ShaderMaterial:
+	if _living_cg_shader == null:
+		_living_cg_shader = Shader.new()
+		_living_cg_shader.code = LIVING_CG_SHADER_CODE
+	var mat := ShaderMaterial.new()
+	mat.shader = _living_cg_shader
+	var low := scene_hint.to_lower()
+	var high_q := int(SettingsStore.graphics_profile().get("shadow_taps", 12)) >= 12
+	var lite_q := int(SettingsStore.graphics_profile().get("shadow_taps", 12)) <= 4
+	var has_fire := ("fire" in low) or ("night" in low) or ("market" in low) or ("teahouse" in low) or ("lantern" in low) or ("火" in low) or ("灯" in low) or ("茶寮" in low) or ("夜" in low)
+	var has_water := ("bridge" in low) or ("river" in low) or ("rain" in low) or ("westlake" in low) or ("hangzhou" in low) or ("sluice" in low) or ("wanli" in low) or ("桥" in low) or ("雨" in low) or ("湖" in low) or ("水" in low)
+	mat.set_shader_parameter("motion_strength", 0.0 if lite_q else 1.0)
+	mat.set_shader_parameter("fire_flicker", 1.0 if has_fire else 0.0)
+	mat.set_shader_parameter("water_shimmer", 1.0 if has_water else 0.0)
+	mat.set_shader_parameter("cas_sharp", 0.18 if high_q else 0.0)
+	return mat
+
+
+static func create_ink_vignette_material(is_cg_flag: bool, halo_col: Color) -> ShaderMaterial:
+	if _ink_vignette_shader == null:
+		_ink_vignette_shader = Shader.new()
+		_ink_vignette_shader.code = THEATRE_INK_VIGNETTE_SHADER_CODE
+	var mat := ShaderMaterial.new()
+	mat.shader = _ink_vignette_shader
+	mat.set_shader_parameter("is_cg", 1.0 if is_cg_flag else 0.0)
+	mat.set_shader_parameter("focus_side", 0.0)
+	mat.set_shader_parameter("speaker_halo_col", Vector3(halo_col.r, halo_col.g, halo_col.b))
+	return mat
+
+
+static func mote_kind_for_hint(scene_hint: String) -> String:
+	var low := scene_hint.to_lower()
+	if ("fire" in low) or ("火" in low) or ("焚" in low) or ("alchemy" in low):
+		return "ember"
+	if ("snow" in low) or ("frost" in low) or ("north_pass" in low) or ("雪" in low) or ("霜" in low):
+		return "snow"
+	if ("rain" in low) or ("teahouse" in low) or ("tingyu" in low) or ("corridor" in low) or ("雨" in low):
+		return "rain"
+	if ("ginkgo" in low) or ("autumn" in low) or ("maple" in low) or ("银杏" in low) or ("秋" in low) or ("枫" in low):
+		return "ginkgo"
+	if ("chuxi" in low) or ("westlake" in low) or ("baishi" in low) or ("lotus" in low) or ("拜师" in low) or ("荷" in low):
+		return "blossom"
+	return "dust"
 
 const PAPER := Color("#f7efe0")
 const INK := Color("#2a221b")
@@ -51,6 +173,10 @@ var _choices_scroll: ScrollContainer
 var _early_confirm_panel: PanelContainer
 var _early_card_panel: PanelContainer
 var _bg_rect: TextureRect
+var _living_cg_mat: ShaderMaterial
+var _shade_mat: ShaderMaterial
+var _motes_layer: Control
+var _living_t: float = 0.0
 var _fx_flash_rect: ColorRect
 var _has_story_cg: bool = false
 var _ken_burns_t: float = 0.0
@@ -79,7 +205,7 @@ func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	z_as_relative = false
-	z_index = 1360
+	z_index = 1390
 	var bg := StyleBoxFlat.new()
 	bg.bg_color = Color(0.16, 0.19, 0.17, 0.56)
 	add_theme_stylebox_override("panel", bg)
@@ -188,6 +314,8 @@ func _build_ui() -> void:
 	var has_story_cg := not cg_path.is_empty() and ResourceLoader.exists(cg_path)
 	_has_story_cg = has_story_cg
 	var active_bg_path := cg_path if has_story_cg else resolve_backdrop_path(bd_path)
+	var scene_hint := "%s %s %s %s" % [active_bg_path, cg_path, str(_scene_def.get("title", "")), str(_scene_def.get("scene_id", ""))]
+	_living_cg_mat = create_living_cg_material(scene_hint)
 	if ResourceLoader.exists(active_bg_path):
 		var bg_rect := TextureRect.new()
 		bg_rect.texture = load(active_bg_path) as Texture2D
@@ -195,14 +323,29 @@ func _build_ui() -> void:
 		bg_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		bg_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		bg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bg_rect.material = _living_cg_mat
 		stage.add_child(bg_rect)
 		_bg_rect = bg_rect
 
+	var env_ctx_init := _infer_env_lighting()
+	var init_prof := ActorCls.environment_profile(str(env_ctx_init["scene_id"]), str(env_ctx_init["tod_id"]), str(env_ctx_init["weather_id"]))
+	var init_halo := init_prof.get("rim_color", Color(0.95, 0.82, 0.56)) as Color
+	_shade_mat = create_ink_vignette_material(has_story_cg, init_halo)
 	var shade := ColorRect.new()
-	shade.color = Color(0.08, 0.07, 0.06, 0.14 if has_story_cg else 0.42)
+	shade.name = "StoryInkVignette"
+	shade.color = Color.WHITE
+	shade.material = _shade_mat
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(shade)
+
+	var motes_l := _StoryLivingMotesLayer.new()
+	motes_l.name = "StoryLivingMotesLayer"
+	motes_l.mote_kind = mote_kind_for_hint(scene_hint)
+	motes_l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	motes_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(motes_l)
+	_motes_layer = motes_l
 	if not cg_path.is_empty() and not has_story_cg:
 		CityPackStreamerCls.ensure_sword_arts_loaded(self, func() -> void:
 			if is_instance_valid(self) and is_instance_valid(_bg_rect) and ResourceLoader.exists(cg_path):
@@ -210,8 +353,8 @@ func _build_ui() -> void:
 				if cg_tex != null:
 					_bg_rect.texture = cg_tex
 					_has_story_cg = true
-					if is_instance_valid(shade):
-						shade.color = Color(0.08, 0.07, 0.06, 0.14)
+					if _shade_mat != null:
+						_shade_mat.set_shader_parameter("is_cg", 1.0)
 					if is_instance_valid(_hero_slot):
 						_hero_slot.visible = false
 					if is_instance_valid(_npc_slot):
@@ -742,6 +885,20 @@ func _open_history_panel() -> void:
 func _process(delta: float) -> void:
 	if not visible:
 		return
+	_living_t += delta
+	if _living_cg_mat != null:
+		_living_cg_mat.set_shader_parameter("u_time", _living_t)
+	if is_instance_valid(_motes_layer):
+		_motes_layer.call("step_time", _living_t)
+	var v_e := WuxiaVoiceStreamer.sample_voice_energy_on(self)
+	if v_e <= 0.001 and not _typing_done:
+		v_e = 0.32 * absf(sin(_typing_chars * 1.35))
+	if is_instance_valid(_hero_actor):
+		var h_spk := bool(_hero_actor.get("is_speaking"))
+		_hero_actor.call("set_voice_energy", v_e if h_spk else 0.0)
+	if is_instance_valid(_npc_actor):
+		var n_spk := bool(_npc_actor.get("is_speaking"))
+		_npc_actor.call("set_voice_energy", v_e if n_spk else 0.0)
 	if is_instance_valid(_bg_rect) and _bg_rect.size.x > 16.0 and _bg_rect.size.y > 16.0:
 		_bg_rect.pivot_offset = _bg_rect.size * 0.5
 		_bg_rect.scale = Vector2.ONE
@@ -1075,20 +1232,23 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 
 	var hero_speaking := (spk == "江砚秋" and kind != "narration")
 	var npc_speaking := (kind == "dialogue" and not hero_speaking)
+	if _shade_mat != null:
+		var f_side := -1.0 if hero_speaking else (1.0 if npc_speaking else 0.0)
+		_shade_mat.set_shader_parameter("focus_side", f_side)
 	if is_instance_valid(_hero_actor):
 		_hero_actor.call("set_speaking", hero_speaking)
 		_hero_actor.call("set_expression", str(b.get("hero_expr", "neutral")), "none", play_sfx, false)
 		if _hero_actor.size.y > 4.0:
 			_hero_actor.pivot_offset = Vector2(_hero_actor.size.x * 0.5, _hero_actor.size.y)
 		_hero_actor.scale = Vector2(1.025, 1.025) if hero_speaking else Vector2.ONE
-		_hero_actor.modulate = Color.WHITE if hero_speaking else Color(0.84, 0.84, 0.87, 1.0)
+		_hero_actor.modulate = Color.WHITE if hero_speaking else Color(0.95, 0.96, 0.98, 1.0)
 	if is_instance_valid(_npc_actor):
 		_npc_actor.call("set_speaking", npc_speaking)
 		_npc_actor.call("set_expression", str(b.get("npc_expr", "happy")), str(b.get("npc_emote", "sparkle")), play_sfx or _beat_idx == 0, false)
 		if _npc_actor.size.y > 4.0:
 			_npc_actor.pivot_offset = Vector2(_npc_actor.size.x * 0.5, _npc_actor.size.y)
 		_npc_actor.scale = Vector2(1.025, 1.025) if npc_speaking else Vector2.ONE
-		_npc_actor.modulate = Color.WHITE if npc_speaking else Color(0.84, 0.84, 0.87, 1.0)
+		_npc_actor.modulate = Color.WHITE if npc_speaking else Color(0.95, 0.96, 0.98, 1.0)
 
 	if is_instance_valid(_speaker_pill):
 		var sp_bg := CRIMSON
@@ -1339,3 +1499,61 @@ class _StoryBottomScroll extends Control:
 		])
 		draw_colored_polygon(dpts, Color("#4ea8c8"))
 		draw_polyline(dpts + PackedVector2Array([dpts[0]]), Color("#22566b"), 1.3, true)
+
+
+class _StoryLivingMotesLayer extends Control:
+	var mote_kind: String = "dust"
+	var _t: float = 0.0
+
+	func step_time(t: float) -> void:
+		_t = t
+		queue_redraw()
+
+	func _draw() -> void:
+		var vp := size
+		if vp.x < 40.0 or vp.y < 40.0:
+			return
+		var taps := int(SettingsStore.graphics_profile().get("shadow_taps", 12))
+		if taps <= 4:
+			return
+		match mote_kind:
+			"ember":
+				for i in 14:
+					var px := fposmod(float(i) * 167.0 + sin(_t * 0.9 + float(i)) * 34.0, vp.x)
+					var py := vp.y * 0.92 - fposmod(_t * (38.0 + float(i % 4) * 11.0) + float(i) * 63.0, vp.y * 0.88)
+					var a := (0.30 + 0.55 * (0.5 + 0.5 * sin(_t * 3.1 + float(i) * 1.9)))
+					draw_circle(Vector2(px, py), 4.6, Color(1.0, 0.56, 0.18, a * 0.24))
+					draw_circle(Vector2(px, py), 2.0, Color(1.0, 0.88, 0.46, a * 0.78))
+			"snow":
+				for i in 14:
+					var px := fposmod(float(i) * 149.0 + _t * (28.0 + float(i % 3) * 12.0) + sin(_t * 1.2 + float(i)) * 18.0, vp.x + 60.0) - 30.0
+					var py := fposmod(_t * (48.0 + float(i % 4) * 18.0) + float(i) * 81.0, vp.y + 40.0) - 20.0
+					var r := 1.8 + float(i % 3) * 0.9
+					draw_circle(Vector2(px, py), r * 2.0, Color(0.92, 0.96, 1.0, 0.18))
+					draw_circle(Vector2(px, py), r, Color(0.96, 0.98, 1.0, 0.62))
+			"rain":
+				for i in 14:
+					var px := fposmod(float(i) * 181.0 - _t * 195.0, vp.x + 120.0) - 60.0
+					var py := fposmod(float(i) * 97.0 + _t * 620.0, vp.y + 120.0) - 60.0
+					draw_line(Vector2(px, py), Vector2(px - 13.0, py + 42.0), Color(0.84, 0.93, 1.0, 0.26), 1.25, true)
+			"ginkgo":
+				for i in 14:
+					var px := fposmod(float(i) * 173.0 + _t * 36.0 + sin(_t * 1.3 + float(i)) * 24.0, vp.x + 80.0) - 40.0
+					var py := fposmod(float(i) * 83.0 + _t * 32.0, vp.y * 0.88)
+					var rot := _t * 1.9 + float(i) * 0.8
+					var d := Vector2(cos(rot), sin(rot)) * (4.2 + float(i % 3) * 1.2)
+					draw_line(Vector2(px, py) - d, Vector2(px, py) + d, Color(0.96, 0.78, 0.28, 0.56), 2.4, true)
+			"blossom":
+				for i in 14:
+					var px := fposmod(float(i) * 157.0 + _t * 24.0 + sin(_t * 1.1 + float(i)) * 22.0, vp.x + 60.0) - 30.0
+					var py := fposmod(float(i) * 77.0 + _t * 22.0, vp.y * 0.88)
+					var c := Color(0.98, 0.78, 0.84, 0.52) if (i % 2 == 0) else Color(0.76, 0.95, 0.88, 0.42)
+					draw_circle(Vector2(px, py), 4.0, Color(c.r, c.g, c.b, c.a * 0.30))
+					draw_circle(Vector2(px, py), 2.0, c)
+			_:
+				for i in 14:
+					var px := fposmod(float(i) * 179.0 + sin(_t * 0.45 + float(i) * 1.3) * 28.0, vp.x)
+					var py := fposmod(float(i) * 93.0 + cos(_t * 0.38 + float(i)) * 20.0, vp.y * 0.82)
+					var a := 0.16 + 0.18 * (0.5 + 0.5 * sin(_t * 1.8 + float(i) * 1.7))
+					draw_circle(Vector2(px, py), 4.2, Color(1.0, 0.94, 0.76, a * 0.38))
+					draw_circle(Vector2(px, py), 1.8, Color(1.0, 0.96, 0.84, a))

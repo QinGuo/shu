@@ -355,6 +355,7 @@ var _settlement_title_lbl: Label
 var _settlement_sub_lbl: Label
 var _settlement_vitals_row: HBoxContainer
 var _settlement_stats_row: HBoxContainer
+var _settlement_challenges_row: HBoxContainer
 var _settlement_tween: Tween
 var _intent_panel: PanelContainer
 var _intent_box: VBoxContainer
@@ -978,7 +979,7 @@ func _build() -> void:
 	_action_box.anchor_right = 1.0
 	_action_box.anchor_top = 1.0
 	_action_box.anchor_bottom = 1.0
-	_action_box.offset_left = -216
+	_action_box.offset_left = -348
 	_action_box.offset_right = -14
 	_action_box.offset_top = -156
 	_action_box.offset_bottom = -12
@@ -1033,6 +1034,7 @@ func _build() -> void:
 		_elixir_menu.visible = not _elixir_menu.visible
 	)
 	_elixir_btn.custom_minimum_size = Vector2(200, 34)
+	_elixir_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_elixir_btn.add_theme_font_size_override("font_size", 14)
 	_apply_scroll_btn_skin(_elixir_btn, false)
 	_action_box.add_child(_elixir_btn)
@@ -1041,6 +1043,7 @@ func _build() -> void:
 			controller.call("end_hero_turn_with_meditation")
 	)
 	_meditate_btn.custom_minimum_size = Vector2(200, 42)
+	_meditate_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_apply_scroll_btn_skin(_meditate_btn, true)
 	_action_box.add_child(_meditate_btn)
 
@@ -1547,6 +1550,12 @@ func _build() -> void:
 	_settlement_stats_row.add_theme_constant_override("separation", 8)
 	sv.add_child(_settlement_stats_row)
 
+	_settlement_challenges_row = HBoxContainer.new()
+	_settlement_challenges_row.name = "SettlementChallengesRow"
+	_settlement_challenges_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_settlement_challenges_row.add_theme_constant_override("separation", 10)
+	sv.add_child(_settlement_challenges_row)
+
 	if is_instance_valid(_courtyard_tip) or _wentian_trial:
 		_mentor_review_jump = Button.new()
 		_mentor_review_jump.name = "SettlementKeyBeat"
@@ -1704,7 +1713,7 @@ func _apply_responsive_hud() -> void:
 		_dock_panel.offset_bottom = -8
 		_forecast_lbl.custom_minimum_size.x = minf(340.0, maxf(220.0, vp_w - 480.0))
 		_skill_dock.add_theme_constant_override("separation", 6)
-		_action_box.offset_left = -188
+		_action_box.offset_left = -320
 		_action_box.offset_right = -8
 		_action_box.offset_top = -152
 		_action_box.offset_bottom = -8
@@ -1740,7 +1749,7 @@ func _apply_responsive_hud() -> void:
 		_dock_panel.offset_bottom = -10
 		_forecast_lbl.custom_minimum_size.x = 460
 		_skill_dock.add_theme_constant_override("separation", 10)
-		_action_box.offset_left = -216
+		_action_box.offset_left = -348
 		_action_box.offset_right = -14
 		_action_box.offset_top = -156
 		_action_box.offset_bottom = -12
@@ -2720,6 +2729,35 @@ func show_battle_settlement(summary: Dictionary) -> void:
 			tv.add_child(cap_l)
 			_settlement_stats_row.add_child(tile)
 
+	if is_instance_valid(_settlement_challenges_row):
+		for ch: Node in _settlement_challenges_row.get_children():
+			_settlement_challenges_row.remove_child(ch)
+			ch.queue_free()
+		var ch_list: Array = summary.get("challenges", []) as Array
+		_settlement_challenges_row.visible = not ch_list.is_empty()
+		for ch_v: Variant in ch_list:
+			if not (ch_v is Dictionary):
+				continue
+			var ch_d := ch_v as Dictionary
+			var done := bool(ch_d.get("done", false))
+			var star_txt := ("★ %s" if done else "○ %s") % str(ch_d.get("title", ""))
+			var pill := PanelContainer.new()
+			pill.add_theme_stylebox_override("panel", _panel_style(Color("#362b16") if done else card_bg, Color("#e2b857") if done else card_brd, 8, 1, 6))
+			var sl := _label(star_txt, 13, Color("#ffe48c") if done else tile_cap_col)
+			pill.tooltip_text = str(ch_d.get("desc", ""))
+			pill.add_child(sl)
+			_settlement_challenges_row.add_child(pill)
+		var s_rew: Dictionary = summary.get("star_reward", {}) as Dictionary
+		var rew_lbl := str(s_rew.get("label", ""))
+		if not rew_lbl.is_empty():
+			var rew_pill := PanelContainer.new()
+			rew_pill.name = "SettlementStarRewardPill"
+			rew_pill.add_theme_stylebox_override("panel", _panel_style(Color("#4a3512"), Color("#ffd966"), 8, 1, 6))
+			var rl := _label(rew_lbl, 13, Color("#ffe99a"))
+			rew_pill.add_child(rl)
+			_settlement_challenges_row.add_child(rew_pill)
+			_settlement_challenges_row.visible = true
+
 	if is_instance_valid(_mentor_review_jump):
 		var fact: Dictionary = controller.get_parent().call("wentian_review_fact" if _wentian_trial else "mentor_review_fact")
 		var labels := _sanctum_results_table() if _wentian_trial else {"guard": "护翼", "together": "并肩", "flank": "夹击", "gate": "破栅", "friendly_fire": "借刀", "dodge": "避招"}
@@ -2817,9 +2855,18 @@ func refresh() -> void:
 	if is_instance_valid(_momentum_pill) and is_instance_valid(_momentum_lbl):
 		var brk_n := int(st.get("charge_breaks", 0)) + int(st.get("lock_dodges", 0)) + int(st.get("friendly_fire_tricks", 0)) + int(st.get("collision_chains", 0))
 		var cmb_n := int(st.get("combo_casts", 0)) + int(st.get("pos_duets", 0))
-		_momentum_pill.visible = (brk_n > 0 or cmb_n > 0)
+		var star_done := 0
+		var ch_live: Array = st.get("challenges", []) as Array
+		for ch_lv: Variant in ch_live:
+			if ch_lv is Dictionary and bool((ch_lv as Dictionary).get("done", false)):
+				star_done += 1
+		var show_star := (not ch_live.is_empty()) and str(st.get("puzzle_banner", "")).is_empty()
+		_momentum_pill.visible = (brk_n > 0 or cmb_n > 0 or show_star)
 		if _momentum_pill.visible:
-			_momentum_lbl.text = "巧破 %d · 合璧 %d" % [brk_n, cmb_n]
+			if brk_n > 0 or cmb_n > 0:
+				_momentum_lbl.text = "巧破 %d · 合璧 %d%s" % [brk_n, cmb_n, (" · ★%d/3" % star_done) if show_star else ""]
+			else:
+				_momentum_lbl.text = "★侠道 %d/3" % star_done
 	if is_instance_valid(_auto_btn):
 		var ap_on := bool(st.get("auto_pilot", false))
 		_auto_btn.text = "■ 托管 [B]" if ap_on else "▶ 自动 [B]"

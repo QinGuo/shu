@@ -76,6 +76,8 @@ static func load_records(path := SAVE_PATH) -> Dictionary:
 		"sandbox_cleared_squads": [],
 		"theatre_scenes_viewed": [],
 		"theatre_history_opened": false,
+		"battle_stars": {},
+		"three_star_battles": 0,
 	}
 	if not FileAccess.file_exists(path):
 		return out
@@ -127,6 +129,72 @@ static func record_battle_feats(summary: Dictionary, path := SAVE_PATH) -> Array
 	return _newly_unlocked_titles(before_ids, uids)
 
 
+static func claim_battle_star_reward(summary: Dictionary, path := SAVE_PATH) -> Dictionary:
+	var won := bool(summary.get("won", false))
+	var stars := 0
+	for ch_v: Variant in (summary.get("challenges", []) as Array):
+		if ch_v is Dictionary and bool((ch_v as Dictionary).get("done", false)):
+			stars += 1
+	if bool(summary.get("is_puzzle", false)) or bool(summary.get("is_tutorial", false)) or not won:
+		return {
+			"stars": stars,
+			"prev_best": 0,
+			"new_best": stars,
+			"bonus_silver": 0,
+			"first_3star": false,
+			"three_star_total": 0,
+			"label": "",
+		}
+	var bkey := str(summary.get("spar_id", "")).strip_edges()
+	if bkey.is_empty():
+		bkey = str(summary.get("stage_id", "")).strip_edges()
+	if bkey.is_empty():
+		bkey = str(summary.get("stage_title", "general_duel")).strip_edges()
+	var rec := load_records(path)
+	var star_map: Dictionary = (rec.get("battle_stars", {}) as Dictionary).duplicate(true)
+	var prev_best := int(star_map.get(bkey, 0))
+	var new_best := maxi(prev_best, stars)
+	var tier_now := 28 if stars >= 3 else (12 if stars == 2 else 0)
+	var tier_prev := 28 if prev_best >= 3 else (12 if prev_best == 2 else 0)
+	var bonus_silver := maxi(0, tier_now - tier_prev)
+	if bonus_silver == 0 and stars >= 3 and not bool(summary.get("all_arts_practice", false)):
+		bonus_silver = 6
+	var first_3star := (stars >= 3 and prev_best < 3)
+	star_map[bkey] = new_best
+	var total_3 := 0
+	for v: Variant in star_map.values():
+		if int(v) >= 3:
+			total_3 += 1
+	rec["battle_stars"] = star_map
+	rec["three_star_battles"] = total_3
+	save_records(rec, path)
+	var label := ""
+	if first_3star:
+		label = "★ 三星满贯首成 · 侠道赏银 +%d 文（累计满星 %d 阵）" % [bonus_silver, total_3]
+	elif bonus_silver > 0 and stars == 2:
+		label = "★ 二星佳评达成 · 侠道赏银 +%d 文" % bonus_silver
+	elif bonus_silver > 0:
+		label = "★ 三星完美复战 · 侠道赏银 +%d 文" % bonus_silver
+	return {
+		"battle_key": bkey,
+		"stars": stars,
+		"prev_best": prev_best,
+		"new_best": new_best,
+		"bonus_silver": bonus_silver,
+		"first_3star": first_3star,
+		"three_star_total": total_3,
+		"label": label,
+	}
+
+
+static func best_stars_for_battle(battle_key: String, path := SAVE_PATH) -> int:
+	return int((load_records(path).get("battle_stars", {}) as Dictionary).get(battle_key, 0))
+
+
+static func total_three_star_battles(path := SAVE_PATH) -> int:
+	return int(load_records(path).get("three_star_battles", 0))
+
+
 static func record_sandbox_squad_win(squad_id: String, path := SAVE_PATH) -> Array[String]:
 	if squad_id.is_empty():
 		return []
@@ -142,6 +210,7 @@ static func record_sandbox_squad_win(squad_id: String, path := SAVE_PATH) -> Arr
 	rec["unlocked_ids"] = uids
 	save_records(rec, path)
 	return _newly_unlocked_titles(before_ids, uids)
+
 
 
 static func record_theatre_activity(scene_id: String, opened_history := false, path := SAVE_PATH) -> Array[String]:
@@ -171,6 +240,7 @@ static func record_theatre_activity(scene_id: String, opened_history := false, p
 	rec["unlocked_ids"] = uids
 	save_records(rec, path)
 	return _newly_unlocked_titles(before_ids, uids)
+
 
 
 static func evaluate_all(state: Dictionary = {}, free_practice := true, path := SAVE_PATH) -> Dictionary:

@@ -517,6 +517,7 @@ var _aoe_cells: Array[Vector2i] = []
 var _hit_cells: Array[Vector2i] = []
 var _threat_cells: Array[Vector2i] = []
 var _locked_cells: Array[Vector2i] = []
+var _banner_cells: Array[Vector2i] = []
 var _ally_cells: Array[Vector2i] = []
 var _enemy_cells: Array[Vector2i] = []
 var _hover_cell := Vector2i(-1, -1)
@@ -890,6 +891,15 @@ func get_locked_cells() -> Array[Vector2i]:
 	return _locked_cells.duplicate()
 
 
+func set_banner_cells(cells: Array[Vector2i]) -> void:
+	_banner_cells = cells.duplicate()
+	_dirty = true
+
+
+func get_banner_cells() -> Array[Vector2i]:
+	return _banner_cells.duplicate()
+
+
 func set_unit_facings(facings_map: Dictionary) -> void:
 	_unit_facings = facings_map.duplicate()
 	_dirty = true
@@ -943,6 +953,7 @@ func clear_tactical_highlights(ally_cells: Array[Vector2i] = [], enemy_cells: Ar
 	_hit_cells.clear()
 	_threat_cells.clear()
 	_locked_cells.clear()
+	_banner_cells.clear()
 	_ally_cells = ally_cells.duplicate()
 	_enemy_cells = enemy_cells.duplicate()
 	_dirty = true
@@ -1249,6 +1260,52 @@ func _draw_facing_chevron(imm: ImmediateMesh, cell: Vector2i, dir_xz: Vector2, i
 	imm.surface_add_vertex(wing_r)
 
 
+## Draws a Song-dynasty spun-gold formation eye emblem (`阵眼`) under the enemy banner bearer.
+func _draw_enemy_banner_hex(imm: ImmediateMesh, cell: Vector2i, y_lift: float, pulse: float) -> void:
+	var c := cell_to_world(cell) + Vector3(0.0, y_lift, 0.0)
+	var p_a := clampf(0.92 + 0.08 * pulse, 0.82, 1.0)
+	var gold_out := Color(1.0, 0.82, 0.22, 0.98 * p_a)
+	var gold_in := Color(1.0, 0.95, 0.62, 0.94 * p_a)
+	var gold_soft := Color(1.0, 0.80, 0.24, 0.34 + 0.10 * pulse)
+	var gold_dark := Color(0.36, 0.20, 0.02, 0.92 * p_a)
+	for i in 6:
+		# Outer warm-gold double ring (clearly above idle rings & distinct from red cinnabar locks)
+		var o0_a := _hex_corner(c, i, 0.975)
+		var o0_b := _hex_corner(c, i + 1, 0.975)
+		var o1_a := _hex_corner(c, i, 0.925)
+		var o1_b := _hex_corner(c, i + 1, 0.925)
+		var o2_a := _hex_corner(c, i, 0.835)
+		var o2_b := _hex_corner(c, i + 1, 0.835)
+		_emit_quad(imm, o0_a, o0_b, o1_a, o1_b, gold_dark, gold_out)
+		_emit_quad(imm, o1_a, o1_b, o2_a, o2_b, gold_in, gold_soft)
+		# Inner pulsing array-eye ring
+		var r0_a := _hex_corner(c, i, 0.610)
+		var r0_b := _hex_corner(c, i + 1, 0.610)
+		var r1_a := _hex_corner(c, i, 0.515)
+		var r1_b := _hex_corner(c, i + 1, 0.515)
+		_emit_quad(imm, r0_a, r0_b, r1_a, r1_b, gold_in, Color(gold_soft.r, gold_soft.g, gold_soft.b, 0.08))
+		# Six cardinal golden diamond spokes at r = 0.72 (both sides safe)
+		var mid := _hex_corner(c, i, 0.72)
+		var dir_in := (c - mid).normalized()
+		var dir_tan := Vector3(-dir_in.z, 0.0, dir_in.x)
+		var tip_in := mid + dir_in * 0.115
+		var tip_out := mid - dir_in * 0.095
+		var w_l := mid + dir_tan * 0.058
+		var w_r := mid - dir_tan * 0.058
+		imm.surface_set_color(gold_in)
+		imm.surface_add_vertex(tip_in)
+		imm.surface_set_color(gold_out)
+		imm.surface_add_vertex(w_r)
+		imm.surface_set_color(gold_out)
+		imm.surface_add_vertex(w_l)
+		imm.surface_set_color(gold_out)
+		imm.surface_add_vertex(tip_out)
+		imm.surface_set_color(gold_out)
+		imm.surface_add_vertex(w_l)
+		imm.surface_set_color(gold_out)
+		imm.surface_add_vertex(w_r)
+
+
 func _rebuild_overlay() -> void:
 	if _overlay_imm == null:
 		return
@@ -1261,6 +1318,7 @@ func _rebuild_overlay() -> void:
 		or not _hit_cells.is_empty()
 		or not _threat_cells.is_empty()
 		or not _locked_cells.is_empty()
+		or not _banner_cells.is_empty()
 		or not _ally_cells.is_empty()
 		or not _enemy_cells.is_empty()
 		or not _hazard_cells.is_empty()
@@ -1401,6 +1459,10 @@ func _rebuild_overlay() -> void:
 			continue
 		var has_outer := (lc in _active_cells) or (lc in _gold_cells) or (lc == _hover_cell)
 		_draw_locked_danger_hex(_overlay_imm, lc, 0.039, pulse, has_outer)
+
+	# 4.6. Enemy Formation Banner Bearer Emblem (`阵眼` spun-gold command ring on the stone floor!)
+	for bc: Vector2i in _banner_cells:
+		_draw_enemy_banner_hex(_overlay_imm, bc, 0.0415, pulse)
 
 	# 5. Directional Facing Chevrons on every fighter's hex (shows Front Parry vs Rear Backstab)!
 	for fcell_var: Variant in _unit_facings.keys():

@@ -28,7 +28,8 @@ var _last_narrow: bool = false
 
 func _init() -> void:
 	name = "ShushanDailyTrialOverlay"
-	z_index = 62
+	z_as_relative = false
+	z_index = 1355
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 

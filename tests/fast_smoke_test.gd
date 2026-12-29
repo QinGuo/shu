@@ -51,6 +51,7 @@ func _run() -> void:
 		await _mod_chapter1_battle_and_park()
 	await _mod_tea_street_roam()
 	await _mod_city_actor_locomotion()
+	await _mod_tactical_upgrades_and_z_order()
 
 	var elapsed_sec := float(Time.get_ticks_msec() - t_total) * 0.001
 	_check(elapsed_sec < TIME_BUDGET_SEC, "Fast smoke suite finishes in < %.1fs (got %.2fs)" % [TIME_BUDGET_SEC, elapsed_sec])
@@ -645,3 +646,144 @@ func _mod_mainline_15_scenic_integration(pack: Dictionary) -> void:
 			missing_cast.append(cname)
 	_check(missing_cast.is_empty(), "Ch01-Ch09 mainline JSON weaves all 8 new characters (missing: %s)" % ",".join(missing_cast))
 	print("  [MOD 2c mainline 15-stage integration] %d ms" % (Time.get_ticks_msec() - t0))
+
+
+func _mod_tactical_upgrades_and_z_order() -> void:
+	var t0 := Time.get_ticks_msec()
+	var ch2_ov := (load("res://scripts/chapter1/chapter2_jianghu_overlay.gd") as GDScript).new() as Control
+	var tower_ov := (load("res://scripts/chapter1/sword_tower_overlay.gd") as GDScript).new() as Control
+	var puzzle_ov := (load("res://scripts/chapter1/shushan_puzzle_overlay.gd") as GDScript).new() as Control
+	var daily_ov := (load("res://scripts/chapter1/shushan_daily_trial_overlay.gd") as GDScript).new() as Control
+	var build_ov := (load("res://scripts/chapter1/chapter1_build_overlay.gd") as GDScript).new() as Control
+	var set_ov := WuxiaSettingsOverlay.new()
+	var save_ov := SaveOverlayCls.new()
+	var codex_ov := (load("res://scripts/chapter1/chapter1_codex_overlay.gd") as GDScript).new() as Control
+	var theatre_ov := (load("res://scripts/chapter1/chapter1_story_theatre_overlay.gd") as GDScript).new() as Control
+	_check(tower_ov.z_index > ch2_ov.z_index and puzzle_ov.z_index > ch2_ov.z_index and daily_ov.z_index > ch2_ov.z_index,
+		"Sub-overlays (Tower/Puzzle/Daily) render above Chapter2JianghuOverlay (%d/%d/%d > %d)" % [tower_ov.z_index, puzzle_ov.z_index, daily_ov.z_index, ch2_ov.z_index])
+	_check(build_ov.z_index > tower_ov.z_index and set_ov.z_index > build_ov.z_index and save_ov.z_index > build_ov.z_index and codex_ov.z_index > build_ov.z_index and theatre_ov.z_index > set_ov.z_index,
+		"Overlay z-order hierarchy holds (Build=%d < Settings/Save/Codex=%d/%d/%d < Theatre=%d)" % [build_ov.z_index, set_ov.z_index, save_ov.z_index, codex_ov.z_index, theatre_ov.z_index])
+	for n in [ch2_ov, tower_ov, puzzle_ov, daily_ov, build_ov, set_ov, save_ov, codex_ov, theatre_ov]:
+		n.free()
+
+	# Check WuxiaBattleHud bottom-right action box width keeps HudFacingButton inside 1600x900
+	var HudCls := load("res://scripts/chapter1/wuxia_battle_hud.gd") as GDScript
+	var hud := HudCls.new() as Control
+	root.add_child(hud)
+	hud.call("_build")
+	hud.visible = true
+	await process_frame
+	var act_box := hud.find_child("HudActionBox", true, false) as Control
+	var face_btn := hud.find_child("HudFacingButton", true, false) as Control
+	var w_ok := act_box != null and (act_box.offset_right - act_box.offset_left) >= 320.0
+	var f_ok := face_btn != null and face_btn.get_global_rect().end.x <= hud.get_global_rect().end.x
+	_check(w_ok and f_ok, "WuxiaBattleHud HudActionBox fits utility buttons inside viewport (w=%.1f, face_end=%.1f, vp_end=%.1f)" % [
+		(act_box.offset_right - act_box.offset_left) if act_box != null else 0.0,
+		face_btn.get_global_rect().end.x if face_btn != null else -1.0,
+		hud.get_global_rect().end.x
+	])
+	hud.queue_free()
+	await process_frame
+
+	# Check build-defining Sword Style flags, Chivalric 3-Star evaluation, Banner Shatter & Causality
+	var BuildCls := load("res://scripts/chapter1/chapter1_build_system.gd") as GDScript
+	var prof_sf: Dictionary = BuildCls.compute_combat_profile({"flags": {}}, false)
+	var prof_ty: Dictionary = BuildCls.compute_combat_profile({"flags": {"month_style_tingyu_unlocked": true, "equip_style_tingyu": true}}, false)
+	var prof_cy: Dictionary = BuildCls.compute_combat_profile({"flags": {"month_style_cangya_unlocked": true, "equip_style_cangya": true}}, false)
+	_check(bool(prof_sf.get("style_songfeng_duet_discount", false))
+		and bool(prof_ty.get("style_tingyu_whiff_riposte", false))
+		and bool(prof_cy.get("style_cangya_crash_rebound", false)),
+		"BuildSystem exposes all 3 style mechanism flags (songfeng/tingyu/cangya)")
+
+	var CtrlCls := load("res://scripts/chapter1/hd2d_manual_tactics_controller.gd") as GDScript
+	var BoardCls := load("res://scripts/formation_skirmish/formation_skirmish.gd") as GDScript
+	var ctrl: Node = CtrlCls.new() as Node
+	var b: RefCounted = BoardCls.new() as RefCounted
+	b.set("board_size", Vector2i(7, 5))
+	var test_units: Array[Dictionary] = [
+		{"id": "jiang", "name": "江砚秋", "short_name": "砚秋", "team": 0, "hp": 20, "max_hp": 20, "power": 5, "cell": Vector2i(1, 2)},
+		{"id": "tinglan", "name": "沈听岚", "short_name": "听岚", "team": 0, "hp": 18, "max_hp": 18, "power": 4, "cell": Vector2i(1, 3)},
+		{"id": "xihu_flute_scholar", "name": "琴师", "short_name": "琴师", "team": 1, "hp": 12, "max_hp": 12, "power": 3, "cell": Vector2i(4, 2)},
+		{"id": "blade_a", "name": "刀客甲", "short_name": "刀甲", "team": 1, "hp": 14, "max_hp": 14, "power": 4, "cell": Vector2i(3, 2)},
+		{"id": "blade_b", "name": "刀客乙", "short_name": "刀乙", "team": 1, "hp": 14, "max_hp": 14, "power": 4, "cell": Vector2i(4, 3)},
+	]
+	b.set("units", test_units)
+	b.set_meta("scenic_stage_id", "stage_chengdu_jinli")
+	ctrl.set("_battle", b)
+	ctrl.set("_build_profile", prof_sf.duplicate(true))
+	ctrl.call("_init_enemy_banner_bearer")
+	_check(int(ctrl.get("_enemy_banner_idx")) == 2 and int(test_units[3].get("sword_shield", 0)) >= 1,
+		"Enemy banner bearer (idx=2) buffs adjacent ally shield on battle start")
+	ctrl.call("_grant_songfeng_partner_boon", 1)
+	var disc_skills: Array = ctrl.call("_skills_for_hero", 1) as Array
+	var qi_ok := false
+	for dsk_v: Variant in disc_skills:
+		if dsk_v is Dictionary and bool((dsk_v as Dictionary).get("qi_discounted", false)):
+			qi_ok = true
+	_check(qi_ok and bool(ctrl.call("has_status", 1, "ward")),
+		"Songfeng duet boon grants companion ward and discounted positive-Qi skills")
+	ctrl.call("_check_enemy_banner_shatter", 2, "测试破阵")
+	_check(bool(ctrl.call("has_status", 3, "flaw")) and bool(ctrl.call("has_status", 4, "flaw")),
+		"Shattering enemy banner bearer inflicts flaw on nearby foes")
+	ctrl.set("_manual_round", 2)
+	ctrl.call("_trigger_jianghu_causality_for_round")
+	_check(int(ctrl.get("_causality_wet_push_round")) == 2 and bool(ctrl.call("has_status", 2, "wet_slow")),
+		"Chengdu Round 2 causality triggers teahouse splash (wet_slow + +1 push)")
+	ctrl.set("_build_profile", prof_ty.duplicate(true))
+	var evs_whiff: Array[Dictionary] = []
+	var hp_before_w := int(test_units[3]["hp"])
+	ctrl.call("_execute_single_locked_enemy_strike", 3, {"cells": [Vector2i(5, 4)], "label": "空挥锁斩", "damage": 5, "target_idx": 0}, evs_whiff)
+	_check(int(test_units[3]["hp"]) == hp_before_w - 3 and bool(ctrl.call("has_status", 3, "wet_slow")),
+		"Tingyu whiff riposte deals 3 damage and applies wet_slow")
+	var ch_arr: Array = ctrl.call("evaluate_battle_challenges") as Array
+	var ch_counter_done := false
+	for ch_v: Variant in ch_arr:
+		if ch_v is Dictionary and str((ch_v as Dictionary).get("id", "")) == "counter" and bool((ch_v as Dictionary).get("done", false)):
+			ch_counter_done = true
+	_check(ch_arr.size() == 3 and ch_counter_done, "Chivalric 3-star challenges evaluate counter star done cleanly")
+	_check((ctrl.call("_current_banner_cells") as Array).is_empty(), "Shattering banner clears _current_banner_cells()")
+
+	var GridCls := load("res://scripts/chapter1/wuxia_tactical_hex_grid.gd") as GDScript
+	var grid := GridCls.new() as Node3D
+	var bcells: Array[Vector2i] = [Vector2i(4, 2)]
+	grid.call("set_banner_cells", bcells)
+	_check((grid.call("get_banner_cells") as Array) == bcells, "WuxiaTacticalHexGrid stores golden banner emblem cell")
+	grid.free()
+
+	var AchCls := load("res://scripts/chapter1/shushan_achievements_director.gd") as GDScript
+	var tmp_ach := "user://smoke_ach_%d.json" % Time.get_ticks_usec()
+	var sum_3 := {"won": true, "spar_id": "smoke_b1", "challenges": [{"done": true}, {"done": true}, {"done": true}]}
+	var sum_1 := {"won": true, "spar_id": "smoke_b2", "challenges": [{"done": true}, {"done": false}, {"done": false}]}
+	var r_first: Dictionary = AchCls.call("claim_battle_star_reward", sum_3, tmp_ach) as Dictionary
+	var r_repeat: Dictionary = AchCls.call("claim_battle_star_reward", sum_3, tmp_ach) as Dictionary
+	var r_one: Dictionary = AchCls.call("claim_battle_star_reward", sum_1, tmp_ach) as Dictionary
+	_check(int(r_first.get("bonus_silver", -1)) == 28 and bool(r_first.get("first_3star", false))
+		and int(r_repeat.get("bonus_silver", -1)) == 6
+		and int(r_one.get("bonus_silver", -1)) == 0
+		and int(AchCls.call("best_stars_for_battle", "smoke_b1", tmp_ach)) == 3
+		and int(AchCls.call("total_three_star_battles", tmp_ach)) == 1
+		and (AchCls.get_script_constant_map().get("ACHIEVEMENTS", []) as Array).size() == 25,
+		"3-star chivalric reward persists (+28/+6/+0), updates total_three_star_battles & keeps ACHIEVEMENTS==25")
+	if FileAccess.file_exists(tmp_ach):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_ach))
+
+	var local_vdir := ProjectSettings.globalize_path("res://.local/voices")
+	var new_barks := [
+		"bark_jiang_crash", "bark_jiang_borrow", "bark_jiang_banner_break",
+		"bark_tinglan_duet", "bark_tinglan_guard", "bark_hongying_duet",
+		"bark_chuxi_duet", "bark_xiaotang_duet", "bark_yunzhou_duet",
+		"bark_causality_jinli_tea",
+	]
+	var bad_barks: Array[String] = []
+	for bk: String in new_barks:
+		var bp := local_vdir.path_join(bk + ".ogg")
+		if not FileAccess.file_exists(bp):
+			bad_barks.append(bk + ":missing")
+			continue
+		var st_b := AudioStreamOggVorbis.load_from_buffer(FileAccess.get_file_as_bytes(bp))
+		if st_b == null or st_b.get_length() <= 0.4:
+			bad_barks.append(bk + ":bad_ogg")
+	_check(bad_barks.is_empty(), "All 10 bespoke tactical/causality Ogg Vorbis barks decode (>0.4s) (bad: %s)" % ",".join(bad_barks))
+
+	ctrl.free()
+	print("  [MOD 7 tactical upgrades & z-order] %d ms" % (Time.get_ticks_msec() - t0))
