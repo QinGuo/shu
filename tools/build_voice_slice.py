@@ -574,14 +574,14 @@ def encode_vorbis_ogg(wav_arr, sr: int, out_ogg: Path) -> tuple[float, float, fl
     return dur, rms, out_ogg.stat().st_size / 1024.0
 
 
-def synth_segment(model, prompt_cache_map: dict, spk: str, ctrl: str, spoken_text: str, sr: int, base_seed: int, no_resume: bool = False, timesteps: int = INFERENCE_TIMESTEPS):
+def synth_segment(model, prompt_cache_map: dict, spk: str, ctrl: str, spoken_text: str, sr: int, base_seed: int, no_resume: bool = False, timesteps: int = INFERENCE_TIMESTEPS, calm_female: bool = False):
     import numpy as np
     import soundfile as sf
     import torch
     SEG_DIR.mkdir(parents=True, exist_ok=True)
     seg_key = hashlib.md5(f"{spk}|{ctrl}|{spoken_text}".encode("utf-8")).hexdigest()[:16]
     seg_wav = SEG_DIR / f"{seg_key}.wav"
-    if not no_resume and seg_wav.is_file() and seg_wav.stat().st_size > 1024:
+    if not no_resume and not (calm_female and spk in FEMALE_SPEAKERS) and seg_wav.is_file() and seg_wav.stat().st_size > 1024:
         arr_c, _sr_c = sf.read(str(seg_wav), dtype="float32")
         return np.asarray(arr_c, dtype=np.float32).squeeze(), 0.0
 
@@ -591,14 +591,25 @@ def synth_segment(model, prompt_cache_map: dict, spk: str, ctrl: str, spoken_tex
             raise FileNotFoundError(f"Locked anchor WAV missing: {anchor_p}")
         prompt_cache_map[spk] = model.tts_model.build_prompt_cache(reference_wav_path=str(anchor_p))
     p_cache = prompt_cache_map[spk]
-    target_text = f"({ctrl}){spoken_text}" if ctrl else spoken_text
 
-    max_tries = 3 if spk in FEMALE_SPEAKERS else 1
+    max_tries = (6 if calm_female else 3) if spk in FEMALE_SPEAKERS else 1
     best_wav = None
     best_f0 = 999.0
 
     for attempt in range(max_tries):
-        torch.manual_seed(base_seed + attempt * 17)
+        torch.manual_seed(base_seed + (211 if calm_female else 0) + attempt * 37)
+        eff_ctrl = ctrl
+        if spk in FEMALE_SPEAKERS:
+            if calm_female and attempt == 0:
+                eff_ctrl = "胸腔自然女中音真声，语速平缓沉着，温润不拔高不尖细"
+            elif calm_female or attempt == 1:
+                eff_ctrl = "胸腔低沉温润女中音真声，气息平稳舒缓，绝不拔高尖细"
+            elif attempt >= 2:
+                eff_ctrl = "沉静克制的低音女真声，语调平实低缓，严禁高音"
+        tts_spoken = spoken_text
+        if spk in FEMALE_SPEAKERS and (calm_female or attempt >= 1):
+            tts_spoken = tts_spoken.replace("！", "。").replace("!", "。").replace("——", "，")
+        target_text = f"({eff_ctrl}){tts_spoken}" if eff_ctrl else tts_spoken
         wav_t, _, _ = model.tts_model.generate_with_prompt_cache(
             target_text=target_text,
             prompt_cache=p_cache,
@@ -629,6 +640,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tier", choices=("mainline", "all"), default="all", help="Voice tier: mainline or all.")
     parser.add_argument("--no-resume", action="store_true", help="Re-synthesize even if spec_sig matches.")
+    parser.add_argument("--calm-female-f0", action="store_true", help="Re-synthesize only female segments in selected clips with calm chest-voice control while reusing cached non-female segments.")
     parser.add_argument("--only", type=str, default="", help="Comma-separated clip_ids to synthesize.")
     parser.add_argument("--shard", type=str, default="", help="Optional shard selector like '0/2' or '1/2' (skips manifest write).")
     parser.add_argument("--threads", type=int, default=7, help="CPU torch threads per worker (default: 7).")
@@ -721,7 +733,7 @@ def main() -> None:
             and sig_p.is_file()
             and sig_p.read_text(encoding="utf-8").strip() == j["spec_sig"]
         )
-        if not args.no_resume and (
+        if not (args.no_resume or args.calm_female_f0) and (
             sig_side_ok
             or is_legacy_reusable(j, prev_clips, prev_text_md5, ogg_p)
             or j["spec_sig"] in reusable_by_sig
@@ -825,7 +837,7 @@ def main() -> None:
         for s_i, (spk, ctrl, spoken) in enumerate(j["segments"]):
             if chunks:
                 chunks.append(gap)
-            seg_arr, seg_f0 = synth_segment(model, prompt_cache_map, spk, ctrl, spoken, sr, 1000 + idx * 7 + s_i * 3, no_resume=args.no_resume, timesteps=max(1, args.timesteps))
+            seg_arr, seg_f0 = synth_segment(model, prompt_cache_map, spk, ctrl, spoken, sr, 1000 + idx * 7 + s_i * 3, no_resume=args.no_resume, timesteps=max(1, args.timesteps), calm_female=args.calm_female_f0)
             chunks.append(seg_arr)
             if seg_f0 > 0.0:
                 f0_notes.append(round(seg_f0, 1))
@@ -833,7 +845,7 @@ def main() -> None:
         dur, rms, kb = encode_vorbis_ogg(full_arr, sr, ogg_p)
         synth_sec = time.perf_counter() - t0
         rtf = synth_sec / max(dur, 0.01)
-        f0_val = f0_notes[0] if f0_notes else 0.0
+        f0_val = max(f0_notes) if f0_notes else 0.0
         spk_label = "+".join(s[0] for s in j["segments"])
         print(
             f"[{idx+1:3d}/{len(unique_jobs)}] {cid:28s} | {spk_label:22s} | dur={dur:5.2f}s | synth={synth_sec:5.1f}s (RTF {rtf:.2f}) | {kb:5.1f}KB"

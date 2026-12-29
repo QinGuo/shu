@@ -802,6 +802,20 @@ func _mod_tactical_upgrades_and_z_order() -> void:
 	var xt_f0 := float((m_clips.get("bark_xiaotang_duet", {}) as Dictionary).get("f0_hz", 999.0))
 	_check(m_clips.size() >= 852 and bad_ch2.is_empty() and xt_f0 >= 175.0 and xt_f0 < 255.0,
 		"Voice manifest closure (>=852 clips, actual=%d), ch2 beats decode (bad=%s), bark_xiaotang_duet f0=%.1f in [175,255)" % [m_clips.size(), ",".join(bad_ch2), xt_f0])
+	var f0_fixed_ids := ["gd_8416d24f1064", "ch4_03_b00", "bark_hongying_liuhuo"]
+	var bad_fixed: Array[String] = []
+	for fk: String in f0_fixed_ids:
+		var fp := local_vdir.path_join(fk + ".ogg")
+		if not FileAccess.file_exists(fp):
+			bad_fixed.append(fk + ":missing")
+			continue
+		var st_f := AudioStreamOggVorbis.load_from_buffer(FileAccess.get_file_as_bytes(fp))
+		if st_f == null or st_f.get_length() <= 0.5:
+			bad_fixed.append(fk + ":short_or_bad")
+		var ff0 := float((m_clips.get(fk, {}) as Dictionary).get("f0_hz", 999.0))
+		if ff0 >= 260.0:
+			bad_fixed.append("%s:f0=%.1f" % [fk, ff0])
+	_check(bad_fixed.is_empty(), "Re-recorded female F0 outliers decode (>0.5s) and stay < 260.0 Hz (bad: %s)" % ",".join(bad_fixed))
 
 	# Verify star badge helpers, deterministic tower_floor_N meta & overlay star rendering
 	_check(str(AchCls.call("star_badge_text", 3)) == "★★★"
