@@ -1,0 +1,25 @@
+{
+  "name": "蜀道侠客行",
+  "short_name": "蜀道侠客行",
+  "description": "宋风水墨武侠养成 × 3D 立体六角战棋，网页即点即玩，支持添加手机主屏幕全屏畅玩。",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#171512",
+  "theme_color": "#171512",
+  "scope": "./",
+  "start_url": "./index.html",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

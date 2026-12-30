@@ -1,0 +1,5606 @@
+{
+	"count": 694,
+	"items": [
+		{
+			"beat_idx": 3,
+			"clip_id": "l5_dyn_01",
+			"kind": "dialogue",
+			"scene_id": "story_ch6_l5_rain_firepit",
+			"speaker": "沈听岚",
+			"text": "「你问过我，想不想把这几页纸交给你吗？……连问都不问一句，就要把蜀山二十年的账替我担过去？」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 3,
+			"clip_id": "l5_dyn_02",
+			"kind": "dialogue",
+			"scene_id": "story_ch6_l5_rain_firepit",
+			"speaker": "沈听岚",
+			"text": "「方才她的剑才拔了一半，你问过她，愿不愿意让你替她担吗？现在连我蜀山二十年的账，你也要不问一句便一肩担过去？」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 3,
+			"clip_id": "l5_dyn_03",
+			"kind": "dialogue",
+			"scene_id": "story_ch6_l5_rain_firepit",
+			"speaker": "沈听岚",
+			"text": "「在临安你不顾活人把街坊门牌贴上了长街；现在连我蜀山二十年的账，你也要不问一句便一肩担过去？」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 3,
+			"clip_id": "l5_dyn_04",
+			"kind": "dialogue",
+			"scene_id": "story_ch6_l5_rain_firepit",
+			"speaker": "沈听岚",
+			"text": "「在成都你不问青红就封了祝掌柜的码头；现在连我蜀山二十年的账，你也要不问一句便一肩担过去？」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 3,
+			"clip_id": "l5_dyn_05",
+			"kind": "dialogue",
+			"scene_id": "story_ch6_l5_rain_firepit",
+			"speaker": "沈听岚",
+			"text": "「在成都你不问青红就封了祝掌柜的码头；方才她的剑才拔了一半，你问过她，愿不愿意让你替她担吗？现在连我蜀山二十年的账，你也要不问一句便一肩担过去？」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 3,
+			"clip_id": "l5_dyn_06",
+			"kind": "dialogue",
+			"scene_id": "story_ch6_l5_rain_firepit",
+			"speaker": "沈听岚",
+			"text": "「在成都你不问青红就封了祝掌柜的码头；在临安你不顾活人把街坊门牌贴上了长街；现在连我蜀山二十年的账，你也要不问一句便一肩担过去？」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "ch7_eve_b00",
+			"kind": "narration",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "旁白（风雪偏室）",
+			"text": "天衡山脚客栈偏室，火盆劈爆作响。江砚秋此时正留于院外整备行囊，并不在场；屋内油灯下，沈听岚、祝红缨与林楚汐三人首次齐坐定计。",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 1,
+			"clip_id": "ch7_eve_b01",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "沈听岚",
+			"text": "「上台之后，若仍按旧例等名门先开口，莫笑生只会借着这层假体面反咬一口。」听岚先将抄正的师父自陈帖推到桌心，「第一手，便由我先念出这封自陈，先拆掉名门遮挡。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 2,
+			"clip_id": "ch7_eve_b02",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "林楚汐",
+			"text": "「第二手，名册与证词不能再交到旁人手里。」楚汐摊开那叠写着天心遗孤真名的证词副本，「即便暗账被撕或被毁，这份亲笔名录足以当场抢回作证的主动。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 3,
+			"clip_id": "ch7_eve_b03",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "祝红缨",
+			"text": "「第三手最简明——」红缨一声清响将赤卫玄铁令拍上桌沿，又低声把先父遗言托付清楚：「明日登台我先钉令逼萧止戈解封商栈与工匠铁器；若他不肯收手，赤卫三十二间商栈便从今夜起停调北军军草！」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 4,
+			"clip_id": "ch7_eve_b04",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "祝红缨 · 林楚汐",
+			"text": "正事定妥，偏室松泛下来。祝红缨看着眼前面生的黑衣姑娘忽然问起十年前父亲在船篓里到底说了什么；林楚汐放下茶盏轻声复述出那句颤抖的话：「他说——『小女娃再往里缩缩，快压坏老子给女儿买的糖了。』」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 5,
+			"clip_id": "ch7_eve_b05",
+			"kind": "narration",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "【旁白】",
+			"text": "祝红缨先是静了半息随后大笑出泪，推开木门蹲在雪地里闷了许久。翌日清晨上山前，江砚秋解开马背绑绳才发觉里头被悄悄塞进了一包冰硬的川西麦芽糖——而另一包，正稳稳落在林楚汐的行囊夹层里。",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 6,
+			"clip_id": "ch7_eve_b06",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "沈听岚 · 祝红缨 · 林楚汐",
+			"text": "「私怨归私怨，山河大局无门槛。」三盏热茶碰响半声，雪夜之外马鸣隐隐传来，天衡绝顶已在眼前。",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 7,
+			"clip_id": "ch7_eve_cool_C",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "偏室余响",
+			"text": "楚汐合拢书卷退坐灯影后：「长街与古坛旧事此刻不提；只论名册与证人，按公礼办便是。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 7,
+			"clip_id": "ch7_eve_cool_H",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "偏室余响",
+			"text": "红缨冷声补了一句：「成都封埠这笔账单我只当军机公事记着，明日破关之后别来讨热脸。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 7,
+			"clip_id": "ch7_eve_cool_HC",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "偏室余响",
+			"text": "红缨冷声补了一句：「成都封埠这笔账单我只当军机公事记着，明日破关之后别来讨热脸。」\n楚汐合拢书卷退坐灯影后：「长街与古坛旧事此刻不提；只论名册与证人，按公礼办便是。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 7,
+			"clip_id": "ch7_eve_cool_L",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "偏室余响",
+			"text": "听岚收指压住自陈纸角，语气微冷：「自陈我自己会上前念完，不劳旁人抢在半途代为拆封。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 7,
+			"clip_id": "ch7_eve_cool_LC",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "偏室余响",
+			"text": "楚汐合拢书卷退坐灯影后：「长街与古坛旧事此刻不提；只论名册与证人，按公礼办便是。」\n听岚收指压住自陈纸角，语气微冷：「自陈我自己会上前念完，不劳旁人抢在半途代为拆封。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 7,
+			"clip_id": "ch7_eve_cool_LH",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "偏室余响",
+			"text": "红缨冷声补了一句：「成都封埠这笔账单我只当军机公事记着，明日破关之后别来讨热脸。」\n听岚收指压住自陈纸角，语气微冷：「自陈我自己会上前念完，不劳旁人抢在半途代为拆封。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 7,
+			"clip_id": "ch7_eve_cool_LHC",
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "偏室余响",
+			"text": "红缨冷声补了一句：「成都封埠这笔账单我只当军机公事记着，明日破关之后别来讨热脸。」\n楚汐合拢书卷退坐灯影后：「长街与古坛旧事此刻不提；只论名册与证人，按公礼办便是。」\n听岚收指压住自陈纸角，语气微冷：「自陈我自己会上前念完，不劳旁人抢在半途代为拆封。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "ch7_post_res_dark",
+			"kind": "monologue",
+			"scene_id": "story_ch7_post_resolution",
+			"speaker": "江砚秋",
+			"text": "当前蒙尘已达六十以上，暗线岔路已然开启；若尚存前过裂痕，仍可于此刻当众补救。",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "ch7_post_res_harm",
+			"kind": "monologue",
+			"scene_id": "story_ch7_post_resolution",
+			"speaker": "江砚秋",
+			"text": "天衡一战既落，前尘裂痕仍横在眼前；此刻若肯当众认错补救，尚有机会重圆旧诺。",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "ch7_post_res_clean",
+			"kind": "monologue",
+			"scene_id": "story_ch7_post_resolution",
+			"speaker": "江砚秋",
+			"text": "心尘未染，诸人同心。天衡绝顶风雪渐歇，正是踏向绝顶雪阶立约之时。",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 5,
+			"clip_id": "np_echo_protect_folk",
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_pre",
+			"speaker": "江砚秋",
+			"text": "萧止戈、莫笑生、祝红缨、林楚汐与江砚秋五人并肩城头：「你在天衡台立过「护人心意」之誓——今日齐守雁门北关，替万民挡尽风雪！」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 5,
+			"clip_id": "np_echo_break_hypocrisy",
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_pre",
+			"speaker": "江砚秋",
+			"text": "五人并肩石城之上：「天衡台上一句「破伪担当」尚在耳边——今日偏要当着权贵的面，把卖国密函劈成两半！」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 5,
+			"clip_id": "np_echo_middle_way",
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_pre",
+			"speaker": "江砚秋",
+			"text": "五人并肩立于关门之前：「不取无序、亦不取死水，剑心「并济中道」今朝便在这雁门雪原成阵！」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_dark_locked",
+			"kind": "narration",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "【旁白】",
+			"text": "此刻你已走上岔路，绝顶雪阶不曾停下问过彼此心思；诸人只按军令各自赴北。",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_L_patched",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "沈听岚",
+			"text": "西廊油灯微摇。沈听岚摸过青松剑鞘旧凹痕，笑意微凉却稳：「古坛那天你先抢了我的信，这账我记着。先把直话说在前面——打完雁门若能活着回去，重开一堂问话规矩，别再替我作主。」话未尽，却把左手边半寸台阶让给你挡风。",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_L_elig",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "沈听岚",
+			"text": "沈听岚拎着两盏油纸灯在西廊下等你。她把青松剑往石栏一靠：「别人都上马先去了，我留着等你问一句明白话。这件旧物若留给我，打完雁门回山，左手茶碗与头一课规矩，咱俩一起守。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_L_unhealed",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "沈听岚",
+			"text": "沈听岚隔着三尺油灯光抱拳一礼，眉眼清冷：「师弟，前方雁门军情十万火急，先各司其职。其余旧话，等山河安稳再议不迟。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_L_peer",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "沈听岚",
+			"text": "沈听岚利落将两只水囊抛进你怀里，拍了拍你肩甲：「少废话，左边左翼我替你看着。雁门城头莫叫师门丢人！」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_H_patched",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "祝红缨",
+			"text": "祝红缨靠在马柱旁把长枪擦得雪亮，腰间仍扣着那把库房备用铜匙：「万里桥那笔账我暂且先留自己腰上，看你三年规矩再议！不过你这家伙后来真扛住了——说吧，这「信物」放不放我行囊里？」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_H_elig",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "祝红缨",
+			"text": "祝红缨正给赤红战马紧马带，一回头见你走来，眉梢立刻扬起：「别人都说我不爱说软话——行啊，我直说：把你那「信物」放进我行囊里，往后醉仙居九盏灯、三十二间商栈，都算你半个东家！」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_H_unhealed",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "祝红缨",
+			"text": "祝红缨重重勒紧马背革绳，侧身连眼尾都未往你袖口落：「赤卫商栈的船路我自己开，不劳江大侠多问。前锋马上启程，路上当心。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_H_peer",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "祝红缨",
+			"text": "祝红缨随手抛过来两包冻糖，放声大笑：「算你路上够义气！雁门关前缺米缺药只管喊祝家旗号，少废话，上阵再碰酒！」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_C_patched_ledger",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "林楚汐",
+			"text": "南檐雪落无声，林楚汐慢慢收起碧荷油纸伞，目光停在你手心：「临安那张贴出去的地址单子，你刚才当众划破一剑护下了后半条命——城西柳巷那扇门框与竹篱井的三支香，等回来咱俩亲自去烧完。这件「信物」，若要交我替你收着，往后可不准再一个人压进心里。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_C_patched_miasma",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "林楚汐",
+			"text": "南檐雪落无声，林楚汐慢慢收起碧荷油纸伞，目光停在你手心：「古坛里你替我担煞那半步险些把我压跨，如今你肯先开口问一句『替你扶着靶子』，我倒真敢把伞并过来半寸。这件「信物」，若要交我替你收着，往后可不准再一个人压进心里。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_C_elig",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "林楚汐",
+			"text": "林楚汐立在南檐廊柱旁，指尖顺着伞骨轻敲了一记旧韵：「听雨阁里的雨停了一半，剩下的半场雪，去雁门接着落。你手里那件「信物」愿不愿寄放我这把碧荷伞边，等春天临安断桥微雨一并还你？」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_C_unhealed",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "林楚汐",
+			"text": "林楚汐静静合起碧荷伞退后五步，嗓音轻而清冷：「江少侠保重。名册与证词之事我必查到底，只是私下不再相问。北关见。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "camp_C_peer",
+			"kind": "dialogue",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "林楚汐",
+			"text": "林楚汐递来一枚抄妥七户姓名缩写的青纸签，淡笑点头：「此番同赴雁门，愿诸事顺利。临安残书还缺半卷，来年春日若路过孤山，记得来讨一碗热茶。」",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 1,
+			"clip_id": "camp_ep_L",
+			"kind": "narration",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "【旁白】",
+			"text": "江砚秋把随身旧物亲手交入沈听岚掌心。雪阶尽头鼓声三通，祝红缨与林楚汐各自利落翻身上马、向此处远远抱拳一笑，只约雁门城头并肩破关！",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 1,
+			"clip_id": "camp_ep_H",
+			"kind": "narration",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "【旁白】",
+			"text": "江砚秋把随身旧物亲手交入祝红缨掌心。雪阶尽头鼓声三通，沈听岚与林楚汐各自利落翻身上马、向此处远远抱拳一笑，只约雁门城头并肩破关！",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 1,
+			"clip_id": "camp_ep_C",
+			"kind": "narration",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "【旁白】",
+			"text": "江砚秋把随身旧物亲手交入林楚汐掌心。雪阶尽头鼓声三通，沈听岚与祝红缨各自利落翻身上马、向此处远远抱拳一笑，只约雁门城头并肩破关！",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 1,
+			"clip_id": "camp_ep_solo",
+			"kind": "narration",
+			"scene_id": "tianheng_promise_camp",
+			"speaker": "【旁白】",
+			"text": "雪钟催促声中，江砚秋终究把随身旧物贴身收妥。不强求、不误人，三人各自整装上马迎向太行雪幕，雁门北关之战仍全员齐聚、并肩无缺！",
+			"tier": "mainline"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_arrive_chengdu",
+			"speaker": "余观涛",
+			"text": "万里桥江风扑面，蜀锦染坊织机声阵阵。师叔余观涛正站在桥畔茶摊旁含笑迎候：「锦官五十四坊百余街坊见闻各异，别错过右上「★ 城中偶遇」与「行商铺面」！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_arrive_chengdu",
+			"speaker": "沈听岚",
+			"text": "城内共有两场紧要实战：「万里桥夜雨护船」与「川蜀武林会 · 战陆沉舟」。待你游历整备妥当，下方主线战牌随时可点战！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_arrive_chengdu",
+			"speaker": "祝红缨（暗巷传闻）",
+			"text": "锦里古戏台柱上新钉着一封绯红戏本，落款「残戏客·莫笑生」；而醉仙居那位爱财泼辣的祝掌柜，深夜却悄悄将大笔银钱寄往蜀南边陲孤村。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_arrive_hangzhou",
+			"speaker": "顾云舟",
+			"text": "钱塘江潮声渐近，孤山冷梅与苏堤春柳映入眼帘。顾云舟指向西湖长卷：「成都带回的线索可在杭州孤山接续《双城锦书案》，龙井与虎跑名器也藏在城中偶遇里！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_arrive_hangzhou",
+			"speaker": "顾云舟",
+			"text": "临安有两场大战：「断桥烟柳 · 西湖试剑」与「听剑楼 · 谢清秋十招约战」。破此二战，江南苍玄古剑坛便会在前方开启！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_arrive_hangzhou",
+			"speaker": "林楚汐（听雨阁檐下）",
+			"text": "听闻近来各路暗探齐聚西湖搜寻《天心剑谱》秘卷；断桥细雨中那位怯生生的抄书姑娘林楚汐，手里那柄旧油纸伞的伞柄却沉重得异乎寻常……",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_before_finale",
+			"speaker": "沈听岚 · 顾云舟",
+			"text": "踏过成都万里桥与杭州听剑楼，你我三人终于站上苍玄古剑坛云海石坪。古碑震响，二阶段苍玄剑灵已现真身！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_before_finale",
+			"speaker": "唐小棠",
+			"text": "剑坛双石与你携来的双城名器神兵隐隐共鸣——「师兄，破开二阶段剑罡，咱们这一趟完整江湖便算完全立名了！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_bond_tinglan_oath",
+			"speaker": "沈听岚",
+			"text": "廊外夜雨细密，青石地砖映着盏盏灯火。沈听岚按剑轻声道：「出蜀之后强敌环伏，我的寒霜剑阵愿永远为你守住半步侧翼。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bond_tinglan_oath",
+			"speaker": "江砚秋",
+			"text": "江砚秋拔剑合击，两道剑气在廊前共鸣化作十字霜光：「好，你的守剑稳住破绽，我的攻剑直破护盾！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bond_tinglan_oath",
+			"speaker": "沈听岚",
+			"text": "双剑交击清响入夜——二阶合击「霜剑破霄」已然贯通：耗气降至 35，出手兼带碎盾破绽！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_bond_xiaotang_oath",
+			"speaker": "唐小棠",
+			"text": "灵泉药谷雾气轻散，药鼎边青瓷茶盏温热。唐小棠托起药囊笑道：「我新炼成了青囊护体散，往后不论打几场苦战，有我在便不会让你孤身断血！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bond_xiaotang_oath",
+			"speaker": "江砚秋",
+			"text": "江砚秋接过药盏一饮而尽，只觉经脉清凉澄明：「剑走锋锐，药护生机——从今往后，攻守皆由咱俩同担！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bond_xiaotang_oath",
+			"speaker": "唐小棠",
+			"text": "百草清香随剑风散开——二阶合击「青囊回春阵」已然觉醒：全队大幅回血并附护体清盾！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_bond_yunzhou_oath",
+			"speaker": "顾云舟",
+			"text": "竹叶沙沙落在黑白棋盘之上，顾云舟合扇一笑：「我算过天下十八路重阵，唯独与你并肩出剑时，每一步都能变出无尽后手。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bond_yunzhou_oath",
+			"speaker": "江砚秋",
+			"text": "江砚秋并指拂过剑脊，折扇与长剑影落一处：「你以墨阵断敌蓄力，我以长剑直贯中宫，正是万墨镇玄之法！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bond_yunzhou_oath",
+			"speaker": "顾云舟",
+			"text": "棋盘墨影翻涌成阵——二阶合击「万墨镇玄阵」已然大成：3格远距十字破盾破招！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_altar_post",
+			"speaker": "苍玄剑主",
+			"text": "古坛石碑灵光渐收，苍玄剑主收剑颔首：「蜀山青松剑骨，已足与川蜀重刀、江南墨扇并立当代武林！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_altar_post",
+			"speaker": "玄霄",
+			"text": "问天星铁剑影微颔而散：「北辰南明与苍玄双石同鸣，二十载未见此景——若遇天衡封剑大阵，且记剑不在断兵而在护人！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_altar_post",
+			"speaker": "江砚秋",
+			"text": "怀中归茶古剑渐温，远处成都锦里与杭州听雨阁灯火仿佛连成一线——天衡绝顶之约，已经不远了。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_altar_post",
+			"speaker": "江砚秋",
+			"text": "收剑回望万里云海——三关已过、名招全成，这一页少年出蜀江湖已圆满定格！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_altar_pre",
+			"speaker": "玄霄",
+			"text": "踏入积水古庭的一瞬，佩剑归茶骤然颤鸣——问天剑坛守灵玄霄的剑意竟跨千里与古坛共鸣：「当年助你登坛破罡，今日便是检验双城所得之时！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_altar_pre",
+			"speaker": "苍玄剑主",
+			"text": "寒月洒满古道观八角石庭，苍玄剑主双目如电：「携蜀山青松古意踏上此坛者，须先震响两座共鸣剑石，再受我二阶段剑罡试炼！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_altar_pre",
+			"speaker": "苍玄剑主",
+			"text": "他顿剑指向北方云海叹道：「切莫止步于此坛——真正逼问整个武林去留的天衡绝顶与诡谲戏台，正在双城之外等你拆局。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_altar_pre",
+			"speaker": "江砚秋",
+			"text": "江砚秋横剑守定中线：「同行诸位护好阵脚，先破护体剑罡，今日必让蜀山之名名动江南！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chengdu_post",
+			"speaker": "陆沉舟",
+			"text": "陆沉舟将厚背重刀收入鞘中，拱手赞道：「脚步稳、出手快，破招时更不让半步！这路「断水斩浪刀」残卷便托付给你了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chengdu_post",
+			"speaker": "锦江神射手",
+			"text": "锦江神射手收弓抱拳：「我这把穿云弓久未碰见敢顶箭风贴身的剑客，夜雾滩图我已留在船家手里，算是陪个礼。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chengdu_post",
+			"speaker": "苏阿禾 · 罗松年",
+			"text": "苏阿禾递来备好的干爽伤药，罗松年低声叮嘱：「顺江东下至临安，若在断桥旁闻见江南名茶香，替我们多照应茶摊旧友。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chengdu_post",
+			"speaker": "江砚秋",
+			"text": "接过刀谱与赏格钱文收入行囊，万里桥夜灯映照水面——下一站，东行临安杭州西湖！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chengdu_pre",
+			"speaker": "陆沉舟",
+			"text": "锦江晚雨敲打花岗石栏，陆沉舟横刀立在桥心大笑：「听说蜀山弟子剑法轻灵，今日先接住我三记厚背重刀，看看谁配做川蜀武林会头名！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chengdu_pre",
+			"speaker": "苏阿禾",
+			"text": "桥畔药铺门前，苏阿禾提着湿透的药箱急声提醒：「万里桥渡口刚截下一批受潮干姜，夹带川西官铁的人手就混在比武台周围。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chengdu_pre",
+			"speaker": "罗松年",
+			"text": "罗松年磕了磕铜烟杆接话：「老夫闻出船底松香混了军营火油味——今日锦官比武台，只怕有人故意逼陆沉舟硬试蜀山剑骨。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chengdu_pre",
+			"speaker": "锦江神射手",
+			"text": "石栏后传来弓弦轻响，锦江神射手搭箭笑道：「少废话！我在三步外给你留了风声，接得住我与陆刀主的远近夹击再谈江湖旧账！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chengdu_pre",
+			"speaker": "江砚秋",
+			"text": "江砚秋按剑缓步登桥：「既赴锦官比武台，便请前辈与神射手指教——渡口之疑与台上一战，晚辈一并接着！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ch2_chuxi_duet_post",
+			"speaker": "【旁白】",
+			"text": "湖雾漫过断桥残栏，天衡双煞借小舟退去，清澜剑芒上的雨珠顺伞骨滑落石阶。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chuxi_duet_post",
+			"speaker": "林楚汐",
+			"text": "楚汐收剑入伞后双膝微软，靠在你肩头轻声落泪：「我原怕这双能听见剑意悲欢的眼睛，终究会害你卷入天心阁灭门之灾……」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chuxi_duet_post",
+			"speaker": "江砚秋",
+			"text": "江砚秋指腹抚过她掌心因十年偷练重伞留下的硬茧轻笑：「若非你自己不肯低头，又怎护得了满城雨燕与书卷？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "monologue",
+			"scene_id": "story_ch2_chuxi_duet_post",
+			"speaker": "林楚汐",
+			"text": "（身侧少年的心音清澈如西湖破晓，十年不敢言说的心防，终于在伞骨轻响里化作暖风。）",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chuxi_duet_post",
+			"speaker": "林楚汐",
+			"text": "她将《天心剑谱》伞骨真意尽数相托，青裙立在断桥微风里：「往后风雨再急，楚汐愿为你执伞一生、共御寒潮。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ch2_chuxi_duet_pre",
+			"speaker": "【旁白】",
+			"text": "西湖骤雨如注，天衡盟与各路密探火把围住听雨长廊，断桥残荷在风雨里剧烈摇晃。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chuxi_duet_pre",
+			"speaker": "林楚汐",
+			"text": "林楚汐不再退回旧书肆竹帘之后，指尖发白扭开磨损极深的青伞伞柄，「清澜」古剑照破雨夜。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chuxi_duet_pre",
+			"speaker": "萧止戈",
+			"text": "萧止戈按住磨平双刃的百斤玄铁重剑望向她，眼底竟露真实痛色：「天心林氏遗孤，交出剑谱吧，我只愿封兵止戈。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chuxi_duet_pre",
+			"speaker": "莫笑生",
+			"text": "一旁莫笑生折扇轻点笑叹：「天生剑心通明、厌恶杀戮的守卷人，偏撞上满口仁义却灭人满门的大宗师，好一出大戏！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "monologue",
+			"scene_id": "story_ch2_chuxi_duet_pre",
+			"speaker": "林楚汐",
+			"text": "（楚汐听得见那柄无锋重剑底下沉如山岳的悲苦——可这一回，她绝不再因怕连累他人而松手躲避。）",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_chuxi_duet_pre",
+			"speaker": "江砚秋",
+			"text": "江砚秋握住她轻颤的肩头踏前半步：「青伞沉，今夜我们两人同撑；西湖的风雨，一起扛过去！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hangzhou_post",
+			"speaker": "谢清秋",
+			"text": "谢清秋收扇轻叹：「十合之间既顾护背又借荷风回气，名不虚传！「墨竹点穴扇」与西湖赏格，请尽数收好。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hangzhou_post",
+			"speaker": "西湖琴剑客",
+			"text": "西湖琴剑客按下余音含笑：「你破弦不伤琴体、护人而不失锋，这手分寸倒很合听雨阁的性情。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hangzhou_post",
+			"speaker": "清溪茶博士 · 柳叔",
+			"text": "茶博士与柳叔送至画舫阶前：「苍玄古坛双石近日异响不断，听说叶师父早年也曾独自踏过那片石庭，少侠千万小心！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hangzhou_post",
+			"speaker": "江砚秋",
+			"text": "川蜀与江南两关已破，古剑归茶在鞘中清鸣——前方便是终战之地，苍玄古剑坛！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hangzhou_pre",
+			"speaker": "清溪茶博士",
+			"text": "画舫轻靠断桥，清溪茶博士甩动长嘴铜壶稳稳点出一盏热茶：「江少侠赶早！前头听剑楼今日摆了十招阵，连湖上琴剑客也亲自调了弦。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hangzhou_pre",
+			"speaker": "柳叔",
+			"text": "柳叔合上带水的旧书包：「昨夜几名黑衣暗探翻过孤山书铺，多亏听雨阁与琴剑客替我拦下——那群人冲的竟是前朝剑谱残篇。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hangzhou_pre",
+			"speaker": "西湖琴剑客",
+			"text": "烟柳亭下琴音一声清越：「既蒙谢楼主相托守此一渡，少侠过桥前须先听破我二格弦锋，免得进楼后顾此失彼。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hangzhou_pre",
+			"speaker": "谢清秋",
+			"text": "谢清秋抬袖含笑：「江南武学重多变连击，少侠若能在十招之内立稳身法，此卷「墨竹点穴扇」便是你的。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hangzhou_pre",
+			"speaker": "江砚秋",
+			"text": "江砚秋目视白石桥栏与荷风石格，稳稳踏前一步：「借湖风试我蜀山剑意，请楼主先行出招！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ch2_hongying_duet_post",
+			"speaker": "【旁白】",
+			"text": "枪芒掠过漫天银杏金叶，莫笑生脸上白瓷笑面震裂一角，踩着夜雨屋脊退入浓雾。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hongying_duet_post",
+			"speaker": "祝红缨",
+			"text": "祝红缨倚着廊柱微喘，袖口鲜血顺着指尖滴落石阶，却还拨开断箭打趣：「江砚秋，刚才收刀慢了半寸，记你欠三盏热酒！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hongying_duet_post",
+			"speaker": "江砚秋",
+			"text": "江砚秋撕下青衫衣襟替她缠紧左臂旧伤，轻声道：「你把整间醉仙居家当都贴补了边陲孤孀，莫再一个人死扛。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "monologue",
+			"scene_id": "story_ch2_hongying_duet_post",
+			"speaker": "祝红缨",
+			"text": "（月光落在她卸去防备的眉眼间，她轻声低语：当了太久大家的靠山，我都快忘了被人护在身后的滋味。）",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hongying_duet_post",
+			"speaker": "祝红缨",
+			"text": "她拍净你肩头落叶高声立誓：「江砚秋，从今往后，我的双刀护着天下孤弱，我的命……便交给你与蜀山长风！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ch2_hongying_duet_pre",
+			"speaker": "【旁白】",
+			"text": "锦里夜雨灯影摇曳，莫笑生提着裂纹白瓷笑面踩瓦拦路，绯红傀儡丝悄悄缠遍巷口银杏老枝。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hongying_duet_pre",
+			"speaker": "祝红缨",
+			"text": "祝红缨单脚踩定青石长阶，双股短刀出鞘照亮雨幕，嘴上大笑邀战，余光却不动声色护住巷尾老弱住户。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hongying_duet_pre",
+			"speaker": "莫笑生",
+			"text": "莫笑生指尖红丝轻弹冷笑：「赤卫军少东家明明把银两偷送去蜀南边村，偏要在市井摆出一副爱财泼辣的假面！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "monologue",
+			"scene_id": "story_ch2_hongying_duet_pre",
+			"speaker": "祝红缨",
+			"text": "（祝红缨心头猛地一紧，随即咬牙把惊意压进笑声里——绝不能让他在江砚秋眼前扯开赤卫暗网！）",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hongying_duet_pre",
+			"speaker": "江砚秋",
+			"text": "江砚秋一步横剑挡在巷口，松风剑意斩开漫天雨丝：「莫笑生，少拿别人伤疤唱戏——今日我们只用手中刀剑说话！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "dialogue",
+			"scene_id": "story_ch2_hongying_duet_pre",
+			"speaker": "祝红缨",
+			"text": "红缨挑眉大笑，左手提红缨枪、右手反握斩风刀并肩踏出：「小子好胆！今夜便叫他瞧瞧枪刀合击有多利落！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_finale",
+			"speaker": "余观涛",
+			"text": "松崖朝阳冲破重云，余观涛师叔捋须大笑：「自听雨回廊拜师日起，经双城、论剑塔、天衡绝顶直至今日连克双宗师，果然青出于蓝！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_finale",
+			"speaker": "林楚汐 · 祝红缨",
+			"text": "林楚汐撑伞轻笑，祝红缨举酒相邀：「西湖听雨与锦里辣酒都备好了——当代剑首，往后可别光顾着在山里练木剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_finale",
+			"speaker": "清溪茶博士 · 柳叔 · 苏阿禾",
+			"text": "山下与双城旧友齐声举杯：茶香、旧卷与安和药香在山风里交织，江湖市井从此记住了「归茶剑鸣」的名字。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_finale",
+			"speaker": "沈听岚 · 唐小棠 · 顾云舟",
+			"text": "三人齐举茶盏同笑：「「当代剑首」之名实至名归——只是明日早课松风定桩，咱们照旧不许偷懒！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_finale",
+			"speaker": "江砚秋",
+			"text": "江砚秋望向温润颔首的师父叶知闲与众位同伴，缓缓归剑入鞘：「山河还长，有诸位同行，此剑便永远不会孤单。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ch3_north_pass_post",
+			"speaker": "【旁白】",
+			"text": "朝阳破开雁门浓云照亮千尺雪原，塞外统领鸣金退军三十里，通敌密使被当场拿获押解回京。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_post",
+			"speaker": "萧止戈",
+			"text": "萧止戈柱着磨平的百斤无锋重剑望见东方日出，终于松开紧锁二十年的眉头长叹：「我求了一辈子「无兵戈」，到头来却是江湖众生手中这口活生生的热剑，救下了整座北关！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_post",
+			"speaker": "叶知闲",
+			"text": "叶知闲率蜀山弟子随补给车队抵达关下，望着城头并肩而立的故友与徒儿，眼中笑意如释重负：「长风一脉总算接住了这万里山河。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_post",
+			"speaker": "莫笑生",
+			"text": "莫笑生甩净短刃积雪收起红丝挥手笑道：「好戏落幕！我回川西重查青城旧案替故人雪冤——小少侠，下回锦里醉仙居摆桌，别忘留碗热辣酒！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_post",
+			"speaker": "林楚汐 · 祝红缨",
+			"text": "林楚汐收拢青荷油纸伞、祝红缨肩扛红缨枪与你并立石城之上——山风吹开二人衣角，笑意明净如初逢西湖与锦里那夜。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_post",
+			"speaker": "江砚秋",
+			"text": "这一趟自听雨拜师而始，经蜀山松崖、双城烟火、天衡孤风直抵雁门北关的万里江湖，终成不朽传奇！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ch3_north_pass_pre",
+			"speaker": "【旁白】",
+			"text": "北境寒风卷雪扑打雁门石墙，谷下塞外铁兵黑压压连成十里，关后竟还有朝堂密使暗中动起门闩铁链。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_pre",
+			"speaker": "萧止戈",
+			"text": "独守关门的萧止戈衣袍结霜，见蜀山与双城众人赶至，握剑手背微微发颤：「这半生拆骨血债本该由我独扛……你们何必也踏入绝雪？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_pre",
+			"speaker": "祝红缨",
+			"text": "祝红缨单脚踩上城头火药箱大笑：「古蜀赤卫军祖上本就是守关的兵！权贵卖关求荣这笔账，姑奶奶早就想带着三百孤儿的刀意亲自讨回来！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_pre",
+			"speaker": "林楚汐",
+			"text": "林楚汐撑开碧荷油纸伞定住乱雪流风，清澜古剑斜指关内暗哨方位，声音轻柔却字字如金石：「天心阵眼已启，今日此伞只守活人与百姓。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_pre",
+			"speaker": "莫笑生",
+			"text": "一道紫墨身影翻上女墙——卸下面具的莫笑生随手用绯红傀儡丝绑牢两名内应，甩碎密函笑道：「拆台掀桌这种热火戏码，少得了莫某？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_north_pass_pre",
+			"speaker": "江砚秋",
+			"text": "萧止戈、莫笑生、祝红缨、林楚汐与江砚秋五人并肩城头：「昔日恩怨先放剑外——今日齐守雁门北关，寸步不让！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r1_pre",
+			"speaker": "苏阿禾",
+			"text": "金秋演武场红叶漫飞，苏阿禾把百草伤药盒放在台边茶案上：「中州大会开锣，我带着蜀下药铺的急用伤药赶来替你们压脚助威！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r1_pre",
+			"speaker": "锦江神射手",
+			"text": "看台鼓架旁，锦江神射手按弓示意：「今日不放暗箭只做公证——外院剑手配合陆刀主一快一沉，若被逼到鼓风带里会很吃亏。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r1_pre",
+			"speaker": "陆沉舟",
+			"text": "战鼓如雷，陆沉舟拎刀大步踏上高台：「自成都万里桥别后，我再练三成厚刀势，今日特邀蜀山剑法再分高下！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r1_pre",
+			"speaker": "沈听岚",
+			"text": "沈听岚提剑稳立在你身侧：「第一阵由我护住左翼！战鼓声响时攻势极盛，咱们先破其重刀蓄势！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r2_pre",
+			"speaker": "清溪茶博士",
+			"text": "西湖烟雨画舫旁茶烟正暖，茶博士递上温热龙井：「喝口茶压压惊！西湖琴剑客跟谢楼主早就约好今天以弦音试阵。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r2_pre",
+			"speaker": "西湖琴剑客",
+			"text": "古琴一声沉鸣，涟漪散满湖面：「长短弦锋皆循八方节奏，若被十连剑意压住中路，便难以脱身！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r2_pre",
+			"speaker": "谢清秋",
+			"text": "谢清秋执扇含笑：「大会第二阵，我与西湖琴客摆开连环琴剑阵，看你如何拆解远近交错！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r2_pre",
+			"speaker": "顾云舟",
+			"text": "顾云舟展扇一指桥栏：「我以太极墨阵封住对岸琴音，少侠尽管趁机绕背切入！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r3_pre",
+			"speaker": "玄霄",
+			"text": "云海石坛之上金雾微起，问天剑灵玄霄遥立高处见证：「连破中州、江南两阵已非易事，这第三关双宗师同阵，最见弟子生死定力！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r3_pre",
+			"speaker": "苍玄剑主",
+			"text": "苍玄剑主周身凝起三重护体剑罡：「中原宗师台不讲虚名——能碎我三重剑罡且稳住同门阵脚者，方称当代剑首！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r3_pre",
+			"speaker": "余观涛",
+			"text": "余观涛师叔与苍玄剑主并肩而立：「连过两阵，这最后一关便由我与剑主联手试你真剑成色——可别叫师叔失望！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch3_r3_pre",
+			"speaker": "唐小棠",
+			"text": "唐小棠紧握药囊站在你身旁笑道：「双宗师联手极险，但青囊回春阵正能护住全队气血，今日一战定鼎！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ch7_post_resolution",
+			"speaker": "江砚秋",
+			"text": "天衡双煞剑势已止，雪阶风止。可这一路走来所落下的心尘与旧伤，此刻就横在众人眼前。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "旁白（风雪偏室）",
+			"text": "天衡山脚客栈偏室，火盆劈爆作响。江砚秋此时正留于院外整备行囊，并不在场；屋内油灯下，沈听岚、祝红缨与林楚汐三人首次齐坐定计。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "沈听岚",
+			"text": "「上台之后，若仍按旧例等名门先开口，莫笑生只会借着这层假体面反咬一口。」听岚先将抄正的师父自陈帖推到桌心，「第一手，便由我先念出这封自陈，先拆掉名门遮挡。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "林楚汐",
+			"text": "「第二手，名册与证词不能再交到旁人手里。」楚汐摊开那叠写着天心遗孤真名的证词副本，「即便暗账被撕或被毁，这份亲笔名录足以当场抢回作证的主动。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "祝红缨",
+			"text": "「第三手最简明——」红缨一声清响将赤卫玄铁令拍上桌沿，又低声把先父遗言托付清楚：「明日登台我先钉令逼萧止戈解封商栈与工匠铁器；若他不肯收手，赤卫三十二间商栈便从今夜起停调北军军草！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "祝红缨 · 林楚汐",
+			"text": "正事定妥，偏室松泛下来。祝红缨看着眼前面生的黑衣姑娘忽然问起十年前父亲在船篓里到底说了什么；林楚汐放下茶盏轻声复述出那句颤抖的话：「他说——『小女娃再往里缩缩，快压坏老子给女儿买的糖了。』」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "narration",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "【旁白】",
+			"text": "祝红缨先是静了半息随后大笑出泪，推开木门蹲在雪地里闷了许久。翌日清晨上山前，江砚秋解开马背绑绳才发觉里头被悄悄塞进了一包冰硬的川西麦芽糖——而另一包，正稳稳落在林楚汐的行囊夹层里。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 6,
+			"kind": "dialogue",
+			"scene_id": "story_ch7_three_heroines_eve",
+			"speaker": "沈听岚 · 祝红缨 · 林楚汐",
+			"text": "「私怨归私怨，山河大局无门槛。」三盏热茶碰响半声，雪夜之外马鸣隐隐传来，天衡绝顶已在眼前。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_city_chengdu_forge",
+			"speaker": "余观涛",
+			"text": "锦官城铁坊炉火通红，师叔余观涛正站在桥边试剑台旁端茶远望：「在成都城既能于铺面炼成「破阵」「行云」剑印，也能在锦官茶坊比武台立威。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_city_chengdu_forge",
+			"speaker": "江砚秋",
+			"text": "师叔随手递来一只沉甸甸的铜钱袋：「拿着添置风物与炼锋剑印！出蜀路长，兵刃越利，江湖越宽！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_city_chengdu_storyteller",
+			"speaker": "清溪茶博士",
+			"text": "醒木一声拍案，满堂盖碗茶香顿时静下来。茶博士高声喝道：「列位看官，且听二十年前苍玄古坛那一夜，蜀山叶知闲单剑挑落七盏暗影玄灯的旧事！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_city_chengdu_storyteller",
+			"speaker": "罗松年",
+			"text": "罗松年在角落咬着铜烟杆补了一句：「不止蜀山——那晚连赤卫军遗部的接应信号都在青城外亮了半宿，好些陈年账如今都还藏在药包里呢。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_city_chengdu_storyteller",
+			"speaker": "唐小棠",
+			"text": "小棠剥了半盘松子推到你手边，眼睛亮晶晶的：「原来师父当年也有差点把剑鞘丢在茶棚的时候！这比早课剑谱有趣多啦！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_city_chengdu_storyteller",
+			"speaker": "江砚秋",
+			"text": "满堂喝彩声里，你记下成都水陆旧闻与前辈借力身法，怀中长剑似乎也随笑声轻颤。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_city_hangzhou_storyteller",
+			"speaker": "柳叔",
+			"text": "暮雨轻敲乌篷窗格，柳叔展出一册泛黄画本讲起临安《霜降剑影案》旧闻——当年如何以三步缓剑引敌先动，再借白石栏回气破阵。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_city_hangzhou_storyteller",
+			"speaker": "西湖琴剑客",
+			"text": "船尾西湖琴剑客轻抚三声宫商角音：「弦慢则敌急，剑稳则敌乱——听剑楼十招的精义，原本就藏在这湖上听雨的拍子里。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_city_hangzhou_storyteller",
+			"speaker": "顾云舟 · 沈听岚",
+			"text": "顾云舟拿筷尾在青花瓷盘上比划半步方位：「这段借势留白的手法，与咱们蜀山《听雨留步诀》竟有七分暗合！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_city_hangzhou_storyteller",
+			"speaker": "江砚秋",
+			"text": "柳叔把书卷残笺折好递来：「走读万里，不如记住真正值得相护的人。」窗外湖灯映雨，心中阵法又明了一层。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_city_hangzhou_tea",
+			"speaker": "谢清秋",
+			"text": "断桥残雪亭边烟柳垂水，谢清秋执扇品茶：「来我临安，不妨先去行商铺面刻上「清心」「惊雷」二印，再到孤山竹亭摆一局十步琴剑比武台。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_city_hangzhou_tea",
+			"speaker": "江砚秋",
+			"text": "谢楼主派茶童奉上江南茶资赏钱：「好茶配好剑——待你登台切磋，咱们西湖边再论高下！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_depart_shushan",
+			"speaker": "叶知闲",
+			"text": "问天古剑灵鸣钟收势，叶知闲将一枚竹简路引与青囊行装交到你手中：「连玄霄剑罡都能破开，蜀山已留不住你，该下山看万里江河了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_depart_shushan",
+			"speaker": "唐小棠 · 顾云舟",
+			"text": "顾云舟指向西南与东南渡口：「第一站先入川蜀成都万里桥访五十四坊、接战西川刀主陆沉舟；再东渡临安杭州西湖，会一会听剑楼主谢清秋！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_depart_shushan",
+			"speaker": "叶知闲",
+			"text": "临行前叶知闲眉心微凝，多嘱一句：「近闻川西有名唤『残戏客』的紫墨戏子专掀名宿旧账，天衡盟亦在暗中推行禁武令。下山后若遇紫袖白瓷面人或玄铁重剑客，万事须留三分清醒。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_depart_shushan",
+			"speaker": "江砚秋",
+			"text": "盘缠一百二十文与药散已备齐！辞别山门踏上官道——前方便是烟火锦官成都城！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_duo_stroll_tinglan_xiaotang",
+			"speaker": "唐小棠",
+			"text": "小棠左手举着桂花蜜点心、右手替你端着青瓷冰甜茶：「砚秋师兄快尝尝！万里桥东第二家摊子的冷茶，比山门伙房甜上十倍！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_duo_stroll_tinglan_xiaotang",
+			"speaker": "沈听岚",
+			"text": "沈听岚静静把账付给摊主，转身轻咳一声递来手巾：「嘴角沾着甜丝了……既然出来逛街，便慢些走，不必处处端着大师兄架子。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_duo_stroll_yunzhou_tinglan",
+			"speaker": "顾云舟",
+			"text": "顾云舟摇着折扇在湖石桌前摆开黑白十九道：「今日不比真刀真剑，咱们让三子下一局「柳风快棋」，看看谁先看穿西湖水势之变。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_duo_stroll_yunzhou_tinglan",
+			"speaker": "沈听岚",
+			"text": "听岚一子落入天元旁小角，眉眼微扬：「舍小角而守中腹长气——这一步棋，竟与昨日咱们配合夹击断桥死士如出一辙。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_jinjiang_herb_night",
+			"speaker": "苏阿禾",
+			"text": "子夜细雨落满锦江货栈，苏阿禾举灯拨开药箱夹层：「这几批标着安和药号的干姜底层夹着生铁粉——若照单往边陲荒村寄出去，是要出人命的。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_jinjiang_herb_night",
+			"speaker": "罗松年",
+			"text": "罗松年捻起一点受潮草屑放在铜烟杆上轻嗅：「水路松脂混西川官铁油……动手脚的船帮，十有八九跟朝堂私查赤卫旧部脱不了干系。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_jinjiang_herb_night",
+			"speaker": "锦江神射手",
+			"text": "栈外瓦檐一声弓弦震响，神射手提箭跃进堂内：「暗哨我已经拿穿云箭逼退两条街——只是半块川军旧木牌露了行迹，再不换船今晚就得硬拼！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_jinjiang_herb_night",
+			"speaker": "祝红缨",
+			"text": "祝红缨单脚踩上长凳把玄铁令扣在药秤旁笑道：「算盘声我替你盖着，缺药缺船走蜀南镖局暗线——咱们锦里的人，轮不到外人拿药箱做局！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_jinjiang_herb_night",
+			"speaker": "江砚秋",
+			"text": "江砚秋守在栈门雨幕下轻按剑柄，药香、铁味与川蜀辣酒的热气混在一处——这座看似市井的锦官城，原来早就靠他们彼此托底撑着。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_jinjiang_herb_night",
+			"speaker": "苏阿禾 · 祝红缨",
+			"text": "药秤敲定暗账、镖车顶雨启行，天亮前整批干净药散已稳稳送出万里桥南渡。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_jinjiang_herb_night",
+			"speaker": "锦江神射手 · 罗松年",
+			"text": "两枝响箭震落黑手腰牌，顺着水路账目追下去，天衡暗桩又被斩断一环。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ensemble_qingcheng_embers",
+			"speaker": "【旁白】",
+			"text": "细雨寒夜，蜀山听雨廊前青石阶忽然被人放下一份染着半点焦灰与金漆的杂剧戏折，旁侧还压着半本抄录密密麻麻的天衡盟暗账。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_qingcheng_embers",
+			"speaker": "莫笑生",
+			"text": "紫墨戏袍的莫笑生斜倚廊外老松笑意薄凉：「叶掌门，当年清规堂冲天大火里您暗送我半口真气保命——这半本天衡暗账算连本带利还清，可不欠蜀山人情了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_qingcheng_embers",
+			"speaker": "叶知闲",
+			"text": "叶知闲拎起残卷轻按长须长叹：「莫笑生啊莫笑生……当年烧掉的何止清规堂瓦梁。可叹了那副原本通透干净的青城灵气。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_qingcheng_embers",
+			"speaker": "莫笑生",
+			"text": "莫笑生指尖绯红傀儡丝骤然绷直，笑面遮不住眼底烈火：「少讲长辈旧情！那夜青城长老满口仁义却出卖依附小派时，正道便只剩一张画皮——我倒要亲自试试，您最看重的小弟子江砚秋在绝境下，是不是也只会戴着面具求全！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_qingcheng_embers",
+			"speaker": "叶知闲",
+			"text": "叶知闲手中青松古木剑稳稳点地三寸青苔，清亮声压过檐前暴雨：「正道门墙里确实出过欺世之徒，却从来不曾灭尽护人的剑骨。砚秋这孩子心里自有一杆称，不必你用火来试。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "monologue",
+			"scene_id": "story_ensemble_qingcheng_embers",
+			"speaker": "江砚秋",
+			"text": "（暗立廊柱后听完全程的江砚秋悄然握紧手中木剑——难怪恩师平日从未轻言批评青城旧案，原来他老人家心里装的不只蜀山一门。）",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_qingcheng_embers",
+			"speaker": "叶知闲",
+			"text": "叶知闲接过粗瓷热茶微笑点头：「剑锋遇到硬石才会磨出真正亮光。无论他怎么出题，你只管守住脚下这三寸干净。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_qingcheng_embers",
+			"speaker": "叶知闲",
+			"text": "叶知闲低声叹息：「莫笑生若真想灭蜀山，今晚递来的便不是暗账而是暗器了——有朝一日能震碎那张笑面，或许还能找回一点青城旧声。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ensemble_secret_keepers",
+			"speaker": "【旁白】",
+			"text": "子夜藏经斋檐角雨铃轻响，唐小棠偷抱一箱伤药与茶饼走进竹廊，迎面却撞上同时翻阅旧卷的林楚汐与谢清秋。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_secret_keepers",
+			"speaker": "谢清秋",
+			"text": "谢清秋轻摇药罐笑而不语：「小棠姑娘大半夜背着金创散往山门走……莫非哪只松鼠摔断了腿，也要用军镇专供的止血方？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_secret_keepers",
+			"speaker": "唐小棠",
+			"text": "唐小棠鼓起面皮刚想推说，目光一偏却盯住了林楚汐摊在灯下的残卷：「咦！林姐姐你这抄本边角怎么全用古篆写了「天心」剑纹？！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_secret_keepers",
+			"speaker": "林楚汐",
+			"text": "林楚汐指尖微顿险些收伞掩卷，谢清秋却早已把两只热茶推了过来：「一位借药方接济边民，一位藏古剑伪作抄书女，连我都偷偷抄了一整本门人脉案暗记……今晚咱们三人算平手如何？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "monologue",
+			"scene_id": "story_ensemble_secret_keepers",
+			"speaker": "江砚秋",
+			"text": "（屋外恰巧巡夜经过的江砚秋听见竹屋内忽然低笑一片，还只当三位姑娘又在分吃茶点，哪里想到全书最密的三份底牌方才已在茶香里亮了半寸。）",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_secret_keepers",
+			"speaker": "唐小棠",
+			"text": "三人各自把竹签压回案角立下秘约：往后江湖风急，若撞破谁藏得太辛苦的秘密，便先不问来历，替她遮上半伞风雪。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_secret_keepers",
+			"speaker": "谢清秋 · 林楚汐 · 唐小棠",
+			"text": "三人同时收起桌角暗卷接过热栗，谢清秋轻笑一叹：「有这样浑厚实在却肯替人挡风的师兄在，倒是我们的造化。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_secret_keepers",
+			"speaker": "林楚汐",
+			"text": "楚汐把竹哨小心收入青布香囊，唐小棠立刻抢先盖章：「一言为定，欠账全记在小师弟身上！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ensemble_three_blades_night",
+			"speaker": "【旁白】",
+			"text": "子夜蜀山松崖白雾漫阶，沈听岚提着石灯独自巡检崖壁剑痕，却见青苔新石上竟多了三道深及半寸的无锋压痕。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_three_blades_night",
+			"speaker": "沈听岚",
+			"text": "沈听岚五指按紧剑柄冷喝：「谁在蜀山后崖夜探？！若不是叶师门下剑路，滚出暗雾来！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "narration",
+			"scene_id": "story_ensemble_three_blades_night",
+			"speaker": "【旁白】",
+			"text": "崖下老松无风一沉，玄黑道袍的萧止戈负重剑稳步现身，他并未向听岚出招，只借石灯看了眼崖上叶知闲当年刻下的旧碑。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_three_blades_night",
+			"speaker": "江砚秋",
+			"text": "江砚秋闻声持剑急步上崖，刚要抢步挡在前方，却见沈听岚早已反手横剑替他遮住了半侧山风；二人背影竟在这一刻重叠如出一辙。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_three_blades_night",
+			"speaker": "萧止戈",
+			"text": "萧止戈只瞥了一眼便淡声道出破绽：「师妹你右腕收剑慢了半寸——越是急着替身后师弟封死生门，越容易先折了自身剑脊。」说定转身没入云涛。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "monologue",
+			"scene_id": "story_ensemble_three_blades_night",
+			"speaker": "沈听岚",
+			"text": "（雾散后，沈听岚握紧微酸右腕久久无言：传闻天衡尊者好杀无情……可方才他明明只凭重剑劲气就能震碎我护手，却连一片松针也未折断。）",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_three_blades_night",
+			"speaker": "沈听岚",
+			"text": "沈听岚别过脸接过粗瓷热茶低声哼了一句：「少油嘴。明天卯时三刻照旧上崖陪练——不过……下次许你站平齐些。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_three_blades_night",
+			"speaker": "沈听岚",
+			"text": "她望向崖外黑夜沉吟良久：「有些人把天下重担扛在肩上太久，久到连求一句回头，都拉不下这张剑宗脸皮。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_twin_altars_resonance",
+			"speaker": "玄霄",
+			"text": "清霜漫过古石庭，问天剑灵玄霄凝望手中星铁重剑：「守坛三百年只问剑脊直不直；直到见了今代弟子出蜀护人，才知先祖留坛原不止为了试强弱。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_twin_altars_resonance",
+			"speaker": "苍玄剑主",
+			"text": "苍玄剑主双罡微收点头接话：「蜀川北辰石与江南苍玄双石今日首次跨云共振——咱们两处恶关摆了百年，偏等出一个肯回头替别人挡雨的少年。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_twin_altars_resonance",
+			"speaker": "余观涛",
+			"text": "余观涛把归茶旧剑插在坛心石隙笑骂：「两位老前辈可别净往自个儿脸上贴金！砚秋那手稳劲，多半是在蜀山松院练枯枝定桩练出来的。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_twin_altars_resonance",
+			"speaker": "玄霄 · 苍玄剑主",
+			"text": "两股跨越百年的剑罡同时震散庭前浮尘：「少废话！且把今日双坛合鸣的剑路记住——无论是萧止戈的封剑大阵，还是北境关外的铁兵，都由今代接过去吧！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_twin_altars_resonance",
+			"speaker": "江砚秋",
+			"text": "双坛古剑吟声归于掌心，前辈孤守百年的期许与人间温度在此刻合二为一。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_twin_altars_resonance",
+			"speaker": "玄霄 · 苍玄剑主",
+			"text": "双灵齐声收锋：「好一个护字！双坛石门，今日彻底为你敞开。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_twin_altars_resonance",
+			"speaker": "余观涛 · 苍玄剑主",
+			"text": "清鸣激荡万里云海，青松剑骨在双罡交击中磨得更加透彻明亮。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ensemble_umbrella_and_wine",
+			"speaker": "【旁白】",
+			"text": "西湖夜雨沙沙敲着听雨阁竹檐，林楚汐刚把湿透的旧抄本铺在炭盆旁烘干，门帘却一阵烈风掀开，祝红缨拎着两坛川西陈酒大步迈了进来。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_umbrella_and_wine",
+			"speaker": "祝红缨",
+			"text": "祝红缨震落肩头雨水畅快大笑：「孤山书肆冷得像冰屋，喝口姑奶奶从锦里背来的烧刀子，比什么药炉都暖手！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_umbrella_and_wine",
+			"speaker": "林楚汐",
+			"text": "林楚汐接酒时指尖轻轻一顿，目光落在红缨火红短打左袖下隐隐渗出的细密布条，一言不发便取出青瓷瓶与干净药帕递去：「别再瞒着伤势硬撑了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_umbrella_and_wine",
+			"speaker": "祝红缨",
+			"text": "祝红缨正想打哈哈遮过去，指节却顺势叩了叩门边那柄青荷油纸伞沉如铁柱的伞骨笑道：「好一个弱不禁风的小抄书妹——这伞里藏着的剑气，够斩断西湖十座竹排啦！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_umbrella_and_wine",
+			"speaker": "林楚汐",
+			"text": "林楚汐耳尖微红轻声低语：「这伞平时只替自己人遮雨，唯独真到退无可退时，才会向恶徒抽剑。」两人相视一笑，一盏冷茶碰上一碗烈酒。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "monologue",
+			"scene_id": "story_ensemble_umbrella_and_wine",
+			"speaker": "江砚秋",
+			"text": "（提着热茶赶回阁中的江砚秋停在竹阶前，看着一个握紧酒碗、一个轻拢青伞并肩取暖的背影，第一次心中泛暖——江南蜀中双剑原是一路同行人。）",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_umbrella_and_wine",
+			"speaker": "林楚汐 · 祝红缨",
+			"text": "祝红缨哈哈一笑搭住楚汐肩头：「自然是姑奶奶红缨枪先撕开铁阵，小楚汐紧跟在后用清澜剑替咱两人收尾断后！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_umbrella_and_wine",
+			"speaker": "林楚汐 · 祝红缨",
+			"text": "红缨嘴上打趣他木头学坏了，却与楚汐一同收起笑闹认真点首：「记住你今夜立下的约——天衡台风雪再烈，少一个人都不许先退。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_ensemble_wanli_scabbard",
+			"speaker": "【旁白】",
+			"text": "锦里初雪微寒，醉仙居老灶火锅红油翻浪，莫笑生偏挑最当街的那张八仙桌坐定，袖口露着裂纹白瓷面角。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_wanli_scabbard",
+			"speaker": "祝红缨",
+			"text": "祝红缨拎着两坛川西烈酒大步砸上桌面，嘴上骂着疯子赊账不还，目光却死死锁着他袖边那半片青铜旧印。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_wanli_scabbard",
+			"speaker": "莫笑生",
+			"text": "莫笑生拎起酒碗偏先敬向柜台后的老掌柜笑道：「观涛叔，您那口擦了三十年从不出鞘的古铜剑，配得上今夜这桌好戏吗？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_wanli_scabbard",
+			"speaker": "观涛叔",
+			"text": "观涛叔头也不抬继续抹着陈木柜台，声音沙重如磨铁：「少拿花哨试探这间铺子。蜀南死士还欠不欠青城的人情——敢掀桌就亮刃说话！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "monologue",
+			"scene_id": "story_ensemble_wanli_scabbard",
+			"speaker": "祝红缨",
+			"text": "（红缨眼眶猛地一热——原来每日算账总是反复念她少斤两的老掌柜，竟一直用这条旧伤腿替半个赤卫军守着成都后门。）",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_wanli_scabbard",
+			"speaker": "江砚秋",
+			"text": "提着两捆青菜推门进来的江砚秋停在门槛边，却被一桌三人同时招手喊去添碗——那一夜火炉白雾里，三方各自收起了三分杀气。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_wanli_scabbard",
+			"speaker": "祝红缨 · 莫笑生",
+			"text": "红缨率先端碗干尽一盏，连一向冷笑世人的莫笑生也不自觉合上扇子，在热辣火锅气里安静听了半首蜀道夜雨歌。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_wanli_scabbard",
+			"speaker": "莫笑生",
+			"text": "莫笑生拎起那枚不起眼的青丝结看了一瞬，难得正色收入怀中：算我欠这碗热汤一次，将来天衡台上见真章。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_westlake_tea_scroll",
+			"speaker": "清溪茶博士",
+			"text": "秋雨打湿断桥石栏，清溪茶博士故意把滚水铜壶高扬三尺泼出白雾：「几位茶客行色好紧——要打听船期还是找旧书摊，先喝盏凉不透的龙井再说！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_westlake_tea_scroll",
+			"speaker": "柳叔",
+			"text": "茶烟掩护下，柳叔把两箱用油布包紧的古篆残本推进画舫暗舱，低声叹道：「这回不是寻常书商问价，是带着禁武冷气的北边密探……」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_westlake_tea_scroll",
+			"speaker": "西湖琴剑客",
+			"text": "亭柱边西湖琴剑客稳稳按住七弦琴，一记无形清音正割断对岸竹梢暗探的帽檐：「柳岸只有茶香与琴声，再往前半步，弦中剑可就不客气了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_westlake_tea_scroll",
+			"speaker": "林楚汐",
+			"text": "林楚汐撑开碧荷油纸伞站在画舫廊口轻声道谢：「若非茶博士的风信、柳叔护书、先生弹琴压阵，楚汐孤身守着这半卷天心剑意，早已撑不过这一秋。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_westlake_tea_scroll",
+			"speaker": "江砚秋",
+			"text": "茶雾散尽、湖水重明，江砚秋握剑守在柳桥头——所谓江湖文脉，原是一盏热茶、一折旧书与一声清弦共同守下的灯火。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_westlake_tea_scroll",
+			"speaker": "清溪茶博士 · 柳叔",
+			"text": "长嘴壶水线翻飞间，各路探子全被假舟期引去钱塘南渡，残卷安稳收入听雨阁。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_ensemble_westlake_tea_scroll",
+			"speaker": "西湖琴剑客 · 林楚汐",
+			"text": "玉竹笛音合七弦清漪荡过西湖雨面，孤山暗影闻音自散，余韵绕桥三日不绝。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_chuxi_umbrella",
+			"speaker": "林楚汐",
+			"text": "北关雪散后的第一个江南春雨天，林楚汐没有独自躲在孤山书肆角落，而是撑着那柄修补好的碧荷油纸伞站在断桥石阶旁等归人。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_chuxi_umbrella",
+			"speaker": "西湖琴剑客",
+			"text": "西湖琴剑客在画舫檐下抚琴轻笑：「当年天心阁旧抄本里最缺的不是招式，而是收剑之后谁肯听她慢慢说一句体己话——如今这一弦总算补齐了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_chuxi_umbrella",
+			"speaker": "柳叔",
+			"text": "柳叔拎着两捆新裱好的江南诗抄走过长堤，难得打趣：「江少侠可别光顾着替她撑伞——旧书肆东边那张抄书桌，我一直替你们留着半边晒墨处呢。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_chuxi_umbrella",
+			"speaker": "林楚汐",
+			"text": "林楚汐轻轻旋开伞面，清澜旧剑化作雨声里一道温润青光：「天心剑谱本为护生而非争胜。今后江南风急雨密，换我替你挡住半边天。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_chuxi_umbrella",
+			"speaker": "江砚秋",
+			"text": "细雨落在油纸伞面沙沙作响，伞柄处再不觉百钧沉重——原来有人分担的宿命，落进人间便只是温柔烟雨。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_chuxi_umbrella",
+			"speaker": "林楚汐",
+			"text": "她眉眼弯起浅浅一抹笑意，把那只手织菖蒲香囊重新系回你腰间剑穗旁。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_chuxi_umbrella",
+			"speaker": "林楚汐 · 西湖琴剑客",
+			"text": "柳岸笛声伴琴韵荡开，当年深藏避世的奇书，终于化作护佑水乡的新灯。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_hongying_redguard",
+			"speaker": "祝红缨",
+			"text": "北境定边回到成都锦里那夜，祝红缨把醉仙居二楼全包下来点亮灯笼，桌案上摊开一叠厚厚的青布账簿——不再是暗账，而是各地战死赤卫孤老的安家田契。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_hongying_redguard",
+			"speaker": "苏阿禾",
+			"text": "苏阿禾拎着药箱挨桌把脉笑着摇头：「这几年你夜里替别人挡刀留下的暗伤，半本医案都写满了。往后若再敢一个人偷偷去边村送银两，我先把你酒坛没收！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_hongying_redguard",
+			"speaker": "罗松年",
+			"text": "锦里镖师罗松年和锦江守桥箭手一同拱手抱拳：「少东家，蜀南三十二处旧商栈都挂回赤卫新旗啦！大伙儿不再躲在暗巷认令牌，往后堂堂正正押镖护商！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_hongying_redguard",
+			"speaker": "祝红缨",
+			"text": "祝红缨把那块传了数代的青铜玄铁令搁在火锅铜炉旁笑道：「江砚秋，从前我只敢自己顶在前面当恶女掌柜，如今这坛热酒敬给并肩回来的所有人！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_hongying_redguard",
+			"speaker": "江砚秋",
+			"text": "红油老灶翻涌、漫街银杏微黄，昔日背负千钧秘密的赤卫首领，终于在人间烟火里露出了不必伪装的痛快笑声。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_hongying_redguard",
+			"speaker": "祝红缨",
+			"text": "她一脚踩上长凳举碗大笑，眼底却亮得比满街灯笼还要柔和：「好小子，这趟长镖算你入伙！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_hongying_redguard",
+			"speaker": "祝红缨 · 苏阿禾",
+			"text": "她嘴上抱怨医师管得太宽，却难得安静坐回竹椅上伸出左腕，任暖风把酒香吹满锦里小院。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_moxiaosheng_unmasked",
+			"speaker": "莫笑生",
+			"text": "青城山外石阶覆了薄雪，那半张裂开的旧白瓷面具静静搁在当年旧律堂烧焦的石碑前——莫笑生第一次没有施展变脸手法，任寒风吹过眉眼旧疤。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_moxiaosheng_unmasked",
+			"speaker": "叶知弦",
+			"text": "叶知弦将青城当年被掩盖的故人名录重新刻入蜀山义碑，低声开口：「当年出卖同道的几位旧长老已依律废去名号。你还肯再看一次这山门春绿吗？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_moxiaosheng_unmasked",
+			"speaker": "陆沉舟",
+			"text": "断臂大师兄陆沉舟抱剑立在雪松下补了一句：「疯戏子闹够了也该记得，江湖不只有戴着画皮谈仁义的人——至少北关那一夜，咱们没拿同伴换体面。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_moxiaosheng_unmasked",
+			"speaker": "莫笑生",
+			"text": "莫笑生把指尖最后几缕绯红傀儡丝抛进松火炭盆里，扯起嘴角冷笑却不再带刺：「戏台拆了，面具碎了。往后我只当个挑刺的看客——江砚秋，你的剑可别让我看笑话。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_moxiaosheng_unmasked",
+			"speaker": "江砚秋",
+			"text": "紫墨戏袍转过山门弯道渐行渐远，这一次，雪地里留下的再不是鬼影戏步，而是堂堂正正的一串青城直步足印。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_moxiaosheng_unmasked",
+			"speaker": "莫笑生",
+			"text": "山腰雾气里飘回一声极轻的应答，那人未曾回头，却抬手抛回半截平安木牌。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_moxiaosheng_unmasked",
+			"speaker": "叶知弦 · 陆沉舟",
+			"text": "师门松风重新吹过山碑，唯有不回避过往旧尘，后辈的剑才立得稳当。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_xiaozhige_broken_blade",
+			"speaker": "萧止戈",
+			"text": "北关大战尘埃落定，萧止戈亲手散去天衡盟秘库印信，把那柄无锋玄铁重剑斜插在塞北风雪里的无名义士碑旁——剑身沉凝如山，再不指向任何江湖同道。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_xiaozhige_broken_blade",
+			"speaker": "苍玄剑主",
+			"text": "苍玄剑主驻足石碑前望了一阵长风，终是长叹：「你前半生太想替天下人折断锋刃，却忘了风雪真到家门口时，正是这身铁骨才护得住身后村镇。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_xiaozhige_broken_blade",
+			"speaker": "余观涛",
+			"text": "余观涛把一壶尚温的蜀地老茶放在碑座旁淡淡道：「朝堂文书我都替你接回来了——用不着靠伏法寻死洗清名声，留在这北关替守边民兵修十年城墙刀枪，方算补清前过。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_xiaozhige_broken_blade",
+			"speaker": "萧止戈",
+			"text": "玄袍老者缓缓望向东方蜀道，良久才向江砚秋沉沉一礼：「江小友，我败给你的不是一招两式……是你教我看见，止戈之剑原来也可以握在守灯人手里。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_xiaozhige_broken_blade",
+			"speaker": "江砚秋",
+			"text": "北风卷雪掠过无锋重剑，曾差点冻结半个武林的绝世剑宗，终于在北关边墙下寻到了真正的归处。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_xiaozhige_broken_blade",
+			"speaker": "萧止戈",
+			"text": "他双手接过染尘的守关名册，眼底数十年的冰霜终于化开一分微亮。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_epilogue_xiaozhige_broken_blade",
+			"speaker": "萧止戈 · 余观涛",
+			"text": "塞北的风声虽冷，山南却已留了一座温茶的炭炉，等每一位迷途回头者归来。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_festival_autumn_lantern",
+			"speaker": "沈听岚",
+			"text": "山风微凉，松崖上千盏孔明灯次第升起。沈听岚提着一盏绘了竹影的绢灯站在你身侧：「灯上写什么？便写——愿同门明年此时，剑锋犹利，故人皆在。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_festival_autumn_lantern",
+			"speaker": "唐小棠 · 顾云舟",
+			"text": "小棠放飞一盏写满「药囊长满、伤病全消」的红灯，顾云舟紧跟着点亮橘灯，四人的影子在万丈松影间并肩拉长。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_festival_frost_tea",
+			"speaker": "余观涛师叔",
+			"text": "檐下白霜渐厚，廊中泥炉却烧得红火。余观涛师叔亲自注滚水入紫砂壶：「练剑讲究一张一松，这壶霜降陈茶喝暖了，方好迎寒冬风雪。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_festival_frost_tea",
+			"speaker": "沈听岚 · 唐小棠 · 顾云舟",
+			"text": "茶烟徐徐里，三人轮流说起下山见闻与来日打算，连话最少的听岚也连饮三盏，笑说回廊暖得教人不舍收剑归房。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_journey_epilogue",
+			"speaker": "叶知闲",
+			"text": "苍玄古剑坛灵光收尽，叶知闲站在听雨廊灯影下笑迎众人：「从蜀山拜师起步，经成都万里桥至杭州西湖再破苍玄古坛——你已真正独当一面。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_journey_epilogue",
+			"speaker": "沈听岚 · 唐小棠 · 顾云舟",
+			"text": "同门四人围坐夜茶炉边：成都织坊茶碗、杭州孤山梅枝与山门木剑摆满石案。「来！看看这一趟为你立下了哪几卷江湖归宿！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_ngplus_secret_epilogue",
+			"speaker": "余观涛师叔",
+			"text": "问天峰云海翻涌，余观涛师叔负手而立：「既携旧剑印归来再入山门，寻常比试已难尽你剑意。今日我引动叶师昔年留在古坛的剑影，与你携手全力试锋！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_ngplus_secret_epilogue",
+			"speaker": "沈听岚 · 唐小棠 · 顾云舟",
+			"text": "三位同门齐齐拔剑立于身侧，听岚含笑抬眼：「无论周目几转，剑心归一之战，我们陪你一并接下！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_pre_tianheng_eve",
+			"speaker": "叶知弦",
+			"text": "子夜寒雾压在天衡栈道外，叶知弦拨亮油灯望向昔日同门留下的剑痕：「明日登顶见萧止戈，若他执意启动归寂大阵，这一剑便不再只是门墙切磋。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_pre_tianheng_eve",
+			"speaker": "唐听澜",
+			"text": "唐听澜将九枚青竹袖箭细细扣紧袖筒：「话虽沉重，咱们的退路与暗哨图倒备得周全。师弟只要稳住正中剑线，两翼暗探自有人替你扫清。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_pre_tianheng_eve",
+			"speaker": "林楚汐",
+			"text": "林楚汐将天心伞骨中那半卷残谱按在掌心，指节微白却语气沉稳：「我不再把伞躲在雨后了。明日天衡石台若起剑鸣，音律护阵由我替你们托底。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_pre_tianheng_eve",
+			"speaker": "祝红缨",
+			"text": "祝红缨擦亮双股短刀与红缨枪尖，把两碗烈酒推到灯前笑骂：「少说泄气话！赤卫军旧部与蜀山同门今夜都在山下守灯，天亮便一道劈开那座高台！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_pre_tianheng_eve",
+			"speaker": "江砚秋",
+			"text": "灯花一爆，四双目光在寒夜里落定在江砚秋肩头——少年缓缓收剑入鞘，只等五更天明上山问剑。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_pre_tianheng_eve",
+			"speaker": "叶知弦 · 众人",
+			"text": "粗陶茶碗轻碰作响，寒风再紧，灯火围坐的半寸暖意却未曾动摇半丝。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_pre_tianheng_eve",
+			"speaker": "祝红缨 · 唐听澜",
+			"text": "油灯下笔墨划出三条破阵路线，每一道锋芒都把同伴留给了彼此。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_after_courtyard",
+			"speaker": "沈听岚",
+			"text": "松院收剑入鞘，沈听岚赞许点头：「师父看了咱们这一场，说你已够格登问天剑坛一试真锋。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_after_courtyard",
+			"speaker": "叶知闲",
+			"text": "叶知闲望向山顶古坛：「问天剑灵护体剑罡厚重，记得善用「破绽」重招与坛边剑石破阵！按 [K] 整备妥当后便登坛吧。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_shushan_alchemy",
+			"speaker": "【旁白】",
+			"text": "申时丹霞暖光洒满炼炉坪，青铜大丹炉紫雾轻升。扛着火纹重药杖的老道赤松子正睁圆双目叉腰立在鼎前。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_alchemy",
+			"speaker": "赤松子",
+			"text": "赤松子吹胡子嚷道：「小棠姑娘！你私自给炉引添了两滴百草晨露，差点害老夫这炉九转丹火飘味——想领灵露，先问过我手中重杖！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_alchemy",
+			"speaker": "唐小棠",
+			"text": "唐小棠吐吐舌头躲到江砚秋身侧：「师叔明明闻出药香更醇了，就是嘴硬想拉师兄过招活动筋骨！师兄快帮我赢下这坛丹露！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_alchemy",
+			"speaker": "赤松子",
+			"text": "赤松子咧嘴一笑抡起药杖：「丹火烈锋格越战越盛还能回气血——来，让我瞧瞧你护师妹的剑有多硬！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_alchemy",
+			"speaker": "赤松子",
+			"text": "「好！炉火盛，人更盛——看杖！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_alchemy",
+			"speaker": "唐小棠",
+			"text": "「明白！看我一针断他丹砂飞火！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_shushan_cangjing",
+			"speaker": "【旁白】",
+			"text": "巳时晨光穿松过叶，银杏金雨飘落藏经阁前青石坪。守阁数十载的宿老司徒清墨正与掌门叶知闲围案校勘《蜀道残谱》。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_cangjing",
+			"speaker": "司徒清墨",
+			"text": "司徒清墨合起古竹简淡笑：「纸上剑理终归是墨痕。叶师兄说你定桩稳当，老夫今日偏想瞧瞧，墨韵青石坪上你接得住几行残谱！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_cangjing",
+			"speaker": "叶知闲",
+			"text": "叶知闲抚须微笑步入石坪东侧：「今日我也陪清墨师弟过两招——砚秋、云舟，且借墨韵回气移步，莫滞于招式字面。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_cangjing",
+			"speaker": "顾云舟",
+			"text": "顾云舟折扇一收压低声音：「掌门与司徒宿老联手考校，机会难得！站定藏经墨韵格回气换位，可破双老连环剑意！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_cangjing",
+			"speaker": "司徒清墨",
+			"text": "「好眼力！清风翻简，且接我一式墨简穿云！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_cangjing",
+			"speaker": "叶知闲",
+			"text": "叶知闲长剑轻鸣，青松剑势悄然铺开整个石坪。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_initiation",
+			"speaker": "叶知闲",
+			"text": "晨雾散尽，蜀山山门青石阶前松风微动。掌门叶知闲含笑点头：「江砚秋，自今日起你正式入我蜀山门墙，授你青松木剑一柄。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_initiation",
+			"speaker": "沈听岚",
+			"text": "大师姐沈听岚提剑上前含笑示意：「往后晨课练剑、闯阵破敌，若需护翼合击，随时唤我同阵。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_initiation",
+			"speaker": "唐小棠 · 顾云舟",
+			"text": "唐小棠晃着青囊药箱笑闹，顾云舟轻摇折扇在旁附和：「山门六艺茶会、药谷山泉，还有川蜀成都与江南杭州的传闻，正等你一一游历！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_initiation",
+			"speaker": "叶知闲",
+			"text": "叶知闲温声问道：「拜师入门之际，须立下第一道剑心志向。少侠且择定今日习武路数，日后出蜀入江湖便以此为基！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_shushan_jianzhong",
+			"speaker": "【旁白】",
+			"text": "暮霞将残剑云台染成沉金，崖边数十柄无主古剑随山风齐声低鸣。守陵狂客厉苍崖背负玄铁阔刃，独坐碑石之下。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_jianzhong",
+			"speaker": "厉苍崖",
+			"text": "厉苍崖猛然拔剑顿石，火星四溅：「这些葬在崖上的前辈，哪个当年不曾骄傲自夸？说！你们小辈练剑，是为青史虚名，还是敢替身后人挡刃！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_jianzhong",
+			"speaker": "沈听岚",
+			"text": "沈听岚踏前半步横起寒霜剑：「剑陵古剑沉睡多年，怎容只凭空口争论——厉前辈，请以剑锋来验蜀山弟子的脊梁！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_jianzhong",
+			"speaker": "厉苍崖",
+			"text": "厉苍崖仰天朗喝：「好硬气！踏上古剑共鸣格便锋锐暴增、破绽亦显——有胆便正面接我裂云重斩！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_jianzhong",
+			"speaker": "厉苍崖",
+			"text": "「痛快！满崖残剑替我们击节，看刃！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_jianzhong",
+			"speaker": "沈听岚",
+			"text": "寒霜剑意掠过残碑，双剑一左一右锁住厉苍崖来路。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_shushan_snow_peak",
+			"speaker": "【旁白】",
+			"text": "子时雪霁，寒月悬于青铜浑天仪正上方。蜀山师叔余观涛与青城掌律玄霄负手并立雪松旁，石桌上两盏热茶白烟微散。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_snow_peak",
+			"speaker": "玄霄",
+			"text": "玄霄眸色清冷：「蜀山与青城同饮巴山雪水，然法度各异。观涛兄既夸此子可担大事，不如今夜你我联手一验他寒月定力。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_snow_peak",
+			"speaker": "余观涛",
+			"text": "余观涛哈哈一笑抚须：「正合我意！砚秋、云舟，别嫌师叔偏心——星台寒罡能助你护体回气，接住两派宗师十招便算过关！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_snow_peak",
+			"speaker": "顾云舟",
+			"text": "顾云舟深吸一口寒气握紧长剑：「蜀山青城两位宗师同阵……这一战定要步步为营！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_snow_peak",
+			"speaker": "玄霄",
+			"text": "「不错！心若明镜，方能看清星铁剑路——接剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_snow_peak",
+			"speaker": "余观涛",
+			"text": "「机灵小子！看师叔这套青松镇山剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_shushan_waterfall",
+			"speaker": "【旁白】",
+			"text": "双道白练飞瀑自绝壁倾落而下，潭水石坪泛起清冽虹雾。一名靛青劲装、佩分水青锋的侠客正踏水试剑。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_waterfall",
+			"speaker": "苍澜客",
+			"text": "苍澜客收剑抱拳朗笑：「在下三峡苍澜客，逆三峡急流而来，特借贵派洗剑潭试一试『借水推浪』与蜀山定桩谁更稳当！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_waterfall",
+			"speaker": "沈听岚",
+			"text": "沈听岚低声提醒：「潭边湿石极易滑步，震退多出半尺距离，若逼近水沿还要吃激浪暗伤——切记护稳后背。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_waterfall",
+			"speaker": "苍澜客",
+			"text": "「听闻二位皆是后山松崖俊才，今日不比生死，只论谁先把谁震进虹雾潭波里——请！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_waterfall",
+			"speaker": "苍澜客",
+			"text": "「哈哈哈！就喜欢这股借势反推的干脆劲儿！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_shushan_waterfall",
+			"speaker": "沈听岚",
+			"text": "水雾随双剑寒意分作两道白练，切磋一触即发！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_sub_cd_brocade_sign",
+			"speaker": "【旁白】",
+			"text": "锦官织坊的晒锦架在柳风里铺开彩霞。学徒丁素弦攥着一截红线发急，船户孟潮则一笔一划核对收货船簿，只因两包蜀锦模样相近、险些抹掉了织工姓氏。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_brocade_sign",
+			"speaker": "花千络",
+			"text": "花千络指尖挑起锦边那股细红线冷哼：「丝尾留红线是素弦母亲教的记号。做锦的人熬坏了眼睛，凭什么落款只记坊名、不记手艺人名字？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_brocade_sign",
+			"speaker": "祝红缨",
+			"text": "祝红缨抱臂点头：「这话我爱听！砚秋，趁船还没解缆，你帮孟潮补清这笔落款！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_brocade_sign",
+			"speaker": "花千络",
+			"text": "「红线不乱，名字不埋。少侠这份利落劲儿，值得我织坊送你一寸锦绦。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_brocade_sign",
+			"speaker": "祝红缨",
+			"text": "「痛快！改一页簿子不算本事，立住往后的规矩才算侠气！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_sub_cd_ferry_lantern",
+			"speaker": "【旁白】",
+			"text": "暮色漫上合江亭两江会流处，送花姑娘白汶鱼拎着小篮候在石埠边，点灯人晁青正将最后一块竹路签系上湿木桩。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_ferry_lantern",
+			"speaker": "裴清辞",
+			"text": "裴清辞拂袖低叹：「玉局观重九药市刚散，晚归船户全凭晁青这盏风灯认准回水弯道。江湖剑光千丈，有时还不及渡口一盏稳灯。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_ferry_lantern",
+			"speaker": "裴清辞",
+			"text": "「风起得早，江少侠要帮忙把灯笼再挂高半尺避浪，还是先陪白汶鱼把路签核对清楚、写明停船时辰？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_ferry_lantern",
+			"speaker": "裴清辞",
+			"text": "「灯高一寸，夜渡之人便早一分安心。此情胜似佳诗。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_ferry_lantern",
+			"speaker": "裴清辞",
+			"text": "「次序分明，船户不必争渡，白姑娘的花篮也顺顺当当送回了祖母家。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_sub_cd_luo_cat",
+			"speaker": "【旁白】",
+			"text": "罗城首街的面摊刚揭开蒸笼，一缕麦香顺着青瓦飘散。一只圆滚滚的橘猫轻巧跃下屋檐，乖乖蹲在热气腾腾的炉灶旁。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_luo_cat",
+			"speaker": "唐小棠",
+			"text": "唐小棠双眼一亮，压低声音笑：「师兄快看！罗师傅说它天天闻着面香就来报到，熟客都叫它罗城小巡官呢！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_luo_cat",
+			"speaker": "唐小棠",
+			"text": "「等罗师傅忙完这一锅，咱们是留点温水鱼干放在檐下，还是跟罗师傅打听它平常都去哪几条巷子？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_luo_cat",
+			"speaker": "唐小棠",
+			"text": "「它眯着眼蹭了下你的靴边！师兄，这趟下山可真值！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_luo_cat",
+			"speaker": "唐小棠",
+			"text": "「热汤下肚，连赶路的疲乏都没啦！下回咱们还来找这只胖橘猫！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_sub_cd_rain_page",
+			"speaker": "【旁白】",
+			"text": "骤雨刚停，大西门石工邵砾与补漆工秦芮守在青羊廊檐下，案上一张泛黄的修门记页角被雨水浸晕，老匠人的尺寸墨迹几欲散开。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_rain_page",
+			"speaker": "顾云舟",
+			"text": "顾云舟轻声抚平吸水棉纸：「百花潭边湿气重，这一页记着旧城门榫卯与补漆次序。若不及时抢护，往后重修便少了一份真凭。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_rain_page",
+			"speaker": "顾云舟",
+			"text": "「纸尚潮软，你是要我用干压法先吸干雨痕再补抄一份，还是先请邵砾口述旧工并校对门缝实物？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_rain_page",
+			"speaker": "顾云舟",
+			"text": "「字迹竟保住九成！旧纸留雨痕，新纸续匠心，两全其美。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_rain_page",
+			"speaker": "顾云舟",
+			"text": "「纸上得来与手上实量两相印证，往后石工再也不怕风吹雨淋。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_sub_cd_two_scales",
+			"speaker": "【旁白】",
+			"text": "大慈寺香药市里药香与松木屑交融。竹秤匠夏松蹙眉盯着一杆旧秤杆，木匠郑槐捧着药匣站在一旁，书舍的交接单上赫然记着两枚并排的秤星。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_two_scales",
+			"speaker": "赤松子",
+			"text": "赤松子哼了一声摸着火纹药杖：「药材差半分都能改药性！老夫平生最恨糊涂秤，还好夏松自己先停手喊停核对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_two_scales",
+			"speaker": "赤松子",
+			"text": "「小子，你看是先按重药匣复称补足分量，还是先把交接单上的两枚星痕原样注明、交回书舍留档？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_two_scales",
+			"speaker": "赤松子",
+			"text": "「好！秤平心更平，这才是医家与侠客该有的手底功夫！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_sub_cd_two_scales",
+			"speaker": "赤松子",
+			"text": "「哈哈，倒也细心！把疑处摊在明面上，比遮遮掩掩强上十倍！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_sub_hz_east_lantern",
+			"speaker": "【旁白】",
+			"text": "柳浪闻莺转过长桥水口，两道水流在石墩旁分合。提着酒葫芦的柳千盏斜倚柳干，朝岸边低头看叶的蒋晓藻与补篮的姚荻青抬了抬下巴。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_east_lantern",
+			"speaker": "柳千盏",
+			"text": "柳千盏笑吟吟晃着酒盏：「小友瞧仔仔细细——桥洞里的落叶打转又退回芦脚，柳篮底下的旧孔反倒是用来放水的。世间不少裂口与旧孔，混在一起最难辨。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_east_lantern",
+			"speaker": "柳千盏",
+			"text": "「趁水面还浅，你打算先帮蒋晓藻清开松枝留记号，还是帮姚荻青沿旧孔补一道柳边？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_east_lantern",
+			"speaker": "柳千盏",
+			"text": "「留一半水草好藏鱼，清一半浅水好行舟。你小子懂得顺势，比我喝的醉荷酿还顺喉！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_east_lantern",
+			"speaker": "柳千盏",
+			"text": "「旧孔仍在，新边已牢。剑招亦然，留得住旧根基，才接得起新风浪。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_sub_hz_liangzhu_dream",
+			"speaker": "【旁白】",
+			"text": "书案上的仿琮玉镇微凉，江砚秋与林楚汐恍惚入梦，眼前化作烟波浩渺的良渚水泽。田埂外风起水凉，背着旧苇席的种稻人稻生正焦急俯察堤脚。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_liangzhu_dream",
+			"speaker": "林楚汐",
+			"text": "林楚汐蹲身按了按湿泥：「土先发凉，暗水已沿稻田水口往里渗。稻生叔守着阿母留下的苇席，怕是一夜都不敢合眼。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_liangzhu_dream",
+			"speaker": "林楚汐",
+			"text": "「砚秋，趁天光未亮——我们是先帮稻生垫土护住水口堤脚，还是先帮他把近水一茬早稻抢收上高坡？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_liangzhu_dream",
+			"speaker": "林楚汐",
+			"text": "「堤脚稳住了，水声也缓了下来。梦醒之后，这方仿琮玉镇怕是还带着苇草清香。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_liangzhu_dream",
+			"speaker": "林楚汐",
+			"text": "「稻生连声道谢，把新编的草绳塞给我们记路。原来千里烟波里，人情总比传说更暖。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_sub_hz_north_umbrella",
+			"speaker": "【旁白】",
+			"text": "孤山北岸的旧纸书棚迎着晚风。纸铺掌柜宋知书将一张薄纸举在夕光下，背面透出一条直抵旧石埠的斜线，偏偏在临水处断了一截。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_north_umbrella",
+			"speaker": "沈秋水",
+			"text": "沈秋水指尖点在严背文摊开的旧校本上：「年款早过今岁新画。原来那截空白不是漏笔，是被大水冲走的旧水埠。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_north_umbrella",
+			"speaker": "沈秋水",
+			"text": "「明早买主便要取纸，纸工还等工钱。江少侠看，是细摹渡线将原纸交还纸工，还是把原图留在铺里、另给买主换新纸？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_north_umbrella",
+			"speaker": "沈秋水",
+			"text": "「缺处不补，反见真迹。少侠这份分寸，令沈某佩服。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_sub_hz_north_umbrella",
+			"speaker": "沈秋水",
+			"text": "「此后买不起一刀纸的过路人，也能在这檐下看一眼昔年渡口。好一段风雅。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_tianheng_summit_post",
+			"speaker": "【旁白】",
+			"text": "一声脆响震落檐雪，跟了莫笑生十余年的裂纹白瓷笑面终究崩碎石坪，露出长火疤下清冷沉静的容颜。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_post",
+			"speaker": "莫笑生（残戏客）",
+			"text": "莫笑生低头看着满地碎瓷轻声自叹：「清规堂那夜大火算是真灭了……江砚秋，走下去，莫让这世道再逼出下一个戴面具的疯子。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_post",
+			"speaker": "萧止戈（天衡尊者）",
+			"text": "萧止戈久久凝望北境边防急报，终将抢来的《天心剑谱》与玄铁赤卫令整整齐齐放回石案：「我拆弱了天下脊梁……此身不去自裁了，从今日起，我独自北行守关至死方休！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_post",
+			"speaker": "叶知闲",
+			"text": "云雾散处，叶知闲叫住那道背着玄铁重剑的孤高背影，抛去半坛蜀山老酒——二十年冰封隔意，在酒坛入怀一刻微响松动。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_post",
+			"speaker": "林楚汐 · 祝红缨",
+			"text": "天衡台晨光穿透雪云。楚汐撑开碧荷油纸伞遮去融雪，红缨甩枪站到左侧笑道：「失序与死寂都碎了，咱们站的那条正道总算稳住！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_post",
+			"speaker": "江砚秋",
+			"text": "剑从来不是粉饰太平或宣泄毁灭之器，而是明知人间满是裂痕，仍愿替身后之人挡下漫天风雨的担当！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "【旁白】",
+			"text": "天衡绝顶寒风卷雪，归寂封剑大阵铜纹微亮，半壁江湖收来的剑谱与铁令尽数悬于青铜高台之上。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "莫笑生（残戏客）",
+			"text": "莫笑生扬袖露出清规堂大火烧灼的腕疤大笑：「当年青城长老出卖无辜同道保住宗门颜面，事后依旧讲道论德！既然全武林都在演体面假戏，我便用《青城幻相》替你们一把火拆光！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "萧止戈（天衡尊者）",
+			"text": "玄黑道袍在暴雪里纹丝不动，萧止戈摸着无锋百斤重剑平静递出一纸遗书：「至亲死于抢书焦土之后，我早定死志——封剑大阵功成之日，我自废武功伏法，独背万世骂名换百年无兵！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "叶知闲",
+			"text": "叶知闲携北方加急军报拾阶上台，向半生故友发出最痛切的一问：「萧止戈，你剪除赤卫军、覆灭天心阁、抽空江湖侠骨……可知朝堂权贵已坐大、塞外铁兵已在雁门列阵？！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "林楚汐 · 祝红缨",
+			"text": "楚汐急声点出大阵震散的更是民间护弱之力，红缨长枪直指边陲舆图怒喝：「你拼命换来的根本不是无兵太平，而是把山河最后一道脊梁亲手折断！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 5,
+			"kind": "monologue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "江砚秋",
+			"text": "（一个痛绝名门虚伪而求彻底失序，一个畏极武夫乱世而求死寂严序——两面偏执铜镜，正同时照向少年胸中一寸青锋。）",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 6,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "江砚秋",
+			"text": "霜风疾吹之中，少年剑客缓缓拔出青锋三寸，立下此刻破阵本心——",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "林楚汐 · 祝红缨",
+			"text": "楚汐青伞稳定撑开护住阵眼一侧，红缨双刀交鸣哈哈大笑：「算你小子没白在双城走一遭——今日咱们就护给天衡看！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 101,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "萧止戈",
+			"text": "萧止戈眼底掠过一丝极轻的震动，终究沉声提起玄铁重剑：「既立护民之志……先接过这柄百斤无锋再说！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "莫笑生（残戏客）",
+			"text": "莫笑生听完狂拍竹板大笑：「好！这句连这位高洁苦修的死志都一道撕破了！小少侠，莫某陪你唱完这最后一场！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 111,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "叶知闲",
+			"text": "叶知闲捋须缓缓颔首：剑贵直指本心——既敢点破虚伪与躲责，便持锋去劈开这重雪云！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 120,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "萧止戈",
+			"text": "萧止戈握剑五指竟微微松了半分：「不取无序、亦不取死水……叶知闲，你倒当真教出个看透两极的好徒儿。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 121,
+			"kind": "dialogue",
+			"scene_id": "story_tianheng_summit_pre",
+			"speaker": "林楚汐",
+			"text": "青碧剑意与赤金刀气同时应和少年中道之言，云台暴雪竟随剑鸣平分两旁！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_bashu_wanli_bridge",
+			"speaker": "【旁白】",
+			"text": "万里桥石栏外锦江水声正急，醉仙居夜货才刚靠岸，桥头暗影里却陡然晃动数道刀光。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_wanli_bridge",
+			"speaker": "祝红缨",
+			"text": "祝红缨顺手拎起双刀笑出声来：「哟，水路货刚卸船就有人眼红？砚秋弟，咱俩在桥头替老船工清清场！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_wanli_bridge",
+			"speaker": "江砚秋",
+			"text": "江砚秋按住剑柄望定桥中石栏：「借桥身窄道卡住左右两翼，莫教弓手站稳高处放冷箭！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_wanli_bridge",
+			"speaker": "祝红缨",
+			"text": "红绸缠上刀柄一抖：「说得好——蜀山剑配上我这对双刃，今夜正好叫他们瞧瞧万里桥的规矩！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_wanli_bridge",
+			"speaker": "祝红缨",
+			"text": "祝红缨大笑应声：「够痛快！左侧交给我，右侧剑眼归你！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_wanli_bridge",
+			"speaker": "江砚秋",
+			"text": "江风阵阵作响，青锋出鞘划破江雾，两人一齐跃入战阵！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_bashu_brocade_guild",
+			"speaker": "【旁白】",
+			"text": "朱霞染布垂成锦巷，数匹天蚕金丝正晾在架上。高马尾朱衣女侠自高墙翻落，指间赤金飞梭轻旋。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_brocade_guild",
+			"speaker": "花千络",
+			"text": "花千络扬眉冷笑：「锦官织坊的头批金丝，我盐帮金梭堂出了三倍价钱！蜀山小剑侠何必挡我财路？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_brocade_guild",
+			"speaker": "沈听岚",
+			"text": "沈听岚横剑挡在锦架前：「这批金丝是送往北关缝冬甲内衬的军需，怎容你们拿去黑市取利——砚秋，借织锦护罡卡住巷道！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_brocade_guild",
+			"speaker": "花千络",
+			"text": "朱红丝线陡然绷紧：「好啊！那就瞧瞧是你的寒霜剑稳，还是我花千络的金梭快！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_brocade_guild",
+			"speaker": "沈听岚",
+			"text": "沈听岚清目微正：「稳妥！护体回气双收，莫伤满架云锦！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_brocade_guild",
+			"speaker": "花千络",
+			"text": "风卷朱霞，飞梭金光与青锋骤然相撞！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_bashu_wuhou_shrine",
+			"speaker": "【旁白】",
+			"text": "红墙古柏映照武侯八阵青石坪，西川刀主陆沉舟收起玄铁长刀拱手望向碑石，神情沉稳如山。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_wuhou_shrine",
+			"speaker": "陆沉舟",
+			"text": "陆沉舟沉声道：「武侯当年守蜀，靠的不是一味凭力，而是心怀家国与寸步不让的定力。蜀山小子，你们可敢在八阵眼上接我全力三刀？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_wuhou_shrine",
+			"speaker": "祝红缨",
+			"text": "祝红缨双刃一振朗声应道：「陆将军说话从不藏弯！砚秋弟，借古柏八阵格抢占攻击与护体，咱们堂堂正正应这一场！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_wuhou_shrine",
+			"speaker": "陆沉舟",
+			"text": "刀风席卷落叶：「好气魄！莫留退路，放手出招！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_wuhou_shrine",
+			"speaker": "祝红缨",
+			"text": "红缨扬刀护定前阶：「稳住阵心，他蓄刀时便是破绽！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_wuhou_shrine",
+			"speaker": "陆沉舟",
+			"text": "柏影微晃，清锋与红缨双刃一齐迎上西川沉刀！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_bashu_dufu_caotang",
+			"speaker": "【旁白】",
+			"text": "晨光斜落草堂茅檐，修竹滴露微凉。竹青长衫的隐士裴清辞合上杜工部诗卷，起身拂袖微笑。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_dufu_caotang",
+			"speaker": "裴清辞",
+			"text": "裴清辞轻按素玉剑柄：「『安得广屋千万间』——工部诗有大仁，江湖剑亦当如此。久闻蜀山剑清，今日不伤一竹一叶，以剑代诗请教几招！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_dufu_caotang",
+			"speaker": "顾云舟",
+			"text": "顾云舟摇扇叹笑：「裴兄这套细雨润竹刺最重回气续势，咱们正好借『草堂竹韵』棋眼格回血回气，陪他清雅论剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_dufu_caotang",
+			"speaker": "裴清辞",
+			"text": "竹风拂面，青锋细剑悄然出鞘半寸：「且看谁先落尽半片竹叶——请！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_dufu_caotang",
+			"speaker": "裴清辞",
+			"text": "裴清辞抚掌微笑：「好定力！此招清雅，正是草堂风骨！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_dufu_caotang",
+			"speaker": "顾云舟",
+			"text": "两人步法合拍，竹影间剑光清澈如水！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_bashu_qingyang_palace",
+			"speaker": "【旁白】",
+			"text": "青羊宫八卦青石坛前香烟轻绕，玄霄负手立于双铜羊炉之间，剑匣微震如闻风雷。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_qingyang_palace",
+			"speaker": "玄霄",
+			"text": "玄霄眸光如霜：「昔年青城清规堂大火，叶知闲保住旧人也担下非议。我今天在此，只问蜀山弟子一句：剑心是否还如当年一样澄明？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_qingyang_palace",
+			"speaker": "沈听岚",
+			"text": "沈听岚冷峻拱手：「道门讲究清气自持，蜀山弟子亦敢正面印证！砚秋，借道鼎清气格回气加攻，接玄霄前辈青城清规剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_qingyang_palace",
+			"speaker": "玄霄",
+			"text": "玄霄并指亮出星铁长锋：「好！道台八卦为凭，让我看看你们究竟能破几重罡气！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_qingyang_palace",
+			"speaker": "沈听岚",
+			"text": "沈听岚点首示意：「好！双剑同心，请玄霄前辈指教！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_qingyang_palace",
+			"speaker": "玄霄",
+			"text": "长袖微动，双剑寒芒破开道观清烟！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_bashu_huanhua_creek",
+			"speaker": "【旁白】",
+			"text": "浣花溪浅水推着松针绕石而过，汀岸新长几丛七叶清心草，水草背后却暗伏了劫药之人。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_huanhua_creek",
+			"speaker": "唐小棠",
+			"text": "唐小棠皱起鼻尖哼了一声：「连药王谷刚种出的新草也想连根拔走？师兄，咱们教教他们先来后到！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_huanhua_creek",
+			"speaker": "江砚秋",
+			"text": "「溪水浅而芦苇密，小棠只需用暗器压住弓手，近战交给我打发。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_huanhua_creek",
+			"speaker": "唐小棠",
+			"text": "三枚银杏针夹入指缝：「遵命！一个都不放走！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_huanhua_creek",
+			"speaker": "唐小棠",
+			"text": "小棠笑眯眯地补了一手银针：「师兄好身手，看我截断那贼人后退草路！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_huanhua_creek",
+			"speaker": "江砚秋",
+			"text": "寒针与青锋前后交响，水花溅起时已踏入阵中！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_bashu_qin_terrace",
+			"speaker": "【旁白】",
+			"text": "雨滴敲在琴台旧巷瓦檐，琴案上本是一曲安神凤求凰，拨至第三段宫商处弦音却忽然转急。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_qin_terrace",
+			"speaker": "林楚汐",
+			"text": "林楚汐指尖微顿，反手撑起清澜青伞护在你身前：「……砚秋留心！有人借琴弦震动藏了内家劲气！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_qin_terrace",
+			"speaker": "江砚秋",
+			"text": "「难怪古巷静得反常！伞开三寸，跟我从左檐破阵！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_qin_terrace",
+			"speaker": "林楚汐",
+			"text": "伞面水珠震落如珠帘：「……我在临安听惯西湖雨，到了成都，有你陪着听弦便不怕。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_qin_terrace",
+			"speaker": "林楚汐",
+			"text": "清澜出鞘半寸映出一道水蓝弧光，双身影同步跃进琴院！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_qin_terrace",
+			"speaker": "江砚秋",
+			"text": "雨水随剑势劈开两半，直指檐影里潜藏的身影！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_bashu_jiaozi_stall",
+			"speaker": "【旁白】",
+			"text": "北门交子坊市灯火通明，刚还热闹买卖的街角忽响起铜锣惊呼，两名壮汉抱起茶商钱匣便往巷尾急走！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_jiaozi_stall",
+			"speaker": "唐小棠",
+			"text": "唐小棠把冰糖果子往袖里一收，甩手就是两枚透骨小钉拦住巷口：「光天化日抢交子？问过我唐家机关没有！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_jiaozi_stall",
+			"speaker": "江砚秋",
+			"text": "「街上百姓多，记住别挥大范围剑气惊动摊贩，贴身三招拿下便好！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_jiaozi_stall",
+			"speaker": "唐小棠",
+			"text": "「看谁先把钱匣追回来，慢一步的人待会儿请喝桂花甜酒！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_jiaozi_stall",
+			"speaker": "唐小棠",
+			"text": "小棠雀跃拍手：「正该如此，甜酒赢定了！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_jiaozi_stall",
+			"speaker": "江砚秋",
+			"text": "青衣穿灯海而过，未落片叶便封住了贼人前方！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_bashu_zhaojue_temple",
+			"speaker": "【旁白】",
+			"text": "昭觉寺山门外松影满阶，那柄百斤玄铁重剑斜倚候客石旁，萧止戈正听禅钟散后风声。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_zhaojue_temple",
+			"speaker": "顾云舟",
+			"text": "顾云舟压低折扇轻道：「此人虽属天衡，平生最重家国军信与实剑交手，从不背地算计人。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_zhaojue_temple",
+			"speaker": "江砚秋",
+			"text": "「正好借寺外宽松坪，试一试蜀山轻剑能否绕过这百斤玄铁重剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_zhaojue_temple",
+			"speaker": "顾云舟",
+			"text": "「且记住：切莫硬架他正前那格蓄力重崩，多用侧移破绽！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_zhaojue_temple",
+			"speaker": "顾云舟",
+			"text": "云舟展开折扇轻笑：「以灵制重，正合松风步理！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_zhaojue_temple",
+			"speaker": "江砚秋",
+			"text": "松针被重剑掀起的罡风震落数片，这一战一触即发！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_bashu_xue_tao_river",
+			"speaker": "【旁白】",
+			"text": "锦江夜雨敲打竹汀石案，案上铺满绯红薛涛诗笺。紫墨戏袍的莫笑生轻拈一张无字红笺，指尖绯丝若隐若现。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_xue_tao_river",
+			"speaker": "莫笑生",
+			"text": "莫笑生低笑一声：「薛涛女史写了一辈子相思，到头来还不都是一张湿透的纸？江湖上那些忠义诺言，撕开看全是台上的假戏词！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_xue_tao_river",
+			"speaker": "祝红缨",
+			"text": "祝红缨拍案拔双刃直指汀头：「胡扯！真情假意轮不到你个藏头露尾的疯戏子评说！砚秋，借红笺疾步连环破开他假面！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_xue_tao_river",
+			"speaker": "莫笑生",
+			"text": "白瓷戏面翻出一抹冷冽赤红：「好啊，锦江夜雨作锣，且看两位能不能唱赢我这出压轴大戏！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_xue_tao_river",
+			"speaker": "祝红缨",
+			"text": "双刃绯影卷起落笺，一齐直扑残戏客！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_bashu_xue_tao_river",
+			"speaker": "莫笑生",
+			"text": "江风阵阵，红笺散落满汀，压轴一战正式开锣！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_westlake_sudi_chunxiao",
+			"speaker": "【旁白】",
+			"text": "辰时微露润在苏堤石碑上，六桥烟柳才刚泛青，湖面却已掠来几名不善的游侠。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_sudi_chunxiao",
+			"speaker": "林楚汐",
+			"text": "林楚汐合拢碧荷油纸伞轻点石阶：「有人嫌今晨湖风太静，想借苏堤古碑试一试蜀山弟子的新剑。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_sudi_chunxiao",
+			"speaker": "江砚秋",
+			"text": "江砚秋抬剑挽了半圈剑花：「正巧苏堤晓风清爽，既送上门来练手，便陪他们过上几招！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_sudi_chunxiao",
+			"speaker": "林楚汐",
+			"text": "林楚汐袖间清风微展：「留神他们沿堤绕背，站稳荷风步位便可蓄气先发！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_sudi_chunxiao",
+			"speaker": "林楚汐",
+			"text": "林楚汐唇角含笑：「好眼光——今朝第一剑，便从苏堤春晓起势！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_sudi_chunxiao",
+			"speaker": "江砚秋",
+			"text": "青锋出鞘半寸，水露随剑气四散，两人即刻踏步入阵！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_westlake_lotus_yard",
+			"speaker": "【旁白】",
+			"text": "曲院荷塘酒香扑鼻，碧荷长衫的醉汉柳千盏斜倚栏杆，左手高举青瓷酒碗，右肩稳稳扛着秋水阔剑。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_lotus_yard",
+			"speaker": "柳千盏",
+			"text": "柳千盏仰头饮尽半碗朗笑：「想讨这坊里压箱底的十年荷花酒？先接老夫三招醉步踏荷！谁溅湿酒坛半滴就算败！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_lotus_yard",
+			"speaker": "唐小棠",
+			"text": "唐小棠亮起银杏针哼道：「醉鬼大叔好大口气！师兄，咱们借风荷叠浪格灵巧走位，看我替他醒醒酒！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_lotus_yard",
+			"speaker": "柳千盏",
+			"text": "阔剑划开荷风清香：「痛快！别踩翻老夫的青瓷碗——出招吧！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_lotus_yard",
+			"speaker": "唐小棠",
+			"text": "「好！银梭封住竹廊弓手，酒坛一滴莫洒！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_lotus_yard",
+			"speaker": "柳千盏",
+			"text": "荷风叠浪卷起酒香，两人已迎上阔剑！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_westlake_autumn_moon",
+			"speaker": "【旁白】",
+			"text": "秋月正沉入碧水玉台，湖面静若古镜。听剑楼主谢清秋素手按扇立在月影里，身侧玉箫客轻拭竹箫。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_autumn_moon",
+			"speaker": "谢清秋",
+			"text": "谢清秋轻笑回眸：「平湖秋月一年只得这几夜清色，空赏怎可轻负？楚汐小头，让我看看你新悟的天心伞剑配上蜀山剑意，有几分火候。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_autumn_moon",
+			"speaker": "林楚汐",
+			"text": "林楚汐展扇护住江砚秋身侧低声道：「谢楼主剑路轻灵极快，借月台镜心格侧背袭破绽，留神玉箫客远程呼应！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_autumn_moon",
+			"speaker": "谢清秋",
+			"text": "水波轻晃，谢清秋收扇出剑：「秋月澄心——请两位指教！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_autumn_moon",
+			"speaker": "谢清秋",
+			"text": "「爽快！且看这一剑『平湖分月』！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_autumn_moon",
+			"speaker": "林楚汐",
+			"text": "伞影垂落玉台，二人默契踏定六角星位！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_westlake_duanqiao",
+			"speaker": "【旁白】",
+			"text": "断桥石拱半遮寒霜，桥身窄而长，正可凭栏而守。几名借查验桥堤为名的剑客却突然横剑截路。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_duanqiao",
+			"speaker": "沈听岚",
+			"text": "沈听岚指尖扣紧剑格，吐息在冷风里凝出一缕白雾：「石桥两侧便是湖水，正适合一记挑月把他们逼下水去。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_duanqiao",
+			"speaker": "江砚秋",
+			"text": "江砚秋顺手拍了拍石栏：「桥栏虽有残雪不滑，不过咱们占定桥心，看谁先被震退！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_duanqiao",
+			"speaker": "沈听岚",
+			"text": "「听岚剑意随时协防——走，上桥！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_duanqiao",
+			"speaker": "沈听岚",
+			"text": "霜锋出匣，断桥之上立刻寒光相映！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_duanqiao",
+			"speaker": "江砚秋",
+			"text": "两人脚踩石拱稳步向前，只等对手招老！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_westlake_willow_orioles",
+			"speaker": "【旁白】",
+			"text": "东岸长柳垂成绿浪，本该只闻黄莺清鸣，祝红缨却忽然横枪拦住去路，目光一凝望向柳林深处。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_willow_orioles",
+			"speaker": "祝红缨",
+			"text": "祝红缨压低声音：「这不是临安本地口音——柳荫背面伏着戴铁盾的重装哨兵，十有八九是从北境潜入城的细作！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_willow_orioles",
+			"speaker": "江砚秋",
+			"text": "江砚秋立刻反手按住剑鞘：「难怪刚刚那声鸟鸣调子不对，原来是暗哨传信！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_willow_orioles",
+			"speaker": "祝红缨",
+			"text": "祝红缨振腕抖出红缨枪花：「盾甲交给我的红缨破甲，你只管截住后头的弓箭手，别惊飞了满枝真黄莺！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_willow_orioles",
+			"speaker": "祝红缨",
+			"text": "「好！看本姑娘一枪挑开他的铁壳！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_willow_orioles",
+			"speaker": "江砚秋",
+			"text": "绿柳翻涌间枪剑齐动，瞬间扑入战圈！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_westlake_huagang",
+			"speaker": "【旁白】",
+			"text": "枫桥下锦鲤成群，落叶红似云霞。素白剑衣外披丹枫披帛的沈秋水倚栏观鱼，指尖轻按秋水细剑。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_huagang",
+			"speaker": "沈秋水",
+			"text": "沈秋水轻声一笑：「听闻听剑楼师姐夸你与顾少侠身法灵动。我观这池锦鲤『游而不惊水纹』，今日正好比比谁的步法更轻巧！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_huagang",
+			"speaker": "顾云舟",
+			"text": "顾云舟合扇应礼：「丹枫剑隐的名头早有耳闻！砚秋，莫惊扰池中红鲤，咱们以静制动迎她快剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_huagang",
+			"speaker": "沈秋水",
+			"text": "一片丹枫贴水面掠过：「请看这一式『红鲤穿波』——莫眨眼！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_huagang",
+			"speaker": "顾云舟",
+			"text": "「妙极，看清步位破绽再递剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_huagang",
+			"speaker": "沈秋水",
+			"text": "池面锦鲤摆尾散开，剑光已如红枫飞舞！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_westlake_leifeng",
+			"speaker": "【旁白】",
+			"text": "酉初残阳将雷峰古塔长影洒满暮霞塔坪，天衡尊者萧止戈单手按住百斤无锋玄铁重剑，背对湖光静候多时。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_leifeng",
+			"speaker": "萧止戈",
+			"text": "萧止戈声若沉铁：「江砚秋，若执剑入世却遇强权乱法，你是欲『止戈』收剑求安，还是敢亮锋替苍生破开死水？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_leifeng",
+			"speaker": "顾云舟",
+			"text": "顾云舟横剑身前低喝：「他身上玄铁罡阵厚重无比！借夕照破甲格侧翼破盾后再合击，切忌正面硬拼！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_leifeng",
+			"speaker": "萧止戈",
+			"text": "萧止戈单臂抡起玄铁重剑，晚霞尘烟骤起：「话再多不如一剑答卷——立稳脚跟再来！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_leifeng",
+			"speaker": "顾云舟",
+			"text": "「好，我来承第一记沉势，你趁空绕侧碎他重盾！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_leifeng",
+			"speaker": "萧止戈",
+			"text": "「有胆气！夕照塔前，请接剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_westlake_twin_peaks",
+			"speaker": "【旁白】",
+			"text": "雨后山云漫过洪春桥，南北两峰只露青黑尖顶。白须青袍的身影正倚栏望山，竟是远游至此的余观涛师叔！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_twin_peaks",
+			"speaker": "余观涛",
+			"text": "余观涛抚须大笑：「出来历练数月，听闻你们在钱塘声名渐起——恰逢云破双峰，师叔不摆架子，就近考校你们几剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_twin_peaks",
+			"speaker": "沈听岚",
+			"text": "沈听岚拱手施礼，眼中跃跃欲试：「师叔稳守反制最严密，切忌急躁轻进，趁云石地形加攻再同出天书绝招！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_twin_peaks",
+			"speaker": "余观涛",
+			"text": "余观涛并指作剑一引：「山风既起——把在蜀山学过的真功夫全使出来！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_twin_peaks",
+			"speaker": "余观涛",
+			"text": "「好气象！双峰为证，放手递剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_twin_peaks",
+			"speaker": "沈听岚",
+			"text": "寒光映雪松，双剑当即随山风起势！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_westlake_nanping_bell",
+			"speaker": "【旁白】",
+			"text": "酉时暮钟自净慈寺铜钟荡开，一声余韵落尽南屏山墙。披玄铁残甲的陆沉舟竟也独自站在院墙之外听钟。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_nanping_bell",
+			"speaker": "祝红缨",
+			"text": "祝红缨握紧枪杆迎上前去：「陆将军——你身带旧伤还在临安逗留，究竟要护谁，还是要试我们的锋芒？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_nanping_bell",
+			"speaker": "陆沉舟",
+			"text": "陆沉舟抬眼望了望钟楼：「北关来信说不久后山海关外必起风雪……若不能亲眼看看你们是否当真接得住沙场煞气，我怎敢把背后托付于人？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_nanping_bell",
+			"speaker": "陆沉舟",
+			"text": "第二声暮钟悠然再鸣，陆沉舟铁枪顿地：「就在这钟声落尽前，让我试试江南双锋！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_nanping_bell",
+			"speaker": "祝红缨",
+			"text": "「好！请陆将军验明我们的斤两！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_nanping_bell",
+			"speaker": "陆沉舟",
+			"text": "暮色沉落石坪，铁枪与青锋破空相撞！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "narration",
+			"scene_id": "story_westlake_three_pools",
+			"speaker": "【旁白】",
+			"text": "湖心石灯洲外三座中空石塔点亮灯月，水面映出三十三轮明月。影阁镜月使轻拨弦音，莫笑生自白雾里掀面而笑。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_three_pools",
+			"speaker": "莫笑生",
+			"text": "莫笑生指尖缠着绯红傀儡丝轻拍石灯：「天上一个月，水里三口潭——各位少侠分得清哪一张是我真笑面，哪一张是画皮么？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_three_pools",
+			"speaker": "林楚汐",
+			"text": "林楚汐撑开碧荷油纸伞挡下弦风：「灯月影乱最易助他换面——盯紧白面、赤面、墨面破绽，伞剑合击便能震碎幻相！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_three_pools",
+			"speaker": "莫笑生",
+			"text": "三塔灯火微微一晃：「西湖十景压轴这一场，且请两位做我的台下唯一看客——开戏！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 100,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_three_pools",
+			"speaker": "林楚汐",
+			"text": "「清风折扇，碧荷护阵——这出荒唐戏，今日便替湖月收场！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 110,
+			"kind": "dialogue",
+			"scene_id": "story_westlake_three_pools",
+			"speaker": "莫笑生",
+			"text": "剑光映水，镜湖三潭之上立刻剑气交错！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_tinglan_rain",
+			"speaker": "沈听岚",
+			"text": "沈听岚替青锋拭去檐露，抬眼望你：「听雨廊风斜，你这步法倒比前两日稳了。要不要同我对两招起手换位？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_tinglan_rain",
+			"speaker": "江砚秋",
+			"text": "江砚秋握住青松木剑轻笑：「师姐难得肯抽空指点，我正愁几处变招卡手呢！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_tinglan_rain",
+			"speaker": "沈听岚",
+			"text": "沈听岚唇角微弯：「少说笑，先递招吧——雨声未歇，咱们正好比划一阵。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_corridor_scroll",
+			"speaker": "廊下旧案 · 残谱",
+			"text": "廊柱木格间压着半册被山雨润湿边角的《松风侧步注》，墨迹已旧，旁批却写尽了顺檐退步与借柱护背的巧劲。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_corridor_scroll",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_tinglan_oath",
+			"speaker": "沈听岚",
+			"text": "松枝挂着未散的山岚，沈听岚回身收剑，将一面冰纹护心符放在石案上：「往后出蜀入江湖，敌手只怕愈发难缠。这套「双剑听霜诀」，今日教与你。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_tinglan_oath",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_cliff_guantao",
+			"speaker": "余观涛",
+			"text": "余观涛师叔负手站在临崖古松下看云海翻涌，见你走上石台便笑道：「正好！接我三记空手听风势，看看你山中这段苦练有几分火候！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_cliff_guantao",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_cliff_stele",
+			"speaker": "古松石碑 · 剑痕",
+			"text": "石灯旁半人高的古碑上斜贯着三道深寸许的旧剑痕，苔痕较厚，却仍能辨出当年剑锋由低挑高、一往无回的破势气魄。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_cliff_stele",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_xiaotang_dew",
+			"speaker": "唐小棠",
+			"text": "唐小棠背着竹药篓小跑过来，眼睛亮晶晶的：「砚秋师兄！这株七叶参得趁晨露未干采下，快来搭把手呀！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_xiaotang_dew",
+			"speaker": "江砚秋",
+			"text": "江砚秋俯身接过小药铲：「可别挑断主根——先顺着土纹松开再起。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_xiaotang_dew",
+			"speaker": "唐小棠",
+			"text": "她甜甜一笑：「还是师兄手稳！等晒干这篓好药，分你一包随身备着！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_valley_spring",
+			"speaker": "唐小棠",
+			"text": "翠绿山泉从青苔石阶跌落池中，铜药鼎里正飘出清润草木香。唐小棠盛起一瓢初流泉水递给你：「晨起头道山泉配新采兰草，熬出的回春露最养元气！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_valley_spring",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_yunzhou_chess",
+			"speaker": "顾云舟",
+			"text": "顾云舟轻摇竹扇点向棋盘：「你看这西南角残子，正像剑招里的绕背虚步——砚秋，可看得出破阵之处？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_yunzhou_chess",
+			"speaker": "江砚秋",
+			"text": "江砚秋凝神端详七星子路：「若先让出一手引他出击，再斜插棋眼，定能一口破局？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_yunzhou_chess",
+			"speaker": "顾云舟",
+			"text": "顾云舟拍案轻笑：「好极！既看出了关键，不如落手试他一试。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_yunzhou_fan",
+			"speaker": "顾云舟",
+			"text": "顾云舟执墨笔在一柄乌骨折扇上疾书收笔，墨迹未干：「刚拟好一套扇剑合流之法——先以玄机折扇点破敌手真气节律，你的青松剑便能直贯要害！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_yunzhou_fan",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_bamboo_hermit",
+			"speaker": "竹林茶客 · 顾云舟",
+			"text": "清风穿竹沙沙作响，顾云舟正用青瓷壶煮着新芽竹叶青，抬头朝你招手：「刚布好一局三手拆招棋，不问胜败，过来喝杯清茶再谈。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_bamboo_hermit",
+			"speaker": "江砚秋",
+			"text": "江砚秋按住剑柄：「此事竟如此古怪，让我先思量该如何处置！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_xiaotang_sachet",
+			"speaker": "唐小棠",
+			"text": "市集药铺炉火正微，唐小棠把一只绣着银针松纹的新药囊轻轻递过来：「连着几晚熬成的安和回春散都在里头。下次战场上咱俩合击，回血劲儿还要再添几分！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_xiaotang_sachet",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_market_peddler",
+			"speaker": "行脚药商",
+			"text": "石街巷口摆着一担青瓷药罐与各色旧器，一名行脚老商压低声招呼：「小师父可曾见识过川中名匠编织的青丝剑穗？三两零钱便能让出，或者帮我瞧瞧那块旧玉坠真假？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_market_peddler",
+			"speaker": "江砚秋",
+			"text": "江砚秋眼神一凝：「果真有此事？且让我细看清前因后果！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_market_storyteller",
+			"speaker": "茶棚说书人",
+			"text": "暮色灯笼刚亮起，茶楼檐下正讲到成都武林与杭州听剑楼的高手传闻，说书老先生惊堂木一拍，把两地剑路拆得活灵活现。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_market_storyteller",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_stele_1",
+			"speaker": "江砚秋",
+			"text": "一枚陈旧纸卷忽然从东柱石缝滑落！江砚秋拾起一瞧：「咦，这上面画的莫非是七星连点的《松风剑碑拓片》？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_stele_1",
+			"speaker": "余观涛",
+			"text": "余观涛负手走近扫了一眼，沉声道：「确是当年先师所留拓图，只欠尾角残了半块。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_stele_1",
+			"speaker": "余观涛",
+			"text": "师叔挑眉：「这星位转折极似云舟那小子常翻的古谱，先记下前几式再找他合对。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_stele_2",
+			"speaker": "顾云舟",
+			"text": "顾云舟把拓片平铺在石桌上，摸出黑子逐一落点：「果然！缺的那半角正是先蓄内劲、再借山风一刀断浪的破招法门！快上后山松崖对碑一试！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_stele_2",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_stele_3",
+			"speaker": "余观涛",
+			"text": "依拓片七星步站定松崖古碑前，长风裹云海迎面扑来，碑上三道旧剑痕竟与你腕间真气隐隐共鸣。余观涛抱臂点头：「好！劈开那股山风！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_stele_3",
+			"speaker": "江砚秋",
+			"text": "江砚秋眼神一凝：「果真有此事？且让我细看清前因后果！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_herb_1",
+			"speaker": "唐小棠",
+			"text": "唐小棠蹲在泉眼边急得直呼：「不好了！碎石堵住竹槽，水发浑了，七叶青兰快枯啦！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_herb_1",
+			"speaker": "江砚秋",
+			"text": "江砚秋挽起袖子：「先别急！把表层石砂清出来，再下山换根净水新竹筒可还来得及？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_herb_1",
+			"speaker": "唐小棠",
+			"text": "小棠连连点头：「师兄肯帮忙就太好了，山脚老药铺定有合适老竹！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_herb_2",
+			"speaker": "老药铺掌柜 · 茶市",
+			"text": "石街药铺木架上正摆着几根打磨得光滑透气的炭心细竹筒，掌柜擦手笑道：「救药圃七叶青兰？挑一根最结实的带回去，二十五文工本，或搭把手替我称十包药也行！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_herb_2",
+			"speaker": "江砚秋",
+			"text": "江砚秋眼神一凝：「果真有此事？且让我细看清前因后果！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_herb_3",
+			"speaker": "唐小棠",
+			"text": "双节竹筒接上泉眼，一股清亮山泉涌入梯田！小棠趁兴架起药鼎熬出「青城七药方」，还抄出一卷护脉法诀给你：「连着喝完，气血和掌劲都能大涨！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_herb_3",
+			"speaker": "江砚秋",
+			"text": "江砚秋按住剑柄：「此事竟如此古怪，让我先思量该如何处置！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_market_1",
+			"speaker": "山脚茶肆掌柜",
+			"text": "茶肆门口急得团团转，传家那方青松玉茶印昨夜不知去向，案边只留半片翠绿竹叶和两道黑墨印。围观路人直指像是朝竹亭石街方向落下的。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_market_1",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_market_2",
+			"speaker": "顾云舟",
+			"text": "顾云舟指着石桌砚台边一串灰白爪印大笑：「巧了！刚那只爱抢亮光玩意儿的山中野猫才打翻我松烟墨盘，一路抓着红亮方物往听雨回廊屋檐跑去啦！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_market_2",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_market_3",
+			"speaker": "顾云舟",
+			"text": "果然见到野猫蹲在灯笼旁歇脚，爪底压着那枚青松茶印！顾云舟轻摇乌骨折扇虚晃一招护住飞梁去路，示意你上前引开野猫！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_market_3",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_tinglan_1",
+			"speaker": "江砚秋",
+			"text": "江砚秋看她收势微偏，关切问道：「师姐今日剑意有些心浮，莫非出了什么难处？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_tinglan_1",
+			"speaker": "沈听岚",
+			"text": "沈听岚微微垂眼：「晨起在松崖石灯旁练剑时，腰间那枚旧木剑坠不知何时散落了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_tinglan_1",
+			"speaker": "江砚秋",
+			"text": "江砚秋立刻应声：「那剑坠师姐向来宝贵，我陪你再去后山松崖细细找回！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_tinglan_2",
+			"speaker": "沈听岚",
+			"text": "拨开崖边石灯底座一丛山苔，果然露出那枚刻着松针的小木坠，只是坠角震出了一道浅裂痕。沈听岚指尖轻轻摸过：「这是母亲留下的旧物，我想拿去山脚茶市补好。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_tinglan_2",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_tinglan_3",
+			"speaker": "沈听岚",
+			"text": "老匠人用一缕极细的铜丝稳稳填合裂痕，重新抛亮松纹木坠。沈听岚接过木坠系回剑穗，在茶市灯笼暖光下轻声开口：「心结已了，这路「寒霜反击心法」，也正该授与你。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_tinglan_3",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_fake_herb_1",
+			"speaker": "余观涛",
+			"text": "茶棚外行商正高声兜售「蜀中老三七」！余观涛师叔蹲身捻起药根断口，沉脸怒喝：「胡说，断面竟染了一层青灰粉！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_fake_herb_1",
+			"speaker": "江砚秋",
+			"text": "江砚秋闻言一惊，立刻走上前：「莫非是黑心游商拿野根染粉充好药？难怪几个乡邻直喊苦味刺口！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_fake_herb_1",
+			"speaker": "余观涛",
+			"text": "师叔冷声压低话音：「莫惊动旁人！留下真凭实据带回百草药圃，教唐小棠细验一遭！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_fake_herb_2",
+			"speaker": "支线 ·《茶肆假药案》（第 2/3 步）",
+			"text": "唐小棠把药根浸入山泉清露，水面顿时浮起一层青灰浮末！她又气又好笑：「这是山坡野根用木炭水染出来的，货印正指向城西旧栈！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_fake_herb_2",
+			"speaker": "江砚秋",
+			"text": "江砚秋按住剑柄：「此事竟如此古怪，让我先思量该如何处置！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_fake_herb_3",
+			"speaker": "支线 ·《茶肆假药案》（第 3/3 步）",
+			"text": "顾云舟接过药签翻了三页行栈薄册，折扇一合笑道：「果然是外乡游商私混！我已差人报与集镇街保扣下整批假货，还追回了百姓九十文退银与一册护身硬功札记。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_fake_herb_3",
+			"speaker": "江砚秋",
+			"text": "江砚秋按住剑柄：「此事竟如此古怪，让我先思量该如何处置！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_drunk_elder_1",
+			"speaker": "游剑老人",
+			"text": "青衫老人拿干竹枝随意三挑，竟接连点落七片竹叶而石桌茶碗纹丝不动！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_drunk_elder_1",
+			"speaker": "江砚秋",
+			"text": "江砚秋看得大惊失色，连忙拱手：「前辈这手挑叶连剑好快！敢问前辈大名？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_drunk_elder_1",
+			"speaker": "游剑老人",
+			"text": "老人斜眼打量你大笑：「少问名号！想学这套连斩快剑，先下山到茶市替我抱一壶青城陈酒来！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_drunk_elder_2",
+			"speaker": "支线 ·《酒剑老人》（第 2/3 步）",
+			"text": "你在青石老街尽头找见了青城老酒坛！余观涛师叔恰也走过街角，见你抱着酒坛挑眉一笑：「莫不是遇见那位行踪不定的游剑前辈了？去后山松崖，他此刻定在那里等酒。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_drunk_elder_2",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_drunk_elder_3",
+			"speaker": "支线 ·《酒剑老人》（第 3/3 步）",
+			"text": "老人拔开酒封连饮三口，身形立时化作一道疾风在松崖起落三回，每挥一剑皆带出急切破空后势：「看清楚了！击倒一人莫收力，借那口势直转下一剑，便是「疾风连斩诀」！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_drunk_elder_3",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_dual_blade_1",
+			"speaker": "支线 ·《双城名剑录》（第 1/3 步）",
+			"text": "你与顾云舟在廊檐旧木箱中整理前人剑录，翻出半本残破画卷，封皮竟题着《锦官与钱塘双城名剑录》，内页详记江南西川两位前辈交手换招之法！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_dual_blade_1",
+			"speaker": "江砚秋",
+			"text": "江砚秋眼神一凝：「果真有此事？且让我细看清前因后果！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_dual_blade_2",
+			"speaker": "支线 ·《双城名剑录》（第 2/3 步）",
+			"text": "余观涛师叔接过半页残序轻叹一声：「这确是我三十年前赴杭州钱塘观潮时抄回的真本！下册前阵子教山脚旧书摊老板收去修补装帧了，你们快去取回。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_dual_blade_2",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_dual_blade_3",
+			"speaker": "支线 ·《双城名剑录》（第 3/3 步）",
+			"text": "老书铺老板早把修补一新的《双城名剑录》下册收在青木匣中！顾云舟展开两册合对，纸页金线竟拼成一幅「苍玄化元行功周天全图」，光华清透！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_dual_blade_3",
+			"speaker": "江砚秋",
+			"text": "江砚秋眼神一凝：「果真有此事？且让我细看清前因后果！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_plague_aid_1",
+			"speaker": "支线 ·《百草义诊》（第 1/3 步）",
+			"text": "多日山雨湿寒，集镇与外院不少长者着凉咳嗽。唐小棠正急得团团转盯着三口大鼎熬生姜苏叶汤：「药汤煎好了，缺人端去听雨回廊一起分桶送上山门与街市！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_plague_aid_1",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_plague_aid_2",
+			"speaker": "支线 ·《百草义诊》（第 2/3 步）",
+			"text": "沈听岚二话不说放下剑鞘，披了雨蓑帮忙把药桶一一摆开：「外院师弟师妹我已先送过一轮，还剩山脚茶市那几户孤老街坊，咱们这就撑伞同送过去！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_plague_aid_2",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_plague_aid_3",
+			"speaker": "支线 ·《百草义诊》（第 3/3 步）",
+			"text": "三位同门齐在山脚茶棚熬汤施药，老幼接过热汤连连笑颜拱手道谢！唐小棠欢喜地将一瓶精炼养元回春草露与长寿诀一并交给你的行囊。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_plague_aid_3",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_rival_1",
+			"speaker": "青城陆沉舟",
+			"text": "陆沉舟抱剑立在松崖风口冷笑：「听闻蜀山新进了个练慢剑的江砚秋？敢不敢接我半招青城快剑试试成色？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_rival_1",
+			"speaker": "江砚秋",
+			"text": "江砚秋稳住剑柄直视过去：「蜀山弟子从不怕战，陆师兄既上门论剑，请先出招吧！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_rival_1",
+			"speaker": "青城陆沉舟",
+			"text": "他眼中闪过一丝兴味：「倒还有些胆色！我在山脚茶市留半日看你行事，别教我失望。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_rival_2",
+			"speaker": "青城陆沉舟",
+			"text": "陆沉舟冷脸把碎银放在老阿婆药筐里，一抬头撞见你顿时一惊：「看什么看？找零掉地下算了！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_rival_2",
+			"speaker": "江砚秋",
+			"text": "江砚秋忍俊不禁拱手笑道：「陆师兄嘴冷心热，看来并非寻常孤高之辈。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_sq_rival_3",
+			"speaker": "青城陆沉舟",
+			"text": "细雨檐下插着一枚青铜战帖，陆沉舟立在柱影外抱拳致意：「三日松崖之约已定，我在后山试锋台候你真章。胜我一回，方算真有下山闯荡的份量！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_sq_rival_3",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_bond_tinglan_40",
+			"speaker": "沈听岚",
+			"text": "晚雨将霁，沈听岚随手递来温热干巾与两盏热茶：「近来你出剑比初入山门时稳多了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_bond_tinglan_40",
+			"speaker": "江砚秋",
+			"text": "江砚秋接过茶盏心头一暖：「都是师姐连日陪我拆招指点之功。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_bond_tinglan_40",
+			"speaker": "沈听岚",
+			"text": "她望你一笑：「光嘴甜可不行，我把听雨廊沉肩化劲的法门一并授你，往后阵前相互照应！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_bond_tinglan_60",
+			"speaker": "同门情义 · 沈听岚（情义 60）",
+			"text": "松崖山风劲吹，沈听岚并剑立于青石崖畔，回头望你：「你我的剑路已能相生互补。今日不必留手，与我同演一遍「霜雪穿云」双人合击！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_bond_tinglan_60",
+			"speaker": "江砚秋",
+			"text": "江砚秋耳根微微一热：「多谢照应……有你在旁，确实安心不少。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_bond_tinglan_80",
+			"speaker": "同门情义 · 沈听岚（情义 80）",
+			"text": "夜深廊静，沈听岚取出一枚冰纹剑坠亲手系在你剑柄上，声音低却笃定：「这一路风霜同担，往后无论下山还是入蜀中江湖，你我剑心相连，生死相托。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_bond_tinglan_80",
+			"speaker": "江砚秋",
+			"text": "江砚秋耳根微微一热：「多谢照应……有你在旁，确实安心不少。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_bond_xiaotang_40",
+			"speaker": "同门情义 · 唐小棠（情义 40）",
+			"text": "唐小棠捧着两瓶刚熬好的翠绿露水朝你招手：「你天天替药圃帮忙跑腿，我新配了「随身回春露」，往后下阵打架尽管喊我同去，我用银针护着你！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_bond_xiaotang_40",
+			"speaker": "江砚秋",
+			"text": "江砚秋耳根微微一热：「多谢照应……有你在旁，确实安心不少。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_bond_xiaotang_60",
+			"speaker": "同门情义 · 唐小棠（情义 60）",
+			"text": "山脚市集刚收市，唐小棠拉你在老药铺门口研起新方子，神采飞扬：「把蜀山百草露配上破障散，战中「青囊回春」一口能救回更多人，你替我试成色！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_bond_xiaotang_60",
+			"speaker": "江砚秋",
+			"text": "江砚秋耳根微微一热：「多谢照应……有你在旁，确实安心不少。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_bond_xiaotang_80",
+			"speaker": "同门情义 · 唐小棠（情义 80）",
+			"text": "清晨阳光穿过药棚，唐小棠认真捧出师传绿玉药匣，塞进你怀里一部分好药灵散：「师姐说江湖险重，我这辈子最拿手的活命药散，全留一份替你压底。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_bond_xiaotang_80",
+			"speaker": "江砚秋",
+			"text": "江砚秋耳根微微一热：「多谢照应……有你在旁，确实安心不少。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_bond_yunzhou_40",
+			"speaker": "同门情义 · 顾云舟（情义 40）",
+			"text": "顾云舟用折扇压住棋谱一角，见你步入竹林便抬头一笑：「你的剑路已极锋锐，战棋换位还缺个观全局之人。从今日起，随你出阵点穴破招，算我一份！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_bond_yunzhou_40",
+			"speaker": "江砚秋",
+			"text": "江砚秋郑重拱手：「你我同门并肩至此，今日便再进一步！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_bond_yunzhou_60",
+			"speaker": "同门情义 · 顾云舟（情义 60）",
+			"text": "林间落叶飞旋，顾云舟手腕轻抖，墨扇接连点中七片竹叶：「光靠硬拼太耗真气，不如由我先点破门户破绽，你顺势绕背出剑，「玄机墨阵」自当水到渠成！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_bond_yunzhou_60",
+			"speaker": "江砚秋",
+			"text": "江砚秋郑重拱手：「你我同门并肩至此，今日便再进一步！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_bond_yunzhou_80",
+			"speaker": "同门情义 · 顾云舟（情义 80）",
+			"text": "暮色四合，顾云舟将一卷亲笔批注满页的《松风星图剑录》郑重托付给你：「天下棋局易老，唯独知音难逢。这里头我补全了变招法门，能教你的大招更快回转。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_bond_yunzhou_80",
+			"speaker": "江砚秋",
+			"text": "江砚秋郑重拱手：「你我同门并肩至此，今日便再进一步！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_dispatch_herb",
+			"speaker": "江湖传书 ·《药圃急寻清露》",
+			"text": "唐小棠接过山门信管，喜笑颜开指着半池青叶：「今早几株清心草需以泉水赶在午时前洗净收露，幸亏你赶到了！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_dispatch_herb",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_dispatch_tea",
+			"speaker": "江湖传书 ·《茶肆辨陈茶》",
+			"text": "茶肆掌柜正对着两篓干叶发愁，一旁喝茶的顾云舟朝你点头：「来得正好，这新茶混了隔年青叶，帮掌柜挑出来。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_dispatch_tea",
+			"speaker": "江砚秋",
+			"text": "江砚秋按住剑柄：「此事竟如此古怪，让我先思量该如何处置！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_dispatch_cliff",
+			"speaker": "江湖传书 ·《松崖陪师叔试招》",
+			"text": "余观涛师叔提一柄青木重剑立在崖边：「刚改了一式老剑招的收手步法，正好找个身法轻灵的小辈陪我拆三十招。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_dispatch_cliff",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_dispatch_chess",
+			"speaker": "江湖传书 ·《棋亭解古残局》",
+			"text": "顾云舟指尖悬在一枚白子上久久未落，见你掀帘入亭顿时舒眉：「古谱这一手劫争我推了半日，快来帮我换个剑路眼光拆拆看！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_dispatch_chess",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_dispatch_corridor",
+			"speaker": "江湖传书 ·《雨廊寻遗青穗》",
+			"text": "沈听岚沿着湿润柱脚细细张望，见你赶到微松了口气：「早上同师兄交手时不留神崩落了青松剑穗，雨大怕冲进石缝里。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_dispatch_corridor",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_dispatch_escort",
+			"speaker": "江湖传书 ·《茶市护送药商》",
+			"text": "老药商把三大筐贵重干药捆上板车，对赶来的蜀山弟子抱拳行礼：「山道今早常有游手好闲的流民挡道，请各位护着走到山门碑下！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_dispatch_escort",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_tod_morning_cliff",
+			"speaker": "天象机缘 · 晨雾松崖",
+			"text": "唯有卯辰晨雾未散时，松崖下方云海才会翻涌起七彩金光。沈听岚已收剑立于风口：「趁这半刻晨光难得，一起吐纳观日悟剑！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_tod_morning_cliff",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_tod_dusk_market",
+			"speaker": "唐小棠",
+			"text": "酉时红灯一亮，整条茶市飘满甜香！唐小棠拉着你的衣袖直轻跳：「师兄快闻闻，热豆花出锅啦！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_tod_dusk_market",
+			"speaker": "江砚秋",
+			"text": "江砚秋苦笑不得却也跟着停下脚步：「好好好，先请你吃一碗，再去前头听段蜀中说书！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_tod_night_corridor",
+			"speaker": "天象机缘 · 星霜夜廊",
+			"text": "夜半星霜落满青石长廊，四下无声。沈听岚披着青袍提灯经过檐角，意外见你还在加练：「夜深水寒，过来用一盏守夜暖参茶再运剑。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_tod_night_corridor",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_tinglan_night_sword",
+			"speaker": "沈听岚",
+			"text": "夜色沉静，雨丝随风斜入回廊。沈听岚指间挑亮提灯：「夜里看不清招影，倒能练出凭风声辨敌手的本事。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_tinglan_night_sword",
+			"speaker": "江砚秋",
+			"text": "江砚秋稳住呼吸轻笑：「那便请听岚师姐出一式快剑，看我今夜能否稳接下三变！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_tinglan_cliff_vow",
+			"speaker": "沈听岚",
+			"text": "暮云卷过松梢，沈听岚指向古碑刻痕：「看这两行斜贯的石纹，一正一侧，正好合你我剑路。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_tinglan_cliff_vow",
+			"speaker": "江砚秋",
+			"text": "江砚秋挽剑上前与她并立石前：「既如此，我守左侧碑眼，师姐攻右翼，试它一记双剑合鸣！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_xiaotang_alchemy",
+			"speaker": "唐小棠",
+			"text": "药鼎青烟轻升，唐小棠额角沾了一点草末：「火候到三分便下山参，七分落干姜——砚秋快来帮我扇风！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_xiaotang_alchemy",
+			"speaker": "江砚秋",
+			"text": "江砚秋接过蒲扇轻笑：「小棠师妹炼的药露向来最灵，我替你守着炉火准保一滴不糊！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_xiaotang_tea_herb",
+			"speaker": "唐小棠",
+			"text": "唐小棠捧出一堆晒青菊芽与山茶叶：「这味配陈皮泡茶清心，配香草缝囊护气，快帮我挑挑色泽最好的！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_xiaotang_tea_herb",
+			"speaker": "江砚秋",
+			"text": "江砚秋弯腰与她并肩翻看竹篮：「左边那批带青香的留作香囊，右边厚叶正好留给咱们带回院里熬茶！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_yunzhou_go_rain",
+			"speaker": "顾云舟",
+			"text": "顾云舟轻折折扇指点石坪：「战棋犹如对局，先占棋眼、再封退路，哪怕兵力少也能以巧破力。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_yunzhou_go_rain",
+			"speaker": "江砚秋",
+			"text": "江砚秋落下一枚黑子轻笑：「那我便先占棋心要冲，看看师兄如何接我这手逼退变阵！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_stroll_yunzhou_fan_moon",
+			"speaker": "顾云舟",
+			"text": "月色下扇骨翻飞如墨影，顾云舟收势挑眉：「我这一扇看似扫向左肩，实则余劲落在敌手下盘。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_stroll_yunzhou_fan_moon",
+			"speaker": "江砚秋",
+			"text": "江砚秋凝神端详两息笑道：「破绽就在收腕慢了半寸！若借我斜刺先压正面，你这一扇便全盘无解了！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_serendipity_cliff_sword",
+			"speaker": "余观涛",
+			"text": "老松后方的石龛里嵌着一柄冷光微露的三尺长剑，夜雾一吹竟清鸣轻震。「此剑认气不认人，若剑心未成，硬拔只会震伤经脉。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_serendipity_cliff_sword",
+			"speaker": "江砚秋",
+			"text": "江砚秋凝神望着石缝中的星点剑光，气海真气竟不知不觉与那股寒意呼应起来。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_serendipity_valley_armor",
+			"speaker": "唐小棠",
+			"text": "唐小棠小心地拂开泥苔：「师兄你看！木匣里绕着寒气，里面好像叠着老药王留下的寒蚕宝衣！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_serendipity_valley_armor",
+			"speaker": "江砚秋",
+			"text": "那薄霜似以陈年真气锁扣着木舌，若硬力砸开多半会损伤宝衣灵性，须以稳厚内息温润化开。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_serendipity_bamboo_mirror",
+			"speaker": "顾云舟",
+			"text": "顾云舟摇扇轻笑：「这局「太虚劫」摆在此处三年了，看似黑棋满盘无路，实则天元一线还藏着半步先手。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_serendipity_bamboo_mirror",
+			"speaker": "江砚秋",
+			"text": "你凝视棋盘横竖十九道，忽觉这棋势与蜀山剑阵退步转身的理路竟隐隐相通。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_serendipity_corridor_seal",
+			"speaker": "沈听岚",
+			"text": "沈听岚把油灯举高半分：「暗格机关是按蜀山剑势排的，需要两道稳准剑气齐推才打得开。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_serendipity_corridor_seal",
+			"speaker": "江砚秋",
+			"text": "「那我以右翼剑劲相合，师姐居左压阵，试它一试！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_serendipity_market_mantle",
+			"speaker": "老摊主",
+			"text": "老人家摆手笑道：「这件旧道袍是前年帮山外过客垫茶钱留下的，水洗不褪色、风吹不沾尘，小哥若认得出它来历，白送与你也无妨！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_serendipity_market_mantle",
+			"speaker": "江砚秋",
+			"text": "江砚秋指尖轻拂过袖口暗绣的七星归真纹样，心中一动：这莫非正是剑坛早年失落的护山道袍？",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_serendipity_cliff_iron_armor",
+			"speaker": "余观涛",
+			"text": "余观涛敲了敲铁箱笑道：「沉甲护心不护虚花架子，若你能沉稳接我一记试桩劲风而不退，这副护心甲便是你的了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_serendipity_cliff_iron_armor",
+			"speaker": "江砚秋",
+			"text": "江砚秋当即沉腰落马，气沉关元，静待师叔掌风压来。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_city_story_cd_bridge",
+			"speaker": "余观涛",
+			"text": "余观涛指着江面回转水纹笑道：「锦江水急处看似乱流，实则三转之后自有一线中流。能一剑劈开水线者，便可受此剑。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_city_story_cd_bridge",
+			"speaker": "江砚秋",
+			"text": "江砚秋按剑细望江涛起伏，屏息数着浪头合拢的间隙，手腕随之缓缓沉下。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_city_story_cd_brocade",
+			"speaker": "沈听岚",
+			"text": "沈听岚走近织机细瞧：「金线里混着天蚕宝丝，穿起来轻若流风又能卸劲，只是最后三梭需要内功极稳的人替手引线。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_city_story_cd_brocade",
+			"speaker": "江砚秋",
+			"text": "「既在成都坊间遇上这等巧工，我愿以平缓真气相助收梭。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_city_story_hz_plum",
+			"speaker": "顾云舟",
+			"text": "顾云舟指着画卷留白笑道：「画上梅枝共二十四折，暗合二十四路梅花暗香剑势，只须看透眼位所在便能合谱。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_city_story_hz_plum",
+			"speaker": "江砚秋",
+			"text": "江砚秋顺着墨枝转折处一一比划，忽见疏影错落正指亭后老梅树根。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_city_story_hz_hupao",
+			"speaker": "唐小棠",
+			"text": "唐小棠捧着泉杯浅笑看：「师兄你看，这泉水张力极巧，若运剑指轻引水流绕杯沿不洒半滴，就能换老前辈这枚虎跑灵泉佩呢！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_city_story_hz_hupao",
+			"speaker": "江砚秋",
+			"text": "江砚秋双指并剑轻点泉面，水波微澜一圈旋即归于平静，碗沿清亮浑圆一滴未漏。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_chuxi_1",
+			"speaker": "林楚汐",
+			"text": "「……外头雨急，少侠先擦擦剑柄和袖口吧。这方帕子薰过菖蒲草木灰，能去潮气……我只是旧书肆的抄书学徒，不打紧的。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_heroine_chuxi_1",
+			"speaker": "江砚秋",
+			"text": "接过青伞一撑，指尖忽然一沉——这柄画着残荷的旧油纸伞竟沉重得远超寻常竹伞，伞柄处还磨出了深深的握痕。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_chuxi_1",
+			"speaker": "林楚汐",
+			"text": "你陪她沿着西湖拾回几页被风吹散的抄本，发觉上面隐约绘着晦涩古篆剑纹；骤雨忽紧时，她从荷边青石踏过，竟足不沾泥、裙摆不湿。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_chuxi_2",
+			"speaker": "林楚汐",
+			"text": "「……别运气强冲膻中穴，听着笛音缓一缓。」她首次在雨夜轻轻握住你微颤的手腕，随手吹奏的一段残曲，竟让你体内躁动逆行的真气瞬间归于平复！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_heroine_chuxi_2",
+			"speaker": "江砚秋",
+			"text": "「楚汐姑娘，寻常抄书女怎会凭一曲笛音就理顺蜀山弟子内息？你案头那本残卷上的古篆剑纹……究竟从何而来？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_chuxi_2",
+			"speaker": "林楚汐",
+			"text": "她指尖微微一凉，却没有抽回手，只是望进你眼底轻声叹息：「因为……我天生听得见每柄剑心底的悲欢。砚秋，你的剑意很痛，我想替它分担一点。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_chuxi_3",
+			"speaker": "林楚汐",
+			"text": "「住手！不准伤他！」铮然龙吟清越如西湖破晓，一柄名为「清澜」的古剑自磨损伞骨中出鞘！碧荷清漪伞剑连环流转，将数十名刺客一招震退三丈！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_chuxi_3",
+			"speaker": "林楚汐",
+			"text": "尘埃落定，她收剑的手却抖得厉害，泪水滚落靠在你肩头：「……我一直最怕这一天到来。我爱上你了，可我的宿命只会给你带来数不清的追杀与灾难……」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "monologue",
+			"scene_id": "stroll_heroine_chuxi_3",
+			"speaker": "江砚秋",
+			"text": "「那就让所有追杀和风雨一起冲我来。蜀山弟子的剑，本来就是为了护住想护之人而拔的！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_chuxi_4",
+			"speaker": "林楚汐",
+			"text": "「我并不是寻常孤女，而是前朝被灭门清算的「天心阁」宗师林氏最后血脉。全家为护武林气运，将《天心剑谱》秘要刻进了我伴身的伞骨和记忆里。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_chuxi_4",
+			"speaker": "林楚汐",
+			"text": "「只因天生『剑心通明』，听得见刀光里万物悲欢，才一度害怕执剑，只敢躲在临安抄书补伞……直到你出现，我才知道原来被人护在伞下，可以这么安心。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "monologue",
+			"scene_id": "stroll_heroine_chuxi_4",
+			"speaker": "江砚秋",
+			"text": "山门同门与锦官城故友闻讯赶至助阵合围，碧水天心诀化作满池澄澈剑光。待尘嚣尽散，她含笑望向你，伞剑合一：",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_hongying_1",
+			"speaker": "祝红缨",
+			"text": "「哟，蜀山的小师弟挺正气嘛？尝一盏辣酒，砍翻两桌恶徒！江砚秋，你若敢怂，姑奶奶可不带你玩！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_hongying_1",
+			"speaker": "祝红缨",
+			"text": "三两下把恶徒打得落花流水，她顺手捞起你按在红泥小炉边，哗啦塞过来一大碗滚烫的老灶火锅：「吃饱了再说！锦里这一亩三分地，姐罩着！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "monologue",
+			"scene_id": "stroll_heroine_hongying_1",
+			"speaker": "江砚秋",
+			"text": "只是酒过三巡，你无意瞥见她腰间挂着一块刻有古蜀图腾、质地极沉的青铜玄铁令——而街口乞儿、药贩与盲眼琴师看她的眼神，分明带着军纪般的敬畏。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "monologue",
+			"scene_id": "stroll_heroine_hongying_2",
+			"speaker": "江砚秋",
+			"text": "循着石桥边淡淡血迹找去，却撞见月光下靠在银杏老树旁的祝红缨——她正咬着布条独自包扎深可见骨的刀伤，肩头竟微微发抖。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_hongying_2",
+			"speaker": "祝红缨",
+			"text": "被你撞见卸下防备的模样，她先想打个哈哈岔过去，话到嘴边却突然低了下来：「……当了太久大家的靠山，我都快忘了……被人护在身后的滋味了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_hongying_2",
+			"speaker": "祝红缨",
+			"text": "沉默半晌，她解下腰间那枚古蜀青铜「赤卫玄铁令」按进你手里：「别声张。若有一天姐扛不住了，凭这块牌子能调动锦里所有暗桩。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_hongying_3",
+			"speaker": "祝红缨",
+			"text": "「江砚秋你这个疯小子！谁让你回来的！快走——」话音未落，你的青锋与她赤绸破阵双刃凌空交错，在漫天金黄银杏叶中撕开一条血路！",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_heroine_hongying_3",
+			"speaker": "江砚秋",
+			"text": "双剑与双刀同鸣，烈火燎原刀气卷起满地金杏。重伤退入醉仙居密室那一瞬，一向骄傲泼辣的祝红缨猛地抱住你，泪水滚烫地落了下来。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_hongying_3",
+			"speaker": "祝红缨",
+			"text": "她彻底放下了玩世不恭的伪装，仰头含泪回吻着你的额角：「……蠢货，以后不许丢下我自己跑回来，也不许死在我前面……」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_hongying_4",
+			"speaker": "祝红缨",
+			"text": "「实话告诉你吧：我不是什么俗气的老板娘，而是古蜀赤卫军最后一任统领的遗孤。这十几年拼命赚钱走镖、装成泼辣惹不起的模样，全是为了养活蜀南上千户遗孀孤儿。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "stroll_heroine_hongying_4",
+			"speaker": "祝红缨",
+			"text": "「把脾气磨得像辣酒一样冲，只是为了替地下赤卫暗网挡住黑白两道的暗箭……可如今，我有你了。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"kind": "monologue",
+			"scene_id": "stroll_heroine_hongying_4",
+			"speaker": "江砚秋",
+			"text": "青城与蜀山六侠并肩退敌之后，漫天霞光洒在锦里瓦檐。祝红缨收刀回鞘，向你展露出前所未有的坦荡温柔：",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_villain_moxiaosheng_1",
+			"speaker": "莫笑生",
+			"text": "「好戏开锣了！江少侠，看你眉眼清正，先读读这出替台下诸位正道先生量身编的折子戏？银子莫某不爱，今夜只讨个满堂喝彩——拆两块虚名匾额！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_villain_moxiaosheng_1",
+			"speaker": "江砚秋",
+			"text": "拆台词字字如刀，竟把堂中素有贤名的长老十几年前私藏押镖遗孤抚济银的旧账抖落得干干净净，来客顿时大乱，莫笑生却在乱影里拎着白瓷笑面大笑抽身。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "monologue",
+			"scene_id": "stroll_villain_moxiaosheng_2",
+			"speaker": "江砚秋",
+			"text": "「师父，此人从不爱钱财也不伤无辜市井，专掀正道名宿遮掩十余年的旧事；他挥袖换面那记垫步旋身与袖中短刃发力，分明带着川西正统大派的筋骨！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "stroll_villain_moxiaosheng_2",
+			"speaker": "莫笑生（戏本余音）",
+			"text": "亭外檐雨如丝，一向温润平和的师父叶知闲听闻「残戏客」与换脸绝技，竟少见地握茶盏沉默良久，久到水凉才轻叹一声：「……可叹了那副灵气。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_villain_moxiaosheng_3",
+			"speaker": "莫笑生",
+			"text": "「保名门清名还是救眼前活人？护身边同行还是守虚无大义？江砚秋，莫某从不放冷箭！今儿把牌全亮桌面上，就想亲眼瞧瞧你那颗清澈剑心逼到绝处，会不会也长出第二张脸！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_villain_moxiaosheng_3",
+			"speaker": "江砚秋",
+			"text": "你没有照戏本挑好的死局去选，而是反手斩断系在瓦舍梁柱上的绯红傀儡丝，迎着雨幕冲进险地先救活人：「名声本就外物！真剑之道，真能由你一张破戏本定生死的？」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_villain_moxiaosheng_4",
+			"speaker": "莫笑生",
+			"text": "「看清了么……当年青城长老为保名门颜面，暗中出卖依附门派的无辜同道给天衡盟，转头却端坐高堂谈玄论道。清规堂那夜冲天大火烧光我所有指望——我才彻悟，世上最上乘的功夫不是剑法，是换脸！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_villain_moxiaosheng_4",
+			"speaker": "江砚秋",
+			"text": "原是青城百年少见的正传剑才、原定掌门人选，却将松风快手融进川中变脸创出《青城幻相》，以一生疯狂向虚伪武林讨一场全员卸面。你缓缓收剑半寸：「世上有戴假面的长老，却也有林楚汐与祝红缨肯为活人挡风雨。你的怨我看见了，可毁掉一切换不来真脸。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_villain_xiaozhige_1",
+			"speaker": "萧止戈（密令印象）",
+			"text": "百斤玄铁重剑横陈高台，沉冷道袍纤尘不染；传言说此人要以铁腕收编天下宗门、令蜀山与江南诸阁尽数折剑封山。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_villain_xiaozhige_1",
+			"speaker": "江砚秋",
+			"text": "刚出蜀地便闻这般风声，你暗按归茶剑柄：无论天衡尊者有何所图，天心阁与赤卫军的旧债总须查个水落石出。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_villain_xiaozhige_2",
+			"speaker": "萧止戈",
+			"text": "过招两合，他只用平剑脊震开你腕力，连草叶也未伤半片，反平静开口：「你松风剑法第三折转肘慢了两分，第八式沉腕过浅——叶知闲若见着，又要叹气。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "stroll_villain_xiaozhige_2",
+			"speaker": "林楚汐 / 祝红缨直问",
+			"text": "提及杭州天心阁与成都赤卫军父辈血仇时，萧止戈既无狂笑亦无强词推说；他眼底深处静静涌出的，竟是仿佛日夜烧痛自身的真实沉痛。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_villain_xiaozhige_3",
+			"speaker": "萧止戈",
+			"text": "「止戈为武。你们练了一辈子剑，却忘了『武』字本意是为平息刀兵！只要世上仍存在高过律法的绝学与门派，百姓的血便流不干——武道本身，即是乱源！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_villain_xiaozhige_3",
+			"speaker": "江砚秋",
+			"text": "「所以我才强取《天心剑谱》与玄铁赤卫令——只为在天衡绝顶布下『归寂封剑大阵』，一举震碎半个武林真气根基，换天下百年无兵戈！」你握紧剑柄却无言片刻：这般章法严密到近乎无私的理想，该如何回答？",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_villain_xiaozhige_4",
+			"speaker": "萧止戈",
+			"text": "原与叶知闲齐名西南的绝世剑宗，因至亲惨死于名门抢书混战而看尽焦土，早已写好功成自废武功、伏法领责的遗书——骂名由他独背，太平留与后人！可叶知闲却指向北方边陲急报沉痛开口……",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "dialogue",
+			"scene_id": "stroll_villain_xiaozhige_4",
+			"speaker": "江砚秋 · 双煞镜像终问",
+			"text": "「萧尊者，您算尽江湖私欲，唯独算漏了江湖的脊梁！您剪除赤卫军、覆灭天心阁，失去民间侠气制衡后，朝堂权贵坐大、塞外铁兵已在边关压境——您亲手拆掉百姓最后一道血性防线！莫笑生走向毁灭失序，您走向封剑绝世，可林楚汐听尽悲欢仍愿执伞、祝红缨背负血海仍敢出刀——剑从来不是粉饰太平或发泄毁灭之物，而是明知人间满是裂痕，仍愿替身后之人挡下风雨的担当！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_cross_city_1",
+			"speaker": "沈听岚",
+			"text": "沈听岚接过蜀锦迎光一瞧：「角边盖着断桥梅纹水印，多半须往杭州找顾云舟那样的书坊行家才认得出真意。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_cross_city_1",
+			"speaker": "江砚秋",
+			"text": "江砚秋把锦角妥善收进剑囊：「记下了！下次下临安杭州城，定去查个水落石出。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_cross_city_2",
+			"speaker": "顾云舟",
+			"text": "顾云舟含笑点头：「原来这是当年川蜀与江南两派共定的暗约信物！既已对上双印，回成都万里桥头交回旧书便算圆满。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_cross_city_2",
+			"speaker": "江砚秋",
+			"text": "「好！这便带着临安对印回函，重返成都万里桥揭开全案！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"kind": "dialogue",
+			"scene_id": "stroll_cross_city_3",
+			"speaker": "唐小棠",
+			"text": "唐小棠高兴得眉眼弯弯：「从成都到杭州再回万里桥，这枚「双城合璧印」可真算把两城偶遇全串起来了！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"kind": "monologue",
+			"scene_id": "stroll_cross_city_3",
+			"speaker": "江砚秋",
+			"text": "掌心玉印温润有力，似有蜀道江水与西湖清风齐汇经脉之中。",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 0,
+			"clip_id": "stroll_hero_r00",
+			"kind": "dialogue",
+			"scene_id": "stroll_hero_reply",
+			"speaker": "江砚秋",
+			"text": "江砚秋颔首一笑：「既有这番机缘，咱们正可趁势详加应对！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 1,
+			"clip_id": "stroll_hero_r01",
+			"kind": "dialogue",
+			"scene_id": "stroll_hero_reply",
+			"speaker": "江砚秋",
+			"text": "江砚秋耳根微微一热：「多谢照应……有你在旁，确实安心不少。」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 2,
+			"clip_id": "stroll_hero_r02",
+			"kind": "dialogue",
+			"scene_id": "stroll_hero_reply",
+			"speaker": "江砚秋",
+			"text": "江砚秋按住剑柄：「此事竟如此古怪，让我先思量该如何处置！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 3,
+			"clip_id": "stroll_hero_r03",
+			"kind": "dialogue",
+			"scene_id": "stroll_hero_reply",
+			"speaker": "江砚秋",
+			"text": "江砚秋眼神一凝：「果真有此事？且让我细看清前因后果！」",
+			"tier": "all"
+		},
+		{
+			"beat_idx": 4,
+			"clip_id": "stroll_hero_r04",
+			"kind": "dialogue",
+			"scene_id": "stroll_hero_reply",
+			"speaker": "江砚秋",
+			"text": "江砚秋郑重拱手：「你我同门并肩至此，今日便再进一步！」",
+			"tier": "all"
+		}
+	]
+}

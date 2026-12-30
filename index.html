@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+		<title>蜀道侠客行 — 宋风水墨武侠 × 3D 立体战棋</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		
+		<meta name="theme-color" content="#171512">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<meta name="apple-mobile-web-app-title" content="蜀道侠客行">
+	<meta name="description" content="宋画水墨武侠养成 × 3D 立体六角战棋，网页即点即玩，支持添加手机主屏幕全屏畅玩。">
+	<meta property="og:title" content="蜀道侠客行">
+	<meta property="og:description" content="宋画水墨武侠养成 × 3D 立体六角战棋 · 蜀山四季与成都临安双城江湖">
+	<meta property="og:image" content="og-cover.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+	<link rel="manifest" href="manifest.webmanifest">
+	<style>
+		html, body, #canvas {
+			touch-action: none;
+			-webkit-user-select: none;
+			user-select: none;
+			-webkit-touch-callout: none;
+			overscroll-behavior: none;
+		}
+		#status {
+			background: radial-gradient(circle at 50% 42%, #2b251e 0%, #171512 100%) !important;
+		}
+		#status-splash, #status-progress {
+			display: none !important;
+		}
+		#shu-loader-card {
+			position: relative;
+			width: min(460px, calc(100vw - 40px));
+			padding: 26px 28px 22px;
+			background: linear-gradient(180deg, #faf3e4 0%, #efe2c8 100%);
+			border: 2px solid #b88e42;
+			border-radius: 10px;
+			box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), inset 0 0 0 4px rgba(184, 142, 66, 0.25);
+			color: #2b231b;
+			text-align: center;
+			font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+			z-index: 2;
+		}
+		.shu-seal {
+			display: inline-block;
+			padding: 3px 10px;
+			background: #8a392c;
+			color: #fff6e0;
+			border: 1px solid #d6b162;
+			border-radius: 4px;
+			font-size: 12px;
+			letter-spacing: 0.16em;
+			margin-bottom: 10px;
+		}
+		#shu-loader-card h1 {
+			margin: 0 0 4px;
+			font-size: 24px;
+			font-weight: 700;
+			letter-spacing: 0.12em;
+			color: #241d15;
+		}
+		.shu-sub {
+			font-size: 13px;
+			color: #5b4d3b;
+			margin-bottom: 16px;
+		}
+		#shu-load-bar-track {
+			width: 100%;
+			height: 10px;
+			background: #dfd2b5;
+			border: 1px solid #a98643;
+			border-radius: 999px;
+			overflow: hidden;
+			margin-bottom: 8px;
+		}
+		#shu-load-bar-fill {
+			width: 6%;
+			height: 100%;
+			background: linear-gradient(90deg, #2d6355 0%, #b88e42 100%);
+			border-radius: 999px;
+			transition: width 0.22s ease;
+		}
+		#shu-load-pct {
+			font-size: 12px;
+			color: #2d6355;
+			font-weight: 600;
+			margin-bottom: 10px;
+		}
+		#shu-load-tip {
+			font-size: 12px;
+			color: #6b5842;
+			padding-top: 8px;
+			border-top: 1px dashed rgba(138, 108, 56, 0.45);
+			line-height: 1.5;
+		}
+		#shu-webview-banner {
+			display: none;
+			position: fixed;
+			top: max(8px, env(safe-area-inset-top));
+			left: 10px;
+			right: 10px;
+			z-index: 10001;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			padding: 9px 12px;
+			background: rgba(122, 39, 29, 0.95);
+			border: 1px solid #e3c278;
+			border-radius: 8px;
+			color: #fff6e2;
+			font-size: 12px;
+			line-height: 1.4;
+			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+		}
+		#shu-webview-banner.shu-wv-active {
+			display: flex;
+			flex-wrap: wrap;
+		}
+		.shu-bar-actions {
+			display: flex;
+			gap: 6px;
+			flex-shrink: 0;
+		}
+		.shu-bar-btn {
+			background: #2d6355;
+			color: #fff6de;
+			border: 1px solid #d6b162;
+			border-radius: 5px;
+			padding: 5px 9px;
+			font-size: 12px;
+			cursor: pointer;
+			white-space: nowrap;
+		}
+		.shu-bar-btn.alt {
+			background: rgba(25, 22, 18, 0.65);
+		}
+		#mobile-orient-tip {
+			display: none;
+			position: fixed;
+			left: 10px;
+			right: 10px;
+			bottom: max(10px, env(safe-area-inset-bottom));
+			z-index: 9999;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			padding: 9px 12px;
+			background: rgba(17, 26, 22, 0.94);
+			border: 1px solid #d6b162;
+			border-radius: 8px;
+			color: #f4ead3;
+			font-size: 12px;
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+		}
+		#shu-pwa-guide {
+			display: none;
+			position: fixed;
+			left: 50%;
+			bottom: 68px;
+			transform: translateX(-50%);
+			width: min(360px, calc(100vw - 24px));
+			z-index: 10002;
+			padding: 12px 14px;
+			background: #f8f0df;
+			border: 2px solid #b88e42;
+			border-radius: 9px;
+			color: #2b231b;
+			font-size: 12px;
+			line-height: 1.5;
+			box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+		}
+		#shu-pwa-guide.open {
+			display: block;
+		}
+		#shu-savecode-modal {
+			display: none;
+			position: fixed;
+			inset: 0;
+			z-index: 10005;
+			background: rgba(18, 16, 13, 0.72);
+			align-items: center;
+			justify-content: center;
+			padding: 16px;
+		}
+		#shu-savecode-modal.open {
+			display: flex;
+		}
+		#shu-savecode-card {
+			width: min(480px, 100%);
+			background: #f8f0df;
+			border: 2px solid #b88e42;
+			border-radius: 10px;
+			padding: 14px 16px;
+			color: #2b231b;
+			font-size: 13px;
+			box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+		}
+		#shu-savecode-ta {
+			width: 100%;
+			box-sizing: border-box;
+			margin: 10px 0;
+			padding: 8px 10px;
+			border: 1px solid #a98643;
+			border-radius: 6px;
+			background: #fffaf0;
+			color: #2b231b;
+			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			font-size: 12px;
+			resize: vertical;
+			-webkit-user-select: text;
+			user-select: text;
+		}
+		@media (max-width: 900px) and (orientation: portrait) {
+			#mobile-orient-tip.shu-tip-active {
+				display: flex;
+				flex-wrap: wrap;
+			}
+		}
+	</style>
+</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="shu-loader-card">
+			<span class="shu-seal">蜀山绘卷</span>
+			<h1>蜀道侠客行</h1>
+			<div class="shu-sub">宋画水墨养成 × 3D 立体战棋 · 正在铺展山门</div>
+			<div id="shu-load-bar-track"><div id="shu-load-bar-fill"></div></div>
+			<div id="shu-load-pct">正在备墨研纸…</div>
+			<div id="shu-load-tip">蜀山剑诀：战棋侧击与背袭皆可大幅增益，湿石雷雨时震退尤胜。</div>
+		</div>
+		<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js?v=release1"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":30919012,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+window.__shuDeferredPrompt = null;
+window.__shuPendingImportCode = '';
+window.__shuOpenSaveCodeModal = function() {
+	var modal = document.getElementById('shu-savecode-modal');
+	var ta = document.getElementById('shu-savecode-ta');
+	if (!modal || !ta) return;
+	ta.value = '';
+	modal.classList.add('open');
+	setTimeout(function(){ try { ta.focus(); } catch(e){} }, 30);
+	if (navigator.clipboard && navigator.clipboard.readText) {
+		navigator.clipboard.readText().then(function(txt) {
+			if (txt && txt.trim().indexOf('SHU1:') === 0 && !ta.value) {
+				ta.value = txt.trim();
+			}
+		}).catch(function(){});
+	}
+};
+window.addEventListener('beforeinstallprompt', function(ev) {
+	ev.preventDefault();
+	window.__shuDeferredPrompt = ev;
+});
+window.__shuToggleFullscreen = function() {
+	var doc = document;
+	var el = doc.documentElement;
+	var fsEl = doc.fullscreenElement || doc.webkitFullscreenElement;
+	if (!fsEl) {
+		var p = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null);
+		Promise.resolve(p).then(function() {
+			if (screen.orientation && screen.orientation.lock) {
+				screen.orientation.lock('landscape').catch(function(){});
+			}
+		}).catch(function(){});
+	} else {
+		if (doc.exitFullscreen) doc.exitFullscreen().catch(function(){});
+		else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+	}
+};
+window.__shuFetchPack = function(url, vfsPath) {
+	const state = { done: false, ok: false, loaded: 0, total: 0, error: '' };
+	window.__shuPackState = state;
+	const ctrl = new AbortController();
+	window.__shuPackAbort = ctrl;
+	fetch(url, { signal: ctrl.signal }).then(async (resp) => {
+		if (!resp.ok) { state.done = true; state.error = 'HTTP ' + resp.status; return; }
+		state.total = parseInt(resp.headers.get('Content-Length') || '0', 10) || 0;
+		if (resp.body && resp.body.getReader) {
+			const reader = resp.body.getReader();
+			const chunks = [];
+			let received = 0;
+			while (true) {
+				const { done, value } = await reader.read();
+				if (done) break;
+				chunks.push(value);
+				received += value.byteLength;
+				state.loaded = received;
+			}
+			const merged = new Uint8Array(received);
+			let off = 0;
+			for (const c of chunks) { merged.set(c, off); off += c.byteLength; }
+			engine.copyToFS(vfsPath, merged.buffer);
+		} else {
+			const buf = await resp.arrayBuffer();
+			state.loaded = buf.byteLength;
+			if (!state.total) state.total = buf.byteLength;
+			engine.copyToFS(vfsPath, buf);
+		}
+		state.ok = true;
+		state.done = true;
+	}).catch((err) => {
+		if (err && err.name === 'AbortError') return;
+		state.done = true;
+		state.error = String(err || 'fetch error');
+	});
+};
+window.__shuFetchBgPack = function(url, vfsPath) {
+	const state = { done: false, ok: false, error: '' };
+	window.__shuBgPackState = state;
+	fetch(url).then(async (resp) => {
+		if (!resp.ok) { state.done = true; state.error = 'HTTP ' + resp.status; return; }
+		const buf = await resp.arrayBuffer();
+		engine.copyToFS(vfsPath, buf);
+		state.ok = true;
+		state.done = true;
+	}).catch((err) => {
+		state.done = true;
+		state.error = String(err || 'fetch error');
+	});
+};
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	}).filter((item) => GODOT_THREADS_ENABLED || !item.startsWith('Secure Context'));
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				var fill = document.getElementById('shu-load-bar-fill');
+				var pct = document.getElementById('shu-load-pct');
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+					var p = Math.min(100, Math.round((current / total) * 100));
+					if (fill) fill.style.width = p + '%';
+					var stageTxt = '备墨研纸';
+					if (p >= 90) stageTxt = '剑心已备 · 即将启卷';
+					else if (p >= 60) stageTxt = '凝气开卷入画';
+					else if (p >= 25) stageTxt = '铺展蜀山青绿';
+					var mbGot = (current / 1048576).toFixed(1);
+					var mbTot = (total / 1048576).toFixed(1);
+					if (pct) pct.textContent = stageTxt + ' · ' + mbGot + ' / ' + mbTot + ' MB (' + p + '%)';
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	<div id="shu-webview-banner" role="alert">
+	<span>应用内预览全屏受限：点右上角「···」选「在浏览器 / Safari 打开」，享横屏全屏、桌面图标与防丢档</span>
+	<div class="shu-bar-actions">
+		<button type="button" class="shu-bar-btn" id="shu-wv-copy">复制链接</button>
+		<button type="button" class="shu-bar-btn alt" id="shu-wv-close">继续试玩</button>
+	</div>
+</div>
+<div id="shu-pwa-guide" role="dialog">
+	<div><strong>添加到手机主屏幕（类 App 全屏体验）</strong><br>iPhone Safari：点底部「分享」按钮 →「添加到主屏幕」<br>安卓 Chrome / Edge：点右上角菜单 →「安装应用 / 添加到主屏幕」</div>
+	<div style="text-align:right;margin-top:8px;"><button type="button" class="shu-bar-btn" id="shu-pwa-close">明白了</button></div>
+</div>
+<div id="shu-savecode-modal" role="dialog" aria-modal="true">
+	<div id="shu-savecode-card">
+		<div><strong>粘贴便携存档码（SHU1:）</strong></div>
+		<textarea id="shu-savecode-ta" rows="5" placeholder="在此长按或按 Ctrl+V 粘贴 SHU1: 开头存档码…"></textarea>
+		<div style="display:flex;justify-content:flex-end;gap:8px;">
+			<button type="button" class="shu-bar-btn alt" id="shu-savecode-cancel">取消</button>
+			<button type="button" class="shu-bar-btn" id="shu-savecode-ok">确认导入</button>
+		</div>
+	</div>
+</div>
+<div id="mobile-orient-tip" class="shu-tip-active" role="status">
+	<span>横屏视野更佳 · 支持双指缩放与单指拖移</span>
+	<div class="shu-bar-actions">
+		<button type="button" class="shu-bar-btn" id="mobile-orient-fs">横屏全屏</button>
+		<button type="button" class="shu-bar-btn alt" id="mobile-orient-pwa">桌面图标</button>
+		<button type="button" class="shu-bar-btn alt" id="mobile-orient-dismiss">知道了</button>
+	</div>
+</div>
+<script>
+(function(){
+	var wv = document.getElementById('shu-webview-banner');
+	var isInApp = /MicroMessenger|xhsdiscover|Xiaohongshu|RNXHS|Weibo|QQ\//i.test(navigator.userAgent || '') || /[?&]wv=1/.test(location.search);
+	if (wv && isInApp) wv.classList.add('shu-wv-active');
+	var wvCopy = document.getElementById('shu-wv-copy');
+	if (wvCopy) wvCopy.addEventListener('click', function(){
+		var cleanUrl = location.href.replace(/([?&])wv=1(&|$)/, '$1').replace(/[?&]$/, '');
+		if (navigator.clipboard && navigator.clipboard.writeText) {
+			navigator.clipboard.writeText(cleanUrl).then(function(){ wvCopy.textContent = '已复制'; }).catch(function(){ wvCopy.textContent = '请长按地址栏'; });
+		} else { wvCopy.textContent = '请长按地址栏'; }
+	});
+	var wvClose = document.getElementById('shu-wv-close');
+	if (wvClose && wv) wvClose.addEventListener('click', function(){ wv.classList.remove('shu-wv-active'); });
+
+	var tip = document.getElementById('mobile-orient-tip');
+	var btn = document.getElementById('mobile-orient-dismiss');
+	var fsBtn = document.getElementById('mobile-orient-fs');
+	var pwaBtn = document.getElementById('mobile-orient-pwa');
+	var pwaGuide = document.getElementById('shu-pwa-guide');
+	var pwaClose = document.getElementById('shu-pwa-close');
+	try { if (sessionStorage.getItem('shu_orient_tip_off') === '1' && tip) tip.classList.remove('shu-tip-active'); } catch(e) {}
+	if (btn && tip) btn.addEventListener('click', function(){
+		tip.classList.remove('shu-tip-active');
+		try { sessionStorage.setItem('shu_orient_tip_off', '1'); } catch(e) {}
+	});
+	if (fsBtn) fsBtn.addEventListener('click', function(){
+		if (window.__shuToggleFullscreen) window.__shuToggleFullscreen();
+	});
+	if (pwaBtn) pwaBtn.addEventListener('click', function(){
+		var p = window.__shuDeferredPrompt;
+		if (p) {
+			window.__shuDeferredPrompt = null;
+			try {
+				var res = p.prompt();
+				if (res && typeof res.catch === 'function') {
+					res.catch(function(){ if (pwaGuide) pwaGuide.classList.add('open'); });
+				}
+			} catch(e) {
+				if (pwaGuide) pwaGuide.classList.add('open');
+			}
+		} else if (pwaGuide) {
+			pwaGuide.classList.toggle('open');
+		}
+	});
+	if (pwaClose && pwaGuide) pwaClose.addEventListener('click', function(){ pwaGuide.classList.remove('open'); });
+	var scModal = document.getElementById('shu-savecode-modal');
+	var scTa = document.getElementById('shu-savecode-ta');
+	var scOk = document.getElementById('shu-savecode-ok');
+	var scCancel = document.getElementById('shu-savecode-cancel');
+	if (scOk && scModal && scTa) scOk.addEventListener('click', function(){
+		window.__shuPendingImportCode = (scTa.value || '').trim();
+		scModal.classList.remove('open');
+	});
+	if (scCancel && scModal) scCancel.addEventListener('click', function(){
+		scModal.classList.remove('open');
+	});
+	var tips = [
+		'蜀山剑诀：战棋侧击与背袭皆可大幅增益，湿石雷雨时震退尤胜。',
+		'西湖烟雨：孤山旧书肆抄书女「林楚汐」，伞骨竟刻天心古剑纹。',
+		'锦里灯火：客栈掌柜「祝红缨」泼辣豪爽，腰悬古蜀玄铁赤卫令。',
+		'双城棋局：残戏客莫笑生与天衡尊者萧止戈，各执一端逼问少年剑心。',
+		'类 App 畅玩：手机点右上「全屏畅玩」或添加到主屏幕，尽享整屏宋画山河。'
+	];
+	var tipIdx = 0;
+	var tipEl = document.getElementById('shu-load-tip');
+	var tipTimer = setInterval(function(){
+		if (!document.getElementById('shu-loader-card')) { clearInterval(tipTimer); return; }
+		tipIdx = (tipIdx + 1) % tips.length;
+		if (tipEl) tipEl.textContent = tips[tipIdx];
+	}, 3200);
+	if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+		navigator.serviceWorker.register('sw.js').catch(function(){});
+	}
+})();
+</script>
+</body>
+</html>
+

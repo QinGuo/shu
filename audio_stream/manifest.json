@@ -1,0 +1,519 @@
+{
+  "version": 2,
+  "codec": "libvorbis",
+  "sample_rate": 48000,
+  "acoustic_engine": "sf2_musescore_general_mit+aliexpress_erhu_cc0",
+  "sources_manifest": "res://assets/audio/audio_stream_sources.json",
+  "music": {
+    "shushan_leitmotif_calm": {
+      "file": "shushan_leitmotif_calm.ogg",
+      "duration_sec": 38.92,
+      "bytes": 615865,
+      "sha256": "19a0b031c292"
+    },
+    "shushan_spring_breeze": {
+      "file": "shushan_spring_breeze.ogg",
+      "duration_sec": 30.0,
+      "bytes": 488847,
+      "sha256": "286a4fb8e78c"
+    },
+    "shushan_autumn_frost": {
+      "file": "shushan_autumn_frost.ogg",
+      "duration_sec": 36.36,
+      "bytes": 577842,
+      "sha256": "2cb39efc18ae"
+    },
+    "two_cups_elegy": {
+      "file": "two_cups_elegy.ogg",
+      "duration_sec": 40.0,
+      "bytes": 655982,
+      "sha256": "e69419d160cc"
+    },
+    "cities_jinjiang_westlake": {
+      "file": "cities_jinjiang_westlake.ogg",
+      "duration_sec": 27.17,
+      "bytes": 460726,
+      "sha256": "a1d45b49873c"
+    },
+    "sword_skirmish_base": {
+      "file": "sword_skirmish_base.ogg",
+      "duration_sec": 22.86,
+      "bytes": 386040,
+      "sha256": "43cf30d38493"
+    },
+    "sword_skirmish_intense": {
+      "file": "sword_skirmish_intense.ogg",
+      "duration_sec": 22.86,
+      "bytes": 395451,
+      "sha256": "5624717a795b"
+    },
+    "boss_storm_base": {
+      "file": "boss_storm_base.ogg",
+      "duration_sec": 21.18,
+      "bytes": 362683,
+      "sha256": "8c8b0266e468"
+    },
+    "boss_storm_p2": {
+      "file": "boss_storm_p2.ogg",
+      "duration_sec": 21.18,
+      "bytes": 353649,
+      "sha256": "5ccf92dbb0eb"
+    },
+    "north_pass_anthem": {
+      "file": "north_pass_anthem.ogg",
+      "duration_sec": 24.41,
+      "bytes": 417315,
+      "sha256": "40ebf1ddeb79"
+    },
+    "north_pass_p2": {
+      "file": "north_pass_p2.ogg",
+      "duration_sec": 24.41,
+      "bytes": 419680,
+      "sha256": "d3aafa6524ea"
+    }
+  },
+  "suite_map": {
+    "title_cloud_peaks": {
+      "base": "shushan_leitmotif_calm",
+      "layer": ""
+    },
+    "sect_tingyu_zen": {
+      "base": "shushan_leitmotif_calm",
+      "layer": ""
+    },
+    "shushan_spring_blossom": {
+      "base": "shushan_spring_breeze",
+      "layer": ""
+    },
+    "shushan_summer_breeze": {
+      "base": "shushan_spring_breeze",
+      "layer": ""
+    },
+    "shushan_festival_night": {
+      "base": "shushan_spring_breeze",
+      "layer": ""
+    },
+    "shushan_autumn_maple": {
+      "base": "shushan_autumn_frost",
+      "layer": ""
+    },
+    "shushan_winter_frost": {
+      "base": "shushan_autumn_frost",
+      "layer": ""
+    },
+    "two_cups_elegy": {
+      "base": "two_cups_elegy",
+      "layer": ""
+    },
+    "shanxia_market_breeze": {
+      "base": "cities_jinjiang_westlake",
+      "layer": ""
+    },
+    "chengdu_jinjiang_breeze": {
+      "base": "cities_jinjiang_westlake",
+      "layer": ""
+    },
+    "hangzhou_westlake_rain": {
+      "base": "cities_jinjiang_westlake",
+      "layer": ""
+    },
+    "sword_skirmish": {
+      "base": "sword_skirmish_base",
+      "layer": "sword_skirmish_intense"
+    },
+    "rain_pavilion_clash": {
+      "base": "sword_skirmish_base",
+      "layer": "sword_skirmish_intense"
+    },
+    "qingcheng_bell_duel": {
+      "base": "sword_skirmish_base",
+      "layer": "sword_skirmish_intense"
+    },
+    "autumn_drum_march": {
+      "base": "sword_skirmish_base",
+      "layer": "sword_skirmish_intense"
+    },
+    "wentian_boss_storm": {
+      "base": "boss_storm_base",
+      "layer": "boss_storm_p2"
+    },
+    "cangyuan_altar_duel": {
+      "base": "boss_storm_base",
+      "layer": "boss_storm_p2"
+    },
+    "ch3_grandmaster_showdown": {
+      "base": "boss_storm_base",
+      "layer": "boss_storm_p2"
+    },
+    "tianheng_villains_duel": {
+      "base": "boss_storm_base",
+      "layer": "boss_storm_p2"
+    },
+    "north_pass_anthem": {
+      "base": "north_pass_anthem",
+      "layer": "north_pass_p2"
+    }
+  },
+  "foley": {
+    "step_stone": [
+      {
+        "file": "step_stone_v0.ogg",
+        "duration_sec": 0.16,
+        "bytes": 5565,
+        "sha256": "1fb129d1cfdb"
+      },
+      {
+        "file": "step_stone_v1.ogg",
+        "duration_sec": 0.16,
+        "bytes": 5361,
+        "sha256": "63f57e13dab4"
+      },
+      {
+        "file": "step_stone_v2.ogg",
+        "duration_sec": 0.16,
+        "bytes": 5495,
+        "sha256": "0db913578192"
+      }
+    ],
+    "step_wet": [
+      {
+        "file": "step_wet_v0.ogg",
+        "duration_sec": 0.22,
+        "bytes": 5896,
+        "sha256": "eed3f6bd99e4"
+      },
+      {
+        "file": "step_wet_v1.ogg",
+        "duration_sec": 0.22,
+        "bytes": 5918,
+        "sha256": "703bd1f6abb2"
+      },
+      {
+        "file": "step_wet_v2.ogg",
+        "duration_sec": 0.22,
+        "bytes": 5930,
+        "sha256": "0281cd0d283d"
+      }
+    ],
+    "sword_ring": [
+      {
+        "file": "sword_ring_v0.ogg",
+        "duration_sec": 0.42,
+        "bytes": 8650,
+        "sha256": "4825020aa589"
+      },
+      {
+        "file": "sword_ring_v1.ogg",
+        "duration_sec": 0.42,
+        "bytes": 8577,
+        "sha256": "3e4e2eb750a2"
+      },
+      {
+        "file": "sword_ring_v2.ogg",
+        "duration_sec": 0.42,
+        "bytes": 8696,
+        "sha256": "f32a200a6d9a"
+      }
+    ],
+    "blade_slash": [
+      {
+        "file": "blade_slash_v0.ogg",
+        "duration_sec": 0.26,
+        "bytes": 6480,
+        "sha256": "3d97e0e661e1"
+      },
+      {
+        "file": "blade_slash_v1.ogg",
+        "duration_sec": 0.26,
+        "bytes": 6347,
+        "sha256": "58a460711624"
+      },
+      {
+        "file": "blade_slash_v2.ogg",
+        "duration_sec": 0.26,
+        "bytes": 6432,
+        "sha256": "4f170f480c9e"
+      }
+    ],
+    "staff_whoosh": [
+      {
+        "file": "staff_whoosh_v0.ogg",
+        "duration_sec": 0.3,
+        "bytes": 6821,
+        "sha256": "908192e8bd8d"
+      },
+      {
+        "file": "staff_whoosh_v1.ogg",
+        "duration_sec": 0.3,
+        "bytes": 6747,
+        "sha256": "e9619f16fdcb"
+      },
+      {
+        "file": "staff_whoosh_v2.ogg",
+        "duration_sec": 0.3,
+        "bytes": 6724,
+        "sha256": "b95de16fbd86"
+      }
+    ],
+    "parry_clang": [
+      {
+        "file": "parry_clang_v0.ogg",
+        "duration_sec": 0.4,
+        "bytes": 8176,
+        "sha256": "2579b712818f"
+      },
+      {
+        "file": "parry_clang_v1.ogg",
+        "duration_sec": 0.4,
+        "bytes": 8309,
+        "sha256": "aac3ab9b5518"
+      },
+      {
+        "file": "parry_clang_v2.ogg",
+        "duration_sec": 0.4,
+        "bytes": 8415,
+        "sha256": "2fa55f422d1e"
+      }
+    ],
+    "perfect_parry_ring": [
+      {
+        "file": "perfect_parry_ring_v0.ogg",
+        "duration_sec": 0.52,
+        "bytes": 9833,
+        "sha256": "33d2a0be2052"
+      },
+      {
+        "file": "perfect_parry_ring_v1.ogg",
+        "duration_sec": 0.52,
+        "bytes": 9875,
+        "sha256": "f397e2061f18"
+      },
+      {
+        "file": "perfect_parry_ring_v2.ogg",
+        "duration_sec": 0.52,
+        "bytes": 9903,
+        "sha256": "8e644e038fcf"
+      }
+    ],
+    "flesh_hit": [
+      {
+        "file": "flesh_hit_v0.ogg",
+        "duration_sec": 0.28,
+        "bytes": 6252,
+        "sha256": "fe030db063df"
+      },
+      {
+        "file": "flesh_hit_v1.ogg",
+        "duration_sec": 0.28,
+        "bytes": 6172,
+        "sha256": "35da9deceaa0"
+      },
+      {
+        "file": "flesh_hit_v2.ogg",
+        "duration_sec": 0.28,
+        "bytes": 6178,
+        "sha256": "cf23280c4535"
+      }
+    ],
+    "backstab_crit": [
+      {
+        "file": "backstab_crit_v0.ogg",
+        "duration_sec": 0.42,
+        "bytes": 8715,
+        "sha256": "ee71aaebe581"
+      },
+      {
+        "file": "backstab_crit_v1.ogg",
+        "duration_sec": 0.42,
+        "bytes": 8751,
+        "sha256": "ad5577587f97"
+      },
+      {
+        "file": "backstab_crit_v2.ogg",
+        "duration_sec": 0.42,
+        "bytes": 8803,
+        "sha256": "394e4fb9c305"
+      }
+    ],
+    "stone_boom": [
+      {
+        "file": "stone_boom_v0.ogg",
+        "duration_sec": 0.56,
+        "bytes": 8230,
+        "sha256": "519c4143fcb3"
+      },
+      {
+        "file": "stone_boom_v1.ogg",
+        "duration_sec": 0.56,
+        "bytes": 8264,
+        "sha256": "3f330dc7a7be"
+      },
+      {
+        "file": "stone_boom_v2.ogg",
+        "duration_sec": 0.56,
+        "bytes": 8307,
+        "sha256": "8b43ebd98e1f"
+      }
+    ],
+    "heavy_staff_slam": [
+      {
+        "file": "heavy_staff_slam_v0.ogg",
+        "duration_sec": 0.56,
+        "bytes": 8277,
+        "sha256": "d05288637255"
+      },
+      {
+        "file": "heavy_staff_slam_v1.ogg",
+        "duration_sec": 0.56,
+        "bytes": 8282,
+        "sha256": "d965f223af6f"
+      },
+      {
+        "file": "heavy_staff_slam_v2.ogg",
+        "duration_sec": 0.56,
+        "bytes": 8265,
+        "sha256": "7ba3fc98bdd2"
+      }
+    ],
+    "crate_smash": [
+      {
+        "file": "crate_smash_v0.ogg",
+        "duration_sec": 0.44,
+        "bytes": 7721,
+        "sha256": "d110b42b0119"
+      },
+      {
+        "file": "crate_smash_v1.ogg",
+        "duration_sec": 0.44,
+        "bytes": 7738,
+        "sha256": "4596e31fa91c"
+      },
+      {
+        "file": "crate_smash_v2.ogg",
+        "duration_sec": 0.44,
+        "bytes": 7784,
+        "sha256": "5a69946c600e"
+      }
+    ],
+    "shield_break": [
+      {
+        "file": "shield_break_v0.ogg",
+        "duration_sec": 0.54,
+        "bytes": 8743,
+        "sha256": "d15358a5f800"
+      },
+      {
+        "file": "shield_break_v1.ogg",
+        "duration_sec": 0.54,
+        "bytes": 8586,
+        "sha256": "ac158afc8e75"
+      },
+      {
+        "file": "shield_break_v2.ogg",
+        "duration_sec": 0.54,
+        "bytes": 8720,
+        "sha256": "77399e95cdcd"
+      }
+    ],
+    "cutin_gong": [
+      {
+        "file": "cutin_gong_v0.ogg",
+        "duration_sec": 0.85,
+        "bytes": 11011,
+        "sha256": "a4ebaae7058a"
+      },
+      {
+        "file": "cutin_gong_v1.ogg",
+        "duration_sec": 0.85,
+        "bytes": 10940,
+        "sha256": "599eb240e66f"
+      },
+      {
+        "file": "cutin_gong_v2.ogg",
+        "duration_sec": 0.85,
+        "bytes": 10934,
+        "sha256": "117a114e6da2"
+      }
+    ],
+    "break_slowmo_boom": [
+      {
+        "file": "break_slowmo_boom_v0.ogg",
+        "duration_sec": 0.72,
+        "bytes": 8367,
+        "sha256": "0c849e3638ec"
+      },
+      {
+        "file": "break_slowmo_boom_v1.ogg",
+        "duration_sec": 0.72,
+        "bytes": 8356,
+        "sha256": "c30f07699583"
+      },
+      {
+        "file": "break_slowmo_boom_v2.ogg",
+        "duration_sec": 0.72,
+        "bytes": 8294,
+        "sha256": "7fae7d6cb63c"
+      }
+    ],
+    "opera_mask_gong": [
+      {
+        "file": "opera_mask_gong_v0.ogg",
+        "duration_sec": 0.85,
+        "bytes": 10752,
+        "sha256": "142eef5cd0b5"
+      },
+      {
+        "file": "opera_mask_gong_v1.ogg",
+        "duration_sec": 0.85,
+        "bytes": 10786,
+        "sha256": "9002fbb0e598"
+      },
+      {
+        "file": "opera_mask_gong_v2.ogg",
+        "duration_sec": 0.85,
+        "bytes": 10823,
+        "sha256": "935f3a099015"
+      }
+    ],
+    "heavy_iron_bell": [
+      {
+        "file": "heavy_iron_bell_v0.ogg",
+        "duration_sec": 0.92,
+        "bytes": 7318,
+        "sha256": "6b878a69fd32"
+      },
+      {
+        "file": "heavy_iron_bell_v1.ogg",
+        "duration_sec": 0.92,
+        "bytes": 7318,
+        "sha256": "eb3cac7ad002"
+      },
+      {
+        "file": "heavy_iron_bell_v2.ogg",
+        "duration_sec": 0.92,
+        "bytes": 7318,
+        "sha256": "dd26b145142e"
+      }
+    ],
+    "heroine_combo_duet": [
+      {
+        "file": "heroine_combo_duet_v0.ogg",
+        "duration_sec": 0.86,
+        "bytes": 13171,
+        "sha256": "9628b0f4ad5f"
+      },
+      {
+        "file": "heroine_combo_duet_v1.ogg",
+        "duration_sec": 0.86,
+        "bytes": 13268,
+        "sha256": "d410aa782f9d"
+      },
+      {
+        "file": "heroine_combo_duet_v2.ogg",
+        "duration_sec": 0.86,
+        "bytes": 13233,
+        "sha256": "6d55aa11d14a"
+      }
+    ]
+  }
+}
