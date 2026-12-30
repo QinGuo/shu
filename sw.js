@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shu-ch1-web-305afbf175';
+const CACHE_NAME = 'shu-ch1-web-c803023078';
 const SHELL_URLS = ['./index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png'];
 self.addEventListener('install', (event) => {
 	event.waitUntil(
