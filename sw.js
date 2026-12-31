@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shu-ch1-web-c803023078';
+const CACHE_NAME = 'shu-ch1-web-deaf6da641';
 const SHELL_URLS = ['./index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png'];
 self.addEventListener('install', (event) => {
 	event.waitUntil(
@@ -34,14 +34,17 @@ self.addEventListener('fetch', (event) => {
 		return;
 	}
 	if (/\.(wasm|pck|js|png|jpg|webp|svg|webmanifest)$/.test(url.pathname)) {
+		// Cache-First for content-hashed build assets (index.wasm?v=hash, index.pck?v=hash, index.js?v=hash, sword_arts.pck?v=ver).
 		event.respondWith(
-			fetch(req).then((resp) => {
-				if (resp && resp.ok && resp.type === 'basic') {
-					const cp = resp.clone();
-					caches.open(CACHE_NAME).then((c) => c.put(req, cp)).catch(() => {});
-				}
-				return resp;
-			}).catch(() => caches.match(req))
+			caches.open(CACHE_NAME).then((c) => c.match(req).then((hit) => {
+				if (hit) return hit;
+				return fetch(req).then((resp) => {
+					if (resp && resp.ok && resp.type === 'basic') {
+						c.put(req, resp.clone()).catch(() => {});
+					}
+					return resp;
+				});
+			}))
 		);
 	}
 });

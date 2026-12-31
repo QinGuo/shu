@@ -104,6 +104,8 @@ body {
 	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 	<link rel="manifest" href="manifest.webmanifest">
+	<link rel="preload" href="index.wasm?v=deaf6da641" as="fetch" crossorigin="anonymous">
+	<link rel="preload" href="index.pck?v=deaf6da641" as="fetch" crossorigin="anonymous">
 	<style>
 		html, body, #canvas {
 			touch-action: none;
@@ -331,9 +333,10 @@ body {
 		<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js?v=release1"></script>
+		<script>(function(){var h='deaf6da641',of=window.fetch;if(!of)return;window.fetch=function(r,o){if(typeof r==='string'&&(r==='index.wasm'||r==='index.pck')){r=r+'?v='+h;}return of.call(this,r,o);};})();</script>
+		<script src="index.js?v=deaf6da641"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":30919140,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23048232,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 window.__shuDeferredPrompt = null;
@@ -631,8 +634,24 @@ window.__shuFetchBgPack = function(url, vfsPath) {
 	];
 	var tipIdx = 0;
 	var tipEl = document.getElementById('shu-load-tip');
+	var warmDone = false;
+	function warmCoreCache() {
+		if (warmDone || !('caches' in window)) return;
+		warmDone = true;
+		var h = 'deaf6da641';
+		caches.open('shu-ch1-web-' + h).then(function(c) {
+			['index.js?v=' + h, 'index.wasm?v=' + h, 'index.pck?v=' + h].forEach(function(u) {
+				c.match(u).then(function(hit) {
+					if (hit) return;
+					return fetch(u, { cache: 'force-cache' }).then(function(r) {
+						if (r && r.ok && r.type === 'basic') c.put(u, r.clone()).catch(function(){});
+					});
+				}).catch(function(){});
+			});
+		}).catch(function(){});
+	}
 	var tipTimer = setInterval(function(){
-		if (!document.getElementById('shu-loader-card')) { clearInterval(tipTimer); return; }
+		if (!document.getElementById('shu-loader-card')) { clearInterval(tipTimer); warmCoreCache(); return; }
 		tipIdx = (tipIdx + 1) % tips.length;
 		if (tipEl) tipEl.textContent = tips[tipIdx];
 	}, 3200);
