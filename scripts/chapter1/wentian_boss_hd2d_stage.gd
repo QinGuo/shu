@@ -8,13 +8,6 @@ class_name WentianBossHd2dStage
 ##   - Preserves 2 Interactive Rune Pillars (`共鸣剑石`), Boss Xuanxiao/Cangyuan sprites,
 ##     Phase 2 Golden Sword-Qi Shield Ring, Charge Warning Ring & `问天归真剑` showcase!
 
-const TEX_XUANXIAO := preload("res://assets/art/chapter1_cast/boss_xuanxiao.webp")
-const TEX_XUANXIAO_NORM := preload("res://assets/art/chapter1_cast/boss_xuanxiao_normal.webp")
-const TEX_CANGYUAN := preload("res://assets/art/chapter1_cast/boss_cangyuan.webp")
-const TEX_CANGYUAN_NORM := preload("res://assets/art/chapter1_cast/boss_cangyuan_normal.webp")
-const TEX_WENTIAN_GUARD := preload("res://assets/art/chapter1_cast/enemy_wentian_guardian.webp")
-const TEX_WENTIAN_GUARD_NORM := preload("res://assets/art/chapter1_cast/enemy_wentian_guardian_normal.webp")
-
 var _monolith_nodes: Dictionary = {}
 var _boss_shield_ring: MeshInstance3D
 var _boss_charge_ring: MeshInstance3D
@@ -80,36 +73,36 @@ func _standee_spec_for(index: int) -> Dictionary:
 	var uid := str(unit.get("id", ""))
 	if uid == "ch2_cangyuan_boss":
 		return {
-			"idle_tex": TEX_CANGYUAN,
-			"idle_normal_tex": TEX_CANGYUAN_NORM,
+			"idle_tex": _cast_tex("boss_cangyuan.webp"),
+			"idle_normal_tex": _cast_tex("boss_cangyuan_normal.webp"),
 			"weapon_style": "blade",
 			"ink_contrast": 1.14,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_BOSSES, TEX_POSES_BOSSES_NORM, 1),
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_bosses.webp"), _cast_tex("hd2d_poses_bosses_normal.webp"), 1),
 			"natural_facing": -1.0,
 			"initial_facing": -1.0,
 			"height": 1.96,
 		}
 	if uid == "boss_xuanxiao":
 		return {
-			"idle_tex": TEX_XUANXIAO,
-			"idle_normal_tex": TEX_XUANXIAO_NORM,
+			"idle_tex": _cast_tex("boss_xuanxiao.webp"),
+			"idle_normal_tex": _cast_tex("boss_xuanxiao_normal.webp"),
 			"weapon_style": "blade",
 			"ink_contrast": 1.14,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_BOSSES, TEX_POSES_BOSSES_NORM, 0),
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_bosses.webp"), _cast_tex("hd2d_poses_bosses_normal.webp"), 0),
 			"natural_facing": -1.0,
 			"initial_facing": -1.0,
 			"height": 1.94,
 		}
 	if uid == "sword_phantom":
 		return {
-			"idle_tex": TEX_WENTIAN_GUARD,
-			"idle_normal_tex": TEX_WENTIAN_GUARD_NORM,
+			"idle_tex": _cast_tex("enemy_wentian_guardian.webp"),
+			"idle_normal_tex": _cast_tex("enemy_wentian_guardian_normal.webp"),
 			"weapon_style": "sword",
 			"ink_contrast": 1.10,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 2),
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 2),
 			"natural_facing": -1.0,
 			"initial_facing": -1.0,
 			"height": 1.68,

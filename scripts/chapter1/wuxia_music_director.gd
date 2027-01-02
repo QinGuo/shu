@@ -21,6 +21,7 @@ signal suite_changed(suite_id: String)
 
 const MIX_RATE := 16000.0
 const SettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
+const AudioStreamLoader := preload("res://scripts/chapter1/wuxia_audio_stream_loader.gd")
 
 # D-Pentatonic / A-Minor-Pentatonic scale frequencies (Hz) across 3 octaves:
 # D3, E3, F#3, A3, B3 | D4, E4, F#4, A4, B4 | D5, E5, F#5, A5, B5
@@ -212,10 +213,17 @@ var current_suite: String = "title_cloud_peaks"
 var master_volume: float = 0.72
 
 var _player: AudioStreamPlayer
+var _layer_player: AudioStreamPlayer
 var _fade_tween: Tween
+var _layer_fade_tween: Tween
 var _suite_wav_cache: Dictionary = {}
 var _user_gesture_unlocked: bool = false
 var _headless_mode: bool = false
+var _intensity_layer: float = 0.0
+var _active_music_backend: String = "synth_fallback"
+var _active_stream_track_id: String = ""
+var _active_layer_track_id: String = ""
+var _stream_request_seq: int = 0
 
 var _step_index: int = 0
 var _step_clock: float = 0.0
@@ -240,6 +248,82 @@ func _ready() -> void:
 		_player.name = "GuofengMusicStreamPlayer"
 		_player.volume_db = -4.0 + SettingsStore.music_db_offset()
 		add_child(_player)
+		_layer_player = AudioStreamPlayer.new()
+		_layer_player.name = "GuofengMusicIntensityLayerPlayer"
+		_layer_player.volume_db = -80.0
+		add_child(_layer_player)
+		AudioStreamLoader.prefetch_manifest(self)
+
+
+func get_active_music_backend() -> String:
+	return _active_music_backend
+
+
+func get_intensity_layer() -> float:
+	return _intensity_layer
+
+
+func set_intensity_layer(level: float) -> void:
+	var clamped := clampf(level, 0.0, 1.0)
+	if absf(clamped - _intensity_layer) < 0.01:
+		return
+	_intensity_layer = clamped
+	if _headless_mode or _layer_player == null:
+		return
+	_sync_intensity_layer_audio()
+
+
+func _sync_intensity_layer_audio() -> void:
+	if _layer_player == null or _headless_mode:
+		return
+	if not music_enabled or external_muted or SettingsStore.is_music_muted() or not _user_gesture_unlocked or _intensity_layer <= 0.02:
+		if _layer_fade_tween != null and _layer_fade_tween.is_valid():
+			_layer_fade_tween.kill()
+		if _layer_player.playing:
+			if is_inside_tree():
+				_layer_fade_tween = create_tween()
+				_layer_fade_tween.tween_property(_layer_player, "volume_db", -50.0, 0.35).set_trans(Tween.TRANS_SINE)
+				_layer_fade_tween.tween_callback(func() -> void:
+					if is_instance_valid(_layer_player) and _intensity_layer <= 0.02:
+						_layer_player.stop()
+				)
+			else:
+				_layer_player.stop()
+		return
+	var spec := AudioStreamLoader.suite_stem_spec(current_suite)
+	var layer_id := str(spec.get("layer", ""))
+	if layer_id.is_empty():
+		if _layer_player.playing:
+			_layer_player.stop()
+		return
+	var seq := _stream_request_seq
+	var base_db := -4.0 + SettingsStore.music_db_offset()
+	var target_layer_db := base_db + linear_to_db(clampf(_intensity_layer, 0.05, 1.0)) - 1.5
+	AudioStreamLoader.fetch_music_track(self, layer_id, func(tid: String, st: AudioStreamOggVorbis) -> void:
+		if seq != _stream_request_seq or not is_instance_valid(_layer_player) or _intensity_layer <= 0.02:
+			return
+		if not music_enabled or external_muted or SettingsStore.is_music_muted():
+			return
+		var need_start := (_layer_player.stream != st) or (not _layer_player.playing)
+		if _layer_player.stream != st:
+			_layer_player.stream = st
+			_active_layer_track_id = tid
+		if need_start:
+			var sync_pos := 0.0
+			if _player != null and _player.playing and _active_music_backend == "stream_ogg":
+				var dur := st.get_length()
+				if dur > 0.5:
+					sync_pos = fmod(_player.get_playback_position(), dur)
+			_layer_player.volume_db = -36.0
+			_layer_player.play(sync_pos)
+		if _layer_fade_tween != null and _layer_fade_tween.is_valid():
+			_layer_fade_tween.kill()
+		if is_inside_tree():
+			_layer_fade_tween = create_tween()
+			_layer_fade_tween.tween_property(_layer_player, "volume_db", target_layer_db, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		else:
+			_layer_player.volume_db = target_layer_db
+	)
 
 
 func apply_volume_linear(vol: float) -> void:
@@ -249,16 +333,19 @@ func apply_volume_linear(vol: float) -> void:
 		_player.volume_db = -80.0
 		if _player.playing:
 			_player.stop()
+		if _layer_player != null and _layer_player.playing:
+			_layer_player.stop()
 	else:
 		_player.volume_db = -4.0 + linear_to_db(clampf(vol, 0.01, 1.0))
 		if _user_gesture_unlocked and not _player.playing:
 			_play_active_suite()
+		_sync_intensity_layer_audio()
 
 
 func _input(event: InputEvent) -> void:
 	if _headless_mode or _user_gesture_unlocked:
 		return
-	if (event is InputEventMouseButton and (event as InputEventMouseButton).pressed) or (event is InputEventKey and (event as InputEventKey).pressed):
+	if (event is InputEventMouseButton and (event as InputEventMouseButton).pressed) or (event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed) or (event is InputEventKey and (event as InputEventKey).pressed) or (event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed):
 		_user_gesture_unlocked = true
 		if music_enabled and not external_muted:
 			_play_active_suite()
@@ -268,8 +355,11 @@ func set_suite(suite_id: String) -> void:
 	if not SUITES.has(suite_id) or suite_id == current_suite:
 		return
 	current_suite = suite_id
+	_intensity_layer = 0.0
 	_step_index = 0
 	_step_clock = 0.0
+	if _layer_player != null and _layer_player.playing:
+		_layer_player.stop()
 	if not _headless_mode and _user_gesture_unlocked and music_enabled and not external_muted:
 		_play_active_suite()
 	suite_changed.emit(current_suite)
@@ -284,6 +374,8 @@ func set_external_mute(muted: bool) -> void:
 			_play_active_suite()
 		else:
 			_player.stop()
+			if _layer_player != null and _layer_player.playing:
+				_layer_player.stop()
 
 
 func toggle_music() -> bool:
@@ -299,6 +391,8 @@ func set_music_enabled(enabled: bool) -> void:
 			_play_active_suite()
 		else:
 			_player.stop()
+			if _layer_player != null and _layer_player.playing:
+				_layer_player.stop()
 	music_toggled.emit(music_enabled)
 
 
@@ -312,8 +406,53 @@ func _play_active_suite() -> void:
 	if SettingsStore.is_music_muted():
 		if _player.playing:
 			_player.stop()
+		if _layer_player != null and _layer_player.playing:
+			_layer_player.stop()
 		return
 	var target_db := -4.0 + SettingsStore.music_db_offset()
+	_stream_request_seq += 1
+	var req_seq := _stream_request_seq
+	var spec := AudioStreamLoader.suite_stem_spec(current_suite)
+	var base_track := str(spec.get("base", ""))
+	if not base_track.is_empty():
+		var played_sync := [false]
+		AudioStreamLoader.fetch_music_track(self, base_track, func(tid: String, st: AudioStreamOggVorbis) -> void:
+			if req_seq != _stream_request_seq or not is_instance_valid(_player):
+				return
+			if not music_enabled or external_muted or SettingsStore.is_music_muted():
+				return
+			played_sync[0] = true
+			_active_music_backend = "stream_ogg"
+			var changed := (_player.stream != st)
+			if changed:
+				_player.stream = st
+				_active_stream_track_id = tid
+			if not _player.playing:
+				_player.volume_db = -24.0 if changed else target_db
+				_player.play()
+			if changed and is_inside_tree():
+				if _fade_tween != null and _fade_tween.is_valid():
+					_fade_tween.kill()
+				_player.volume_db = -24.0
+				_fade_tween = create_tween()
+				_fade_tween.tween_property(_player, "volume_db", target_db, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			else:
+				_player.volume_db = target_db
+			if _intensity_layer > 0.02:
+				_sync_intensity_layer_audio()
+		)
+		if played_sync[0]:
+			return
+	elif OS.has_feature("web") and not AudioStreamLoader.is_manifest_loaded():
+		var cap_suite := current_suite
+		AudioStreamLoader.prefetch_manifest(self, func() -> void:
+			if is_instance_valid(self) and current_suite == cap_suite and req_seq == _stream_request_seq:
+				if music_enabled and not external_muted and _user_gesture_unlocked:
+					_play_active_suite()
+		)
+
+	# Seamless immediate fallback to procedural Guofeng wav until streamed Ogg finishes loading
+	_active_music_backend = "synth_fallback"
 	var wav := _get_or_build_suite_wav(current_suite)
 	var stream_changed := (_player.stream != wav)
 	if stream_changed:

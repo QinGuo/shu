@@ -399,10 +399,12 @@ func _test_ten_chapter_ui_flow() -> void:
 	_check(int(j3_dep.get("chapter", -1)) == 3 and str(j3_dep.get("next_action_id", "")) == "_story_depart_shushan",
 		"10-ch status Ch3 post-wentian points to _story_depart_shushan")
 	jfl["journey_departed_shushan"] = true
+	jfl["ch3_fengliu_knife_found"] = true
 	var j4 := JourneyDirCls.compute_status(st)
 	_check(int(j4.get("chapter", -1)) == 4 and str(j4.get("next_action_id", "")) == "_journey_enter_chengdu",
 		"10-ch status Ch4 points to _journey_enter_chengdu")
 	jfl["journey_chengdu_arrived"] = true
+	jfl["journey_in_chengdu"] = true
 	jfl["chengdu_escort_won"] = true
 	var j4_duel := JourneyDirCls.compute_status(st)
 	_check(int(j4_duel.get("chapter", -1)) == 4 and str(j4_duel.get("next_action_id", "")) == "_journey_ch2_chengdu",

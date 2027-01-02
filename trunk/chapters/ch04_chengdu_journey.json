@@ -26,7 +26,7 @@
           "hero_expr": "neutral",
           "npc_expr": "serious",
           "npc_emote": "sparkle",
-          "text": "出蜀水路烟雨绵绵，你携着周师傅那柄松木刻刀与唐小棠一同抵达锦官城万里桥码头。暮色未合，几艘停靠在醉仙居栈桥下的货船却已被一伙手持铁棍的黑衣水贼围住。"
+          "text": "出蜀水路烟雨绵绵，你携着周师傅那柄松木刻刀与唐小棠抵达锦官城万里桥码头。暮色未合，几艘停靠在醉仙居栈桥下的货船却已被一伙手持铁棍的黑衣水贼围住。"
         },
         {
           "speaker": "祝红缨",
@@ -35,7 +35,17 @@
           "hero_expr": "surprised",
           "npc_expr": "fierce",
           "npc_emote": "qi",
-          "text": "栈桥上一名红衣姑娘横枪震退水贼，英气逼人地朝岸边望来——正是醉仙居掌柜、赤卫后人祝红缨：「来得正好！看少侠背着蜀山剑匣——蜀锦织坊那边盐帮金梭堂的花千络刚想趁乱劫走送往北关缝冬甲的天蚕金丝，前头这伙黑衣水贼又想凿沉栈船灭口，敢不敢搭把手，先随我护下万里桥这趟船？」"
+          "pause_sec": 0.25,
+          "text": "「来得正好！看你背着蜀山剑匣——盐帮金梭堂的花千络刚想趁乱劫走送往北关缝冬甲的天蚕金丝，前头这伙水贼又想凿船灭口！」"
+        },
+        {
+          "speaker": "祝红缨",
+          "kind": "dialogue",
+          "npc_id": "hongying",
+          "hero_expr": "determined",
+          "npc_expr": "fierce",
+          "npc_emote": "sparkle",
+          "text": "「我叫祝红缨，醉仙居的掌柜！少侠敢不敢搭把手，先随我护下万里桥这趟船？」"
         },
         {
           "speaker": "江砚秋",
@@ -49,7 +59,10 @@
       ],
       "choices": [],
       "finish_label": "踏上万里桥 · 准备护船 ▶",
-      "finish_flags": {"journey_chengdu_arrived": true, "journey_in_chengdu": true},
+      "finish_flags": {
+        "journey_chengdu_arrived": true,
+        "journey_in_chengdu": true
+      },
       "finish_msg": "已抵成都万里桥。先护船家，再查官铁来路。"
     },
     "story_ch4_m4_bridge": {
@@ -66,16 +79,17 @@
           "hero_expr": "serious",
           "npc_expr": "serious",
           "npc_emote": "sparkle",
-          "text": "锦官城万里桥码头夜雾沉沉。你与赶来对接商栈的祝红缨截住一艘装满发潮「干姜麻袋」的官运漕船——挑开麻袋，底下半寸全是用官府印信封口的私铸玄铁条与假封条！"
+          "text": "万里桥码头夜雾沉沉。你与祝红缨挑开官运漕船上发潮的「干姜麻袋」，底下半寸赫然码着官印封口的私铸玄铁条与假封条！桥头路滑，一名紫袍监运官杜承简恰好弯腰扶起跌倒的老汉、拾回木拐，温声安抚脚夫莫惊。"
         },
         {
-          "speaker": "杜承简 · 江砚秋",
+          "speaker": "江砚秋",
           "kind": "dialogue",
           "npc_id": "lu_chenzhou",
           "hero_expr": "neutral",
           "npc_expr": "happy",
           "npc_emote": "none",
-          "text": "桥头路滑，恰逢一名紫袍监运官（杜承简）弯腰扶起跌倒的老汉、拾回木拐，温声安抚脚夫莫惊。你心头感念这位清官稳重，顺口在闲谈中漏出一句「青石镇周师傅极懂老式水闸」——说完才觉那人眼神微微顿了半瞬。"
+          "pause_sec": 0.35,
+          "text": "「多谢杜大人照拂脚夫。这码头老闸年久吃水，青石镇的周师傅最懂修老式水闸……」话刚出口，你才觉那位紫袍监运官低头理袖的眼神，微微顿了半瞬。"
         },
         {
           "speaker": "祝红缨",
@@ -90,15 +104,38 @@
             "scribe": "甩开尾随至银杏夜巷的监运司暗探后，祝红缨引你回醉仙居掀开账箱暗格，见你单凭一眼就能报出假封条上的仿篆破绽，啪地拍桌笑开：「好啊，原来还是个能识字对账的读书种子——三文钱醪糟汤管饱，先把这叠货单核一遍！」",
             "herb": "甩开尾随至银杏夜巷的监运司暗探后，祝红缨引你回醉仙居点破假干姜防潮暗门，看你仅靠鼻息就分清官仓毒樟脑与鲜川芎气味，拎起酒壶哈哈直笑：「川西采药的鼻子真比猎犬还灵！先喝碗三文钱热醪糟汤暖暖身！」"
           },
-          "text": "甩开尾随至银杏夜巷的监运司暗探后，祝红缨引你回醉仙居后堂亮起九盏护栈红灯，端出三文钱一碗的热醪糟汤，正等你一句实话。"
+          "text": "「尾随进银杏夜巷的暗探都甩远了！先坐回板凳喝这碗三文钱的热醪糟汤——醉仙居九盏红灯底下，咱们把万里桥的账一笔笔说清。」"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "dialogue",
+          "npc_id": "hongying",
+          "hero_expr": "determined",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "「好甜的热醪糟。祝掌柜把货单摊开，我陪你对账点灯，再看官府那张扣船公文究竟藏着什么鬼。」"
         }
       ],
       "choices": [
         {
           "label": "喝完三文钱醪糟汤，先随祝红缨回醉仙居对账点灯再看扣船公文",
-          "flags": {"heroine_hongying_1_done": true, "city_story_cd_bridge_done": true, "ch4_bridge_ledger_done": true},
-          "stats": {"affinity_hongying": 4, "mood": 6},
-          "persona_obs": {"id": "obs_ch4_bridge", "phase": "p2", "deltas": {"EI": 1, "SN": 1}},
+          "flags": {
+            "heroine_hongying_1_done": true,
+            "city_story_cd_bridge_done": true,
+            "ch4_bridge_ledger_done": true
+          },
+          "stats": {
+            "affinity_hongying": 4,
+            "mood": 6
+          },
+          "persona_obs": {
+            "id": "obs_ch4_bridge",
+            "phase": "p2",
+            "deltas": {
+              "EI": 1,
+              "SN": 1
+            }
+          },
           "chronicle_event": {
             "id": "ev_ch4_wanli_ginger",
             "chapter": 4,
@@ -128,42 +165,84 @@
           "text": "醉仙居打烊后油灯轻微爆响，祝红缨把一叠厚账本摔上柜台，指尖拨得红木算珠脆响连连：「这包川西鲜姜多称了一两还是少算了三文钱，差一文都不行！你们山门大侠整日只知挥剑讲大义，可见过三文钱买不起一帖抓药方子的苦命人？」"
         },
         {
+          "speaker": "江砚秋",
+          "kind": "dialogue",
+          "npc_id": "hongying",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "「见过。山脚茶坊多半碗热水、少两文脚钱，都能叫赶夜路的人缓过一口气。」"
+        },
+        {
           "speaker": "祝红缨",
           "kind": "dialogue",
           "npc_id": "hongying",
           "hero_expr": "thoughtful",
           "npc_expr": "serious",
           "npc_emote": "heart",
+          "pause_sec": 0.35,
           "text": "核完账走出后巷，秋风卷着金黄银杏叶飘落。祝红缨仰起下巴替廊檐挂稳第九盏长明灯，语气放软下来：「这九盏灯是我爹当年立下的规矩——不是点给江湖名侠看的体面，是半夜拉货的脚夫、守着药锅的寡母走到巷口时，一眼能看见前面还亮着人烟。」"
         }
       ],
       "choices": [
         {
           "label": "★ 接过算盘替她核清三文碎账，帮着把第九盏风灯挂稳廊檐 · 烟火同心（信任/情意+）",
-          "flags": {"rm_active": true, "rm_h2_b": false, "ch4_h2_nine_lamps_done": true},
-          "stats": {"affinity_hongying": 5, "mood": 6},
-          "persona_obs": {"id": "obs_ch4_h2", "phase": "p2", "deltas": {"EI": 1, "TF": -1}},
+          "flags": {
+            "rm_active": true,
+            "rm_h2_b": false,
+            "ch4_h2_nine_lamps_done": true
+          },
+          "stats": {
+            "affinity_hongying": 5,
+            "mood": 6
+          },
+          "persona_obs": {
+            "id": "obs_ch4_h2",
+            "phase": "p2",
+            "deltas": {
+              "EI": 1,
+              "TF": -1
+            }
+          },
           "chronicle_event": {
             "id": "ev_ch4_h2_nine_lamps",
             "chapter": 4,
             "tag": "九灯烟火",
             "summary": "在醉仙居与祝红缨核清三文账目并共点银杏夜巷九盏长明灯。",
-            "args": {"warm": true}
+            "args": {
+              "warm": true
+            }
           },
           "next_action": "story_ch4_h1_h4_decision",
           "finish_msg": "第九盏风灯稳稳亮进秋夜，堂外急脚却送来了官府封埠催条。"
         },
         {
           "label": "只道江湖人不计三文小利，提枪去巷口巡查守夜即可 · 侠客疏离",
-          "flags": {"rm_active": true, "rm_h2_b": true, "ch4_h2_nine_lamps_done": true},
-          "stats": {"sword": 1, "understanding": 1},
-          "persona_obs": {"id": "obs_ch4_h2", "phase": "p2", "deltas": {"EI": -1, "TF": 1}},
+          "flags": {
+            "rm_active": true,
+            "rm_h2_b": true,
+            "ch4_h2_nine_lamps_done": true
+          },
+          "stats": {
+            "sword": 1,
+            "understanding": 1
+          },
+          "persona_obs": {
+            "id": "obs_ch4_h2",
+            "phase": "p2",
+            "deltas": {
+              "EI": -1,
+              "TF": 1
+            }
+          },
           "chronicle_event": {
             "id": "ev_ch4_h2_nine_lamps",
             "chapter": 4,
             "tag": "九灯烟火",
             "summary": "在银杏夜巷替醉仙居守夜巡街，未与祝红缨细算三文账目。",
-            "args": {"warm": false}
+            "args": {
+              "warm": false
+            }
           },
           "next_action": "story_ch4_h1_h4_decision",
           "finish_msg": "祝红缨独自拨完最后一行算珠合上账本，转眼便迎上官府封埠急报。"
@@ -198,39 +277,82 @@
             "N": "你心底隐隐觉得这纸封埠急令来得太过凑巧——背后既藏着走私玄铁，又偏把救命药船夹在同一张封条下逼人两难。祝红缨握紧长枪，只等你拍板。"
           },
           "text": "借官府印信直接封埠锁船，当场能把那批私铁幕后主谋全按死在港口；可船上无辜脚夫与急着喝药的百姓却一息也拖不起。祝红缨握着长枪，盯紧你手里的决断。"
+        },
+        {
+          "speaker": "祝红缨",
+          "kind": "dialogue",
+          "npc_id": "hongying",
+          "hero_expr": "serious",
+          "npc_expr": "fierce",
+          "npc_emote": "qi",
+          "pause_sec": 0.3,
+          "text": "「铁链已经抬到桥口了。江砚秋，封，还是放——你说话！」"
         }
       ],
       "choices": [
         {
           "label": "★ 放行急药船 · 按商栈互助担下风险：「救命药一刻不能耽误，官铁漏网我们用腿追回来！」",
-          "flags": {"rm_active": true, "rm_h4_seal": false, "ch4_port_decision_done": true},
-          "stats": {"affinity_hongying": 6, "mood": 6},
-          "persona_obs": {"id": "obs_ch4_h4", "phase": "p2", "deltas": {"TF": -1, "JP": -1}},
+          "flags": {
+            "rm_active": true,
+            "rm_h4_seal": false,
+            "ch4_port_decision_done": true
+          },
+          "stats": {
+            "affinity_hongying": 6,
+            "mood": 6
+          },
+          "persona_obs": {
+            "id": "obs_ch4_h4",
+            "phase": "p2",
+            "deltas": {
+              "TF": -1,
+              "JP": -1
+            }
+          },
           "chronicle_event": {
             "id": "ev_ch4_h4_release",
             "chapter": 4,
             "tag": "护栈救药",
             "summary": "拒绝借官威封埠，在万里桥冒风险放行川西急需的救命药船，保住红缨商栈信诺。",
-            "args": {"decision": "release"}
+            "args": {
+              "decision": "release"
+            }
           },
-            "finish_msg": "保住鲜药抢运入城，祝红缨眼中亮起信任！可先在锦官城整备 [K] 或探武侯祠，再赴夜市巡诊与陆沉舟三刀之约。",
-            "next_action": ""
+          "finish_msg": "保住鲜药抢运入城，祝红缨眼中亮起信任！可先在锦官城整备 [K] 或探武侯祠，再赴夜市巡诊与陆沉舟三刀之约。",
+          "next_action": ""
+        },
+        {
+          "label": "★ 强硬封埠扣船 · 先断绝一切私铁流出（暗影蒙尘 +25 · 攻势激增）",
+          "flags": {
+            "rm_active": true,
+            "rm_h4_seal": true,
+            "ch4_port_decision_done": true
           },
-          {
-            "label": "★ 强硬封埠扣船 · 先断绝一切私铁流出（暗影蒙尘 +25 · 攻势激增）",
-            "flags": {"rm_active": true, "rm_h4_seal": true, "ch4_port_decision_done": true},
-            "stats": {"attack": 2, "understanding": 1, "affinity_hongying": -2},
-            "persona_obs": {"id": "obs_ch4_h4", "phase": "p2", "deltas": {"TF": 1, "JP": 1}},
-            "chronicle_event": {
-              "id": "ev_ch4_h4_seal",
-              "chapter": 4,
-              "tag": "封埠断铁",
-              "summary": "坚持动用铁令封锁万里桥码头彻查走私官铁，致药船延误损毁，祝红缨心冷收回商栈备用铜钥匙。",
-              "args": {"decision": "seal"}
-            },
-            "finish_msg": "铁链哗啦封死港口，祝红缨声音冷得像冰。可先在锦官城整备 [K]，再赴夜市巡诊与陆沉舟三刀之约。",
-            "next_action": ""
-          }
+          "stats": {
+            "attack": 2,
+            "understanding": 1,
+            "affinity_hongying": -2
+          },
+          "persona_obs": {
+            "id": "obs_ch4_h4",
+            "phase": "p2",
+            "deltas": {
+              "TF": 1,
+              "JP": 1
+            }
+          },
+          "chronicle_event": {
+            "id": "ev_ch4_h4_seal",
+            "chapter": 4,
+            "tag": "封埠断铁",
+            "summary": "坚持动用铁令封锁万里桥码头彻查走私官铁，致药船延误损毁，祝红缨心冷收回商栈备用铜钥匙。",
+            "args": {
+              "decision": "seal"
+            }
+          },
+          "finish_msg": "铁链哗啦封死港口，祝红缨声音冷得像冰。可先在锦官城整备 [K]，再赴夜市巡诊与陆沉舟三刀之约。",
+          "next_action": ""
+        }
       ]
     },
     "story_ch4_q_xiaotang_clinic": {
@@ -255,6 +377,7 @@
           "hero_expr": "serious",
           "npc_expr": "determined",
           "npc_emote": "qi",
+          "pause_sec": 0.25,
           "text": "随行巡诊的唐小棠半步不退蹲进泥水里，两指按住挑夫寸关尺与舌苔后声音陡然沉稳下来：「都别慌！不是毒——是连阴湿雾泡了陈年樟木引发的湿寒急瘴！药不是只留给大侠疗剑伤的，能叫挑夫明日还扛得起扁担，才算我药王谷的医道。」"
         },
         {
@@ -264,51 +387,115 @@
           "hero_expr": "surprised",
           "npc_expr": "serious",
           "npc_emote": "qi",
-          "text": "挑夫脉象刚稳，街头铜锣骤响——西川刀主陆沉舟提重刀立于川蜀武林会比武台高处，朗声邀蜀山少侠登台三刀论武：「既替锦官百姓出头，可敢先到武侯祠古柏下印证八阵定力，再上台接陆某三刀？」顾云舟却在一旁轻声补了句，城西杜甫草堂隐士裴清辞与青羊宫玄霄亦已留意蜀山行踪；你眼角则瞥见台下几名天衡暗桩正鬼祟扣住二楼悬梁铁缆，分明想逼陆沉舟失手杀人！"
+          "text": "「蜀山少侠既敢替锦官百姓出头——可敢先到武侯祠古柏下印证八阵定力，再登川蜀武林会比武台，接陆某三刀？」"
+        },
+        {
+          "speaker": "顾云舟",
+          "kind": "dialogue",
+          "npc_id": "yunzhou",
+          "hero_expr": "thoughtful",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "「师兄留神，城西杜甫草堂隐士裴清辞与青羊宫玄霄都已留意蜀山行踪，今夜这场比武绝非寻常切磋。」"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "monologue",
+          "npc_id": "lu_chenzhou",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "drop",
+          "pause_sec": 0.3,
+          "text": "你眼角骤然一冷——比武台下几名天衡暗桩正鬼祟扣住二楼悬梁铁缆，分明想借机关逼陆沉舟失手杀人！先稳住夜市病人，再拆这局。"
         }
       ],
       "choices": [
         {
           "label": "【医道协作】陪小棠按君臣佐使分拣艾草姜苓，借茶肆滚水当街熬出大锅驱瘴热汤",
-          "flags": {"ch4_xiaotang_clinic_done": true},
-          "stats": {"affinity_xiaotang": 6, "cultivation": 1, "mood": 8},
-          "persona_obs": {"id": "obs_ch4_clinic", "phase": "p2", "deltas": {"TF": -1, "SN": 1}},
+          "flags": {
+            "ch4_xiaotang_clinic_done": true
+          },
+          "stats": {
+            "affinity_xiaotang": 6,
+            "cultivation": 1,
+            "mood": 8
+          },
+          "persona_obs": {
+            "id": "obs_ch4_clinic",
+            "phase": "p2",
+            "deltas": {
+              "TF": -1,
+              "SN": 1
+            }
+          },
           "chronicle_event": {
             "id": "ev_ch4_xiaotang_clinic",
             "chapter": 4,
             "tag": "夜市巡诊",
             "summary": "陪唐小棠在锦官夜市辨明湿寒急瘴并当街熬汤救治十余名码头挑夫。",
-            "args": {"method": "medical"}
+            "args": {
+              "method": "medical"
+            }
           },
           "finish_msg": "热汤一下肚挑夫便止了冷颤，唐小棠额角沾灰却笑得格外明亮。",
           "next_action": "story_ch4_lu_arena_prep"
         },
         {
           "label": "【商栈人情】亮出醉仙居名帖向老药铺赊齐苍术陈皮、手写实账平息囤药风波",
-          "flags": {"ch4_xiaotang_clinic_done": true},
-          "stats": {"affinity_xiaotang": 4, "affinity_hongying": 3, "mood": 6},
-          "persona_obs": {"id": "obs_ch4_clinic", "phase": "p2", "deltas": {"EI": 1, "JP": 1}},
+          "flags": {
+            "ch4_xiaotang_clinic_done": true
+          },
+          "stats": {
+            "affinity_xiaotang": 4,
+            "affinity_hongying": 3,
+            "mood": 6
+          },
+          "persona_obs": {
+            "id": "obs_ch4_clinic",
+            "phase": "p2",
+            "deltas": {
+              "EI": 1,
+              "JP": 1
+            }
+          },
           "chronicle_event": {
             "id": "ev_ch4_xiaotang_clinic",
             "chapter": 4,
             "tag": "夜市巡诊",
             "summary": "借醉仙居信用替唐小棠担保赊齐紧缺药材并记清街坊账目，稳住锦官夜市。",
-            "args": {"method": "merchant"}
+            "args": {
+              "method": "merchant"
+            }
           },
           "finish_msg": "老药铺当场开柜放药，满街商贩与挑夫纷纷齐声道谢。",
           "next_action": "story_ch4_lu_arena_prep"
         },
         {
           "label": "【观察破谣】顺水渍追查湿霉樟木来源并当众揪出借谣抬价的泼皮，护住小棠药摊",
-          "flags": {"ch4_xiaotang_clinic_done": true},
-          "stats": {"understanding": 2, "affinity_xiaotang": 4, "mood": 6},
-          "persona_obs": {"id": "obs_ch4_clinic", "phase": "p2", "deltas": {"SN": -1, "TF": 1}},
+          "flags": {
+            "ch4_xiaotang_clinic_done": true
+          },
+          "stats": {
+            "understanding": 2,
+            "affinity_xiaotang": 4,
+            "mood": 6
+          },
+          "persona_obs": {
+            "id": "obs_ch4_clinic",
+            "phase": "p2",
+            "deltas": {
+              "SN": -1,
+              "TF": 1
+            }
+          },
           "chronicle_event": {
             "id": "ev_ch4_xiaotang_clinic",
             "chapter": 4,
             "tag": "夜市巡诊",
             "summary": "勘明湿霉源头当街拆穿囤药造谣者，护助唐小棠义诊顺利收尾。",
-            "args": {"method": "investigate"}
+            "args": {
+              "method": "investigate"
+            }
           },
           "finish_msg": "谣言不攻自破，挑夫们服下药汤后纷纷安稳散去。",
           "next_action": "story_ch4_lu_arena_prep"
@@ -344,12 +531,20 @@
       "choices": [
         {
           "label": "★ 观摩西川重刀起势 · 蓄锐登台（本战攻击 +1） ▶",
-          "flags": {"ch4_boon_atk": true, "ch4_boon_qi": false, "ch4_boon_city": false},
+          "flags": {
+            "ch4_boon_atk": true,
+            "ch4_boon_qi": false,
+            "ch4_boon_city": false
+          },
           "finish_msg": "看准重刀落点与高台铁缆，提剑登台！"
         },
         {
           "label": "静心调匀听雨内息 · 聚气登台（本战初始真气 +20） ▶",
-          "flags": {"ch4_boon_atk": false, "ch4_boon_qi": true, "ch4_boon_city": false},
+          "flags": {
+            "ch4_boon_atk": false,
+            "ch4_boon_qi": true,
+            "ch4_boon_city": false
+          },
           "finish_msg": "内息澄明充盈，从容登台应战！"
         }
       ]
@@ -386,6 +581,7 @@
           "hero_expr": "surprised",
           "npc_expr": "serious",
           "npc_emote": "drop",
+          "pause_sec": 0.3,
           "text": "薛涛竹汀雨夜竹影摇动红笺，白瓷笑面客「莫笑生」指尖弹过绯红丝线，竟甩下一半焦边《天衡暗账》落进石桌：「看看那些官船封条底下写了谁的名儿——先别急着骂人，东边临安三潭月下还有另一半火场等你自己去看。」"
         },
         {
@@ -398,42 +594,82 @@
           "text": "次日送别东渡船头，祝红缨留在成都坐镇三十二家商栈与护住周师傅，临行前把祖父遗下的那块「赤卫玄铁令」拍进你掌心：「替我带到临安孤山查清十年前谁卖了老赤卫——查完之后，务必捎车送还于我，我在川西等你北上。」"
         },
         {
-          "speaker": "叶知闲 · 蜀山回音",
+          "speaker": "余观涛",
+          "kind": "dialogue",
+          "npc_id": "guantao",
+          "hero_expr": "neutral",
+          "npc_expr": "happy",
+          "npc_emote": "sparkle",
+          "text": "「临上东渡船前收好这封薄笺——是你师父预先托蜀道商栈留下的，里头还夹着听岚折好的松脂擦剑布。」"
+        },
+        {
+          "speaker": "叶知闲",
           "kind": "dialogue",
           "npc_id": "mentor",
           "hero_expr": "happy",
           "npc_expr": "happy",
           "npc_emote": "heart",
-          "text": "登船前余观涛从锦官驿匣取出一枚薄笺——竟是叶知闲预先托蜀道商栈留下的嘱托：「出山第一阵，不必求快；能看清刀后之人，便算没白喝听雨廊的茶。」信封夹层里还静静折着沈听岚备下的一块松脂擦剑布。"
+          "pause_sec": 0.35,
+          "text": "「出山第一阵，不必求快；能看清刀后之人，便算没白喝听雨廊的茶。」"
         }
       ],
       "choices": [
         {
           "label": "★ 当场将《断水斩浪刀》装入剑匣，并托驿马捎一封锦官家书回蜀山听雨廊 ▶",
           "equip_martial_slot": "blade_wave",
-          "flags": {"journey_chengdu_cleared": true, "ch4_shushan_home_letter_sent": true},
-          "stats": {"sword": 2, "affinity_hongying": 3, "affinity_tinglan": 2},
-          "persona_obs": {"id": "obs_ch4_post", "phase": "p2", "deltas": {"SN": 1, "TF": -1}},
+          "flags": {
+            "journey_chengdu_cleared": true,
+            "ch4_shushan_home_letter_sent": true
+          },
+          "stats": {
+            "sword": 2,
+            "affinity_hongying": 3,
+            "affinity_tinglan": 2
+          },
+          "persona_obs": {
+            "id": "obs_ch4_post",
+            "phase": "p2",
+            "deltas": {
+              "SN": 1,
+              "TF": -1
+            }
+          },
           "chronicle_event": {
             "id": "ev_ch4_lu_reversal",
             "chapter": 4,
             "tag": "锦官反转",
             "summary": "试剑台识破机括逼试，承接《断水斩浪刀》并装入剑匣，捎家书回蜀山后携半本《天衡暗账》与赤卫玄铁令赴临安。",
-            "args": {"home_letter": true}
+            "args": {
+              "home_letter": true
+            }
           },
           "finish_msg": "已捎家书回听雨廊并收妥赤卫玄铁令与半本《天衡暗账》，买舟东下临安西湖！"
         },
         {
           "label": "收妥谱卷与赤卫玄铁令，暂不改动剑匣配招，沿江东渡赴临安",
-          "flags": {"journey_chengdu_cleared": true},
-          "stats": {"sword": 2, "affinity_hongying": 3},
-          "persona_obs": {"id": "obs_ch4_post", "phase": "p2", "deltas": {"SN": 1, "TF": -1}},
+          "flags": {
+            "journey_chengdu_cleared": true
+          },
+          "stats": {
+            "sword": 2,
+            "affinity_hongying": 3
+          },
+          "persona_obs": {
+            "id": "obs_ch4_post",
+            "phase": "p2",
+            "deltas": {
+              "SN": 1,
+              "TF": -1
+            }
+          },
           "chronicle_event": {
             "id": "ev_ch4_lu_reversal",
             "chapter": 4,
             "tag": "锦官反转",
             "summary": "试剑台识破机括逼试，承接《断水斩浪刀》谱卷与半本焦边《天衡暗账》，受祝红缨托付赤卫玄铁令赴临安。",
-            "args": {"home_letter": false}
+            "args": {
+              "home_letter": false
+            }
           },
           "finish_msg": "接过赤卫玄铁令与半本《天衡暗账》，买舟东下临安西湖！"
         }

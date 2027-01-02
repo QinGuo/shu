@@ -32,6 +32,7 @@ const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
 const VoiceStreamer := preload("res://scripts/chapter1/wuxia_voice_streamer.gd")
 const SettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
 const AchDir := preload("res://scripts/chapter1/shushan_achievements_director.gd")
+const Telemetry := preload("res://scripts/chapter1/wuxia_playtest_telemetry.gd")
 
 const STATUS_LABELS := {
 	"flaw": "破绽",
@@ -315,6 +316,173 @@ var _battle_stats: Dictionary = {
 	"pos_duets": 0,
 }
 var _battle_highlights: Array[String] = []
+var _gamepad_stick_last_ms: int = 0
+var _gamepad_cursor_active: bool = false
+
+
+static func trigger_gamepad_rumble(weak: float, strong: float, duration: float) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var pads := Input.get_connected_joypads()
+	if pads.is_empty():
+		return
+	Input.start_joy_vibration(int(pads[0]), clampf(weak, 0.0, 1.0), clampf(strong, 0.0, 1.0), clampf(duration, 0.05, 0.65))
+
+
+func gamepad_move_cursor(delta_dir: Vector2i) -> Vector2i:
+	if _battle == null or not manual_mode or _turn_phase != "player_input" or _active_hero < 0:
+		return NO_CELL
+	_gamepad_cursor_active = true
+	var cur := _hovered_cell
+	if cur == NO_CELL or not _is_in_board(cur):
+		cur = _battle.units[_active_hero]["cell"]
+	var cand := Vector2i(cur.x + delta_dir.x, cur.y + delta_dir.y)
+	if not _is_in_board(cand):
+		var bw := int(_battle.get("cols")) if _battle.get("cols") != null else 7
+		var bh := int(_battle.get("rows")) if _battle.get("rows") != null else 5
+		cand = Vector2i(clampi(cand.x, 0, maxi(0, bw - 1)), clampi(cand.y, 0, maxi(0, bh - 1)))
+	if _is_in_board(cand):
+		_hovered_cell = cand
+		_update_tactical_grid_preview()
+		_refresh_command_ui()
+		hud_changed.emit()
+		WuxiaUiSfx.play(_view, "hover_tick", -14.0)
+	return _hovered_cell
+
+
+func gamepad_cycle_skill(step: int = 1) -> String:
+	if not manual_mode or _turn_phase != "player_input" or _active_hero < 0:
+		return ""
+	var skills := _skills_for_hero(_active_hero)
+	if skills.is_empty():
+		return ""
+	var cur_i := 0
+	for i in skills.size():
+		if str(skills[i].get("id", "")) == _selected_skill_id:
+			cur_i = i
+			break
+	var nxt_i := wrapi(cur_i + step, 0, skills.size())
+	var nxt_id := str(skills[nxt_i].get("id", "basic_slash"))
+	select_skill(nxt_id)
+	return nxt_id
+
+
+func gamepad_cycle_hero() -> int:
+	if not manual_mode or _turn_phase != "player_input" or _hero_queue.is_empty() or _hero_moved:
+		return _active_hero
+	var nxt := int(_hero_queue.pop_front())
+	if _active_hero >= 0:
+		_hero_queue.append(_active_hero)
+	_active_hero = nxt
+	_hovered_cell = _battle.units[_active_hero]["cell"]
+	_recompute_reachable_hexes()
+	_rebuild_skill_buttons()
+	_refresh_command_ui()
+	_update_tactical_grid_preview()
+	hud_changed.emit()
+	return _active_hero
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_inside_tree() or not is_instance_valid(_view) or not _view.is_visible_in_tree():
+		return
+	if event is InputEventJoypadMotion:
+		var jm := event as InputEventJoypadMotion
+		if not manual_mode or _turn_phase != "player_input" or _active_hero < 0:
+			return
+		if jm.axis != JOY_AXIS_LEFT_X and jm.axis != JOY_AXIS_LEFT_Y:
+			return
+		if absf(jm.axis_value) < 0.52:
+			return
+		var now_m := Time.get_ticks_msec()
+		if now_m - _gamepad_stick_last_ms < 175:
+			return
+		_gamepad_stick_last_ms = now_m
+		Telemetry.record_gamepad_input()
+		var d := Vector2i(1 if jm.axis_value > 0.0 else -1, 0) if jm.axis == JOY_AXIS_LEFT_X else Vector2i(0, 1 if jm.axis_value > 0.0 else -1)
+		gamepad_move_cursor(d)
+		_mark_input_handled()
+		return
+	if not (event is InputEventJoypadButton):
+		return
+	var jb := event as InputEventJoypadButton
+	if not jb.pressed:
+		return
+	Telemetry.record_gamepad_input()
+	match jb.button_index:
+		JOY_BUTTON_DPAD_LEFT:
+			if manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
+				gamepad_move_cursor(Vector2i(-1, 0))
+				_mark_input_handled()
+		JOY_BUTTON_DPAD_RIGHT:
+			if manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
+				gamepad_move_cursor(Vector2i(1, 0))
+				_mark_input_handled()
+		JOY_BUTTON_DPAD_UP:
+			if manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
+				gamepad_move_cursor(Vector2i(0, -1))
+				_mark_input_handled()
+		JOY_BUTTON_DPAD_DOWN:
+			if manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
+				gamepad_move_cursor(Vector2i(0, 1))
+				_mark_input_handled()
+		JOY_BUTTON_A:
+			if manual_mode and not bool(_view.get("_running")):
+				var start_btn := _view.get("_start") as Button
+				if start_btn != null and start_btn.visible and not start_btn.disabled:
+					_mark_input_handled()
+					start_btn.pressed.emit()
+					return
+			if manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
+				var target_c: Vector2i = _hovered_cell if (_hovered_cell != NO_CELL and _is_in_board(_hovered_cell)) else (_battle.units[_active_hero]["cell"] as Vector2i)
+				if execute_cell_click(target_c):
+					_mark_input_handled()
+		JOY_BUTTON_B:
+			for drawer_name: String in ["BattleTacticalGuideCard", "HudToolsPopover", "HudElixirMenu", "BattleSettingsDrawer"]:
+				var drw := _view.find_child(drawer_name, true, false) as Control
+				if drw != null and drw.visible:
+					_mark_input_handled()
+					if drawer_name == "BattleTacticalGuideCard":
+						help_guide_toggled.emit()
+					else:
+						drw.visible = false
+					return
+			if manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
+				if undo_hero_move():
+					_mark_input_handled()
+					return
+				var h_skills := _skills_for_hero(_active_hero)
+				var def_sid := str(h_skills[0].get("id", "basic_slash")) if not h_skills.is_empty() else "basic_slash"
+				if _pending_confirm_cell != NO_CELL or _selected_skill_id != def_sid:
+					_pending_confirm_cell = NO_CELL
+					_selected_skill_id = def_sid
+					_refresh_skill_button_highlights()
+					_update_tactical_grid_preview()
+					_refresh_command_ui()
+					_mark_input_handled()
+		JOY_BUTTON_X:
+			if manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
+				gamepad_cycle_skill(1)
+				_mark_input_handled()
+		JOY_BUTTON_Y:
+			if manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
+				_mark_input_handled()
+				end_hero_turn_with_meditation()
+		JOY_BUTTON_LEFT_SHOULDER:
+			if manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
+				gamepad_cycle_hero()
+				_mark_input_handled()
+		JOY_BUTTON_RIGHT_SHOULDER:
+			if manual_mode and _turn_phase == "player_input" and _active_hero >= 0:
+				_mark_input_handled()
+				_flip_active_hero_facing()
+		JOY_BUTTON_START:
+			_mark_input_handled()
+			toggle_auto_pilot()
+		JOY_BUTTON_BACK:
+			if manual_mode:
+				_mark_input_handled()
+				help_guide_toggled.emit()
 
 
 func _reset_battle_stats() -> void:
@@ -806,6 +974,10 @@ func _init_unit_states() -> void:
 				var nhp_h := maxi(8, roundi(float(ud["max_hp"]) * h_hp_m))
 				ud["max_hp"] = nhp_h
 				ud["hp"] = nhp_h
+	var _bt_id := str(_battle.get("id")) if (_battle != null and _battle.get("id") != null) else ""
+	var _st_id := str(_view.get("stage_id")) if is_instance_valid(_view) else ""
+	Telemetry.record_battle_start(_bt_id, _st_id)
+	_set_battle_music_intensity(0.0)
 	_unit_qi.clear()
 	_unit_facing.clear()
 	_unit_cd.clear()
@@ -1488,6 +1660,17 @@ func _emit_battle_banter(key: String) -> void:
 			_try_play_battle_voice("bark_guantao_awaken", "guantao", true)
 
 
+func _set_battle_music_intensity(level: float) -> void:
+	if not is_inside_tree():
+		return
+	var tree := get_tree()
+	if tree == null or tree.root == null:
+		return
+	var md := tree.root.find_child("WuxiaMusicDirector", true, false)
+	if md != null and md.has_method("set_intensity_layer"):
+		md.call("set_intensity_layer", level)
+
+
 func _emit_awakening_cutin(unit_idx: int) -> void:
 	if _battle == null or unit_idx < 0 or unit_idx >= _battle.units.size():
 		return
@@ -1600,6 +1783,8 @@ func _emit_awakening_cutin(unit_idx: int) -> void:
 			seal = "丹枫"
 			_emit_battle_banter("shen_qiushui_awaken")
 	dramatic_cutin.emit("boss_awaken", uid, title, sub, seal)
+	_set_battle_music_intensity(1.0)
+	trigger_gamepad_rumble(0.35, 0.68, 0.22)
 	combat_mood_triggered.emit(uid, uname, false, "fierce", "剑意觉醒", 1.7)
 	_play_stage_audio("cutin_gong", 1.0)
 	skill_cast.emit(uname, "剑意觉醒 · 接我真章", false)
@@ -2065,6 +2250,8 @@ func can_undo_move() -> bool:
 func undo_hero_move() -> bool:
 	if not can_undo_move():
 		return false
+	var _undo_bid := str(_battle.get("id")) if (_battle != null and _battle.get("id") != null) else ""
+	Telemetry.record_undo(_undo_bid)
 	var u: Dictionary = _battle.units[_active_hero]
 	u["cell"] = _hero_move_origin
 	if bool(_view.get("enable_battle_review")):
@@ -4546,6 +4733,11 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 		_first_battle_coach_step = 3
 	var u: Dictionary = _battle.units[_active_hero]
 	var hero_cell: Vector2i = u["cell"]
+	var _sk_bid := str(_battle.get("id")) if (_battle != null and _battle.get("id") != null) else ""
+	Telemetry.record_turn_decision(_sk_bid, auto_pilot_enabled)
+	if bool(sk.get("combo", false)):
+		Telemetry.record_special_cast(_sk_bid, "duet")
+		trigger_gamepad_rumble(0.45, 0.85, 0.26)
 	var cost := int(sk.get("qi", 0))
 	var qi_before := int(_unit_qi.get(_active_hero, 60))
 	var next_qi := clampi(qi_before - cost, 0, 100)
@@ -4565,6 +4757,9 @@ func _execute_hero_skill(sk: Dictionary, clicked_cell: Vector2i, aoe_cells: Arra
 	var is_sig := bool(sk.get("style_sig", false))
 	var sig_accent := str(_build_profile.get("style_accent_hex", "#66e2b4"))
 	if is_sig and _active_hero == 0:
+		var _sig_bid := str(_battle.get("id")) if (_battle != null and _battle.get("id") != null) else ""
+		Telemetry.record_special_cast(_sig_bid, "style_sig")
+		trigger_gamepad_rumble(0.40, 0.78, 0.24)
 		_battle_stats["sig_casts"] = int(_battle_stats.get("sig_casts", 0)) + 1
 		_battle_stats["style_triggers"] = int(_battle_stats.get("style_triggers", 0)) + 1
 		_record_highlight("第%d合 · 施展绝学「%s」" % [_manual_round, str(sk.get("label", "")).replace("★", "")])
@@ -6272,6 +6467,9 @@ func _finish_manual_session_if_ended() -> void:
 		_play_stage_audio("settlement_victory", 0.0)
 		var summary := build_settlement_summary()
 		summary["star_reward"] = AchDir.claim_battle_star_reward(summary)
+		_set_battle_music_intensity(0.0)
+		var _end_bid := str(_battle.get("id")) if (_battle != null and _battle.get("id") != null) else ""
+		Telemetry.record_battle_end(_end_bid, str(_battle.outcome) == "胜", int(summary.get("stars", 0)), _manual_round)
 		battle_settled.emit(summary)
 
 

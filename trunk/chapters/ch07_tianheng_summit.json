@@ -11,32 +11,145 @@
       "allow_skip": false,
       "beats": [
         {
-          "speaker": "江砚秋 · 叶知闲",
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "sad",
+          "npc_emote": "none",
+          "pause_sec": 0.35,
+          "text": "天衡绝顶风雪封阶。石坛四下鸦雀无声，只有北风卷着碎雪，抽打在众人衣袂上。"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "「……二十年前川北官仓失火，知闲未能当场掀账，致数家旧部蒙冤。此咎不在诸弟子，尽在知闲一身。」"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "sad",
+          "npc_emote": "drop",
+          "text": "沈听岚将最后一页自陈念罢，素纸在风里微微发颤。叶知闲缓步拾阶，伸出那只教了你无数遍起手剑势的手，去接那张薄纸。"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "surprised",
+          "npc_emote": "none",
+          "pause_sec": 0.25,
+          "text": "「师父——」"
+        },
+        {
+          "speaker": "江砚秋",
           "kind": "dialogue",
           "npc_id": "mentor",
           "hero_expr": "serious",
           "npc_expr": "sad",
           "npc_emote": "drop",
-          "text": "风雪封顶，沈听岚朗声念完叶知闲自陈。老掌门拾阶接过最后一页时，你站在最前排问出那句：「师父——当年拜师，我给周师傅那封信，您连一夜都不让我欠；您这封，怎么写了二十年？」叶知闲久久垂首，终当众亲念「罪在知闲」，将蜀山掌门正印正式交付沈听岚。"
+          "text": "「当年拜师，我替周师傅捎那封信，您连一夜都不让我欠。您自己这封，怎么写了二十年？」"
         },
         {
-          "speaker": "林楚汐 · 祝红缨",
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "sad",
+          "npc_emote": "none",
+          "pause_sec": 0.45,
+          "text": "风雪像在那一息停住了。叶知闲指尖停在纸角，垂首良久，肩背仿佛骤然苍老了十岁。"
+        },
+        {
+          "speaker": "叶知闲",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "thoughtful",
+          "npc_expr": "sad",
+          "npc_emote": "drop",
+          "text": "「……是我怕。怕一掀桌，山门散了，活人也跟着陪葬。可躲了二十年，欠的债一文没少。」"
+        },
+        {
+          "speaker": "叶知闲",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "「罪在知闲。今日起，蜀山掌门正印交予沈听岚——往后的青松问道，交给敢把灯点亮的人。」"
+        },
+        {
+          "speaker": "林楚汐",
+          "kind": "dialogue",
+          "npc_id": "chuxi",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "sparkle",
+          "text": "「慢着。这份副本我已抹去活人巷名——天心阁遗孤林楚汐，愿以真名作证！」"
+        },
+        {
+          "speaker": "祝红缨",
           "kind": "dialogue",
           "npc_id": "hongying",
           "hero_expr": "serious",
           "npc_expr": "fierce",
           "npc_emote": "qi",
-          "text": "林楚汐举起删去住址的副本：「天心阁遗孤林楚汐，愿以真名作证！」祝红缨随即「咄」一声将早已收回掌中的赤卫玄铁令钉进石柱第一排：「第二个，写我！」"
+          "fx": "shake",
+          "text": "「第二个，写我！赤卫旧部祝红缨在此——这枚玄铁令今日钉进石柱，谁敢再装糊涂，问过我的枪！」"
         },
         {
-          "speaker": "顾云舟 · 萧止戈",
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "yunzhou",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "fx": "sword_draw",
+          "text": "话音未落，归寂大阵雪刃呼啸！雪坡下骤然响起急促马嘶，顾云舟满身霜雪扑上石阶，双手高举一封漆印犹湿的北关急报。"
+        },
+        {
+          "speaker": "顾云舟",
           "kind": "dialogue",
           "npc_id": "yunzhou",
           "hero_expr": "surprised",
           "npc_expr": "fierce",
           "npc_emote": "sparkle",
-          "fx": "sword_draw",
-          "text": "归寂大阵雪刃呼啸！顾云舟领着雁门信骑嘶马冲上雪坡递上急报与密约抄件——信封上还盖着瑶雪观星台余观涛与玄霄同核的旧印——竟揭出杜承简为何非通敌不可：边仓原簿归守将封存、顾云舟先一步赴营保簿无从动手，关外马市又惧两边对账，杜才献上那半张水闸图暗渠引敌趁乱抢焚原簿灭口！萧止戈并排看完「接防回执」与「军报日期」，如铁肩头蓦然一晃。"
+          "text": "「各位且看！这是瑶雪观星台余观涛与玄霄同核的旧印，连同雁门边仓接防回执一并在此！」"
+        },
+        {
+          "speaker": "顾云舟",
+          "kind": "dialogue",
+          "npc_id": "yunzhou",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "「杜承简为何非通敌不可？边仓原簿被守将封存、我又先一步赴营保簿，他怕马市对账露底，竟献出半张水闸图引敌抢焚原簿灭口！」"
+        },
+        {
+          "speaker": "萧止戈",
+          "kind": "dialogue",
+          "npc_id": "xiaozhige",
+          "hero_expr": "serious",
+          "npc_expr": "worried",
+          "npc_emote": "drop",
+          "pause_sec": 0.30,
+          "text": "「……接防回执在七月初四，军报却写着初六。原来二十年里，最先撒谎的不是山野匹夫，是签字画押的庙堂。」"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "xiaozhige",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "那座向来如铁铸的肩头，头一回在风雪里晃了一晃。"
         }
       ],
       "choices": [
@@ -64,22 +177,88 @@
       "allow_skip": false,
       "beats": [
         {
-          "speaker": "老船工 · 莫笑生",
-          "kind": "dialogue",
+          "speaker": "【旁白】",
+          "kind": "narration",
           "npc_id": "moxiaosheng",
           "hero_expr": "serious",
           "npc_expr": "serious",
-          "npc_emote": "drop",
-          "text": "柱顶莫笑生手中勾着载满活人巷名门牌的《遗属名册》。雪阶下的老船工接过林楚汐递来的炭笔朗声道：「我自己的名字今儿我自己来念，我孙女住哪条巷子——劳您别唱了。」莫笑生盯住老人一息，将红丝收低三寸：「成。您起头。」随后一剑将名册活人住址栏整齐割下投入火盆焚毁。"
+          "npc_emote": "none",
+          "text": "高柱之上，红丝轻颤。莫笑生指尖勾着一卷泛黄名册，册页被风吹得哗哗作响——上面密密麻麻写着活人的巷名与门牌。"
+        },
+        {
+          "speaker": "莫笑生",
+          "kind": "dialogue",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "serious",
+          "npc_expr": "smile",
+          "npc_emote": "none",
+          "text": "「好一出清白大戏。既然各位这么爱亮真名，那这卷《遗属名册》上的街头巷尾，我也替大伙儿一块儿唱亮了，如何？」"
+        },
+        {
+          "speaker": "老船工",
+          "kind": "dialogue",
+          "npc_id": "luo_songnian",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "「莫先生，且慢。」"
+        },
+        {
+          "speaker": "老船工",
+          "kind": "dialogue",
+          "npc_id": "luo_songnian",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "「我自己的名字，今儿我自己来念。可我孙女住哪条巷子、晚上几点落闩——劳您高抬贵手，别唱了。」"
         },
         {
           "speaker": "【旁白】",
           "kind": "narration",
-          "npc_id": "tinglan",
-          "hero_expr": "thoughtful",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "serious",
+          "npc_expr": "worried",
+          "npc_emote": "drop",
+          "pause_sec": 0.40,
+          "text": "雪阶下一片静寂。莫笑生盯住那双沾满炭灰的老手，足足停了一息，指尖绷紧的红丝竟缓缓垂低了三寸。"
+        },
+        {
+          "speaker": "莫笑生",
+          "kind": "dialogue",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "serious",
           "npc_expr": "serious",
           "npc_emote": "none",
-          "text": "回飞剑气掠过石柱划裂莫笑生半边白瓷笑面，祝红缨抢前将大笔塞进萧止戈手里签下商栈解封令——正道需携手众派受托救援；而若此前心魔蒙尘已深（在下一幕也可选择回头或堕入双镜），亦可直走绝顶立场决断。"
+          "fx": "sword_draw",
+          "text": "「……成。您起头。」"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "moxiaosheng",
+          "hero_expr": "surprised",
+          "npc_expr": "fierce",
+          "npc_emote": "drop",
+          "fx": "mask_crack",
+          "text": "寒锋一闪，名册上整列活人住址被他齐根割落，扬手投进火盆燃作灰烬。一道回飞剑气掠过石柱，清脆划裂了他半边白瓷笑面。"
+        },
+        {
+          "speaker": "祝红缨",
+          "kind": "dialogue",
+          "npc_id": "hongying",
+          "hero_expr": "serious",
+          "npc_expr": "fierce",
+          "npc_emote": "qi",
+          "text": "「萧止戈，接着！商栈解封令的笔我替你蘸好了——边关粮车等不起，签不签，你一句话！」"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "monologue",
+          "npc_id": "tinglan",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "火盆余烬飘进风雪，归茶剑在掌心微微发烫。二十年的账已摊在雪地里，接下来这扇门怎么开，该由我立下自己的剑心。"
         }
       ],
       "choices": [

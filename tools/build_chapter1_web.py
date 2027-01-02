@@ -152,6 +152,67 @@ RELOCATED_LEGACY_FONTS = {
     "assets/fonts/ShuDemoSerif.ttf",
     "assets/fonts/ShuDialogueLabSerif.ttf",
 }
+SUBPACK_SWORD_ARTS_EXTRA = {
+    # Late-chapter / boss / heroine / villain / ally / rival / easter-egg pose atlases & normal maps (lossless split):
+    "assets/art/chapter1_cast/hd2d_poses_heroines.webp",
+    "assets/art/chapter1_cast/hd2d_poses_heroines_normal.webp",
+    "assets/art/chapter1_cast/hd2d_poses_villains.webp",
+    "assets/art/chapter1_cast/hd2d_poses_villains_normal.webp",
+    "assets/art/chapter1_cast/hd2d_poses_allies.webp",
+    "assets/art/chapter1_cast/hd2d_poses_allies_normal.webp",
+    "assets/art/chapter1_cast/hd2d_poses_bosses.webp",
+    "assets/art/chapter1_cast/hd2d_poses_bosses_normal.webp",
+    "assets/art/chapter1_cast/hd2d_poses_rivals.webp",
+    "assets/art/chapter1_cast/hd2d_poses_rivals_normal.webp",
+    "assets/art/chapter1_cast/hd2d_poses_park_beasts.webp",
+    "assets/art/chapter1_cast/hd2d_poses_park_beasts_normal.webp",
+    "assets/art/chapter1_cast/hd2d_combat_poses_normal.webp",
+    "assets/art/chapter1_cast/hd2d_poses_jiang_normal.webp",
+    "assets/art/chapter1_cast/hd2d_martial_vfx_strips.webp",
+    "assets/art/chapter1_cast/park_unified_cast_6.webp",
+    "assets/art/chapter1_cast/park_unified_cast_6_normal.webp",
+    "assets/art/chapter1_cast/moxiaosheng_locomotion.webp",
+    "assets/art/chapter1_cast/moxiaosheng_locomotion_normal.webp",
+    "assets/art/chapter1_cast/hongying_locomotion.webp",
+    "assets/art/chapter1_cast/hongying_locomotion_normal.webp",
+    "assets/art/chapter1_cast/xiaozhige_locomotion.webp",
+    "assets/art/chapter1_cast/xiaozhige_locomotion_normal.webp",
+    "assets/art/chapter1_cast/xiaotang_locomotion.webp",
+    "assets/art/chapter1_cast/xiaotang_locomotion_normal.webp",
+    "assets/art/chapter1_cast/ye_zhixian_locomotion.webp",
+    "assets/art/chapter1_cast/ye_zhixian_locomotion_normal.webp",
+    "assets/art/chapter1_cast/chuxi_locomotion.webp",
+    "assets/art/chapter1_cast/chuxi_locomotion_normal.webp",
+    "assets/art/chapter1_cast/yunzhou_locomotion.webp",
+    "assets/art/chapter1_cast/yunzhou_locomotion_normal.webp",
+    "assets/art/chapter1_cast/boss_xuanxiao.webp",
+    "assets/art/chapter1_cast/boss_xuanxiao_normal.webp",
+    "assets/art/chapter1_cast/boss_cangyuan.webp",
+    "assets/art/chapter1_cast/boss_cangyuan_normal.webp",
+    "assets/art/chapter1_cast/enemy_chengdu_artificer.webp",
+    "assets/art/chapter1_cast/enemy_chengdu_artificer_normal.webp",
+    "assets/art/chapter1_cast/enemy_jinjiang_archer.webp",
+    "assets/art/chapter1_cast/enemy_jinjiang_archer_normal.webp",
+    "assets/art/chapter1_cast/enemy_shushan_rival.webp",
+    "assets/art/chapter1_cast/enemy_shushan_rival_normal.webp",
+    "assets/art/chapter1_cast/enemy_xihu_swordsman.webp",
+    "assets/art/chapter1_cast/enemy_xihu_swordsman_normal.webp",
+    "assets/art/chapter1_cast/enemy_hangzhou_musician.webp",
+    "assets/art/chapter1_cast/enemy_hangzhou_musician_normal.webp",
+    "assets/art/chapter1_cast/enemy_cangxuan_guard.webp",
+    "assets/art/chapter1_cast/enemy_cangxuan_guard_normal.webp",
+    "assets/art/chapter1_cast/enemy_wentian_guardian.webp",
+    "assets/art/chapter1_cast/enemy_wentian_guardian_normal.webp",
+    "assets/art/chapter1_cast/disciple_xiaotang_normal.webp",
+    "assets/art/chapter1_cast/disciple_yunzhou_normal.webp",
+    "assets/art/chapter1_cast/uncle_guantao_normal.webp",
+    "assets/art/chapter1_cast/enemy_xie_qingqiu_normal.webp",
+    "assets/art/chapter1_cast/enemy_lu_chenzhou_normal.webp",
+    "assets/art/xiake_ui/century_park_bg.webp",
+    "assets/art/xiake_ui/song_dynasty_grand_map.webp",
+    "assets/art/xiake_ui/meridian_swordsman_bg.webp",
+    "assets/art/sword_jiang/study.glb",
+}
 
 CITY_CORE_EXCLUDES = {
     "games/shu_release_catalog.json",
@@ -171,7 +232,7 @@ CITY_CORE_EXCLUDES = {
     "assets/art/chengdu_city_banks/jinjiang_bridge.webp",
     "assets/art/chengdu_city_loops/market_bridge.webp",
     "assets/art/hangzhou_gushan/plum-album.webp",
-} | ALL_SUBPACK_BATTLE_PLATES | SUBPACK_SWORD_ARTS_BUSTS | RELOCATED_LEGACY_FONTS
+} | ALL_SUBPACK_BATTLE_PLATES | SUBPACK_SWORD_ARTS_BUSTS | RELOCATED_LEGACY_FONTS | SUBPACK_SWORD_ARTS_EXTRA
 
 CHENGDU_SEEDS = [
     "games/shu_release_catalog.json",
@@ -306,6 +367,7 @@ def collect_split_closures() -> tuple[set[str], set[str], set[str], set[str], se
         | SUBPACK_SHUSHAN_PLATES
         | SUBPACK_HANGZHOU_PLATES
         | RELOCATED_LEGACY_FONTS
+        | SUBPACK_SWORD_ARTS_EXTRA
         | {"assets/fonts/ShuHangzhouSerif.ttf"}
     )
     hz_excl = (
@@ -313,6 +375,7 @@ def collect_split_closures() -> tuple[set[str], set[str], set[str], set[str], se
         | SUBPACK_SHUSHAN_PLATES
         | SUBPACK_CHENGDU_PLATES
         | RELOCATED_LEGACY_FONTS
+        | SUBPACK_SWORD_ARTS_EXTRA
         | {"assets/fonts/ShuChengduDistrictSerif.ttf", "assets/fonts/ShuFirstJourneySerif.ttf"}
     )
     cd = ((collect_closure(CHENGDU_SEEDS, CHENGDU_DIRS, exclude_files=cd_excl) | town_vol_pngs | SUBPACK_CHENGDU_PLATES) - core)
@@ -327,8 +390,9 @@ def collect_split_closures() -> tuple[set[str], set[str], set[str], set[str], se
         | SUBPACK_SHUSHAN_PLATES
         | SUBPACK_SWORD_ARTS_BUSTS
         | RELOCATED_LEGACY_FONTS
+        | SUBPACK_SWORD_ARTS_EXTRA
     ) - core
-    leaked = core & (ALL_SUBPACK_BATTLE_PLATES | SUBPACK_SWORD_ARTS_BUSTS)
+    leaked = core & (ALL_SUBPACK_BATTLE_PLATES | SUBPACK_SWORD_ARTS_BUSTS | SUBPACK_SWORD_ARTS_EXTRA)
     if leaked:
         raise RuntimeError(f"Subpack assets leaked into core index.pck: {sorted(leaked)[:12]}")
     union_all = core | cd | hz | sword
@@ -1003,6 +1067,26 @@ import/use_multiple_threads=false
         if ephemeral_sub.exists():
             shutil.rmtree(ephemeral_sub)
 
+    index_js_path = web_dir / "index.js"
+    if index_js_path.is_file():
+        js_src = index_js_path.read_text(encoding="utf-8")
+        js_src = js_src.replace(
+            "GodotAudio.audioPositionWorkletPromise=ctx.audioWorklet.addModule(path);",
+            "GodotAudio.audioPositionWorkletPromise=ctx.audioWorklet?ctx.audioWorklet.addModule(path):Promise.resolve();",
+        )
+        js_src = js_src.replace(
+            "this._source.connect(this.getPositionWorklet());",
+            "if(GodotAudio.ctx&&GodotAudio.ctx.audioWorklet){this._source.connect(this.getPositionWorklet());}",
+        )
+        index_js_path.write_text(js_src, encoding="utf-8")
+
+    _hasher = hashlib.sha256()
+    for _h_name in ("index.pck", "index.wasm", "index.js"):
+        _hp = web_dir / _h_name
+        if _hp.is_file():
+            _hasher.update(_hp.read_bytes())
+    pck_hash = _hasher.hexdigest()[:10] if (web_dir / "index.pck").is_file() else "dev"
+
     index_html_path = web_dir / "index.html"
     if index_html_path.is_file():
         html_src = index_html_path.read_text(encoding="utf-8")
@@ -1125,6 +1209,8 @@ window.__shuFetchBgPack = function(url, vfsPath) {
 \t<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 \t<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 \t<link rel="manifest" href="manifest.webmanifest">
+\t<link rel="preload" href="index.wasm?v=__SHU_BUILD_HASH__" as="fetch" crossorigin="anonymous">
+\t<link rel="preload" href="index.pck?v=__SHU_BUILD_HASH__" as="fetch" crossorigin="anonymous">
 \t<style>
 \t\thtml, body, #canvas {
 \t\t\ttouch-action: none;
@@ -1329,9 +1415,15 @@ window.__shuFetchBgPack = function(url, vfsPath) {
 \t\t}
 \t</style>
 </head>"""
-            html_src = html_src.replace("</head>", mobile_touch_css, 1)
+            html_src = html_src.replace("</head>", mobile_touch_css.replace("__SHU_BUILD_HASH__", pck_hash), 1)
         html_src = html_src.replace("const engine = new Engine(GODOT_CONFIG);", fast_stream_js, 1)
-        html_src = html_src.replace('<script src="index.js"></script>', '<script src="index.js?v=release1"></script>')
+        fetch_pin_js = (
+            f"<script>(function(){{var h='{pck_hash}',of=window.fetch;if(!of)return;"
+            "window.fetch=function(r,o){if(typeof r==='string'&&(r==='index.wasm'||r==='index.pck'))"
+            "{r=r+'?v='+h;}return of.call(this,r,o);};})();</script>\n\t\t"
+            f'<script src="index.js?v={pck_hash}"></script>'
+        )
+        html_src = html_src.replace('<script src="index.js"></script>', fetch_pin_js)
         if '<div id="status-notice"></div>' in html_src and 'id="shu-loader-card"' not in html_src:
             loader_card_html = """<div id="shu-loader-card">
 \t\t\t<span class="shu-seal">蜀山绘卷</span>
@@ -1460,8 +1552,24 @@ window.__shuFetchBgPack = function(url, vfsPath) {
 \t];
 \tvar tipIdx = 0;
 \tvar tipEl = document.getElementById('shu-load-tip');
+\tvar warmDone = false;
+\tfunction warmCoreCache() {
+\t\tif (warmDone || !('caches' in window)) return;
+\t\twarmDone = true;
+\t\tvar h = '__SHU_BUILD_HASH__';
+\t\tcaches.open('shu-ch1-web-' + h).then(function(c) {
+\t\t\t['index.js?v=' + h, 'index.wasm?v=' + h, 'index.pck?v=' + h].forEach(function(u) {
+\t\t\t\tc.match(u).then(function(hit) {
+\t\t\t\t\tif (hit) return;
+\t\t\t\t\treturn fetch(u, { cache: 'force-cache' }).then(function(r) {
+\t\t\t\t\t\tif (r && r.ok && r.type === 'basic') c.put(u, r.clone()).catch(function(){});
+\t\t\t\t\t});
+\t\t\t\t}).catch(function(){});
+\t\t\t});
+\t\t}).catch(function(){});
+\t}
 \tvar tipTimer = setInterval(function(){
-\t\tif (!document.getElementById('shu-loader-card')) { clearInterval(tipTimer); return; }
+\t\tif (!document.getElementById('shu-loader-card')) { clearInterval(tipTimer); warmCoreCache(); return; }
 \t\ttipIdx = (tipIdx + 1) % tips.length;
 \t\tif (tipEl) tipEl.textContent = tips[tipIdx];
 \t}, 3200);
@@ -1471,7 +1579,7 @@ window.__shuFetchBgPack = function(url, vfsPath) {
 })();
 </script>
 </body>"""
-            html_src = html_src.replace("</body>", orient_tip_html, 1)
+            html_src = html_src.replace("</body>", orient_tip_html.replace("__SHU_BUILD_HASH__", pck_hash), 1)
         index_html_path.write_text(html_src, encoding="utf-8")
 
     generate_pwa_and_itch_visuals(web_dir, out_dir / "itch")
@@ -1500,7 +1608,6 @@ window.__shuFetchBgPack = function(url, vfsPath) {
         encoding="utf-8",
     )
 
-    pck_hash = hashlib.sha256((web_dir / "index.pck").read_bytes()).hexdigest()[:10] if (web_dir / "index.pck").is_file() else "dev"
     sw_path = web_dir / "sw.js"
     sw_path.write_text(
         f"""const CACHE_NAME = 'shu-ch1-web-{pck_hash}';
@@ -1524,8 +1631,8 @@ self.addEventListener('fetch', (event) => {{
 \tif (url.origin !== location.origin) return;
 \t// Skip giant on-demand city packs in SW CacheStorage to avoid iOS Safari 50MB quota eviction.
 \tif (/(chengdu|hangzhou)\\.pck$/i.test(url.pathname)) return;
-\t// Skip external streaming voice packs and audition demo from SW CacheStorage.
-\tif (url.pathname.includes('/voices/') || url.pathname.includes('/tts_demo/')) return;
+\t// Skip external streaming voice packs, OST/foley audio streams, and audition demo from SW CacheStorage.
+\tif (url.pathname.includes('/voices/') || url.pathname.includes('/audio_stream/') || url.pathname.includes('/tts_demo/')) return;
 \tif (url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {{
 \t\tevent.respondWith(
 \t\t\tfetch(req).then((resp) => {{
@@ -1539,33 +1646,23 @@ self.addEventListener('fetch', (event) => {{
 \t\treturn;
 \t}}
 \tif (/\\.(wasm|pck|js|png|jpg|webp|svg|webmanifest)$/.test(url.pathname)) {{
+\t\t// Cache-First for content-hashed build assets (index.wasm?v=hash, index.pck?v=hash, index.js?v=hash, sword_arts.pck?v=ver).
 \t\tevent.respondWith(
-\t\t\tfetch(req).then((resp) => {{
-\t\t\t\tif (resp && resp.ok && resp.type === 'basic') {{
-\t\t\t\t\tconst cp = resp.clone();
-\t\t\t\t\tcaches.open(CACHE_NAME).then((c) => c.put(req, cp)).catch(() => {{}});
-\t\t\t\t}}
-\t\t\t\treturn resp;
-\t\t\t}}).catch(() => caches.match(req))
+\t\t\tcaches.open(CACHE_NAME).then((c) => c.match(req).then((hit) => {{
+\t\t\t\tif (hit) return hit;
+\t\t\t\treturn fetch(req).then((resp) => {{
+\t\t\t\t\tif (resp && resp.ok && resp.type === 'basic') {{
+\t\t\t\t\t\tc.put(req, resp.clone()).catch(() => {{}});
+\t\t\t\t\t}}
+\t\t\t\t\treturn resp;
+\t\t\t\t}});
+\t\t\t}}))
 \t\t);
 \t}}
 }});
 """,
         encoding="utf-8",
     )
-
-    index_js_path = web_dir / "index.js"
-    if index_js_path.is_file():
-        js_src = index_js_path.read_text(encoding="utf-8")
-        js_src = js_src.replace(
-            "GodotAudio.audioPositionWorkletPromise=ctx.audioWorklet.addModule(path);",
-            "GodotAudio.audioPositionWorkletPromise=ctx.audioWorklet?ctx.audioWorklet.addModule(path):Promise.resolve();",
-        )
-        js_src = js_src.replace(
-            "this._source.connect(this.getPositionWorklet());",
-            "if(GodotAudio.ctx&&GodotAudio.ctx.audioWorklet){this._source.connect(this.getPositionWorklet());}",
-        )
-        index_js_path.write_text(js_src, encoding="utf-8")
 
     print("Precompressing startup assets with gzip...")
     precompress_res = run_logged_subprocess(
@@ -1585,6 +1682,9 @@ self.addEventListener('fetch', (event) => {{
     voices_src = ROOT / ".local" / "voices"
     if (voices_src / "manifest.json").is_file():
         shutil.copytree(voices_src, web_dir / "voices", dirs_exist_ok=True)
+    audio_stream_src = ROOT / ".local" / "audio_stream"
+    if (audio_stream_src / "manifest.json").is_file():
+        shutil.copytree(audio_stream_src, web_dir / "audio_stream", dirs_exist_ok=True)
     tts_demo_src = ROOT / ".local" / "tts_demo"
     if (tts_demo_src / "index.html").is_file():
         shutil.copytree(tts_demo_src, web_dir / "tts_demo", dirs_exist_ok=True)

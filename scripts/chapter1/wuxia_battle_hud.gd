@@ -374,6 +374,50 @@ var _break_stamp_sub: Label
 var _break_stamp_tween: Tween
 var _impact_flash_rect: ColorRect
 var _impact_flash_tween: Tween
+var _ink_domain_veil: ColorRect
+var _ink_domain_mat: ShaderMaterial
+var _ink_domain_tween: Tween
+static var _xuan_ink_domain_shader: Shader = null
+
+const XUAN_INK_DOMAIN_SHADER_CODE := """shader_type canvas_item;
+uniform float progress : hint_range(0.0, 1.0) = 0.0;
+uniform float alpha_env : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 accent_col = vec3(0.84, 0.68, 0.34);
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+void fragment() {
+	vec2 uv = UV;
+	// Subtle Xuan-paper border wash + center ink focus frame
+	float edge_x = smoothstep(0.32, 0.98, abs(uv.x - 0.5) * 2.0);
+	float edge_y = smoothstep(0.28, 0.98, abs(uv.y - 0.5) * 2.0);
+	float frame_ink = max(edge_x * 0.72, edge_y * 0.85);
+	float grain = hash21(floor(uv * vec2(260.0, 150.0))) * 0.07;
+
+	// Diagonal calligraphy dry-brush slash sweeping across the battlefield
+	float diag = (uv.x * 0.84 - (1.0 - uv.y) * 0.54) + 0.16;
+	float head = progress * 1.45 - 0.18;
+	float band = abs((uv.y - 0.46) + (uv.x - 0.5) * 0.34);
+	float brush_w = mix(0.012, 0.095, smoothstep(head - 0.55, head, diag)) * (1.0 - smoothstep(head, head + 0.09, diag));
+	float bristles = 0.75 + 0.25 * sin(uv.y * 190.0 + uv.x * 42.0);
+	float slash_m = smoothstep(brush_w, brush_w * 0.18, band) * step(diag, head + 0.06) * smoothstep(head - 0.72, head - 0.10, diag) * bristles;
+
+	// Gold-leaf calligraphy edge rim
+	float rim_m = smoothstep(brush_w * 1.45, brush_w * 0.72, band) * (1.0 - smoothstep(brush_w * 0.65, brush_w * 0.15, band)) * step(diag, head + 0.05) * smoothstep(head - 0.65, head - 0.08, diag);
+
+	vec3 xuan_wash = vec3(0.95, 0.92, 0.84) - vec3(grain);
+	vec3 sumi_col = vec3(0.08, 0.09, 0.10);
+	vec3 col = mix(xuan_wash, sumi_col, clamp(frame_ink * 0.72 + slash_m * 0.86, 0.0, 1.0));
+	col = mix(col, accent_col, clamp(rim_m * 0.88, 0.0, 0.92));
+
+	float out_a = clamp((0.18 + frame_ink * 0.42 + slash_m * 0.52 + rim_m * 0.46) * alpha_env, 0.0, 0.76);
+	COLOR = vec4(col, out_a);
+}
+"""
 var _last_snapshot: Dictionary = {}
 var _tex_cache: Dictionary = {}
 var _unit_mood_overrides: Dictionary = {}
@@ -810,6 +854,23 @@ func _build() -> void:
 	_impact_flash_rect.color = Color(1.0, 0.84, 0.42, 0.0)
 	_impact_flash_rect.visible = false
 	add_child(_impact_flash_rect)
+
+	_ink_domain_veil = ColorRect.new()
+	_ink_domain_veil.name = "XuanInkDomainVeil"
+	_ink_domain_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ink_domain_veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_ink_domain_veil.color = Color.WHITE
+	_ink_domain_veil.z_index = 38
+	_ink_domain_veil.visible = false
+	if _xuan_ink_domain_shader == null:
+		_xuan_ink_domain_shader = Shader.new()
+		_xuan_ink_domain_shader.code = XUAN_INK_DOMAIN_SHADER_CODE
+	_ink_domain_mat = ShaderMaterial.new()
+	_ink_domain_mat.shader = _xuan_ink_domain_shader
+	_ink_domain_mat.set_shader_parameter("progress", 0.0)
+	_ink_domain_mat.set_shader_parameter("alpha_env", 0.0)
+	_ink_domain_veil.material = _ink_domain_mat
+	add_child(_ink_domain_veil)
 
 	# Left-bottom: light translucent Song Xuan-paper portrait card
 	_portrait_card = PanelContainer.new()
@@ -1889,6 +1950,8 @@ func show_combo_cutin(ally_id: String, title: String, subtitle: String) -> void:
 		_banter_bubble.hide()
 		_dramatic_panel.hide()
 		_break_stamp.hide()
+	var duet_ink_col := Color("#7ee8d4") if duet == "lotus_duet" else (Color("#ff8a4a") if duet == "phoenix_duet" else Color("#ffdf73"))
+	play_xuan_ink_domain_cutin(duet_ink_col, 1.80)
 	_cutin_panel.visible = true
 	if is_instance_valid(_skill_banner):
 		if _skill_banner_tween != null and _skill_banner_tween.is_valid():
@@ -1914,6 +1977,40 @@ func show_combo_cutin(ally_id: String, title: String, subtitle: String) -> void:
 	)
 
 
+func is_xuan_ink_domain_active() -> bool:
+	return is_instance_valid(_ink_domain_veil) and _ink_domain_veil.visible
+
+
+func play_xuan_ink_domain_cutin(accent_col: Color, duration_sec := 1.80) -> void:
+	if not is_instance_valid(_ink_domain_veil) or _ink_domain_mat == null:
+		return
+	_ink_domain_mat.set_shader_parameter("accent_col", Vector3(accent_col.r, accent_col.g, accent_col.b))
+	_ink_domain_mat.set_shader_parameter("progress", 0.0)
+	_ink_domain_mat.set_shader_parameter("alpha_env", 1.0)
+	_ink_domain_veil.visible = true
+	if not is_inside_tree():
+		return
+	if _ink_domain_tween != null and _ink_domain_tween.is_valid():
+		_ink_domain_tween.kill()
+	var sweep_t := clampf(duration_sec * 0.42, 0.35, 0.85)
+	var hold_t := clampf(duration_sec * 0.36, 0.35, 0.72)
+	var fade_t := maxf(0.24, duration_sec - sweep_t - hold_t)
+	_ink_domain_tween = create_tween()
+	_ink_domain_tween.tween_method(func(v: float) -> void:
+		if _ink_domain_mat != null:
+			_ink_domain_mat.set_shader_parameter("progress", v)
+	, 0.0, 1.0, sweep_t).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_ink_domain_tween.tween_interval(hold_t)
+	_ink_domain_tween.tween_method(func(v: float) -> void:
+		if _ink_domain_mat != null:
+			_ink_domain_mat.set_shader_parameter("alpha_env", v)
+	, 1.0, 0.0, fade_t).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_ink_domain_tween.tween_callback(func() -> void:
+		if is_instance_valid(_ink_domain_veil):
+			_ink_domain_veil.visible = false
+	)
+
+
 func show_dramatic_cutin(mode: String, actor_id: String, title: String, subtitle: String, seal_text := "天书") -> void:
 	if not is_instance_valid(_dramatic_panel):
 		return
@@ -1930,6 +2027,9 @@ func show_dramatic_cutin(mode: String, actor_id: String, title: String, subtitle
 	var is_enemy_cutin := is_boss or is_rival
 	var is_style_sig := mode == "style_sig"
 	var is_ult_art := mode == "ultimate_art"
+	if is_style_sig or is_ult_art or mode == "combo_super":
+		var ink_acc := Color(str(_last_snapshot.get("style_accent_hex", "#d8b464"))) if is_style_sig else Color("#d8b464")
+		play_xuan_ink_domain_cutin(ink_acc, 1.80)
 	var bg_col := Color(0.96, 0.93, 0.86, 0.95) if is_ult_art else (Color(0.16, 0.04, 0.05, 0.94) if is_dual_boss else (Color(0.14, 0.04, 0.05, 0.93) if is_enemy_cutin else (Color(str(_last_snapshot.get("style_banner_bg", "#163b2f"))).darkened(0.20) if is_style_sig else Color(0.04, 0.11, 0.09, 0.93))))
 	bg_col.a = 0.94 if is_ult_art else 0.92
 	var border_col := Color("#b8893a") if is_ult_art else ((Color("#ffcf6b") if is_dual_boss else (Color("#ff6e54") if is_boss else Color("#ff8e58"))) if is_enemy_cutin else (Color(str(_last_snapshot.get("style_accent_hex", "#ffe27a"))) if is_style_sig else Color("#ffe27a")))
@@ -2024,8 +2124,9 @@ func show_dramatic_cutin(mode: String, actor_id: String, title: String, subtitle
 		if is_instance_valid(active_port) and active_port.visible:
 			active_port.modulate.a = 0.0
 			_dramatic_tween.tween_property(active_port, "modulate:a", 1.0, 0.18).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	_dramatic_tween.chain().tween_interval(1.10 if is_dual_boss else 0.85)
-	_dramatic_tween.chain().tween_property(_dramatic_panel, "modulate:a", 0.0, 0.24).set_trans(Tween.TRANS_SINE)
+	var hold_dramatic := 1.24 if (is_style_sig or is_ult_art or mode == "combo_super") else (1.10 if is_dual_boss else 0.85)
+	_dramatic_tween.chain().tween_interval(hold_dramatic)
+	_dramatic_tween.chain().tween_property(_dramatic_panel, "modulate:a", 0.0, 0.34 if (is_style_sig or is_ult_art) else 0.24).set_trans(Tween.TRANS_SINE)
 	_dramatic_tween.tween_callback(func() -> void:
 		if is_instance_valid(_dramatic_panel):
 			_dramatic_panel.visible = false

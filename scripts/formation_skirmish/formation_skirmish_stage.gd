@@ -17,7 +17,6 @@ const FormationReview := preload("res://scripts/formation_skirmish/formation_rev
 const JiangMotion := preload("res://scripts/formation_skirmish/jiang_combat_motion.gd")
 const BladeTrail := preload("res://scripts/formation_skirmish/jiang_blade_trail.gd")
 const WuxiaSettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
-const JIANG := preload("res://assets/art/sword_jiang/study.glb")
 const VALLEY := preload("res://assets/art/back_mountain_training/far.png")
 const VALLEY_MID := preload("res://assets/art/back_mountain_training/mid.png")
 const STONE_SHADER := preload("res://scripts/formation_skirmish/courtyard_stone.gdshader")
@@ -2334,13 +2333,19 @@ func _add_fighter(index: int) -> void:
 	_motions.append(null)
 	_build_footing(actor, side)
 	if index == 0:
-		var model := (jiang_battle_model if jiang_battle_model != null else JIANG).instantiate() as Node3D
-		model.scale *= 0.91
-		figure.add_child(model)
-		_jiang_action = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
-		if use_jiang_motion:
-			_jiang_motion = JiangMotion.new(model, _jiang_action, PUSH_CONTACT)
-		_pose_jiang()
+		var jiang_scene: PackedScene = jiang_battle_model
+		if jiang_scene == null:
+			var jp := "res://assets/art/" + "sword_jiang/" + "study.glb"
+			if ResourceLoader.exists(jp):
+				jiang_scene = load(jp) as PackedScene
+		if jiang_scene != null:
+			var model := jiang_scene.instantiate() as Node3D
+			model.scale *= 0.91
+			figure.add_child(model)
+			_jiang_action = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+			if use_jiang_motion:
+				_jiang_motion = JiangMotion.new(model, _jiang_action, PUSH_CONTACT)
+			_pose_jiang()
 	else:
 		_build_other_fighter(figure, index, side)
 	var tag := Label.new()

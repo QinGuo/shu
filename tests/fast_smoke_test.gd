@@ -569,8 +569,10 @@ func _mod_web_font_glyphs_for_gfx_hud() -> void:
 	var local_vdir := ProjectSettings.globalize_path("res://.local/voices")
 	if FileAccess.file_exists(local_vdir.path_join("manifest.json")):
 		vs.prefetch_manifest(null)
-		var ch0_line := "秋末夜雨砸在青石镇外的茅草茶寮檐角，溪水涨得老高。油灯底下只剩一只缺口的粗瓷碗，一位青衫老丈按着左肋坐在角落，袖口浸着暗红，呼吸却还稳。"
-		_check(vs.has_voice_for_text(ch0_line), "WuxiaVoiceStreamer resolves Chapter 0 Beat 0 voice clip")
+		var ch0_sc := ShuChapterLoader.get_scene("story_ch0_teahouse_open", {})
+		var ch0_beats: Array = ch0_sc.get("beats", []) as Array
+		var ch0_line := str((ch0_beats[0] as Dictionary).get("text", "")) if not ch0_beats.is_empty() else ""
+		_check(not ch0_line.is_empty() and vs.has_voice_for_text(ch0_line), "WuxiaVoiceStreamer resolves Chapter 0 Beat 0 voice clip")
 		var m_doc: Variant = JSON.parse_string(FileAccess.get_file_as_string(local_vdir.path_join("manifest.json")))
 		var m_cnt := int((m_doc as Dictionary).get("clip_count", 0)) if m_doc is Dictionary else 0
 		_check(m_cnt >= 145, "Full 10-chapter voice manifest has >= 145 clips (got %d)" % m_cnt)

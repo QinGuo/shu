@@ -37,12 +37,7 @@ const TEX_JIANG_DORSAL_LOCOMOTION := preload("res://assets/art/chapter1_cast/jia
 const TEX_JIANG_DORSAL_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/jiang_dorsal_locomotion_normal.webp")
 const TEX_TINGLAN_LOCOMOTION := preload("res://assets/art/chapter1_cast/tinglan_locomotion.webp")
 const TEX_TINGLAN_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/tinglan_locomotion_normal.webp")
-const TEX_YUNZHOU_LOCOMOTION := preload("res://assets/art/chapter1_cast/yunzhou_locomotion.webp")
-const TEX_YUNZHOU_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/yunzhou_locomotion_normal.webp")
-const TEX_XIAOZHIGE_LOCOMOTION := preload("res://assets/art/chapter1_cast/xiaozhige_locomotion.webp")
-const TEX_XIAOZHIGE_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/xiaozhige_locomotion_normal.webp")
 const TEX_POSES_JIANG := preload("res://assets/art/chapter1_cast/hd2d_poses_jiang.webp")
-const TEX_POSES_JIANG_NORM := preload("res://assets/art/chapter1_cast/hd2d_poses_jiang_normal.webp")
 const TEX_TINGLAN := preload("res://assets/art/tinglan/back-mountain.webp")
 const TEX_TINGLAN_NORM := preload("res://assets/art/tinglan/back-mountain_normal.webp")
 const TEX_RIVALS := preload("res://assets/art/shanxia_stone_bridge/token-sample.png")
@@ -50,7 +45,20 @@ const TEX_RIVALS_NORM := preload("res://assets/art/shanxia_stone_bridge/token-sa
 const TEX_WOODEN := preload("res://assets/art/back_mountain_battle/wooden-tokens.png")
 const TEX_WOODEN_NORM := preload("res://assets/art/back_mountain_battle/wooden-tokens_normal.webp")
 const TEX_COMBAT_POSES := preload("res://assets/art/chapter1_cast/hd2d_combat_poses.webp")
-const TEX_COMBAT_POSES_NORM := preload("res://assets/art/chapter1_cast/hd2d_combat_poses_normal.webp")
+
+static var _cast_tex_cache: Dictionary = {}
+
+
+static func _cast_tex(leaf: String) -> Texture2D:
+	if _cast_tex_cache.has(leaf):
+		return _cast_tex_cache[leaf] as Texture2D
+	var p := "res://assets/art/" + "chapter1_cast/" + leaf
+	if ResourceLoader.exists(p):
+		var tex := load(p) as Texture2D
+		if tex != null:
+			_cast_tex_cache[leaf] = tex
+			return tex
+	return null
 
 const NO_CELL := Vector2i(-1, -1)
 const FORM_LIGHT := Color("#aee7d7")
@@ -290,7 +298,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"weapon_style": "sword",
 			"animated_jiang_cycle": false,
 			"ink_contrast": 1.06,
-			"attack_poses": _make_7pose_row(TEX_POSES_JIANG, TEX_POSES_JIANG_NORM, 0, 409.0),
+			"attack_poses": _make_7pose_row(TEX_POSES_JIANG, _cast_tex("hd2d_poses_jiang_normal.webp"), 0, 409.0),
 			"locomotion_tex": TEX_JIANG_LOCOMOTION,
 			"locomotion_normal_tex": TEX_JIANG_LOCOMOTION_NORM,
 			"dorsal_idle_tex": TEX_JIANG_DORSAL_IDLE,
@@ -306,9 +314,10 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"height": 1.66,
 		}
 	if id == "tinglan":
+		var c_norm := _cast_tex("hd2d_combat_poses_normal.webp")
 		return {
 			"idle_tex": TEX_COMBAT_POSES,
-			"idle_normal_tex": TEX_COMBAT_POSES_NORM,
+			"idle_normal_tex": c_norm,
 			"idle_region": Rect2(103, 106, 471, 816),
 			"weapon_style": "frost",
 			"ink_contrast": 1.03,
@@ -319,13 +328,13 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"attack_poses": {
-				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(0, 0, 900, 926), "body_px": 816.0},
-				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(900, 0, 900, 926), "body_px": 816.0},
-				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(1800, 0, 900, 926), "body_px": 816.0},
-				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(2700, 0, 900, 926), "body_px": 816.0},
-				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(3600, 0, 900, 926), "body_px": 816.0},
-				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(4500, 0, 900, 926), "body_px": 816.0},
-				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(5400, 0, 900, 926), "body_px": 816.0},
+				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(0, 0, 900, 926), "body_px": 816.0},
+				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(900, 0, 900, 926), "body_px": 816.0},
+				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(1800, 0, 900, 926), "body_px": 816.0},
+				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(2700, 0, 900, 926), "body_px": 816.0},
+				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(3600, 0, 900, 926), "body_px": 816.0},
+				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(4500, 0, 900, 926), "body_px": 816.0},
+				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(5400, 0, 900, 926), "body_px": 816.0},
 			},
 			"natural_facing": 1.0,
 			"initial_facing": team_sign,
@@ -356,52 +365,54 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"height": 1.04,
 		}
 	if enemy_kind == "human" and id in ["ram", "staff_disciple"]:
+		var c_norm := _cast_tex("hd2d_combat_poses_normal.webp")
 		return {
 			"idle_tex": TEX_COMBAT_POSES,
-			"idle_normal_tex": TEX_COMBAT_POSES_NORM,
+			"idle_normal_tex": c_norm,
 			"idle_region": Rect2(145, 1121, 665, 744),
 			"weapon_style": "staff",
 			"ink_contrast": 1.06,
-			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"locomotion_tex": _cast_tex("yunzhou_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("yunzhou_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"attack_poses": {
-				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(0, 960, 900, 926), "body_px": 744.0},
-				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(900, 960, 900, 926), "body_px": 744.0},
-				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(1800, 960, 900, 926), "body_px": 744.0},
-				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(2700, 960, 900, 926), "body_px": 744.0},
-				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(3600, 960, 900, 926), "body_px": 744.0},
-				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(4500, 960, 900, 926), "body_px": 744.0},
-				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(5400, 960, 900, 926), "body_px": 744.0},
+				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(0, 960, 900, 926), "body_px": 744.0},
+				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(900, 960, 900, 926), "body_px": 744.0},
+				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(1800, 960, 900, 926), "body_px": 744.0},
+				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(2700, 960, 900, 926), "body_px": 744.0},
+				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(3600, 960, 900, 926), "body_px": 744.0},
+				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(4500, 960, 900, 926), "body_px": 744.0},
+				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(5400, 960, 900, 926), "body_px": 744.0},
 			},
 			"natural_facing": -1.0,
 			"initial_facing": team_sign,
 			"height": 1.64,
 		}
 	if enemy_kind == "human" and id in ["sweep", "blade_disciple"]:
+		var c_norm := _cast_tex("hd2d_combat_poses_normal.webp")
 		return {
 			"idle_tex": TEX_COMBAT_POSES,
-			"idle_normal_tex": TEX_COMBAT_POSES_NORM,
+			"idle_normal_tex": c_norm,
 			"idle_region": Rect2(107, 2086, 609, 738),
 			"weapon_style": "blade",
 			"ink_contrast": 1.06,
-			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"locomotion_tex": _cast_tex("xiaozhige_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaozhige_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"attack_poses": {
-				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(0, 1920, 900, 926), "body_px": 738.0},
-				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(900, 1920, 900, 926), "body_px": 738.0},
-				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(1800, 1920, 900, 926), "body_px": 738.0},
-				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(2700, 1920, 900, 926), "body_px": 738.0},
-				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(3600, 1920, 900, 926), "body_px": 738.0},
-				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(4500, 1920, 900, 926), "body_px": 738.0},
-				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(5400, 1920, 900, 926), "body_px": 738.0},
+				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(0, 1920, 900, 926), "body_px": 738.0},
+				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(900, 1920, 900, 926), "body_px": 738.0},
+				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(1800, 1920, 900, 926), "body_px": 738.0},
+				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(2700, 1920, 900, 926), "body_px": 738.0},
+				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(3600, 1920, 900, 926), "body_px": 738.0},
+				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(4500, 1920, 900, 926), "body_px": 738.0},
+				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": c_norm, "region": Rect2(5400, 1920, 900, 926), "body_px": 738.0},
 			},
 			"natural_facing": -1.0,
 			"initial_facing": team_sign,

@@ -26,6 +26,11 @@ const CUE_GAIN_TRIM_DB: Dictionary = {
 	"heroine_combo_duet": 0.6,
 }
 const SettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
+const AudioStreamLoader := preload("res://scripts/chapter1/wuxia_audio_stream_loader.gd")
+const CORE_PREWARM_FOLEY: Array[String] = [
+	"step_stone", "sword_ring", "blade_slash", "parry_clang",
+	"flesh_hit", "backstab_crit", "shield_break", "cutin_gong",
+]
 
 var audio_enabled := true
 var wet_rain_mode := false
@@ -53,6 +58,8 @@ func _ready() -> void:
 	_rain_player.volume_db = -14.5
 	add_child(_rain_player)
 	_sync_rain_loop()
+	if not _headless:
+		AudioStreamLoader.prewarm_core_foley(self, CORE_PREWARM_FOLEY)
 
 
 func set_audio_enabled(enabled: bool) -> void:
@@ -82,12 +89,18 @@ func _sync_rain_loop() -> void:
 
 static func cue_mix_profile(cue_id: String) -> Dictionary:
 	_ensure_synthesized()
+	var variants := AudioStreamLoader.foley_variant_count(cue_id)
 	return {
 		"cue_id": cue_id,
 		"gain_trim_db": float(CUE_GAIN_TRIM_DB.get(cue_id, 0.0)),
 		"cooldown_ms": CUE_COOLDOWN_MS,
 		"cached": _wav_cache.has(cue_id),
+		"layered_foley_variants": variants,
 	}
+
+
+static func has_layered_foley(cue_id: String) -> bool:
+	return AudioStreamLoader.has_foley_cue(cue_id)
 
 
 func play_cue(cue_id: String, volume_offset_db := 0.0, pitch_jitter := 0.06) -> void:
@@ -104,9 +117,15 @@ func play_cue(cue_id: String, volume_offset_db := 0.0, pitch_jitter := 0.06) -> 
 	_last_cue_ms[actual_id] = now_ms
 	var player := _players[_cursor % _players.size()]
 	_cursor += 1
-	player.stream = _wav_cache[actual_id] as AudioStreamWAV
-	player.volume_db = -3.5 + volume_offset_db + float(CUE_GAIN_TRIM_DB.get(actual_id, 0.0)) + SettingsStore.sfx_db_offset()
-	player.pitch_scale = 1.0 + randf_range(-pitch_jitter, pitch_jitter)
+	var layered_ogg := AudioStreamLoader.pick_foley_stream(self, actual_id)
+	if layered_ogg != null:
+		player.stream = layered_ogg
+		player.volume_db = -2.2 + volume_offset_db + float(CUE_GAIN_TRIM_DB.get(actual_id, 0.0)) + SettingsStore.sfx_db_offset()
+		player.pitch_scale = 1.0 + randf_range(-pitch_jitter * 0.65, pitch_jitter * 0.65)
+	else:
+		player.stream = _wav_cache[actual_id] as AudioStreamWAV
+		player.volume_db = -3.5 + volume_offset_db + float(CUE_GAIN_TRIM_DB.get(actual_id, 0.0)) + SettingsStore.sfx_db_offset()
+		player.pitch_scale = 1.0 + randf_range(-pitch_jitter, pitch_jitter)
 	player.play()
 
 

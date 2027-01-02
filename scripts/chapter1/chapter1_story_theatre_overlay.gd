@@ -194,10 +194,28 @@ var _dlg_margin: MarginContainer
 var _typing_full_text: String = ""
 var _typing_chars: float = 0.0
 var _typing_done: bool = true
+var _typing_pause_sec: float = 0.0
+var _typing_last_vis: int = 0
 var _fx_shake_t: float = 0.0
 var _chosen_idx: int = -1
 var _in_choice_reaction: bool = false
 var _voice_auto_elapsed: float = 0.0
+
+const PUNCT_PAUSE_TABLE: Dictionary = {
+	"，": 0.075,
+	"、": 0.060,
+	"；": 0.115,
+	"：": 0.115,
+	"。": 0.175,
+	"！": 0.210,
+	"？": 0.210,
+	"…": 0.240,
+	"—": 0.145,
+}
+
+
+static func punctuation_pause_for_char(ch: String) -> float:
+	return float(PUNCT_PAUSE_TABLE.get(ch, 0.0))
 
 
 func _init() -> void:
@@ -899,17 +917,34 @@ func _process(delta: float) -> void:
 	if is_instance_valid(_npc_actor):
 		var n_spk := bool(_npc_actor.get("is_speaking"))
 		_npc_actor.call("set_voice_energy", v_e if n_spk else 0.0)
+	if is_instance_valid(_dlg_avatar_frame) and _dlg_avatar_frame.visible and (_avatar_pop_tween == null or not _avatar_pop_tween.is_valid()):
+		if _dlg_avatar_frame.size.x > 8.0 and _dlg_avatar_frame.size.y > 8.0:
+			_dlg_avatar_frame.pivot_offset = _dlg_avatar_frame.size * 0.5
+			var breath := 1.0 + sin(_living_t * 2.1) * 0.008 + v_e * 0.022
+			_dlg_avatar_frame.scale = Vector2(breath, breath)
 	if is_instance_valid(_bg_rect) and _bg_rect.size.x > 16.0 and _bg_rect.size.y > 16.0:
 		_bg_rect.pivot_offset = _bg_rect.size * 0.5
 		_bg_rect.scale = Vector2.ONE
 	if not _typing_done and is_instance_valid(_text_lbl):
-		_typing_chars += delta * TYPEWRITER_CPS
-		var total_chars := _text_lbl.get_total_character_count()
-		var vis := mini(total_chars, int(floorf(_typing_chars)))
-		_text_lbl.visible_characters = vis
-		if vis >= total_chars:
-			_typing_done = true
-			_text_lbl.visible_characters = -1
+		if _typing_pause_sec > 0.0:
+			_typing_pause_sec = maxf(0.0, _typing_pause_sec - delta)
+		else:
+			_typing_chars += delta * TYPEWRITER_CPS
+			var total_chars := _text_lbl.get_total_character_count()
+			var vis := mini(total_chars, int(floorf(_typing_chars)))
+			if vis > _typing_last_vis and _typing_full_text.length() >= vis:
+				var extra_pause := 0.0
+				for ci_p: int in range(_typing_last_vis, vis):
+					if ci_p >= 0 and ci_p < _typing_full_text.length():
+						extra_pause = maxf(extra_pause, punctuation_pause_for_char(_typing_full_text.substr(ci_p, 1)))
+				_typing_last_vis = vis
+				if extra_pause > 0.0 and vis < total_chars:
+					_typing_pause_sec = extra_pause
+					_typing_chars = float(vis)
+			_text_lbl.visible_characters = vis
+			if vis >= total_chars:
+				_typing_done = true
+				_text_lbl.visible_characters = -1
 	if _fx_shake_t > 0.0:
 		_fx_shake_t = maxf(0.0, _fx_shake_t - delta)
 		var amp := _fx_shake_t * 28.0
@@ -959,6 +994,7 @@ func _trigger_beat_fx(fx_name: String) -> void:
 
 func _finish_typing_now() -> void:
 	_typing_done = true
+	_typing_pause_sec = 0.0
 	if is_instance_valid(_text_lbl):
 		_text_lbl.visible_characters = -1
 
@@ -1271,6 +1307,8 @@ func _apply_beat(idx: int, play_sfx: bool) -> void:
 		_text_lbl.add_theme_color_override("font_color", Color("#233447") if kind == "monologue" else (Color("#3e362e") if kind == "narration" else INK))
 		var tot_chars := _text_lbl.get_total_character_count()
 		_typing_chars = 0.0
+		_typing_last_vis = 0
+		_typing_pause_sec = maxf(0.0, float(b.get("pause_sec", 0.0)))
 		if tot_chars > 0:
 			_typing_done = false
 			_text_lbl.visible_characters = 0
@@ -1428,7 +1466,30 @@ func _emit_finish(choice_idx: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or not is_inside_tree() or not (event is InputEventKey) or not event.pressed or event.echo:
+	if not visible or not is_inside_tree():
+		return
+	if event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed:
+		var jb := (event as InputEventJoypadButton).button_index
+		if jb == JOY_BUTTON_A:
+			var choices_j: Array = _scene_def.get("choices", []) as Array
+			if not _typing_done or _beat_idx < _beats.size() - 1 or _in_choice_reaction or choices_j.is_empty():
+				var vp_j := get_viewport()
+				if vp_j != null and vp_j.is_inside_tree():
+					vp_j.set_input_as_handled()
+				_advance_or_finish_typing()
+		elif jb == JOY_BUTTON_B:
+			if not _typing_done:
+				var vp_jb := get_viewport()
+				if vp_jb != null and vp_jb.is_inside_tree():
+					vp_jb.set_input_as_handled()
+				_finish_typing_now()
+			elif bool(_scene_def.get("allow_skip", true)):
+				var vp_js := get_viewport()
+				if vp_js != null and vp_js.is_inside_tree():
+					vp_js.set_input_as_handled()
+				_emit_finish(_chosen_idx if _chosen_idx >= 0 else -1)
+		return
+	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var kc := (event as InputEventKey).keycode
 	if kc in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:

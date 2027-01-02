@@ -15,8 +15,37 @@
           "npc_id": "mentor",
           "hero_expr": "neutral",
           "npc_expr": "tired",
+          "npc_emote": "none",
+          "pause_sec": 0.28,
+          "text": "秋末夜雨砸在茅草檐角，溪水涨得老高。油灯底下只剩一只缺口粗碗，青衫老丈按着左肋，袖口浸着暗红，呼吸却还稳。"
+        },
+        {
+          "speaker": "青衣老丈",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "serious",
+          "npc_expr": "serious",
           "npc_emote": "drop",
-          "text": "秋末夜雨砸在青石镇外的茅草茶寮檐角，溪水涨得老高。油灯底下只剩一只缺口的粗瓷碗，一位青衫老丈按着左肋坐在角落，袖口浸着暗红，呼吸却还稳。"
+          "text": "「小兄弟，今夜雨急。若是讨生活路过的，趁后巷水浅先走罢——待会儿进棚的，不是吃茶的客。」"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "mentor",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "qi",
+          "fx": "shake",
+          "text": "话音未落，竹帘被一脚踹翻！三名挂着青城外院铜牌的汉子提着短棍闯进棚来，湿蓑衣「咚」地砸在案上。"
+        },
+        {
+          "speaker": "络腮汉子",
+          "kind": "dialogue",
+          "npc_id": "uncle_liu",
+          "hero_expr": "serious",
+          "npc_expr": "fierce",
+          "npc_emote": "qi",
+          "text": "「老东西，挺能跑啊。那封不该带出川北的信，自己交出来，还是等老子拆了这破棚？」"
         },
         {
           "speaker": "青衣老丈",
@@ -25,17 +54,7 @@
           "hero_expr": "serious",
           "npc_expr": "serious",
           "npc_emote": "none",
-          "text": "老丈抬眼望了望棚外雨幕，沙哑低声道：「小兄弟，今夜雨急，若是讨生活路过的，趁后巷水浅先走罢。待会儿来的不是买茶吃面的主。」"
-        },
-        {
-          "speaker": "【旁白】",
-          "kind": "narration",
-          "npc_id": "mentor",
-          "hero_expr": "serious",
-          "npc_expr": "serious",
-          "npc_emote": "qi",
-          "fx": "shake",
-          "text": "话音未落，竹帘被一脚踹翻！三名挂着青城外院铜牌的汉子提着短棍闯进棚来，带头的络腮汉子「咚」地将湿蓑衣摔在案上：「老东西，那封不该带出川北的信呢？」"
+          "text": "「信在我身上，与旁人无关。小兄弟，后门还开着。」"
         },
         {
           "speaker": "江砚秋",
@@ -44,7 +63,7 @@
           "hero_expr": "thoughtful",
           "npc_expr": "serious",
           "npc_emote": "none",
-          "text": "我此刻身上半点内功都不会，连一柄像样的铁剑也没有。手边只有常年谋生练出来的那点力气、眼力，或是趁夜色溜进后巷的退路……"
+          "text": "我身上半点内功都不会，连柄铁剑也没有。手边只有常年谋生练出来的这点眼力与气力……或者，转身溜进后巷雨幕。"
         }
       ],
       "choices": [
@@ -156,21 +175,30 @@
           "npc_expr": "worried",
           "npc_emote": "sweat",
           "origin_variants": {
-            "tea": "热气腾起的瞬间，几名差役被烫得骂娘后退。你端灶斟茶十年，对这三步见方的小茶棚哪条凳腿松、哪块地砖滑，闭着眼都清楚。",
-            "escort": "扁担震得虎口发麻，为首差役冷笑：「还有点死力气！」你常年走蜀道山栈护车，最清楚何时该死顶一口气、何时该借坡转步。",
-            "scribe": "被点破腰牌刻字后，三名差役一时互相递眼色不敢真下杀手。你在油灯微光下飞快算清了门柱、炭炉与门外石阶的三处死角。",
-            "herb": "辛辣药烟逼得差役连连掩鼻咳嗽。你在深山悬崖采药躲惯了山魈恶兽，耳目早能顺着风势听出对方靴底踩泥的重心。"
+            "tea": "热气腾起的瞬间，几名差役被烫得骂娘后退。你端茶灶十年，这三步见方的茶棚哪条凳腿松、哪块砖滑，闭着眼都清楚。",
+            "escort": "桑木扁担震得虎口发麻，你常年走蜀道山栈护车，最清楚何时该死顶一口气、何时该借坡转步。",
+            "scribe": "被点破腰牌号头后，三名差役一时互相递眼色不敢真下杀手。油灯微光下，你飞快算清了门柱与炭炉的三处死角。",
+            "herb": "辛辣药烟逼得差役连连掩鼻咳嗽。你在深山悬崖采药惯了，顺着风势就能听出对方靴底踩泥的重心。"
           },
           "text": "雨声越发急促，三名差役很快回过神来，分成左右包抄过来。"
         },
         {
-          "speaker": "冯六（随行汉子）",
-          "kind": "dialogue",
+          "speaker": "【旁白】",
+          "kind": "narration",
           "npc_id": "uncle_liu",
           "hero_expr": "surprised",
           "npc_expr": "worried",
           "npc_emote": "none",
-          "text": "混乱之中，最靠边那名青衫跟班眼神飘忽，竟故意把靴尖往前一磕，把同伴掉在泥水里的半尺短刀悄无声息踢进墙角烂竹筐下，嘴里却顺势喊了声：「脚滑了！」"
+          "text": "混战间隙，最靠边那名左耳缺角的年轻跟班眼神微动，故意靴尖一磕，把泥水里的半尺短刀悄无声息踢进了烂竹筐下。"
+        },
+        {
+          "speaker": "冯六",
+          "kind": "dialogue",
+          "npc_id": "uncle_liu",
+          "hero_expr": "surprised",
+          "npc_expr": "worried",
+          "npc_emote": "sweat",
+          "text": "「哎哟——地砖太滑，脚打飘了！」"
         },
         {
           "speaker": "叶知闲",
@@ -179,7 +207,16 @@
           "hero_expr": "serious",
           "npc_expr": "serious",
           "npc_emote": "qi",
-          "text": "青衫老丈按住伤口沉声喝道：「棚口窄，别让他们三人一齐扑上来！只要拖住三息，外头雨声里有我蜀山门人赶到！」"
+          "text": "「棚口窄，别让他们三人一齐扑上来！只需拖住三息——外头雨声里，我门人已经到了！」"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "dialogue",
+          "npc_id": "mentor",
+          "hero_expr": "determined",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "「三息？老丈坐稳，我替你顶住！」"
         }
       ],
       "choices": [
@@ -269,14 +306,33 @@
       "allow_skip": false,
       "beats": [
         {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "tinglan",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "fx": "sword_draw",
+          "text": "那青衣少女自始至终未曾拔剑，只以乌木剑鞘横挑格挡，便震脱了头目的手腕。末了一招剑鞘点到咽喉前半寸，稳稳停住。"
+        },
+        {
           "speaker": "沈听岚",
           "kind": "dialogue",
           "npc_id": "tinglan",
           "hero_expr": "surprised",
           "npc_expr": "serious",
           "npc_emote": "none",
-          "fx": "sword_draw",
-          "text": "那青衣少女自始至终未曾拔剑出鞘，只用乌木剑鞘横挑格挡，便把顽抗头目的手腕震脱臼。末了一招剑鞘点到那人咽喉前半寸处稳稳停住——她没有下死手，反而留了余地让几人扛着伤员狼狈逃入雨幕。"
+          "text": "「把你的人扛走。今夜没拔剑，是替你们留一口气回去报信。」"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "mentor",
+          "hero_expr": "neutral",
+          "npc_expr": "happy",
+          "npc_emote": "none",
+          "pause_sec": 0.28,
+          "text": "雨势渐歇，天边泛起鱼肚白。老丈借着少女递来的伤药裹好左肋，抬头看向满袖泥水的你，眼里笑意温和。"
         },
         {
           "speaker": "叶知闲",
@@ -285,16 +341,25 @@
           "hero_expr": "neutral",
           "npc_expr": "happy",
           "npc_emote": "sparkle",
-          "text": "雨势渐歇，天边泛起鱼肚白。青衫老丈借着少女递来的伤药裹好左肋，微微笑问：「我姓叶，单名知闲，是蜀山教剑的老人。少年人，你素不相识、手上又无半寸铁，刚才究竟为何肯挡在前面？」"
+          "text": "「我姓叶，单名知闲，是蜀山教剑的老人。少年人，你手上无半寸铁，刚才为何肯挡在我前面？」"
         },
         {
-          "speaker": "周师傅（青石桥老木匠）",
+          "speaker": "周师傅",
           "kind": "dialogue",
           "npc_id": "luo_songnian",
           "hero_expr": "neutral",
           "npc_expr": "happy",
           "npc_emote": "wood",
-          "text": "晨光初透时，守在青石桥头修栏的周师傅摸出一封浆糊封口的粗纸信递给你：「昨夜听桥南动静就怕你吃亏！既然叶先生愿带你上山学真本事，这封给我山门老友的家信顺便帮大伯捎去——记着，学会剑别忘自己从哪条桥上走的。」"
+          "text": "「砚秋！昨夜听桥南动静就怕你吃亏。叶先生愿带你上山学真本事，这封家信顺道替大伯捎去——学会剑，别忘自己从哪条桥上走的。」"
+        },
+        {
+          "speaker": "江砚秋",
+          "kind": "monologue",
+          "npc_id": "mentor",
+          "hero_expr": "thoughtful",
+          "npc_expr": "happy",
+          "npc_emote": "none",
+          "text": "粗纸信封还带着松木刨花的味道。天光落进青石桥面，叶先生静静等着我的回答。"
         }
       ],
       "choices": [
@@ -404,7 +469,7 @@
           "hero_expr": "neutral",
           "npc_expr": "serious",
           "npc_emote": "none",
-          "text": "晨雾沿着溪谷缠上蜀山青石长阶。叶知闲在前引路半山，沈听岚随你并肩缓行。过三里山弯时，前方松林浓雾里忽然现出一条高挑孤冷的青袍背影。"
+          "text": "晨雾缠上蜀山青石长阶。行过三里松林拐弯处，浓雾深处忽然浮出一条高挑孤冷的青袍背影。"
         },
         {
           "speaker": "沈听岚",
@@ -413,7 +478,26 @@
           "hero_expr": "surprised",
           "npc_expr": "serious",
           "npc_emote": "drop",
-          "text": "沈听岚脚步微微一滞，低声吩咐：「别出声。」浓雾中那人背负一柄宽阔无锋的玄铁重剑，连剑鞘都不曾包裹，每一步落在地面的松针上竟重得没有回声，转眼便没入北侧岔路云海。"
+          "pause_sec": 0.25,
+          "text": "「停步。别出声。」"
+        },
+        {
+          "speaker": "【旁白】",
+          "kind": "narration",
+          "npc_id": "tinglan",
+          "hero_expr": "surprised",
+          "npc_expr": "serious",
+          "npc_emote": "none",
+          "text": "那人背负一柄宽阔无锋的玄铁重剑，连剑鞘都不曾包裹。靴底踩过湿松针，竟沉得没有半分回声，转眼便没入北侧云海。"
+        },
+        {
+          "speaker": "沈听岚",
+          "kind": "dialogue",
+          "npc_id": "tinglan",
+          "hero_expr": "thoughtful",
+          "npc_expr": "neutral",
+          "npc_emote": "none",
+          "text": "「山道上什么路人都有，别把视线落太久。走吧，前面就是山门。」"
         },
         {
           "speaker": "江砚秋",
@@ -422,7 +506,7 @@
           "hero_expr": "thoughtful",
           "npc_expr": "neutral",
           "npc_emote": "none",
-          "text": "那人没有回头，不知是何门何派的高人。可他肩背上那股要把天地都担下来、又仿佛谁都不信的冷硬沉气，偏偏让我隐约觉得心里发紧……再抬头时，蜀山「青松问道」山门已近在眼前。"
+          "text": "那人始终没有回头。可他肩背上那股要把天地都扛下来、又仿佛谁也不信的冷硬沉气，偏偏让我心里发紧……再抬头时，「青松问道」山门已在云端。"
         }
       ],
       "choices": [

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "description": "Verified open-licensed acoustic SoundFont2 & multisample sources used offline by tools/build_audio_stream_pack.py to render external streaming 48kHz Ogg Vorbis OSTs under .local/audio_stream/music/ (excluded from index.pck).",
+  "sources": [
+    {
+      "id": "musescore_general_sf2",
+      "name": "MuseScore_General.sf2",
+      "version": "0.2.0",
+      "authors": "Frank Wen (FluidR3), Michael Cowgill (FluidR3Mono), S. Christian Collins (MuseScore_General adaptation), Ethan Winer (Temple Blocks), Michael Schorsch (Drumline Cymbals)",
+      "license": "MIT",
+      "license_url": "https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General_License.md",
+      "download_url": "https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2",
+      "local_path": ".local/soundfonts/MuseScore_General.sf2",
+      "bytes": 215614036,
+      "sha256": "ee51d2c4b1525e70f19a45909c4fd7a2e26d91d115fa89dbf5a6bc413d8b9bf3",
+      "presets_used": [
+        "000:107 Koto (Guqin/Guzheng pluck)",
+        "008:107 Taisho Koto (Guzheng high accents)",
+        "000:046 Orchestral Harp (Guqin warm low-mid body & harmonics)",
+        "000:106 Shamisen (Pipa pluck & tremolo)",
+        "000:077 Shakuhachi (Dongxiao bamboo flute)",
+        "000:073 Flute + 000:075 Pan Flute (Dizi bamboo flute blend)",
+        "000:042 Cello + 000:049 Strings Slow (Warm bowed low string bed)",
+        "000:116 Taiko Drum + 008:116 Concert Bass Drum (War drums)",
+        "000:115 Woodblock (Clapper / drum rim)",
+        "000:014 Tubular Bells + 008:014 Church Bell (Temple bronze bells)"
+      ]
+    },
+    {
+      "id": "sfzinstruments_aliexpress_erhu",
+      "name": "sfzinstruments/aliexpress-erhu",
+      "version": "git:6615047b2fd06126877483e97b8bb4af9d00b080",
+      "authors": "Karoryfer Samples / sfzinstruments contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://github.com/sfzinstruments/aliexpress-erhu/blob/main/LICENSE",
+      "download_url": "https://github.com/sfzinstruments/aliexpress-erhu.git",
+      "local_path": ".local/soundfonts/aliexpress-erhu",
+      "git_commit": "6615047b2fd06126877483e97b8bb4af9d00b080",
+      "samples_used": [
+        "Samples/sus/erhu_*_sus_rr1.wav & rr2.wav (40 stereo 24-bit 44.1kHz acoustic Erhu sustained takes)",
+        "Samples/stac/erhu_*_stac_rr1.wav & rr2.wav (staccato Erhu takes for rapid passages)"
+      ]
+    }
+  ]
+}

@@ -12,9 +12,19 @@ signal closed
 
 const WuxiaUiSfx := preload("res://scripts/chapter1/wuxia_ui_sfx.gd")
 const VisualWidgets := preload("res://scripts/chapter1/wuxia_visual_widgets.gd")
+const CityPackStreamer := preload("res://scripts/chapter1/city_pack_streamer.gd")
 
 const UI_TEX_PREFIX := "res://assets/art/xiake_ui/"
-const TEX_MERIDIAN_BG := preload("res://assets/art/xiake_ui/meridian_swordsman_bg.webp")
+static var _meridian_bg_tex: Texture2D = null
+
+
+static func _get_meridian_bg() -> Texture2D:
+	if _meridian_bg_tex != null:
+		return _meridian_bg_tex
+	var p := "res://assets/art/" + "xiake_ui/" + "meridian_swordsman_bg.webp"
+	if ResourceLoader.exists(p):
+		_meridian_bg_tex = load(p) as Texture2D
+	return _meridian_bg_tex
 const TEX_NODE_LOCKED := preload("res://assets/art/xiake_ui/meridian_node_locked.png")
 const TEX_NODE_AVAIL := preload("res://assets/art/xiake_ui/meridian_node_available.png")
 const TEX_NODE_LIT := preload("res://assets/art/xiake_ui/meridian_node_lit.png")
@@ -1615,6 +1625,7 @@ class _MeridianInkChart extends Control:
 	var _selected_id: String = "qihai"
 	var _hovered_id: String = ""
 	var _time: float = 0.0
+	var _meridian_bg_wait := false
 
 	func sync_state(flags: Dictionary, state: Dictionary, free_p: bool, sel_id: String) -> void:
 		_flags = flags
@@ -1667,7 +1678,12 @@ class _MeridianInkChart extends Control:
 		draw_rect(rect.grow(-3.0), Color(0.68, 0.63, 0.48, 0.40), false, 1.2)
 
 		var ar := _art_rect()
-		draw_texture_rect(TEX_MERIDIAN_BG, ar, false)
+		var mbg := Chapter1BuildOverlay._get_meridian_bg()
+		if mbg != null:
+			draw_texture_rect(mbg, ar, false)
+		elif OS.has_feature("web") and not _meridian_bg_wait:
+			_meridian_bg_wait = true
+			CityPackStreamer.ensure_sword_arts_loaded(self, Callable(self, "queue_redraw"))
 		var unit := clampf(ar.size.x / 350.0, 0.72, 1.25)
 
 		# Subtle flowing Qi motes along lit meridian connections

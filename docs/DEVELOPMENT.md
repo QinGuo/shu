@@ -1,5 +1,43 @@
 # 开发流程与扩展计划
 
+## 2026-12-29 · 真实民乐母带·全中后期纯单人剧场与全套测试归零（第二波精修）
+
+接续同日三大支柱工作树（基线 `8040eab`，仍待用户试玩认可并授权后提交/推送至 `QinGuo/shu`）：
+
+- **#1 · 修复历史测试滞后断言，全仓 11 套核心套件 100% 全绿**：
+  - 修正 [ch0_ch1_vertical_slice_test.gd](../tests/ch0_ch1_vertical_slice_test.gd) 第 4 章状态机前置旗标（补齐 `ch3_fengliu_knife_found` 与 `journey_in_chengdu` 以对齐既有两段式入蜀规则），并将 [fast_smoke_test.gd](../tests/fast_smoke_test.gd) 第 0 章第 0 拍语音断言改为动态读取当前 `ShuChapterLoader` 剧本。
+- **#2 · 第 4/5/6/8 章全中后期纯单人舞台剧改写 + 增量 VoxCPM2 单人配音**：
+  - 改写 [ch04_chengdu_journey.json](../trunk/chapters/ch04_chengdu_journey.json)（7 幕 26 拍）、[ch05_hangzhou_sword.json](../trunk/chapters/ch05_hangzhou_sword.json)（7 幕 24 拍）、[ch06_cangxuan_altar.json](../trunk/chapters/ch06_cangxuan_altar.json)（4 幕 19 拍，叶知闲自陈书独立由师父原声诵读）与 [ch08_yanmen_pass.json](../trunk/chapters/ch08_yanmen_pass.json)（6 幕 20 拍，拆分冯六/周师傅/林楚汐/萧止戈/莫笑生全部双人混合拍），全第 0/3/4/5/6/7/8 章实现 **0 处 `"A · B"` 混合说话人**，并全面加入 `pause_sec` 戏剧停顿；完整保留所有测试锚定拍序、多分支 `*_variants` 与动态回响键。
+  - 重建全部 11 套圆体字库并执行 Godot 4.7.2 重导（`ShuChapter1Serif.otf` 2,853 字形，全仓 **`missing=0`**）。保留 867 条既有高质量纯单人语音缓存，经 `agy-heavy-run` 串行增量合成 **44 条**新增纯单人语音，`.local/voices/manifest.json` 扩展至 **909 条 `.ogg` / 880 键 / 11,271.8s / 94.69 MB**（主包 `+0 KB`）。
+- **#3 · 开源真实民乐音色库（MIT SF2 + CC0 实录二胡）升级全部 11 首流式 OST**：
+  - 新增溯源清单 [audio_stream_sources.json](../assets/audio/audio_stream_sources.json)，登记 MIT 许可 `MuseScore_General.sf2` v0.2.0（Koto / Taisho Koto / Orchestral Harp / Shamisen / Shakuhachi / Flute / Pan Flute / Cello / Strings Slow / Taiko Drum / Concert Bass Drum / Woodblock / Tubular & Church Bells，SHA-256 `ee51d2c4…bf3`）与 CC0-1.0 许可 `sfzinstruments/aliexpress-erhu`（40 条 24-bit 立体声近场实录二胡采样，commit `6615047b…`）。
+  - 新增零外部二进制依赖的纯 Python 渲染引擎 [sf2_acoustic_engine.py](../tools/sf2_acoustic_engine.py)（支持 SF2 2.01 区域继承、无缝延音循环、实测 F0 音准校正、2× 轮循二胡采样、实时国风滑音/揉弦重采样与自动可复现拉取+校验），并接入 [build_audio_stream_pack.py](../tools/build_audio_stream_pack.py) 与音乐厅母带 EQ，重渲全部 **11 首** 48kHz 立体声流式 OST 与 3 组 Boss 二阶段相位锁定副轨（总包 `5.33 MB`，RMS `0.107–0.139`，零削波，主包 `+0 KB`）。
+- **全量验证证据**（Godot 4.7.2，独立 `XDG_DATA_HOME`，基线 `8040eab` dirty）：
+  - **全部 11 套无头套件 8,353 项 0 失败**：`top_tier_polish_test` **45/0**（含 SF2+Erhu 引擎与 7 章零混合说话人断言）、`ch0_ch1_vertical_slice_test` **116/0**、`fast_smoke_test` **111/0**（6.58s）、`chapter1_wentian_departure_test` 跨进程 **59/0 + 20/0**、`chapter1_chengdu_lu_arena_test` **39/0**、`chapter1_r4_jianghu_climax_test` **50/0**、`phase4_full_matrix_test` **499/0**、`romance_state_machine_test` **158/0**、`story_graph_audit_test` 四全线 **225/0**、`verify_all_quests_and_ui_audit` **5291/0**（0 警告、0 缺字、0 UI 越界/重叠/裁切、`orphans=0->0`）、`chapter1_full_e2e_test` **1771/0**。
+  - 双档 Web 导出通过：紧凑包 `index.pck = 30.92 / 36.00 MB`（gzip `28.84 MB`）、`hangzhou.pck = 65.71 / 68.50 MB`、启动 gzip `39.06 MB`、itch 净包 `178.97 MB`；HD-LAN 4K 包 `index.pck = 72.30 MB`（gzip `70.09 MB`）已同步至 `0.0.0.0:18825`，实测 `HTTP 200` + `gzip` + `audio_stream v2 (sf2_musescore_general_mit+aliexpress_erhu_cc0)` + `909` 条语音。Chrome 158 WebGL2/Audio 启动 `ready=true`、`webgl2=true`、`errors=[]`、5/5 Ogg 解码通过。
+  - **验证边界（未验证项）**：Mac mini 硬件加速实机帧率、真实扬声器/耳机下的真实民乐 OST 与第 4/5/6/8 章新单人语音听感、实体手柄手感及完整盲玩节奏待玩家确认。
+
+## 2026-12-29 · 天籁清音·孤雪剧场与水墨奥义（行业顶尖向三大支柱全量打磨）
+
+基于 `origin/main`（`8040eab`，工作树未提交），完成三大行业顶尖向品质支柱的实装与全栈验证，同时严守 `EngineSession` 存档指纹不变与 `index.pck <= 36.00 MB` 零膨胀预算：
+
+- **支柱 #1 · 流式 48kHz 母带国风原声（含相位锁定 Boss 二阶段动态音轨）+ 3× 轮循分层战阵 Foley**：
+  - 新增 [build_audio_stream_pack.py](../tools/build_audio_stream_pack.py)，生成 `.local/audio_stream/`（外部流式 `5.05 MB` Ogg Vorbis 48kHz，主包零膨胀）：含 **11 首** 立体声母带曲目与垂向强度副轨（`shushan_leitmotif_calm`、`shushan_spring_breeze`、`shushan_autumn_frost`、`two_cups_elegy`、`cities_jinjiang_westlake`、`sword_skirmish_base/intense`、`boss_storm_base/p2`、`north_pass_anthem/p2`，映射 `WuxiaMusicDirector.SUITES` 全 20 套场景曲库）与 **54 条** 分层战阵 Foley（18 组核心打击/格挡/蓄势/破甲/合璧信号 × 3 轮循变体 `_v0/_v1/_v2.ogg`，融合仓库实录声源与物理金属/低频共鸣）。
+  - 新增 [wuxia_audio_stream_loader.gd](../scripts/chapter1/wuxia_audio_stream_loader.gd)（桌面端按 `res://.local/audio_stream` → `<exe>/audio_stream` → `user://audio_stream` 加载；Web 端经 `HTTPRequest` 拉取，支持 `?audio_cdn=` / `window.SHU_AUDIO_CDN_URL` 与同源回退；无头环境零孤儿节点）；更新 [wuxia_music_director.gd](../scripts/chapter1/wuxia_music_director.gd)（流式 Ogg 播放 + `_layer_player` 相位锁定 `set_intensity_layer(0.0..1.0)` 垂向淡入淡出 + 原程序化合成器无缝回退 + 手柄按键解锁）、[wuxia_combat_audio.gd](../scripts/chapter1/wuxia_combat_audio.gd)（3× 轮循分层 Foley + 合成回退 + `has_layered_foley()`）、[chapter1_mode_view.gd](../scripts/chapter1/chapter1_mode_view.gd)（第 0/3/4/5/6/7/8 章与《两盏茶》剧场按情境切曲）及 [build_chapter1_web.py](../tools/build_chapter1_web.py)（构建后自动同步 `web/audio_stream/`，并在 `sw.js` 排除 `/audio_stream/` 避免挤占 CacheStorage）。
+- **支柱 #2 · 三大高潮章舞台剧改写 + 标点呼吸停顿与语音立绘微动 + VoxCPM2 增量全单人配音**：
+  - 将 [ch07_tianheng_summit.json](../trunk/chapters/ch07_tianheng_summit.json)（5 拍 970 字混合摘要扩展为 15+9 = **24 拍**纯单人对峙演剧）、[ch00_teahouse_rain.json](../trunk/chapters/ch00_teahouse_rain.json)（4 幕拆为干脆单人节拍，严格保留保密约束、4 条早结局与 `origin_variants`）与 [ch03_wentian_departure.json](../trunk/chapters/ch03_wentian_departure.json)（3 幕改写为纯单人辞行戏，每幕 ≤ 6 拍，保留 `departure_memory`、`silver: 120` 与 4 出身变体）全部消除 `"A · B"` 混合说话人摘要块。
+  - 更新 [chapter1_story_theatre_overlay.gd](../scripts/chapter1/chapter1_story_theatre_overlay.gd)：新增标点呼吸停顿表 `PUNCT_PAUSE_TABLE` / `punctuation_pause_for_char()`、逐拍 `pause_sec` 静默留白、随语音音量起伏的半身像呼吸微动（`_dlg_avatar_frame`）与手柄 `A`/`B` 推进/跳过支持。
+  - 重建全部 11 套圆体字库并执行 `godot --headless --path . --import --quit`（`ShuChapter1Serif.otf` 2,850 字形；全仓 454 文件 / 2,701 唯一字符 **`missing=0`**）。经 `agy-heavy-run`（`--threads 5`）运行 `tools/build_voice_slice.py --tier all` 复用 820 条并增量合成 **67 条**纯单人新对白（`ch0: 25` / `ch3: 18` / `ch7: 24`，女声均通过 `< 255 Hz` 质检），`.local/voices/manifest.json` 达 **887 条 `.ogg` / 858 键 / 11339.9s / 95.30 MB**（主包零膨胀）。
+- **支柱 #3 · 1.8s 宣纸水墨奥义展开 + 一等手柄操控/震动 + 黄金首小时封面 + 本地试玩遥测面板**：
+  - 更新 [wuxia_battle_hud.gd](../scripts/chapter1/wuxia_battle_hud.gd) 与 [courtyard_human_stage.gd](../scripts/chapter1/courtyard_human_stage.gd)：新增 `XUAN_INK_DOMAIN_SHADER_CODE` + `XuanInkDomainVeil` + `play_xuan_ink_domain_cutin(..., 1.80)`，在剑路绝学 `[F]`（`style_sig` / `ultimate_art`）与侠侣合璧 `[5]`（`combo_super`）触发 1.8s 宣纸晕墨全屏展开、非对称 `0.110s` 顿帧、`0.18s` `0.38×` 慢镜收势、英雄推进镜头 `0.75` 与手柄力回馈震动。
+  - 更新 [hd2d_manual_tactics_controller.gd](../scripts/chapter1/hd2d_manual_tactics_controller.gd) 与 [xiake_release_title_screen.gd](../scripts/chapter1/xiake_release_title_screen.gd)：接入完整手柄导航（十字键/左摇杆带死区与连发节流选格、`LB`/`RB` 切换招式、`LT`/`RT` 切换同门、`A`/`B`/`X`/`Y` 确认/撤步/换人/结束回合、`trigger_gamepad_rumble()`）、Boss 觉醒联动 `_set_battle_music_intensity(1.0/0.0)`，并为新档封面新增 `ReleaseFirstHourRibbon` 引导条（保留 `WASD` 与手柄双键提示及既有按键不变式）。
+  - 新增 [wuxia_playtest_telemetry.gd](../scripts/chapter1/wuxia_playtest_telemetry.gd)（100% 本地 `user://playtest_telemetry.json`，零联网、不触碰 `EngineSession` 存档结构，统计场次/胜率/手操占比/撤回/均值决策耗时/绝学合击/手柄输入/重开热点），并在 [wuxia_settings_overlay.gd](../scripts/chapter1/wuxia_settings_overlay.gd) 新增第 8 栏 `TelemetryReportCard`（一键复制 JSON / 清空统计 / 手柄 `B` 关闭）。
+- **验证与证据**（Godot 4.7.2，独立 `XDG_DATA_HOME`，基线 `8040eab` dirty）：
+  - 新增 [top_tier_polish_test.gd](../tests/top_tier_polish_test.gd) **43/0**；全量回归 10 套套件全绿：`fast_smoke_test` **111/0**、`chapter1_wentian_departure_test` 跨进程 `write+read` **0 失败**、`chapter1_chengdu_lu_arena_test` **39/0**、`chapter1_r4_jianghu_climax_test` **50/0**、`phase4_full_matrix_test` **499/0**、`romance_state_machine_test` **158/0**、`story_graph_audit_test` 四全线 **225/0**、`verify_all_quests_and_ui_audit` **5003/0**（0 警告、0 缺字、0 UI 越界/重叠/裁切、`orphans=0->0`）、`chapter1_full_e2e_test` **1771/0**（0 脚本报错、0 泄漏）。
+  - 双档 Web 导出通过：紧凑包（`.local/build/chapter1-web/web`）`index.pck = 30.91 / 36.00 MB`（gzip `28.84 MB`）、`hangzhou.pck = 65.71 / 68.50 MB`、`chengdu.pck = 55.43 MB`、`sword_arts.pck = 15.77 MB`、启动 gzip `39.06 MB`、itch 净包 `178.96 MB`；HD-LAN 4K 包（`.local/build/chapter1-web-hd/web`）`index.pck = 72.29 MB`（gzip `70.09 MB`）已挂载 `0.0.0.0:18825` 并实测 `HTTP 200` + `gzip` + `/audio_stream/` & `/voices/` 响应正常。
+  - Chrome 158 WebGL2 + Audio 启动核验 `ready: true`、`webgl2: true`、`errors: []`、5/5 Ogg Vorbis 48kHz 解码通过；原生 OpenGL + Chrome 四张验收截图已落盘 `.local/qa/top_tier_polish_20261229/`（封面引导条、第 7 章纯单人对峙剧场、宣纸水墨奥义展开、设置页遥测导出卡）并经肉眼检查零重叠零裁切。
+  - **验证边界（未验证项）**：Mac mini 硬件加速与实机帧率、真实扬声器/耳机下 48kHz OST 与 67 条新语音听感、实体手柄物理按键/震动手感，以及人类玩家完整盲玩节奏仍待玩家实玩确认。
+
 ## 2026-12-28 · 侠道三星·阵眼流派与因果入阵（第五轮战术深度与零瑕疵收官）
 
 - **UI 层级与战斗底栏零瑕疵**：修正 `Chapter2JianghuOverlay`（`1350`）遮挡子面板问题，统一设置 `z_as_relative = false` 并分层排序（`SwordTowerOverlay` / `ShushanPuzzleOverlay` / `ShushanDailyTrialOverlay` `1355` < `Chapter1BuildOverlay` `1365` < `Settings` / `Save` / `Codex` `1370` < `StoryTheatreOverlay` `1390`）。修复 `WuxiaBattleHud` `_build()` 与 `_apply_responsive_layout()` 中 `HudActionBox` 宽度（桌面 `-348` / 平板 `-320`，`服药` / `调息` `SIZE_SHRINK_END`），彻底消除 `转向[Q]` / `换兵[E]` 右缘裁切。

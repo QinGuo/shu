@@ -137,6 +137,7 @@ static func prefetch_manifest(host: Node) -> void:
 	var http := HTTPRequest.new()
 	http.name = MANIFEST_HTTP_NAME
 	http.use_threads = false
+	http.accept_gzip = false
 	http.timeout = 15.0
 	var url := "%smanifest.json?v=%d" % [_active_web_voices_root(), int(Time.get_unix_time_from_system())]
 	var h_ref: WeakRef = weakref(host)
@@ -279,6 +280,7 @@ static func _play_clip_resolved(host: Node, clip_id: String, extra_db: float, my
 	var http := HTTPRequest.new()
 	http.name = "WuxiaVoiceFetch_%d" % my_seq
 	http.use_threads = false
+	http.accept_gzip = false
 	http.timeout = 18.0
 	var url := "%s%s.ogg" % [_active_web_voices_root(), clip_id]
 	var h_ref: WeakRef = weakref(host)

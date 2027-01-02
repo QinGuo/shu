@@ -7,6 +7,7 @@ signal settings_changed(settings: Dictionary)
 signal closed
 
 const Store := preload("res://scripts/chapter1/wuxia_settings_store.gd")
+const Telemetry := preload("res://scripts/chapter1/wuxia_playtest_telemetry.gd")
 
 const PAPER := Color(0.97, 0.95, 0.91, 0.92)
 const PAPER_CARD := Color(0.98, 0.96, 0.92, 0.80)
@@ -351,8 +352,51 @@ func _rebuild() -> void:
 	var f_prof := Store.font_scale_profile(cur_fs)
 	fsv.add_child(_lbl("当前档位：%s" % str(f_prof.get("desc", "")), 14, JADE))
 
+	# 8. Opt-in Local Playtest Telemetry Export (Zero External Network / Zero Save-Fingerprint Impact)
+	var tel_sum := Telemetry.build_summary()
+	var tel_card := PanelContainer.new()
+	tel_card.name = "TelemetryReportCard"
+	tel_card.add_theme_stylebox_override("panel", _style_box(PAPER_CARD, GOLD, 1, 7, 10))
+	list.add_child(tel_card)
+	var tel_v := VBoxContainer.new()
+	tel_v.add_theme_constant_override("separation", 6)
+	tel_card.add_child(tel_v)
+	tel_v.add_child(_lbl("◆ 试玩遥测与盲测手感报告（纯本地匿名，不联网、不影响存档）", 17, INK))
+	var tel_stat_txt := "战局：%d 场（胜率 %d%%） · 手操占比：%d%% · 撤回：%d 次 · 绝学/合击：%d/%d · 手柄操作：%d" % [
+		int(tel_sum.get("attempts", 0)),
+		int(tel_sum.get("win_rate_pct", 0)),
+		int(tel_sum.get("manual_ratio_pct", 100)),
+		int(tel_sum.get("undos", 0)),
+		int(tel_sum.get("ultimates", 0)),
+		int(tel_sum.get("duets", 0)),
+		int(tel_sum.get("gamepad_inputs", 0)),
+	]
+	var tel_lbl := _lbl(tel_stat_txt, 14, JADE, true)
+	tel_lbl.name = "TelemetrySummaryLabel"
+	tel_v.add_child(tel_lbl)
+	var tel_row := HBoxContainer.new()
+	tel_row.add_theme_constant_override("separation", 8)
+	tel_v.add_child(tel_row)
+	var copy_btn := _btn("复制试玩报告 JSON", "CopyTelemetryBtn", func() -> void:
+		var rep := Telemetry.export_report_json()
+		if DisplayServer.get_name() != "headless":
+			DisplayServer.clipboard_set(rep)
+		tel_lbl.text = "已复制 %d 字节匿名试玩报告至剪贴板，可直接粘贴反馈手感！" % rep.length()
+	, false)
+	tel_row.add_child(copy_btn)
+	tel_row.add_child(_btn("清空本地统计", "ClearTelemetryBtn", func() -> void:
+		Telemetry.clear_telemetry()
+		_rebuild()
+	, false))
+
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_ESCAPE:
+	if not visible:
+		return
+	if event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed and (event as InputEventJoypadButton).button_index == JOY_BUTTON_B:
+		accept_event()
+		closed.emit()
+		return
+	if event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_ESCAPE:
 		accept_event()
 		closed.emit()

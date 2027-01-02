@@ -81,6 +81,30 @@ func _init() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
+	if event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed:
+		var jb := (event as InputEventJoypadButton).button_index
+		if is_instance_valid(_onboarding_modal) and _onboarding_modal.visible:
+			if jb == JOY_BUTTON_B:
+				_close_onboarding_modal()
+				accept_event()
+			elif jb == JOY_BUTTON_A and is_instance_valid(_confirm_start):
+				_confirm_start.pressed.emit()
+				accept_event()
+			return
+		if jb == JOY_BUTTON_A:
+			var foc := get_viewport().gui_get_focus_owner() if get_viewport() != null else null
+			if foc is Button and (foc as Button).is_visible_in_tree():
+				(foc as Button).pressed.emit()
+				accept_event()
+			else:
+				var primary := find_child("ReleaseContinueBtn", true, false) as Button
+				if primary == null or not primary.visible:
+					primary = find_child("ReleaseNewJourneyBtn", true, false) as Button
+				if primary != null and primary.visible:
+					primary.grab_focus()
+					primary.pressed.emit()
+					accept_event()
+		return
 	if is_instance_valid(_onboarding_modal) and _onboarding_modal.visible and event is InputEventKey and event.pressed and not event.echo:
 		if (event as InputEventKey).keycode == KEY_ESCAPE:
 			_close_onboarding_modal()
@@ -377,8 +401,11 @@ func setup(ctx: Dictionary) -> void:
 		status_txt = "◆ 山门灯火尚温 · %s" % (cont_sum if not cont_sum.is_empty() else "可续前程")
 	elif not leg_badge.is_empty():
 		status_txt = "◆ " + leg_badge
+	else:
+		status_txt = "◆ 推荐首程：夜雨茶寮 → 蜀山三日 → 问天剑坛 · 支持键鼠 / 触控 / 手柄"
 	if not status_txt.is_empty():
 		var st_pill := PanelContainer.new()
+		st_pill.name = "ReleaseFirstHourRibbon"
 		st_pill.add_theme_stylebox_override("panel", _panel_style(Color(0.95, 0.92, 0.85, 0.90), Color("#9a8462"), 5, 1, 10, 5))
 		st_pill.add_child(_lbl(status_txt, 14, Color("#3a2d21"), true))
 		menu_col.add_child(st_pill)
@@ -748,7 +775,7 @@ func _build_onboarding_modal() -> void:
 	q_tag.add_theme_stylebox_override("panel", _panel_style(VERMILION, GOLD_BRIGHT, 1, 5, 8, 2))
 	q_tag.add_child(_lbl("操作速览", 14, CREAM_INK))
 	q_row.add_child(q_tag)
-	var q_desc := _lbl("移动: WASD/点地  ·  招式: 1-6/圆盘  ·  行囊: K  ·  倍速: X (0.5x-3x)  ·  视角: 右键/QE", 14, Color("#3e3124"), true)
+	var q_desc := _lbl("移动: WASD/点格  ·  招式: 1-6/F绝招  ·  视角: QE  ·  手柄: 十字键/A确认/B撤回/X换招", 14, Color("#3e3124"), true)
 	q_desc.name = "OnboardingQuickControlsLabel"
 	q_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	q_row.add_child(q_desc)

@@ -54,6 +54,7 @@ const ShushanPuzzleOverlay := preload("res://scripts/chapter1/shushan_puzzle_ove
 const WuxiaSettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
 const WuxiaVoiceStreamer := preload("res://scripts/chapter1/wuxia_voice_streamer.gd")
 const WuxiaSettingsOverlay := preload("res://scripts/chapter1/wuxia_settings_overlay.gd")
+const WuxiaPlaytestTelemetry := preload("res://scripts/chapter1/wuxia_playtest_telemetry.gd")
 const Hd2dStandeeFighter := preload("res://scripts/chapter1/hd2d_standee_fighter.gd")
 const RoamSilhouetteShadow := preload("res://scripts/chapter1/roam_silhouette_shadow.gd")
 const ChengduActor := preload("res://addons/cultivation_mode/chengdu_actor.gd")
@@ -263,7 +264,9 @@ func _init() -> void:
 		"zhou_xiaoman": 1.11,
 	}
 	court_illustration = preload("res://assets/art/tinglan/court-portrait.webp")
-	jiang_battle_model = preload("res://assets/art/sword_jiang/study.glb")
+	var jiang_glb := "res://assets/art/" + "sword_jiang/" + "study.glb"
+	if not OS.has_feature("web") and ResourceLoader.exists(jiang_glb):
+		jiang_battle_model = load(jiang_glb) as PackedScene
 	bridge_stage = StoneBridgeHd2dStage
 	wooden_courtyard_stage = CourtyardWoodenHd2dStage
 	trial_stage = BambooTrialHd2dStage
@@ -288,6 +291,7 @@ func _ready() -> void:
 	_music_director = WuxiaMusicDirector.new()
 	_music_director.name = "WuxiaMusicDirector"
 	add_child(_music_director)
+	WuxiaPlaytestTelemetry.record_session_start()
 	_ambient_soundscape = WuxiaAmbientSoundscape.new()
 	_ambient_soundscape.name = "WuxiaAmbientSoundscape"
 	add_child(_ambient_soundscape)
@@ -309,7 +313,23 @@ func _ready() -> void:
 
 
 func _prefetch_sword_arts_web() -> void:
-	CityPackStreamer.prefetch_sword_arts_pack(self)
+	if not OS.has_feature("web") or DisplayServer.get_name() == "headless":
+		return
+	# Defer background sword_arts.pck streaming by 2.5s so opening audio/voice manifests and first OST/voice clip get 100% bandwidth.
+	if get_node_or_null("SwordArtsDeferTimer") != null:
+		return
+	var t := Timer.new()
+	t.name = "SwordArtsDeferTimer"
+	t.one_shot = true
+	t.wait_time = 2.5
+	t.timeout.connect(func() -> void:
+		if is_instance_valid(t):
+			t.queue_free()
+		if is_inside_tree():
+			CityPackStreamer.prefetch_sword_arts_pack(self)
+	)
+	add_child(t)
+	t.start()
 
 
 func _prefetch_voice_manifest_web() -> void:
@@ -1808,7 +1828,22 @@ func _sync_music_suite() -> void:
 		return
 	if is_instance_valid(_story_theatre_overlay) and _story_theatre_overlay.visible:
 		var st_sid := str(_story_theatre_overlay.get("_scene_id"))
-		var st_suite := "autumn_drum_march" if ("courtyard" in st_sid or "tourney" in st_sid) else "shushan_spring_blossom"
+		WuxiaPlaytestTelemetry.record_screen_visit("story:" + st_sid)
+		var st_suite := "shushan_spring_blossom"
+		if "courtyard" in st_sid or "tourney" in st_sid:
+			st_suite = "autumn_drum_march"
+		elif "ch7_m7" in st_sid or "tianheng" in st_sid or "ch6_" in st_sid or "departure" in st_sid or "ch3_l3" in st_sid:
+			st_suite = "shushan_winter_frost"
+		elif "ch8_" in st_sid or "north_pass" in st_sid:
+			st_suite = "north_pass_anthem"
+		elif "ch0_" in st_sid:
+			st_suite = "shushan_autumn_maple"
+		elif "ch5_" in st_sid or "hangzhou" in st_sid:
+			st_suite = "hangzhou_westlake_rain"
+		elif "ch4_" in st_sid or "chengdu" in st_sid:
+			st_suite = "chengdu_jinjiang_breeze"
+		elif "two_cups" in st_sid or "tea" in st_sid:
+			st_suite = "two_cups_elegy"
 		_music_director.set_suite(st_suite)
 		_sync_ambient_soundscape(st_suite)
 		return
@@ -1835,6 +1870,7 @@ func _sync_music_suite() -> void:
 		_sync_ambient_soundscape(ch2_suite)
 		return
 	if _view_mode != "game" or _session == null:
+		WuxiaPlaytestTelemetry.record_screen_visit("title")
 		_music_director.set_suite("title_cloud_peaks")
 		_sync_ambient_soundscape("title_cloud_peaks")
 		return
@@ -2566,6 +2602,9 @@ func _close_formation() -> void:
 
 
 func _open_wentian_boss_view(board: WoodenSession.WoodenFormation, formal: bool) -> void:
+	if OS.has_feature("web") and not CityPackStreamer.is_sword_arts_ready():
+		CityPackStreamer.ensure_sword_arts_pack_overlay(self, _theme_resource, func() -> void: _open_wentian_boss_view(board, formal))
+		return
 	_last_battle_launch = {"kind": "wentian", "is_free": not formal}
 	_wentian_formal = formal
 	var view := WoodenView.new()
@@ -3979,6 +4018,9 @@ func _close_sandbox_arena_overlay() -> void:
 
 func _open_century_park() -> void:
 	if _input_busy or _is_performing() or is_instance_valid(_formation):
+		return
+	if OS.has_feature("web") and not CityPackStreamer.is_sword_arts_ready():
+		CityPackStreamer.ensure_sword_arts_pack_overlay(self, _theme_resource, func() -> void: _open_century_park())
 		return
 	if not is_instance_valid(_century_park_stage):
 		var park := CenturyParkStage.new()
@@ -7104,6 +7146,9 @@ func _open_song_grand_map_overlay(initial_landmark := "chengdu") -> void:
 		return
 	if is_instance_valid(_song_grand_map_overlay):
 		_close_song_grand_map_overlay()
+		return
+	if OS.has_feature("web") and not CityPackStreamer.is_sword_arts_ready():
+		CityPackStreamer.ensure_sword_arts_pack_overlay(self, _theme_resource, func() -> void: _open_song_grand_map_overlay(initial_landmark))
 		return
 	_close_system_menu_if_open()
 	_song_grand_map_overlay = XiakeSongGrandMapOverlay.new()

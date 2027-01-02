@@ -37,73 +37,34 @@ const TEX_JIANG_DORSAL_LOCOMOTION := preload("res://assets/art/chapter1_cast/jia
 const TEX_JIANG_DORSAL_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/jiang_dorsal_locomotion_normal.webp")
 const TEX_TINGLAN_LOCOMOTION := preload("res://assets/art/chapter1_cast/tinglan_locomotion.webp")
 const TEX_TINGLAN_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/tinglan_locomotion_normal.webp")
-const TEX_XIAOTANG_LOCOMOTION := preload("res://assets/art/chapter1_cast/xiaotang_locomotion.webp")
-const TEX_XIAOTANG_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/xiaotang_locomotion_normal.webp")
-const TEX_YUNZHOU_LOCOMOTION := preload("res://assets/art/chapter1_cast/yunzhou_locomotion.webp")
-const TEX_YUNZHOU_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/yunzhou_locomotion_normal.webp")
-const TEX_CHUXI_LOCOMOTION := preload("res://assets/art/chapter1_cast/chuxi_locomotion.webp")
-const TEX_CHUXI_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/chuxi_locomotion_normal.webp")
-const TEX_HONGYING_LOCOMOTION := preload("res://assets/art/chapter1_cast/hongying_locomotion.webp")
-const TEX_HONGYING_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/hongying_locomotion_normal.webp")
-const TEX_MOXIAOSHENG_LOCOMOTION := preload("res://assets/art/chapter1_cast/moxiaosheng_locomotion.webp")
-const TEX_MOXIAOSHENG_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/moxiaosheng_locomotion_normal.webp")
-const TEX_XIAOZHIGE_LOCOMOTION := preload("res://assets/art/chapter1_cast/xiaozhige_locomotion.webp")
-const TEX_XIAOZHIGE_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/xiaozhige_locomotion_normal.webp")
-const TEX_YE_ZHIXIAN_LOCOMOTION := preload("res://assets/art/chapter1_cast/ye_zhixian_locomotion.webp")
-const TEX_YE_ZHIXIAN_LOCOMOTION_NORM := preload("res://assets/art/chapter1_cast/ye_zhixian_locomotion_normal.webp")
 const TEX_POSES_JIANG := preload("res://assets/art/chapter1_cast/hd2d_poses_jiang.webp")
-const TEX_POSES_JIANG_NORM := preload("res://assets/art/chapter1_cast/hd2d_poses_jiang_normal.webp")
 const TEX_TINGLAN := preload("res://assets/art/tinglan/back-mountain.webp")
 const TEX_TINGLAN_NORM := preload("res://assets/art/tinglan/back-mountain_normal.webp")
 const TEX_XIAOTANG := preload("res://assets/art/chapter1_cast/disciple_xiaotang.webp")
-const TEX_XIAOTANG_NORM := preload("res://assets/art/chapter1_cast/disciple_xiaotang_normal.webp")
 const TEX_YUNZHOU := preload("res://assets/art/chapter1_cast/disciple_yunzhou.webp")
-const TEX_YUNZHOU_NORM := preload("res://assets/art/chapter1_cast/disciple_yunzhou_normal.webp")
-const TEX_ARCHER := preload("res://assets/art/chapter1_cast/enemy_jinjiang_archer.webp")
-const TEX_ARCHER_NORM := preload("res://assets/art/chapter1_cast/enemy_jinjiang_archer_normal.webp")
-const TEX_XIHU_SWORD := preload("res://assets/art/chapter1_cast/enemy_xihu_swordsman.webp")
-const TEX_XIHU_SWORD_NORM := preload("res://assets/art/chapter1_cast/enemy_xihu_swordsman_normal.webp")
 const TEX_LU_CHENZHOU := preload("res://assets/art/chapter1_cast/enemy_lu_chenzhou.webp")
-const TEX_LU_CHENZHOU_NORM := preload("res://assets/art/chapter1_cast/enemy_lu_chenzhou_normal.webp")
 const TEX_XIE_QINGQIU := preload("res://assets/art/chapter1_cast/enemy_xie_qingqiu.webp")
-const TEX_XIE_QINGQIU_NORM := preload("res://assets/art/chapter1_cast/enemy_xie_qingqiu_normal.webp")
 const TEX_GUANTAO := preload("res://assets/art/chapter1_cast/uncle_guantao.webp")
-const TEX_GUANTAO_NORM := preload("res://assets/art/chapter1_cast/uncle_guantao_normal.webp")
-const TEX_SHUSHAN_RIVAL := preload("res://assets/art/chapter1_cast/enemy_shushan_rival.webp")
-const TEX_SHUSHAN_RIVAL_NORM := preload("res://assets/art/chapter1_cast/enemy_shushan_rival_normal.webp")
-const TEX_WENTIAN_GUARDIAN := preload("res://assets/art/chapter1_cast/enemy_wentian_guardian.webp")
-const TEX_WENTIAN_GUARDIAN_NORM := preload("res://assets/art/chapter1_cast/enemy_wentian_guardian_normal.webp")
-const TEX_CHENGDU_ARTIFICER := preload("res://assets/art/chapter1_cast/enemy_chengdu_artificer.webp")
-const TEX_CHENGDU_ARTIFICER_NORM := preload("res://assets/art/chapter1_cast/enemy_chengdu_artificer_normal.webp")
-const TEX_HANGZHOU_MUSICIAN := preload("res://assets/art/chapter1_cast/enemy_hangzhou_musician.webp")
-const TEX_HANGZHOU_MUSICIAN_NORM := preload("res://assets/art/chapter1_cast/enemy_hangzhou_musician_normal.webp")
-const TEX_CANGXUAN_GUARD := preload("res://assets/art/chapter1_cast/enemy_cangxuan_guard.webp")
-const TEX_CANGXUAN_GUARD_NORM := preload("res://assets/art/chapter1_cast/enemy_cangxuan_guard_normal.webp")
 const TEX_RIVALS := preload("res://assets/art/shanxia_stone_bridge/token-sample.png")
 const TEX_RIVALS_NORM := preload("res://assets/art/shanxia_stone_bridge/token-sample_normal.webp")
 const TEX_COMBAT_POSES := preload("res://assets/art/chapter1_cast/hd2d_combat_poses.webp")
-const TEX_COMBAT_POSES_NORM := preload("res://assets/art/chapter1_cast/hd2d_combat_poses_normal.webp")
-const TEX_POSES_ALLIES := preload("res://assets/art/chapter1_cast/hd2d_poses_allies.webp")
-const TEX_POSES_ALLIES_NORM := preload("res://assets/art/chapter1_cast/hd2d_poses_allies_normal.webp")
-const TEX_POSES_RIVALS := preload("res://assets/art/chapter1_cast/hd2d_poses_rivals.webp")
-const TEX_POSES_RIVALS_NORM := preload("res://assets/art/chapter1_cast/hd2d_poses_rivals_normal.webp")
-const TEX_POSES_BOSSES := preload("res://assets/art/chapter1_cast/hd2d_poses_bosses.webp")
-const TEX_POSES_BOSSES_NORM := preload("res://assets/art/chapter1_cast/hd2d_poses_bosses_normal.webp")
-const TEX_POSES_HEROINES := preload("res://assets/art/chapter1_cast/hd2d_poses_heroines.webp")
-const TEX_POSES_HEROINES_NORM := preload("res://assets/art/chapter1_cast/hd2d_poses_heroines_normal.webp")
-const TEX_POSES_VILLAINS := preload("res://assets/art/chapter1_cast/hd2d_poses_villains.webp")
-const TEX_POSES_VILLAINS_NORM := preload("res://assets/art/chapter1_cast/hd2d_poses_villains_normal.webp")
-const TEX_POSES_PARK_BEASTS := preload("res://assets/art/chapter1_cast/hd2d_poses_park_beasts.webp")
-const TEX_POSES_PARK_BEASTS_NORM := preload("res://assets/art/chapter1_cast/hd2d_poses_park_beasts_normal.webp")
 const TEX_MO_MASK_PHASES := preload("res://assets/art/chapter1_cast/mo_mask_phases.webp")
 const TEX_YE_ZHIXIAN := preload("res://assets/art/v2/ye-zhixian-v2.png")
 const TEX_YE_ZHIXIAN_NORM := preload("res://assets/art/v2/ye-zhixian-v2_normal.webp")
-const TEX_BOSS_XUANXIAO := preload("res://assets/art/chapter1_cast/boss_xuanxiao.webp")
-const TEX_BOSS_XUANXIAO_NORM := preload("res://assets/art/chapter1_cast/boss_xuanxiao_normal.webp")
-const TEX_BOSS_CANGYUAN := preload("res://assets/art/chapter1_cast/boss_cangyuan.webp")
-const TEX_BOSS_CANGYUAN_NORM := preload("res://assets/art/chapter1_cast/boss_cangyuan_normal.webp")
-const TEX_PARK_UNIFIED_6 := preload("res://assets/art/chapter1_cast/park_unified_cast_6.webp")
-const TEX_PARK_UNIFIED_6_NORM := preload("res://assets/art/chapter1_cast/park_unified_cast_6_normal.webp")
+
+static var _cast_tex_cache: Dictionary = {}
+
+
+static func _cast_tex(leaf: String) -> Texture2D:
+	if _cast_tex_cache.has(leaf):
+		return _cast_tex_cache[leaf] as Texture2D
+	var p := "res://assets/art/" + "chapter1_cast/" + leaf
+	if ResourceLoader.exists(p):
+		var tex := load(p) as Texture2D
+		if tex != null:
+			_cast_tex_cache[leaf] = tex
+			return tex
+	return null
 
 const UPPERCUT_INK := Color("#ffe58f")
 const LUNGE_INK := Color("#ffcf7d")
@@ -1898,14 +1859,23 @@ func play_dramatic_cutin_fx(actor_idx: int, mode: String, accent_hex := "#ffe27a
 			trail_dt = 0.050
 			_slowmo_remaining = maxf(_slowmo_remaining, 0.14)
 			_slowmo_scale = minf(_slowmo_scale, 0.48)
+		"style_sig":
+			punch_strength = 0.145
+			trail_count = 6
+			trail_dt = 0.036
+			_slowmo_remaining = maxf(_slowmo_remaining, 0.18)
+			_slowmo_scale = minf(_slowmo_scale, 0.38)
 		"ult_opera":
 			punch_strength = 0.11
 			trail_count = 6
 			trail_dt = 0.032
-	_pulse_cinematic_camera(actor_pos, 0.78 if (is_boss or mode == "ult_iron") else 0.82, 0.70)
-	trigger_camera_punch(Vector3.UP, punch_strength, -punch_strength * 1.25, 0.40)
-	var hs := hitstop_override if hitstop_override > 0.0 else (0.085 if is_boss else 0.065)
+	var is_style_sig := mode == "style_sig"
+	_pulse_cinematic_camera(actor_pos, 0.75 if is_style_sig else (0.78 if (is_boss or mode == "ult_iron") else 0.82), 0.85 if is_style_sig else 0.70)
+	trigger_camera_punch(Vector3.UP, punch_strength, -punch_strength * 1.25, 0.44 if is_style_sig else 0.40)
+	var hs := hitstop_override if hitstop_override > 0.0 else (0.110 if is_style_sig else (0.085 if is_boss else 0.065))
 	_apply_global_hitstop(hs)
+	if DisplayServer.get_name() != "headless" and not Input.get_connected_joypads().is_empty():
+		Input.start_joy_vibration(0, 0.35 if is_style_sig else 0.25, 0.72 if (is_style_sig or is_boss) else 0.45, 0.22)
 	if _standees.has(actor_idx):
 		var st := _standees[actor_idx]
 		st.set_pose_explicit("finisher")
@@ -2782,9 +2752,9 @@ func refresh_companion_weapon_stance(unit_idx: int, weapon_variant: String) -> v
 		return
 	var row_i := _heroine_pose_row_idx(uid, weapon_variant)
 	var bp_map := [294.8, 265.2, 284.1, 290.6]
-	var poses := _make_7pose_row_sized(TEX_POSES_HEROINES, TEX_POSES_HEROINES_NORM, row_i, 384, 408, 396, float(bp_map[row_i]))
+	var poses := _make_7pose_row_sized(_cast_tex("hd2d_poses_heroines.webp"), _cast_tex("hd2d_poses_heroines_normal.webp"), row_i, 384, 408, 396, float(bp_map[row_i]))
 	var idle_reg := Rect2(0, row_i * 408 + 78, 384, 314)
-	_standees[unit_idx].update_attack_poses(poses, TEX_POSES_HEROINES, TEX_POSES_HEROINES_NORM, idle_reg)
+	_standees[unit_idx].update_attack_poses(poses, _cast_tex("hd2d_poses_heroines.webp"), _cast_tex("hd2d_poses_heroines_normal.webp"), idle_reg)
 
 
 func _standee_spec_for(index: int) -> Dictionary:
@@ -2797,7 +2767,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"weapon_style": "sword",
 			"animated_jiang_cycle": false,
 			"ink_contrast": 1.06,
-			"attack_poses": _make_7pose_row(TEX_POSES_JIANG, TEX_POSES_JIANG_NORM, 0, 409.0),
+			"attack_poses": _make_7pose_row(TEX_POSES_JIANG, _cast_tex("hd2d_poses_jiang_normal.webp"), 0, 409.0),
 			"locomotion_tex": TEX_JIANG_LOCOMOTION,
 			"locomotion_normal_tex": TEX_JIANG_LOCOMOTION_NORM,
 			"dorsal_idle_tex": TEX_JIANG_DORSAL_IDLE,
@@ -2814,14 +2784,14 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id == "xiaotang":
 		return {
-			"idle_tex": TEX_POSES_ALLIES,
-			"idle_normal_tex": TEX_POSES_ALLIES_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_allies.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_allies_normal.webp"),
 			"idle_region": Rect2(102, 88, 307, 425),
 			"weapon_style": "frost",
 			"ink_contrast": 1.06,
-			"attack_poses": _make_7pose_row(TEX_POSES_ALLIES, TEX_POSES_ALLIES_NORM, 0),
-			"locomotion_tex": TEX_XIAOTANG_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOTANG_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_allies.webp"), _cast_tex("hd2d_poses_allies_normal.webp"), 0),
+			"locomotion_tex": _cast_tex("xiaotang_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaotang_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -2832,14 +2802,14 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id == "yunzhou":
 		return {
-			"idle_tex": TEX_POSES_ALLIES,
-			"idle_normal_tex": TEX_POSES_ALLIES_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_allies.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_allies_normal.webp"),
 			"idle_region": Rect2(144, 632, 215, 426),
 			"weapon_style": "sword",
 			"ink_contrast": 1.06,
-			"attack_poses": _make_7pose_row(TEX_POSES_ALLIES, TEX_POSES_ALLIES_NORM, 1),
-			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_allies.webp"), _cast_tex("hd2d_poses_allies_normal.webp"), 1),
+			"locomotion_tex": _cast_tex("yunzhou_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("yunzhou_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -2852,15 +2822,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		var c_row := _heroine_pose_row_idx(id, str(unit.get("weapon_variant", "")))
 		var c_bpx := 265.2 if c_row == 1 else 294.8
 		return {
-			"idle_tex": TEX_POSES_HEROINES,
-			"idle_normal_tex": TEX_POSES_HEROINES_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_heroines.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_heroines_normal.webp"),
 			"idle_region": Rect2(0, c_row * 408 + 78, 384, 314),
 			"weapon_style": "lotus",
 			"ink_contrast": 1.05,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row_sized(TEX_POSES_HEROINES, TEX_POSES_HEROINES_NORM, c_row, 384, 408, 396, c_bpx),
-			"locomotion_tex": TEX_CHUXI_LOCOMOTION,
-			"locomotion_normal_tex": TEX_CHUXI_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row_sized(_cast_tex("hd2d_poses_heroines.webp"), _cast_tex("hd2d_poses_heroines_normal.webp"), c_row, 384, 408, 396, c_bpx),
+			"locomotion_tex": _cast_tex("chuxi_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("chuxi_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -2873,15 +2843,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		var h_row := _heroine_pose_row_idx(id, str(unit.get("weapon_variant", "")))
 		var h_bpx := 290.6 if h_row == 3 else 284.1
 		return {
-			"idle_tex": TEX_POSES_HEROINES,
-			"idle_normal_tex": TEX_POSES_HEROINES_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_heroines.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_heroines_normal.webp"),
 			"idle_region": Rect2(0, h_row * 408 + 78, 384, 314),
 			"weapon_style": "crimson_flame",
 			"ink_contrast": 1.08,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row_sized(TEX_POSES_HEROINES, TEX_POSES_HEROINES_NORM, h_row, 384, 408, 396, h_bpx),
-			"locomotion_tex": TEX_HONGYING_LOCOMOTION,
-			"locomotion_normal_tex": TEX_HONGYING_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row_sized(_cast_tex("hd2d_poses_heroines.webp"), _cast_tex("hd2d_poses_heroines_normal.webp"), h_row, 384, 408, 396, h_bpx),
+			"locomotion_tex": _cast_tex("hongying_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("hongying_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -2893,7 +2863,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if index == 1 or id == "tinglan":
 		return {
 			"idle_tex": TEX_COMBAT_POSES,
-			"idle_normal_tex": TEX_COMBAT_POSES_NORM,
+			"idle_normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"),
 			"idle_region": Rect2(103, 106, 471, 816),
 			"weapon_style": "frost",
 			"ink_contrast": 1.03,
@@ -2904,13 +2874,13 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"attack_poses": {
-				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(0, 0, 900, 926), "body_px": 816.0},
-				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(900, 0, 900, 926), "body_px": 816.0},
-				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(1800, 0, 900, 926), "body_px": 816.0},
-				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(2700, 0, 900, 926), "body_px": 816.0},
-				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(3600, 0, 900, 926), "body_px": 816.0},
-				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(4500, 0, 900, 926), "body_px": 816.0},
-				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(5400, 0, 900, 926), "body_px": 816.0},
+				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(0, 0, 900, 926), "body_px": 816.0},
+				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(900, 0, 900, 926), "body_px": 816.0},
+				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(1800, 0, 900, 926), "body_px": 816.0},
+				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(2700, 0, 900, 926), "body_px": 816.0},
+				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(3600, 0, 900, 926), "body_px": 816.0},
+				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(4500, 0, 900, 926), "body_px": 816.0},
+				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(5400, 0, 900, 926), "body_px": 816.0},
 			},
 			"natural_facing": 1.0,
 			"initial_facing": 1.0,
@@ -2919,7 +2889,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id == "fellow_tinglan":
 		return {
 			"idle_tex": TEX_COMBAT_POSES,
-			"idle_normal_tex": TEX_COMBAT_POSES_NORM,
+			"idle_normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"),
 			"idle_region": Rect2(103, 106, 471, 816),
 			"weapon_style": "frost",
 			"ink_contrast": 1.06,
@@ -2931,13 +2901,13 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"attack_poses": {
-				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(0, 0, 900, 926), "body_px": 816.0},
-				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(900, 0, 900, 926), "body_px": 816.0},
-				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(1800, 0, 900, 926), "body_px": 816.0},
-				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(2700, 0, 900, 926), "body_px": 816.0},
-				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(3600, 0, 900, 926), "body_px": 816.0},
-				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(4500, 0, 900, 926), "body_px": 816.0},
-				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(5400, 0, 900, 926), "body_px": 816.0},
+				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(0, 0, 900, 926), "body_px": 816.0},
+				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(900, 0, 900, 926), "body_px": 816.0},
+				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(1800, 0, 900, 926), "body_px": 816.0},
+				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(2700, 0, 900, 926), "body_px": 816.0},
+				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(3600, 0, 900, 926), "body_px": 816.0},
+				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(4500, 0, 900, 926), "body_px": 816.0},
+				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(5400, 0, 900, 926), "body_px": 816.0},
 			},
 			"natural_facing": 1.0,
 			"initial_facing": -1.0,
@@ -2945,15 +2915,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id == "fellow_xiaotang":
 		return {
-			"idle_tex": TEX_POSES_ALLIES,
-			"idle_normal_tex": TEX_POSES_ALLIES_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_allies.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_allies_normal.webp"),
 			"idle_region": Rect2(102, 88, 307, 425),
 			"weapon_style": "frost",
 			"ink_contrast": 1.06,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_ALLIES, TEX_POSES_ALLIES_NORM, 0),
-			"locomotion_tex": TEX_XIAOTANG_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOTANG_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_allies.webp"), _cast_tex("hd2d_poses_allies_normal.webp"), 0),
+			"locomotion_tex": _cast_tex("xiaotang_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaotang_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -2964,15 +2934,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id == "fellow_yunzhou":
 		return {
-			"idle_tex": TEX_POSES_ALLIES,
-			"idle_normal_tex": TEX_POSES_ALLIES_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_allies.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_allies_normal.webp"),
 			"idle_region": Rect2(144, 632, 215, 426),
 			"weapon_style": "sword",
 			"ink_contrast": 1.06,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_ALLIES, TEX_POSES_ALLIES_NORM, 1),
-			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_allies.webp"), _cast_tex("hd2d_poses_allies_normal.webp"), 1),
+			"locomotion_tex": _cast_tex("yunzhou_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("yunzhou_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -2983,15 +2953,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["jinjiang_archer", "ch2_chengdu_archer"]:
 		return {
-			"idle_tex": TEX_ARCHER,
-			"idle_normal_tex": TEX_ARCHER_NORM,
+			"idle_tex": _cast_tex("enemy_jinjiang_archer.webp"),
+			"idle_normal_tex": _cast_tex("enemy_jinjiang_archer_normal.webp"),
 			"idle_region": Rect2(18, 20, 697, 964),
 			"weapon_style": "staff",
 			"ink_contrast": 1.08,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_BOSSES, TEX_POSES_BOSSES_NORM, 2, 386.0),
-			"locomotion_tex": TEX_XIAOTANG_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOTANG_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_bosses.webp"), _cast_tex("hd2d_poses_bosses_normal.webp"), 2, 386.0),
+			"locomotion_tex": _cast_tex("xiaotang_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaotang_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3003,14 +2973,14 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id in ["xihu_flute_scholar", "hangzhou_musician", "court_corrupt_envoy"]:
 		return {
 			"idle_tex": TEX_XIE_QINGQIU,
-			"idle_normal_tex": TEX_XIE_QINGQIU_NORM,
+			"idle_normal_tex": _cast_tex("enemy_xie_qingqiu_normal.webp"),
 			"idle_region": Rect2(25, 25, 692, 950),
 			"weapon_style": "sword",
 			"ink_contrast": 1.08,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 1, 382.0),
-			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 1, 382.0),
+			"locomotion_tex": _cast_tex("yunzhou_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("yunzhou_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3021,15 +2991,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["boss_moxiaosheng", "ally_moxiaosheng"]:
 		return {
-			"idle_tex": TEX_POSES_VILLAINS,
-			"idle_normal_tex": TEX_POSES_VILLAINS_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_villains.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_villains_normal.webp"),
 			"idle_region": Rect2(0, 0, 384, 396),
 			"weapon_style": "mask_opera",
 			"ink_contrast": 1.12,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row_sized(TEX_POSES_VILLAINS, TEX_POSES_VILLAINS_NORM, 0, 384, 408, 396, 376.2),
-			"locomotion_tex": TEX_MOXIAOSHENG_LOCOMOTION,
-			"locomotion_normal_tex": TEX_MOXIAOSHENG_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row_sized(_cast_tex("hd2d_poses_villains.webp"), _cast_tex("hd2d_poses_villains_normal.webp"), 0, 384, 408, 396, 376.2),
+			"locomotion_tex": _cast_tex("moxiaosheng_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("moxiaosheng_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3040,15 +3010,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["boss_xiaozhige", "ally_xiaozhige"]:
 		return {
-			"idle_tex": TEX_POSES_VILLAINS,
-			"idle_normal_tex": TEX_POSES_VILLAINS_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_villains.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_villains_normal.webp"),
 			"idle_region": Rect2(0, 408, 384, 396),
 			"weapon_style": "heavy_iron",
 			"ink_contrast": 1.14,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row_sized(TEX_POSES_VILLAINS, TEX_POSES_VILLAINS_NORM, 1, 384, 408, 396, 358.8),
-			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row_sized(_cast_tex("hd2d_poses_villains.webp"), _cast_tex("hd2d_poses_villains_normal.webp"), 1, 384, 408, 396, 358.8),
+			"locomotion_tex": _cast_tex("xiaozhige_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaozhige_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3059,15 +3029,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["ch2_altar_guard", "north_heavy_vanguard"]:
 		return {
-			"idle_tex": TEX_BOSS_CANGYUAN,
-			"idle_normal_tex": TEX_BOSS_CANGYUAN_NORM,
+			"idle_tex": _cast_tex("boss_cangyuan.webp"),
+			"idle_normal_tex": _cast_tex("boss_cangyuan_normal.webp"),
 			"idle_region": Rect2(27, 27, 707, 946),
 			"weapon_style": "sword",
 			"ink_contrast": 1.10,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_BOSSES, TEX_POSES_BOSSES_NORM, 1, 380.0),
-			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_bosses.webp"), _cast_tex("hd2d_poses_bosses_normal.webp"), 1, 380.0),
+			"locomotion_tex": _cast_tex("xiaozhige_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaozhige_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3078,15 +3048,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["jiangnan_duelist", "fellow_herb_guard", "fellow_bamboo_scholar"]:
 		return {
-			"idle_tex": TEX_XIHU_SWORD,
-			"idle_normal_tex": TEX_XIHU_SWORD_NORM,
+			"idle_tex": _cast_tex("enemy_xihu_swordsman.webp"),
+			"idle_normal_tex": _cast_tex("enemy_xihu_swordsman_normal.webp"),
 			"idle_region": Rect2(26, 26, 696, 956),
 			"weapon_style": "sword",
 			"ink_contrast": 1.08,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 2, 383.0),
-			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 2, 383.0),
+			"locomotion_tex": _cast_tex("yunzhou_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("yunzhou_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3097,15 +3067,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["cliff_swordsman", "shushan_rival", "tourney_disciple_sword", "bamboo_duelist"]:
 		return {
-			"idle_tex": TEX_XIHU_SWORD,
-			"idle_normal_tex": TEX_XIHU_SWORD_NORM,
+			"idle_tex": _cast_tex("enemy_xihu_swordsman.webp"),
+			"idle_normal_tex": _cast_tex("enemy_xihu_swordsman_normal.webp"),
 			"idle_region": Rect2(26, 26, 696, 956),
 			"weapon_style": "sword",
 			"ink_contrast": 1.08,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 2, 383.0),
-			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 2, 383.0),
+			"locomotion_tex": _cast_tex("yunzhou_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("yunzhou_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3116,15 +3086,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["wentian_guardian", "tourney_master_guest"]:
 		return {
-			"idle_tex": TEX_POSES_ALLIES,
-			"idle_normal_tex": TEX_POSES_ALLIES_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_allies.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_allies_normal.webp"),
 			"idle_region": Rect2(125, 1177, 241, 424),
 			"weapon_style": "sword",
 			"ink_contrast": 1.10,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_ALLIES, TEX_POSES_ALLIES_NORM, 2, 424.0),
-			"locomotion_tex": TEX_YE_ZHIXIAN_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YE_ZHIXIAN_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_allies.webp"), _cast_tex("hd2d_poses_allies_normal.webp"), 2, 424.0),
+			"locomotion_tex": _cast_tex("ye_zhixian_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("ye_zhixian_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3135,15 +3105,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["situ_qingmo", "ally_situ_qingmo"]:
 		return {
-			"idle_tex": TEX_POSES_ALLIES,
-			"idle_normal_tex": TEX_POSES_ALLIES_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_allies.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_allies_normal.webp"),
 			"idle_region": Rect2(125, 1177, 241, 424),
 			"weapon_style": "sword",
 			"ink_contrast": 1.12,
 			"tint": Color(0.92, 0.96, 1.0, 1.0),
-			"attack_poses": _make_7pose_row(TEX_POSES_ALLIES, TEX_POSES_ALLIES_NORM, 2, 424.0),
-			"locomotion_tex": TEX_YE_ZHIXIAN_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YE_ZHIXIAN_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_allies.webp"), _cast_tex("hd2d_poses_allies_normal.webp"), 2, 424.0),
+			"locomotion_tex": _cast_tex("ye_zhixian_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("ye_zhixian_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3155,14 +3125,14 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id in ["li_cangya", "ally_li_cangya"]:
 		return {
 			"idle_tex": TEX_LU_CHENZHOU,
-			"idle_normal_tex": TEX_LU_CHENZHOU_NORM,
+			"idle_normal_tex": _cast_tex("enemy_lu_chenzhou_normal.webp"),
 			"idle_region": Rect2(25, 25, 777, 950),
 			"weapon_style": "blade",
 			"ink_contrast": 1.14,
 			"tint": Color(0.94, 0.93, 0.96, 1.0),
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 0, 380.0),
-			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 0, 380.0),
+			"locomotion_tex": _cast_tex("xiaozhige_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaozhige_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3173,15 +3143,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["canglan_ke", "ally_canglan_ke"]:
 		return {
-			"idle_tex": TEX_XIHU_SWORD,
-			"idle_normal_tex": TEX_XIHU_SWORD_NORM,
+			"idle_tex": _cast_tex("enemy_xihu_swordsman.webp"),
+			"idle_normal_tex": _cast_tex("enemy_xihu_swordsman_normal.webp"),
 			"idle_region": Rect2(26, 26, 696, 956),
 			"weapon_style": "sword",
 			"ink_contrast": 1.10,
 			"tint": Color(0.90, 0.98, 1.0, 1.0),
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 1, 382.0),
-			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 1, 382.0),
+			"locomotion_tex": _cast_tex("yunzhou_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("yunzhou_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3193,25 +3163,25 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id == "chisong_zi":
 		return {
 			"idle_tex": TEX_COMBAT_POSES,
-			"idle_normal_tex": TEX_COMBAT_POSES_NORM,
+			"idle_normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"),
 			"idle_region": Rect2(107, 2086, 609, 738),
 			"weapon_style": "blade",
 			"ink_contrast": 1.12,
 			"tint": Color(1.0, 0.93, 0.88, 1.0),
-			"locomotion_tex": TEX_MOXIAOSHENG_LOCOMOTION,
-			"locomotion_normal_tex": TEX_MOXIAOSHENG_LOCOMOTION_NORM,
+			"locomotion_tex": _cast_tex("moxiaosheng_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("moxiaosheng_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"attack_poses": {
-				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(0, 1920, 900, 926), "body_px": 738.0},
-				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(900, 1920, 900, 926), "body_px": 738.0},
-				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(1800, 1920, 900, 926), "body_px": 738.0},
-				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(2700, 1920, 900, 926), "body_px": 738.0},
-				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(3600, 1920, 900, 926), "body_px": 738.0},
-				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(4500, 1920, 900, 926), "body_px": 738.0},
-				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(5400, 1920, 900, 926), "body_px": 738.0},
+				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(0, 1920, 900, 926), "body_px": 738.0},
+				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(900, 1920, 900, 926), "body_px": 738.0},
+				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(1800, 1920, 900, 926), "body_px": 738.0},
+				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(2700, 1920, 900, 926), "body_px": 738.0},
+				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(3600, 1920, 900, 926), "body_px": 738.0},
+				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(4500, 1920, 900, 926), "body_px": 738.0},
+				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(5400, 1920, 900, 926), "body_px": 738.0},
 			},
 			"natural_facing": -1.0,
 			"initial_facing": -1.0,
@@ -3220,12 +3190,12 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id in ["hua_qianluo", "ally_hua_qianluo"]:
 		return {
 			"idle_tex": TEX_XIE_QINGQIU,
-			"idle_normal_tex": TEX_XIE_QINGQIU_NORM,
+			"idle_normal_tex": _cast_tex("enemy_xie_qingqiu_normal.webp"),
 			"idle_region": Rect2(25, 25, 692, 950),
 			"weapon_style": "blade",
 			"ink_contrast": 1.12,
 			"tint": Color(1.0, 0.91, 0.93, 1.0),
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 1, 382.0),
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 1, 382.0),
 			"locomotion_tex": TEX_TINGLAN_LOCOMOTION,
 			"locomotion_normal_tex": TEX_TINGLAN_LOCOMOTION_NORM,
 			"locomotion_cell_size": Vector2(256.0, 288.0),
@@ -3238,15 +3208,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id == "pei_qingci":
 		return {
-			"idle_tex": TEX_XIHU_SWORD,
-			"idle_normal_tex": TEX_XIHU_SWORD_NORM,
+			"idle_tex": _cast_tex("enemy_xihu_swordsman.webp"),
+			"idle_normal_tex": _cast_tex("enemy_xihu_swordsman_normal.webp"),
 			"idle_region": Rect2(26, 26, 696, 956),
 			"weapon_style": "sword",
 			"ink_contrast": 1.08,
 			"tint": Color(0.93, 1.0, 0.95, 1.0),
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 2, 383.0),
-			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 2, 383.0),
+			"locomotion_tex": _cast_tex("yunzhou_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("yunzhou_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3258,14 +3228,14 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id == "liu_qianshang":
 		return {
 			"idle_tex": TEX_LU_CHENZHOU,
-			"idle_normal_tex": TEX_LU_CHENZHOU_NORM,
+			"idle_normal_tex": _cast_tex("enemy_lu_chenzhou_normal.webp"),
 			"idle_region": Rect2(25, 25, 777, 950),
 			"weapon_style": "sword",
 			"ink_contrast": 1.10,
 			"tint": Color(0.93, 0.99, 0.96, 1.0),
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 0, 380.0),
-			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 0, 380.0),
+			"locomotion_tex": _cast_tex("xiaozhige_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaozhige_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3277,12 +3247,12 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id in ["shen_qiushui", "ally_shen_qiushui"]:
 		return {
 			"idle_tex": TEX_XIE_QINGQIU,
-			"idle_normal_tex": TEX_XIE_QINGQIU_NORM,
+			"idle_normal_tex": _cast_tex("enemy_xie_qingqiu_normal.webp"),
 			"idle_region": Rect2(25, 25, 692, 950),
 			"weapon_style": "sword",
 			"ink_contrast": 1.10,
 			"tint": Color(1.0, 0.94, 0.91, 1.0),
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 1, 382.0),
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 1, 382.0),
 			"locomotion_tex": TEX_TINGLAN_LOCOMOTION,
 			"locomotion_normal_tex": TEX_TINGLAN_LOCOMOTION_NORM,
 			"locomotion_cell_size": Vector2(256.0, 288.0),
@@ -3296,12 +3266,12 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id == "ch2_xie_qingqiu":
 		return {
 			"idle_tex": TEX_XIE_QINGQIU,
-			"idle_normal_tex": TEX_XIE_QINGQIU_NORM,
+			"idle_normal_tex": _cast_tex("enemy_xie_qingqiu_normal.webp"),
 			"idle_region": Rect2(25, 25, 692, 950),
 			"weapon_style": "sword",
 			"ink_contrast": 1.10,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 1, 382.0),
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 1, 382.0),
 			"locomotion_tex": TEX_TINGLAN_LOCOMOTION,
 			"locomotion_normal_tex": TEX_TINGLAN_LOCOMOTION_NORM,
 			"locomotion_cell_size": Vector2(256.0, 288.0),
@@ -3315,14 +3285,14 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id in ["ch2_lu_chenzhou", "rival_lu_chenzhou", "north_iron_general"]:
 		return {
 			"idle_tex": TEX_LU_CHENZHOU,
-			"idle_normal_tex": TEX_LU_CHENZHOU_NORM,
+			"idle_normal_tex": _cast_tex("enemy_lu_chenzhou_normal.webp"),
 			"idle_region": Rect2(25, 25, 777, 950),
 			"weapon_style": "blade",
 			"ink_contrast": 1.12,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 0, 380.0),
-			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 0, 380.0),
+			"locomotion_tex": _cast_tex("xiaozhige_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaozhige_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3333,15 +3303,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["ch2_guantao_master", "fellow_guantao", "tourney_elder_guantao"]:
 		return {
-			"idle_tex": TEX_POSES_ALLIES,
-			"idle_normal_tex": TEX_POSES_ALLIES_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_allies.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_allies_normal.webp"),
 			"idle_region": Rect2(125, 1177, 241, 424),
 			"weapon_style": "sword",
 			"ink_contrast": 1.10,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_ALLIES, TEX_POSES_ALLIES_NORM, 2, 424.0),
-			"locomotion_tex": TEX_YE_ZHIXIAN_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YE_ZHIXIAN_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_allies.webp"), _cast_tex("hd2d_poses_allies_normal.webp"), 2, 424.0),
+			"locomotion_tex": _cast_tex("ye_zhixian_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("ye_zhixian_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3353,25 +3323,25 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id in ["staff_disciple", "fellow_tinglan_guard", "fellow_guantao_disciple", "market_brawler", "bamboo_staff", "tourney_disciple_staff", "tourney_guard_staff"]:
 		return {
 			"idle_tex": TEX_COMBAT_POSES,
-			"idle_normal_tex": TEX_COMBAT_POSES_NORM,
+			"idle_normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"),
 			"idle_region": Rect2(145, 1121, 665, 744),
 			"weapon_style": "staff",
 			"ink_contrast": 1.06,
 			"tint": Color.WHITE,
-			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"locomotion_tex": _cast_tex("yunzhou_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("yunzhou_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"attack_poses": {
-				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(0, 960, 900, 926), "body_px": 744.0},
-				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(900, 960, 900, 926), "body_px": 744.0},
-				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(1800, 960, 900, 926), "body_px": 744.0},
-				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(2700, 960, 900, 926), "body_px": 744.0},
-				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(3600, 960, 900, 926), "body_px": 744.0},
-				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(4500, 960, 900, 926), "body_px": 744.0},
-				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(5400, 960, 900, 926), "body_px": 744.0},
+				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(0, 960, 900, 926), "body_px": 744.0},
+				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(900, 960, 900, 926), "body_px": 744.0},
+				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(1800, 960, 900, 926), "body_px": 744.0},
+				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(2700, 960, 900, 926), "body_px": 744.0},
+				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(3600, 960, 900, 926), "body_px": 744.0},
+				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(4500, 960, 900, 926), "body_px": 744.0},
+				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(5400, 960, 900, 926), "body_px": 744.0},
 			},
 			"natural_facing": -1.0,
 			"initial_facing": -1.0,
@@ -3380,25 +3350,25 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id == "fire_artificer":
 		return {
 			"idle_tex": TEX_COMBAT_POSES,
-			"idle_normal_tex": TEX_COMBAT_POSES_NORM,
+			"idle_normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"),
 			"idle_region": Rect2(107, 2086, 609, 738),
 			"weapon_style": "blade",
 			"ink_contrast": 1.10,
 			"tint": Color.WHITE,
-			"locomotion_tex": TEX_MOXIAOSHENG_LOCOMOTION,
-			"locomotion_normal_tex": TEX_MOXIAOSHENG_LOCOMOTION_NORM,
+			"locomotion_tex": _cast_tex("moxiaosheng_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("moxiaosheng_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"attack_poses": {
-				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(0, 1920, 900, 926), "body_px": 738.0},
-				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(900, 1920, 900, 926), "body_px": 738.0},
-				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(1800, 1920, 900, 926), "body_px": 738.0},
-				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(2700, 1920, 900, 926), "body_px": 738.0},
-				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(3600, 1920, 900, 926), "body_px": 738.0},
-				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(4500, 1920, 900, 926), "body_px": 738.0},
-				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(5400, 1920, 900, 926), "body_px": 738.0},
+				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(0, 1920, 900, 926), "body_px": 738.0},
+				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(900, 1920, 900, 926), "body_px": 738.0},
+				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(1800, 1920, 900, 926), "body_px": 738.0},
+				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(2700, 1920, 900, 926), "body_px": 738.0},
+				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(3600, 1920, 900, 926), "body_px": 738.0},
+				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(4500, 1920, 900, 926), "body_px": 738.0},
+				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(5400, 1920, 900, 926), "body_px": 738.0},
 			},
 			"natural_facing": -1.0,
 			"initial_facing": -1.0,
@@ -3407,25 +3377,25 @@ func _standee_spec_for(index: int) -> Dictionary:
 	if id in ["blade_disciple", "cliff_apprentice", "tourney_qingcheng_blade", "market_cutthroat", "rival_acolyte"]:
 		return {
 			"idle_tex": TEX_COMBAT_POSES,
-			"idle_normal_tex": TEX_COMBAT_POSES_NORM,
+			"idle_normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"),
 			"idle_region": Rect2(107, 2086, 609, 738),
 			"weapon_style": "blade",
 			"ink_contrast": 1.06,
 			"tint": Color.WHITE,
-			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"locomotion_tex": _cast_tex("xiaozhige_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaozhige_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
 			"locomotion_run_frames": 6,
 			"attack_poses": {
-				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(0, 1920, 900, 926), "body_px": 738.0},
-				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(900, 1920, 900, 926), "body_px": 738.0},
-				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(1800, 1920, 900, 926), "body_px": 738.0},
-				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(2700, 1920, 900, 926), "body_px": 738.0},
-				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(3600, 1920, 900, 926), "body_px": 738.0},
-				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(4500, 1920, 900, 926), "body_px": 738.0},
-				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": TEX_COMBAT_POSES_NORM, "region": Rect2(5400, 1920, 900, 926), "body_px": 738.0},
+				"windup": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(0, 1920, 900, 926), "body_px": 738.0},
+				"strike_a": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(900, 1920, 900, 926), "body_px": 738.0},
+				"strike_b": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(1800, 1920, 900, 926), "body_px": 738.0},
+				"finisher": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(2700, 1920, 900, 926), "body_px": 738.0},
+				"turn_back": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(3600, 1920, 900, 926), "body_px": 738.0},
+				"guard_brace": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(4500, 1920, 900, 926), "body_px": 738.0},
+				"hit_recoil": {"tex": TEX_COMBAT_POSES, "normal_tex": _cast_tex("hd2d_combat_poses_normal.webp"), "region": Rect2(5400, 1920, 900, 926), "body_px": 738.0},
 			},
 			"natural_facing": -1.0,
 			"initial_facing": -1.0,
@@ -3433,15 +3403,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["mentor_ye", "ye_zhixian"]:
 		return {
-			"idle_tex": TEX_PARK_UNIFIED_6,
-			"idle_normal_tex": TEX_PARK_UNIFIED_6_NORM,
+			"idle_tex": _cast_tex("park_unified_cast_6.webp"),
+			"idle_normal_tex": _cast_tex("park_unified_cast_6_normal.webp"),
 			"idle_region": Rect2(72, 24, 111, 282),
 			"weapon_style": "sword",
 			"ink_contrast": 1.08,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_ALLIES, TEX_POSES_ALLIES_NORM, 2),
-			"locomotion_tex": TEX_YE_ZHIXIAN_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YE_ZHIXIAN_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_allies.webp"), _cast_tex("hd2d_poses_allies_normal.webp"), 2),
+			"locomotion_tex": _cast_tex("ye_zhixian_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("ye_zhixian_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3452,15 +3422,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id == "boss_xuanxiao":
 		return {
-			"idle_tex": TEX_BOSS_XUANXIAO,
-			"idle_normal_tex": TEX_BOSS_XUANXIAO_NORM,
+			"idle_tex": _cast_tex("boss_xuanxiao.webp"),
+			"idle_normal_tex": _cast_tex("boss_xuanxiao_normal.webp"),
 			"idle_region": Rect2(19, 26, 709, 960),
 			"weapon_style": "frost",
 			"ink_contrast": 1.14,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_BOSSES, TEX_POSES_BOSSES_NORM, 0, 385.0),
-			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_bosses.webp"), _cast_tex("hd2d_poses_bosses_normal.webp"), 0, 385.0),
+			"locomotion_tex": _cast_tex("xiaozhige_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaozhige_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3471,15 +3441,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id == "ch2_cangyuan_boss":
 		return {
-			"idle_tex": TEX_BOSS_CANGYUAN,
-			"idle_normal_tex": TEX_BOSS_CANGYUAN_NORM,
+			"idle_tex": _cast_tex("boss_cangyuan.webp"),
+			"idle_normal_tex": _cast_tex("boss_cangyuan_normal.webp"),
 			"idle_region": Rect2(27, 27, 707, 946),
 			"weapon_style": "sword",
 			"ink_contrast": 1.14,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_BOSSES, TEX_POSES_BOSSES_NORM, 1, 380.0),
-			"locomotion_tex": TEX_XIAOZHIGE_LOCOMOTION,
-			"locomotion_normal_tex": TEX_XIAOZHIGE_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_bosses.webp"), _cast_tex("hd2d_poses_bosses_normal.webp"), 1, 380.0),
+			"locomotion_tex": _cast_tex("xiaozhige_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("xiaozhige_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,
@@ -3490,26 +3460,26 @@ func _standee_spec_for(index: int) -> Dictionary:
 		}
 	if id in ["park_rabbit", "park_rabbit_b"]:
 		return {
-			"idle_tex": TEX_POSES_PARK_BEASTS,
-			"idle_normal_tex": TEX_POSES_PARK_BEASTS_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_park_beasts.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_park_beasts_normal.webp"),
 			"idle_region": Rect2(0, 0, 256, 256),
 			"weapon_style": "frost",
 			"ink_contrast": 1.06,
 			"tint": Color.WHITE,
-			"attack_poses": _make_4pose_beast_row(TEX_POSES_PARK_BEASTS, TEX_POSES_PARK_BEASTS_NORM, 0, 196.0),
+			"attack_poses": _make_4pose_beast_row(_cast_tex("hd2d_poses_park_beasts.webp"), _cast_tex("hd2d_poses_park_beasts_normal.webp"), 0, 196.0),
 			"natural_facing": -1.0,
 			"initial_facing": -1.0,
 			"height": 1.18,
 		}
 	if id == "park_snake":
 		return {
-			"idle_tex": TEX_POSES_PARK_BEASTS,
-			"idle_normal_tex": TEX_POSES_PARK_BEASTS_NORM,
+			"idle_tex": _cast_tex("hd2d_poses_park_beasts.webp"),
+			"idle_normal_tex": _cast_tex("hd2d_poses_park_beasts_normal.webp"),
 			"idle_region": Rect2(0, 256, 256, 256),
 			"weapon_style": "lotus",
 			"ink_contrast": 1.06,
 			"tint": Color.WHITE,
-			"attack_poses": _make_4pose_beast_row(TEX_POSES_PARK_BEASTS, TEX_POSES_PARK_BEASTS_NORM, 1, 196.0),
+			"attack_poses": _make_4pose_beast_row(_cast_tex("hd2d_poses_park_beasts.webp"), _cast_tex("hd2d_poses_park_beasts_normal.webp"), 1, 196.0),
 			"natural_facing": -1.0,
 			"initial_facing": -1.0,
 			"height": 1.24,
@@ -3521,7 +3491,7 @@ func _standee_spec_for(index: int) -> Dictionary:
 			"weapon_style": "sword",
 			"ink_contrast": 1.10,
 			"tint": Color(0.84, 0.94, 1.0, 1.0),
-			"attack_poses": _make_7pose_row(TEX_POSES_JIANG, TEX_POSES_JIANG_NORM, 0, 409.0),
+			"attack_poses": _make_7pose_row(TEX_POSES_JIANG, _cast_tex("hd2d_poses_jiang_normal.webp"), 0, 409.0),
 			"locomotion_tex": TEX_JIANG_LOCOMOTION,
 			"locomotion_normal_tex": TEX_JIANG_LOCOMOTION_NORM,
 			"dorsal_idle_tex": TEX_JIANG_DORSAL_IDLE,
@@ -3540,15 +3510,15 @@ func _standee_spec_for(index: int) -> Dictionary:
 	var is_cargo_obj := bool(unit.get("cargo", false)) or bool(unit.get("is_barricade", false))
 	if not is_cargo_obj and id not in ["wooden_gate", "pine_gate", "basket", "bridge_rail", "cargo_crate"] and "栅" not in uname and "栏" not in uname and "箱" not in uname and "台" not in uname and "木人" not in uname:
 		return {
-			"idle_tex": TEX_XIHU_SWORD,
-			"idle_normal_tex": TEX_XIHU_SWORD_NORM,
+			"idle_tex": _cast_tex("enemy_xihu_swordsman.webp"),
+			"idle_normal_tex": _cast_tex("enemy_xihu_swordsman_normal.webp"),
 			"idle_region": Rect2(26, 26, 696, 956),
 			"weapon_style": "sword",
 			"ink_contrast": 1.08,
 			"tint": Color.WHITE,
-			"attack_poses": _make_7pose_row(TEX_POSES_RIVALS, TEX_POSES_RIVALS_NORM, 2, 383.0),
-			"locomotion_tex": TEX_YUNZHOU_LOCOMOTION,
-			"locomotion_normal_tex": TEX_YUNZHOU_LOCOMOTION_NORM,
+			"attack_poses": _make_7pose_row(_cast_tex("hd2d_poses_rivals.webp"), _cast_tex("hd2d_poses_rivals_normal.webp"), 2, 383.0),
+			"locomotion_tex": _cast_tex("yunzhou_locomotion.webp"),
+			"locomotion_normal_tex": _cast_tex("yunzhou_locomotion_normal.webp"),
 			"locomotion_cell_size": Vector2(256.0, 288.0),
 			"locomotion_body_px": 236.0,
 			"locomotion_walk_frames": 6,

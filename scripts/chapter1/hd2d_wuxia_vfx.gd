@@ -7,8 +7,18 @@ class_name Hd2dWuxiaVfx
 ## synchronized to character stances, weapon trajectories, and footwork — avoiding cluttered
 ## 3D neon geometry that obscures character performance.
 
-const TEX_VFX_STRIPS := preload("res://assets/art/chapter1_cast/hd2d_martial_vfx_strips.webp")
 const SettingsStore := preload("res://scripts/chapter1/wuxia_settings_store.gd")
+
+static var _vfx_strips_tex: Texture2D = null
+
+
+static func _get_vfx_strips_tex() -> Texture2D:
+	if _vfx_strips_tex != null:
+		return _vfx_strips_tex
+	var p := "res://assets/art/" + "chapter1_cast/" + "hd2d_martial_vfx_strips.webp"
+	if ResourceLoader.exists(p):
+		_vfx_strips_tex = load(p) as Texture2D
+	return _vfx_strips_tex
 
 const STRIP_ROWS := {
 	"slash_arc": 0,
@@ -806,6 +816,9 @@ func spawn_2d_strip(
 ) -> void:
 	if _world == null or not STRIP_ROWS.has(strip_name):
 		return
+	var strip_tex := _get_vfx_strips_tex()
+	if strip_tex == null:
+		return
 	var row := int(STRIP_ROWS[strip_name])
 	var holder := Node3D.new()
 	var parent_node: Node3D = attach_parent if (attach_parent != null and is_instance_valid(attach_parent)) else _world
@@ -820,7 +833,7 @@ func spawn_2d_strip(
 	qmesh.size = quad_size
 	var mat := ShaderMaterial.new()
 	mat.shader = _ink_vfx_shader
-	mat.set_shader_parameter("strip_tex", TEX_VFX_STRIPS)
+	mat.set_shader_parameter("strip_tex", strip_tex)
 	mat.set_shader_parameter("uv_rect", Vector4(0.0, float(row) * 0.125, 0.125, 0.125))
 	mat.set_shader_parameter("flip_h", facing_sign < 0.0)
 	mat.set_shader_parameter("qi_color", qi_color)

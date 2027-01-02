@@ -7,7 +7,7 @@ class_name CityPackStreamer
 ##    当玩家首次点击「成都城」或「杭州城」时，经由 HTTPRequest 按需流式下载对应分包（.pck），
 ##    调用 ProjectSettings.load_resource_pack 挂载后无缝入城。
 
-const STREAM_VERSION := "cities12"
+const STREAM_VERSION := "cities13"
 
 const NEW_SCENIC_PLATE_PACK: Dictionary = {
 	"stage_shushan_cangjing": {"pack": "sword_arts", "file": "plate_shushan_cangjing.webp"},
@@ -124,9 +124,11 @@ static func ensure_city_loaded(parent: Node, city_id: String, theme_res: Theme, 
 
 
 static func is_sword_arts_ready() -> bool:
+	var extra_probe := "res://assets/art/" + "chapter1_cast/" + "hd2d_poses_heroines.webp"
 	return (
 		ResourceLoader.exists("res://assets/art/jiang_sword_cycle/action-chuanyun/atlas-00.png")
 		and ResourceLoader.exists("res://assets/art/ending_cgs/cg_story_north_pass_snow.webp")
+		and ResourceLoader.exists(extra_probe)
 	)
 
 
@@ -138,6 +140,31 @@ static func ensure_sword_arts_loaded(parent: Node, on_ready: Callable) -> void:
 	if on_ready.is_valid():
 		_sword_arts_callbacks.append(on_ready)
 	prefetch_sword_arts_pack(parent)
+
+
+static func ensure_sword_arts_pack_overlay(parent: Node, theme_res: Theme, on_ready: Callable, on_cancel: Callable = Callable()) -> void:
+	if not OS.has_feature("web") or is_sword_arts_ready():
+		if on_ready.is_valid():
+			on_ready.call()
+		return
+	var ram_path := "/tmp/stream_sword_arts_%s.pck" % STREAM_VERSION
+	if FileAccess.file_exists(ram_path):
+		if ProjectSettings.load_resource_pack(ram_path, false) and is_sword_arts_ready():
+			_register_pack_uids()
+			if on_ready.is_valid():
+				on_ready.call()
+			return
+	if is_instance_valid(_current_loader):
+		if on_ready.is_valid():
+			_sword_arts_callbacks.append(on_ready)
+		return
+	var overlay := new()
+	overlay.name = "SwordArtsPackStreamOverlay"
+	if theme_res != null:
+		overlay.theme = theme_res
+	_current_loader = overlay
+	parent.add_child(overlay)
+	overlay._begin_stream("sword_arts", ram_path, on_ready, on_cancel)
 
 
 static func is_stage_plate_ready(stage_id: String) -> bool:
@@ -256,6 +283,7 @@ static func prefetch_sword_arts_pack(parent: Node) -> void:
 	var http := HTTPRequest.new()
 	http.name = "SwordArtsPrefetchHttp"
 	http.use_threads = false
+	http.accept_gzip = false
 	http.download_chunk_size = 4194304
 	http.download_file = cached_path
 	http.timeout = 90.0
@@ -375,6 +403,7 @@ func _begin_stream(city_id: String, user_path: String, on_ready: Callable, on_ca
 
 	_http = HTTPRequest.new()
 	_http.use_threads = false
+	_http.accept_gzip = false
 	_http.download_chunk_size = 4194304
 	_http.download_file = _pck_user_path
 	add_child(_http)
