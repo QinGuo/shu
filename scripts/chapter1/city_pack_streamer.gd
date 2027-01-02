@@ -329,11 +329,31 @@ func _begin_stream(city_id: String, user_path: String, on_ready: Callable, on_ca
 	card.add_child(vb)
 
 	var city_title := "扁舟顺锦江南下 · 载入成都城长卷" if city_id == "chengdu" else ("剑匣启封 · 载入蜀山秘境画卷" if city_id == "sword_arts" else "画舫东赴钱塘 · 载入杭州城长卷")
+	var accent_col := Color("#c87248") if city_id == "chengdu" else (Color("#5e8f8b") if city_id == "sword_arts" else Color("#4a809c"))
+	var badge_text := "锦官 · 分卷" if city_id == "chengdu" else ("蜀山 · 秘卷" if city_id == "sword_arts" else "钱塘 · 分卷")
+	var hdr_row := HBoxContainer.new()
+	hdr_row.add_theme_constant_override("separation", 10)
+	vb.add_child(hdr_row)
+	var badge := Label.new()
+	badge.text = badge_text
+	badge.add_theme_font_size_override("font_size", 14)
+	badge.add_theme_color_override("font_color", Color("#fff9ee"))
+	var badge_bg := StyleBoxFlat.new()
+	badge_bg.bg_color = accent_col
+	badge_bg.border_color = Color("#e8c87e")
+	badge_bg.set_border_width_all(1)
+	badge_bg.set_corner_radius_all(4)
+	badge_bg.content_margin_left = 8
+	badge_bg.content_margin_right = 8
+	badge_bg.content_margin_top = 2
+	badge_bg.content_margin_bottom = 2
+	badge.add_theme_stylebox_override("normal", badge_bg)
+	hdr_row.add_child(badge)
 	var title := Label.new()
 	title.text = city_title
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", INK)
-	vb.add_child(title)
+	hdr_row.add_child(title)
 
 	var sub := Label.new()
 	sub.text = "首次入城按需载入 2D 长卷与坊市风物分包，载入后本次游玩即可随时出入。"

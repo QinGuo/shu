@@ -287,92 +287,114 @@ void fragment() {
 
 	// Grounded Boot-Sole Contact AO + Bluestone Warm/Wet Bounce-Light
 	float grounded = clamp(1.0 - air_lift * 1.8, 0.0, 1.0);
-	float sole_crease = smoothstep(1.002, 0.935, u.y);
-	float ankle_ao = smoothstep(1.004, 0.885, u.y);
-	float boot_ao = mix(1.0, mix(0.50, 1.0, sole_crease * 0.62 + ankle_ao * 0.38), grounded);
-	float stone_bounce = smoothstep(0.97, 0.72, u.y) * (1.0 - smoothstep(0.72, 0.46, u.y)) * grounded;
+	float sole_crease = smoothstep(1.002, 0.928, u.y);
+	float ankle_ao = smoothstep(1.004, 0.875, u.y);
+	float boot_ao = mix(1.0, mix(0.42, 1.0, sole_crease * 0.64 + ankle_ao * 0.36), grounded);
+	float stone_bounce = smoothstep(0.98, 0.70, u.y) * (1.0 - smoothstep(0.70, 0.42, u.y)) * grounded;
 
 	// Darken recessed 3D side-thickness slices into carved-lacquer cloth bevels (ZERO flat white edge!)
-	float rim_shade = mix(1.0, mix(0.54, 0.30, v_rim_slice), v_is_rim);
+	float rim_shade = mix(1.0, mix(0.48, 0.24, v_rim_slice), v_is_rim);
 
 	float edge_factor = clamp(1.0 - min(min(a_l, a_r), min(a_u, a_d)), 0.0, 1.0);
 	float fresnel_rim = clamp(1.0 - n_local.z, 0.0, 1.0);
-	float side_bias = clamp(0.50 + 0.50 * n_local.x * sign(rim_dir_x), 0.15, 1.0);
+	float dome_crown = clamp(0.42 + dome_px * 0.75, 0.25, 1.15);
+	float side_bias = clamp(0.48 + 0.52 * n_local.x * sign(rim_dir_x), 0.10, 1.0);
+	float back_bias = clamp(0.50 - 0.50 * n_local.x * sign(rim_dir_x), 0.12, 1.0);
+	// Upper-shoulder & hair crown backlight mask so silhouettes lift cleanly off painted backdrops!
+	float crown_mask = smoothstep(0.76, 0.16, u.y) * (1.0 - v_is_rim * 0.45);
+	float ink_edge_keep = smoothstep(0.10, 0.34, luma);
 
 	float d_lantern1 = length(v_world.xz - vec2(-5.1, -2.2));
 	float d_lantern2 = length(v_world.xz - vec2(-5.1, 2.0));
 	float d_lantern3 = length(v_world.xz - vec2(-2.66, -3.65));
-	float lantern_near = clamp(1.0 - min(min(d_lantern1, d_lantern2), d_lantern3) / 3.8, 0.0, 1.0);
+	float lantern_near = clamp(1.0 - min(min(d_lantern1, d_lantern2), d_lantern3) / 4.2, 0.0, 1.0);
 
-	float key_dot = clamp(n_local.x * sign(rim_dir_x), -1.0, 1.0);
-	float body_chiaroscuro = mix(1.0 - sun_side_contrast * 0.22, 1.0 + sun_side_contrast * 0.10, key_dot * 0.5 + 0.5);
-	body_chiaroscuro = mix(body_chiaroscuro, 1.0, skin_mask * 0.45);
-	vec3 cool_away = mix(vec3(0.90, 0.94, 1.02), vec3(1.0), clamp(key_dot * 0.5 + 0.5, 0.0, 1.0));
+	float key_dot = clamp(n_local.x * sign(rim_dir_x) + n_local.y * 0.24, -1.0, 1.0);
+	float sculpt_curve = smoothstep(-0.78, 0.86, key_dot);
+	float body_chiaroscuro = mix(1.0 - sun_side_contrast * 0.34, 1.0 + sun_side_contrast * 0.16, sculpt_curve);
+	body_chiaroscuro = mix(body_chiaroscuro, 1.0, skin_mask * 0.52);
+	vec3 cool_away = mix(vec3(0.84, 0.90, 1.04), vec3(1.03, 1.01, 0.97), sculpt_curve);
 
-	vec3 shadow_tint = mix(vec3(0.84, 0.90, 1.02), vec3(1.0), layer_shadow);
+	// Subsurface scatter warmth along soft drapery terminator between lit & shadow sides
+	float terminator_sss = exp(-pow(key_dot * 2.4, 2.0)) * (1.0 - metal_mask) * (0.25 + 0.75 * dome_px) * smoothstep(0.18, 0.55, luma);
+	vec3 sss_warm = mix(vec3(0.92, 0.58, 0.42), vec3(0.55, 0.82, 0.94), wet_sheen * 0.65) * (terminator_sss * 0.085);
+
+	vec3 shadow_tint = mix(vec3(0.78, 0.86, 1.03), vec3(1.0), layer_shadow);
 	float canopy_head = mix(1.0, eaves_shade, smoothstep(0.85, 0.15, u.y));
 	float cloud_k = clamp((1.0 - cloud_shade) / 0.22, 0.0, 1.0);
-	vec3 cloud_tint = mix(vec3(1.0), vec3(0.84, 0.89, 0.98), cloud_k * (1.0 - skin_mask * 0.28));
-	float eff_cloud = mix(cloud_shade, 1.0, skin_mask * 0.22);
-	vec3 base = col_raw * tint.rgb * env_tint.rgb * boot_ao * rim_shade * layer_shadow * shadow_tint * body_chiaroscuro * mix(cool_away, vec3(1.0), skin_mask * 0.5) * canopy_head * cloud_tint * eff_cloud;
-	vec3 ground_gi = mix(vec3(0.075, 0.070, 0.058), vec3(0.045, 0.068, 0.105), wet_sheen);
-	ground_gi = mix(ground_gi, ground_bounce_override.rgb * 0.14, ground_bounce_override.a);
-	base += ground_gi * env_tint.rgb * stone_bounce;
+	vec3 cloud_tint = mix(vec3(1.0), vec3(0.81, 0.87, 0.98), cloud_k * (1.0 - skin_mask * 0.28));
+	float eff_cloud = mix(cloud_shade, 1.0, skin_mask * 0.24);
+	// Deepen sumi-ink dark lines slightly to resist haze washout while keeping porcelain faces clear
+	float ink_anchor = mix(0.88, 1.02, smoothstep(0.08, 0.36, luma));
+	vec3 base = col_raw * tint.rgb * env_tint.rgb * ink_anchor * boot_ao * rim_shade * layer_shadow * shadow_tint * body_chiaroscuro * mix(cool_away, vec3(1.0), skin_mask * 0.55) * canopy_head * cloud_tint * eff_cloud;
+	vec3 ground_gi = mix(vec3(0.088, 0.078, 0.062), vec3(0.055, 0.086, 0.135), wet_sheen);
+	ground_gi = mix(ground_gi, ground_bounce_override.rgb * 0.16, ground_bounce_override.a);
+	base += ground_gi * env_tint.rgb * stone_bounce * (0.45 + 0.55 * ink_edge_keep) + sss_warm * env_tint.rgb;
 
-	// Subtle cool mountain-sky ambient cushion (scales up in Night Rain so dark scenes stay crisp without flattening daytime 3D shadows!)
-	vec3 sky_hemi = base * mix(vec3(0.065, 0.082, 0.118), vec3(0.105, 0.125, 0.158), n_local.y * 0.5 + 0.5) * (0.72 + 1.05 * wet_sheen);
-	vec3 rim_emit = rim_color.rgb * ((edge_factor * 0.44 + pow(fresnel_rim, 2.2) * 0.56) * rim_color.a * side_bias * 0.68);
-	vec3 local_rim_col = mix(vec3(1.0, 0.58, 0.28), zone_light_rim.rgb, zone_light_override);
-	float local_rim_amt = mix(lantern_near * (0.24 + 0.44 * wet_sheen), zone_light_rim.a, zone_light_override);
-	rim_emit += local_rim_col * ((edge_factor * 0.42 + fresnel_rim * 0.45) * local_rim_amt);
-	base += local_rim_col * (local_rim_amt * 0.075 * (0.35 + 0.65 * side_bias));
+	// Subtle cool mountain-sky ambient cushion (scaled down slightly so daytime standees hold rich 3D volume!)
+	vec3 sky_hemi = base * mix(vec3(0.045, 0.065, 0.105), vec3(0.095, 0.120, 0.162), n_local.y * 0.5 + 0.5) * (0.58 + 0.95 * wet_sheen);
+	// Dual-edge grazing backlight: warm key-side rim + subtle cool opposite silhouette edge to eliminate paper-flatness!
+	float key_grazing = (edge_factor * 0.46 + pow(fresnel_rim, 2.0) * 0.62) * side_bias * dome_crown;
+	float back_grazing = (edge_factor * 0.52 + pow(fresnel_rim, 2.4) * 0.48) * back_bias * crown_mask;
+	vec3 rim_emit = rim_color.rgb * (key_grazing * rim_color.a * (0.86 + 0.24 * crown_mask));
+	vec3 cool_counter_rim = mix(vec3(0.56, 0.78, 0.96), vec3(0.95, 0.72, 0.44), wet_sheen * 0.35);
+	rim_emit += cool_counter_rim * (back_grazing * (0.14 + 0.16 * wet_sheen + 0.10 * rim_color.a) * (0.35 + 0.65 * ink_edge_keep));
+	vec3 local_rim_col = mix(vec3(1.0, 0.58, 0.26), zone_light_rim.rgb, zone_light_override);
+	float local_rim_amt = mix(lantern_near * (0.32 + 0.52 * wet_sheen), zone_light_rim.a, zone_light_override);
+	rim_emit += local_rim_col * ((edge_factor * 0.48 + pow(fresnel_rim, 1.8) * 0.52) * local_rim_amt);
+	base += local_rim_col * (local_rim_amt * 0.092 * (0.30 + 0.70 * side_bias));
+
+	// Subtle cold-steel blade & gold-ornament specular glint driven by dome normal
+	float glint_n = max(0.0, dot(n_local, normalize(vec3(sign(rim_dir_x) * 0.55, 0.58, 0.60))));
+	float metal_sheen = pow(glint_n, 14.0) * metal_mask * (0.28 + 0.32 * wet_sheen);
+	rim_emit += mix(vec3(0.86, 0.95, 1.0), vec3(1.0, 0.90, 0.62), gold_brass) * metal_sheen;
 
 	// Volumetric Rim & Relief-Ridge Cast/Hit Flash (NEVER washes character into a flat white paper silhouette!)
 	float ink_keep = smoothstep(0.14, 0.50, luma);
 	float flash_3d_mask = clamp(0.14 * ink_keep + 0.42 * pow(fresnel_rim, 1.6) + 0.28 * edge_factor + 0.18 * dome_px * ink_keep, 0.0, 1.0);
-	vec3 flash_emit = flash_color.rgb * (flash_amount * (0.05 * ink_keep + 0.20 * (pow(fresnel_rim, 1.7) + edge_factor * 0.55)));
+	vec3 flash_emit = flash_color.rgb * (flash_amount * (0.05 * ink_keep + 0.22 * (pow(fresnel_rim, 1.7) + edge_factor * 0.55)));
 
 	ALBEDO = mix(base, flash_color.rgb * (0.45 + 0.55 * ink_keep), flash_amount * 0.18 * flash_3d_mask);
-	EMISSION = sky_hemi + base * (paper_lift + skin_mask * 0.06) + rim_emit + flash_emit;
-	METALLIC = metal_mask * 0.58;
-	ROUGHNESS = mix(mix(0.72, 0.26, metal_mask), 0.24, wet_sheen * 0.68);
-	SPECULAR = mix(mix(0.26, 0.76, metal_mask), 0.64, wet_sheen);
+	EMISSION = sky_hemi + base * (paper_lift + skin_mask * 0.055) + rim_emit + flash_emit;
+	METALLIC = metal_mask * 0.64;
+	ROUGHNESS = mix(mix(0.74, 0.22, metal_mask), 0.22, wet_sheen * 0.72);
+	SPECULAR = mix(mix(0.28, 0.82, metal_mask), 0.68, wet_sheen);
 }
 
 void light() {
 	// Custom HD-2D Sculpted Miniature Chiaroscuro:
-	// Matches the 2.4x warm-sunlit vs cool-shadow 3D contrast of the carved stone table & pillars!
-	float spec_amt = clamp((0.82 - ROUGHNESS) * 1.15, 0.20, 0.80);
+	// Crisp 2.8x warm-sunlit vs cool-indigo-shadow 3D separation that removes paper-card flatness!
+	float spec_amt = clamp((0.84 - ROUGHNESS) * 1.18, 0.22, 0.84);
 	if (LIGHT_IS_DIRECTIONAL) {
-		vec3 key_L = normalize(vec3(LIGHT.x * 1.28, max(0.34, LIGHT.y * 1.05), abs(LIGHT.z) * 0.72 + 0.34));
+		vec3 key_L = normalize(vec3(LIGHT.x * 1.32, max(0.32, LIGHT.y * 1.08), abs(LIGHT.z) * 0.68 + 0.30));
 		float ndl = dot(NORMAL, key_L) * 0.5 + 0.5;
-		float sculpt_shade = smoothstep(0.16, 0.84, ndl);
-		// Dappled pine/eave shadow reception (0.88..1.0)
-		float canopy_shadow = mix(0.88, 1.0, ATTENUATION);
-		float rim_grazing = pow(clamp(1.0 - max(0.0, dot(NORMAL, VIEW)), 0.0, 1.0), 2.2);
-		float sun_rim = rim_grazing * clamp(0.50 + 0.50 * dot(NORMAL.xy, normalize(LIGHT.xy + vec2(0.001))), 0.0, 1.0);
+		float sculpt_shade = smoothstep(0.14, 0.82, ndl);
+		// Dappled pine/eave shadow reception (0.84..1.0)
+		float canopy_shadow = mix(0.84, 1.0, ATTENUATION);
+		float rim_grazing = pow(clamp(1.0 - max(0.0, dot(NORMAL, VIEW)), 0.0, 1.0), 2.0);
+		float sun_rim = rim_grazing * clamp(0.45 + 0.55 * dot(NORMAL.xy, normalize(LIGHT.xy + vec2(0.001))), 0.0, 1.0);
 
 		vec3 H = normalize(key_L + VIEW);
-		float spec_pow = mix(16.0, 48.0, 1.0 - ROUGHNESS);
+		float spec_pow = mix(18.0, 56.0, 1.0 - ROUGHNESS);
 		float spec = pow(max(0.0, dot(NORMAL, H)), spec_pow) * spec_amt;
 
-		// Cool mountain-indigo shadow side (0.16..0.30) -> warm sunlit 3D crown (0.88)
-		vec3 shade_ramp = mix(vec3(0.16, 0.20, 0.30), vec3(0.88, 0.85, 0.79), sculpt_shade);
+		// Cool mountain-indigo shadow side (0.12..0.28) -> warm sunlit 3D crown (0.94)
+		vec3 shade_ramp = mix(vec3(0.12, 0.17, 0.28), vec3(0.94, 0.90, 0.82), sculpt_shade);
 		DIFFUSE_LIGHT += LIGHT_COLOR * (shade_ramp * canopy_shadow) / 3.14159265;
-		DIFFUSE_LIGHT += LIGHT_COLOR * (sun_rim * 0.36 * canopy_shadow) / 3.14159265;
-		SPECULAR_LIGHT += LIGHT_COLOR * (spec * 0.56 * canopy_shadow);
+		DIFFUSE_LIGHT += LIGHT_COLOR * (sun_rim * 0.44 * canopy_shadow) / 3.14159265;
+		SPECULAR_LIGHT += LIGHT_COLOR * (spec * 0.64 * canopy_shadow);
 	} else {
 		// OmniLight3D (Palace Lanterns, Fountain Fill & Martial Qi Sparks): true directional side-sculpting
-		vec3 omni_L = normalize(vec3(LIGHT.x, LIGHT.y, abs(LIGHT.z) * 0.65 + 0.28));
-		float o_ndl = smoothstep(-0.08, 0.86, dot(NORMAL, omni_L));
+		vec3 omni_L = normalize(vec3(LIGHT.x, LIGHT.y, abs(LIGHT.z) * 0.62 + 0.26));
+		float o_ndl = smoothstep(-0.06, 0.84, dot(NORMAL, omni_L));
 		vec3 o_H = normalize(omni_L + VIEW);
-		float o_pow = mix(20.0, 46.0, METALLIC);
-		float o_spec = pow(max(0.0, dot(NORMAL, o_H)), o_pow) * (spec_amt + METALLIC * 0.45);
-		DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * (o_ndl * 0.95) / 3.14159265;
-		SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * (o_spec * 0.56);
+		float o_pow = mix(20.0, 52.0, METALLIC);
+		float o_spec = pow(max(0.0, dot(NORMAL, o_H)), o_pow) * (spec_amt + METALLIC * 0.48);
+		DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * (o_ndl * 1.05) / 3.14159265;
+		SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * (o_spec * 0.62);
 	}
 	// Soft multi-light ceiling (prevents skin/ink washout during multi-light combat clashes)
-	vec3 diff_cap = mix(vec3(0.98), vec3(0.88), clamp(multiplane_depth, 0.0, 1.0));
+	vec3 diff_cap = mix(vec3(0.98), vec3(0.89), clamp(multiplane_depth, 0.0, 1.0));
 	DIFFUSE_LIGHT = min(DIFFUSE_LIGHT, diff_cap);
-	SPECULAR_LIGHT = min(SPECULAR_LIGHT, vec3(0.32));
+	SPECULAR_LIGHT = min(SPECULAR_LIGHT, vec3(0.36));
 }

@@ -93,12 +93,13 @@ void fragment() {
 
 	// 3. Weather-Adaptive Filmic Split-Tone Color Grading & Subtle S-Curve Contrast (only on opaque 3D geometry so transparent sky plates stay pristine!)
 	float lum = clamp(dot(scene_rgb, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
-	vec3 split_tint = mix(shadow_grade, highlight_grade, smoothstep(0.16, 0.84, lum));
+	vec3 split_tint = mix(shadow_grade, highlight_grade, smoothstep(0.14, 0.86, lum));
 	vec3 graded_rgb = scene_rgb * split_tint;
 
 	float gray = dot(graded_rgb, vec3(0.2126, 0.7152, 0.0722));
-	graded_rgb = mix(vec3(gray), graded_rgb, saturation_boost);
-	graded_rgb = clamp((graded_rgb - vec3(0.46)) * contrast_boost + vec3(0.46), vec3(0.0), vec3(1.35));
+	graded_rgb = mix(vec3(gray), graded_rgb, saturation_boost * 1.03);
+	// Subtle filmic S-curve deepens 3D standee dark ink & elevates lit cloth without blowing faces
+	graded_rgb = clamp((graded_rgb - vec3(0.45)) * (contrast_boost * 1.02) + vec3(0.45), vec3(0.0), vec3(1.35));
 	if (ink_domain_strength > 0.01 && scene_a > 0.15) {
 		graded_rgb = clamp((graded_rgb - vec3(0.44)) * (1.0 + 0.12 * ink_domain_strength) + vec3(0.44), vec3(0.0), vec3(1.35));
 		graded_rgb += ink_domain_accent * (smoothstep(0.58, 0.92, lum) * 0.14 * ink_domain_strength);

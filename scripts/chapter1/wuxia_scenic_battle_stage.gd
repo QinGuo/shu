@@ -1678,8 +1678,9 @@ const STAGE_LIVING_PLATE_PROFILES := {
 		"cloud_shadow": 0.28,
 	},
 	"stage_hangzhou_westlake": {
-		"water_rect": Vector4(0.0, 0.14, 1.0, 0.88),
-		"water_strength": 0.62,
+		"water_rect": Vector4(0.0, 0.34, 0.66, 0.96),
+		"water_strength": 0.56,
+		"water_red_weight": 0.98,
 		"lantern_flicker": 0.25,
 		"canopy_gobo": 0.42,
 		"cas_sharp": 0.24,
@@ -2768,22 +2769,29 @@ void fragment() {
 		}
 	}
 	if (water_mask > 0.01) {
-		float shimmer = smoothstep(0.66, 0.96, sin(UV.x * 64.0 + u_time * 2.4) * cos(UV.y * 90.0 - u_time * 1.9));
-		float glint_pin = smoothstep(0.86, 0.99, sin(UV.x * 138.0 - u_time * 3.1 + UV.y * 42.0) * cos(UV.y * 162.0 + u_time * 2.5));
-		float warm_w = clamp(sunset_warmth + night_glow * 0.8 + lantern_flicker * 0.45, 0.0, 1.0);
-		vec3 spark_col = mix(vec3(0.76, 0.92, 1.0), vec3(1.0, 0.88, 0.58), warm_w);
+		// Organic anisotropic horizontal silk-water caustics (ZERO periodic polka-dot grid artifacts!)
+		float mist_fade = smoothstep(0.28, 0.50, UV.y);
+		float n_a = sin(UV.y * 124.0 - u_time * 1.65 + sin(UV.x * 13.0 + u_time * 0.55) * 2.4);
+		float n_b = cos(UV.y * 78.0 + u_time * 1.15 - cos(UV.x * 9.0 - u_time * 0.42) * 2.1);
+		float silk_wave = smoothstep(0.35, 0.96, n_a * 0.58 + n_b * 0.42);
+		float fine_streak = smoothstep(0.68, 0.98, sin(UV.y * 230.0 - u_time * 2.3 + sin(UV.x * 21.0 - UV.y * 18.0) * 1.8));
+		float warm_w = clamp(sunset_warmth + night_glow * 0.8 + lantern_flicker * 0.55, 0.0, 1.0);
+		vec3 spark_col = mix(vec3(0.80, 0.94, 0.98), vec3(1.0, 0.86, 0.54), warm_w);
 		float crest = 0.0;
 		if (water_ripple_prog > 0.005 && water_ripple_prog < 1.05) {
 			float r_wr2 = length((UV - water_ripple_uv) * vec2(1.0, 2.2));
 			crest = exp(-pow((r_wr2 - water_ripple_prog * 0.24) / 0.014, 2.0)) * (1.0 - clamp(water_ripple_prog, 0.0, 1.0)) * 0.34;
 		}
-		col += spark_col * ((shimmer * 0.08 + glint_pin * 0.18 * (1.0 + water_blast * 0.45) + crest) * water_mask);
+		col += spark_col * ((silk_wave * 0.075 + fine_streak * 0.085 * (1.0 + water_blast * 0.45)) * mist_fade + crest) * water_mask;
 	}
 	float lum = dot(col, vec3(0.299, 0.587, 0.114));
 	if (lantern_flicker > 0.01) {
-		float warm_lamp = step(col.b * 1.28, col.r) * step(col.g * 1.04, col.r) * smoothstep(0.44, 0.78, lum);
-		float flk = (sin(u_time * 5.3 + UV.x * 19.0) * 0.6 + sin(u_time * 11.7 - UV.y * 13.0) * 0.4) * 0.09 * lantern_flicker;
+		float warm_lamp = step(col.b * 1.24, col.r) * step(col.g * 1.02, col.r) * smoothstep(0.40, 0.78, lum);
+		float flk = (sin(u_time * 5.3 + UV.x * 19.0) * 0.6 + sin(u_time * 11.7 - UV.y * 13.0) * 0.4) * 0.11 * lantern_flicker;
 		col *= (1.0 + warm_lamp * flk);
+		// Warm wet-flagstone lantern halation pool in evening/rainy town plates (e.g. Chengdu Wanli Bridge)
+		float wet_pool = warm_lamp * smoothstep(0.44, 0.92, UV.y) * 0.12 * lantern_flicker;
+		col += vec3(1.0, 0.62, 0.24) * wet_pool;
 	}
 	if (canopy_gobo > 0.01) {
 		float floor_m = smoothstep(0.24, 0.48, UV.y);
@@ -4615,6 +4623,13 @@ class _CenturyParkBattleWeatherDraw extends Control:
 		_draw_lantern_fireflies(vp)
 		_draw_qi_bursts()
 		if weather_mood == "sunny":
+			if stage_id in ["stage_pine_cliff", "stage_wentian_altar", "stage_shushan_cangjing", "stage_chengdu_caotang"]:
+				_draw_warm_shafts(vp, Color(1.0, 0.92, 0.72, 0.048))
+			elif stage_id == "stage_hangzhou_westlake":
+				for wi_s in 6:
+					var wxs := fposmod(float(wi_s) * 265.0 + _t * (14.0 + float(wi_s % 3) * 5.0), vp.x + 280.0) - 140.0
+					var wys := vp.y * (0.24 + float(wi_s % 3) * 0.085) + sin(_t * 0.55 + float(wi_s)) * 7.0
+					_draw_feathered_wisp(Vector2(wxs, wys), 4.6, 0.40, 26.0, Color(0.90, 0.97, 0.96, 0.06))
 			return
 		if weather_mood == "rain":
 			# Dual-depth rain streaks: far fine slow layer + near longer brighter layer

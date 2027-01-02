@@ -1301,6 +1301,8 @@ func _emit_century_park_clash_fx(atk_pos: Vector3, tgt_pos: Vector3, primary_col
 		return
 	if _vfx != null and is_inside_tree() and _vfx.has_method("spawn_century_park_ribbon_slash_3d"):
 		_vfx.call("spawn_century_park_ribbon_slash_3d", tgt_pos + Vector3(0.0, 0.88, 0.0), atk_pos, primary_col, secondary_col, tilt_deg, 1.28 if is_heavy else 1.08, is_heavy)
+	if is_heavy and _vfx != null and is_inside_tree() and _vfx.has_method("spawn_xuan_ink_bloom"):
+		_vfx.call("spawn_xuan_ink_bloom", tgt_pos, primary_col, 1.95, 0.62, 7)
 	if has_method("spawn_century_park_battle_decal"):
 		call("spawn_century_park_battle_decal", tgt_pos, decal_kind, primary_col, Vector2(tgt_pos.x - atk_pos.x, tgt_pos.z - atk_pos.z))
 	if has_method("pulse_world_qi_impulse"):
