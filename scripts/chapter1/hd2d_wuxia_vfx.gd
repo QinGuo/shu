@@ -73,6 +73,7 @@ static var _earth_crack_shader: Shader
 static var _glow_shader: Shader
 static var _beam_shader: Shader
 static var _shockwave_ring_shader: Shader
+static var _xuan_ink_bloom_shader: Shader
 static var _fleck_quad: QuadMesh
 
 
@@ -141,17 +142,19 @@ void fragment() {
 	float v = UV.y; // 0.0 = outer centrifugal edge, 1.0 = inner hub edge
 	if (v > width_env) { discard; }
 	float radial = 1.0 - clamp(v / max(0.04, width_env), 0.0, 1.0);
-	// Feibai (飞白) dry-brush split-hair longitudinal filaments!
-	float bristle = 0.74 + 0.26 * sin(v * 34.0 + u * 9.0) * sin(v * 17.0 - u * 5.0);
-	float tail_split = mix(step(0.42, bristle), 1.0, smoothstep(0.0, 0.45, along));
-	float outer_ink = smoothstep(0.84, 0.98, radial) * (1.0 - smoothstep(0.78, 0.98, along));
-	float hot_edge = smoothstep(0.58, 0.95, radial) * smoothstep(0.38, 0.95, along);
-	vec3 col = mix(qi_color.rgb * 1.15, vec3(0.04, 0.06, 0.08), outer_ink * 0.85);
-	col = mix(col, vec3(1.0, 0.99, 0.95), hot_edge * 0.92);
-	float alpha = pow(along, 0.85) * smoothstep(0.0, 0.22, radial) * bristle * (0.45 + 0.55 * tail_split) * opacity;
+	// Feibai (飞白) dry-brush split-hair longitudinal filaments + Xuan-paper ink-bleed aura!
+	float bristle = 0.72 + 0.28 * sin(v * 38.0 + u * 11.0) * sin(v * 19.0 - u * 6.0);
+	float ink_splatter = sin(u * 42.0 + v * 29.0) * cos(u * 23.0 - v * 47.0);
+	float tail_split = mix(step(0.38, bristle + ink_splatter * 0.14), 1.0, smoothstep(0.0, 0.42, along));
+	float outer_ink = smoothstep(0.76, 0.98, radial) * (1.0 - smoothstep(0.80, 0.99, along));
+	float inner_bleed = (1.0 - smoothstep(0.0, 0.26, radial)) * (0.45 + 0.55 * ink_splatter);
+	float hot_edge = smoothstep(0.56, 0.94, radial) * smoothstep(0.32, 0.95, along);
+	vec3 col = mix(qi_color.rgb * 1.22, vec3(0.03, 0.05, 0.08), clamp(outer_ink * 0.88 + inner_bleed * 0.36, 0.0, 0.92));
+	col = mix(col, vec3(1.0, 0.99, 0.95), hot_edge * 0.95);
+	float alpha = pow(along, 0.78) * smoothstep(0.0, 0.20, radial) * bristle * (0.48 + 0.52 * tail_split) * opacity;
 	if (alpha < 0.02) { discard; }
 	ALBEDO = col;
-	ALPHA = clamp(alpha, 0.0, 0.95);
+	ALPHA = clamp(alpha, 0.0, 0.96);
 }
 """
 	if _impact_flash_shader == null:
@@ -223,19 +226,25 @@ void fragment() {
 	// 2D Song-ink painted spirit sword oriented along +X (UV.x = 0 hilt -> 1 tip, UV.y = 0.5 spine)
 	float x = UV.x;
 	float y = abs(UV.y - 0.5) * 2.0;
-	// Blade taper + crossguard + pommel
-	float blade_w = mix(0.16, 0.01, smoothstep(0.72, 0.98, x)) * step(0.20, x) * step(x, 0.98);
-	float guard_w = 0.42 * step(0.16, x) * step(x, 0.23);
-	float grip_w = 0.09 * step(0.03, x) * step(x, 0.17);
-	float half_w = max(blade_w, max(guard_w, grip_w));
-	if (y > half_w + 0.06) { discard; }
-	float outline = smoothstep(half_w + 0.055, half_w - 0.01, y);
-	float fill_mask = smoothstep(half_w + 0.005, max(0.0, half_w - 0.05), y);
-	float ridge = smoothstep(0.055, 0.0, y) * step(0.22, x) * step(x, 0.95);
-	vec3 col = mix(vec3(0.07, 0.09, 0.11), blade_tint.rgb * 1.10, fill_mask);
-	col = mix(col, vec3(1.0, 0.99, 0.95), ridge * 0.92);
+	// Refined Daoist jian silhouette: tassel pommel + lotus crossguard + tapered fuller blade
+	float blade_w = mix(0.18, 0.012, pow(smoothstep(0.66, 0.99, x), 0.9)) * step(0.20, x) * step(x, 0.99);
+	float guard_w = mix(0.46, 0.26, abs(x - 0.195) * 22.0) * step(0.16, x) * step(x, 0.23);
+	float grip_w = 0.095 * step(0.04, x) * step(x, 0.17);
+	float pommel_w = smoothstep(0.04, 0.0, length(vec2((x - 0.035) * 1.4, y * 0.45))) * 0.16;
+	float half_w = max(max(blade_w, pommel_w), max(guard_w, grip_w));
+	if (y > half_w + 0.085) { discard; }
+	float aura_mask = smoothstep(half_w + 0.085, half_w, y) * (0.42 + 0.58 * x);
+	float outline = smoothstep(half_w + 0.035, half_w - 0.008, y);
+	float fill_mask = smoothstep(half_w + 0.004, max(0.0, half_w - 0.048), y);
+	float fuller = smoothstep(0.075, 0.018, y) * (1.0 - smoothstep(0.018, 0.0, y)) * step(0.23, x) * step(x, 0.86);
+	float ridge = smoothstep(0.042, 0.0, y) * step(0.22, x) * step(x, 0.96);
+	float rune_wave = smoothstep(0.55, 0.95, sin(x * 38.0)) * step(0.24, x) * step(x, 0.82) * fuller;
+	vec3 ink_col = vec3(0.04, 0.06, 0.10);
+	vec3 col = mix(blade_tint.rgb * 1.25, ink_col, outline);
+	col = mix(col, mix(blade_tint.rgb * 1.15, vec3(0.98, 0.94, 0.84), 0.25), fill_mask);
+	col = mix(col, vec3(1.0, 0.99, 0.95), clamp(ridge * 0.92 + rune_wave * 0.65, 0.0, 1.0));
 	ALBEDO = col;
-	ALPHA = clamp(outline * opacity, 0.0, 0.98);
+	ALPHA = clamp(max(outline, aura_mask * 0.36) * opacity, 0.0, 0.98);
 }
 """
 	if _array_shader == null:
@@ -330,12 +339,22 @@ render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
 uniform vec4 beam_color : source_color = vec4(0.72, 0.45, 1.0, 1.0);
 uniform float strength : hint_range(0.0, 3.0) = 1.3;
 void fragment() {
-	float center = 1.0 - abs(UV.x - 0.5) * 2.0;
-	float vert = sin(clamp(UV.y, 0.0, 1.0) * 3.14159);
-	float core = pow(max(0.0, center), 2.2) * (0.35 + 0.65 * vert);
-	vec3 col = mix(beam_color.rgb, vec3(1.0, 0.98, 0.95), pow(max(0.0, center), 4.0) * 0.75);
+	float x_abs = abs(UV.x - 0.5) * 2.0;
+	float center = max(0.0, 1.0 - x_abs);
+	float vert = smoothstep(0.0, 0.14, UV.y) * smoothstep(1.0, 0.62, UV.y);
+	// Dual helical ascending sword-qi ribbons + ink-feathered outer shroud (ZERO hard plastic cylinder!)
+	float swirl_a = sin(UV.y * 18.0 - TIME * 9.5 + UV.x * 12.56637) * 0.5 + 0.5;
+	float swirl_b = cos(UV.y * 29.0 - TIME * 13.0 - UV.x * 18.84955) * 0.5 + 0.5;
+	float helix = smoothstep(0.42, 0.96, swirl_a * 0.62 + swirl_b * 0.38) * smoothstep(0.95, 0.25, x_abs);
+	float core_beam = pow(center, 2.8) * (0.55 + 0.45 * vert);
+	float soft_shroud = pow(center, 1.45) * (0.28 + 0.48 * helix) * vert;
+	float ink_edge = smoothstep(0.18, 0.48, x_abs) * (1.0 - smoothstep(0.48, 0.85, x_abs)) * (1.0 - swirl_a) * 0.38;
+	vec3 col = mix(beam_color.rgb * 1.15, vec3(0.06, 0.08, 0.12), ink_edge);
+	col = mix(col, vec3(1.0, 0.98, 0.92), clamp(pow(center, 3.6) * 0.90 + helix * core_beam * 0.45, 0.0, 1.0));
+	float alpha_out = clamp((core_beam * 0.95 + soft_shroud * 0.58) * strength, 0.0, 0.90);
+	if (alpha_out < 0.015) { discard; }
 	ALBEDO = col;
-	ALPHA = clamp(core * strength, 0.0, 0.88);
+	ALPHA = alpha_out;
 }
 """
 	if _shockwave_ring_shader == null:
@@ -349,14 +368,50 @@ uniform float prog : hint_range(0.0, 1.0) = 0.0;
 void fragment() {
 	vec2 p = (UV - vec2(0.5)) * 2.0;
 	float r = length(p);
-	float rad = mix(0.14, 0.96, prog);
-	float outer = smoothstep(0.12, 0.0, abs(r - rad));
-	float inner = smoothstep(0.09, 0.0, abs(r - rad * 0.68)) * 0.48;
-	float fade = pow(max(0.0, 1.0 - prog), 1.35);
-	float a = (outer + inner) * fade * wave_color.a;
+	float ang = atan(p.y, p.x);
+	float brush = 0.86 + 0.14 * sin(ang * 13.0 + r * 9.0) * cos(ang * 7.0 - r * 5.0);
+	float rad = mix(0.12, 0.96, prog);
+	float outer = smoothstep(0.14, 0.0, abs(r - rad * brush));
+	float ink_halo = smoothstep(0.22, 0.03, abs(r - rad * 1.06)) * (1.0 - outer) * 0.42;
+	float inner = smoothstep(0.09, 0.0, abs(r - rad * 0.66)) * 0.52;
+	float fade = pow(max(0.0, 1.0 - prog), 1.25);
+	float a = (outer + ink_halo + inner) * fade * wave_color.a;
 	if (a < 0.015) { discard; }
-	ALBEDO = mix(wave_color.rgb * 1.12, vec3(1.0, 0.99, 0.95), outer * 0.55);
-	ALPHA = clamp(a, 0.0, 0.88);
+	vec3 col = mix(vec3(0.04, 0.06, 0.09), wave_color.rgb * 1.18, clamp(outer * 0.95 + inner * 0.85, 0.0, 1.0));
+	col = mix(col, vec3(1.0, 0.99, 0.95), outer * 0.60);
+	ALBEDO = col;
+	ALPHA = clamp(a, 0.0, 0.90);
+}
+"""
+	if _xuan_ink_bloom_shader == null:
+		_xuan_ink_bloom_shader = Shader.new()
+		_xuan_ink_bloom_shader.code = """
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
+uniform vec4 ink_tint : source_color = vec4(0.14, 0.24, 0.28, 1.0);
+uniform vec4 rim_qi_color : source_color = vec4(0.45, 0.94, 0.86, 1.0);
+uniform float prog : hint_range(0.0, 1.0) = 0.0;
+uniform float opacity : hint_range(0.0, 1.2) = 0.92;
+
+void fragment() {
+	// Xuan-paper ink-wash diffusion ring (`宣纸晕墨扩散`): dark capillary ink rim + feathered dry-paper bleed!
+	vec2 p = (UV - vec2(0.5)) * 2.0;
+	float ang = atan(p.y, p.x);
+	float warp = 0.09 * sin(ang * 5.0 + prog * 2.2) + 0.055 * cos(ang * 9.0 - prog * 1.8) + 0.03 * sin(ang * 17.0);
+	float r = length(p) + warp;
+	float front_r = mix(0.14, 0.90, pow(prog, 0.72));
+	float paper_grain = 0.82 + 0.18 * sin(p.x * 46.0 + p.y * 31.0) * cos(p.y * 52.0 - p.x * 23.0);
+	// Capillary sumi edge collects pigment right at the expanding diffusion rim
+	float edge_band = exp(-pow((r - front_r) / 0.068, 2.0));
+	float inner_wash = smoothstep(front_r + 0.04, front_r * 0.18, r) * (1.0 - smoothstep(0.0, front_r * 0.52, r) * 0.45) * 0.44;
+	float qi_glint = exp(-pow((r - front_r * 0.92) / 0.032, 2.0)) * 0.78;
+	float fade = smoothstep(0.0, 0.12, prog) * pow(max(0.0, 1.0 - prog), 1.35);
+	float a = clamp((edge_band * 0.88 + inner_wash + qi_glint * 0.65) * paper_grain * fade * opacity, 0.0, 0.84);
+	if (a < 0.015) { discard; }
+	vec3 col = mix(ink_tint.rgb, vec3(0.04, 0.06, 0.09), clamp(edge_band * 0.72, 0.0, 0.82));
+	col = mix(col, rim_qi_color.rgb * 1.24, clamp(qi_glint * 0.88, 0.0, 0.95));
+	ALBEDO = col;
+	ALPHA = a;
 }
 """
 
@@ -1673,6 +1728,77 @@ func play_shield_shatter_burst(world_pos: Vector3, accent_col := Color("#ffd66b"
 		return
 	var mid_p := world_pos + Vector3(0.0, 0.72, 0.0)
 	spawn_qi_shockwave_ring(world_pos, accent_col, 2.25, 0.44)
+	spawn_xuan_ink_bloom(world_pos, accent_col, 2.15, 0.58, 8)
 	spawn_impact_flash_and_sparks_3d(mid_p, Vector3.UP, accent_col, 1.45, true)
 	spawn_combat_point_light(mid_p + Vector3(0.0, 0.3, 0.2), accent_col.lightened(0.25), 3.6, 5.8, 0.36)
 	directional_camera_punch(Vector3(0.85, -0.45, 0.0), 0.14, -0.18, 0.34)
+
+
+## Layered Xuan-paper ink-wash diffusion (`宣纸晕墨扩散` + drifting sumi-ink & qi petals)
+func spawn_xuan_ink_bloom(ground_pos: Vector3, accent_col: Color, radius := 1.85, duration := 0.62, petal_count := 6) -> void:
+	if _world == null or _xuan_ink_bloom_shader == null:
+		return
+	var pscale := float(SettingsStore.graphics_profile().get("particle_scale", 1.0))
+	if pscale <= 0.15:
+		return
+	# 1. Grounded Xuan-paper ink-wash diffusion pool (capillary pigment rim + qi highlight)
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(radius * 2.0, radius * 2.0)
+	var imat := ShaderMaterial.new()
+	imat.shader = _xuan_ink_bloom_shader
+	imat.set_shader_parameter("ink_tint", Color(0.08, 0.11, 0.14, 1.0).lerp(accent_col.darkened(0.55), 0.38))
+	imat.set_shader_parameter("rim_qi_color", accent_col.lightened(0.18))
+	imat.set_shader_parameter("prog", 0.08)
+	imat.set_shader_parameter("opacity", 0.88)
+	var bloom_inst := MeshInstance3D.new()
+	bloom_inst.mesh = plane
+	bloom_inst.material_override = imat
+	bloom_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bloom_inst.position = Vector3(ground_pos.x, 0.038, ground_pos.z)
+	_world.add_child(bloom_inst)
+	_track(bloom_inst)
+	var btw := bloom_inst.create_tween()
+	btw.tween_method(func(p: float) -> void:
+		if is_instance_valid(imat):
+			imat.set_shader_parameter("prog", p)
+	, 0.06, 1.0, duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	btw.tween_callback(bloom_inst.queue_free)
+
+	# 2. Ascending layered ink-mist & qi-petal flakes (`墨瓣散韵`)
+	var eff_n := clampi(int(round(float(petal_count) * pscale)), 2, 12)
+	if _fleck_quad == null:
+		_fleck_quad = QuadMesh.new()
+		_fleck_quad.size = Vector2(0.14, 0.075)
+	for i in eff_n:
+		var ang := float(i) * (TAU / float(maxi(1, eff_n))) + 0.35
+		var r0 := 0.28 + float(i % 3) * 0.22 * (radius / 1.85)
+		var is_ink := (i % 3 == 0)
+		var p_col := Color(0.06, 0.08, 0.11, 0.84) if is_ink else Color(accent_col.r, accent_col.g, accent_col.b, 0.88)
+		var pmat := StandardMaterial3D.new()
+		pmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		pmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		pmat.billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED
+		pmat.albedo_color = p_col
+		var pnode := MeshInstance3D.new()
+		pnode.mesh = _fleck_quad
+		pnode.material_override = pmat
+		pnode.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var start_p := ground_pos + Vector3(cos(ang) * r0, 0.18 + float(i % 3) * 0.16, sin(ang) * r0)
+		pnode.position = start_p
+		pnode.rotation = Vector3(0.45, ang, float(i) * 0.7)
+		var p_scale := (0.85 + float(i % 3) * 0.35) * (1.25 if is_ink else 1.0)
+		pnode.scale = Vector3.ONE * p_scale
+		_world.add_child(pnode)
+		_track(pnode)
+		var swirl_end := start_p + Vector3(cos(ang + 0.85) * (0.72 * radius * 0.55), 0.72 + float(i % 4) * 0.26, sin(ang + 0.85) * (0.72 * radius * 0.55))
+		var ptw := pnode.create_tween().set_parallel(true)
+		ptw.tween_method(func(u: float) -> void:
+			if not is_instance_valid(pnode):
+				return
+			pnode.position = start_p.lerp(swirl_end, ease(u, 0.48))
+			pnode.rotation.z = float(i) * 0.7 + u * 4.8 * (1.0 if i % 2 == 0 else -1.0)
+			if is_instance_valid(pmat):
+				pmat.albedo_color.a = p_col.a * (1.0 - pow(u, 1.5))
+		, 0.0, 1.0, duration * (0.88 + float(i % 3) * 0.14))
+		ptw.chain().tween_callback(pnode.queue_free)

@@ -1279,9 +1279,9 @@ void fragment() {
 	if (has_plate_tex) {
 		vec3 plate_c = texture(plate_tex, clamp(v_plate_uv, vec2(0.001), vec2(0.999))).rgb * plate_mood_tint;
 		vec3 lin_mul = pow(clamp(shadow_mul_tint, vec3(0.08), vec3(0.92)), vec3(2.2));
-		ALBEDO = plate_c * mix(lin_mul * 1.15, lin_mul * 0.42, sole_core);
+		ALBEDO = plate_c * mix(lin_mul * 1.12, lin_mul * 0.34, sole_core);
 	} else {
-		ALBEDO = pow(clamp(shadow_mul_tint, vec3(0.08), vec3(0.92)), vec3(2.2)) * 0.25;
+		ALBEDO = pow(clamp(shadow_mul_tint, vec3(0.08), vec3(0.92)), vec3(2.2)) * 0.22;
 	}
 	ALPHA = alpha;
 }

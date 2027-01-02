@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-SHU_ROOT = Path("/home/x1-lite/Work/agy/games/shu")
+SHU_ROOT = Path(__file__).resolve().parent.parent
 GODOT_BIN = "/opt/agent-creator/godot/bin/godot"
 TEST_SCRIPT = "res://tests/story_graph_audit_test.gd"
 DEFAULT_RUNTIME_JSON = Path("/tmp/shu_story_graph_runtime.json")
